@@ -46,6 +46,14 @@ artifacts/10_extension/v4/*
 !artifacts/10_extension/v4/v4_7_phase0_val_probe/
 !artifacts/10_extension/v4/matched_dev_v4_7/
 !artifacts/10_extension/v4/matched_dev_v4_7c/
+!artifacts/10_extension/v4/v4_8_step1_phase_probe/
+!artifacts/10_extension/v4/v4_8_step2_pilot/
+!artifacts/10_extension/v4/matched_dev_v4_8_global/
+!artifacts/10_extension/v4/matched_dev_v4_8_local/
+!artifacts/10_extension/v4/v4_8_a1_pilot_val/
+!artifacts/10_extension/v4/matched_dev_v4_8_a1_deadzone/
+!artifacts/10_extension/v4/v4_8_a2_pilot/
+!artifacts/10_extension/v4/v4_8_a2_pilot_val_refine/
 !artifacts/10_extension/v4/residual_sweep_dev/
 !artifacts/10_extension/v4/reverb_branch_audit/
 artifacts/10_extension/v4/reverb_branch_audit/*

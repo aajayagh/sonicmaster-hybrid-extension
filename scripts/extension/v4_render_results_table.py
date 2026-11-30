@@ -1,4 +1,4 @@
-"""Render the updated Hybrid-v4 matched common-protocol progression table PNG (through V4-7 & V4-7c)."""
+"""Render the updated Hybrid-v4 matched common-protocol progression table PNG (through V4-8 & V4-8 A1)."""
 from __future__ import annotations
 
 import json
@@ -25,6 +25,8 @@ def main() -> None:
     s6 = json.loads((ROOT / "artifacts/10_extension/v4/matched_dev_v4_6/summary.json").read_text(encoding="utf-8"))
     s7 = json.loads((ROOT / "artifacts/10_extension/v4/matched_dev_v4_7/summary.json").read_text(encoding="utf-8"))
     s7c = json.loads((ROOT / "artifacts/10_extension/v4/matched_dev_v4_7c/summary.json").read_text(encoding="utf-8"))
+    s8loc = json.loads((ROOT / "artifacts/10_extension/v4/matched_dev_v4_8_local/summary.json").read_text(encoding="utf-8"))
+    s8a1 = json.loads((ROOT / "artifacts/10_extension/v4/matched_dev_v4_8_a1_deadzone/summary.json").read_text(encoding="utf-8"))
 
     rec_all = recheck["groups"]["all"]["systems"]
     rec_rev = recheck["groups"]["reverb"]["systems"]
@@ -44,38 +46,40 @@ def main() -> None:
         "V4-6 (Stage 3)",
         "V4-7 (Rev-Route)",
         "V4-7c (+HF-Gate)",
+        "V4-8 (Local)",
+        "V4-8 A1 (Unified)",
     ]
 
     rows = [
-        ("Parameters", "—", "1.68M", "1.69M", "1.95M", "1.95M", "1.95M", "1.95M", "1.97M", "1.97M"),
-        ("Mel-SSIM ↑", f"{rec_all['A0']['ssim']:.4f}", "0.8325", f"{rec_all['v4_3']['ssim']:.4f}", f"{rec_all['v4_4']['ssim']:.4f}", f"{s4bs['all']['ssim']:.4f}", f"{s5p['groups']['all']['ssim']:.4f}", f"{s6['groups']['all']['ssim']:.4f}", f"{s7['groups']['all']['ssim']:.4f}", f"{s7c['groups']['all']['ssim']:.4f}"),
-        ("Mel-KL x 1000 ↓", f"{rec_all['A0']['kl1000']:.4f}", "1.2963", f"{rec_all['v4_3']['kl1000']:.4f}", f"{rec_all['v4_4']['kl1000']:.4f}", f"{s4bs['all']['kl1000']:.4f}", f"{s5p['groups']['all']['kl1000']:.4f}", f"{s6['groups']['all']['kl1000']:.4f}", f"{s7['groups']['all']['kl1000']:.4f}", f"{s7c['groups']['all']['kl1000']:.4f}"),
-        ("FAD-CLAP ↓ (Matched)", f"{rec_all['A0']['fad_clap']:.4f}", "—", f"{rec_all['v4_3']['fad_clap']:.4f}", f"{rec_all['v4_4']['fad_clap']:.4f}", f"{s4bs['all']['fad_clap']:.4f}", f"{s5p['groups']['all']['fad_clap']:.4f}", f"{s6['groups']['all']['fad_clap']:.4f}", f"{s7['groups']['all']['fad_clap']:.4f}", f"{s7c['groups']['all']['fad_clap']:.4f}"),
-        ("Audiobox PQ ↑", f"{rec_all['A0']['pq']:.4f}", "7.3530", f"{rec_all['v4_3']['pq']:.4f}", f"{rec_all['v4_4']['pq']:.4f}", f"{s4bs['all']['pq']:.4f}", f"{s5p['groups']['all']['pq']:.4f}", f"{s6['groups']['all']['pq']:.4f}", f"{s7['groups']['all']['pq']:.4f}", f"{s7c['groups']['all']['pq']:.4f}"),
-        ("Reverb (106) PQ ↑", f"{rev_a0_pq_src:.4f}", "6.8875", f"{rec_rev['v4_3']['pq']:.4f}", f"{rev_v44_pq_src:.4f}", f"{s4bs['reverb']['pq']:.4f}", f"{s5p['groups']['reverb']['pq']:.4f}", f"{s6['groups']['reverb']['pq']:.4f}", f"{s7['groups']['reverb']['pq']:.4f}", f"{s7c['groups']['reverb']['pq']:.4f}"),
-        ("Reverb (106) Official MSD ↓", f"{s5p['groups']['reverb']['msd_A0']:.4f}", "—", "—", f"{s5p['groups']['reverb']['msd_v4_4']:.4f}", "—", f"{s5p['groups']['reverb']['msd']:.4f}", f"{s6['groups']['reverb']['msd']:.4f}", f"{s7['groups']['reverb']['msd']:.4f}", f"{s7c['groups']['reverb']['msd']:.4f}"),
-        ("Non-Reverb (174) PQ ↑", f"{nonrev_a0_pq:.4f}", "—", "—", f"{nonrev_v44_pq:.4f}", "—", f"{s5p['groups']['nonreverb']['pq']:.4f}", f"{s6['groups']['nonreverb']['pq']:.4f}", f"{s7['groups']['nonreverb']['pq']:.4f}", f"{s7c['groups']['nonreverb']['pq']:.4f}"),
-        ("Attribute Guard Fails / 12 ↓", "0 / 12", "6 / 12", "2 / 12", "2 / 12", "2 / 12* (1 leg.)", "1 / 12", "1 / 12", f"{len(s7['violations'])} / 12", f"{len(s7c['violations'])} / 12"),
-        ("  - stereo (n=40) norm_det", "0.000 [ok]", "+0.159 [FAIL]", "+0.177 [FAIL]", "+0.097 [FAIL]", "+0.052* (+0.050 leg.)", f"+{s5p['guards']['stereo']['norm']:.3f} [PASS]", f"+{s6['guards']['stereo']['norm']:.3f} [PASS]", f"+{s7['guards']['stereo']['norm']:.3f} [PASS]", f"+{s7c['guards']['stereo']['norm']:.3f} [PASS]"),
-        ("  - bright (n=19) norm_det", "0.000 [ok]", "+0.198 [FAIL]", "+0.194 [FAIL]", "+0.108 [FAIL]", "+0.129 [FAIL]", f"+{s5p['guards']['bright']['norm']:.3f} [FAIL]", f"+{s6['guards']['bright']['norm']:.3f} [FAIL]", f"+{s7['guards']['bright']['norm']:.3f} [FAIL]", f"+{s7c['guards']['bright']['norm']:.3f} [PASS]"),
+        ("Parameters", "—", "1.68M", "1.69M", "1.95M", "1.95M", "1.95M", "1.95M", "1.97M", "1.97M", "2.05M", "2.04M"),
+        ("Mel-SSIM ↑", f"{rec_all['A0']['ssim']:.4f}", "0.8325", f"{rec_all['v4_3']['ssim']:.4f}", f"{rec_all['v4_4']['ssim']:.4f}", f"{s4bs['all']['ssim']:.4f}", f"{s5p['groups']['all']['ssim']:.4f}", f"{s6['groups']['all']['ssim']:.4f}", f"{s7['groups']['all']['ssim']:.4f}", f"{s7c['groups']['all']['ssim']:.4f}", f"{s8loc['groups']['all']['ssim']:.4f}", f"{s8a1['groups']['all']['ssim']:.4f}"),
+        ("Mel-KL x 1000 ↓", f"{rec_all['A0']['kl1000']:.4f}", "1.2963", f"{rec_all['v4_3']['kl1000']:.4f}", f"{rec_all['v4_4']['kl1000']:.4f}", f"{s4bs['all']['kl1000']:.4f}", f"{s5p['groups']['all']['kl1000']:.4f}", f"{s6['groups']['all']['kl1000']:.4f}", f"{s7['groups']['all']['kl1000']:.4f}", f"{s7c['groups']['all']['kl1000']:.4f}", f"{s8loc['groups']['all']['kl1000']:.4f}", f"{s8a1['groups']['all']['kl1000']:.4f}"),
+        ("FAD-CLAP ↓ (Matched)", f"{rec_all['A0']['fad_clap']:.4f}", "—", f"{rec_all['v4_3']['fad_clap']:.4f}", f"{rec_all['v4_4']['fad_clap']:.4f}", f"{s4bs['all']['fad_clap']:.4f}", f"{s5p['groups']['all']['fad_clap']:.4f}", f"{s6['groups']['all']['fad_clap']:.4f}", f"{s7['groups']['all']['fad_clap']:.4f}", f"{s7c['groups']['all']['fad_clap']:.4f}", f"{s8loc['groups']['all']['fad_clap']:.4f}", f"{s8a1['groups']['all']['fad_clap']:.4f}"),
+        ("Audiobox PQ ↑", f"{rec_all['A0']['pq']:.4f}", "7.3530", f"{rec_all['v4_3']['pq']:.4f}", f"{rec_all['v4_4']['pq']:.4f}", f"{s4bs['all']['pq']:.4f}", f"{s5p['groups']['all']['pq']:.4f}", f"{s6['groups']['all']['pq']:.4f}", f"{s7['groups']['all']['pq']:.4f}", f"{s7c['groups']['all']['pq']:.4f}", f"{s8loc['groups']['all']['pq']:.4f}", f"{s8a1['groups']['all']['pq']:.4f}"),
+        ("Reverb (106) PQ ↑", f"{rev_a0_pq_src:.4f}", "6.8875", f"{rec_rev['v4_3']['pq']:.4f}", f"{rev_v44_pq_src:.4f}", f"{s4bs['reverb']['pq']:.4f}", f"{s5p['groups']['reverb']['pq']:.4f}", f"{s6['groups']['reverb']['pq']:.4f}", f"{s7['groups']['reverb']['pq']:.4f}", f"{s7c['groups']['reverb']['pq']:.4f}", f"{s8loc['groups']['reverb']['pq']:.4f}", f"{s8a1['groups']['reverb']['pq']:.4f}"),
+        ("Reverb (106) Official MSD ↓", f"{s5p['groups']['reverb']['msd_A0']:.4f}", "—", "—", f"{s5p['groups']['reverb']['msd_v4_4']:.4f}", "—", f"{s5p['groups']['reverb']['msd']:.4f}", f"{s6['groups']['reverb']['msd']:.4f}", f"{s7['groups']['reverb']['msd']:.4f}", f"{s7c['groups']['reverb']['msd']:.4f}", f"{s8loc['groups']['reverb']['msd']:.4f}", f"{s8a1['groups']['reverb']['msd']:.4f}"),
+        ("Non-Reverb (174) PQ ↑", f"{nonrev_a0_pq:.4f}", "—", "—", f"{nonrev_v44_pq:.4f}", "—", f"{s5p['groups']['nonreverb']['pq']:.4f}", f"{s6['groups']['nonreverb']['pq']:.4f}", f"{s7['groups']['nonreverb']['pq']:.4f}", f"{s7c['groups']['nonreverb']['pq']:.4f}", f"{s8loc['groups']['nonreverb']['pq']:.4f}", f"{s8a1['groups']['nonreverb']['pq']:.4f}"),
+        ("Attribute Guard Fails / 12 ↓", "0 / 12", "6 / 12", "2 / 12", "2 / 12", "2 / 12* (1 leg.)", "1 / 12", "1 / 12", f"{len(s7['violations'])} / 12", f"{len(s7c['violations'])} / 12", f"{len(s8loc['violations'])} / 12", f"{len(s8a1['violations'])} / 12"),
+        ("  - stereo (n=40) norm_det", "0.000 [ok]", "+0.159 [FAIL]", "+0.177 [FAIL]", "+0.097 [FAIL]", "+0.052* (+0.050 leg.)", f"+{s5p['guards']['stereo']['norm']:.3f} [PASS]", f"+{s6['guards']['stereo']['norm']:.3f} [PASS]", f"+{s7['guards']['stereo']['norm']:.3f} [PASS]", f"+{s7c['guards']['stereo']['norm']:.3f} [PASS]", f"+{s8loc['guards']['stereo']['norm']:.3f} [PASS]", f"+{s8a1['guards']['stereo']['norm']:.3f} [PASS]"),
+        ("  - bright (n=19) norm_det", "0.000 [ok]", "+0.198 [FAIL]", "+0.194 [FAIL]", "+0.108 [FAIL]", "+0.129 [FAIL]", f"+{s5p['guards']['bright']['norm']:.3f} [FAIL]", f"+{s6['guards']['bright']['norm']:.3f} [FAIL]", f"+{s7['guards']['bright']['norm']:.3f} [FAIL]", f"+{s7c['guards']['bright']['norm']:.3f} [PASS]", f"+{s8loc['guards']['bright']['norm']:.3f} [PASS]", f"+{s8a1['guards']['bright']['norm']:.3f} [PASS]"),
     ]
 
-    # Best column index among V4 models (cols 2..9) per row
+    # Best column index among V4 models (cols 2..11) per row
     best_col = {
-        1: 7,  # SSIM 0.8414
-        2: 9,  # KL 0.9045
-        3: 8,  # FAD 0.1042
-        4: 9,  # PQ 7.5525
-        5: 9,  # Reverb PQ 7.4044
-        6: 6,  # Reverb MSD 0.3790
-        7: 9,  # Non-Reverb PQ 7.6427
-        8: 9,  # Guard Fails 0/12
-        9: 7,  # stereo +0.027 [PASS]
-        10: 9, # bright +0.021 [PASS]
+        1: 7,   # SSIM 0.8414
+        2: 10,  # KL 0.9033
+        3: 11,  # FAD 0.1040 (tied with col 10)
+        4: 11,  # PQ 7.5820
+        5: 9,   # Reverb PQ 7.4044
+        6: 6,   # Reverb MSD 0.3790
+        7: 11,  # Non-Reverb PQ 7.6925
+        8: 11,  # Guard Fails 0/12 (tied with cols 9, 10)
+        9: 7,   # stereo +0.027 [PASS]
+        10: 11, # bright +0.011 [PASS]
     }
-    also_best: set[tuple[int, int]] = set()
+    also_best: set[tuple[int, int]] = {(3, 10), (8, 9), (8, 10)}
 
-    col_w = [310, 170, 120, 120, 135, 185, 175, 150, 165, 175]  # sum = 1705
+    col_w = [310, 165, 115, 115, 130, 180, 170, 145, 160, 165, 160, 175]  # sum = 1990
     pad_x, pad_y, title_h, hdr_h, row_h, foot_h = 36, 30, 62, 54, 46, 68
     W = pad_x * 2 + sum(col_w)
     H = pad_y * 2 + title_h + hdr_h + len(rows) * row_h + foot_h
@@ -124,14 +128,14 @@ def main() -> None:
     d.rectangle([pad_x, pad_y + title_h, W - pad_x, y], outline="#94A3B8", width=2)
     d.text(
         (pad_x, y + 20),
-        "Common protocol: matched_dev_recheck / matched_dev_v4_4bs / matched_dev_v4_5p / matched_dev_v4_6 / matched_dev_v4_7 / matched_dev_v4_7c.",
+        "Common protocol: matched_dev_recheck / matched_dev_v4_4bs / matched_dev_v4_5p / matched_dev_v4_6 / matched_dev_v4_7 / matched_dev_v4_7c / matched_dev_v4_8_local / matched_dev_v4_8_a1_deadzone.",
         fill="#475569",
         font=f_note,
         anchor="lm",
     )
     d.text(
         (pad_x, y + 44),
-        "V4-7c reaches 0/12 guard fails (bright=+0.021 PASS, stereo=+0.040 PASS), Reverb PQ=7.4044 (+0.455 vs V4-6), All PQ=7.5525, All KL=0.9045.",
+        "V4-8 A1 Unified reaches 0/12 guard fails (bright=+0.011 PASS, stereo=+0.043 PASS), All PQ=7.5820, Non-Reverb PQ=7.6925, FAD=0.1040, no BlindReverbHead.",
         fill="#065F46",
         font=f_note,
         anchor="lm",
