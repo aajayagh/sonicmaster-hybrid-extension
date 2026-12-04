@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="Đường biên Pareto và tiến hóa V5 trên Dev 280">
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="0" y="0" width="1120" height="580" fill="#ffffff" rx="12"/>
+<text x="560.0" y="36.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#0f172a" text-anchor="middle">HÌNH 11. TIẾN HÓA VÀ ĐƯỜNG BIÊN PARETO TRÊN DEV 280 (N = 280 CLIPS)</text>
+<text x="560.0" y="60.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">Mục tiêu lý tưởng nằm góc TRÊN-PHẢI: Giữ sóng thật tốt (SSIM cao) + Nghe hay như Teacher (PQ cao) + 0 vi phạm Guard</text>
+<rect x="638.9" y="100.0" width="151.1" height="142.8" fill="#dcfce7" opacity="0.45" rx="8"/>
+<text x="714.4" y="111.9" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">Vùng Pareto tối ưu</text>
+<line x1="160.4" y1="465.0" x2="160.4" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="160.4" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.60</text>
+<line x1="286.3" y1="465.0" x2="286.3" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="286.3" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.65</text>
+<line x1="412.2" y1="465.0" x2="412.2" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="412.2" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.70</text>
+<line x1="538.1" y1="465.0" x2="538.1" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="538.1" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.75</text>
+<line x1="664.1" y1="465.0" x2="664.1" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="664.1" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.80</text>
+<line x1="790.0" y1="465.0" x2="790.0" y2="100.0" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="790.0" y="485.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">0.85</text>
+<line x1="110.0" y1="441.2" x2="790.0" y2="441.2" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="100.0" y="445.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="end">7.25</text>
+<line x1="110.0" y1="361.8" x2="790.0" y2="361.8" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="100.0" y="365.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="end">7.35</text>
+<line x1="110.0" y1="282.5" x2="790.0" y2="282.5" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="100.0" y="286.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="end">7.45</text>
+<line x1="110.0" y1="203.2" x2="790.0" y2="203.2" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="100.0" y="207.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="end">7.55</text>
+<line x1="110.0" y1="123.8" x2="790.0" y2="123.8" stroke="#e2e8f0" stroke-width="1.0" stroke-dasharray="3,3"/>
+<text x="100.0" y="127.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="end">7.65</text>
+<line x1="110.0" y1="465.0" x2="802.0" y2="465.0" stroke="#334155" stroke-width="2.0" marker-end="url(#arr-dark)"/>
+<line x1="110.0" y1="465.0" x2="110.0" y2="86.0" stroke="#334155" stroke-width="2.0" marker-end="url(#arr-dark)"/>
+<text x="450.0" y="509.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">All SSIM ↑ (Độ giống cấu trúc sóng &amp; phổ gốc)</text>
+<text x="100.0" y="80.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="end">All PQ ↑</text>
+<line x1="740.6" y1="428.7" x2="726.3" y2="241.2" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#arr-dark)" stroke-dasharray="4,3"/>
+<line x1="726.3" y1="241.2" x2="720.5" y2="237.5" stroke="#94a3b8" stroke-width="2.0" marker-end="url(#arr-dark)" stroke-dasharray="4,3"/>
+<line x1="720.5" y1="237.5" x2="686.5" y2="184.3" stroke="#7c3aed" stroke-width="2.4" marker-end="url(#arr-purple)"/>
+<circle cx="176.5" cy="127.6" r="11" fill="#ea580c" stroke="#ffffff" stroke-width="2"/>
+<text x="190.5" y="119.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ea580c" text-anchor="start">A0 (SonicMaster)</text>
+<text x="190.5" y="134.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="start">FAD 0.1674</text>
+<circle cx="482.0" cy="197.8" r="8" fill="#64748b" stroke="#ffffff" stroke-width="2"/>
+<text x="494.0" y="201.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#64748b" text-anchor="start">v3_blind (Phase 1)</text>
+<text x="494.0" y="216.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="start">FAD 0.1159</text>
+<circle cx="729.6" cy="374.6" r="8" fill="#94a3b8" stroke="#ffffff" stroke-width="2"/>
+<text x="715.6" y="378.6" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#94a3b8" text-anchor="end">v4_4</text>
+<circle cx="740.6" cy="428.7" r="10" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+<text x="726.6" y="424.7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#ef4444" text-anchor="end">V5-Base-CTF (H1 Collapse)</text>
+<text x="726.6" y="439.7" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="end">3 FAIL</text>
+<circle cx="726.3" cy="241.2" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="712.3" y="255.2" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#f59e0b" text-anchor="end">v1 (FAIL stereo)</text>
+<circle cx="720.5" cy="237.5" r="8" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+<text x="706.5" y="231.5" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#f59e0b" text-anchor="end">v2 (FAIL bright)</text>
+<circle cx="719.5" cy="177.8" r="10" fill="#0891b2" stroke="#ffffff" stroke-width="2"/>
+<text x="731.5" y="167.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0891b2" text-anchor="start">V4-8 A1 (Có nhãn Reverb)</text>
+<text x="731.5" y="182.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="start">Mốc có nhãn</text>
+<circle cx="707.9" cy="213.3" r="10" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+<text x="719.9" y="227.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#2563eb" text-anchor="start">V5-BlindRoute Iter1</text>
+<text x="719.9" y="242.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="start">0 FAIL · KL 0.952</text>
+<circle cx="686.5" cy="184.3" r="13" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+<text x="670.5" y="172.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#16a34a" text-anchor="end">V5-BlindRoute-v3 (CHỐT)</text>
+<text x="670.5" y="187.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#334155" text-anchor="end">0 FAIL · FAD 0.1037</text>
+<rect x="815.0" y="100.0" width="275.0" height="365.0" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="952.0" y="128.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">Tóm tắt bước nhảy V5</text>
+<text x="832.0" y="158.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#ea580c" text-anchor="start">So với A0 (Teacher):</text>
+<text x="838.0" y="178.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• SSIM: 0.606 -&gt; 0.809 (+0.203)</text>
+<text x="838.0" y="196.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• KL×1000: 1.106 -&gt; 0.993 (-10%)</text>
+<text x="838.0" y="214.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• FAD: 0.167 -&gt; 0.104 (-38%!)</text>
+<text x="838.0" y="232.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• PQ: 7.645 -&gt; 7.574 (giữ sát!)</text>
+<text x="832.0" y="262.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#dc2626" text-anchor="start">So với V5-Base-CTF:</text>
+<text x="838.0" y="282.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• All PQ: 7.266 -&gt; 7.574 (+0.308)</text>
+<text x="838.0" y="300.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• Rev PQ: 6.759 -&gt; 7.405 (+0.647)</text>
+<text x="838.0" y="318.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• Vi phạm: 3/15 -&gt; 0/15 PASS</text>
+<text x="832.0" y="348.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0891b2" text-anchor="start">So với V4-8 A1 (có nhãn):</text>
+<text x="838.0" y="368.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">• v3 dùng 0 nhãn suy hao,</text>
+<text x="838.0" y="386.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">  nhưng thắng luôn FAD (0.1037)</text>
+<text x="838.0" y="404.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.8" font-weight="normal" fill="#1e293b" text-anchor="start">  và Reverb PQ (7.4051)!</text>
+<text x="560.0" y="548.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#334155" text-anchor="middle">Đường đi từ V5-Base-CTF (đỏ, góc dưới) lên V5-BlindRoute-v3 (xanh lá, góc trên-phải) minh họa trọn vẹn giá trị của H1 + H2 + H3.</text>
+</svg>

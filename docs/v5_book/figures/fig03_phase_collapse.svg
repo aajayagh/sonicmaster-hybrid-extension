@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 560" width="1120" height="560" role="img" aria-label="Hiện tượng Phase-Penalty Collapse (Giả thuyết H1)">
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="0" y="0" width="1120" height="560" fill="#ffffff" rx="12"/>
+<text x="560.0" y="36.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19" font-weight="bold" fill="#0f172a" text-anchor="middle">HÌNH 3. HIỆN TƯỢNG SỤP ĐỔ DO PHẠT PHA (PHASE-PENALTY COLLAPSE — GIẢ THUYẾT H1)</text>
+<text x="560.0" y="60.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">Tại sao mạng V5-Base-CTF ghép thẳng số phức lại đóng chặt cổng và làm hỏng Reverb?</text>
+<rect x="40.0" y="88.0" width="520.0" height="440.0" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="300.0" y="118.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="bold" fill="#b91c1c" text-anchor="middle">A. Cộng số phức ngây thơ (V5-Base-CTF)</text>
+<text x="300.0" y="140.0" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="middle" fill="#7f1d1d" text-anchor="start">Z_hat = (1 - g)·P + g·S   với P và S lệch pha lớn (~140°)</text>
+<line x1="100.0" y1="290.0" x2="410.0" y2="290.0" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+<line x1="240.0" y1="410.0" x2="240.0" y2="170.0" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#arr-dark)"/>
+<circle cx="240" cy="290" r="105" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>
+<line x1="240.0" y1="290.0" x2="338.7" y2="254.1" stroke="#2563eb" stroke-width="3.2" marker-end="url(#arr-blue)"/>
+<text x="346.7" y="258.1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="start">P (pha giữ từ x)</text>
+<line x1="240.0" y1="290.0" x2="141.3" y2="254.1" stroke="#ea580c" stroke-width="3.2" marker-end="url(#arr-orange)"/>
+<text x="131.3" y="242.1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#c2410c" text-anchor="end">S (pha diffusion trôi)</text>
+<line x1="338.7" y1="254.1" x2="141.3" y2="254.1" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4,3"/>
+<line x1="240.0" y1="290.0" x2="240.0" y2="254.1" stroke="#dc2626" stroke-width="3.4" marker-end="url(#arr-red)"/>
+<circle cx="240.0" cy="254.1" r="5" fill="#dc2626"/>
+<text x="252.0" y="244.1" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#b91c1c" text-anchor="start">0.5P + 0.5S bị LÕM BIÊN ĐỘ!</text>
+<rect x="65.0" y="418.0" width="470.0" height="92.0" rx="8" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+<text x="80.0" y="442.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1e293b" text-anchor="start">1. Hai mũi tên ngược hướng cộng vào nhau -&gt; triệt tiêu nhau (hủy pha).</text>
+<text x="80.0" y="464.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#1e293b" text-anchor="start">2. Loss |Z_hat - Z_clean| phạt nặng bất kỳ sai lệch pha nào của S.</text>
+<text x="80.0" y="486.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#b91c1c" text-anchor="start">3. Mạng học cách an toàn nhất: ĐÓNG GATE g về ~0.07 -&gt; BỎ RƠI S!</text>
+<rect x="590.0" y="88.0" width="490.0" height="440.0" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="835.0" y="118.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#0f172a" text-anchor="middle">B. Bằng chứng đo đạc thật trên Reverb (N=106, Dev 280)</text>
+<text x="715.0" y="165.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#334155" text-anchor="middle">Gate mở trộn Teacher S (gm_eff)</text>
+<line x1="630.0" y1="340.0" x2="800.0" y2="340.0" stroke="#64748b" stroke-width="1.5"/>
+<rect x="655" y="324.0" width="48" height="16" fill="#ef4444" rx="4"/>
+<text x="679.0" y="316.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle">0.0697</text>
+<text x="679.0" y="360.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">Base-CTF</text>
+<rect x="728" y="230.0" width="48" height="110" fill="#16a34a" rx="4"/>
+<text x="752.0" y="222.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">0.4704</text>
+<text x="752.0" y="360.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">v3 (6.7×!)</text>
+<text x="955.0" y="165.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#334155" text-anchor="middle">Điểm cảm nhận Reverb PQ (càng cao càng tốt)</text>
+<line x1="865.0" y1="340.0" x2="1050.0" y2="340.0" stroke="#64748b" stroke-width="1.5"/>
+<rect x="895" y="298.0" width="48" height="42" fill="#ef4444" rx="4"/>
+<text x="919.0" y="290.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#b91c1c" text-anchor="middle">6.759</text>
+<text x="919.0" y="360.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">Base-CTF</text>
+<rect x="970" y="223.0" width="48" height="117" fill="#16a34a" rx="4"/>
+<text x="994.0" y="215.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#15803d" text-anchor="middle">7.405</text>
+<text x="994.0" y="360.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">v3 (+0.65)</text>
+<rect x="615.0" y="392.0" width="440.0" height="118.0" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+<text x="632.0" y="418.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="start">Ngoài Reverb, Base-CTF còn vi phạm 3/15 bộ kiểm định:</text>
+<text x="632.0" y="442.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="normal" fill="#b91c1c" text-anchor="start">• Hỏng bright, stereo, volume (All PQ tụt xuống 7.2657)</text>
+<text x="632.0" y="466.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#15803d" text-anchor="start">• Khi có Định tuyến tách + Radar mù + Nới lỏng pha cục bộ:</text>
+<text x="632.0" y="488.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#15803d" text-anchor="start">  V5-BlindRoute-v3 mở mạnh trên Reverb nhưng 0/15 vi phạm!</text>
+</svg>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 620" width="1120" height="620" role="img" aria-label="Bức tranh tổng thể Hybrid-V5">
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="0" y="0" width="1120" height="620" fill="#ffffff" rx="12"/>
+<text x="560.0" y="38.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="21" font-weight="bold" fill="#0f172a" text-anchor="middle">HÌNH 1. BỨC TRANH LỚN: TẠI SAO CẦN HYBRID-V5?</text>
+<text x="560.0" y="62.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">Phối hợp hai chuyên gia bù trừ nhau mà KHÔNG dùng nhãn suy hao và KHÔNG dùng điểm PQ lúc train</text>
+<rect x="40.0" y="88.0" width="320.0" height="150.0" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="200.0" y="114.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Nhóm 1: Suy hao TUYẾN TÍNH (Linear)</text>
+<text x="60.0" y="140.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Lệch EQ: bright, dark, muddy, boom, warm...</text>
+<text x="60.0" y="162.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Âm lượng / Động học nhẹ: volume, compression</text>
+<text x="60.0" y="184.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Độ rộng Stereo: stereo, punch, mic</text>
+<text x="60.0" y="212.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e40af" text-anchor="start">-&gt; Sóng gốc vẫn còn đủ thông tin để chỉnh thẳng!</text>
+<rect x="760.0" y="88.0" width="320.0" height="150.0" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="920.0" y="114.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#c2410c" text-anchor="middle">Nhóm 2: Suy hao PHI TUYẾN (Non-linear)</text>
+<text x="780.0" y="140.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Vang phòng dài (Reverb: small, big, mix, real)</text>
+<text x="780.0" y="162.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Vỡ đỉnh nặng / mất chóp sóng (Severe Clipping)</text>
+<text x="780.0" y="184.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">• Mất chi tiết phổ cục bộ không thể đảo ngược</text>
+<text x="780.0" y="212.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#9a3412" text-anchor="start">-&gt; Cần AI tạo sinh đoán lại âm thanh bị mất!</text>
+<rect x="410.0" y="110.0" width="300.0" height="108.0" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="560.0" y="138.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="middle">Bản nhạc suy hao đầu vào x(t)</text>
+<polyline points="435.0,175.0 439.2,177.5 443.4,179.6 447.6,181.0 451.8,181.2 456.0,180.1 460.2,177.9 464.4,174.9 468.6,171.8 472.8,169.0 477.0,167.3 481.2,167.1 485.4,168.5 489.6,171.3 493.8,175.2 498.0,179.2 502.2,182.7 506.4,184.8 510.6,185.1 514.8,183.3 519.0,179.6 523.2,174.7 527.4,169.5 531.6,165.0 535.8,162.3 540.0,162.0 544.2,164.4 548.4,169.2 552.6,175.5 556.8,182.2 561.0,187.9 565.2,190.2 569.4,189.4 573.6,185.9 577.8,180.5 582.0,174.4 586.2,168.9 590.4,164.9 594.6,163.2 598.8,163.8 603.0,166.6 607.2,170.8 611.4,175.5 615.6,179.8 619.8,182.9 624.0,184.2 628.2,183.7 632.4,181.5 636.6,178.2 640.8,174.5 645.0,171.2 649.2,168.8 653.4,167.8 657.6,168.3 661.8,170.0 666.0,172.6 670.2,175.4 674.4,178.0 678.6,179.8 682.8,180.6" fill="none" stroke="#475569" stroke-width="2.2"/>
+<text x="560.0" y="206.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#64748b" text-anchor="middle">Stereo 44.1 kHz (2 kênh L/R)</text>
+<line x1="490.0" y1="218.0" x2="280.0" y2="290.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<line x1="630.0" y1="218.0" x2="840.0" y2="290.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+<rect x="50.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="265.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d" text-anchor="middle">Chuyên gia 1: Nhánh P (Discriminative Filter)</text>
+<text x="265.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">&quot;Thợ sửa đồng hồ tỉ mỉ&quot;</text>
+<text x="70.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Giữ nguyên pha &amp; khung sóng (SSIM ~ 0.82–0.83)</text>
+<text x="70.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Chỉnh EQ, stereo, volume siêu chuẩn (không tạo artifact)</text>
+<text x="70.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Bó tay trước đuôi vang reverb dài &amp; đỉnh vỡ nặng</text>
+<text x="70.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đầu ra F_w &amp; r_ms, chỉ 1.95M tham số nhẹ nhàng)</text>
+<rect x="640.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="855.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#c2410c" text-anchor="middle">Chuyên gia 2: Nhánh S (Teacher SonicMaster A0)</text>
+<text x="855.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">&quot;Họa sĩ vẽ lại âm thanh bằng Diffusion&quot;</text>
+<text x="660.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Khử vang tốt, tái tạo nội dung mới (All PQ = 7.645)</text>
+<text x="660.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Đi qua VAE + Diffusion nên bị TRÔI PHA (SSIM = 0.606)</text>
+<text x="660.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Có thể làm sai màu sáng (bright) hoặc hẹp stereo nếu dùng bừa</text>
+<text x="660.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đóng băng 100%, không bao giờ fine-tune lại A0)</text>
+<line x1="265.0" y1="456.0" x2="420.0" y2="502.0" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-green)"/>
+<line x1="855.0" y1="456.0" x2="700.0" y2="502.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange)"/>
+<rect x="140.0" y="504.0" width="840.0" height="96.0" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="560.0" y="532.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="bold" fill="#6d28d9" text-anchor="middle">HYBRID-V5 (V5-BlindRoute-v3): Người Điều Phối Thông Minh &amp; Mù Nhãn</text>
+<text x="560.0" y="557.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="middle">1) Radar mù u(t,f) tự phát hiện vùng nào P thua S   |   2) Chỉ gọi S ở nơi thực sự cần, giữ nguyên P ở chỗ còn sạch</text>
+<text x="560.0" y="581.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#5b21b6" text-anchor="middle">Thành tích Dev 280:  0 nhãn suy hao · 0 PQ khi train · SSIM 0.8089 · PQ 7.5737 · FAD 0.1037 · 15/15 Guard PASS</text>
+</svg>

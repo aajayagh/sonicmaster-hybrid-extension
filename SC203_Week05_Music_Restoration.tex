@@ -1,0 +1,220 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage{hyperref}
+\usepackage{setspace}
+\setstretch{1.15}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0.3em}
+
+\begin{document}
+\title{\textbf{Music Restoration}\\[0.35em]
+\large Degradation-Label-Free and Perceptual-Metric-Free Hybrid Restoration via Local Counterfactual Utility\\[0.5em]
+\normalsize SC203 -- Weekly Project Report, Week 05}
+\author{\small Ngô Thảo Anh \quad $\cdot$ \quad Nguyễn Thái Bảo \quad $\cdot$ \quad Lê Quang Nhật}
+\date{December 01 -- December 04, 2026}
+\maketitle
+
+\begin{abstract}
+\noindent Restoring degraded music recordings requires fixing two very different kinds of damage: linear tonal or stereo imbalances, and non-linear information loss such as heavy room reverberation or severe signal clipping. Neither a lightweight spectral filter nor a large generative diffusion model excels at both. In this report, we present a two-stage hybrid music restoration framework that combines a lightweight predictive spectral filter with the pretrained \textit{SonicMaster} generative model, trained \textbf{without degradation-type labels} and \textbf{without perceptual quality-assessment losses}. Inspired by the recent hybrid speech enhancement architecture from Tongyi AI Lab at ICASSP 2026, we first test a direct complex time-frequency fusion baseline and observe severe gate collapse on reverberant music when perceptual quality supervision is removed. To solve this, our proposed \textbf{Hybrid-V5} introduces: (1) a standalone utility radar that predicts whether the generative teacher actually improves over the input at each local time-frequency region, achieving $0.9788$ reverberation AUROC and $0.0\%$ false positives on linear degradations; and (2) a three-way decoupled routing mechanism that blends loudness, unit phase, and fine residual separately under a utility-weighted complex loss. On a $280$-clip held-out development set, Hybrid-V5 improves reverberation perceptual quality by $+0.6465$ over the direct fusion baseline, cuts Fréchet Audio Distance by $31\%$ ($0.1502 \to 0.1037$), passes all $15/15$ attribute safety checks, and matches a label-supervised reference model without using any degradation labels.
+\end{abstract}
+
+\section{Background and Hypotheses}
+Modern music restoration aims to recover clean, studio-quality $44.1\text{ kHz}$ stereo audio from recordings damaged by equalization errors, volume shifts, stereo narrowing, room reverberation, or peak clipping. In practice, two families of models offer complementary strengths:
+
+\begin{itemize}
+    \item \textbf{Predictive Spectral Filtering Branch:} A lightweight neural filter operating directly on the linear time-frequency representation of the audio. Because it modifies existing frequency bins without passing through a lossy bottleneck, it preserves the original waveform timing and phase almost intact and corrects linear flaws such as brightness, muddiness, volume, and stereo width cleanly. However, when acoustic information is smeared or destroyed by long reverberation or severe clipping, a conservative filter cannot synthesize missing details.
+    \item \textbf{Generative Restoration Model (\textit{SonicMaster}):} A large pretrained flow-matching model operating inside a compressed latent audio space. It excels at removing heavy reverberation and reconstructing natural-sounding musical textures. However, because the audio passes through a lossy compression autoencoder and generative sampling, the output suffers from structural waveform drift and micro-phase shifts relative to the original recording, and it can unnecessarily alter clean or mildly degraded passages.
+\end{itemize}
+
+\noindent Combining both models is attractive, yet doing so fairly and reliably under strict scientific constraints raises three hypotheses tested in this work:
+
+\begin{enumerate}
+    \item \textbf{Hypothesis 1 (Failure of Direct Complex Fusion without Quality Supervision):} When a predictive branch and a generative model are blended directly in the complex time-frequency domain without using an external perceptual quality model in the training loss, phase disagreement between the two sources causes destructive cancellation and heavy reconstruction penalties, forcing the network to shut off the generative branch on reverberant audio.
+    \item \textbf{Hypothesis 2 (Label-Free Counterfactual Utility Estimation):} Even without degradation tags or perceptual quality scores, a compact standalone predictor can learn where the generative model truly outperforms the input by measuring relative improvements in two-scale envelope modulation against clean training targets.
+    \item \textbf{Hypothesis 3 (Utility-Guided Decoupled Routing and Local Loss Relaxation):} Using the predicted utility map—calibrated via unlabeled score quantiles—to control amplitude, unit phase, and fine residual through separate paths while locally relaxing complex reconstruction penalties enables strong generative restoration on reverberation and clipping while preserving full fidelity on linear degradations.
+\end{enumerate}
+
+\section{Related Work: Lessons from Tongyi (ICASSP 2026)}
+The closest published system to our goal is the hybrid discriminative--generative speech enhancement framework by Tongyi AI Lab presented at the ICASSP 2026 URGENT Challenge \cite{tongyi2026}. Their system runs a discriminative network and a generative network in parallel, then trains a lightweight fusion mask $M_{\mathrm{fuse}}$ to blend both outputs in the time-frequency domain:
+\begin{equation}
+    \hat{Y} = M_{\mathrm{fuse}} \odot Y_{\mathrm{disc}} + (1 - M_{\mathrm{fuse}}) \odot Y_{\mathrm{gen}}, \qquad L_{\mathrm{fusion}} = L_{\mathrm{MRSTFT}} + 0.5\,L_{\mathrm{L1}} + L_{\mathrm{SQA}}.
+\end{equation}
+Here, $L_{\mathrm{MRSTFT}}$ and $L_{\mathrm{L1}}$ measure spectral and waveform reconstruction error, while $L_{\mathrm{SQA}}$ supervises the fusion mask using five pretrained speech quality assessment models.
+
+\noindent\textbf{What We Learned and How We Adapted It:}
+\begin{itemize}
+    \item \textbf{Core Architectural Insight:} We adopted Tongyi's principle of using a compact fusion network that observes both the degraded input and the generative output to decide locally which source should dominate at each time and frequency.
+    \item \textbf{Avoiding Metric Gaming:} Unlike Tongyi's speech setup, our music benchmark uses the \textit{Audiobox} perceptual quality score directly at test time. Optimizing a test metric inside the training loss risks metric gaming, where scores rise artificially without genuine restoration gains \cite{pesqetarian2024}. We therefore strictly exclude all perceptual quality models from training.
+    \item \textbf{Solving Phase Mismatch Without Quality Models:} When we removed quality-model supervision from a Tongyi-style direct complex fusion baseline, the fusion gate collapsed on reverberant music due to phase mismatch. Hybrid-V5 replaces direct complex blending and quality-model losses with a counterfactual modulation radar and decoupled amplitude--phase routing.
+\end{itemize}
+
+\section{Proposed Architecture}
+Our system, \textbf{Hybrid-V5}, contains $2.05$ million parameters in total ($1.95$ million trainable parameters in the predictive restoration backbone and $92.5$ thousand frozen parameters in the Stage-1 utility radar). Both the degraded input and the frozen \textit{SonicMaster} output are converted into stereo Mid/Side signals at $44.1\text{ kHz}$ and transformed into a time-frequency representation with $1{,}025$ frequency bins. Figure~\ref{fig:v5arch} illustrates the full two-stage pipeline.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\linewidth]{docs/sc203_week05_figures/fig1_v5_arch_paper.png}
+    \caption{Overview of the proposed two-stage Hybrid-V5 architecture. Stage 1 predicts a local counterfactual utility map without labels or quality scores; Stage 2 uses this map to guide three-way decoupled fusion.}
+    \label{fig:v5arch}
+\end{figure}
+
+\subsection*{Stage 1: Standalone Counterfactual Utility Radar}
+Rather than training a classifier to detect specific damage types, Stage 1 directly estimates \textit{restoration utility}: at each $0.5$-second window and four broad frequency regions ($0$--$1\text{ kHz}$, $1$--$4\text{ kHz}$, $4$--$12\text{ kHz}$, and $12$--$22\text{ kHz}$), it asks whether the generative model recovers the temporal loudness envelope better than keeping the input.
+
+During Stage-1 training, we compute two-scale envelope modulation distances to the clean reference: a fast modulation band ($10$--$80\text{ Hz}$ over $0.5\text{ s}$) sensitive to transients and clipping, and a slow modulation band ($0.5$--$10\text{ Hz}$ over $2.0\text{ s}$) sensitive to lingering reverberation tails, both respecting Nyquist sampling limits. Let $d_P$ and $d_S$ denote these modulation distances for the input and the generative output, respectively. The counterfactual target utility $u^* \in (0, 1)$ is defined as:
+\begin{equation}
+    s_{\mathrm{rel}} = \frac{d_P - d_S}{d_P + d_S + 10^{-8}}, \qquad u^* = \sigma\!\left(\frac{s_{\mathrm{rel}}}{0.08}\right),
+\end{equation}
+where values near $1$ indicate that the generative model clearly improves temporal structure, and values near $0$ indicate that the input should be preserved.
+
+At runtime, clean references are unavailable, so the utility network receives $28$ blind acoustic cues computed solely from the input and generative audio (including two-scale modulation differences, crest factor differences, flat-peak clipping indicators, phase decorrelation, spectral flatness, spectral flux, stereo width changes, and band energy statistics). To prevent information leakage or shortcut learning, this radar has zero access to the hidden states of the Stage-2 backbone. It projects the $28$ cues to $64$ channels, applies two dilated temporal convolutions covering $\pm 1.5\text{ s}$ of context, mixes information across the four frequency bands, and outputs a smooth utility map. After Stage-1 training, its weights are permanently frozen.
+
+\subsection*{Stage 2: Predictive Backbone, Deadzone Calibration, and Decoupled Routing}
+In Stage 2, the predictive branch groups the $1{,}025$ frequency bins into $24$ auditory bands, passes them through four dual-axis blocks (combining cross-band self-attention across frequencies and bidirectional recurrent layers across time), and decodes a multi-frame spectral filter output $F_w$, a small base gate, and a fine complex residual.
+
+Meanwhile, the frozen Stage-1 utility map is smoothly upsampled to the full time-frequency grid and passed through a \textit{deadzone filter}:
+\begin{equation}
+    u_{\mathrm{eff}}(t, f) = \operatorname{clip}\!\left(\frac{u_{\mathrm{loc}}(t, f) - 0.25}{0.57 - 0.25},\; 0.0,\; 1.0\right).
+\end{equation}
+The lower and upper thresholds ($0.25$ and $0.57$) correspond to the $50\text{th}$ and $85\text{th}$ percentiles of raw radar scores measured on unlabeled validation audio. Values below $0.25$ are zeroed out to completely shield clean and linearly degraded passages from generative phase drift.
+
+To eliminate destructive cancellation when blending the predictive output and the generative output, fusion is split into three separate paths controlled by $u_{\mathrm{eff}}(t, f)$:
+\begin{enumerate}
+    \item \textbf{Amplitude Mixing:} Because spectral magnitudes are strictly non-negative, blending them never cancels energy. The mixing ratio rises from a small learned base gate up to a learned per-band ceiling $\gamma(f) \in (0, 0.90)$ across the $24$ auditory bands, allowing the model to curb high-frequency harshness from the generative teacher.
+    \item \textbf{Unit-Phase Rotation:} Normalized phase direction vectors from both branches are blended according to $u_{\mathrm{eff}}$ and re-normalized back onto the unit circle, rotating the phase smoothly without shrinking signal loudness.
+    \item \textbf{Residual Suppression:} The predictive branch's additive fine residual is multiplied by $(1 - u_{\mathrm{eff}})$ so that it refines clean regions at full strength but turns off cleanly wherever the generative teacher takes over.
+\end{enumerate}
+
+\subsection*{Training Objectives without Labels or Quality Scores}
+The Stage-2 network is trained for $20$ epochs using phase-insensitive spectral losses (multi-resolution spectral convergence, Mel-frequency distribution distance, envelope modulation loss, symmetric $6$-band energy balance, and stereo width matching) together with a \textbf{utility-weighted complex loss}:
+\begin{equation}
+    \mathcal{L}_{\mathrm{comp}}^{\mathrm{local}} = \operatorname{mean}\!\Big(\operatorname{clip}\big(1.0 - 0.8\,u_{\mathrm{eff}}(t,f),\,0,\,1\big)\cdot\big|\mathcal{C}(\hat{Z}) - \mathcal{C}(Z_{\mathrm{clean}})\big|\Big).
+\end{equation}
+In clean regions ($u_{\mathrm{eff}} = 0$), full complex reconstruction is enforced to preserve exact waveform timing; in reverberant or clipped regions ($u_{\mathrm{eff}} = 1$), the complex penalty is relaxed by $80\%$ so the generative branch is free to reconstruct missing content without being penalized for phase shifts. Crucially, $u_{\mathrm{eff}}$ is detached from gradient computation so the network cannot game the loss by inflating utility weights.
+
+\section{Experimental Results}
+
+\subsection*{Stage 1: Counterfactual Utility Radar Performance}
+We trained Stage 1 on $400$ source songs ($2{,}800$ clips) and evaluated it on $80$ held-out validation songs ($560$ clips). To test whether local time-frequency prediction is necessary, we compared our \textbf{Local Utility Radar} against a simpler \textbf{Global Scalar Baseline} that predicts a single score for the entire clip.
+
+\begin{table}[htbp]
+\centering
+\caption{Stage-1 counterfactual utility prediction results on the $560$-clip validation set.}
+\label{tab:stage1}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+\textbf{Radar Model} & \textbf{Params} & \textbf{BCE Error$\downarrow$} & \textbf{MAE$\downarrow$} & \textbf{Correlation$\uparrow$} & \textbf{Reverb AUROC$\uparrow$} & \textbf{Missing AUROC$\uparrow$} & \textbf{Clip AUROC$\uparrow$} & \textbf{False Alarms$\downarrow$} \\
+\midrule
+Global Scalar Baseline & $3{,}825$ & $0.4964$ & $0.2251$ & $0.6153$ & $0.9463$ & $0.9019$ & $0.9335$ & $1.01\% / 1.37\%$ \\
+\textbf{Local Utility Radar} & \textbf{92{,}473} & \textbf{0.4261} & \textbf{0.1732} & \textbf{0.7808} & \textbf{0.9788} & \textbf{0.9274} & \textbf{0.9368} & \textbf{0.0\% / 0.0\%} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent\textbf{Understanding the numbers in Table~\ref{tab:stage1}:}
+\begin{itemize}
+    \item \textbf{BCE Error and MAE (lower is better):} Measure how closely the predicted utility matches the true modulation-based target. Predicting locally across time and frequency cuts absolute error from $0.2251$ down to $0.1732$.
+    \item \textbf{Rank Correlation (higher is better, max $1.0$):} Measures whether the radar ranks regions that benefit from the generative model higher than regions that do not. A Spearman correlation of $0.7808$ confirms strong agreement with true restoration benefit.
+    \item \textbf{Detection AUROC (higher is better, max $1.0$):} Even though the radar never saw any degradation labels during training, it separates reverberant regions from clean ones with $0.9788$ AUROC and also detects missing content ($0.9274$) and severe clipping ($0.9368$).
+    \item \textbf{False Alarms on Linear/Compressed Audio (lower is better):} The percentage of purely linear or compressed passages mistakenly routed to the generative teacher. The Local Utility Radar achieves \textbf{$0.0\%$ false positives}, ensuring linear music remains untouched by generative drift.
+\end{itemize}
+
+\subsection*{Stage 2: Overall Comparison on the Held-Out Development Set}
+We evaluated all models on $280$ held-out $30$-second clips from $40$ unseen songs ($160$ single-degradation clips and $120$ multi-degradation clips). To help readers unfamiliar with audio metrics interpret Table~\ref{tab:dev280_all}, we report five complementary dimensions:
+\begin{itemize}
+    \item \textbf{SSIM (higher is better, max $1.0$):} Structural similarity of the Mel spectrogram relative to the clean ground truth; measures how faithfully original musical timing and texture are preserved.
+    \item \textbf{Mel-KL $\times 1000$ (lower is better):} Tonal and spectral balance error relative to the clean song.
+    \item \textbf{Perceptual Quality -- PQ (higher is better):} Overall listening naturalness predicted by the \textit{Audiobox Aesthetics} evaluator.
+    \item \textbf{FAD (lower is better):} Fréchet Audio Distance computed on pooled CLAP embeddings across the entire test set; measures how close the restored audio distribution is to studio-clean music.
+    \item \textbf{Safety Checks (out of $15$ attributes):} Automated guardrails verifying that no individual audio attribute—such as excessive brightness, stereo narrowing, or volume error—is degraded beyond strict tolerances.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Overall restoration comparison on the $280$-clip held-out development set.}
+\label{tab:dev280_all}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrrrl}
+\toprule
+\textbf{System} & \textbf{Supervision} & \textbf{SSIM$\uparrow$} & \textbf{Mel-KL$\downarrow$} & \textbf{All PQ$\uparrow$} & \textbf{FAD$\downarrow$} & \textbf{Single PQ$\uparrow$} & \textbf{Multi PQ$\uparrow$} & \textbf{Safety Failures} \\
+\midrule
+\textit{SonicMaster} (Teacher) & Generative & $0.6064$ & $1.1064$ & \textbf{7.6452} & $0.1674$ & $7.6906$ & \textbf{7.5847} & --- \\
+Labeled Reference & Reverb labels & $0.8220$ & \textbf{0.9041} & $7.5820$ & $0.1040$ & \textbf{7.6969} & $7.4288$ & $0/15$ \\
+\midrule
+Baseline Complex Fusion & 0 labels, 0 PQ & \textbf{0.8304} & $1.0802$ & $7.2657$ & $0.1502$ & $7.5144$ & $6.9340$ & $3/15$ (Bright, Stereo, Vol) \\
+Proposed Hybrid (v1) & 0 labels, 0 PQ & $0.8247$ & $0.9666$ & $7.5020$ & $0.1118$ & $7.6329$ & $7.3274$ & $1/15$ (Stereo) \\
+Proposed Hybrid (v2) & 0 labels, 0 PQ & $0.8224$ & $0.9856$ & $7.5067$ & $0.1088$ & $7.6347$ & $7.3360$ & $1/15$ (Bright) \\
+\textbf{Proposed Hybrid (v3)} & \textbf{0 labels, 0 PQ} & $0.8089$ & $0.9932$ & \textbf{7.5737} & \textbf{0.1037} & \textbf{7.6695} & \textbf{7.4460} & \textbf{0/15 (All Pass)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.98\linewidth]{docs/sc203_week05_figures/fig2_dev280_results.png}
+    \caption{(A) Trade-off between structural similarity and perceptual quality across systems on the $280$-clip development set; (B) Learned teacher amplitude ceiling across the $24$ auditory bands, showing automatic suppression in the highest two bands to prevent brightness artifacts.}
+    \label{fig:dev280}
+\end{figure}
+
+\subsection*{Breakdown by Degradation Type: Reverberation, Non-Reverberation, and Clipping}
+Table~\ref{tab:dev280_sub} separates performance across reverberant clips ($N=106$), non-reverberant clips ($N=174$), and clipped clips ($N=48$). Reverberation Modulation Spectral Distance (Rev MSD$\downarrow$) measures remaining room-echo smearing.
+
+\begin{table}[htbp]
+\centering
+\caption{Detailed breakdown across Reverberation ($N=106$), Non-Reverberation ($N=174$), and Clipping ($N=48$).}
+\label{tab:dev280_sub}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+\textbf{System} & \textbf{Rev SSIM} & \textbf{Rev KL} & \textbf{Rev PQ} & \textbf{Rev FAD} & \textbf{Rev MSD} & \textbf{NR SSIM} & \textbf{NR KL} & \textbf{NR PQ} & \textbf{Clip KL} & \textbf{Clip PQ} & \textbf{Clip FAD} \\
+\midrule
+\textit{SonicMaster} & $0.5678$ & $1.4762$ & \textbf{7.5946} & \textbf{0.2029} & --- & --- & --- & --- & $0.8700$ & \textbf{7.5831} & $0.2017$ \\
+Labeled Reference & $0.6567$ & \textbf{1.3431} & $7.4006$ & $0.2548$ & $0.3805$ & \textbf{0.9227} & \textbf{0.6367} & \textbf{7.6925} & \textbf{0.7911} & $7.4941$ & \textbf{0.1187} \\
+\midrule
+Baseline Complex Fusion & \textbf{0.6845} & $1.5767$ & $6.7586$ & $0.3481$ & $0.4004$ & $0.9192$ & $0.7778$ & $7.5746$ & $0.9850$ & $7.0941$ & $0.1577$ \\
+Proposed Hybrid (v1) & $0.6750$ & $1.4252$ & $7.2528$ & $0.2649$ & $0.3831$ & $0.9159$ & $0.6872$ & $7.6537$ & $0.8456$ & $7.3716$ & $0.1249$ \\
+Proposed Hybrid (v2) & $0.6689$ & $1.4142$ & $7.2746$ & $0.2550$ & $0.3848$ & $0.9159$ & $0.7246$ & $7.6481$ & $0.8508$ & $7.3717$ & $0.1221$ \\
+\textbf{Proposed Hybrid (v3)} & $0.6514$ & $1.4075$ & \textbf{7.4051} & \textbf{0.2355} & \textbf{0.3791} & $0.9048$ & $0.7408$ & $7.6764$ & $0.8037$ & $7.4856$ & $0.1225$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\noindent\textbf{Key Observations:}
+\begin{itemize}
+    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and eliminates all three attribute safety failures.
+    \item \textbf{Complementary Balance with \textit{SonicMaster}:} Compared to running \textit{SonicMaster} alone, Hybrid (v3) increases structural similarity SSIM by \textbf{$+0.2025$} ($0.6064 \to 0.8089$), reduces overall FAD by $38\%$ ($0.1674 \to 0.1037$), and improves tonal balance KL by $10\%$, while staying closely competitive on perceptual quality ($\Delta\text{PQ} = -0.0715$).
+    \item \textbf{Matching Label-Supervised Routing:} Without ever accessing reverberation labels during training or testing, Hybrid (v3) achieves comparable performance to the Labeled Reference across overall FAD ($0.1037$ vs.\ $0.1040$), reverberation PQ ($7.4051$ vs.\ $7.4006$), and reverberation MSD ($0.3791$ vs.\ $0.3805$).
+\end{itemize}
+
+\section{Conclusion and Future Work}
+\subsection*{Summary of Hypothesis Verification}
+\begin{itemize}
+    \item \textbf{Hypothesis 1 Confirmed:} Removing perceptual quality supervision from direct complex fusion causes severe gate collapse on reverberation (\textit{Rev PQ} drops to $6.7586$) and fails three attribute safety checks.
+    \item \textbf{Hypothesis 2 Confirmed:} A compact, label-free radar trained on two-scale modulation counterfactuals accurately predicts local restoration utility ($0.7808$ correlation, $0.9788$ reverberation AUROC, and $0.0\%$ false alarms on linear degradations).
+    \item \textbf{Hypothesis 3 Confirmed:} Combining the calibrated deadzone filter, three-way decoupled amplitude--phase--residual routing, and utility-weighted complex loss restores strong dereverberation while achieving $15/15$ attribute safety compliance. As shown in Figure~\ref{fig:dev280}B, the learned per-band ceiling automatically lowers mixing in the top two bands ($0.19$--$0.20$) to suppress high-frequency harshness.
+\end{itemize}
+
+\subsection*{Honest Limitations and Next Steps}
+All current Hybrid-V5 results are measured on the $280$-clip development set, and average perceptual quality remains $0.0715$ below \textit{SonicMaster} alone despite large gains in structural fidelity and distribution distance. Our immediate roadmap consists of four steps:
+\begin{enumerate}
+    \item \textbf{Locked Confirmation Test:} Evaluate the frozen Hybrid (v3) model once on the untouched $1{,}960$-clip held-out confirmation split with song-clustered $95\%$ confidence intervals.
+    \item \textbf{Controlled Component Ablations:} Run single-factor ablations on the development set to isolate the individual contributions of the utility radar, phase routing, utility-weighted complex loss, deadzone calibration, and a label-trained binary classifier of identical capacity.
+    \item \textbf{Clean Retraining on Independent Validation Data:} Retrain both Stage 1 and Stage 2 from scratch on an independent $500$-song validation split and evaluate on the full $7{,}000$-clip official test set.
+    \item \textbf{Double-Blind Listening Study:} Conduct human listening evaluations across $35$--$40$ stratified clips to validate perceptual improvements beyond automated metrics.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+    \bibitem{sonicmaster2026} J. Melechovsky et al., ``SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering,'' \textit{ICML 2026}, \url{https://arxiv.org/abs/2508.03448}.
+    \bibitem{tongyi2026} Y. Liu et al. (Tongyi AI Lab), ``A Hybrid Discriminative and Generative System for Universal Speech Enhancement,'' \textit{ICASSP 2026 URGENT Challenge}, \url{https://arxiv.org/abs/2601.19113}.
+    \bibitem{mpsenet2025} Y.-X. Lu et al., ``MP-SENet: A Speech Enhancement Model with Parallel Denoising of Magnitude and Phase Spectra,'' \textit{Neural Networks}, 2025, \url{https://arxiv.org/abs/2308.08926}.
+    \bibitem{magphase2022} Z.-Q. Wang et al., ``Analysis of Trade-offs between Magnitude and Phase Estimation in Loss Functions for Speech Denoising and Dereverberation,'' \textit{Speech Communication}, 2022.
+    \bibitem{modspec2015} T. H. Falk et al., ``Comparing the Information Conveyed by Envelope Modulation for Speech Intelligibility, Speech Quality, and Music Quality,'' \textit{Frontiers in Psychology}, 2015.
+    \bibitem{pesqetarian2024} D. de Oliveira et al., ``The PESQetarian: On the Relevance of Goodhart's Law for Speech Enhancement,'' \textit{Interspeech 2024}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1140 670" width="1140" height="670" role="img" aria-label="Kiến trúc đầy đủ V5BlindRouteNet (2.05M tham số)">
+<defs>
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
+  <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/></filter>
+</defs>
+<rect x="0" y="0" width="1140" height="670" fill="#ffffff" rx="12"/>
+<text x="570.0" y="36.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="19.5" font-weight="bold" fill="#0f172a" text-anchor="middle">HÌNH 5. SƠ ĐỒ KIẾN TRÚC TOÀN BỘ V5-BLINDROUTE-V3 (2.045.567 THAM SỐ)</text>
+<text x="570.0" y="60.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#475569" text-anchor="middle">Hai luồng song song: Nhánh P phục hồi phổ phức (Trainable 1.95M) + Radar Mù Stage 1 (Frozen 92.5K)</text>
+<rect x="30.0" y="270.0" width="165.0" height="130.0" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="112.0" y="298.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Đầu vào &amp; Chuẩn hóa</text>
+<text x="112.0" y="322.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">align_teacher(x, s)</text>
+<text x="112.0" y="342.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">compute_track_norm</text>
+<text x="112.0" y="366.0" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle">-&gt; (x_in, s_in, raw_stats)</text>
+<text x="112.0" y="386.0" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">STFT M/S: Z_x, Z_s</text>
+<line x1="195.0" y1="305.0" x2="245.0" y2="200.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<line x1="195.0" y1="365.0" x2="245.0" y2="505.0" stroke="#0891b2" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+<rect x="232.0" y="84.0" width="650.0" height="250.0" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="248.0" y="108.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1d4ed8" text-anchor="start">LUỒNG TRÊN: Nhánh Discriminative P (1.953.094 tham số được huấn luyện)</text>
+<rect x="250.0" y="124.0" width="175.0" height="190.0" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="337.0" y="150.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Psychoacoustic</text>
+<text x="337.0" y="168.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Band Encoder</text>
+<text x="337.0" y="190.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">553.824 params</text>
+<text x="262.0" y="218.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Nén Zc_x, Zc_s</text>
+<text x="262.0" y="238.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Chia 24 dải tai nghe</text>
+<text x="262.0" y="258.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Nhúng raw_stats</text>
+<text x="337.0" y="294.0" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="bold" fill="#2563eb" text-anchor="middle">h: (B, T, 24, 64)</text>
+<line x1="425.0" y1="219.0" x2="453.0" y2="219.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<rect x="456.0" y="124.0" width="190.0" height="190.0" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="551.0" y="150.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">4 × DualAxisBlock</text>
+<text x="551.0" y="172.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">433.152 params</text>
+<text x="468.0" y="202.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">1. Attention ngang dải</text>
+<text x="476.0" y="220.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start">(24 dải nhìn nhau)</text>
+<text x="468.0" y="244.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">2. BiGRU dọc thời gian</text>
+<text x="476.0" y="262.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#64748b" text-anchor="start">(nhớ quá khứ &amp; tương lai)</text>
+<text x="468.0" y="286.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">3. Dense FFN + Residual</text>
+<line x1="646.0" y1="219.0" x2="674.0" y2="219.0" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<rect x="677.0" y="124.0" width="190.0" height="190.0" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="772.0" y="150.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">MF7 BlindRoute Decoder</text>
+<text x="772.0" y="172.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569" text-anchor="middle">966.094 params</text>
+<text x="688.0" y="200.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Lọc M/S 2×2 phức dW0</text>
+<text x="688.0" y="220.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• 6 tap thời gian {-5..+1}</text>
+<text x="688.0" y="240.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#15803d" text-anchor="start">  -&gt; tạo F_w (P đã lọc)</text>
+<text x="688.0" y="264.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Gate nền g_ms (bias -3.5)</text>
+<text x="688.0" y="284.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="start">• Residual phức r_ms</text>
+<text x="688.0" y="304.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#7c3aed" text-anchor="start">• gamma_band (24 dải)</text>
+<rect x="232.0" y="415.0" width="650.0" height="170.0" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.6" stroke-dasharray="6,4"/>
+<text x="248.0" y="439.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0e7490" text-anchor="start">LUỒNG DƯỚI: Radar Mù Đóng Băng (Frozen Stage-1: 92.473 params, requires_grad=False)</text>
+<rect x="250.0" y="456.0" width="205.0" height="110.0" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="352.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0e7490" text-anchor="middle">28 Blind Features</text>
+<text x="352.0" y="504.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">(B, W, 4, 28)</text>
+<text x="352.0" y="528.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">Từ (x_in, s_in, z_x, z_s)</text>
+<text x="352.0" y="548.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">ZERO backbone state h</text>
+<line x1="455.0" y1="511.0" x2="485.0" y2="511.0" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<rect x="488.0" y="456.0" width="185.0" height="110.0" rx="10" fill="#ffffff" stroke="#0891b2" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="580.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0e7490" text-anchor="middle">StandaloneBlindUtilityNet</text>
+<text x="580.0" y="504.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="normal" fill="#334155" text-anchor="middle">u_wb -&gt; upsample -&gt; u_loc</text>
+<text x="580.0" y="526.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">Lưới STFT: (B, 1, 1025, T)</text>
+<text x="580.0" y="548.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">Đóng băng trong suốt Stage 2</text>
+<line x1="673.0" y1="511.0" x2="703.0" y2="511.0" stroke="#0891b2" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+<rect x="706.0" y="456.0" width="160.0" height="110.0" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.6" filter="url(#shadow)"/>
+<text x="786.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#b45309" text-anchor="middle">Vùng Chết Deadzone</text>
+<text x="786.0" y="504.0" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="bold" fill="#92400e" text-anchor="middle">[0.25, 0.57] (v3)</text>
+<text x="786.0" y="526.0" font-family="Consolas, Courier New, monospace" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">clip((u_loc-0.25)/0.32)</text>
+<text x="786.0" y="548.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#b45309" text-anchor="middle">-&gt; u_eff ∈ [0, 1]</text>
+<line x1="867.0" y1="219.0" x2="920.0" y2="310.0" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arr-blue)"/>
+<line x1="866.0" y1="511.0" x2="920.0" y2="385.0" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arr-orange)"/>
+<rect x="918.0" y="210.0" width="195.0" height="260.0" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#shadow)"/>
+<text x="1015.0" y="240.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#6d28d9" text-anchor="middle">ĐỊNH TUYẾN TÁCH</text>
+<text x="1015.0" y="260.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#6d28d9" text-anchor="middle">3 NGẢ (Độc lập)</text>
+<rect x="932.0" y="276.0" width="167.0" height="48.0" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="1015.0" y="297.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1d4ed8" text-anchor="middle">1. Biên độ |Z|</text>
+<text x="1015.0" y="314.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">gm_eff trộn |F_w| &amp; |Z_s|</text>
+<rect x="932.0" y="332.0" width="167.0" height="48.0" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="1015.0" y="353.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#15803d" text-anchor="middle">2. Pha u = Z/|Z|</text>
+<text x="1015.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">gp=u_eff trộn u_P &amp; u_S</text>
+<rect x="932.0" y="388.0" width="167.0" height="48.0" rx="6" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.6"/>
+<text x="1015.0" y="409.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#ea580c" text-anchor="middle">3. Residual + iSTFT</text>
+<text x="1015.0" y="426.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#334155" text-anchor="middle">+ 0.5·(1-u_eff)·r_ms</text>
+<text x="1015.0" y="456.0" font-family="Consolas, Courier New, monospace" font-size="12" font-weight="bold" fill="#6d28d9" text-anchor="middle">-&gt; y_hat (B, 2, N)</text>
+<rect x="30.0" y="604.0" width="1083.0" height="46.0" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
+<text x="570.0" y="632.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">Suy luận toàn bài (forward_track): chia đoạn 8.0s chồng lấn 50% (Hann OLA) + khớp âm lượng mù rms_s / rms_y · Sai số parity = 0.000e+00</text>
+</svg>
