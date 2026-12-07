@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SonicMaster · Kiểm tra đoạn audio</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#202b3b;background:#f3f5f8}*{box-sizing:border-box}body{margin:0}header{padding:24px 32px;background:#152a41;color:#fff}h1{font-size:25px;margin:4px 0 12px}header p{max-width:1000px;line-height:1.6;color:#cfdeeb}main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;padding:20px;max-width:1600px;margin:auto}aside,section{background:white;border:1px solid #dbe1e9;border-radius:12px;padding:18px}aside{align-self:start;position:sticky;top:10px;max-height:90vh;overflow:auto}button,select,input,textarea{font:inherit}button,select{padding:9px 12px;border:1px solid #bdc9d6;background:white;border-radius:7px;color:#24384c;cursor:pointer}button:hover{background:#edf3fa}button.active{background:#235789;color:white}#list button{display:block;width:100%;text-align:left;margin:7px 0;font-size:13px}label{display:block;margin:10px 0;font-weight:600}select{max-width:100%}textarea{width:100%;min-height:80px;border:1px solid #b7c6d7;border-radius:7px;padding:10px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.players{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.player{padding:12px;background:#f1f5f9;border-radius:9px}audio{width:100%;margin-top:8px}.muted{color:#53657a;font-size:14px;line-height:1.5}img{width:100%;height:auto;border:1px solid #dce3eb;border-radius:8px}summary{cursor:pointer;font-weight:600;padding:12px 0}pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}#status{font-size:13px}#saveStatus{color:#235789}footer{font-size:13px;color:#53657a;padding:12px 0}#filters{width:100%}@media(max-width:850px){main{display:block;padding:12px}aside{position:static;max-height:220px;margin-bottom:12px}.players{grid-template-columns:1fr}header{padding:20px}section{padding:12px}}
+</style>
+<header><div>SONICMASTER / AUDIO REVIEW</div><h1>Nghe đúng đoạn cần kiểm tra</h1><p id="coverage"></p><div class="row"><button id="export">Tải nhận xét JSON</button><button id="importBtn">Nhập nhận xét</button><input id="importFile" type="file" accept="application/json" hidden><span id="status"></span></div></header>
+<main><aside><label for="filters">Danh sách</label><select id="filters"><option value="all">Tất cả</option><option value="priority">Ưu tiên kiểm tra</option><option value="random_unflagged">Ngẫu nhiên chưa bị đánh dấu</option><option value="calibration_known">Mẫu đã nghe trước</option></select><div id="list"></div></aside>
+<section><h2 id="title"></h2><p id="range" class="muted"></p><p id="degradation" hidden></p><p id="levels" class="muted" hidden></p><div class="row"><label for="mode">Chế độ nghe</label><select id="mode"><option value="matched">Cân RMS bằng gain cố định</option><option value="raw">Giữ âm lượng gốc</option></select><button id="stop">Dừng tất cả</button></div>
+<div class="players" id="players"></div><p class="muted">Chuyển bản sẽ giữ vị trí đang nghe. Bản cân RMS dùng mức của cả clip gốc và cùng khoảng thời gian; có headroom sample peak, không dùng limiter. Nghe bản gốc khi kiểm tra âm lượng.</p>
+<label for="verdict">Output có lỗi nghe được trong đoạn này?</label><select id="verdict"><option value="">Chưa đánh giá</option><option value="yes">Có</option><option value="no">Không nhận thấy</option><option value="uncertain">Chưa chắc</option></select>
+<label for="attribution">So với input và clean</label><select id="attribution"><option value="">Chưa xác định</option><option value="new_or_worse">Mới xuất hiện hoặc nặng hơn ở output</option><option value="already_present">Đã có ở input/clean</option><option value="different_not_worse">Khác nhưng chưa thấy kém hơn</option><option value="uncertain">Chưa chắc</option></select>
+<label for="note">Nhận xét và thời điểm</label><textarea id="note" placeholder="Ví dụ: khoảng 12,4 s có tiếng tách ở output; input không có."></textarea><p id="saveStatus" class="muted"></p>
+<details id="diagnostics"><summary>Hiện ảnh và lý do hệ thống chọn đoạn</summary><p id="reason"></p><p id="pq" class="muted"></p><img id="plot" alt="Waveform, spectrogram và heatmap chênh lệch"><img id="visqolPlot" alt="Độ tương đồng ViSQOL theo patch" hidden><pre id="details"></pre></details>
+<footer>Cảnh báo tự động là ứng viên cần nghe. Nhóm ngẫu nhiên chỉ kiểm tra bỏ sót trong các mẫu chưa bị đánh dấu. Các mẫu đã nghe trước thuộc tập hiệu chỉnh. Điểm PQ là của cả file; heatmap không chứng minh khác biệt nghe được. Chưa có kết luận listening test cho đến khi có nhận xét.</footer></section></main>
+<script>
+const DATA=__DATA__;
+const labels={clip_plateau:'Đỉnh sát full scale liên tiếp',gap_candidate:'Khoảng mất năng lượng',essentia_click:'Click theo Essentia',negative_stereo_correlation:'Tương quan stereo âm',spectral_regression:'Phổ xa clean hơn input',transient_attenuation:'Đầu âm yếu hơn sau cân mức',excess_decay_energy:'Năng lượng đuôi dư',pq_decline:'PQ cả file giảm',random_control:'Đối chứng ngẫu nhiên',known_listening:'Mẫu đã nghe'};
+const key=`sonicmaster-triage-v1-20261111-${DATA.review_id||DATA.deck||'general'}-${DATA.scanned}`,el=id=>document.getElementById(id);
+let notes={},index=0,players=[],lastTimes=new Map();
+try{notes=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+el('coverage').textContent=DATA.description||`Đã quét ${DATA.scanned.toLocaleString('vi-VN')}/${DATA.expected.toLocaleString('vi-VN')} mẫu tại lúc xuất trang. Bộ này có ${DATA.cards.length} đoạn nghe. Mở phần phân tích sau khi nghe để giảm ảnh hưởng của cảnh báo lên nhận xét.`;
+if(DATA.deck==='volume'){
+  document.title='SonicMaster · Input bị giảm volume';
+  document.querySelector('h1').textContent='Input bị giảm volume';
+  el('mode').value='raw';
+  el('filters').replaceChildren(new Option('Tất cả','all'),new Option('Chỉ giảm volume','volume_only'),new Option('Volume và degradation khác','volume_mixed'));
+  document.querySelector('footer').textContent='Mức RMS được đo trên cùng đoạn của ba bản. Hệ số volume trong manifest được áp dụng sau khi chuẩn hóa peak trong bước tạo input. Mở phần phân tích để xem thông số gốc và phổ.';
+}
+function stats(){let done=0,yes=0,sec=0;for(const c of DATA.cards){const n=notes[c.sample_id]||{};if(n.verdict)done++;if(n.verdict==='yes')yes++;sec+=n.listen_seconds||0}el('status').textContent=`Đã nhận xét ${done}/${DATA.cards.length} · Có lỗi: ${yes} · Đã phát khoảng ${(sec/60).toFixed(1)} phút`}
+function persist(){try{localStorage.setItem(key,JSON.stringify(notes));el('saveStatus').textContent='Đã lưu trong trình duyệt. Tải JSON để lưu bản độc lập.'}catch(e){el('saveStatus').textContent='Trình duyệt không lưu được: hãy tải nhận xét JSON.'}stats()}
+function stop(){players.forEach(p=>p.pause())}
+function matchesFilter(card,filter){
+  if(filter==='all')return true;
+  if(!card.metrics)return card.cohort===filter||filter==='EQ/'+card.metric;
+  if(filter==='EQ')return card.metrics.some(metric=>DATA.eq_metrics.includes(metric));
+  return card.metrics.includes(filter.replace(/^EQ\//,''));
+}
+function list(){const f=el('filters').value;el('list').replaceChildren();DATA.cards.forEach((c,i)=>{if(!matchesFilter(c,f))return;const b=document.createElement('button');b.textContent=c.sample_id+(notes[c.sample_id]?.verdict?' ✓':'');b.className=i===index?'active':'';b.onclick=()=>select(i);el('list').append(b)})}
+function audioSetup(){stop();players=[];lastTimes=new Map();el('players').replaceChildren();const c=DATA.cards[index];const mode=el('mode').value;for(const [branch,label] of (DATA.deck==='instrumental'?[['clean','Clean'],['input','Input'],['vae','VAE-only'],['sonicmaster','SonicMaster']]:[['clean','Clean'],['input','Input'],['sonicmaster','SonicMaster']])){const div=document.createElement('div');div.className='player';const b=document.createElement('button');b.textContent='Nghe '+label;const a=document.createElement('audio');a.controls=true;a.preload='none';a.src=`audio/${c.sample_id}_${branch}_${mode}.wav`;b.onclick=()=>{const time=Math.max(0,...players.filter(p=>!p.paused).map(p=>p.currentTime));stop();a.currentTime=time;a.play().catch(()=>{})};a.onplay=()=>{players.forEach(p=>{if(p!==a)p.pause()});lastTimes.set(a,a.currentTime)};a.ontimeupdate=()=>{const prev=lastTimes.get(a)??a.currentTime;const delta=a.currentTime-prev;if(!a.paused&&delta>0&&delta<1){const n=notes[c.sample_id]??={};n.listen_seconds=(n.listen_seconds||0)+delta/a.playbackRate}lastTimes.set(a,a.currentTime)};a.onpause=persist;a.onended=persist;div.append(b,a);players.push(a);el('players').append(div)}}
+function select(i){stop();index=i;const c=DATA.cards[i],n=notes[c.sample_id]||{};el('title').textContent=c.sample_id;el('range').textContent=`${c.start.toFixed(2)}–${c.end.toFixed(2)} giây trong WAV gốc · ${c.genre}`;el('verdict').value=n.verdict||'';el('attribution').value=n.attribution||'';el('note').value=n.note||'';el('diagnostics').open=false;el('reason').textContent=`${labels[c.event.kind]||c.event.kind} · vùng cảnh báo ${c.event.start.toFixed(3)}–${c.event.end.toFixed(3)} s. Nhóm: ${c.cohort}.`;el('pq').textContent=`PQ cả file: clean ${c.pq.clean.toFixed(3)}, input ${c.pq.input.toFixed(3)}, output ${c.pq.sonicmaster.toFixed(3)}.`;if(c.image)el('plot').src=c.image;el('visqolPlot').hidden=c.visqol?.status!=='complete';if(!el('visqolPlot').hidden)el('visqolPlot').src=`images/${c.sample_id}_visqol.png`;el('details').textContent=JSON.stringify({gain_db:c.gain_db,alignment:c.alignment,visqol:c.visqol?{status:c.visqol.status,implementation:c.visqol.implementation,start:c.visqol.start,end:c.visqol.end}:null},null,2);audioSetup();list();stats()}
+for(const id of ['verdict','attribution','note'])el(id).addEventListener('input',()=>{const c=DATA.cards[index];notes[c.sample_id]={...notes[c.sample_id],sample_id:c.sample_id,cohort:c.cohort,start:c.start,end:c.end,verdict:el('verdict').value,attribution:el('attribution').value,note:el('note').value,updated_at:new Date().toISOString()};persist();list()});
+el('stop').onclick=stop;el('mode').onchange=audioSetup;el('filters').onchange=list;
+el('export').onclick=()=>{persist();const blob=new Blob([JSON.stringify({schema:1,exported_at:new Date().toISOString(),scanned:DATA.scanned,annotations:notes},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sonicmaster-listening-annotations.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el('importBtn').onclick=()=>el('importFile').click();el('importFile').onchange=async e=>{try{const data=JSON.parse(await e.target.files[0].text());if(data.schema!==1||typeof data.annotations!=='object')throw Error();notes={...notes,...data.annotations};persist();select(index)}catch(e){el('saveStatus').textContent='File nhận xét không đúng định dạng.'}};
+if(DATA.deck==='vocal'){
+  document.title='SonicMaster · Đoạn có giọng hát';
+  document.querySelector('h1').textContent='Bộ nghe thử đoạn có giọng hát';
+  el('mode').value='raw';
+  const eqMetrics=DATA.eq_metrics||[...new Set(DATA.cards.filter(card=>card.cohort==='EQ').map(card=>card.metric))];
+  el('filters').replaceChildren(new Option('Tất cả','all'),...DATA.filters.map(([value,label])=>new Option(label,value)));
+  const eqOptions=document.createElement('optgroup');
+  eqOptions.label='Loại EQ';
+  for(const metric of eqMetrics){
+    const count=DATA.cards.filter(card=>matchesFilter(card,'EQ/'+metric)).length;
+    if(count)eqOptions.append(new Option(metric+' ('+count+')','EQ/'+metric));
+  }
+  el('filters').append(eqOptions);
+  el('filters').onchange=()=>{
+    const cohort=el('filters').value;
+    select(DATA.cards.findIndex(card=>matchesFilter(card,cohort)));
+  };
+  document.querySelector('footer').textContent='Giọng hát được ước lượng bằng YAMNet trên clean, cần xác nhận bằng nghe. Ba bản audio dùng cùng mốc 6 giây.';
+}
+if(DATA.deck==='instrumental'){
+  document.title='SonicMaster · Pilot instrumental';
+  document.querySelector('h1').textContent='Pilot nghe nhạc instrumental';
+  el('filters').replaceChildren(new Option('Tất cả','all'),...DATA.filters.map(([value,label])=>new Option(label,value)));
+  el('filters').onchange=()=>select(DATA.cards.findIndex(c=>matchesFilter(c,el('filters').value)));
+  document.querySelector('footer').textContent='Ghi tiếng nào thay đổi, mốc giây trong đoạn nghe, và hiện tượng có trên Input hoặc VAE-only hay không. Nhãn instrumental lấy từ manifest.';
+  const controls=document.createElement('div');
+  controls.className='row';
+  const loop=document.createElement('input');
+  loop.type='checkbox';
+  const duration=DATA.clip_seconds||10;
+  const label=document.createElement('label');
+  label.append(loop,' Lặp đoạn');
+  function point(value,name){
+    const field=document.createElement('input');
+    Object.assign(field,{type:'number',min:0,max:duration,step:.01,value});
+    field.setAttribute('aria-label',name);
+    return field;
+  }
+  const from=point(0,'Giây bắt đầu lặp');
+  const to=point(2,'Giây kết thúc lặp');
+  from.id='loopFrom';
+  to.id='loopTo';
+  controls.append(label,'Từ',from,'đến',to,'giây trong đoạn');
+  el('players').before(controls);
+  el('players').addEventListener('timeupdate',event=>{
+    const a=event.target;
+    const start=Number(from.value),end=Number(to.value);
+    if(loop.checked&&!a.paused&&start>=0&&end<=duration&&end-start>=.2&&
+       (a.currentTime<start||a.currentTime>=end))a.currentTime=start;
+  },true);
+}
+if(DATA.deck==='quiet'){
+  document.title='SonicMaster · Output nhỏ hơn Clean';
+  document.querySelector('h1').textContent='Nghe thử output nhỏ hơn Clean';
+  el('mode').replaceChildren(new Option('Giữ âm lượng gốc','raw'));
+  el('filters').replaceChildren(new Option('Tất cả','all'));
+  document.querySelector('footer').textContent='Các đoạn được chọn để nghe kiểm tra mức âm. RMS là mức tín hiệu, còn cảm nhận độ to có thể khác.';
+}
+if(DATA.deck==='bright'){
+  document.title='SonicMaster · 30 mẫu Bright';
+  document.querySelector('h1').textContent='30 mẫu có sai số Bright thấp nhất';
+  el('filters').replaceChildren(new Option('Tất cả','all'));
+  document.querySelector('footer').textContent='Sai số Bright càng thấp thì tỷ lệ năng lượng dải từ 6 kHz càng gần Clean. Các điểm trên thẻ đo trên cả clip benchmark.';
+}
+const originalSelect=select;
+select=function(i){
+  originalSelect(i);
+  const card=DATA.cards[i];
+  if(Number.isFinite(card.cue_seconds)){
+    const cue=card.cue_seconds;
+    const start=Math.max(0,Math.min(DATA.clip_seconds-1.5,cue-.4));
+    el('loopFrom').value=start.toFixed(2);
+    el('loopTo').value=(start+1.5).toFixed(2);
+    el('range').textContent+=' · Nghe tiếng bật lên quanh '+cue.toFixed(2)+' s trong đoạn.';
+  }
+  el('plot').hidden=!card.image;
+  if(!card.image)el('plot').removeAttribute('src');
+  el('degradation').hidden=!card.degradation_text;
+  el('degradation').textContent=card.degradation_text||'';
+  el('levels').hidden=!card.levels;
+  if(card.levels){
+    const {input_delta_db,output_delta_db}=card.levels;
+    const signed=x=>`${x>=0?'+':''}${x.toFixed(1)}`;
+    el('levels').textContent=`RMS trên đoạn nghe, so với clean: input ${signed(input_delta_db)} dB · SonicMaster ${signed(output_delta_db)} dB.`;
+  }
+  if(card.degradation_tracking){
+    if(card.selection_note)el('reason').textContent=card.selection_note;
+    el('details').textContent+=`\n\nPrompt SonicMaster: ${card.prompt}\n\nThông số tạo input\n${JSON.stringify(card.degradation_tracking,null,2)}`;
+  }
+};
+if(DATA.cards.length)select(0);
+</script></html>

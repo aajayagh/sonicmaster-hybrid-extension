@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SonicMaster · Phiếu nghe ngẫu nhiên</title>
+<style>
+body{font:16px system-ui;background:#f0f4f7;color:#172a3b;margin:0}header{background:#19354e;color:white;padding:1.5rem}main{max-width:1000px;margin:1.5rem auto;padding:0 1rem}.panel{background:white;border:1px solid #d3dce4;border-radius:10px;padding:1rem;margin-bottom:1rem}.row{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}button,select,input,textarea{font:inherit;padding:.4rem}button{cursor:pointer}audio{max-width:100%;height:40px}textarea{width:100%;box-sizing:border-box;min-height:3rem}label.field{display:block;margin:.8rem 0}small{color:#40576a}pre{white-space:pre-wrap}
+</style>
+<header><h1>Phiếu nghe đối chiếu SonicMaster</h1><p>190 mẫu · 19 loại suy hao · 100 nguồn vocal và 90 nguồn instrumental</p></header>
+<main>
+<section class="panel">
+<div class="row"><label>Người nghe <input id="listener" placeholder="Tên hoặc mã"></label><button id="export">Tải phiếu CSV</button><span id="progress"></span></div>
+<p>Nghe Clean, Input và SonicMaster ở cùng mốc. Nếu chỉ nghe thấy lỗi trên Output, nghe lại Input trước khi ghi là lỗi mới. Giữ âm lượng gốc khi chấm mức âm.</p>
+</section>
+<section class="panel">
+<div class="row"><label>Mẫu <select id="sample"></select></label><label>Đoạn <select id="segment"></select></label><button id="next">Đoạn tiếp</button></div>
+<p id="meta"></p><details><summary>Thông số suy hao gốc</summary><pre id="tracking"></pre></details>
+<p><label>Chế độ <select id="mode"><option value="raw">Âm lượng gốc</option><option value="matched">Cân RMS</option></select></label> <label><input type="checkbox" id="loop"> Lặp 6 giây</label></p>
+<div class="row" id="players"></div>
+</section>
+<section class="panel">
+<label class="field">Có nghe thấy giọng hát trong đoạn? <select id="vocal"><option></option><option>Có</option><option>Không</option><option>Chưa rõ</option></select></label>
+<label class="field">Lỗi nghe trên Input<textarea id="input" placeholder="Mô tả tiếng và mốc giây"></textarea></label>
+<label class="field">Lỗi nghe trên SonicMaster<textarea id="output" placeholder="Ví dụ: 2,1 s, tiếng gõ bị chìm"></textarea></label>
+<label class="field">Nguồn gốc lỗi Output <select id="origin"><option></option><option>Không nghe thấy lỗi</option><option>Mới xuất hiện</option><option>Còn sót từ Input</option><option>Nặng hơn Input</option><option>Nhiều lỗi, xem ghi chú</option><option>Chưa rõ</option></select></label>
+<label class="field">Mốc giây trong đoạn <input id="timestamp" placeholder="VD: 2,1–2,8"></label>
+<label class="field">Ghi chú<textarea id="note" placeholder="Nếu có nhiều lỗi, ghi nguồn gốc cho từng lỗi"></textarea></label>
+<small id="status"></small>
+</section>
+</main>
+<script>
+const DATA=__DATA__;
+const el=id=>document.getElementById(id);
+const fields=['vocal','input','output','origin','timestamp','note'];
+const storeKey='sonicmaster-random190-v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+el('listener').value=state.listener||'';
+let sample=0,segment=0,players=[];
+const labels={clean:'Clean',input:'Input',sonicmaster:'SonicMaster'};
+const noteKey=(s)=>JSON.stringify([el('listener').value.trim(),s.key]);
+const current=()=>DATA.cards[sample].segments[segment];
+function save(){
+ state.listener=el('listener').value;
+ try{localStorage.setItem(storeKey,JSON.stringify(state));el('status').textContent='Đã lưu trong trình duyệt.'}
+ catch{el('status').textContent='Hãy tải CSV để lưu nhận xét.'}
+}
+function updateProgress(){
+ const count=DATA.cards.flatMap(c=>c.segments).filter(s=>state[noteKey(s)]?.origin).length;
+ el('progress').textContent=count+' đoạn đã ghi kết luận';
+}
+function audioSetup(){
+ players.forEach(p=>p.pause());
+ players=[];
+ el('players').replaceChildren();
+ for(const [k,label] of Object.entries(labels)){
+  const item=document.createElement('div'), button=document.createElement('button'), a=document.createElement('audio');
+  button.textContent='Nghe '+label;
+  a.controls=true;
+  a.preload='none';
+  a.loop=el('loop').checked;
+  a.src='audio/'+current().key+'_'+k+'_'+el('mode').value+'.wav';
+  button.onclick=()=>{
+   const active=players.find(p=>!p.paused);
+   const t=active?.currentTime||0;
+   players.forEach(p=>p.pause());
+   a.currentTime=t;
+   a.play().catch(()=>{el('status').textContent='Không phát được WAV. Hãy kiểm tra thư mục audio.'});
+  };
+  a.onplay=()=>players.forEach(p=>{if(p!==a)p.pause()});
+  item.append(button,document.createElement('br'),a);
+  players.push(a);
+  el('players').append(item);
+ }
+}
+function readNote(){
+ const note=state[noteKey(current())]||{};
+ fields.forEach(k=>el(k).value=note[k]||'');
+ updateProgress();
+}
+function show(){
+ const c=DATA.cards[sample],s=current();
+ el('sample').value=sample;
+ el('segment').replaceChildren(...c.segments.map((v,i)=>new Option((i+1)+' · '+v.start.toFixed(2)+'–'+v.end.toFixed(2)+' s',i)));
+ el('segment').value=segment;
+ el('meta').textContent='Input: '+c.metric+' · Nhãn bài nguồn: '+c.vocal+' · Mốc trong WAV: '+s.start.toFixed(3)+'–'+s.end.toFixed(3)+' s';
+ el('tracking').textContent=JSON.stringify(c.tracking,null,2);
+ readNote();
+ audioSetup();
+}
+el('sample').replaceChildren(...DATA.cards.map((c,i)=>new Option((i+1)+' · '+c.id+' · '+c.metric,i)));
+el('sample').onchange=()=>{sample=Number(el('sample').value);segment=0;show()};
+el('segment').onchange=()=>{segment=Number(el('segment').value);show()};
+el('next').onclick=()=>{
+ if(segment+1<DATA.cards[sample].segments.length)segment++;
+ else if(sample+1<DATA.cards.length){sample++;segment=0;}
+ show();
+};
+el('listener').onchange=()=>{save();readNote()};
+el('mode').onchange=audioSetup;
+el('loop').onchange=()=>players.forEach(p=>p.loop=el('loop').checked);
+for(const k of fields)el(k).oninput=()=>{
+ state[noteKey(current())]=Object.fromEntries(fields.map(f=>[f,el(f).value]));
+ save();
+ updateProgress();
+};
+el('export').onclick=()=>{
+ const listener=el('listener').value.trim();
+ const rows=[['Người nghe','Mã mẫu','Bài nguồn','Suy hao gốc','Nhãn vocal nguồn','Đoạn','Bắt đầu s','Kết thúc s','Có hát trong đoạn','Lỗi nghe Input','Lỗi nghe Output','Nguồn gốc lỗi','Mốc lỗi trong đoạn','Ghi chú']];
+ for(const c of DATA.cards)c.segments.forEach((s,i)=>{
+  const n=state[noteKey(s)]||{};
+  rows.push([listener,c.id,c.source,c.metric,c.vocal,i+1,s.start.toFixed(6),s.end.toFixed(6),...fields.map(k=>n[k]||'')]);
+ });
+ const cell=v=>{let s=String(v);if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const blob=new Blob(['\ufeff'+rows.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='phieu_nghe_sonicmaster.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+show();
+</script>
+</html>

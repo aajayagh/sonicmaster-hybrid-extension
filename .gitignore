@@ -65,12 +65,55 @@ artifacts/10_extension/v4/pilot_dev_eval/*
 !artifacts/10_extension/v4/pilot_dev_eval/*summary*.json
 !artifacts/10_extension/v4/pilot_dev_eval/*tables123*.json
 !artifacts/10_extension/v4/pilot_dev_eval/*results_table*.md
+!artifacts/10_extension/v5/
+artifacts/10_extension/v5/*
+!artifacts/10_extension/v5/matched_dev_v5_*/
+!artifacts/10_extension/v5/oracle_b2_dev280/
+!artifacts/10_extension/v5/v5_pilot_val_mismatch_audit/
+!artifacts/10_extension/v5/v3_action_audit/
+artifacts/10_extension/v5/v3_action_audit/*
+!artifacts/10_extension/v5/v3_action_audit/summary.json
+!artifacts/10_extension/v5/v3_action_audit/per_clip.csv
+!artifacts/10_extension/v5/v3_action_audit/extended/
+!artifacts/10_extension/v5/v5_stage1_u/
+artifacts/10_extension/v5/v5_stage1_u/*
+!artifacts/10_extension/v5/v5_stage1_u/out/
+!artifacts/10_extension/v5/v5_iter1_u/
+artifacts/10_extension/v5/v5_iter1_u/*
+!artifacts/10_extension/v5/v5_iter1_u/out/
+!artifacts/10_extension/v5/v5_base_ctf/
+artifacts/10_extension/v5/v5_base_ctf/*
+!artifacts/10_extension/v5/v5_base_ctf/out/
+!artifacts/10_extension/v5/v5_blind_route/
+artifacts/10_extension/v5/v5_blind_route/*
+!artifacts/10_extension/v5/v5_blind_route/out/
+!artifacts/10_extension/v5/v5_blind_route_v2/
+artifacts/10_extension/v5/v5_blind_route_v2/*
+!artifacts/10_extension/v5/v5_blind_route_v2/out/
+!artifacts/10_extension/v5/v5_blind_route_v3/
+artifacts/10_extension/v5/v5_blind_route_v3/*
+!artifacts/10_extension/v5/v5_blind_route_v3/out/
+!artifacts/10_extension/v5/v5_blind_route_iter1/
+artifacts/10_extension/v5/v5_blind_route_iter1/*
+!artifacts/10_extension/v5/v5_blind_route_iter1/out/
+!artifacts/10_extension/v5/confirm_1960/
+artifacts/10_extension/v5/confirm_1960/*
+!artifacts/10_extension/v5/confirm_1960/summary.json
+!artifacts/10_extension/v5/confirm_1960/bootstrap_ci.json
+!artifacts/10_extension/v5/confirm_1960/guard_audit.json
+!artifacts/10_extension/v5/confirm_1960/protocol.json
+!artifacts/10_extension/v5/confirm_1960/per_clip.csv
+!artifacts/10_extension/v5/confirm_1960/pq.json
+!artifacts/10_extension/v5/confirm_1960/spectral.json
+!artifacts/10_extension/v5/confirm_1960/fad_bootstrap_cache.json
+artifacts/10_extension/v5/**/out_wav/
 
 # LaTeX build junk & personal PDFs/docs if not needed (keep .md & .tex)
 *.aux
 *.fdb_latexmk
 *.fls
 *.log
+*.out
 *.synctex.gz
 
 # Never commit secrets or tokens
