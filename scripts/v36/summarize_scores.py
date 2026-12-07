@@ -8,7 +8,6 @@ import numpy as np
 from scipy import stats
 from threadpoolctl import threadpool_limits
 
-ARMS = ("input", "A0_gt", "v3_gt", "A0_blind", "v3_blind", "v3_gamma1_gt")
 REVERB = {"small", "big", "mix", "real"}
 GUARDS = (
     "airy",
@@ -200,7 +199,7 @@ def analyze(panel, out):
     ids = spec_pr["ids"]
     if panel == "dev":
         manifest = Path("artifacts/10_extension/v4/matched_dev_recheck/manifest.json")
-        contrasts = [*protocol["contrasts"], ["v3_gamma1_gt", "A0_gt"]]
+        contrasts = protocol["contrasts"]
     else:
         (manifest,) = root.rglob("medley/manifest.json")
         contrasts = [[a, "A0"] for a in systems if a in ("v3", "v3_gamma1")]
@@ -343,7 +342,6 @@ def analyze(panel, out):
                 {
                     "input": "A0_gt",
                     "v3_gt": "A0_gt",
-                    "v3_gamma1_gt": "A0_gt",
                     "v3_blind": "A0_blind",
                 },
             )
@@ -357,7 +355,6 @@ def analyze(panel, out):
             {
                 "input": "A0_gt",
                 "v3_gt": "A0_gt",
-                "v3_gamma1_gt": "A0_gt",
                 "A0_blind": "A0_blind",
                 "v3_blind": "A0_blind",
             },
@@ -387,20 +384,6 @@ def analyze(panel, out):
             reasons.append("radar_auroc")
         result["BLIND_PROMPT_ALERT"] = bool(reasons)
         result["alert_reasons"] = reasons
-        g = result["groups"]["all"]["arms"]["v3_gamma1_gt"]
-        gate = {
-            "n": len(rows),
-            "n_sources": spec_pr["sources"],
-            "pq": g["pq"]["estimate"],
-            "ssim": g["ssim"]["estimate"],
-            "pq_checkpoint_sha256": pq_pr["weight_sha256"]["audiobox_checkpoint.pt"],
-        }
-        gate["passed"] = (
-            len(rows) == 280
-            and abs(gate["pq"] - 7.5982) <= 0.01
-            and abs(gate["ssim"] - 0.7910) <= 0.002
-        )
-        (out / "gamma_gate.json").write_text(json.dumps(gate, indent=2) + "\n")
     (out / "summary.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )

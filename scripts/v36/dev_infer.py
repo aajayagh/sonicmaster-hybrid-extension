@@ -68,11 +68,18 @@ def extract(kind, rows, all_ids):
                 with tar.extractfile(m) as src, (STAGE / name).open("wb") as dest:
                     shutil.copyfileobj(src, dest)
     else:
-        for name in wanted:
-            (src,) = marker.parent.rglob(name)
-            path = STAGE / name
-            if not path.exists():
-                path.symlink_to(src)
+        found = {}
+        for src in marker.parent.rglob("*.wav"):
+            if src.name in wanted:
+                if src.name in found:
+                    raise ValueError("Duplicate mounted WAV: " + src.name)
+                found[src.name] = src
+        if set(found) != set(wanted):
+            raise ValueError("Incomplete mounted WAV set")
+        for name, src in found.items():
+            dest = STAGE / name
+            if not dest.exists():
+                dest.symlink_to(src)
     if any(inf.sha(STAGE / n) != h for n, h in wanted.items()):
         raise ValueError("Mounted PCM differs from Dev manifest")
 
@@ -164,7 +171,6 @@ def run(mode, shard, shards, out):
         "rows": [],
     }
     v3 = inf.load_v3()
-    g1 = inf.load_v3(gamma_one=True) if mode == "w4" else None
     for i, row in enumerate(rows):
         sid = row["sample_id"]
         n = row["frames"]
@@ -196,7 +202,6 @@ def run(mode, shard, shards, out):
             systems = [
                 ("v3_gt", v3, a0_gt),
                 ("v3_blind", v3, actual),
-                ("v3_gamma1_gt", g1, a0_gt),
             ]
         for arm, model, base in systems:
             y, radar, diff = inf.hybrid(

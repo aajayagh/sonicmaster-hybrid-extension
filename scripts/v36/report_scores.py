@@ -70,7 +70,7 @@ def blind(d):
         ("Các điều kiện kích hoạt cảnh báo gồm " + ", ".join(d["alert_reasons"]) + ".")
         if alert
         else "Cả bốn điều kiện cảnh báo đều dưới mức kích hoạt.",
-        "Mỗi số trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000. PQ dùng cùng checkpoint "
+        "Các khoảng trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000. Cột ngưỡng so ước lượng điểm ΔPQ với −0,05. PQ dùng cùng checkpoint "
         + d["provenance"]["perceptual"]["weight_sha256"]["audiobox_checkpoint.pt"]
         + ". Tất cả arm được chấm mới trong cùng lượt của từng scorer.",
         "### Điểm đo mới trên All",

@@ -46,13 +46,21 @@ def inputs(shard, val, rows):
                     shutil.copyfileobj(src, f)
                 paths[sid] = (target, n["files"][sid])
     else:
-        for sid in allowed:
-            (path,) = p.parent.rglob(sid + ".flac")
-            paths[sid] = (path, n["files"][sid])
+        for path in p.parent.rglob("*.flac"):
+            sid = path.stem
+            if sid in allowed:
+                if sid in paths:
+                    raise ValueError("Duplicate mounted val input: " + sid)
+                paths[sid] = (path, n["files"][sid])
+        if set(paths) != allowed:
+            raise ValueError("Incomplete native input mount")
     candidates = [
         (q, json.loads(q.read_text())) for q in root.rglob("v36_val_hf_inputs.json")
     ]
     ((hf, h),) = [(q, j) for q, j in candidates if j["shard"] == shard]
+    ready = json.loads((val / f"ready_s{shard}.json").read_text())
+    if inf.sha(hf) != ready["hf_receipt_sha256"]:
+        raise ValueError("Mounted HF input receipt differs from the verified stage")
     if h["revision"] != "04cc0dd51ff748b41373308d9ee152796c840233":
         raise ValueError("Unknown validation source revision")
     if {x["sample_id"] for x in h["rows"]} != all_ids - allowed or len(
@@ -83,6 +91,7 @@ def run(shard, kind, out):
     ):
         raise ValueError("A0 or data gate failed")
     manifest = val / "val_manifest.csv"
+    parity_frames = {r["new_frames"] for r in proof["rows"]}
     if inf.sha(manifest) != audit["manifest_sha256"]:
         raise ValueError("Manifest changed")
     if kind == "blind":
@@ -134,6 +143,7 @@ def run(shard, kind, out):
             info.subtype != "PCM_16"
             or sr != 44100
             or len(pcm) != meta["frames"]
+            or len(pcm) not in parity_frames
             or pcm.shape[1] != 2
             or not np.any(pcm)
         ):

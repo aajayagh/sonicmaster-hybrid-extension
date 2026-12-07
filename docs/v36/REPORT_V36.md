@@ -14,6 +14,8 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 
 SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Bản FLAC A0 prompt gốc và bản tùy chọn prompt chung chưa có kết quả kiểm đếm.
 
+Ba shard 0, 2, 4 có đủ 2.100 input thuộc 300 nguồn. Hai shard còn lại đang thu input. Riêng shard 3 đã bảo toàn 47 FLAC từ lần tải bị ngắt HTTP 504. [Shard 0](../../artifacts/v36/val/ready_s0.json) · [Shard 2](../../artifacts/v36/val/ready_s2.json) · [Shard 4](../../artifacts/v36/val/ready_s4.json)
+
 ## Parity, W4 và MedleyDB
 
 Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Các phép so sánh W4 và γ còn phải đo trên toàn bộ Dev. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
@@ -29,6 +31,19 @@ Trên 10 clip đầu của hai nguồn Dev, sai khác PQ tuyệt đối lớn nh
 | Chấm lại WAV A0 lưu trữ trên Kaggle CPU | 2 | 10 | 0,0000047684 | Biên 0,05 lớn gấp 10.486 lần sai khác scorer |
 
 Checkpoint PQ thực chấm có SHA-256 `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32`. Cùng bộ tài nguyên này đã khóa hash CLAP và cấu hình RoBERTa. [Provenance scorer](../../artifacts/v36/blind_prompt/scorer_assets.json)
+
+Trên `1029127_deg1`, CLAP đã xuất một embedding hữu hạn gồm 512 giá trị từ cửa sổ 441.000 frame, bắt đầu ở frame 439.980. [Receipt CLAP](../../artifacts/v36/blind_prompt/clap_check.json)
+
+### Đối chiếu scorer phổ trên input và A0 lưu trữ
+
+Trên 10 clip của hai nguồn, scorer phổ dùng cho W4 tái lập Mel-SSIM lịch sử với sai khác tuyệt đối tối đa 3,38 × 10⁻⁸. Bảy guard xuất hiện ở cùng các hàng như lần chấm cũ. Bảng dùng toàn bộ hàng trong tập parity cố định. Ngưỡng −0,05 PQ và CI so sánh hệ áp dụng ở phép đo W4 trên 40 nguồn. [Đối chiếu với bản lưu](../../artifacts/v36/parity/spectral_check/comparison.json) · [Điểm đo mới theo clip và arm](../../artifacts/v36/parity/spectral_check/spectral.json)
+
+| Đại lượng | Số cặp đo mới / lưu trữ | Sai khác tuyệt đối lớn nhất |
+|---|---:|---:|
+| Mel-SSIM | 20 | 3,38 × 10⁻⁸ |
+| Mel-KL×1000 | 20 | 0,00013871 |
+| Reverb MSD | 10 | 0 |
+| Sai số thuộc tính của 7 guard hiện diện | 18 | 8,67 × 10⁻⁸ |
 
 ### Parity v3 trên CPU Kaggle
 

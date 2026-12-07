@@ -15,7 +15,7 @@ from scripts.v36.dev_infer import MANIFEST, ROOT, STAGE, extract, save
 from scripts.v36.scorer_assets import LOCK
 
 SPECTRAL_LIBS = ["librosa==0.11.0", "scikit-image==0.25.2"]
-DEV_ARMS = ("input", "A0_gt", "v3_gt", "A0_blind", "v3_blind", "v3_gamma1_gt")
+DEV_ARMS = ("input", "A0_gt", "v3_gt", "A0_blind", "v3_blind")
 MEDLEY_ARMS = ("input", "A0", "v3", "v3_gamma1")
 
 
@@ -163,9 +163,23 @@ def link_scoring_weights():
     return hashes
 
 
-def run(panel, part, out):
+def run_spectrum(listing, out):
     from scripts.extension import a1_followup_score as original
 
+    name = "evaluation/evaluate_control_multiple_degs_mass.py"
+    source = inf.fetch(
+        "https://raw.githubusercontent.com/AMAAI-Lab/SonicMaster/"
+        + inf.TEACHER
+        + "/"
+        + name,
+        ROOT / "SonicMaster" / name,
+        "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+    )
+    original.spectrum(listing, out)
+    return inf.sha(source)
+
+
+def run(panel, part, out):
     if not Path("/kaggle/working").is_dir():
         raise RuntimeError("Scoring requires Kaggle")
     out.mkdir(parents=True, exist_ok=False)
@@ -180,21 +194,12 @@ def run(panel, part, out):
         "scoring_frames": [x[1] for x in listing],
     }
     if part == "spectral":
-        name = "evaluation/evaluate_control_multiple_degs_mass.py"
-        source = inf.fetch(
-            "https://raw.githubusercontent.com/AMAAI-Lab/SonicMaster/"
-            + inf.TEACHER
-            + "/"
-            + name,
-            ROOT / "SonicMaster" / name,
-            "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
-        )
-        run["attribute_source_sha256"] = inf.sha(source)
-        original.spectrum(listing, out)
+        run["attribute_source_sha256"] = run_spectrum(listing, out)
         save(out / "radar.json", radar)
         packages = ("numpy", "scipy", "librosa", "scikit-image", "soundfile")
     else:
         import torch
+        from scripts.extension import a1_followup_score as original
         from scripts.extension.v4_clap import matched_embeddings
         from scripts.extension.v4_rescore_perceptual import load_clap
 

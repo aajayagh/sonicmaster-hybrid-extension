@@ -13,6 +13,7 @@ import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "bao/v5-blindprompt-ext-valgen"
@@ -179,9 +180,14 @@ def main():
         }
         receipt.parent.mkdir(parents=True, exist_ok=True)
         check_workspace()
+        local_time = (
+            datetime.fromisoformat(info["time_utc"])
+            .astimezone(ZoneInfo("Asia/Ho_Chi_Minh"))
+            .isoformat(timespec="seconds")
+        )
         with (ROOT / "docs/v36/LEASE.md").open("a") as f:
             f.write(
-                f"\n- {info['time_utc']} — {ref} ({'GPU' if gpu else 'CPU'}), "
+                f"\n- {local_time} — {ref} ({'GPU' if gpu else 'CPU'}), "
                 f"{info['quota']['available_hours']:.2f} GPU-giờ còn lại, "
                 f"{len(info['active'])} kernel đang hoạt động.\n"
             )

@@ -1,0 +1,48 @@
+{
+  "clips": 10,
+  "sources": 2,
+  "arms": [
+    "input",
+    "A0"
+  ],
+  "sample_ids": [
+    "1029127_deg1",
+    "1029127_deg2",
+    "1029127_deg3",
+    "1029127_deg4",
+    "1029127_deg5",
+    "1029127_deg6",
+    "1029127_deg7",
+    "1033260_deg1",
+    "1033260_deg2",
+    "1033260_deg3"
+  ],
+  "counts": {
+    "msd": 10,
+    "ssim": 20,
+    "kl1000": 20,
+    "guard/stereo": 4,
+    "guard/mud": 2,
+    "guard/clip": 2,
+    "guard/dark": 2,
+    "guard/comp": 4,
+    "guard/mic": 2,
+    "guard/volume": 2
+  },
+  "max_abs_delta": {
+    "msd": 0.0,
+    "ssim": 3.3836816737409237e-08,
+    "kl1000": 0.00013870643764801738,
+    "guard/stereo": 4.847875412217206e-08,
+    "guard/mud": 2.217512576341285e-08,
+    "guard/clip": 4.7202413728073434e-14,
+    "guard/dark": 8.66757735029644e-08,
+    "guard/comp": 4.603137593317541e-09,
+    "guard/mic": 1.9749894164533544e-08,
+    "guard/volume": 3.057169348230637e-08
+  },
+  "coverage_differences": [],
+  "attribute_source_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+  "archived_spectral_sha256": "35d93ac976564819dd1dd7577ce1f66a5c259a3e062e3e6cef8daa2023997c4f",
+  "measured_spectral_sha256": "950f9567e54575af3d6a234bfd40448c0863e80d24797749ed5c7088467d7932"
+}

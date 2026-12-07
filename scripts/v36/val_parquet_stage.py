@@ -20,6 +20,10 @@ from scripts.v36.val_catalog import BASE, sidecar
 from scripts.v36.val_manifest import REV
 
 
+class RangeUnavailable(OSError):
+    """A transient transfer failure persisted for a bounded number of attempts."""
+
+
 class InputColumns(io.RawIOBase):
     """Expose only ID, input rate, input FLAC and Parquet metadata to Arrow."""
 
@@ -67,10 +71,13 @@ class InputColumns(io.RawIOBase):
                 if current is None
                 else f"{current}-{min(end, current + width - 1)}"
             )
+            params = {"v36_interval": requested}
+            if attempts:
+                params["v36_retry"] = str(attempts)
             try:
                 with requests.get(
                     self.url,
-                    params={"v36_interval": requested},
+                    params=params,
                     headers={"Range": "bytes=" + requested},
                     timeout=(20, 90),
                     stream=True,
@@ -93,14 +100,22 @@ class InputColumns(io.RawIOBase):
                         data.extend(block)
                     if len(data) != hi - start + 1:
                         raise ValueError("Invalid byte count")
+                attempts = 0
             except (
                 requests.ConnectionError,
                 requests.Timeout,
                 requests.exceptions.ChunkedEncodingError,
-            ):
+                requests.HTTPError,
+            ) as exc:
+                reason = type(exc).__name__
+                if isinstance(exc, requests.HTTPError):
+                    status = exc.response.status_code
+                    if status not in (408, 429, 500, 502, 503, 504):
+                        raise ValueError(f"Permanent HTTP {status} for input range") from None
+                    reason = f"HTTP {status}"
                 attempts += 1
                 if attempts >= 3:
-                    raise
+                    raise RangeUnavailable(f"{reason} reading bytes {requested}") from None
                 width = max(256 << 10, width // 2)
         return bytes(data), f"bytes {start}-{end}/{length}"
 
@@ -147,6 +162,18 @@ class InputColumns(io.RawIOBase):
                 list(pool.map(fill, ranges))
             self.transferred += sum(hi - lo for lo, hi in ranges)
         return bytes(result)
+
+
+def read_selected(part, wanted):
+    with InputColumns(BASE + part) as raw, pa.PythonFile(raw, mode="r") as stream:
+        fmt = ds.ParquetFileFormat()
+        fragment = fmt.make_fragment(stream, file_size=raw.length)
+        return fragment.to_table(
+            columns=["id", "input_sr", "input_flac"],
+            filter=ds.field("id").isin(list(wanted)),
+            use_threads=False,
+            fragment_scan_options=ds.ParquetFragmentScanOptions(pre_buffer=False),
+        )
 
 
 def run(shard, out):
@@ -212,6 +239,7 @@ def run(shard, out):
         if sid not in native and sid not in copied:
             groups[loc["rows"][sid]["parquet"]].append(row)
     done = list(copied.values())
+    unavailable = {}
     for idx, (part, batch) in enumerate(sorted(groups.items())):
         data, ids, digest = sidecar(int(Path(part).stem))
         wanted = {r["sample_id"]: r for r in batch}
@@ -226,47 +254,48 @@ def run(shard, out):
                 m["prompt"],
             ) != (sid, "val", r["source_id"], r["prompt"]):
                 raise ValueError("Val row identity or prompt changed: " + sid)
-        with InputColumns(BASE + part) as raw:
-            stream = pa.PythonFile(raw, mode="r")
-            fmt = ds.ParquetFileFormat()
-            opts = ds.ParquetFragmentScanOptions(pre_buffer=False)
-            fragment = fmt.make_fragment(stream, file_size=raw.length)
-            table = fragment.to_table(
-                columns=["id", "input_sr", "input_flac"],
-                filter=ds.field("id").isin(list(wanted)),
-                use_threads=False,
-                fragment_scan_options=opts,
+        try:
+            table = read_selected(part, wanted)
+        except RangeUnavailable as exc:
+            unavailable[part] = str(exc)
+            print("VAL RANGE UNAVAILABLE", part, str(exc), flush=True)
+            continue
+        selected = table.column("id").to_pylist()
+        if set(selected) != set(wanted) or len(selected) != len(wanted):
+            raise ValueError("Arrow returned a different set of IDs")
+        for i, sid in enumerate(selected):
+            cell = table.column("input_flac")[i].as_py()
+            payload = cell["bytes"] if isinstance(cell, dict) else cell
+            if table.column("input_sr")[i].as_py() != 44100:
+                raise ValueError("Invalid native input sample rate")
+            with sf.SoundFile(io.BytesIO(payload)) as wav:
+                if (
+                    wav.frames != 1323000
+                    or wav.channels != 2
+                    or wav.samplerate != 44100
+                ):
+                    raise ValueError("Invalid native input extent: " + sid)
+                samples = wav.read(dtype="float32", always_2d=True)
+                if not np.isfinite(samples).all() or not np.any(samples):
+                    raise ValueError("Invalid or silent val input: " + sid)
+            (folder / (sid + ".flac")).write_bytes(payload)
+            done.append(
+                {
+                    "sample_id": sid,
+                    "source_id": wanted[sid]["source_id"],
+                    "sha256": hashlib.sha256(payload).hexdigest(),
+                    "frames": 1323000,
+                    "source_parquet": part,
+                    "shared_with_test": bool(loc["rows"][sid]["other_test_rows"]),
+                }
             )
-            selected = table.column("id").to_pylist()
-            if set(selected) != set(wanted) or len(selected) != len(wanted):
-                raise ValueError("Arrow returned a different set of IDs")
-            for i, sid in enumerate(selected):
-                cell = table.column("input_flac")[i].as_py()
-                payload = cell["bytes"] if isinstance(cell, dict) else cell
-                if table.column("input_sr")[i].as_py() != 44100:
-                    raise ValueError("Invalid native input sample rate")
-                with sf.SoundFile(io.BytesIO(payload)) as wav:
-                    if (
-                        wav.frames != 1323000
-                        or wav.channels != 2
-                        or wav.samplerate != 44100
-                    ):
-                        raise ValueError("Invalid native input extent: " + sid)
-                    samples = wav.read(dtype="float32", always_2d=True)
-                    if not np.isfinite(samples).all() or not np.any(samples):
-                        raise ValueError("Invalid or silent val input: " + sid)
-                (folder / (sid + ".flac")).write_bytes(payload)
-                done.append(
-                    {
-                        "sample_id": sid,
-                        "source_id": wanted[sid]["source_id"],
-                        "sha256": hashlib.sha256(payload).hexdigest(),
-                        "frames": 1323000,
-                        "source_parquet": part,
-                        "shared_with_test": bool(loc["rows"][sid]["other_test_rows"]),
-                    }
-                )
         print("VAL INPUT", idx + 1, len(groups), len(done), flush=True)
+    expected = {r["sample_id"] for r in rows} - native.keys()
+    if unavailable or {r["sample_id"] for r in done} != expected:
+        (out / "v36_val_hf_partial.json").write_text(
+            json.dumps({"shard": shard, "unavailable": unavailable, "rows": done}, indent=2) + "\n"
+        )
+        raise RuntimeError(f"Incomplete val shard {shard}: {len(done)}/{len(expected)} HF inputs")
     result = {
         "shard": shard,
         "revision": REV,

@@ -1,0 +1,20 @@
+{
+  "sample_id": "1029127_deg1",
+  "frames": 1320960,
+  "crop": [
+    439980,
+    441000
+  ],
+  "weights": {
+    "audiobox_checkpoint.pt": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+    "630k-audioset-best.pt": "8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037",
+    "roberta_config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9"
+  },
+  "embedding_shape": [
+    1,
+    512
+  ],
+  "embedding_sha256": "0a608da1fd216f157abade115e2c8109f6eb6373463d8b123126676989a4cb5a",
+  "backend": "cpu",
+  "package": "1.1.7"
+}

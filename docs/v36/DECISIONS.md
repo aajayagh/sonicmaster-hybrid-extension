@@ -24,3 +24,9 @@
 
 - A0-load R1 kiểm riêng việc nạp teacher trên Kaggle CPU trong khi parity GPU xếp hàng. Biên nhận ghi số lần forward là 0. Giữ nguyên một job GPU cho 10 ID.
 - Tìm trên Drive đã kết nối theo thư mục và tên ba bản phối, cùng danh sách release của repo nhóm, đều chưa tìm được bộ MedleyDB extended. Sử dụng số cũ do Bảo cung cấp trong bảng tham khảo riêng.
+
+- B2_gamma1 là phép tái lập trên A0_gt lưu trữ, độc lập với A0 tái sinh. Sau khi khớp hash 280 WAV A0 và kiểm được parity v3 trực tiếp trên CPU, chạy B2 trên hai shard Kaggle CPU theo nguồn. Chấm PQ và Mel-SSIM trên PCM16 bằng scorer đã khóa. W4 giữ nguyên năm arm đăng ký và cổng A0 GPU; không tính lại arm gamma trong W4.
+
+- S3 R2 dừng vì Hugging Face trả HTTP 504. Đã đối soát danh mục dataset private `doanemily/sc203-v36-preserved-s3-r2` với 47 FLAC từ kernel lỗi. Cả 14 SHA từ R1 đều khớp. SHA-256 của chỉ mục phục hồi là `7633f258ac9e2e647b433ebe1174d2d9eebe85691401adb08cf6968d29475a68`. R3 thử lại lỗi HTTP tạm thời từ byte còn thiếu, thu hẹp khoảng đọc và xử lý tiếp phần Parquet khác nếu một khoảng vẫn lỗi. Receipt hoàn tất yêu cầu đủ tập ID của shard.
+- Job sinh val kiểm SHA của receipt Parquet trên mount với `ready_sN.json`. Số frame A0 xuất phải nằm trong các độ dài đã đo ở parity với input 30 s. Header của cả 10 WAV input đã khóa đều ghi 1.323.000 frame.
+- Dùng scorer phổ của W4 để đối chiếu input và A0 lưu trữ trên 10 clip parity với 20 hàng lịch sử trong `oracle_b2_dev280/spectral.json`. Các đại lượng đối chiếu gồm Mel-SSIM, Mel-KL×1000, Reverb MSD và từng guard hiện diện trên các clip này.

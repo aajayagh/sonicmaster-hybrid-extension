@@ -10,4 +10,6 @@ Khi phục hồi, đọc biên nhận của từng ref trong LEASE.md qua API. B
 
 Để khóa cổng GPU, dùng record_parity.py sau khi job kết thúc. pack_evaluation.py tạo package W4, scorer, summary, Medley, val và kiểm dataset. Dùng report_scores.py để dựng bảng báo cáo từ summary đã tải, giữ CI, ngưỡng PQ và nhãn cảnh báo. Tệp sẵn sàng của mỗi shard val là artifacts/v36/val/ready_sN.json, gồm ref/version thực tế của stage. Hai stage s1/s3 R2 đọc lại từ byte cuối đã nhận và giữ toàn bộ FLAC R1 đã hoàn tất.
 
-Ba shard 0, 2, 4 có receipt đủ 700 input. S1 và S3 R1 bị ngắt HTTP giữa dải đã đọc; R2 tái sử dụng riêng 7 và 14 FLAC đã xuất. Dùng ready_sN.json sau mỗi lần kiểm. CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. Parity A0 trên waveform vẫn phụ thuộc receipt GPU 10 clip.
+Ba shard 0, 2, 4 có receipt đủ 700 input mỗi shard. S1 R2 kế thừa 7 FLAC từ R1. S3 R2 dừng ở HTTP 504 sau khi xuất 47 FLAC, gồm cả 14 tệp R1. S3 R3 dùng bộ private `doanemily/sc203-v36-preserved-s3-r2`. Dùng đúng phiên bản trong NEXT_ACTIONS để ghi ready_sN.json.
+
+CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. Parity A0 trên waveform vẫn phụ thuộc receipt GPU 10 clip. Hai CPU gamma-dev-s0/s1 dùng A0_gt gốc. Khi cả hai xong, gửi package `sc203-v36-gamma-gate-r1` đã chuẩn bị để gộp 280 clip.

@@ -1,5 +1,6 @@
-"""Calibrate the PQ parity check using only the ten hash-verified archived A0 WAVs."""
+"""Check the production scorers on the ten registered examples and archived A0."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -8,6 +9,16 @@ from pathlib import Path
 
 from scripts.v36 import inference as inf
 from scripts.v36.dev_infer import MANIFEST, ROOT, STAGE, extract, save
+
+
+def selection():
+    rows = sorted(json.loads(MANIFEST.read_text()), key=lambda r: r["sample_id"])[:10]
+    spec = json.loads((ROOT / "artifacts/v36/parity/selection.json").read_text())
+    if inf.sha(MANIFEST) != spec["manifest_sha256"] or [
+        r["sample_id"] for r in rows
+    ] != [r["sample_id"] for r in spec["clips"]]:
+        raise ValueError("Parity selection changed")
+    return rows, spec["clips"]
 
 
 def run():
@@ -27,10 +38,7 @@ def run():
     import torch
     from audiobox_aesthetics.infer import initialize_predictor
 
-    rows = sorted(json.loads(MANIFEST.read_text()), key=lambda r: r["sample_id"])[:10]
-    spec = json.loads((ROOT / "artifacts/v36/parity/selection.json").read_text())
-    if [r["sample_id"] for r in rows] != [r["sample_id"] for r in spec["clips"]]:
-        raise ValueError("Parity IDs changed")
+    rows, clips = selection()
     extract("a0", rows, {r["sample_id"] for r in rows})
     (lock,) = Path("/kaggle/input").rglob("v36_scorers.json")
     path = lock.parent / "audiobox_checkpoint.pt"
@@ -55,7 +63,7 @@ def run():
             )
             for j, (r, v) in enumerate(zip(batch, pred, strict=True)):
                 pq = float(v["PQ"])
-                old = spec["clips"][i + j]["pq_A0"]
+                old = clips[i + j]["pq_A0"]
                 out.append(
                     {
                         "sample_id": r["sample_id"],
@@ -77,5 +85,79 @@ def run():
     )
 
 
+def check_spectrum():
+    from scripts.v36.score_worker import configure, run_spectrum
+
+    configure("spectral")
+    rows, _ = selection()
+    ids = {r["sample_id"] for r in rows}
+    for kind in ("dev", "a0"):
+        extract(kind, rows, ids)
+    listing = []
+    for r in rows:
+        sid = r["sample_id"]
+        x = STAGE / (sid + "_input.wav")
+        clean = STAGE / (r["source_id"] + "_clean.wav")
+        listing.append(
+            (r, r["frames"], x, clean, {"input": x, "A0": STAGE / (sid + "_A0.wav")})
+        )
+    out = Path("/kaggle/working/spectral_check")
+    out.mkdir(exist_ok=False)
+    evaluator = run_spectrum(listing, out)
+    measured = json.loads((out / "spectral.json").read_text())
+    archive = ROOT / "artifacts/10_extension/v5/oracle_b2_dev280/spectral.json"
+    old = {
+        (r["sample_id"], r["arm"]): r
+        for r in json.loads(archive.read_text())
+        if r["sample_id"] in ids and r["arm"] in ("input", "A0")
+    }
+    if set(measured) != ids or len(old) != 2 * len(ids):
+        raise ValueError("Different spectral registration")
+    deltas, missing, counts = {}, [], {}
+    for sid in sorted(ids):
+        for arm in ("input", "A0"):
+            new, ref = measured[sid][arm], old[sid, arm]
+            values = {k: new[k] for k in ("ssim", "kl1000", "msd") if k in new}
+            baseline = {
+                k: ref[k] for k in ("ssim", "kl1000", "msd") if ref.get(k) is not None
+            }
+            values.update({"guard/" + k: v for k, v in new["guard_errors"].items()})
+            baseline.update({"guard/" + k: v for k, v in ref["errors"].items()})
+            if values.keys() != baseline.keys():
+                missing.append(
+                    {
+                        "sample_id": sid,
+                        "arm": arm,
+                        "only_measured": sorted(values.keys() - baseline.keys()),
+                        "only_archived": sorted(baseline.keys() - values.keys()),
+                    }
+                )
+            for key in values.keys() & baseline.keys():
+                counts[key] = counts.get(key, 0) + 1
+                deltas[key] = max(
+                    deltas.get(key, 0.0), abs(values[key] - baseline[key])
+                )
+    save(
+        out / "comparison.json",
+        {
+            "clips": len(ids),
+            "sources": len({r["source_id"] for r in rows}),
+            "arms": ["input", "A0"],
+            "sample_ids": sorted(ids),
+            "counts": counts,
+            "max_abs_delta": deltas,
+            "coverage_differences": missing,
+            "attribute_source_sha256": evaluator,
+            "archived_spectral_sha256": inf.sha(archive),
+            "measured_spectral_sha256": inf.sha(out / "spectral.json"),
+        },
+    )
+
+
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--spectral", action="store_true")
+    if parser.parse_args().spectral:
+        check_spectrum()
+    else:
+        run()

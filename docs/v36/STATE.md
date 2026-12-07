@@ -10,7 +10,9 @@ DONE — Scorer PQ trên 10 WAV A0 lưu trữ khớp cột pq_A0 trong 0,0000047
 DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng số scorer khớp SHA.
 DONE — v3 trên CPU: max abs một chunk = 0; sai khác Mel-SSIM toàn clip = −8,86e−8.
 DONE — Phép thử BCa và FAD có lặp nguồn đạt đối chiếu độc lập trên Kaggle CPU.
-IN PROGRESS — GPU parity R1 ở hàng đợi. Các shard val 0, 2, 4 đủ input; 1, 3 đang phục hồi kết nối.
+IN PROGRESS — GPU parity R1 ở hàng đợi; B2_gamma1 so với dòng Dev cũ đang chạy riêng trên hai CPU.
+IN PROGRESS — Val 0, 2, 4 đủ input. Shard 1 chạy R2. Shard 3 chạy R3 từ 47 FLAC đã bảo toàn sau HTTP 504 ở R2.
+DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 NOT STARTED — Điểm W4, điểm MedleyDB và xuất A0 val.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.

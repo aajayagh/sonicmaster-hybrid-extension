@@ -138,6 +138,7 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
                     "val_manifest.csv",
                     "clean_splits_audit.json",
                     "native_input_refs.json",
+                    f"ready_s{shard}.json",
                 )
             ),
         ]
@@ -165,6 +166,19 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
         datasets = [ASSETS, ready["dataset"]]
         kernels = [ready["kernel"]]
         gpu = True
+    elif cmd == "gamma-summary":
+        name = "gamma-gate"
+        entry = "scripts/v36/gamma_recheck.py"
+        files = [
+            *INFERENCE,
+            DEV,
+            W4,
+            "scripts/v36/summarize_scores.py",
+            "artifacts/10_extension/v5/oracle_b2_dev280/pq.json",
+            "artifacts/10_extension/v5/oracle_b2_dev280/spectral.json",
+        ]
+        args = ["--aggregate", "--out", "/kaggle/working/gamma_gate"]
+        kernels = refs or [owner + f"/sc203-v36-gamma-dev-s{s}-r1" for s in range(2)]
     else:
         name = f"val-verify-{kind}"
         entry = "scripts/v36/val_verify.py"
@@ -187,7 +201,10 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("job", choices=("w4", "medley", "score", "summary", "val", "verify"))
+    p.add_argument(
+        "job",
+        choices=("w4", "medley", "score", "summary", "val", "verify", "gamma-summary"),
+    )
     p.add_argument("--shard", type=int, choices=range(5), default=0)
     p.add_argument("--version", type=int, default=1)
     p.add_argument("--part", choices=("spectral", "perceptual"), default="spectral")
