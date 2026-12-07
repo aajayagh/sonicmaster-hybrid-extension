@@ -1,0 +1,18 @@
+{
+  "diagnostic_sha256": "e508a4e6969092bc09e75df8967a84b6da0c8a9c393bc54fa18a4cac9b22f1a3",
+  "parity_sha256": "e9a55f7379447174ac94153455f61bd638158b4b3768507221289a24a52bfc75",
+  "n": 10,
+  "n_sources": 2,
+  "mean_signed_delta_pq": -8.392333984375e-06,
+  "mean_abs_delta_pq": 2.7561187744140624e-05,
+  "max_abs_delta_pq": 0.000118255615234375,
+  "max_abs_delta_ssim": 2.3683090006887397e-06,
+  "above_quick_screen": [
+    "1033260_deg1",
+    "1033260_deg3"
+  ],
+  "quick_screen_pq": 5e-05,
+  "pq_tolerance_per_clip": 0.01,
+  "all_direct_lags_zero": true,
+  "same_hybrid_alignment": true
+}

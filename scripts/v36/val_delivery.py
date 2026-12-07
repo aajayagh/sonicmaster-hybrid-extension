@@ -49,15 +49,17 @@ def private_version(api, ref):
 
 
 def download(url):
-    for attempt in range(3):
+    for _ in range(3):
         try:
             with requests.get(url, timeout=(20, 100)) as r:
-                if r.status_code != 200:
+                if r.status_code == 200:
+                    return r.content
+                if r.status_code not in (408, 429, 500, 502, 503, 504):
                     raise RuntimeError(f"Artifact returned HTTP {r.status_code}")
-                return r.content
-        except requests.RequestException:
-            if attempt == 2:
-                raise RuntimeError("Incomplete artifact transfer") from None
+                reason = f"HTTP {r.status_code}"
+        except requests.RequestException as exc:
+            reason = type(exc).__name__
+    raise RuntimeError(f"Incomplete artifact transfer after three attempts: {reason}")
 
 
 def collect(ref, kind, shard):
@@ -121,8 +123,14 @@ def collect(ref, kind, shard):
         data = download(url)
         if hashlib.sha256(data).hexdigest() != info[sid]["sha256"]:
             raise ValueError("Received different bytes for " + sid)
-        with path.open("xb") as f:
-            f.write(data)
+        with TemporaryDirectory(dir=folder) as work:
+            tmp = Path(work) / path.name
+            tmp.write_bytes(data)
+            try:
+                os.link(tmp, path)
+            except FileExistsError:
+                if sha(path) != info[sid]["sha256"]:
+                    raise ValueError("Concurrent transfer differs for " + sid) from None
 
     with ThreadPoolExecutor(3) as pool:
         list(pool.map(transfer, entries.items()))
@@ -162,6 +170,7 @@ def create(owner, kind):
                 path = folder / "audio" / (sid + ".flac")
                 if sha(path) != r["sha256"]:
                     raise ValueError("Changed local FLAC: " + sid)
+                check_workspace()
                 tar.add(path, arcname=path.name, recursive=False)
                 allrows.append({**r, "shard": shard, "path": stem + "/" + path.name})
         origins.append(

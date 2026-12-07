@@ -1,0 +1,366 @@
+{
+  "backend": "cpu",
+  "parity_sha256": "e9a55f7379447174ac94153455f61bd638158b4b3768507221289a24a52bfc75",
+  "rows": [
+    {
+      "sample_id": "1029127_deg1",
+      "source_id": "1029127",
+      "registered_prompt": "Remove the echo!",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": -44,
+      "lag_input_to_new": -44,
+      "max_abs_lsb": 30,
+      "rms_lsb": 0.5038903580887475,
+      "delta_ssim": -4.3627799417578217e-07,
+      "delta_kl1000": 8.492497727274895e-05,
+      "delta_pq_vs_history": -1.33514404296875e-05,
+      "pq_rescore_drift": -3.814697265625e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg2",
+      "source_id": "1029127",
+      "registered_prompt": "Make the audio feel more spacious and open.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 1,
+      "lag_input_to_new": 1,
+      "max_abs_lsb": 28,
+      "rms_lsb": 0.5564472338898651,
+      "delta_ssim": 3.277676108304206e-07,
+      "delta_kl1000": 0.00010349322110414505,
+      "delta_pq_vs_history": -3.337860107421875e-06,
+      "pq_rescore_drift": -1.9073486328125e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg3",
+      "source_id": "1029127",
+      "registered_prompt": "Clean up the muddiness in the low-mids.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 0,
+      "lag_input_to_new": 0,
+      "max_abs_lsb": 19,
+      "rms_lsb": 0.3688084017935697,
+      "delta_ssim": -1.7524824047487897e-07,
+      "delta_kl1000": 5.2852556109428406e-05,
+      "delta_pq_vs_history": -6.67572021484375e-06,
+      "pq_rescore_drift": -3.337860107421875e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg4",
+      "source_id": "1029127",
+      "registered_prompt": "Bring the sound closer and more focused.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": -39,
+      "lag_input_to_new": -39,
+      "max_abs_lsb": 13,
+      "rms_lsb": 0.2516652087622693,
+      "delta_ssim": 9.166062531207331e-08,
+      "delta_kl1000": 0.0001501757651567459,
+      "delta_pq_vs_history": -1.430511474609375e-06,
+      "pq_rescore_drift": -3.337860107421875e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg5",
+      "source_id": "1029127",
+      "registered_prompt": "This audio is clipping, can you please remove it? Reduce the roominess or echo.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": -18,
+      "lag_input_to_new": -18,
+      "max_abs_lsb": 3,
+      "rms_lsb": 0.16319010625659497,
+      "delta_ssim": -2.1480816486674215e-07,
+      "delta_kl1000": -3.050081431865692e-05,
+      "delta_pq_vs_history": -8.106231689453125e-06,
+      "pq_rescore_drift": -3.814697265625e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg6",
+      "source_id": "1029127",
+      "registered_prompt": "Can you make this audio stereo, please? Make this sound darker!",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 1,
+      "lag_input_to_new": 1,
+      "max_abs_lsb": 18,
+      "rms_lsb": 0.25749867116011455,
+      "delta_ssim": -6.848096367750856e-08,
+      "delta_kl1000": 4.668254405260086e-05,
+      "delta_pq_vs_history": -5.245208740234375e-06,
+      "pq_rescore_drift": -3.337860107421875e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1029127_deg7",
+      "source_id": "1029127",
+      "registered_prompt": "Let the audio breathe more and improve the dynamics. Make the audio sound like it was recorded with a higher-quality microphone. Remove the church effect, please, lol.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 0,
+      "lag_input_to_new": 0,
+      "max_abs_lsb": 168,
+      "rms_lsb": 1.6869355573383362,
+      "delta_ssim": -7.178783008598977e-07,
+      "delta_kl1000": -6.670597940683365e-05,
+      "delta_pq_vs_history": -2.3365020751953125e-05,
+      "pq_rescore_drift": -4.76837158203125e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1033260_deg1",
+      "source_id": "1033260",
+      "registered_prompt": "Restore the dynamics of the audio.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 0,
+      "lag_input_to_new": 0,
+      "max_abs_lsb": 1,
+      "rms_lsb": 0.13960656190501214,
+      "delta_ssim": -1.2534724558310728e-07,
+      "delta_kl1000": 6.298068910837173e-05,
+      "delta_pq_vs_history": 8.726119995117188e-05,
+      "pq_rescore_drift": -3.337860107421875e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1033260_deg2",
+      "source_id": "1033260",
+      "registered_prompt": "Remove the church effect, please, lol.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 1,
+      "lag_input_to_new": 1,
+      "max_abs_lsb": 3,
+      "rms_lsb": 0.16798586141883462,
+      "delta_ssim": 1.051401840035382e-07,
+      "delta_kl1000": 3.958120942115784e-06,
+      "delta_pq_vs_history": 8.58306884765625e-06,
+      "pq_rescore_drift": -1.9073486328125e-06,
+      "chunk_max_abs": 0.0
+    },
+    {
+      "sample_id": "1033260_deg3",
+      "source_id": "1033260",
+      "registered_prompt": "Make the audio louder and more powerful.",
+      "formats_sr_channels_frames_subtype": {
+        "input": [
+          44100,
+          2,
+          1323000,
+          "PCM_16"
+        ],
+        "archive": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ],
+        "regenerated": [
+          44100,
+          2,
+          1320960,
+          "PCM_16"
+        ]
+      },
+      "lag_archive_to_new": 0,
+      "lag_input_to_archive": 0,
+      "lag_input_to_new": 0,
+      "max_abs_lsb": 63,
+      "rms_lsb": 0.6247837561955448,
+      "delta_ssim": 2.3683090006887397e-06,
+      "delta_kl1000": -2.2351741790771484e-05,
+      "delta_pq_vs_history": -0.000118255615234375,
+      "pq_rescore_drift": -1.9073486328125e-06,
+      "chunk_max_abs": 0.0
+    }
+  ],
+  "max_abs_delta_pq": 0.000118255615234375,
+  "above_0_05_over_1000": [
+    "1033260_deg1",
+    "1033260_deg3"
+  ],
+  "max_abs_delta_ssim": 2.3683090006887397e-06,
+  "max_abs_rescorer_drift": 4.76837158203125e-06,
+  "max_rms_lsb": 1.6869355573383362,
+  "same_hybrid_alignment": true,
+  "all_direct_lags_zero": true
+}

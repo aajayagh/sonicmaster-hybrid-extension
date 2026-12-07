@@ -1,0 +1,311 @@
+{
+  "mode": "parity",
+  "shard": 0,
+  "shards": 1,
+  "config": {
+    "teacher_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+    "revisions": {
+      "sonicmaster": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+      "vae": "f21265c1e2710b3bd2386596943f0007f55f802e",
+      "text": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    },
+    "weight_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+    "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+    "radar_sha256": "eb02cc4890c6b8b8e1b479f80e4b08b54597014563e1f9ef172bf25ce4bc0702",
+    "torch": "2.11.0+cpu",
+    "backend": "cpu",
+    "cuda": null,
+    "gpu": null,
+    "device_count": 0,
+    "tf32_matmul": true,
+    "tf32_cudnn": true,
+    "steps": 10,
+    "solver": "Euler",
+    "seed": 0,
+    "guidance": 1.0,
+    "duration_s": 30,
+    "precision": "fp32",
+    "packages": {
+      "diffusers": "0.35.1",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "audiobox-aesthetics": "0.0.4",
+      "soundfile": "0.14.0"
+    }
+  },
+  "rows": [
+    {
+      "sample_id": "1029127_deg1",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "b901160cba8098fec8154f16abda97b32c0f5bc77028dffc5766990b53bf197d",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "51f639ccdb32e3d96a4d04af2ec5c3c0d0d887a52f47bb2b64b8f2597d1aa58b",
+          "frames": 1320960,
+          "u_loc_mean": 0.16479538215531242,
+          "u_eff_mean": 0.06692853280239636,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "reused_waveform_sha256": "b901160cba8098fec8154f16abda97b32c0f5bc77028dffc5766990b53bf197d",
+      "pq_regenerated": 6.816190242767334,
+      "pq_original_rescored": 6.816199779510498,
+      "pq_historical": 6.816203594207764,
+      "delta_pq": -1.33514404296875e-05,
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.00091552734375,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg2",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "7460291c7062225b1aa6a73cc8263e12bf4f6dadf9cce2f0ff46a3e55a00f531",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "f2b894653414da9a0caa036c0cc32b874cebc60928608709dc7df753075a8a6e",
+          "frames": 1320960,
+          "u_loc_mean": 0.01123878587451246,
+          "u_eff_mean": 0.0,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.0008544921875,
+      "pq_regenerated": 7.0445780754089355,
+      "pq_original_rescored": 7.04457950592041,
+      "pq_historical": 7.044581413269043,
+      "delta_pq": -3.337860107421875e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg3",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "6de22ae10ab899494d91b60472476dceff78ea32b303222ee88ed480bd58dcf5",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "c373975b90a1d79740d6d58d6b2ee36d09499b00137c24765b00f91313b6a45a",
+          "frames": 1320960,
+          "u_loc_mean": 0.032427423944075905,
+          "u_eff_mean": 0.0007260448684165669,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.000579833984375,
+      "pq_regenerated": 6.9058918952941895,
+      "pq_original_rescored": 6.905895233154297,
+      "pq_historical": 6.905898571014404,
+      "delta_pq": -6.67572021484375e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg4",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "83f9c56abfd4a0d3574bdf037409d1ac0bd1c52371ef9a9e4355f619eea85fd9",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "871c2524f7589c4d3c00ad9a8a8d92a64b88739ce075d052d924a489a37468cd",
+          "frames": 1320960,
+          "u_loc_mean": 0.3000996741983626,
+          "u_eff_mean": 0.20639177577363121,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.000396728515625,
+      "pq_regenerated": 6.811401844024658,
+      "pq_original_rescored": 6.811399936676025,
+      "pq_historical": 6.811403274536133,
+      "delta_pq": -1.430511474609375e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg5",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "d9a4a231ed7743ecbb9900a7ac2c95f2c9a24b9d2b7859ce6de4b74df9249d58",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "ae225029746759ffbb9ee30b60bcb6dcbe3962aff48bde7f9adb84aad821f1c7",
+          "frames": 1320960,
+          "u_loc_mean": 0.35566728976037765,
+          "u_eff_mean": 0.33530892266167533,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 9.1552734375e-05,
+      "pq_regenerated": 6.73158597946167,
+      "pq_original_rescored": 6.731590270996094,
+      "pq_historical": 6.731594085693359,
+      "delta_pq": -8.106231689453125e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg6",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "a2dc6faeb15e108de263a681c8456019ec1a8d8fcc0c1dee30585f102d991376",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "dcfe0600d0550024578041c8872fffe582b9783bf9c807585b71dbcdd167b93c",
+          "frames": 1320960,
+          "u_loc_mean": 0.026662433933880594,
+          "u_eff_mean": 0.00016756382926056782,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.00054931640625,
+      "pq_regenerated": 7.093254089355469,
+      "pq_original_rescored": 7.093255996704102,
+      "pq_historical": 7.093259334564209,
+      "delta_pq": -5.245208740234375e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1029127_deg7",
+      "source_id": "1029127",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "5d67eb40f3bc8a5b66024c442b460a42969fa5b7e86c7a030d41cea8c7497efa",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "4b3f4efce912d34b44cea5044608109bc0d48cb12843d8a2e9be38941c81c80d",
+          "frames": 1320960,
+          "u_loc_mean": 0.5171583063072629,
+          "u_eff_mean": 0.7724031938446893,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.005126953125,
+      "pq_regenerated": 6.510543346405029,
+      "pq_original_rescored": 6.510561943054199,
+      "pq_historical": 6.510566711425781,
+      "delta_pq": -2.3365020751953125e-05,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1033260_deg1",
+      "source_id": "1033260",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "88168b20f61cb742cd07447c05b3ef98be7f6619b6134f1141e7bf82c8277bcb",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "17593a02248715d1e1e5a967899cf72b11b95b2be73a6a0f2d1c9c8177986c35",
+          "frames": 1320960,
+          "u_loc_mean": 0.2424122111664878,
+          "u_eff_mean": 0.08651877432647678,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 3.0517578125e-05,
+      "pq_regenerated": 7.701375961303711,
+      "pq_original_rescored": 7.701285362243652,
+      "pq_historical": 7.70128870010376,
+      "delta_pq": 8.726119995117188e-05,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1033260_deg2",
+      "source_id": "1033260",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "0ea886e580090ded8f54a6230762fe5ec6b9d3df56205761a3fc3ee6471659dd",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "7897b0251ff0e1e1572da1ab298cfd6fc93fe9cdb3a35b9d1fdafeba03311429",
+          "frames": 1320960,
+          "u_loc_mean": 0.7629023922814263,
+          "u_eff_mean": 0.9999988542662727,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 9.1552734375e-05,
+      "pq_regenerated": 7.455862522125244,
+      "pq_original_rescored": 7.455852031707764,
+      "pq_historical": 7.4558539390563965,
+      "delta_pq": 8.58306884765625e-06,
+      "teacher_pass": true
+    },
+    {
+      "sample_id": "1033260_deg3",
+      "source_id": "1033260",
+      "frames": 1320960,
+      "arms": {
+        "A0_regenerated": {
+          "sha256": "934d9293808e3158d90cafffd40d3d41e2296d5f46e64acadf5e881183e68ce9",
+          "frames": 1320960
+        },
+        "v3_gt": {
+          "sha256": "477d563a1b40fcf6f0b9440fb6555fcf4bbbb9754eacfb062986ce9d3c5414ab",
+          "frames": 1320960,
+          "u_loc_mean": 0.15671765638722313,
+          "u_eff_mean": 0.055460966606107026,
+          "chunk_parity_max_abs": 0.0
+        }
+      },
+      "byte_equal": false,
+      "original_frames": 1320960,
+      "new_frames": 1320960,
+      "pcm_max_abs": 0.001922607421875,
+      "pq_regenerated": 7.809917449951172,
+      "pq_original_rescored": 7.810033798217773,
+      "pq_historical": 7.810035705566406,
+      "delta_pq": -0.000118255615234375,
+      "teacher_pass": true
+    }
+  ],
+  "pq_checkpoint_sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+  "passed": true
+}

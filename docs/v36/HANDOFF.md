@@ -14,4 +14,4 @@ Năm shard đã có receipt đủ 700 input mỗi shard. S3 R3 dùng lại 47 FL
 
 CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. γ=1 đã tái lập trên Dev 280. Receipt `artifacts/v36/medley/gamma_gate.json` đã đủ để chạy arm này trên hai bài Sample sau parity A0/v3 của backend tương ứng.
 
-Kaggle CPU đã tái sinh đúng độ dài A0 trên một clip, ΔPQ −0,00001335. Receipt `medley_cpu_result.json` xác nhận backend CPU khi đủ cả mười clip. Cùng receipt có thể dùng cho W4 trên CPU. Cổng GPU dùng `result.json`. Khi đã gửi một panel, theo dõi các shard đã chọn để tránh chạy lặp trên backend khác.
+Kaggle CPU đã đạt parity trên mười clip. Receipt `medley_cpu_result.json` và phép chẩn đoán `cpu_audio_diagnostics.json` ghi kết quả A0/v3. Ba shard W4 và hai shard MedleyDB đã dùng backend CPU. Các ref và bước chấm nằm trong NEXT_ACTIONS.md. Cổng GPU `result.json` phục vụ năm shard xuất A0 val.

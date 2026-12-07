@@ -15,6 +15,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import requests
+
 ROOT = Path(__file__).resolve().parents[2]
 BRANCH = "bao/v5-blindprompt-ext-valgen"
 AUTH = Path.home() / "Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v24"
@@ -64,14 +66,20 @@ def snapshot(api, owner):
                 str(kernel.last_run_time),
             ]
             record = cache.get(ref, {})
-            # ListKernels sometimes omits the version ID. A queued new run already has a new
-            # last_run_time. Recheck all recent sessions directly even on a cache hit.
+            # ListKernels can omit version IDs. This controller submits a new V36
+            # slug for each attempt. A completed, receipted run can be identified by
+            # that slug and its exact run time from the fresh account listing.
             last = kernel.last_run_time
             older = last is not None and last.replace(
                 tzinfo=timezone.utc
             ) < datetime.now(timezone.utc) - timedelta(days=2)
+            our_run = (
+                last is not None
+                and ref.startswith(owner + "/sc203-v36-")
+                and (ROOT / ".git/v36-jobs" / ref / "receipt.json").is_file()
+            )
             if (
-                (kernel.current_version_number or older)
+                (kernel.current_version_number or older or our_run)
                 and record.get("version") == version
                 and record.get("status") in FINAL
             ):
@@ -80,6 +88,8 @@ def snapshot(api, owner):
             states[ref] = str(api.kernels_status(ref).status).rsplit(".", 1)[-1].upper()
             if states[ref] in FINAL:
                 cache[ref] = {"version": version, "status": states[ref]}
+            else:
+                cache.pop(ref, None)
     finally:
         tmp = cache_path.with_suffix(".partial")
         tmp.write_text(json.dumps(cache))
@@ -200,4 +210,13 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except requests.HTTPError as exc:
+        if exc.response is None or exc.response.status_code != 429:
+            raise
+        after = exc.response.headers.get("Retry-After")
+        detail = f" Retry-After: {after}." if after else ""
+        raise SystemExit(
+            "Kaggle rate-limited the request (HTTP 429)." + detail
+        ) from None

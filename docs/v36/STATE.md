@@ -11,10 +11,10 @@ DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng 
 DONE — v3 trên CPU: max abs một chunk = 0; sai khác Mel-SSIM toàn clip = −8,86e−8.
 DONE — Phép thử BCa và FAD có lặp nguồn đạt đối chiếu độc lập trên Kaggle CPU.
 DONE — B2_gamma1 trên Dev 40/280 có PQ 7,598208, Mel-SSIM 0,791036. ΔPQ với A0_gt −0,04703, CI95 [−0,09524 đến −0,00695].
-IN PROGRESS — GPU parity R1 xếp hàng. A0 CPU clip đầu lệch −0,00001335 PQ. Đang xác minh đủ 10 clip trước khi chạy panel trên cùng CPU.
+DONE — CPU parity 10/10. Max |ΔPQ| 0,00011826, trung bình |ΔPQ| 0,00002756, chunk v3 = 0. Cả 10 cặp khớp frame và độ trễ.
 DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 ID/500 nguồn, gồm 1.822 FLAC riêng và 1.678 FLAC Parquet.
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
-NOT STARTED — Điểm W4, điểm MedleyDB và xuất A0 val.
+IN PROGRESS — Đã gửi 3 shard W4 CPU (98/91/91 clip) và 2 shard MedleyDB CPU (8/8 clip). Xuất A0 val còn chờ GPU parity R1.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

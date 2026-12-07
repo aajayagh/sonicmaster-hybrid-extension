@@ -203,6 +203,10 @@ def run(mode, shard, shards, out, cpu=False):
     v3 = inf.load_v3(device=device)
     if mode == "w4":
         receipt["parity_sha256"] = inf.sha(proof_path)
+        receipt["blind_prompt"] = inf.BLIND
+        receipt["dev_manifest_sha256"] = protocol["dev_manifest_sha256"]
+        receipt["expected_clips"] = len(rows)
+        receipt["expected_sources"] = len(sources)
     for i, row in enumerate(rows):
         sid = row["sample_id"]
         n = row["frames"]
@@ -236,11 +240,10 @@ def run(mode, shard, shards, out, cpu=False):
                 delta_pq=probe["delta_pq_vs_history"],
             )
         actual = inf.array(a_path, n)
-        old_full = inf.array(old)
         if mode == "parity":
             measured.update(
                 byte_equal=inf.sha(a_path) == row["sha256"]["A0"],
-                original_frames=len(old_full),
+                original_frames=len(inf.array(old)),
                 new_frames=len(raw),
                 pcm_max_abs=float(np.max(np.abs(actual - a0_gt))),
             )
@@ -303,6 +306,9 @@ def run(mode, shard, shards, out, cpu=False):
             r["teacher_pass"] and r["arms"]["v3_gt"]["chunk_parity_max_abs"] < 1e-4
             for r in receipt["rows"]
         )
+        save(out / "infer_receipt.json", receipt)
+    else:
+        receipt["complete"] = len(receipt["rows"]) == receipt["expected_clips"]
         save(out / "infer_receipt.json", receipt)
     print("COMPLETE", mode, len(rows), receipt.get("passed"), flush=True)
 

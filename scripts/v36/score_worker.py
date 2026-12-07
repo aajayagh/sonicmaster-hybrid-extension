@@ -101,10 +101,24 @@ def get_listing(panel):
     radar = {}
     inference_runs = set()
     receipt_hashes = []
+    registered = {r["sample_id"]: r for r in rows}
+    dev_hash = inf.sha(MANIFEST) if panel == "dev" else None
     for p in Path("/kaggle/input").rglob(receipt_name):
         rec = json.loads(p.read_text())
         if panel == "dev" and rec["mode"] != "w4":
             continue
+        if (
+            panel == "dev"
+            and "expected_clips" in rec
+            and (
+                not rec.get("complete")
+                or rec["expected_clips"] != len(rec["rows"])
+                or rec["expected_sources"] != len({r["source_id"] for r in rec["rows"]})
+                or rec["blind_prompt"] != inf.BLIND
+                or rec["dev_manifest_sha256"] != dev_hash
+            )
+        ):
+            raise ValueError("Incomplete or differently registered W4 inference")
         if panel == "medley" and rec["manifest_sha256"] != inf.sha(manifest):
             raise ValueError("Inference and scoring use different MedleyDB manifests")
         inference_runs.add(
@@ -113,6 +127,10 @@ def get_listing(panel):
         receipt_hashes.append(inf.sha(p))
         for r in rec["rows"]:
             sid = r["sample_id"]
+            if sid not in registered or r["source_id"] != registered[sid]["source_id"]:
+                raise ValueError("Different source registration: " + sid)
+            if panel == "dev" and r["frames"] != registered[sid]["frames"]:
+                raise ValueError("Different Dev scoring interval: " + sid)
             if sid in derived:
                 raise ValueError("Duplicated infer record " + sid)
             derived[sid] = {}
@@ -129,7 +147,7 @@ def get_listing(panel):
                 derived[sid][arm] = path
                 if "u_loc_mean" in data:
                     radar[sid][arm] = {k: data[k] for k in ("u_eff_mean", "u_loc_mean")}
-    if set(derived) != {r["sample_id"] for r in rows} or len(inference_runs) != 1:
+    if set(derived) != registered.keys() or len(inference_runs) != 1:
         raise ValueError(
             "Inference must cover the panel with one backend and parity receipt"
         )

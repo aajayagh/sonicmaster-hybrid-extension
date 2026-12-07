@@ -27,13 +27,13 @@ SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6
 
 ## Parity, W4 và MedleyDB
 
-Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Phép so sánh prompt W4 còn chờ parity A0 tái sinh. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi suy luận. W4 dùng cùng backend CPU đã đối chiếu với A0 lưu trữ trên 10 clip. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
 
-Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Đây là kiểm dữ liệu đầu vào, điểm so sánh đang phụ thuộc phép chạy parity và scorer. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
+Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Điểm MedleyDB sẽ lấy từ cùng lượt chấm bốn arm trên hai bài này. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
 
 ### Kiểm tra scorer trên WAV A0 lưu trữ
 
-Trên 10 clip đầu của hai nguồn Dev, sai khác PQ tuyệt đối lớn nhất giữa lần chấm mới và cột `pq_A0` là 0,0000047684. Cả 10 clip đều nằm trong biên ±0,01. Phép kiểm này dùng WAV A0 gốc đã xác minh byte. Parity của A0 tái sinh và v3 sẽ được ghi từ receipt GPU riêng. [10 hiệu PQ theo ID](../../artifacts/v36/parity/archived_a0_pq.json)
+Trên 10 clip đầu của hai nguồn Dev, sai khác PQ tuyệt đối lớn nhất giữa lần chấm mới và cột `pq_A0` là 0,0000047684. Cả 10 clip đều nằm trong biên ±0,01. Phép kiểm này dùng WAV A0 gốc đã xác minh byte. [10 hiệu PQ theo ID](../../artifacts/v36/parity/archived_a0_pq.json)
 
 | Phép đo mới | Nguồn | Clip | Sai khác tối đa | So với ngưỡng −0,05 PQ |
 |---|---:|---:|---:|---|
@@ -63,6 +63,12 @@ Kiểm toán thống kê trên dữ liệu tổng hợp, B = 2.000, cho sai khá
 ### A0 tái sinh trên CPU Kaggle
 
 Trên `1029127_deg1`, A0 tái sinh bằng fp32 từ 1.323.000 frame đầu vào cho 1.320.960 frame đầu ra, cùng độ dài với A0 gốc. Hash WAV khác, sai khác PCM tuyệt đối lớn nhất là 0,00091553. PQ mới bằng 6,81619024, thấp hơn điểm lưu trữ 0,00001335 và nằm trong biên ±0,01 cho clip này. Phép kiểm 10 clip cho đường CPU của MedleyDB dùng lại waveform trên. [Receipt một clip](../../artifacts/v36/parity/a0_cpu_waveform.json)
+
+**Cả 10 clip thuộc hai nguồn đều đạt dung sai A0 ±0,01 PQ và chunk v3 có sai khác tuyệt đối bằng 0.** Cả 10 WAV tái sinh có hash khác bản lưu. Sai khác tuyệt đối lớn nhất về PQ là 0,00011826. Tám clip nằm trong mốc kiểm nhanh 0,00005, bằng 1/1.000 biên khoa học 0,05. [Receipt parity 10 clip](../../artifacts/v36/parity/medley_cpu_result.json)
+
+Hai clip vượt mốc kiểm nhanh là `1033260_deg1` (ΔPQ +0,00008726) và `1033260_deg3` (−0,00011826). Sai khác đỉnh trên PCM16 lần lượt là 1 và 63 đơn vị lượng tử. Cả 10 cặp đầu ra đều là PCM16 stereo 44,1 kHz, có 1.320.960 frame và độ trễ giữa hai bản bằng 0 mẫu. Bước căn teacher với input cũng chọn cùng độ trễ trên từng cặp. Sai khác Mel-SSIM tối đa là 0,00000237 và sai khác PQ do chấm lại chính WAV lưu trữ tối đa là 0,00000477. [PCM, độ trễ, prompt đăng ký và điểm từng clip](../../artifacts/v36/parity/cpu_audio_diagnostics.json)
+
+Trên tập parity cố định, sai khác PQ tuyệt đối trung bình là 0,00002756, nhỏ hơn mốc 0,00005. Hiệu PQ trung bình có dấu là −0,00000839. Sau khi kiểm riêng hai clip trên, V36 dùng cùng backend CPU cho suy luận Dev và MedleyDB. Năm shard A0 val có cổng GPU riêng. [Tổng hợp số học trên Kaggle](../../artifacts/v36/parity/cpu_parity_summary.json)
 
 ## Tái lập γ=1 trên Dev 280
 
