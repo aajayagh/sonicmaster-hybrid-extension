@@ -25,6 +25,8 @@ SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6
 | 4 | 100 | 375 | 325 | 700 |
 | **Tổng** | **500** | **1.822** | **1.678** | **3.500** |
 
+Đã thử trực tiếp bước chuẩn bị input của runner trên Kaggle CPU ở shard 3. Worker đọc đúng manifest khóa và đưa đủ 700 clip của 100 nguồn qua bước PCM16, gồm 372 FLAC riêng và 328 FLAC từ Parquet. Cả 700 đầu vào có 1.323.000 frame stereo ở 44,1 kHz. Số lượt suy luận A0 trong phép kiểm này bằng 0. [Receipt trên Kaggle](../../artifacts/v36/val/mount_s3.json)
+
 ## Parity, W4 và MedleyDB
 
 Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi suy luận. W4 dùng cùng backend CPU đã đối chiếu với A0 lưu trữ trên 10 clip. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)

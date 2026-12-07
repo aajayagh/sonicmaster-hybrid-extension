@@ -7,20 +7,12 @@ import io
 import json
 import os
 import re
-import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import requests
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(
-    0,
-    str(
-        Path.home() / "Documents/ChatGPT/sc203/.worktrees/research-v5-panel/scripts/v24"
-    ),
-)
-from kaggle_access import authenticate, output_pages
+from kaggle_control import ROOT, authenticate
 
 
 def check_private_package(api, ref):
@@ -59,6 +51,8 @@ def keep_bytes(path, data):
 
 
 def inspect(ref, names):
+    from kaggle_access import output_pages
+
     owner, slug = ref.split("/")
     if owner == "aajayagh" or not re.fullmatch(r"sc203-v36-[a-z0-9-]+", slug):
         raise ValueError("Expected a private V36 compute job")

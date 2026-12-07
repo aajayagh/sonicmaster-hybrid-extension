@@ -19,3 +19,5 @@ Kaggle CPU đã đạt parity trên mười clip. Receipt `medley_cpu_result.jso
 Hai bài MedleyDB Sample đã hoàn tất. `maitvng/sc203-v36-medley-summary-r1` đã được đối chiếu với các scorer spectral và perceptual-cpu R1. Trong `artifacts/v36/medley/`, hai tệp `infer_s0.json`, `infer_s1.json` ghi từng FLAC, `per_clip.csv` chứa 64 hàng mới và `summary.json` chứa bảng tổng, từng bài, CI và provenance. Đọc mục “MedleyDB — Đo ngoài miền” trong REPORT_V36.md. Ba bài extended còn cần đoạn cắt cũ.
 
 Hai package chấm Dev CPU đã chuẩn bị cho cả ba ref W4. `verify_w4.py` xác nhận từng file đầu ra được liệt kê trên Kaggle và từng ID trong receipt trước khi gửi scorer. `record_scores.py` đối chiếu các SHA của shard mà hai scorer thật sự đã dùng. Gói val bảo toàn dấu xuống dòng của manifest khóa.
+
+Sau khi sửa đóng gói val, `doanemily/sc203-v36-val-mount-s3-r1` đã kiểm được đủ 700 clip qua đúng bước chuẩn bị PCM của runner. Kết quả `artifacts/v36/val/mount_s3.json` ghi 0 lượt suy luận A0. Phần sinh val bắt đầu sau parity GPU.

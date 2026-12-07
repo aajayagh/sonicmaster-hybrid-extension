@@ -1,0 +1,27 @@
+{
+  "shard": 3,
+  "clips": 700,
+  "sources": 100,
+  "manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "stage_receipt_sha256": "ccc9639ba95fe1962f444922105b1cb5331dcd1680361a769f9ba00ea67be821",
+  "input_counts": {
+    "parquet": 328,
+    "native": 372
+  },
+  "frames_per_clip": 1323000,
+  "channels": 2,
+  "sample_rate": 44100,
+  "teacher_input_examples": {
+    "parquet": {
+      "sample_id": "1028900_deg1",
+      "input_sha256": "8d64aa50d9753558dc2f527f9e231df857ea50a3dc2b7304060103bd8b6bd722",
+      "teacher_input_f32le_sha256": "cbdaf5f7c1984724a748a43521d7b7775e630a38835b1cd6aae727a1120a8031"
+    },
+    "native": {
+      "sample_id": "106585_deg1",
+      "input_sha256": "18daf40159d4bd4729e847ac854a907520578571d951c8139ab5ee62a6507e14",
+      "teacher_input_f32le_sha256": "5dc030c076b0eb6545f7960453ec2c8035f95f86ba481c91db8b1d0fd4e1be78"
+    }
+  },
+  "a0_forward_calls": 0
+}

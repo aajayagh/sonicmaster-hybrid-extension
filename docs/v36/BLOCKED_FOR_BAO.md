@@ -5,3 +5,5 @@
 Đã kiểm thêm lịch sử nhánh cho hai tệp provenance/manifest cũ và tìm thư mục cùng ba bản phối theo tên trên Drive được kết nối. Không thấy bản extended. Danh mục MedleyDB v2 trên Mac xác nhận tên bài nhưng chỉ có metadata.
 
 Đã tìm riêng bảng V3 của ngày 30/11 theo tên thí nghiệm và các giá trị PQ lịch sử trên Drive, trong tài liệu SC203 cũ và lịch sử tệp Medley/A1 trên main. Chưa xác minh được số V3 của bộ năm bài. Bảng tham khảo giữ hai dòng A0 và A1 mà Bảo cung cấp.
+
+Hai lượt tìm trong thư SC203 theo tên bộ MedleyDB, tên ba bài và báo cáo nhóm quanh ngày 30/11 đều trả về 0 thư phù hợp.

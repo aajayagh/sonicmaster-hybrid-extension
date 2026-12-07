@@ -76,6 +76,17 @@ def inputs(shard, val, rows):
     return paths
 
 
+def teacher_input(path, sid):
+    x = inf.array(path)
+    if x.shape != (1323000, 2):
+        raise ValueError("Wrong full-length A0 input " + sid)
+    # Match the PCM16 WAV fed to the teacher in the original stage.
+    tmp = io.BytesIO()
+    sf.write(tmp, x, 44100, format="WAV", subtype="PCM_16")
+    tmp.seek(0)
+    return inf.array(tmp)
+
+
 def run(shard, kind, out):
     import torch
 
@@ -125,14 +136,7 @@ def run(shard, kind, out):
     for i, row in enumerate(rows):
         sid = row["sample_id"]
         source, input_sha = files[sid]
-        x = inf.array(source)
-        if x.shape != (1323000, 2):
-            raise ValueError("Wrong full-length A0 input " + sid)
-        # The original stage feeds a PCM16 WAV. This round-trip also defines the path for higher-bit native FLACs.
-        tmp = io.BytesIO()
-        sf.write(tmp, x, 44100, format="WAV", subtype="PCM_16")
-        tmp.seek(0)
-        x = inf.array(tmp)
+        x = teacher_input(source, sid)
         prompt = row["prompt"] if kind == "gt" else inf.BLIND
         y = inf.a0(teacher, x, prompt)
         f = out / "audio" / (sid + ".flac")

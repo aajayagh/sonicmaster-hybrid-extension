@@ -20,3 +20,5 @@ Cả năm shard đã có `ready_sN.json`. S1 R3 lấy xong bảy variant cuối 
 Đã lưu phép kiểm scorer phổ ở `artifacts/v36/parity/spectral_check/`. W4 dùng cùng đường chấm phổ này cho năm arm.
 
 Sau khi sinh và thu đủ năm shard A0, `val_delivery.py gt create maitvng` tạo dataset private. Đóng gói `pack_evaluation.py verify --kind gt` lúc dataset ở trạng thái ready, rồi gửi CPU readback. Khi xong, chạy `val_delivery.py gt record <ref-kernel-verify>` để kiểm lại quyền riêng tư, phiên bản và SHA của manifest từ Kaggle. Lệnh ghi `gt_a0_manifest.csv` và `gt_dataset_receipt.json` vào `artifacts/v36/val/`.
+
+Đã đối chiếu `doanemily/sc203-v36-val-mount-s3-r1`. Worker Kaggle CPU mở đúng manifest và chuẩn bị được PCM đầu vào của cả 700 clip shard 3. Kết quả ở `artifacts/v36/val/mount_s3.json`. Năm shard sinh A0 vẫn theo cổng parity GPU.
