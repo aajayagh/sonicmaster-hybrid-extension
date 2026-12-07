@@ -1,0 +1,126 @@
+{
+  "manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "sort": "sample_id ascending",
+  "clips": [
+    {
+      "sample_id": "1029127_deg1",
+      "source_id": "1029127",
+      "prompt": "Remove the echo!",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "4e52a60eb5c26295c8b468519e85cc976beecf6364ff2cc2e95b0b8dcb927d4c",
+        "A0": "99378aa4505603d47464133f6eab5804754206522f3dc605bb073024cf5a64e6"
+      },
+      "pq_A0": 6.816203594207764
+    },
+    {
+      "sample_id": "1029127_deg2",
+      "source_id": "1029127",
+      "prompt": "Make the audio feel more spacious and open.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "3ae28b9f37e5dd6e19ff14c9d1f2452fc40a99e4dda8e3671814ebf8e4a5e664",
+        "A0": "94c4b809a4f92b0fd1cf03c26bd8127f6e23b451b07fd4593c7f8b60808a087d"
+      },
+      "pq_A0": 7.044581413269043
+    },
+    {
+      "sample_id": "1029127_deg3",
+      "source_id": "1029127",
+      "prompt": "Clean up the muddiness in the low-mids.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "ae59ba8619e0a88ea0bd9612dc68fba72ed6d0e08e58b6f3cca307fa6d1a774d",
+        "A0": "2b9348f75ae3358e74012d9990108111b8fd1a5cab46fc15e8d9a9fd079f8710"
+      },
+      "pq_A0": 6.905898571014404
+    },
+    {
+      "sample_id": "1029127_deg4",
+      "source_id": "1029127",
+      "prompt": "Bring the sound closer and more focused.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "c9577dade0091549fb8e659036c42cca324d102a1b906ebbd8f4aa2e967d5b57",
+        "A0": "301c73f5581f22b94cd0ae017b4785eaf7db8a274f009bccbb12d535ddde11d6"
+      },
+      "pq_A0": 6.811403274536133
+    },
+    {
+      "sample_id": "1029127_deg5",
+      "source_id": "1029127",
+      "prompt": "This audio is clipping, can you please remove it? Reduce the roominess or echo.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "04a30732fb56f2c5736b537272568bcdc250333a07a958f362c8f3eba7d70716",
+        "A0": "746c0ccc38711f6ed5eabb389587b84ae727db3b981ba6575edd1e0629ee3729"
+      },
+      "pq_A0": 6.731594085693359
+    },
+    {
+      "sample_id": "1029127_deg6",
+      "source_id": "1029127",
+      "prompt": "Can you make this audio stereo, please? Make this sound darker!",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "c0e891f5deab465a8e3691925bdc6a734631540e149d5dfc296030f039ac52c1",
+        "A0": "2159ff615e79d811e9bf11bbab6c99b6de8ff0a17bc02a68cd6e0592cb183e10"
+      },
+      "pq_A0": 7.093259334564209
+    },
+    {
+      "sample_id": "1029127_deg7",
+      "source_id": "1029127",
+      "prompt": "Let the audio breathe more and improve the dynamics. Make the audio sound like it was recorded with a higher-quality microphone. Remove the church effect, please, lol.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "98a932891427796e5fb166bc5e417e20b88a54e89d25b1f044e2ffd2699f06eb",
+        "input": "994d72086f3b9ebfc35c31ea91b1694b3c0f62a2959e0e6f47701ea0d417006f",
+        "A0": "b53705521c617f4fe788c93c7579bedb62a9046f9e45f47a45dacb10d6e01046"
+      },
+      "pq_A0": 6.510566711425781
+    },
+    {
+      "sample_id": "1033260_deg1",
+      "source_id": "1033260",
+      "prompt": "Restore the dynamics of the audio.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "7e70f73a073154be2456df349330163b8b36e8dfb8d80eba6edf3cd83868ba76",
+        "input": "48ab01742029e753ecafed7c4385646f0373b8c2efc18a661d25073c59daf858",
+        "A0": "5ba7a304f2bf22e14e99682bd72c8ef9138f6e6a7eb79dc49b6c79a298119fc1"
+      },
+      "pq_A0": 7.70128870010376
+    },
+    {
+      "sample_id": "1033260_deg2",
+      "source_id": "1033260",
+      "prompt": "Remove the church effect, please, lol.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "7e70f73a073154be2456df349330163b8b36e8dfb8d80eba6edf3cd83868ba76",
+        "input": "acc6b8f165df0b2d63040f347a1a4499ae8217a0160b5aaec5c6fb819a89bfdc",
+        "A0": "85282223142753e3d2d34f5d3b35ca5d6e26da8a02361436f0844cf6c2443757"
+      },
+      "pq_A0": 7.4558539390563965
+    },
+    {
+      "sample_id": "1033260_deg3",
+      "source_id": "1033260",
+      "prompt": "Make the audio louder and more powerful.",
+      "frames": 1320960,
+      "sha256": {
+        "clean": "7e70f73a073154be2456df349330163b8b36e8dfb8d80eba6edf3cd83868ba76",
+        "input": "188fdfb48508987f0ce4eb46a537ee504cbf02b63d304aa2cc8ed159caaa58ed",
+        "A0": "96bb9baee188497ea09983dfad038293d481fc77875fa8517b30d1704dbec0ca"
+      },
+      "pq_A0": 7.810035705566406
+    }
+  ]
+}

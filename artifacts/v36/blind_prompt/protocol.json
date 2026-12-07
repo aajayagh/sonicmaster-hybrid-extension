@@ -1,0 +1,101 @@
+{
+  "repo_base": "1a47f1cfa5d5e113781c5c61265fb0a4aa5dd374",
+  "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "prompt": "Restore and master this music track",
+  "arms": [
+    "input",
+    "A0_gt",
+    "v3_gt",
+    "A0_blind",
+    "v3_blind"
+  ],
+  "contrasts": [
+    [
+      "v3_blind",
+      "v3_gt"
+    ],
+    [
+      "v3_blind",
+      "A0_blind"
+    ],
+    [
+      "A0_blind",
+      "A0_gt"
+    ],
+    [
+      "v3_gt",
+      "A0_gt"
+    ]
+  ],
+  "groups": [
+    "all",
+    "reverb",
+    "non_reverb",
+    "clip",
+    "single",
+    "multiple"
+  ],
+  "bootstrap": {
+    "seed": 20261119,
+    "B": 2000,
+    "unit": "source_id",
+    "paired": true,
+    "ci": 0.95,
+    "method": "BCa",
+    "estimate": "pooled clips in group",
+    "fad": "recompute pooled embedding distribution on every draw"
+  },
+  "guards": {
+    "min_n": 10,
+    "max_normalized_delta": 0.05,
+    "baseline": "A0",
+    "denominator": "mean input error",
+    "baseline_by_prompt": {
+      "gt": "A0_gt",
+      "blind": "A0_blind"
+    },
+    "comparison": "Compare native guard counts; also report on common A0_gt baseline to isolate moving comparator."
+  },
+  "radar": {
+    "AUROC": "continuous clip mean u_loc vs any reverb tag",
+    "u_eff": "mean per clip then per group",
+    "reverb_tags": [
+      "small",
+      "big",
+      "mix",
+      "real"
+    ]
+  },
+  "alert": {
+    "contrast": [
+      "v3_blind",
+      "v3_gt"
+    ],
+    "group": "all",
+    "pq_delta_lte": -0.05,
+    "ssim_delta_lte": -0.02,
+    "metric_requires_ci_upper_lt": 0,
+    "guard_fail_count_increase_gt": 0,
+    "reverb_auc_drop_gt": 0.05,
+    "logic": "any"
+  },
+  "acceptance_delta_pq_vs_own_A0": -0.05,
+  "inference": {
+    "sample_rate": 44100,
+    "max_common_frames": 1320960,
+    "chunk_sec": 8.0,
+    "overlap": 0.5,
+    "alignment_max_samples": 512,
+    "gate_bias_init": -3.5,
+    "hop": 512,
+    "v3_deadzone": [
+      0.25,
+      0.57
+    ],
+    "v3_rms_match": true,
+    "base_ctf_rms_match": false,
+    "export": "FLAC PCM_16 (lossless)"
+  },
+  "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+  "radar_sha256": "eb02cc4890c6b8b8e1b479f80e4b08b54597014563e1f9ef172bf25ce4bc0702"
+}

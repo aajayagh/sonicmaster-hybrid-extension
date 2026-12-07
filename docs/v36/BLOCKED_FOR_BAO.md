@@ -1,0 +1,3 @@
+# Việc cần Bảo hỗ trợ
+
+**MedleyDB, ba bản phối đầy đủ.** Kho SC203 trên Mac và bảng EXT 40 bài của IAD không có đúng ba đoạn của Falling Sparks – Improvisation 2, Fennel Cartwright – Dear Tessie và Little Tybee – The Alchemist. Cần Bảo hoặc Thảo Anh cung cấp ba bản phối 30 s đúng mốc cùng provenance, hoặc bộ cũ gồm manifest, clean/input và WAV A0 tương ứng. Nếu đã có clean/input đúng hash trên máy nhóm, manifest kèm WAV A0 và đường dẫn đến clean/input là đủ. Trong lúc đó phép thử Sample dùng hai bài, 16 clip. W4 và C1 tiếp tục độc lập.
