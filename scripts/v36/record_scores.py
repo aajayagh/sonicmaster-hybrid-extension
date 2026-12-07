@@ -72,6 +72,7 @@ def record(panel, ref, manifest=None):
     ):
         raise ValueError("Cohort differs from the registered manifest")
     raw = {}
+    score_hashes = {}
     for source in d["score_kernels"]:
         match = re.fullmatch(prefix + r"(spectral|perceptual)(?:-cpu)?-r[0-9]+", source)
         if not match or match[1] in raw:
@@ -86,10 +87,20 @@ def record(panel, ref, manifest=None):
             raise ValueError("Summary and scorer provenance disagree")
         if len(pr["ids"]) != len(roster) or set(pr["ids"]) != registered.keys():
             raise ValueError("Scorer IDs differ from registration")
-        raw[part] = {name: json.loads((folder / name).read_text()) for name in files}
+        raw[part] = {}
+        for name in files:
+            payload = (folder / name).read_bytes()
+            score_hashes[name] = hashlib.sha256(payload).hexdigest()
+            raw[part][name] = json.loads(payload)
+            archive = area / f"{part}_{source.rsplit('-', 1)[1]}" / name
+            if archive.is_file() and digest(archive) != score_hashes[name]:
+                raise ValueError("Scorer differs from its archived output: " + name)
     if set(raw) != {"spectral", "perceptual"}:
         raise ValueError("Both fresh scorers are required")
     spectral, perceptual = (d["provenance"][k] for k in ("spectral", "perceptual"))
+    score_hashes["embeddings.npz"] = perceptual["embeddings_sha256"]
+    if "score_file_sha256" in d and d["score_file_sha256"] != score_hashes:
+        raise ValueError("Summary used different raw scoring files")
     for field in (
         "ids",
         "arms",

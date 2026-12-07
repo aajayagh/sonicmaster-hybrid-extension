@@ -198,9 +198,17 @@ def analyze(panel, out, summary_ref=None, score_refs=()):
     B, seed = protocol["bootstrap"]["B"], protocol["bootstrap"]["seed"]
     if B != 2000:
         raise ValueError("Unexpected replicate count")
-    spectral = json.loads((spec_path.parent / "spectral.json").read_text())
-    pq = json.loads((pq_path.parent / "pq.json").read_text())
-    radar = json.loads((spec_path.parent / "radar.json").read_text())
+    score_files = {
+        path.name: path.read_bytes()
+        for path in (
+            spec_path.parent / "spectral.json",
+            spec_path.parent / "radar.json",
+            pq_path.parent / "pq.json",
+        )
+    }
+    spectral = json.loads(score_files["spectral.json"])
+    pq = json.loads(score_files["pq.json"])
+    radar = json.loads(score_files["radar.json"])
     systems = spec_pr["arms"]
     ids = spec_pr["ids"]
     if panel == "dev":
@@ -253,6 +261,13 @@ def analyze(panel, out, summary_ref=None, score_refs=()):
         "summary_kernel": summary_ref,
         "score_kernels": list(score_refs),
         "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+        "score_file_sha256": {
+            **{
+                name: hashlib.sha256(data).hexdigest()
+                for name, data in score_files.items()
+            },
+            "embeddings.npz": pq_pr["embeddings_sha256"],
+        },
     }
     result["fad_equivalence_abs"] = verify_fad(emb["clean"], emb["input"])
     draw = all_weights[1]

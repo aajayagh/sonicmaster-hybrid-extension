@@ -150,5 +150,7 @@ Mel-SSIM ngay ở input là 1,0000 cho volume và 1,0000 cho stereo. Scorer cộ
 
 Đã xác minh đủ 840 FLAC suy luận trên 40 nguồn và 280 clip Dev. Mỗi clip có ba đầu ra mới gồm `A0_blind`, `v3_gt` và `v3_blind`. Tất cả dùng cùng cấu hình CPU đã đạt parity. Prompt chung là `Restore and master this music track`. [Danh sách shard và SHA](../../artifacts/v36/blind_prompt/inference.json)
 
-Hai scorer riêng tư trên Kaggle đang chấm lại cùng năm arm, gồm input, A0 và v3 với prompt gốc, A0 và v3 với prompt chung. Điểm phổ, PQ và embedding CLAP từ hai lượt này sẽ dùng để tính các hiệu ghép theo nguồn và xét bốn điều kiện cảnh báo đã đăng ký. [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+Scorer phổ đã chấm mới đủ 1.400 hàng trên năm arm. Cả 280 clip có Mel-SSIM và Mel-KL cho từng arm, 106 clip có reverb có thêm MSD. Tệp điểm chứa đủ 15 loại guard đã đăng ký. Cả 560 cặp giá trị radar `u_loc` và `u_eff` của hai arm v3 khớp biên nhận suy luận theo ID. [Phổ và lỗi từng guard](../../artifacts/v36/blind_prompt/spectral_r1/spectral.json) · [Radar theo clip](../../artifacts/v36/blind_prompt/spectral_r1/radar.json) · [Nguồn và khoảng frame](../../artifacts/v36/blind_prompt/spectral_r1/score_provenance.json)
+
+Scorer PQ/CLAP đang chấm cùng năm arm. Lượt gộp trên Kaggle sẽ dùng cả hai bộ điểm để tính các hiệu ghép theo nguồn và xét bốn điều kiện cảnh báo. [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
 <!-- V36 blind_prompt END -->

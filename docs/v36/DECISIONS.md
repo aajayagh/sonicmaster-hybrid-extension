@@ -53,3 +53,5 @@
 - Ghi biên nhận tải theo shard sau khi đối chiếu từng SHA FLAC với worker và kiểm lại toàn bộ danh sách tệp. Khi đóng gói dataset, kiểm SHA biên nhận cục bộ trước khi tạo TAR và mang theo SHA biên nhận gốc của từng kernel. Khi nhận manifest bàn giao, đối chiếu thêm SHA với metadata gói đã chuẩn bị trên Mac.
 
 - W4 đã đối chiếu config và SHA biên nhận trên cả ba shard với parity CPU. Sáu phép đối chiếu chunk ở đầu các shard cho `v3_gt` và `v3_blind` đều có max abs 0. Hai scorer CPU private phiên bản 1 dùng cùng ba ref suy luận, cùng hai dataset Dev. Scorer PQ/CLAP gắn thêm bộ trọng số đã khóa. SHA-256 mã scorer phổ là `df94dcc54514ef3575a8a6999234a3a2f96be0adc043de62ce7e00779c1c7f73`, scorer PQ/CLAP là `8154c9c9e7843a8145b0555259a4658efebe2473100939d5c81101a7833b3253`.
+
+- Lưu nguyên byte ba đầu ra JSON của scorer phổ W4 R1 để truy ngược lỗi guard và radar cho từng clip. Lượt gộp ghi SHA-256 của bảng phổ, radar, PQ và kho embedding CLAP. Khi ghi báo cáo, đối chiếu các SHA này với output của đúng hai scorer và với bản đã lưu cho ref tương ứng.

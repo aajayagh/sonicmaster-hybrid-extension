@@ -24,4 +24,4 @@ Sau khi sửa đóng gói val, `doanemily/sc203-v36-val-mount-s3-r1` đã kiểm
 
 Đã đối chiếu SHA và thu đủ 2.100 FLAC A0 prompt gốc của shard 0, 1 và 3. Ba biên nhận `gt_download_s0.json`, `gt_download_s1.json`, `gt_download_s3.json` trong `artifacts/v36/val/` ghi SHA biên nhận của kernel và bản thu cục bộ. FLAC ở `.git/v36-delivery/gt/audio/`. Tiếp tục từ hai ref s2, s4 của lượt R1 rồi kiểm dataset sau khi thu đủ năm shard.
 
-W4 đã xong bước suy luận. Danh mục private của ba shard khớp 294, 273 và 273 FLAC cho 98, 91 và 91 clip. SHA biên nhận từng shard nằm trong [hồ sơ suy luận W4](../../artifacts/v36/blind_prompt/inference.json). Scorer phổ và scorer PQ/CLAP đang chạy trên CPU với đủ năm arm. Hai ref đang chấm nằm trong NEXT_ACTIONS.md.
+W4 đã xong bước suy luận. Danh mục private của ba shard khớp 294, 273 và 273 FLAC cho 98, 91 và 91 clip. SHA biên nhận từng shard nằm trong [hồ sơ suy luận W4](../../artifacts/v36/blind_prompt/inference.json). Scorer phổ đã COMPLETE với 1.400 hàng. Thư mục `artifacts/v36/blind_prompt/spectral_r1/` lưu bản gốc của điểm phổ, lỗi guard, radar và provenance. Hai ref scorer dùng để gộp nằm trong NEXT_ACTIONS.md. PQ/CLAP đang chạy.
