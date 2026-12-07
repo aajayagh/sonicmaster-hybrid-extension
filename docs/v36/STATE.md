@@ -4,8 +4,12 @@ DONE — Đã kiểm STOP, dung lượng, tạo nhánh từ origin/main và đ�
 DONE — SHA-256 của best.pt và standalone_u.pt khớp hồ sơ khóa.
 DONE — Đủ bảy ghi chép, khóa 10 ID parity, giao thức W4 và roster IAD 275 nguồn.
 DONE — Audit Kaggle R2, val 500 nguồn/3.500 clip, hai giao rỗng, IAD 275, năm shard 700 clip.
-IN PROGRESS — Truy xuất input đúng 10 ID parity và chuẩn bị MedleyDB Sample.
+DONE — Dữ liệu Dev — WAV input/clean và A0 gốc đã khớp SHA cho 280 clip, gồm 10 clip parity.
+DONE — Kaggle Medley Sample R1 tạo 16 clip đúng tám CASES cho hai bài.
+DONE — Scorer PQ trên 10 WAV A0 lưu trữ khớp cột pq_A0 trong 0,00000477.
+DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng số scorer khớp SHA.
+IN PROGRESS — GPU parity R1 ở hàng đợi. Năm shard CPU đang chuẩn bị đầu vào val.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
-NOT STARTED — W4 Dev 280, MedleyDB, sinh A0 val.
+NOT STARTED — Điểm W4, điểm MedleyDB và xuất A0 val.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

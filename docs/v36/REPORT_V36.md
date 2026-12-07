@@ -16,4 +16,16 @@ SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6
 
 ## Parity, W4 và MedleyDB
 
-Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Chưa có số đo PQ, FAD, Mel hoặc gamma mới. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Các phép so sánh W4 và γ còn phải đo trên toàn bộ Dev. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+
+Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Đây là kiểm dữ liệu đầu vào, điểm so sánh đang phụ thuộc phép chạy parity và scorer. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
+
+### Kiểm tra scorer trên WAV A0 lưu trữ
+
+Trên 10 clip đầu của hai nguồn Dev, sai khác PQ tuyệt đối lớn nhất giữa lần chấm mới và cột `pq_A0` là 0,0000047684. Cả 10 clip đều nằm trong biên ±0,01. Phép kiểm này dùng WAV A0 gốc đã xác minh byte. Parity của A0 tái sinh và v3 sẽ được ghi từ receipt GPU riêng. [10 hiệu PQ theo ID](../../artifacts/v36/parity/archived_a0_pq.json)
+
+| Phép đo mới | Nguồn | Clip | Sai khác tối đa | So với ngưỡng −0,05 PQ |
+|---|---:|---:|---:|---|
+| Chấm lại WAV A0 lưu trữ trên Kaggle CPU | 2 | 10 | 0,0000047684 | Biên 0,05 lớn gấp 10.486 lần sai khác scorer |
+
+Checkpoint PQ thực chấm có SHA-256 `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32`. Cùng bộ tài nguyên này đã khóa hash CLAP và cấu hình RoBERTa. [Provenance scorer](../../artifacts/v36/blind_prompt/scorer_assets.json)

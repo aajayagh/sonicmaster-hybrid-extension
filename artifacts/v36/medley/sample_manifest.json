@@ -1,0 +1,462 @@
+[
+  {
+    "sample_id": "Phoenix_ScotchMorris_bright",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "bright",
+    "frames": 1323000,
+    "degradations": [
+      "bright"
+    ],
+    "prompt": "Restore the high frequencies to brighten this music.",
+    "operations": [
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": -10
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "9b48c101806acf15c07e14625598da0b9d3053a37cf54c463bdc15f955a7072b",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_dark",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "dark",
+    "frames": 1323000,
+    "degradations": [
+      "dark"
+    ],
+    "prompt": "Reduce the excessive treble for a darker tonal balance.",
+    "operations": [
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": 8
+      },
+      {
+        "effect": "peak_protection",
+        "scale": 0.9198407963108552
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "c7fcd62986f7fc8730837801dd138a39caf6646faa5ec3b6340c6f60b99a7073",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_boom",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "boom",
+    "frames": 1323000,
+    "degradations": [
+      "boom"
+    ],
+    "prompt": "Restore the missing low bass frequencies in this music.",
+    "operations": [
+      {
+        "effect": "low_shelf",
+        "hz": 120,
+        "gain_db": -12
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "911db028b0ee6f051e4aeb2378c4283e8fbbce7ecd77fa5f7923918f7971570b",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_volume",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "volume",
+    "frames": 1323000,
+    "degradations": [
+      "volume"
+    ],
+    "prompt": "Increase the volume of this quiet recording.",
+    "operations": [
+      {
+        "effect": "volume",
+        "gain_db": -12
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "1a0cb2ee948162b8263016685f5912a3d3cc0c336e683737f847c49f42c925e9",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_stereo",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "stereo",
+    "frames": 1323000,
+    "degradations": [
+      "stereo"
+    ],
+    "prompt": "Restore the stereo width of this narrow mix.",
+    "operations": [
+      {
+        "effect": "stereo_width",
+        "side_multiplier": 0.15
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "e2a690377d787b1bf564eeec5106b3290582a352cc0efa08c9830da7364edbe4",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_clip",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "clip",
+    "frames": 1323000,
+    "degradations": [
+      "clip"
+    ],
+    "prompt": "Repair clipping and reduce distortion in this music.",
+    "operations": [
+      {
+        "effect": "hard_clipping",
+        "gain": 3,
+        "threshold": 0.85
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "221e7e8788c879e9b6bcff523c320b86a08db092dc277e113f1dc640ca2e367c",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_mix",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "mix",
+    "frames": 1323000,
+    "degradations": [
+      "mix"
+    ],
+    "prompt": "Reduce the excessive room reverb and echo.",
+    "operations": [
+      {
+        "effect": "stereo_reverberation",
+        "decay_seconds": 0.6,
+        "seed": 4122
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "32157cba7b994413c5cde9525e3e41f28597a8d600664773da196d200c97dd60",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "Phoenix_ScotchMorris_bright_mix",
+    "source_id": "Phoenix_ScotchMorris",
+    "case": "bright_mix",
+    "frames": 1323000,
+    "degradations": [
+      "bright",
+      "mix"
+    ],
+    "prompt": "Reduce the excessive room reverb and restore the high frequencies.",
+    "operations": [
+      {
+        "effect": "stereo_reverberation",
+        "decay_seconds": 0.6,
+        "seed": 4122
+      },
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": -10
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/Phoenix_ScotchMorris/Phoenix_ScotchMorris_MIX.wav",
+      "start": 3244463,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "b9c38258938c35e400c02b4b20e197fc2a86e05bb7fb1e89f922018f31acc022",
+      "clean": "e9e8527eb0439e53beafa22cb5ac5048420e1d44f7df1ab5f0690feb51b6db7e"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_bright",
+    "source_id": "LizNelson_Rainfall",
+    "case": "bright",
+    "frames": 1323000,
+    "degradations": [
+      "bright"
+    ],
+    "prompt": "Restore the high frequencies to brighten this music.",
+    "operations": [
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": -10
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "9077838f050aa70b957c91d04dff17c835b969fe0ba056019d58251e515d3e88",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_dark",
+    "source_id": "LizNelson_Rainfall",
+    "case": "dark",
+    "frames": 1323000,
+    "degradations": [
+      "dark"
+    ],
+    "prompt": "Reduce the excessive treble for a darker tonal balance.",
+    "operations": [
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": 8
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "dedeec2b93d3c1fb4443f921b6f9a3d3efa196a34c8f4a84f59b5ab6faf450ec",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_boom",
+    "source_id": "LizNelson_Rainfall",
+    "case": "boom",
+    "frames": 1323000,
+    "degradations": [
+      "boom"
+    ],
+    "prompt": "Restore the missing low bass frequencies in this music.",
+    "operations": [
+      {
+        "effect": "low_shelf",
+        "hz": 120,
+        "gain_db": -12
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "27a78ecb9b6bbc4a6d96f9ed7cddfc2e66c8dfc2314f5d76a3bb4ccfa52954d0",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_volume",
+    "source_id": "LizNelson_Rainfall",
+    "case": "volume",
+    "frames": 1323000,
+    "degradations": [
+      "volume"
+    ],
+    "prompt": "Increase the volume of this quiet recording.",
+    "operations": [
+      {
+        "effect": "volume",
+        "gain_db": -12
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "805fcf7e1cbf55caaebf49d7950f28de327fdb7a205f561a7681689336675d7a",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_stereo",
+    "source_id": "LizNelson_Rainfall",
+    "case": "stereo",
+    "frames": 1323000,
+    "degradations": [
+      "stereo"
+    ],
+    "prompt": "Restore the stereo width of this narrow mix.",
+    "operations": [
+      {
+        "effect": "stereo_width",
+        "side_multiplier": 0.15
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "268644b9ff4e8688d44d0e3b9595abad076655181e1bf318d32402f6da8e3942",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_clip",
+    "source_id": "LizNelson_Rainfall",
+    "case": "clip",
+    "frames": 1323000,
+    "degradations": [
+      "clip"
+    ],
+    "prompt": "Repair clipping and reduce distortion in this music.",
+    "operations": [
+      {
+        "effect": "hard_clipping",
+        "gain": 3,
+        "threshold": 0.85
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "efde5c8d3813aba49a34a8547a5755ae9ec61d1deccd3eae1419b6924d99696c",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_mix",
+    "source_id": "LizNelson_Rainfall",
+    "case": "mix",
+    "frames": 1323000,
+    "degradations": [
+      "mix"
+    ],
+    "prompt": "Reduce the excessive room reverb and echo.",
+    "operations": [
+      {
+        "effect": "stereo_reverberation",
+        "decay_seconds": 0.6,
+        "seed": 4122
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "85a8c2cb411e2725f67bce0125ef074bac484eff1447451104f3dd5eb8198716",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  },
+  {
+    "sample_id": "LizNelson_Rainfall_bright_mix",
+    "source_id": "LizNelson_Rainfall",
+    "case": "bright_mix",
+    "frames": 1323000,
+    "degradations": [
+      "bright",
+      "mix"
+    ],
+    "prompt": "Reduce the excessive room reverb and restore the high frequencies.",
+    "operations": [
+      {
+        "effect": "stereo_reverberation",
+        "decay_seconds": 0.6,
+        "seed": 4122
+      },
+      {
+        "effect": "high_shelf",
+        "hz": 6000,
+        "gain_db": -10
+      }
+    ],
+    "source": {
+      "archive": "https://zenodo.org/records/1438309/files/MedleyDB_Sample.tar.gz",
+      "md5": "dbb5b4ff5122233915d04cab4486ead1",
+      "member": "MedleyDB_sample/Audio/LizNelson_Rainfall/LizNelson_Rainfall_MIX.wav",
+      "start": 5620740,
+      "source_rate": 44100
+    },
+    "sha256": {
+      "input": "e4a25cc8ee1f4aa45f6bf32bd0e7847ed31e3d4a0cf844c441f7bff189d90ea1",
+      "clean": "787a2e3430b1a3af0ecd490a818e7db73249c5458ea2b800e702341f95159379"
+    }
+  }
+]

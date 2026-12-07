@@ -1,0 +1,20 @@
+{
+  "audiobox_checkpoint.pt": {
+    "file": "audiobox_checkpoint.pt",
+    "url": "https://huggingface.co/facebook/audiobox-aesthetics/resolve/9b1dd8e5df9af7216e836a98974fe3b82c56ded6/checkpoint.pt",
+    "sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+    "bytes": 415520834
+  },
+  "630k-audioset-best.pt": {
+    "file": "630k-audioset-best.pt",
+    "url": "https://huggingface.co/lukewys/laion_clap/resolve/b3708341862f581175dba5c356a4ebf74a9b6651/630k-audioset-best.pt",
+    "sha256": "8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037",
+    "bytes": 1863587645
+  },
+  "roberta_config.json": {
+    "file": "roberta_config.json",
+    "url": "https://huggingface.co/FacebookAI/roberta-base/resolve/e2da8e2f811d1448a5b465c236feacd80ffbac7b/config.json",
+    "sha256": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9",
+    "bytes": 481
+  }
+}
