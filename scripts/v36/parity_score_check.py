@@ -21,7 +21,7 @@ def selection():
     return rows, spec["clips"]
 
 
-def run():
+def score_archived_a0(rows):
     os.environ["USE_TF"] = "0"
     subprocess.run(
         [
@@ -38,7 +38,6 @@ def run():
     import torch
     from audiobox_aesthetics.infer import initialize_predictor
 
-    rows, clips = selection()
     extract("a0", rows, {r["sample_id"] for r in rows})
     (lock,) = Path("/kaggle/input").rglob("v36_scorers.json")
     path = lock.parent / "audiobox_checkpoint.pt"
@@ -61,26 +60,35 @@ def run():
             pred = predictor.forward(
                 [{"path": a, "sample_rate": 44100} for a in samples]
             )
-            for j, (r, v) in enumerate(zip(batch, pred, strict=True)):
-                pq = float(v["PQ"])
-                old = clips[i + j]["pq_A0"]
+            for r, v in zip(batch, pred, strict=True):
                 out.append(
                     {
                         "sample_id": r["sample_id"],
                         "frames": r["frames"],
-                        "pq": pq,
-                        "historical_pq": old,
-                        "delta": pq - old,
+                        "pq": float(v["PQ"]),
                     }
                 )
+            if (i + len(batch)) % 30 == 0:
+                print("A0 PQ", i + len(batch), len(rows), flush=True)
+    return out, {
+        "weight_sha256": inf.PQ_SHA,
+        "torch": str(torch.__version__),
+        "device": str(predictor.device),
+    }
+
+
+def run():
+    rows, clips = selection()
+    out, provenance = score_archived_a0(rows)
+    for r, clip in zip(out, clips, strict=True):
+        r["historical_pq"] = clip["pq_A0"]
+        r["delta"] = r["pq"] - clip["pq_A0"]
     save(
         Path("/kaggle/working/archived_a0_pq.json"),
         {
+            **provenance,
             "rows": out,
-            "weight_sha256": inf.sha(path),
             "max_abs_delta": max(abs(r["delta"]) for r in out),
-            "torch": str(torch.__version__),
-            "device": str(predictor.device),
         },
     )
 

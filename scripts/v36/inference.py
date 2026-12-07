@@ -159,7 +159,9 @@ def a0(teacher, x, prompt):
     import torch
 
     model, vae = teacher
-    tensor = torch.tensor(x.T, dtype=torch.float32, device="cuda").unsqueeze(0)
+    tensor = torch.tensor(
+        x.T, dtype=torch.float32, device=model.transformer.device
+    ).unsqueeze(0)
     with torch.inference_mode():
         z = vae.encode(tensor).latent_dist.mode()
         output = model.inference_flow(
@@ -261,5 +263,13 @@ def hybrid(model, x, s, check_chunk=False):
 def pq_predictor():
     from audiobox_aesthetics.infer import initialize_predictor
 
-    path = fetch(PQ_URL, TEMP / "audiobox_checkpoint.pt", PQ_SHA, 415520834)
-    return initialize_predictor(str(path)), sha(path)
+    markers = list(Path("/kaggle/input").rglob("v36_scorers.json"))
+    if markers:
+        (marker,) = markers
+        path = marker.parent / "audiobox_checkpoint.pt"
+    else:
+        path = fetch(PQ_URL, TEMP / "audiobox_checkpoint.pt", PQ_SHA, 415520834)
+    digest = sha(path)
+    if digest != PQ_SHA:
+        raise ValueError("Unexpected PQ checkpoint")
+    return initialize_predictor(str(path)), digest

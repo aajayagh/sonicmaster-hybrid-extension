@@ -14,11 +14,11 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 
 SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Bản FLAC A0 prompt gốc và bản tùy chọn prompt chung chưa có kết quả kiểm đếm.
 
-Ba shard 0, 2, 4 có đủ 2.100 input thuộc 300 nguồn. Hai shard còn lại đang thu input. Riêng shard 3 đã bảo toàn 47 FLAC từ lần tải bị ngắt HTTP 504. [Shard 0](../../artifacts/v36/val/ready_s0.json) · [Shard 2](../../artifacts/v36/val/ready_s2.json) · [Shard 4](../../artifacts/v36/val/ready_s4.json)
+Bốn shard 0, 2, 3, 4 có đủ 2.800 input thuộc 400 nguồn. Shard 3 R3 đối soát đủ 372 FLAC riêng và 328 FLAC từ Parquet. Shard 1 có 324 FLAC riêng, còn lần tải Parquet R2 đã xuất 369 trong 376 tệp trước khi gặp HTTP 503. [Shard 0](../../artifacts/v36/val/ready_s0.json) · [Shard 2](../../artifacts/v36/val/ready_s2.json) · [Shard 3](../../artifacts/v36/val/ready_s3.json) · [Shard 4](../../artifacts/v36/val/ready_s4.json)
 
 ## Parity, W4 và MedleyDB
 
-Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Các phép so sánh W4 và γ còn phải đo trên toàn bộ Dev. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi dùng GPU. Phép so sánh prompt W4 còn chờ parity A0 tái sinh. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
 
 Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Đây là kiểm dữ liệu đầu vào, điểm so sánh đang phụ thuộc phép chạy parity và scorer. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
 
@@ -50,6 +50,21 @@ Trên 10 clip của hai nguồn, scorer phổ dùng cho W4 tái lập Mel-SSIM l
 Trên clip 1029127_deg1, hai đường suy luận cho cùng một chunk 8 s trùng nhau đến max abs bằng 0. Với cả đoạn đã căn teacher và xuất PCM16, Mel-SSIM bằng 0,76003850, chênh −0,000000089 so với điểm v3 đã lưu. Đây là phép kiểm kỹ thuật trên một clip và một nguồn. Biên chấp nhận cho chunk là 0,0001. [Receipt CPU](../../artifacts/v36/parity/v3_cpu_check.json)
 
 Kiểm toán thống kê trên dữ liệu tổng hợp, B = 2.000, cho sai khác lớn nhất giữa hai cận BCa và SciPy là 5,55 × 10⁻¹⁶. FAD tính từ số lần nguồn được rút và từ danh sách embedding có lặp khác nhau 3,38 × 10⁻¹⁴. [Kiểm tra phương pháp](../../artifacts/v36/blind_prompt/statistics_check.json)
+
+### A0 tái sinh trên CPU Kaggle
+
+Trên `1029127_deg1`, A0 tái sinh bằng fp32 từ 1.323.000 frame đầu vào cho 1.320.960 frame đầu ra, cùng độ dài với A0 gốc. Hash WAV khác, sai khác PCM tuyệt đối lớn nhất là 0,00091553. PQ mới bằng 6,81619024, thấp hơn điểm lưu trữ 0,00001335 và nằm trong biên ±0,01 cho clip này. Phép kiểm 10 clip cho đường CPU của MedleyDB dùng lại waveform trên. [Receipt một clip](../../artifacts/v36/parity/a0_cpu_waveform.json)
+
+## Tái lập γ=1 trên Dev 280
+
+Arm `B2_gamma1` đạt hai dung sai đã đăng ký trên 40 nguồn và 280 clip với A0_gt gốc. Hai shard CPU dùng cùng checkpoint v3 và scorer Audiobox đã khóa. CI95 BCa dùng 2.000 lần lấy mẫu ghép theo nguồn, seed 20261119. [Receipt tổng hợp](../../artifacts/v36/medley/gamma_gate.json) · [Điểm và hiệu từng clip](../../artifacts/v36/medley/gamma_dev_scores.csv)
+
+| Đại lượng | Nguồn / clip | Đo mới | CI95 | Mốc tái lập | Dung sai |
+|---|---:|---:|---|---:|---:|
+| All PQ | 40 / 280 | 7,598208 | [7,398042 đến 7,750062] | 7,5982 | ±0,01 |
+| All Mel-SSIM | 40 / 280 | 0,791036 | [0,771852 đến 0,808467] | 0,7910 | ±0,002 |
+
+Độ lệch tuyệt đối lớn nhất theo clip so với cùng arm lưu trữ là 0,00015021 PQ và 0,00001005 Mel-SSIM. Trong bảng lịch sử của nhóm, PQ của γ=1 là 7,5982 và của A0 là 7,6452, cho ΔPQ −0,0470 so với ngưỡng −0,05. Phép so ghép V36 dùng điểm mới của γ=1 và A0_gt đang được chấm. Thảo Anh quyết định γ. [Bảng Dev lịch sử](../../artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
 
 ## MedleyDB — Mốc nhóm báo ngày 30/11
 

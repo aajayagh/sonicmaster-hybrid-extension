@@ -1,0 +1,37 @@
+{
+  "backend": "cpu",
+  "sample_id": "1029127_deg1",
+  "source_id": "1029127",
+  "prompt": "Remove the echo!",
+  "forward_calls": 1,
+  "input_frames": 1323000,
+  "output_frames": 1320960,
+  "regenerated_sha256": "b901160cba8098fec8154f16abda97b32c0f5bc77028dffc5766990b53bf197d",
+  "archived_sha256": "99378aa4505603d47464133f6eab5804754206522f3dc605bb073024cf5a64e6",
+  "byte_equal": false,
+  "pcm_max_abs": 0.00091552734375,
+  "pq_regenerated": 6.816190242767334,
+  "pq_archived_rescored": 6.816199779510498,
+  "pq_history": 6.816203594207764,
+  "delta_pq_vs_history": -1.33514404296875e-05,
+  "within_pq_tolerance": true,
+  "pq_checkpoint_sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+  "teacher_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "revisions": {
+    "sonicmaster": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+    "vae": "f21265c1e2710b3bd2386596943f0007f55f802e",
+    "text": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+  },
+  "precision": "fp32",
+  "solver": "Euler",
+  "steps": 10,
+  "seed": 0,
+  "guidance": 1.0,
+  "duration_s": 30,
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "diffusers": "0.35.1",
+    "transformers": "4.57.1",
+    "audiobox-aesthetics": "0.0.4"
+  }
+}

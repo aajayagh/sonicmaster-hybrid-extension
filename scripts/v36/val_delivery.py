@@ -5,11 +5,15 @@ import contextlib
 import csv
 import io
 import json
+import os
 import re
 import tarfile
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import requests
+from job_result import inspect
 from kaggle_control import ROOT, authenticate, check_workspace
 from kaggle_access import output_pages
 from val_native_inputs import sha
@@ -27,6 +31,21 @@ def api_for(owner):
         contextlib.redirect_stderr(io.StringIO()),
     ):
         return authenticate(owner)
+
+
+def private_version(api, ref):
+    name = ref.split("/")[1]
+    datasets = [d for d in api.dataset_list(mine=True, search=name) if d.ref == ref]
+    if (
+        len(datasets) != 1
+        or not datasets[0].is_private
+        or api.dataset_status(ref) != "ready"
+    ):
+        raise ValueError(f"Expected a ready private dataset: {ref}")
+    version = datasets[0].current_version_number
+    if version < 1:
+        raise ValueError("Dataset version unavailable")
+    return version
 
 
 def download(url):
@@ -200,6 +219,82 @@ def create(owner, kind):
     print("Submitted private dataset", ref, metadata["manifest_sha256"], flush=True)
 
 
+def record(ref, kind):
+    check_workspace()
+    owner, slug = ref.split("/")
+    if not re.fullmatch(f"sc203-v36-val-verify-{kind}-r[0-9]+", slug):
+        raise ValueError("Unexpected dataset verification job")
+    name = "val_dataset_readback.json"
+    if inspect(ref, [name]) != "COMPLETE":
+        raise ValueError("The full Kaggle readback is still incomplete")
+    evidence = ROOT / ".git/v36-jobs" / ref / "outputs" / name
+    doc = json.loads(evidence.read_text())
+    dataset = f"{owner}/sc203-v36-val-a0-{kind}"
+    api = api_for(owner)
+    version = private_version(api, dataset)
+    if (
+        doc["ref"] != dataset
+        or doc["kind"] != kind
+        or doc["dataset_version"] != version
+        or not doc["complete"]
+        or (doc["n_files"], doc["n_sources"]) != (3500, 500)
+        or doc["silent_files"]
+        or doc["nonfinite_files"]
+        or doc["min_peak_pcm"] <= 0
+        or sum(doc["frame_counts"].values()) != 3500
+        or doc["val_manifest_sha256"] != sha(VAL / "val_manifest.csv")
+    ):
+        raise ValueError("Readback differs from the current delivery")
+    with TemporaryDirectory(dir=ROOT / ".git") as work:
+        temp = Path(work)
+        manifest = temp / "a0_manifest.csv"
+        with (
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            api.dataset_download_file(
+                f"{dataset}/{version}", manifest.name, path=work, quiet=True, force=True
+            )
+        if sha(manifest) != doc["manifest_sha256"]:
+            raise ValueError(
+                "Published manifest differs from the verified FLAC inventory"
+            )
+        check_workspace()
+        receipt = temp / "receipt.json"
+        receipt.write_text(
+            json.dumps(
+                {
+                    **doc,
+                    "private": True,
+                    "verification_kernel": ref,
+                    "readback_sha256": sha(evidence),
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+        # The receipt is installed last, after its manifest. Repeating the command is safe.
+        for src, dest in (
+            (manifest, VAL / f"{kind}_a0_manifest.csv"),
+            (receipt, VAL / f"{kind}_dataset_receipt.json"),
+        ):
+            try:
+                os.link(src, dest)
+            except FileExistsError:
+                if sha(src) != sha(dest):
+                    raise ValueError(
+                        f"Conflicting delivery evidence: {dest.name}"
+                    ) from None
+    print(
+        "Verified private dataset",
+        dataset,
+        "version",
+        version,
+        "3500 FLACs",
+        flush=True,
+    )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("kind", choices=("gt", "blind"))
@@ -209,8 +304,12 @@ if __name__ == "__main__":
     c.add_argument("shard", type=int, choices=range(5))
     u = sub.add_parser("create")
     u.add_argument("owner")
+    v = sub.add_parser("record")
+    v.add_argument("ref")
     a = p.parse_args()
     if a.cmd == "collect":
         collect(a.ref, a.kind, a.shard)
-    else:
+    elif a.cmd == "create":
         create(a.owner, a.kind)
+    else:
+        record(a.ref, a.kind)

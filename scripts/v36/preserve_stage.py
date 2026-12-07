@@ -6,12 +6,14 @@ import csv
 import hashlib
 import io
 import json
+import tarfile
 from pathlib import Path
 
 from kaggle_control import ROOT, authenticate, check_workspace
 from kaggle_access import output_pages
 from pack_evaluation import ASSIGNED
 from val_delivery import download
+from val_native_inputs import sha
 
 
 def preserve(shard, version):
@@ -37,16 +39,28 @@ def preserve(shard, version):
         api = authenticate(owner)
     if str(api.kernels_status(kernel).status).rsplit(".", 1)[-1] != "ERROR":
         raise ValueError("Expected an errored private stage")
+    marker = out / "v36_preserved.json"
+    cached = json.loads(marker.read_text()) if marker.is_file() else None
+    if cached and (cached["shard"] != shard or cached["previous_kernel"] != kernel):
+        raise ValueError("Recovery index points to a different stage")
     files = {}
     for pg in output_pages(api, kernel):
         for f in pg.files:
             sid = Path(f.file_name).stem
             if sid not in allowed or f.file_name != f"val_s{shard}/inputs/{sid}.flac":
                 continue
+            dest = out / (sid + ".flac")
+            if sid in files:
+                raise ValueError("Duplicate output: " + sid)
+            if cached and dest.is_file():
+                digest = sha(dest)
+                if digest != cached["files"].get(sid):
+                    raise ValueError("Changed cached artifact: " + sid)
+                files[sid] = digest
+                continue
             data = download(f.url)
             if not data.startswith(b"fLaC"):
                 raise ValueError("Invalid encoded artifact")
-            dest = out / (sid + ".flac")
             if dest.exists() and dest.read_bytes() != data:
                 raise ValueError("Changed preserved output")
             dest.write_bytes(data)
@@ -54,10 +68,27 @@ def preserve(shard, version):
     if not files:
         raise ValueError("No partial files in failed job")
     index = {"shard": shard, "previous_kernel": kernel, "files": files}
-    (out / "v36_preserved.json").write_text(json.dumps(index, indent=2) + "\n")
+    if cached:
+        if index != cached:
+            raise ValueError("Remote output inventory differs from the recovery index")
+    else:
+        marker.write_text(json.dumps(index, indent=2) + "\n")
     ref = owner + "/" + name
     if ref not in {x.ref for x in api.dataset_list(mine=True, search=name)}:
-        (out / "dataset-metadata.json").write_text(
+        check_workspace()
+        upload = out / "upload"
+        upload.mkdir(exist_ok=True)
+        (upload / marker.name).write_bytes(marker.read_bytes())
+        # Kaggle expands TARs inside the private dataset. One blob avoids a separate
+        # upload session for each of the hundreds of already-verified FLAC files.
+        archive = upload / "preserved.tar"
+        part = archive.with_suffix(".partial")
+        with tarfile.open(part, "w") as tar:
+            for sid in sorted(files):
+                f = out / (sid + ".flac")
+                tar.add(f, arcname=f.name, recursive=False)
+        part.replace(archive)
+        (upload / "dataset-metadata.json").write_text(
             json.dumps(
                 {
                     "id": ref,
@@ -73,7 +104,7 @@ def preserve(shard, version):
             contextlib.redirect_stderr(io.StringIO()),
         ):
             response = api.dataset_create_new(
-                str(out), public=False, quiet=True, convert_to_csv=False
+                str(upload), public=False, quiet=True, convert_to_csv=False
             )
         if getattr(response, "error", ""):
             raise RuntimeError("Private recovery dataset rejected")

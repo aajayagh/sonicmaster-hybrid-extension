@@ -103,6 +103,8 @@ def get_listing(panel):
         rec = json.loads(p.read_text())
         if panel == "dev" and rec["mode"] != "w4":
             continue
+        if panel == "medley" and rec["manifest_sha256"] != inf.sha(manifest):
+            raise ValueError("Inference and scoring use different MedleyDB manifests")
         for r in rec["rows"]:
             sid = r["sample_id"]
             if sid in derived:
@@ -179,9 +181,11 @@ def run_spectrum(listing, out):
     return inf.sha(source)
 
 
-def run(panel, part, out):
+def run(panel, part, out, cpu_medley=False):
     if not Path("/kaggle/working").is_dir():
         raise RuntimeError("Scoring requires Kaggle")
+    if cpu_medley and (panel, part) != ("medley", "perceptual"):
+        raise ValueError("CPU perceptual scoring is registered here for MedleyDB only")
     out.mkdir(parents=True, exist_ok=False)
     listing, arms, radar = get_listing(panel)
     run = {
@@ -203,12 +207,15 @@ def run(panel, part, out):
         from scripts.extension.v4_clap import matched_embeddings
         from scripts.extension.v4_rescore_perceptual import load_clap
 
-        if not torch.cuda.is_available():
+        device = "cpu" if cpu_medley else "cuda"
+        if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("Perceptual score requires GPU")
+        if cpu_medley and torch.cuda.is_available():
+            raise ValueError("Use a CPU worker so Audiobox and CLAP share the backend")
         run["weight_sha256"] = link_scoring_weights()
         original.score_pq(listing, out)
         torch.cuda.empty_cache()
-        model = load_clap(torch, "cuda")
+        model = load_clap(torch, device)
         frames = run["scoring_frames"]
         arrays = {}
         with torch.inference_mode():
@@ -221,7 +228,8 @@ def run(panel, part, out):
                 print("CLAP", arm, arr.shape, flush=True)
         np.savez(out / "embeddings.npz", ids=np.array(run["ids"]), **arrays)
         run["embeddings_sha256"] = inf.sha(out / "embeddings.npz")
-        run["gpu"] = torch.cuda.get_device_name(0)
+        run["backend"] = device
+        run["gpu"] = torch.cuda.get_device_name(0) if device == "cuda" else None
         packages = (
             "numpy",
             "scipy",
@@ -241,6 +249,7 @@ if __name__ == "__main__":
     p.add_argument("panel", choices=("dev", "medley"))
     p.add_argument("part", choices=("spectral", "perceptual"))
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--cpu-medley", action="store_true")
     a = p.parse_args()
     configure(a.part)
-    run(a.panel, a.part, a.out)
+    run(a.panel, a.part, a.out, a.cpu_medley)

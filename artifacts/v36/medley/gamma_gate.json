@@ -1,0 +1,33 @@
+{
+  "n": 280,
+  "n_sources": 40,
+  "arm": "B2_gamma1",
+  "backend": "cpu",
+  "pq_checkpoint_sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+  "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+  "B": 2000,
+  "seed": 20261119,
+  "pq": 7.59820785522461,
+  "pq_ci95": [
+    7.398042057991974,
+    7.7500620220676355
+  ],
+  "ssim": 0.7910359017751917,
+  "ssim_ci95": [
+    0.7718516839250743,
+    0.8084669831513062
+  ],
+  "passed": true,
+  "reference": {
+    "All_PQ": 7.5982,
+    "All_Mel_SSIM": 0.791,
+    "pq_tolerance": 0.01,
+    "ssim_tolerance": 0.002,
+    "pq_source_sha256": "84cace1d057aaad860bc9057abb67561a3c147e8bc495c1e1814d91491ab6570",
+    "spectral_source_sha256": "35d93ac976564819dd1dd7577ce1f66a5c259a3e062e3e6cef8daa2023997c4f"
+  },
+  "max_abs_per_clip_vs_archived": {
+    "pq": 0.00015020370483398438,
+    "ssim": 1.0049551152579994e-05
+  }
+}

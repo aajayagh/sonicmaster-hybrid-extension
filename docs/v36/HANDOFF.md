@@ -10,6 +10,8 @@ Khi phục hồi, đọc biên nhận của từng ref trong LEASE.md qua API. B
 
 Để khóa cổng GPU, dùng record_parity.py sau khi job kết thúc. pack_evaluation.py tạo package W4, scorer, summary, Medley, val và kiểm dataset. Dùng report_scores.py để dựng bảng báo cáo từ summary đã tải, giữ CI, ngưỡng PQ và nhãn cảnh báo. Tệp sẵn sàng của mỗi shard val là artifacts/v36/val/ready_sN.json, gồm ref/version thực tế của stage. Hai stage s1/s3 R2 đọc lại từ byte cuối đã nhận và giữ toàn bộ FLAC R1 đã hoàn tất.
 
-Ba shard 0, 2, 4 có receipt đủ 700 input mỗi shard. S1 R2 kế thừa 7 FLAC từ R1. S3 R2 dừng ở HTTP 504 sau khi xuất 47 FLAC, gồm cả 14 tệp R1. S3 R3 dùng bộ private `doanemily/sc203-v36-preserved-s3-r2`. Dùng đúng phiên bản trong NEXT_ACTIONS để ghi ready_sN.json.
+Bốn shard 0, 2, 3, 4 đã có receipt đủ 700 input mỗi shard. S3 R3 hoàn tất sau khi dùng lại 47 FLAC R2. S1 R2 dừng sau 369 trong 376 FLAC Parquet. S1 R3 sẽ xác minh lại các tệp được bảo toàn và tải bảy ID còn thiếu. Dùng đúng phiên bản trong NEXT_ACTIONS để ghi ready_sN.json.
 
-CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. Parity A0 trên waveform vẫn phụ thuộc receipt GPU 10 clip. Hai CPU gamma-dev-s0/s1 dùng A0_gt gốc. Khi cả hai xong, gửi package `sc203-v36-gamma-gate-r1` đã chuẩn bị để gộp 280 clip.
+CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. Parity chung vẫn phụ thuộc receipt GPU 10 clip. γ=1 đã tái lập trên Dev 280. Receipt `artifacts/v36/medley/gamma_gate.json` đã đủ để chạy arm này trên hai bài Sample sau parity A0/v3.
+
+Kaggle CPU đã tái sinh đúng độ dài A0 trên một clip, ΔPQ −0,00001335. Đường CPU của MedleyDB có receipt parity riêng `medley_cpu_result.json` khi đủ cả 10 clip. Hai shard theo nguồn dùng cùng fp32, checkpoint và scorer. Cổng GPU cho val và đường W4 hiện dùng `result.json`.

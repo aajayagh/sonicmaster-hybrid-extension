@@ -1,5 +1,6 @@
 """Verify every FLAC in the delivered dataset on Kaggle before handoff."""
 
+import argparse
 import csv
 import hashlib
 import json
@@ -11,13 +12,16 @@ import soundfile as sf
 from scripts.v36.inference import BLIND, sha
 
 
-def run():
+def run(ref, dataset_version):
     (pointer,) = Path("/kaggle/input").rglob("v36_dataset.json")
     md = json.loads(pointer.read_text())
     manifest = pointer.parent / "a0_manifest.csv"
     references = Path("artifacts/v36/val/val_manifest.csv")
     if (
-        sha(references) != md["official_val_manifest_sha256"]
+        md["ref"] != ref
+        or dataset_version < 1
+        or md["kind"] not in ("gt", "blind")
+        or sha(references) != md["official_val_manifest_sha256"]
         or sha(manifest) != md["manifest_sha256"]
     ):
         raise ValueError("Manifest checksum mismatch")
@@ -63,6 +67,7 @@ def run():
     receipt = {
         "kind": md["kind"],
         "ref": md["ref"],
+        "dataset_version": dataset_version,
         "n_files": len(files),
         "n_sources": len({r["source_id"] for r in rows}),
         "manifest_sha256": sha(manifest),
@@ -81,4 +86,8 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ref", required=True)
+    parser.add_argument("--dataset-version", type=int, required=True)
+    args = parser.parse_args()
+    run(args.ref, args.dataset_version)

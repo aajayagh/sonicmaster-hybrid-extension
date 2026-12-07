@@ -44,3 +44,13 @@ Mỗi dòng dưới ghi lại lần kiểm quota và phiên đang chạy ngay tr
 - 2026-12-07T15:06:46+07:00 — doanemily/sc203-v36-val-input-s3-r3 (CPU), 30.00 GPU-giờ còn lại, 0 kernel đang hoạt động.
 
 - 2026-12-07T15:10:16+07:00 — maitvng/sc203-v36-spectral-check-r1 (CPU), 29.42 GPU-giờ còn lại, 4 kernel đang hoạt động.
+
+- 2026-12-07T21:16:08+07:00 — maitvng/sc203-v36-gamma-gate-r1 (CPU), 29.42 GPU-giờ còn lại, 1 kernel đang hoạt động.
+
+- 2026-12-07T21:20:00+07:00 — maitvng/sc203-v36-a0-wave-cpu-r1 (CPU), 29.42 GPU-giờ còn lại, 1 kernel đang hoạt động.
+
+- 2026-12-07T21:21:23+07:00 — maitvng/sc203-v36-gamma-a0-pq-r1 (CPU), 29.42 GPU-giờ còn lại, 2 kernel đang hoạt động.
+
+- 2026-12-07T21:28:40+07:00 — maitvng/sc203-v36-medley-cpu-parity-r1 (CPU), 29.42 GPU-giờ còn lại, 2 kernel đang hoạt động.
+
+- 2026-12-07T21:48:42+07:00 — maitvng/sc203-v36-val-input-s1-r3 (CPU), 29.42 GPU-giờ còn lại, 3 kernel đang hoạt động.

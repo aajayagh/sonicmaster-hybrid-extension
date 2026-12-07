@@ -8,6 +8,7 @@ from package_job import ROOT, build
 DEV = "artifacts/10_extension/v4/matched_dev_recheck/manifest.json"
 W4 = "artifacts/v36/blind_prompt/protocol.json"
 PARITY = "artifacts/v36/parity/result.json"
+CPU_PARITY = "artifacts/v36/parity/medley_cpu_result.json"
 GAMMA = "artifacts/v36/medley/gamma_gate.json"
 VAL = "artifacts/v36/val/"
 OWNER = "maitvng"
@@ -45,16 +46,29 @@ METRICS = [
 ASSIGNED = ["maitvng", "maitvng", "doanemily", "doanemily", "hoangan269"]
 
 
-def pack(cmd, shard, version, part, panel, kind, refs, plain):
+def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
     if (ROOT / "STOP").is_file():
         raise RuntimeError("V36 hard stop")
     owner = OWNER
     datasets = []
     kernels = []
     gpu = False
+    if cpu_medley and not (
+        cmd == "medley"
+        or (cmd == "score" and panel == "medley" and part == "perceptual")
+    ):
+        raise ValueError(
+            "--cpu-medley applies to MedleyDB inference or perceptual scoring"
+        )
+    parity_path = CPU_PARITY if cpu_medley else PARITY
     if cmd in ("w4", "medley", "val"):
-        proof = json.loads((ROOT / PARITY).read_text())
-        if not proof["passed"] or len(proof["rows"]) != 10:
+        proof = json.loads((ROOT / parity_path).read_text())
+        if (
+            not proof["passed"]
+            or len(proof["rows"]) != 10
+            or proof["config"].get("backend", "cuda")
+            != ("cpu" if cpu_medley else "cuda")
+        ):
             raise ValueError("Expected passed A0/v3 parity")
     if cmd == "w4":
         if shard not in (0, 1):
@@ -81,16 +95,21 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
         datasets = [ASSETS, *WAVS]
         gpu = True
     elif cmd == "medley":
-        name = "medley-infer"
+        name = f"medley-cpu-s{shard}" if cpu_medley else "medley-infer"
         entry = "scripts/v36/medley_infer.py"
         files = [
             *INFERENCE,
             "scripts/v36/medley_cases.py",
+            "artifacts/v36/medley/sample_manifest.json",
             "scripts/v36/gamma_one.py",
             *HYBRID,
-            PARITY,
+            parity_path,
         ]
         args = ["--out", "/kaggle/working/medley_infer"]
+        if cpu_medley:
+            if shard not in (0, 1):
+                raise ValueError("CPU MedleyDB uses two disjoint source shards")
+            args.extend(["--cpu-shard", str(shard)])
         if not plain:
             gate = json.loads((ROOT / GAMMA).read_text())
             if not gate["passed"]:
@@ -99,7 +118,7 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
             args.extend(["--gamma-proof", GAMMA])
         datasets = [ASSETS]
         kernels = refs or [MEDLEY]
-        gpu = True
+        gpu = not cpu_medley
     elif cmd == "score":
         name = f"{panel}-{part}"
         entry = "scripts/v36/score_worker.py"
@@ -113,7 +132,10 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
         else:
             kernels.append(MEDLEY)
         if part == "perceptual":
-            gpu = True
+            gpu = not cpu_medley
+            if cpu_medley:
+                name += "-cpu"
+                args.append("--cpu-medley")
             kernels.append(SCORERS)
     elif cmd == "summary":
         name = panel + "-summary"
@@ -180,11 +202,15 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain):
         args = ["--aggregate", "--out", "/kaggle/working/gamma_gate"]
         kernels = refs or [owner + f"/sc203-v36-gamma-dev-s{s}-r1" for s in range(2)]
     else:
+        from val_delivery import api_for, private_version
+
         name = f"val-verify-{kind}"
         entry = "scripts/v36/val_verify.py"
         files = ["scripts/v36/inference.py", VAL + "val_manifest.csv"]
-        args = []
-        datasets = [owner + "/sc203-v36-val-a0-" + kind]
+        dataset = owner + "/sc203-v36-val-a0-" + kind
+        dataset_version = private_version(api_for(owner), dataset)
+        args = ["--ref", dataset, "--dataset-version", str(dataset_version)]
+        datasets = [dataset]
     slug = f"sc203-v36-{name}-r{version}"
     build(
         owner,
@@ -212,5 +238,12 @@ if __name__ == "__main__":
     p.add_argument("--kind", choices=("gt", "blind"), default="gt")
     p.add_argument("--ref", action="append", default=[])
     p.add_argument("--plain", action="store_true", help="MedleyDB without gamma=1")
+    p.add_argument(
+        "--cpu-medley",
+        action="store_true",
+        help="Use the parity-checked CPU route for MedleyDB",
+    )
     a = p.parse_args()
-    pack(a.job, a.shard, a.version, a.part, a.panel, a.kind, a.ref, a.plain)
+    pack(
+        a.job, a.shard, a.version, a.part, a.panel, a.kind, a.ref, a.plain, a.cpu_medley
+    )

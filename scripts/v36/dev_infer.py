@@ -90,7 +90,7 @@ def save(path, doc):
     tmp.replace(path)
 
 
-def provenance(torch):
+def provenance(torch, device="cuda"):
     return {
         "teacher_commit": inf.TEACHER,
         "revisions": inf.REVISIONS,
@@ -98,8 +98,9 @@ def provenance(torch):
         "v3_sha256": inf.V3,
         "radar_sha256": inf.RADAR,
         "torch": str(torch.__version__),
+        "backend": device,
         "cuda": torch.version.cuda,
-        "gpu": torch.cuda.get_device_name(0),
+        "gpu": torch.cuda.get_device_name(0) if device == "cuda" else None,
         "device_count": torch.cuda.device_count(),
         "tf32_matmul": torch.backends.cuda.matmul.allow_tf32,
         "tf32_cudnn": torch.backends.cudnn.allow_tf32,
@@ -122,7 +123,26 @@ def provenance(torch):
     }
 
 
-def run(mode, shard, shards, out):
+def cpu_probe(row):
+    (mounted,) = Path("/kaggle/input").rglob("a0_cpu_check/comparison.json")
+    locked = ROOT / "artifacts/v36/parity/a0_cpu_waveform.json"
+    if inf.sha(mounted) != inf.sha(locked):
+        raise ValueError("Mounted CPU waveform receipt differs from the verified probe")
+    probe = json.loads(mounted.read_text())
+    path = mounted.parent / (row["sample_id"] + "_A0.wav")
+    if (
+        probe["backend"] != "cpu"
+        or probe["sample_id"] != row["sample_id"]
+        or probe["prompt"] != row["prompt"]
+        or probe["archived_sha256"] != row["sha256"]["A0"]
+        or probe["pq_checkpoint_sha256"] != inf.PQ_SHA
+        or inf.sha(path) != probe["regenerated_sha256"]
+    ):
+        raise ValueError("CPU waveform identity differs from the registration")
+    return probe, inf.array(path)
+
+
+def run(mode, shard, shards, out, cpu_parity=False):
     import torch
 
     protocol = json.loads(
@@ -150,6 +170,8 @@ def run(mode, shard, shards, out):
         ] or shards != 1:
             raise ValueError("Wrong parity selection")
     if mode == "w4":
+        if cpu_parity:
+            raise ValueError("The CPU parity option is only for the MedleyDB check")
         proof = json.loads((ROOT / "artifacts/v36/parity/result.json").read_text())
         if not proof["passed"] or len(proof["rows"]) != 10:
             raise ValueError("Passed Dev parity is required before W4")
@@ -159,18 +181,19 @@ def run(mode, shard, shards, out):
     out.mkdir(parents=True, exist_ok=False)
     extract("dev", rows, all_ids)
     extract("a0", rows, all_ids)
-    if not torch.cuda.is_available():
+    device = "cpu" if cpu_parity else "cuda"
+    if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("Kaggle GPU required")
-    torch.set_num_threads(2)
-    teacher = inf.load_teacher()
+    torch.set_num_threads(3 if cpu_parity else 2)
+    teacher = inf.load_teacher(device=device)
     receipt = {
         "mode": mode,
         "shard": shard,
         "shards": shards,
-        "config": provenance(torch),
+        "config": provenance(torch, device),
         "rows": [],
     }
-    v3 = inf.load_v3()
+    v3 = inf.load_v3(device=device)
     for i, row in enumerate(rows):
         sid = row["sample_id"]
         n = row["frames"]
@@ -184,10 +207,25 @@ def run(mode, shard, shards, out):
             "arms": {},
         }
         prompt = row["prompt"] if mode == "parity" else inf.BLIND
-        raw = inf.a0(teacher, x, prompt)
+        probe = None
+        if cpu_parity and i == 0:
+            probe, raw = cpu_probe(row)
+        else:
+            raw = inf.a0(teacher, x, prompt)
         a_name = "A0_regenerated" if mode == "parity" else "A0_blind"
         a_path = out / a_name / (sid + (".wav" if mode == "parity" else ".flac"))
         measured["arms"][a_name] = inf.write_audio(a_path, raw)
+        if probe:
+            if measured["arms"][a_name]["sha256"] != probe["regenerated_sha256"]:
+                raise ValueError("Reused CPU WAV changed on write")
+            receipt["pq_checkpoint_sha256"] = probe["pq_checkpoint_sha256"]
+            measured.update(
+                reused_waveform_sha256=probe["regenerated_sha256"],
+                pq_regenerated=probe["pq_regenerated"],
+                pq_original_rescored=probe["pq_archived_rescored"],
+                pq_historical=probe["pq_history"],
+                delta_pq=probe["delta_pq_vs_history"],
+            )
         actual = inf.array(a_path, n)
         old_full = inf.array(old)
         if mode == "parity":
@@ -222,7 +260,11 @@ def run(mode, shard, shards, out):
         hist = {r["sample_id"]: r["pq_A0"] for r in expected}
         del teacher, v3
         torch.cuda.empty_cache()
-        changed = [r for r in receipt["rows"] if not r["byte_equal"]]
+        changed = [
+            r
+            for r in receipt["rows"]
+            if not r["byte_equal"] and "pq_regenerated" not in r
+        ]
         if changed:
             predictor, receipt["pq_checkpoint_sha256"] = inf.pq_predictor()
             with torch.inference_mode():
@@ -262,6 +304,7 @@ if __name__ == "__main__":
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--cpu-parity", action="store_true")
     a = p.parse_args()
     setup()
-    run(a.mode, a.shard, a.shards, a.out)
+    run(a.mode, a.shard, a.shards, a.out, a.cpu_parity)

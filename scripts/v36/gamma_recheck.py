@@ -217,14 +217,95 @@ def aggregate(out):
     print(json.dumps(result), flush=True)
 
 
+def compare_to_a0(out):
+    from scripts.v36.parity_score_check import score_archived_a0
+    from scripts.v36.summarize_scores import bca, make_weights
+
+    (gate_path,) = Path("/kaggle/input").rglob("gamma_gate.json")
+    gate = json.loads(gate_path.read_text())
+    scored = gate_path.with_name("gamma_dev_scores.csv")
+    with scored.open(newline="") as f:
+        gamma = list(csv.DictReader(f))
+    rows = sorted(json.loads(MANIFEST.read_text()), key=lambda r: r["sample_id"])
+    protocol = json.loads(
+        (ROOT / "artifacts/v36/blind_prompt/protocol.json").read_text()
+    )
+    if (
+        not gate["passed"]
+        or gate["n"] != len(rows)
+        or gate["n"] != 280
+        or gate["n_sources"] != 40
+        or gate["pq_checkpoint_sha256"] != inf.PQ_SHA
+        or gate["v3_sha256"] != inf.V3
+        or gate["backend"] != "cpu"
+        or inf.sha(MANIFEST) != protocol["dev_manifest_sha256"]
+    ):
+        raise ValueError("Unexpected gamma gate or Dev registration")
+    for g, r in zip(gamma, rows, strict=True):
+        if (g["sample_id"], g["source_id"], int(g["frames"])) != (
+            r["sample_id"],
+            r["source_id"],
+            r["frames"],
+        ):
+            raise ValueError("Gamma and A0 have different IDs or scoring intervals")
+    baseline, provenance = score_archived_a0(rows)
+    if provenance["device"] != "cpu":
+        raise ValueError("Both PQ measurements require the same CPU backend")
+    paired = []
+    for g, a in zip(gamma, baseline, strict=True):
+        if g["sample_id"] != a["sample_id"]:
+            raise ValueError("Unmatched baseline ID")
+        value = float(g["pq"])
+        paired.append(
+            {
+                "sample_id": a["sample_id"],
+                "source_id": g["source_id"],
+                "frames": a["frames"],
+                "pq_gamma1": value,
+                "pq_a0": a["pq"],
+                "delta_pq": value - a["pq"],
+            }
+        )
+    B, seed = protocol["bootstrap"]["B"], protocol["bootstrap"]["seed"]
+    w = make_weights(rows, B, seed)
+    result = {
+        "n": len(rows),
+        "n_sources": len({r["source_id"] for r in rows}),
+        "bootstrap": protocol["bootstrap"],
+        "scorer": provenance,
+        "gamma_gate_sha256": inf.sha(gate_path),
+        "gamma_scores_sha256": inf.sha(scored),
+        "dev_manifest_sha256": inf.sha(MANIFEST),
+        "acceptance_delta": protocol["acceptance_delta_pq_vs_own_A0"],
+    }
+    for field in ("pq_gamma1", "pq_a0", "delta_pq"):
+        values = w @ np.array([r[field] for r in paired]) / w.sum(axis=1)
+        result[field] = bca(values[0], values[1 : B + 1], values[B + 1 :])
+    if abs(result["pq_gamma1"]["estimate"] - gate["pq"]) > 1e-9:
+        raise ValueError("Different aggregate gamma PQ")
+    result["meets_point_threshold"] = (
+        result["delta_pq"]["estimate"] >= result["acceptance_delta"]
+    )
+    out.mkdir(parents=True, exist_ok=False)
+    save(out / "gamma_vs_a0.json", result)
+    with (out / "gamma_vs_a0.csv").open("x", newline="") as f:
+        writer = csv.DictWriter(f, list(paired[0]))
+        writer.writeheader()
+        writer.writerows(paired)
+    print(json.dumps(result), flush=True)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--shard", type=int, choices=(0, 1))
     mode.add_argument("--aggregate", action="store_true")
+    mode.add_argument("--compare-to-a0", action="store_true")
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
-    if a.aggregate:
+    if a.compare_to_a0:
+        compare_to_a0(a.out)
+    elif a.aggregate:
         aggregate(a.out)
     else:
         score(a.shard, a.out)

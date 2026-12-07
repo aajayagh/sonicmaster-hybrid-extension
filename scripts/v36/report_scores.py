@@ -236,7 +236,7 @@ def medley(d):
     ]
     if total["sources"] < 5:
         sections.append(
-            "Kết quả mới mô tả hai bài Sample. Ba đoạn extended còn thiếu được ghi trong BLOCKED_FOR_BAO.md."
+            "Kết quả mới mô tả hai bài Sample. CI95 theo hai nguồn chỉ mang tính mô tả. Ba đoạn extended còn thiếu được ghi trong BLOCKED_FOR_BAO.md."
         )
     else:
         sections.append(
