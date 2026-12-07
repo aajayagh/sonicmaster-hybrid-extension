@@ -1,7 +1,7 @@
 # Công việc kế tiếp
 
 1. Đã thu đủ 700 FLAC A0 của mỗi shard 0, 1 và 3. Hai shard cần thu tiếp là 2 (`doanemily`) và 4 (`hoangan269`) trong [danh sách job A0 val prompt gốc](../../artifacts/v36/val/gt_generation_jobs.json). Khi một trong hai shard COMPLETE, chạy `val_delivery.py gt collect <ref> <shard>` trên đúng tài khoản ghi trong danh sách. Lệnh đối chiếu từng input SHA và cấu hình với cổng GPU trước khi nhận 700 FLAC.
-2. W4 đã gửi một bộ duy nhất trên CPU. Ba ref là `maitvng/sc203-v36-w4-cpu-s0-r1`, `maitvng/sc203-v36-w4-cpu-s1-r1` và `maitvng/sc203-v36-w4-cpu-s2-r1` (98/91/91 clip). Hai ref s1 và s2 đã COMPLETE, mỗi biên nhận khớp 91 ID và 13 nguồn phân biệt. Khi s0 cũng COMPLETE, chạy `verify_w4.py` với đúng ba ref trên để xác nhận 280 ID, 840 FLAC và SHA từng shard. Hai package CPU `maitvng/sc203-v36-dev-spectral-r1` và `maitvng/sc203-v36-dev-perceptual-cpu-r1` đã đóng gói cục bộ với cả ba ref và chưa gửi. Gửi mỗi package đúng một lần qua controller để chấm mới đủ năm arm.
+2. Suy luận W4 đã COMPLETE trên cả ba shard. [Biên nhận](../../artifacts/v36/blind_prompt/inference.json) khớp 280 ID/40 nguồn và 840 FLAC. Hai scorer Kaggle CPU đã gửi, gồm `maitvng/sc203-v36-dev-spectral-r1` và `maitvng/sc203-v36-dev-perceptual-cpu-r1`. Kiểm trạng thái đúng hai ref này. Khi cả hai COMPLETE, gộp và đối chiếu theo hướng dẫn dưới đây.
 3. Hai bài MedleyDB đã có kết quả từ `maitvng/sc203-v36-medley-summary-r1`. Bảng theo bài, tổng và tệp 64 hàng đã được đối chiếu. Phần mở rộng 5 bài cần đúng ba đoạn 30 s hoặc bộ dữ liệu nhóm ghi trong BLOCKED_FOR_BAO.md.
 4. Dùng đúng 5 shard trong val_manifest.csv, mỗi shard 100 nguồn. Xác nhận đủ file, frame và PCM trước khi bàn giao dataset private.
 

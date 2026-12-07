@@ -144,3 +144,11 @@ Mel-SSIM ngay ở input là 1,0000 cho volume và 1,0000 cho stereo. Scorer cộ
 
 [Điểm đo mới và CI](../../artifacts/v36/medley/summary.json) · [Từng clip](../../artifacts/v36/medley/per_clip.csv)
 <!-- V36 medley END -->
+
+<!-- V36 blind_prompt BEGIN -->
+## W4 — Blind-Prompt trên Dev 280
+
+Đã xác minh đủ 840 FLAC suy luận trên 40 nguồn và 280 clip Dev. Mỗi clip có ba đầu ra mới gồm `A0_blind`, `v3_gt` và `v3_blind`. Tất cả dùng cùng cấu hình CPU đã đạt parity. Prompt chung là `Restore and master this music track`. [Danh sách shard và SHA](../../artifacts/v36/blind_prompt/inference.json)
+
+Hai scorer riêng tư trên Kaggle đang chấm lại cùng năm arm, gồm input, A0 và v3 với prompt gốc, A0 và v3 với prompt chung. Điểm phổ, PQ và embedding CLAP từ hai lượt này sẽ dùng để tính các hiệu ghép theo nguồn và xét bốn điều kiện cảnh báo đã đăng ký. [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+<!-- V36 blind_prompt END -->

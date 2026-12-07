@@ -86,3 +86,7 @@ Mỗi dòng dưới ghi lại lần kiểm quota và phiên đang chạy ngay tr
 - 2026-12-08T02:22:30+07:00 — maitvng/sc203-v36-val-a0-gt-s1-r1 (GPU), 29.36 GPU-giờ còn lại, 4 kernel đang hoạt động.
 
 - 2026-12-08T02:22:37+07:00 — doanemily/sc203-v36-val-a0-gt-s3-r1 (GPU), 30.00 GPU-giờ còn lại, 1 kernel đang hoạt động.
+
+- 2026-12-08T04:38:13+07:00 — maitvng/sc203-v36-dev-spectral-r1 (CPU), 26.97 GPU-giờ còn lại, 0 kernel đang hoạt động.
+
+- 2026-12-08T04:38:20+07:00 — maitvng/sc203-v36-dev-perceptual-cpu-r1 (CPU), 26.97 GPU-giờ còn lại, 1 kernel đang hoạt động.

@@ -1,0 +1,30 @@
+{
+  "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "parity_sha256": "e9a55f7379447174ac94153455f61bd638158b4b3768507221289a24a52bfc75",
+  "prompt": "Restore and master this music track",
+  "sources": 40,
+  "clips": 280,
+  "shards": [
+    {
+      "ref": "maitvng/sc203-v36-w4-cpu-s0-r1",
+      "sources": 14,
+      "clips": 98,
+      "flac_files": 294,
+      "inference_receipt_sha256": "0032cb485250e30fd5f327483dad1718f58f6cf723c68587643e63097fb8bb15"
+    },
+    {
+      "ref": "maitvng/sc203-v36-w4-cpu-s1-r1",
+      "sources": 13,
+      "clips": 91,
+      "flac_files": 273,
+      "inference_receipt_sha256": "078511ebd68efb65a1bcd42124afa0f62778752118c89784a4c711948c2ea8f5"
+    },
+    {
+      "ref": "maitvng/sc203-v36-w4-cpu-s2-r1",
+      "sources": 13,
+      "clips": 91,
+      "flac_files": 273,
+      "inference_receipt_sha256": "06338a644ae89b3cc21199234b7690e97416276a146c12f780280195b56dc898"
+    }
+  ]
+}
