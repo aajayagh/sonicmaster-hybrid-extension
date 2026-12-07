@@ -142,7 +142,7 @@ def cpu_probe(row):
     return probe, inf.array(path)
 
 
-def run(mode, shard, shards, out, cpu_parity=False):
+def run(mode, shard, shards, out, cpu=False):
     import torch
 
     protocol = json.loads(
@@ -169,11 +169,19 @@ def run(mode, shard, shards, out, cpu_parity=False):
             r["sample_id"] for r in expected
         ] or shards != 1:
             raise ValueError("Wrong parity selection")
+    device = "cpu" if cpu else "cuda"
     if mode == "w4":
-        if cpu_parity:
-            raise ValueError("The CPU parity option is only for the MedleyDB check")
-        proof = json.loads((ROOT / "artifacts/v36/parity/result.json").read_text())
-        if not proof["passed"] or len(proof["rows"]) != 10:
+        proof_path = (
+            ROOT
+            / "artifacts/v36/parity"
+            / ("medley_cpu_result.json" if cpu else "result.json")
+        )
+        proof = json.loads(proof_path.read_text())
+        if (
+            not proof["passed"]
+            or len(proof["rows"]) != 10
+            or proof["config"].get("backend", "cuda") != device
+        ):
             raise ValueError("Passed Dev parity is required before W4")
     all_ids = {r["sample_id"] for r in rows}
     sources = set(sorted({r["source_id"] for r in rows})[shard::shards])
@@ -181,10 +189,9 @@ def run(mode, shard, shards, out, cpu_parity=False):
     out.mkdir(parents=True, exist_ok=False)
     extract("dev", rows, all_ids)
     extract("a0", rows, all_ids)
-    device = "cpu" if cpu_parity else "cuda"
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("Kaggle GPU required")
-    torch.set_num_threads(3 if cpu_parity else 2)
+    torch.set_num_threads(3 if cpu else 2)
     teacher = inf.load_teacher(device=device)
     receipt = {
         "mode": mode,
@@ -194,6 +201,8 @@ def run(mode, shard, shards, out, cpu_parity=False):
         "rows": [],
     }
     v3 = inf.load_v3(device=device)
+    if mode == "w4":
+        receipt["parity_sha256"] = inf.sha(proof_path)
     for i, row in enumerate(rows):
         sid = row["sample_id"]
         n = row["frames"]
@@ -208,7 +217,7 @@ def run(mode, shard, shards, out, cpu_parity=False):
         }
         prompt = row["prompt"] if mode == "parity" else inf.BLIND
         probe = None
-        if cpu_parity and i == 0:
+        if mode == "parity" and cpu and i == 0:
             probe, raw = cpu_probe(row)
         else:
             raw = inf.a0(teacher, x, prompt)
@@ -304,7 +313,7 @@ if __name__ == "__main__":
     p.add_argument("--shard", type=int, default=0)
     p.add_argument("--shards", type=int, default=1)
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--cpu-parity", action="store_true")
+    p.add_argument("--cpu", "--cpu-parity", dest="cpu", action="store_true")
     a = p.parse_args()
     setup()
-    run(a.mode, a.shard, a.shards, a.out, a.cpu_parity)
+    run(a.mode, a.shard, a.shards, a.out, a.cpu)

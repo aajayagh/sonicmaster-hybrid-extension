@@ -46,34 +46,33 @@ METRICS = [
 ASSIGNED = ["maitvng", "maitvng", "doanemily", "doanemily", "hoangan269"]
 
 
-def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
+def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu=False):
     if (ROOT / "STOP").is_file():
         raise RuntimeError("V36 hard stop")
     owner = OWNER
     datasets = []
     kernels = []
     gpu = False
-    if cpu_medley and not (
-        cmd == "medley"
-        or (cmd == "score" and panel == "medley" and part == "perceptual")
+    if cpu and not (
+        cmd in ("w4", "medley") or (cmd == "score" and part == "perceptual")
     ):
         raise ValueError(
-            "--cpu-medley applies to MedleyDB inference or perceptual scoring"
+            "--cpu applies to Dev or MedleyDB inference and perceptual scoring"
         )
-    parity_path = CPU_PARITY if cpu_medley else PARITY
+    parity_path = CPU_PARITY if cpu else PARITY
     if cmd in ("w4", "medley", "val"):
         proof = json.loads((ROOT / parity_path).read_text())
         if (
             not proof["passed"]
             or len(proof["rows"]) != 10
-            or proof["config"].get("backend", "cuda")
-            != ("cpu" if cpu_medley else "cuda")
+            or proof["config"].get("backend", "cuda") != ("cpu" if cpu else "cuda")
         ):
             raise ValueError("Expected passed A0/v3 parity")
     if cmd == "w4":
-        if shard not in (0, 1):
-            raise ValueError("W4 uses two source-disjoint shards")
-        name = f"w4-s{shard}"
+        shards = 3 if cpu else 2
+        if shard not in range(shards):
+            raise ValueError(f"Expected one of {shards} source-disjoint W4 shards")
+        name = f"w4-cpu-s{shard}" if cpu else f"w4-s{shard}"
         entry = "scripts/v36/dev_infer.py"
         files = [
             "scripts/v36/inference.py",
@@ -81,21 +80,23 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
             *HYBRID,
             DEV,
             W4,
-            PARITY,
+            parity_path,
         ]
         args = [
             "w4",
             "--shard",
             str(shard),
             "--shards",
-            "2",
+            str(shards),
             "--out",
             f"/kaggle/working/w4_s{shard}",
         ]
         datasets = [ASSETS, *WAVS]
-        gpu = True
+        if cpu:
+            args.append("--cpu")
+        gpu = not cpu
     elif cmd == "medley":
-        name = f"medley-cpu-s{shard}" if cpu_medley else "medley-infer"
+        name = f"medley-cpu-s{shard}" if cpu else "medley-infer"
         entry = "scripts/v36/medley_infer.py"
         files = [
             *INFERENCE,
@@ -106,7 +107,7 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
             parity_path,
         ]
         args = ["--out", "/kaggle/working/medley_infer"]
-        if cpu_medley:
+        if cpu:
             if shard not in (0, 1):
                 raise ValueError("CPU MedleyDB uses two disjoint source shards")
             args.extend(["--cpu-shard", str(shard)])
@@ -118,7 +119,7 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
             args.extend(["--gamma-proof", GAMMA])
         datasets = [ASSETS]
         kernels = refs or [MEDLEY]
-        gpu = not cpu_medley
+        gpu = not cpu
     elif cmd == "score":
         name = f"{panel}-{part}"
         entry = "scripts/v36/score_worker.py"
@@ -132,10 +133,10 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu_medley=False):
         else:
             kernels.append(MEDLEY)
         if part == "perceptual":
-            gpu = not cpu_medley
-            if cpu_medley:
+            gpu = not cpu
+            if cpu:
                 name += "-cpu"
-                args.append("--cpu-medley")
+                args.append("--cpu")
             kernels.append(SCORERS)
     elif cmd == "summary":
         name = panel + "-summary"
@@ -239,11 +240,11 @@ if __name__ == "__main__":
     p.add_argument("--ref", action="append", default=[])
     p.add_argument("--plain", action="store_true", help="MedleyDB without gamma=1")
     p.add_argument(
+        "--cpu",
         "--cpu-medley",
+        dest="cpu",
         action="store_true",
-        help="Use the parity-checked CPU route for MedleyDB",
+        help="Use CPU for matched Dev/Medley inference or perceptual scoring",
     )
     a = p.parse_args()
-    pack(
-        a.job, a.shard, a.version, a.part, a.panel, a.kind, a.ref, a.plain, a.cpu_medley
-    )
+    pack(a.job, a.shard, a.version, a.part, a.panel, a.kind, a.ref, a.plain, a.cpu)

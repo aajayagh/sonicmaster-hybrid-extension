@@ -99,12 +99,18 @@ def get_listing(panel):
         receipt_name = "medley_infer.json"
     derived = {}
     radar = {}
+    inference_runs = set()
+    receipt_hashes = []
     for p in Path("/kaggle/input").rglob(receipt_name):
         rec = json.loads(p.read_text())
         if panel == "dev" and rec["mode"] != "w4":
             continue
         if panel == "medley" and rec["manifest_sha256"] != inf.sha(manifest):
             raise ValueError("Inference and scoring use different MedleyDB manifests")
+        inference_runs.add(
+            (rec["config"].get("backend", "cuda"), rec.get("parity_sha256"))
+        )
+        receipt_hashes.append(inf.sha(p))
         for r in rec["rows"]:
             sid = r["sample_id"]
             if sid in derived:
@@ -123,8 +129,10 @@ def get_listing(panel):
                 derived[sid][arm] = path
                 if "u_loc_mean" in data:
                     radar[sid][arm] = {k: data[k] for k in ("u_eff_mean", "u_loc_mean")}
-    if set(derived) != {r["sample_id"] for r in rows}:
-        raise ValueError("Missing or extra infer IDs")
+    if set(derived) != {r["sample_id"] for r in rows} or len(inference_runs) != 1:
+        raise ValueError(
+            "Inference must cover the panel with one backend and parity receipt"
+        )
     if panel == "medley" and all(
         "v3_gamma1" not in arms_for_id for arms_for_id in derived.values()
     ):
@@ -147,7 +155,17 @@ def get_listing(panel):
         if panel == "dev" and n != row["frames"]:
             raise ValueError("Changed Dev scoring support")
         listing.append((row, n, paths["input"], clean, paths))
-    return listing, arms, radar
+    backend, proof = inference_runs.pop()
+    return (
+        listing,
+        arms,
+        radar,
+        {
+            "inference_backend": backend,
+            "parity_sha256": proof,
+            "inference_receipt_sha256": sorted(receipt_hashes),
+        },
+    )
 
 
 def link_scoring_weights():
@@ -181,19 +199,20 @@ def run_spectrum(listing, out):
     return inf.sha(source)
 
 
-def run(panel, part, out, cpu_medley=False):
+def run(panel, part, out, cpu=False):
     if not Path("/kaggle/working").is_dir():
         raise RuntimeError("Scoring requires Kaggle")
-    if cpu_medley and (panel, part) != ("medley", "perceptual"):
-        raise ValueError("CPU perceptual scoring is registered here for MedleyDB only")
+    if cpu and part != "perceptual":
+        raise ValueError("The spectral scorer already runs on CPU")
     out.mkdir(parents=True, exist_ok=False)
-    listing, arms, radar = get_listing(panel)
+    listing, arms, radar, measured_on = get_listing(panel)
     run = {
         "panel": panel,
         "part": part,
         "arms": arms,
         "sources": len({x[0]["source_id"] for x in listing}),
         "clips": len(listing),
+        **measured_on,
         "ids": [x[0]["sample_id"] for x in listing],
         "scoring_frames": [x[1] for x in listing],
     }
@@ -207,10 +226,10 @@ def run(panel, part, out, cpu_medley=False):
         from scripts.extension.v4_clap import matched_embeddings
         from scripts.extension.v4_rescore_perceptual import load_clap
 
-        device = "cpu" if cpu_medley else "cuda"
+        device = "cpu" if cpu else "cuda"
         if device == "cuda" and not torch.cuda.is_available():
             raise RuntimeError("Perceptual score requires GPU")
-        if cpu_medley and torch.cuda.is_available():
+        if cpu and torch.cuda.is_available():
             raise ValueError("Use a CPU worker so Audiobox and CLAP share the backend")
         run["weight_sha256"] = link_scoring_weights()
         original.score_pq(listing, out)
@@ -249,7 +268,7 @@ if __name__ == "__main__":
     p.add_argument("panel", choices=("dev", "medley"))
     p.add_argument("part", choices=("spectral", "perceptual"))
     p.add_argument("--out", type=Path, required=True)
-    p.add_argument("--cpu-medley", action="store_true")
+    p.add_argument("--cpu", "--cpu-medley", dest="cpu", action="store_true")
     a = p.parse_args()
     configure(a.part)
-    run(a.panel, a.part, a.out, a.cpu_medley)
+    run(a.panel, a.part, a.out, a.cpu)

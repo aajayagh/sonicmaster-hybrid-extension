@@ -14,7 +14,16 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 
 SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Bản FLAC A0 prompt gốc và bản tùy chọn prompt chung chưa có kết quả kiểm đếm.
 
-Bốn shard 0, 2, 3, 4 có đủ 2.800 input thuộc 400 nguồn. Shard 3 R3 đối soát đủ 372 FLAC riêng và 328 FLAC từ Parquet. Shard 1 có 324 FLAC riêng, còn lần tải Parquet R2 đã xuất 369 trong 376 tệp trước khi gặp HTTP 503. [Shard 0](../../artifacts/v36/val/ready_s0.json) · [Shard 2](../../artifacts/v36/val/ready_s2.json) · [Shard 3](../../artifacts/v36/val/ready_s3.json) · [Shard 4](../../artifacts/v36/val/ready_s4.json)
+**Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Việc sinh output A0 prompt gốc còn chờ parity GPU. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
+
+| Shard | Nguồn | FLAC riêng | FLAC từ Parquet | Tổng input |
+|---:|---:|---:|---:|---:|
+| 0 | 100 | 398 | 302 | 700 |
+| 1 | 100 | 324 | 376 | 700 |
+| 2 | 100 | 353 | 347 | 700 |
+| 3 | 100 | 372 | 328 | 700 |
+| 4 | 100 | 375 | 325 | 700 |
+| **Tổng** | **500** | **1.822** | **1.678** | **3.500** |
 
 ## Parity, W4 và MedleyDB
 
@@ -64,7 +73,14 @@ Arm `B2_gamma1` đạt hai dung sai đã đăng ký trên 40 nguồn và 280 cli
 | All PQ | 40 / 280 | 7,598208 | [7,398042 đến 7,750062] | 7,5982 | ±0,01 |
 | All Mel-SSIM | 40 / 280 | 0,791036 | [0,771852 đến 0,808467] | 0,7910 | ±0,002 |
 
-Độ lệch tuyệt đối lớn nhất theo clip so với cùng arm lưu trữ là 0,00015021 PQ và 0,00001005 Mel-SSIM. Trong bảng lịch sử của nhóm, PQ của γ=1 là 7,5982 và của A0 là 7,6452, cho ΔPQ −0,0470 so với ngưỡng −0,05. Phép so ghép V36 dùng điểm mới của γ=1 và A0_gt đang được chấm. Thảo Anh quyết định γ. [Bảng Dev lịch sử](../../artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
+Độ lệch tuyệt đối lớn nhất theo clip so với cùng arm lưu trữ là 0,00015021 PQ và 0,00001005 Mel-SSIM. Bảng lịch sử của nhóm ghi PQ 7,5982 cho γ=1 và 7,6452 cho A0. [Bảng Dev lịch sử](../../artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
+
+**Theo ước lượng điểm trên Dev, γ=1 đạt ngưỡng của nhóm với khoảng cách 0,00297 PQ.** CI95 của ΔPQ trải qua hai phía của ngưỡng −0,05 và nằm hoàn toàn dưới 0. Hai lượt chấm CPU dùng cùng checkpoint Audiobox và cùng số frame cho từng ID. Phép bootstrap giữ cặp γ=1 và A0_gt trong mỗi nguồn. Thảo Anh quyết định γ. [Kết quả ghép](../../artifacts/v36/medley/gamma_vs_a0.json) · [280 cặp PQ](../../artifacts/v36/medley/gamma_vs_a0.csv)
+
+| Phép đo mới | Nguồn / clip | PQ hoặc ΔPQ | CI95 BCa | So với ngưỡng −0,05 PQ |
+|---|---:|---:|---|---|
+| A0_gt | 40 / 280 | 7,64524 | [7,47492 đến 7,78358] | Mốc so |
+| γ=1 trừ A0_gt | 40 / 280 | −0,04703 | [−0,09524 đến −0,00695] | Ước lượng điểm cao hơn ngưỡng 0,00297 |
 
 ## MedleyDB — Mốc nhóm báo ngày 30/11
 

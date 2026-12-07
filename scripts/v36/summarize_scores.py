@@ -188,6 +188,11 @@ def analyze(panel, out):
     for field in ("ids", "scoring_frames", "arms", "panel"):
         if spec_pr[field] != pq_pr[field]:
             raise ValueError("Scoring passes disagree on " + field)
+    for field in ("inference_backend", "parity_sha256", "inference_receipt_sha256"):
+        if spec_pr.get(field) != pq_pr.get(field):
+            raise ValueError(
+                "Scoring passes used different inference evidence: " + field
+            )
     protocol = json.loads(P.read_text())
     B, seed = protocol["bootstrap"]["B"], protocol["bootstrap"]["seed"]
     if B != 2000:

@@ -1,0 +1,13 @@
+{
+  "shard": 1,
+  "owner": "maitvng",
+  "kernel": "maitvng/sc203-v36-val-input-s1-r3",
+  "dataset": "maitvng/sc203-v36-val-native-s1",
+  "private": true,
+  "native_inputs": 324,
+  "hf_inputs": 376,
+  "total": 700,
+  "n_sources": 100,
+  "hf_shared_page_rows": 132,
+  "hf_receipt_sha256": "ed5d740efd7852174af4cb883100dc4adcfb37cea52a36e205431c571b8d3eeb"
+}

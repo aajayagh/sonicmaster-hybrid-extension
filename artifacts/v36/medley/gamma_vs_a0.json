@@ -1,0 +1,48 @@
+{
+  "n": 280,
+  "n_sources": 40,
+  "bootstrap": {
+    "seed": 20261119,
+    "B": 2000,
+    "unit": "source_id",
+    "paired": true,
+    "ci": 0.95,
+    "method": "BCa",
+    "estimate": "pooled clips in group",
+    "fad": "recompute pooled embedding distribution on every draw"
+  },
+  "scorer": {
+    "weight_sha256": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+    "torch": "2.11.0+cpu",
+    "device": "cpu"
+  },
+  "gamma_gate_sha256": "be462359163abfe127f39990bb29a6be7139f9fd6face275a5879e49fe29498f",
+  "gamma_scores_sha256": "ab7ca2a916bed7d549f72db3dc687eb2be0188412d0ae020ad087d2d4842c2b5",
+  "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "acceptance_delta": -0.05,
+  "pq_gamma1": {
+    "estimate": 7.59820785522461,
+    "ci95": [
+      7.398042057991974,
+      7.7500620220676355
+    ],
+    "valid_draws": 2000
+  },
+  "pq_a0": {
+    "estimate": 7.645237668922969,
+    "ci95": [
+      7.474918444231659,
+      7.783577634406931
+    ],
+    "valid_draws": 2000
+  },
+  "delta_pq": {
+    "estimate": -0.0470298136983599,
+    "ci95": [
+      -0.09523573059569199,
+      -0.006945977849901511
+    ],
+    "valid_draws": 2000
+  },
+  "meets_point_threshold": true
+}

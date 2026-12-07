@@ -10,9 +10,9 @@ DONE — Scorer PQ trên 10 WAV A0 lưu trữ khớp cột pq_A0 trong 0,0000047
 DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng số scorer khớp SHA.
 DONE — v3 trên CPU: max abs một chunk = 0; sai khác Mel-SSIM toàn clip = −8,86e−8.
 DONE — Phép thử BCa và FAD có lặp nguồn đạt đối chiếu độc lập trên Kaggle CPU.
-DONE — B2_gamma1 đạt cả hai dung sai trên Dev 40 nguồn/280 clip. All PQ 7,598208 và Mel-SSIM 0,791036.
-IN PROGRESS — GPU parity R1 xếp hàng. A0 CPU clip đầu lệch −0,00001335 PQ. Đang kiểm 9 clip còn lại cho MedleyDB và đo ΔPQ γ=1 với A0_gt.
-IN PROGRESS — Val 0, 2, 3, 4 đủ 2.800 input. Shard 1 R3 đã gửi với 369 FLAC Parquet của R2, còn 7 biến thể nguồn 781886.
+DONE — B2_gamma1 trên Dev 40/280 có PQ 7,598208, Mel-SSIM 0,791036. ΔPQ với A0_gt −0,04703, CI95 [−0,09524 đến −0,00695].
+IN PROGRESS — GPU parity R1 xếp hàng. A0 CPU clip đầu lệch −0,00001335 PQ. Đang xác minh đủ 10 clip trước khi chạy panel trên cùng CPU.
+DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 ID/500 nguồn, gồm 1.822 FLAC riêng và 1.678 FLAC Parquet.
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 NOT STARTED — Điểm W4, điểm MedleyDB và xuất A0 val.

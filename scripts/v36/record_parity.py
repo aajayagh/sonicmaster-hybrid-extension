@@ -103,7 +103,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("ref", default="maitvng/sc203-v36-parity-r1", nargs="?")
     p.add_argument(
-        "--cpu", action="store_true", help="Record evidence for CPU MedleyDB only"
+        "--cpu",
+        action="store_true",
+        help="Record evidence for the matching CPU inference backend",
     )
     args = p.parse_args()
     record(args.ref, args.cpu)
