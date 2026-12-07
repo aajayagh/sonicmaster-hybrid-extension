@@ -210,7 +210,7 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu=False):
 
         name = f"val-verify-{kind}"
         entry = "scripts/v36/val_verify.py"
-        files = ["scripts/v36/inference.py", VAL + "val_manifest.csv"]
+        files = ["scripts/v36/inference.py", VAL + "val_manifest.csv", PARITY]
         dataset = owner + "/sc203-v36-val-a0-" + kind
         dataset_version = private_version(api_for(owner), dataset)
         args = ["--ref", dataset, "--dataset-version", str(dataset_version)]

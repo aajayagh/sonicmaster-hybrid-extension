@@ -14,7 +14,9 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 
 SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Bản FLAC A0 prompt gốc và bản tùy chọn prompt chung chưa có kết quả kiểm đếm.
 
-**Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Việc sinh output A0 prompt gốc còn chờ parity GPU. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
+**Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
+
+Kaggle đã nhận đủ năm job GPU private để sinh A0 từ prompt gốc trên 500 nguồn, mỗi job phụ trách 700 clip. Từng job dùng cùng biên nhận parity và đúng hai nguồn input của shard. Số FLAC bàn giao sẽ được xác nhận khi đọc lại dataset private. [Năm job, phiên bản và SHA mã chạy](../../artifacts/v36/val/gt_generation_jobs.json)
 
 | Shard | Nguồn | FLAC riêng | FLAC từ Parquet | Tổng input |
 |---:|---:|---:|---:|---:|
@@ -71,6 +73,16 @@ Trên `1029127_deg1`, A0 tái sinh bằng fp32 từ 1.323.000 frame đầu vào 
 Hai clip vượt mốc kiểm nhanh là `1033260_deg1` (ΔPQ +0,00008726) và `1033260_deg3` (−0,00011826). Sai khác đỉnh trên PCM16 lần lượt là 1 và 63 đơn vị lượng tử. Cả 10 cặp đầu ra đều là PCM16 stereo 44,1 kHz, có 1.320.960 frame và độ trễ giữa hai bản bằng 0 mẫu. Bước căn teacher với input cũng chọn cùng độ trễ trên từng cặp. Sai khác Mel-SSIM tối đa là 0,00000237 và sai khác PQ do chấm lại chính WAV lưu trữ tối đa là 0,00000477. [PCM, độ trễ, prompt đăng ký và điểm từng clip](../../artifacts/v36/parity/cpu_audio_diagnostics.json)
 
 Trên tập parity cố định, sai khác PQ tuyệt đối trung bình là 0,00002756, nhỏ hơn mốc 0,00005. Hiệu PQ trung bình có dấu là −0,00000839. Sau khi kiểm riêng hai clip trên, V36 dùng cùng backend CPU cho suy luận Dev và MedleyDB. Năm shard A0 val có cổng GPU riêng. [Tổng hợp số học trên Kaggle](../../artifacts/v36/parity/cpu_parity_summary.json)
+
+### Đối chiếu GPU trên 10 clip Dev
+
+Tesla T4 tái tạo đúng từng byte của cả 10 WAV A0 lưu trữ khi dùng prompt gốc. Mười clip thuộc hai nguồn Dev đã đăng ký. Mỗi đầu ra có 1.320.960 frame, khớp WAV gốc. Phép so chunk v3 cũng đạt trên cả 10 clip. [Biên nhận Kaggle và SHA từng WAV](../../artifacts/v36/parity/result.json)
+
+| Phép kiểm | Nguồn / clip | Kết quả | Tiêu chí |
+|---|---:|---:|---|
+| SHA-256 của WAV A0 mới so với WAV gốc | 2 / 10 | 10/10 trùng | Khớp byte |
+| Sai khác PCM tuyệt đối lớn nhất | 2 / 10 | 0 | Khớp mẫu |
+| Sai khác tuyệt đối lớn nhất của chunk v3 | 2 / 10 | 0 | < 0,0001 |
 
 ## Tái lập γ=1 trên Dev 280
 

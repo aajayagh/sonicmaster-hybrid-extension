@@ -1,0 +1,106 @@
+{
+  "kind": "gt",
+  "prompt": "original prompt from each official val manifest row",
+  "parity_kernel": "maitvng/sc203-v36-parity-r1",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "expected_sources": 500,
+  "expected_clips": 3500,
+  "jobs": [
+    {
+      "shard": 0,
+      "ref": "maitvng/sc203-v36-val-a0-gt-s0-r1",
+      "kernel_version": 1,
+      "private": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "code_sha256": "1a6d8a4e01c87555020c0cd9635d02d14a288f1a17235a08a8c5d6f30d6343e6",
+      "submitted_utc": "2026-12-07T19:22:07.354422+00:00",
+      "dataset_sources": [
+        "aajayagh/sc203-frozen-assets-20261104",
+        "maitvng/sc203-v36-val-native-s0"
+      ],
+      "input_kernel": "maitvng/sc203-v36-val-input-s0-r1",
+      "input_dataset_version": 1,
+      "input_kernel_version": 1,
+      "readiness_sha256": "5a43cc00b6562025db9384dd714b6ecbb403cc9cccdf2d0b9db26b32955b90c0",
+      "expected_sources": 100,
+      "expected_clips": 700
+    },
+    {
+      "shard": 1,
+      "ref": "maitvng/sc203-v36-val-a0-gt-s1-r1",
+      "kernel_version": 1,
+      "private": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "code_sha256": "60f729fe661e340077b4bc298b853f85a724874f323ee75b39082e01439b4f49",
+      "submitted_utc": "2026-12-07T19:22:30.659391+00:00",
+      "dataset_sources": [
+        "aajayagh/sc203-frozen-assets-20261104",
+        "maitvng/sc203-v36-val-native-s1"
+      ],
+      "input_kernel": "maitvng/sc203-v36-val-input-s1-r3",
+      "input_dataset_version": 1,
+      "input_kernel_version": 1,
+      "readiness_sha256": "23e0f8de789d4498e3bafaa363321fdd482b1879d9f797cd9d72a9ea4445bb13",
+      "expected_sources": 100,
+      "expected_clips": 700
+    },
+    {
+      "shard": 2,
+      "ref": "doanemily/sc203-v36-val-a0-gt-s2-r1",
+      "kernel_version": 1,
+      "private": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "code_sha256": "225342ce64b2201d3b7845103cb42330a3258c8dded561d2d2632b7691d8d692",
+      "submitted_utc": "2026-12-07T19:22:14.362827+00:00",
+      "dataset_sources": [
+        "aajayagh/sc203-frozen-assets-20261104",
+        "doanemily/sc203-v36-val-native-s2"
+      ],
+      "input_kernel": "doanemily/sc203-v36-val-input-s2-r1",
+      "input_dataset_version": 1,
+      "input_kernel_version": 1,
+      "readiness_sha256": "059b53f0f31422ee1e463fefb5ef44b2ef4f79a001d8fc669992731096370a36",
+      "expected_sources": 100,
+      "expected_clips": 700
+    },
+    {
+      "shard": 3,
+      "ref": "doanemily/sc203-v36-val-a0-gt-s3-r1",
+      "kernel_version": 1,
+      "private": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "code_sha256": "1f2e3f4b42a650ea97ad19993fd0b21a9bcd8130f6faf8b7c6aa210acb86d4b1",
+      "submitted_utc": "2026-12-07T19:22:37.915593+00:00",
+      "dataset_sources": [
+        "aajayagh/sc203-frozen-assets-20261104",
+        "doanemily/sc203-v36-val-native-s3"
+      ],
+      "input_kernel": "doanemily/sc203-v36-val-input-s3-r3",
+      "input_dataset_version": 1,
+      "input_kernel_version": 1,
+      "readiness_sha256": "ccc9639ba95fe1962f444922105b1cb5331dcd1680361a769f9ba00ea67be821",
+      "expected_sources": 100,
+      "expected_clips": 700
+    },
+    {
+      "shard": 4,
+      "ref": "hoangan269/sc203-v36-val-a0-gt-s4-r1",
+      "kernel_version": 1,
+      "private": true,
+      "machine_shape": "NvidiaTeslaT4",
+      "code_sha256": "9d855872619056a9f105afac5ab80c81656b74974e27cd07a88f9f4de67b0508",
+      "submitted_utc": "2026-12-07T19:22:21.511619+00:00",
+      "dataset_sources": [
+        "aajayagh/sc203-frozen-assets-20261104",
+        "hoangan269/sc203-v36-val-native-s4"
+      ],
+      "input_kernel": "hoangan269/sc203-v36-val-input-s4-r1",
+      "input_dataset_version": 1,
+      "input_kernel_version": 1,
+      "readiness_sha256": "6ad0028702ca10a2cc4ee53acbf125ee9128e470a9f92412996b2f0c0f3e475f",
+      "expected_sources": 100,
+      "expected_clips": 700
+    }
+  ]
+}

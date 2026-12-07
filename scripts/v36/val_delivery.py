@@ -13,7 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import requests
-from job_result import inspect
+from job_result import check_private_package, inspect, keep_bytes
 from kaggle_control import ROOT, authenticate, check_workspace
 from kaggle_access import output_pages
 from val_native_inputs import sha
@@ -62,6 +62,26 @@ def download(url):
     raise RuntimeError(f"Incomplete artifact transfer after three attempts: {reason}")
 
 
+def registered_input_hashes(shard, official, ready):
+    name = f"val_s{shard}/v36_val_hf_inputs.json"
+    path = ROOT / ".git/v36-jobs" / ready["kernel"] / "outputs" / name
+    if not path.is_file():
+        inspect(ready["kernel"], [name])
+    if sha(path) != ready["hf_receipt_sha256"]:
+        raise ValueError("Different Parquet input evidence")
+    stage = json.loads(path.read_text())["rows"]
+    hashes = {r["sample_id"]: r["sha256"] for r in stage}
+    native = json.loads((VAL / "native_input_refs.json").read_text())["rows"]
+    isolated = {sid: native[sid]["sha256"] for sid in official.keys() & native.keys()}
+    if (
+        len(hashes) != len(stage)
+        or hashes.keys() & isolated.keys()
+        or (hashes.keys() | isolated.keys()) != official.keys()
+    ):
+        raise ValueError("Input receipts differ from the registered shard")
+    return hashes | isolated
+
+
 def collect(ref, kind, shard):
     import hashlib
 
@@ -69,9 +89,13 @@ def collect(ref, kind, shard):
     owner, slug = ref.split("/")
     if not re.fullmatch(f"sc203-v36-val-a0-{kind}-s{shard}-r[0-9]+", slug):
         raise ValueError("Invalid generation ref")
+    ready = json.loads((VAL / f"ready_s{shard}.json").read_text())
+    if ready["owner"] != owner:
+        raise ValueError("Unexpected generation owner")
     api = api_for(owner)
     if str(api.kernels_status(ref).status).split(".")[-1] != "COMPLETE":
         raise ValueError("Generation is incomplete")
+    check_private_package(api, ref)
     base = f"val_{kind}_s{shard}/"
     index = base + "v36_val_generation.json"
     official = {
@@ -86,14 +110,44 @@ def collect(ref, kind, shard):
         for f in page.files:
             if f.file_name == index:
                 doc = json.loads(download(f.url))
-            if f.file_name in intended:
-                entries[intended[f.file_name]] = f.url
+            if f.file_name.endswith(".flac"):
+                sid = intended.get(f.file_name)
+                if sid is None or sid in entries:
+                    raise ValueError(
+                        "Unexpected or duplicate FLAC in the output inventory"
+                    )
+                entries[sid] = f.url
     if (
         not doc
         or not doc.get("complete")
         or (doc["kind"], doc["shard"]) != (kind, shard)
     ):
         raise ValueError("Incomplete generation receipt")
+    parity = ROOT / "artifacts/v36/parity/result.json"
+    proof = json.loads(parity.read_text())
+    locked = (
+        "teacher_commit",
+        "revisions",
+        "weight_sha256",
+        "steps",
+        "solver",
+        "seed",
+        "guidance",
+        "duration_s",
+        "precision",
+    )
+    if (
+        not proof["passed"]
+        or doc["parity_receipt_sha256"] != sha(parity)
+        or doc["val_manifest_sha256"] != sha(VAL / "val_manifest.csv")
+        or doc["config"].get("backend") != "cuda"
+        or any(doc["config"][key] != proof["config"][key] for key in locked)
+    ):
+        raise ValueError(
+            "Generation differs from the registered GPU parity or val manifest"
+        )
+    extents = {r["new_frames"] for r in proof["rows"]}
+    input_hashes = registered_input_hashes(shard, official, ready)
     info = {r["sample_id"]: r for r in doc["rows"]}
     if (
         len(doc["rows"]) != 700
@@ -106,7 +160,10 @@ def collect(ref, kind, shard):
         if (
             r["source_id"] != o["source_id"]
             or r["prompt"] != (o["prompt"] if kind == "gt" else BLIND)
-            or r["peak_pcm"] <= 0
+            or r["input_sha256"] != input_hashes[sid]
+            or r["frames"] not in extents
+            or not 0 < r["peak_pcm"] <= 32768
+            or r["path"] != f"audio/{sid}.flac"
         ):
             raise ValueError("Mismatched output: " + sid)
     folder = STORE / kind / "audio"
@@ -136,9 +193,7 @@ def collect(ref, kind, shard):
         list(pool.map(transfer, entries.items()))
     doc["kernel_ref"] = ref
     receipt = STORE / kind / (f"shard_{shard}.json")
-    if receipt.is_file() and json.loads(receipt.read_text()) != doc:
-        raise ValueError("Different prior receipt")
-    receipt.write_text(json.dumps(doc, indent=2) + "\n")
+    keep_bytes(receipt, (json.dumps(doc, indent=2) + "\n").encode())
     print("Verified shard", shard, len(info), flush=True)
 
 
@@ -240,6 +295,7 @@ def record(ref, kind):
     doc = json.loads(evidence.read_text())
     dataset = f"{owner}/sc203-v36-val-a0-{kind}"
     api = api_for(owner)
+    check_private_package(api, ref)
     version = private_version(api, dataset)
     if (
         doc["ref"] != dataset
@@ -252,6 +308,8 @@ def record(ref, kind):
         or doc["min_peak_pcm"] <= 0
         or sum(doc["frame_counts"].values()) != 3500
         or doc["val_manifest_sha256"] != sha(VAL / "val_manifest.csv")
+        or doc["parity_receipt_sha256"]
+        != sha(ROOT / "artifacts/v36/parity/result.json")
     ):
         raise ValueError("Readback differs from the current delivery")
     with TemporaryDirectory(dir=ROOT / ".git") as work:
