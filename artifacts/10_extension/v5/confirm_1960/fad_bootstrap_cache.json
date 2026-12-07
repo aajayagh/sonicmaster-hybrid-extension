@@ -1,0 +1,14 @@
+{
+  "key": {
+    "protocol_sha256": "bd222c3a1c16774bfe8c19eab7c3e87439d852b4d047a5eafd03cd5f2160b33e",
+    "embeddings": {
+      "clean": "ac44f8f14f571c085ac38a45652d15dac243ff4e7eda113d2947fc64ffd6404c",
+      "A0": "28db1256b765899544f3d853fe2c41ec31e571405c071beb465e34c5bb7665cc",
+      "blind_route_v3": "8ddf65ec7c1ecb9e2a04eb306b06311024dfbe5241809fb9721064d9ca142b6f"
+    }
+  },
+  "ci95": [
+    -0.04759916340886656,
+    -0.0361617853712461
+  ]
+}

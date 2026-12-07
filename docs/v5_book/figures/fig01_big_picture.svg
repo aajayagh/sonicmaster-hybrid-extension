@@ -31,19 +31,19 @@
 <line x1="490.0" y1="218.0" x2="280.0" y2="290.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arr-blue)"/>
 <line x1="630.0" y1="218.0" x2="840.0" y2="290.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange)"/>
 <rect x="50.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#shadow)"/>
-<text x="265.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d" text-anchor="middle">Chuyên gia 1: Nhánh P (Discriminative Filter)</text>
-<text x="265.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">&quot;Thợ sửa đồng hồ tỉ mỉ&quot;</text>
-<text x="70.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Giữ nguyên pha &amp; khung sóng (SSIM ~ 0.82–0.83)</text>
-<text x="70.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Chỉnh EQ, stereo, volume siêu chuẩn (không tạo artifact)</text>
-<text x="70.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Bó tay trước đuôi vang reverb dài &amp; đỉnh vỡ nặng</text>
-<text x="70.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đầu ra F_w &amp; r_ms, chỉ 1.95M tham số nhẹ nhàng)</text>
+<text x="265.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#15803d" text-anchor="middle">Nhánh P: Bộ lọc phân biệt (Discriminative Filter)</text>
+<text x="265.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">Xử lý trực tiếp trên miền STFT tuyến tính</text>
+<text x="70.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Bảo toàn pha &amp; cấu trúc sóng (SSIM ~ 0.82–0.83)</text>
+<text x="70.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Sửa EQ, stereo, volume chính xác (không tạo artifact)</text>
+<text x="70.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Không tự tái tạo được vang reverb dài &amp; đỉnh vỡ nặng</text>
+<text x="70.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đầu ra F_w &amp; r_ms, 1.95M tham số huấn luyện)</text>
 <rect x="640.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" filter="url(#shadow)"/>
-<text x="855.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#c2410c" text-anchor="middle">Chuyên gia 2: Nhánh S (Teacher SonicMaster A0)</text>
-<text x="855.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">&quot;Họa sĩ vẽ lại âm thanh bằng Diffusion&quot;</text>
-<text x="660.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Khử vang tốt, tái tạo nội dung mới (All PQ = 7.645)</text>
-<text x="660.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Đi qua VAE + Diffusion nên bị TRÔI PHA (SSIM = 0.606)</text>
-<text x="660.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Có thể làm sai màu sáng (bright) hoặc hẹp stereo nếu dùng bừa</text>
-<text x="660.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đóng băng 100%, không bao giờ fine-tune lại A0)</text>
+<text x="855.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#c2410c" text-anchor="middle">Nhánh S: Mô hình tạo sinh (SonicMaster)</text>
+<text x="855.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">Flow Matching trong không gian ẩn VAE</text>
+<text x="660.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Khử vang tốt, tái tạo tín hiệu mất (All PQ = 7.645)</text>
+<text x="660.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Nút thắt VAE + Flow Matching làm trôi pha (SSIM = 0.606)</text>
+<text x="660.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Dễ sai lệch bright hoặc hẹp stereo trên vùng nhạc sạch</text>
+<text x="660.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đóng băng 100%, không fine-tune lại SonicMaster)</text>
 <line x1="265.0" y1="456.0" x2="420.0" y2="502.0" stroke="#16a34a" stroke-width="2.4" marker-end="url(#arr-green)"/>
 <line x1="855.0" y1="456.0" x2="700.0" y2="502.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange)"/>
 <rect x="140.0" y="504.0" width="840.0" height="96.0" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#shadow)"/>

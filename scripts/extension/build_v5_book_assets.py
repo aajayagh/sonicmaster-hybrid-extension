@@ -87,6 +87,9 @@ def text(
     anchor: str = "start",
     mono: bool = False,
 ) -> str:
+    if weight in ("middle", "end", "start"):
+        anchor = weight
+        weight = "normal"
     ff = MONO if mono else FONT
     return (
         f'<text x="{x:.1f}" y="{y:.1f}" font-family="{ff}" font-size="{size}" '
@@ -178,20 +181,20 @@ def build_fig01() -> None:
     s.append(line(630, 218, 840, 290, "#ea580c", 2.4, "arr-orange"))
 
     s.append(box(50, 294, 430, 162, "#f0fdf4", "#16a34a"))
-    s.append(text(265, 322, "Chuyên gia 1: Nhánh P (Discriminative Filter)", 15.5, "#15803d", "bold", "middle"))
-    s.append(text(265, 344, '"Thợ sửa đồng hồ tỉ mỉ"', 13, "#166534", "bold", "middle"))
-    s.append(text(70, 370, "✓ Giữ nguyên pha & khung sóng (SSIM ~ 0.82–0.83)", 13, "#1e293b"))
-    s.append(text(70, 392, "✓ Chỉnh EQ, stereo, volume siêu chuẩn (không tạo artifact)", 13, "#1e293b"))
-    s.append(text(70, 414, "✗ Bó tay trước đuôi vang reverb dài & đỉnh vỡ nặng", 13, "#b91c1c"))
-    s.append(text(70, 438, "   (Đầu ra F_w & r_ms, chỉ 1.95M tham số nhẹ nhàng)", 12, "#475569"))
+    s.append(text(265, 322, "Nhánh P: Bộ lọc phân biệt (Discriminative Filter)", 15, "#15803d", "bold", "middle"))
+    s.append(text(265, 344, "Xử lý trực tiếp trên miền STFT tuyến tính", 13, "#166534", "bold", "middle"))
+    s.append(text(70, 370, "✓ Bảo toàn pha & cấu trúc sóng (SSIM ~ 0.82–0.83)", 13, "#1e293b"))
+    s.append(text(70, 392, "✓ Sửa EQ, stereo, volume chính xác (không tạo artifact)", 13, "#1e293b"))
+    s.append(text(70, 414, "✗ Không tự tái tạo được vang reverb dài & đỉnh vỡ nặng", 13, "#b91c1c"))
+    s.append(text(70, 438, "   (Đầu ra F_w & r_ms, 1.95M tham số huấn luyện)", 12, "#475569"))
 
     s.append(box(640, 294, 430, 162, "#fff7ed", "#ea580c"))
-    s.append(text(855, 322, "Chuyên gia 2: Nhánh S (Teacher SonicMaster A0)", 15.5, "#c2410c", "bold", "middle"))
-    s.append(text(855, 344, '"Họa sĩ vẽ lại âm thanh bằng Diffusion"', 13, "#9a3412", "bold", "middle"))
-    s.append(text(660, 370, "✓ Khử vang tốt, tái tạo nội dung mới (All PQ = 7.645)", 13, "#1e293b"))
-    s.append(text(660, 392, "✗ Đi qua VAE + Diffusion nên bị TRÔI PHA (SSIM = 0.606)", 13, "#b91c1c"))
-    s.append(text(660, 414, "✗ Có thể làm sai màu sáng (bright) hoặc hẹp stereo nếu dùng bừa", 13, "#b91c1c"))
-    s.append(text(660, 438, "   (Đóng băng 100%, không bao giờ fine-tune lại A0)", 12, "#475569"))
+    s.append(text(855, 322, "Nhánh S: Mô hình tạo sinh (SonicMaster)", 15, "#c2410c", "bold", "middle"))
+    s.append(text(855, 344, "Flow Matching trong không gian ẩn VAE", 13, "#9a3412", "bold", "middle"))
+    s.append(text(660, 370, "✓ Khử vang tốt, tái tạo tín hiệu mất (All PQ = 7.645)", 13, "#1e293b"))
+    s.append(text(660, 392, "✗ Nút thắt VAE + Flow Matching làm trôi pha (SSIM = 0.606)", 13, "#b91c1c"))
+    s.append(text(660, 414, "✗ Dễ sai lệch bright hoặc hẹp stereo trên vùng nhạc sạch", 13, "#b91c1c"))
+    s.append(text(660, 438, "   (Đóng băng 100%, không fine-tune lại SonicMaster)", 12, "#475569"))
 
     # Converge to V5 BlindRoute
     s.append(line(265, 456, 420, 502, "#16a34a", 2.4, "arr-green"))

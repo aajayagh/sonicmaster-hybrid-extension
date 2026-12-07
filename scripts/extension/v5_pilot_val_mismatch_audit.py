@@ -311,6 +311,7 @@ def main() -> None:
         default=ROOT / "artifacts/10_extension/v5/v5_pilot_val_mismatch_audit",
     )
     ap.add_argument("--max-sources", type=int, default=0)
+    ap.add_argument("--extended", action="store_true", help="Measure independent log-magnitude loss and render oracle routes.")
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -331,6 +332,8 @@ def main() -> None:
             if r["source_id"] in val_set:
                 by_src[r["source_id"]].append(r)
     src_lists = [by_src[s] for s in val_srcs]
+    if any(len(rows) != 7 or len({r["sample_id"] for r in rows}) != 7 for rows in src_lists):
+        raise ValueError("Expected seven distinct clips per Pilot Val source")
 
     ckpt = torch.load(args.ckpt, map_location="cpu", weights_only=False)
     cfg = ckpt.get("inference_config", {})
@@ -352,6 +355,7 @@ def main() -> None:
     clip_rows: list[dict] = []
     nan_count = 0
     parity_max = 0.0
+    extended_cells: list[np.ndarray] = []
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         for s_idx, bundle in enumerate(pool.map(load_source_bundle, src_lists)):
@@ -402,6 +406,33 @@ def main() -> None:
                     "A4_fullS": d_comb_single(y_a4, c_in, eq_fn),
                 }
                 best_act = min(ACTIONS, key=lambda a: d_vals[a])
+                extra = {}
+                if args.extended:
+                    dc = torch.log1p(stft_ms(lr_to_ms(c_in), n_fft=model.n_fft, hop=model.hop).abs())
+
+                    def mag_error(wave):
+                        z = stft_ms(lr_to_ms(wave), n_fft=model.n_fft, hop=model.hop)
+                        return float((torch.log1p(z.abs()) - dc).abs().mean())
+
+                    waves = {"v3": y_a0, "P": y_pv2, "keepP": y_a1, "routeS": y_a3, "S": y_a4}
+                    dz_span = model.u_deadzone_hi - model.u_deadzone_lo
+                    for name, target in (("x_s", t_x_s), ("p_s", t_pv2_s), ("actions", t_a1_a3)):
+                        oracle = upsample_gate_to_stft(target["u_star"], n_frames=comp["u_eff"].shape[-1],
+                                                        band_map_4=model.band_map_4)
+                        gate = ((oracle - model.u_deadzone_lo) / dz_span).clamp(0, 1)
+                        gm = comp["g_ms"] + gate * comp["gamma_bins"] * (1 - comp["g_ms"])
+                        waves[f"oracle_{name}"] = render_from_route(comp, model, gate, gm, 1 - gate)[0]
+                    extra = {f"logmag_{name}": mag_error(wave) for name, wave in waves.items()}
+                    extra["delta_logmag"] = extra["logmag_keepP"] - extra["logmag_routeS"]
+                    gain = (t_a1_a3["d_hm_p"] - t_a1_a3["d_hm_s"]
+                            + 0.5 * (t_a1_a3["d_lm_p"] - t_a1_a3["d_lm_s"]))
+                    gain_np = gain.squeeze(0).cpu().numpy()
+                    extra["delta_modulation"] = float(gain_np.mean())
+                    extra["routeS_wins_modulation"] = int(extra["delta_modulation"] > 0)
+                    extra["routeS_wins_logmag"] = int(extra["delta_logmag"] > 0)
+                    extended_cells.append(np.stack([u_pred_np, gain_np, t_a1_a3["weights"].squeeze(0).cpu().numpy()]))
+                    if not all(np.isfinite(value) for value in extra.values()):
+                        raise ValueError(f"Nonfinite action metric for {item['sample_id']}")
 
                 degs = item["degs"]
                 is_rev = int(bool(set(degs) & REVERB_SET))
@@ -434,6 +465,7 @@ def main() -> None:
                         "D_A3": round(d_vals["A3_V2routeS"], 5),
                         "D_A4": round(d_vals["A4_fullS"], 5),
                         "best_act": best_act,
+                        **extra,
                     }
                 )
             if (s_idx + 1) % 20 == 0 or (s_idx + 1) == len(src_lists):
@@ -500,6 +532,9 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(clip_rows[0].keys()))
         w.writeheader()
         w.writerows(clip_rows)
+    if args.extended:
+        np.savez_compressed(args.out_dir / "action_cells.npz", values=np.stack(extended_cells),
+                            ids=np.array([r["sample_id"] for r in clip_rows]))
 
     summary = {
         "n_clips": len(clip_rows),

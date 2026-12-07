@@ -48,12 +48,12 @@
 <text x="560.0" y="410.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Lịch Trình Huấn Luyện 20 Epochs (400 nguồn Pilot Train, mỗi batch 12 đoạn 4.0s, lr = 5e-4, γ lr×5)</text>
 <rect x="60.0" y="434.0" width="250.0" height="74.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
 <text x="185.0" y="460.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Giai đoạn ấm máy: Epoch 1 -&gt; 5</text>
-<text x="185.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="middle" fill="#1e293b" text-anchor="start">Stage 1 Losses (chưa bật phạt gate/stereo)</text>
-<text x="185.0" y="498.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="middle" fill="#475569" text-anchor="start">Giúp mạng học cân bằng phổ &amp; lọc P trước</text>
+<text x="185.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="middle">Stage 1 Losses (chưa bật phạt gate/stereo)</text>
+<text x="185.0" y="498.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Giúp mạng học cân bằng phổ &amp; lọc P trước</text>
 <line x1="312.0" y1="471.0" x2="344.0" y2="471.0" stroke="#334155" stroke-width="2.2" marker-end="url(#arr-dark)"/>
 <rect x="348.0" y="434.0" width="712.0" height="74.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
 <text x="704.0" y="460.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#15803d" text-anchor="middle">Giai đoạn khóa chuẩn: Epoch 6 -&gt; 20 (stage2_epoch = 6)</text>
 <text x="704.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">Bật thêm: Stereo M/S Loss (λ_ms = 0.75) + Gate Reg (λ_g = 0.002) + Filter Weight Reg (λ_w = 0.005)</text>
-<text x="704.0" y="499.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="middle" fill="#166534" text-anchor="start">Checkpoint best.pt được chọn tại Epoch 20 (best_score = 1.6928, nan = 0, parity = 0.0)</text>
+<text x="704.0" y="499.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#166534" text-anchor="middle">Checkpoint best.pt được chọn tại Epoch 20 (best_score = 1.6928, nan = 0, parity = 0.0)</text>
 <text x="560.0" y="538.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="middle">Tổng thời gian train 20 epochs trên Kaggle GPU: ~6.483 giây (~1.8 giờ) — nhẹ hơn hàng chục lần so với train lại Diffusion!</text>
 </svg>

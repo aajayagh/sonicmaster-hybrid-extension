@@ -833,4 +833,56 @@ Shard5-16 chua chuan bi. Coordinator van running, pause_new=False. Haiworker dan
   - **Audit `Pilot Val 560` ([summary.json](file:///d:/SonicMaster_Reproducing/artifacts/10_extension/v5/v5_pilot_val_mismatch_audit/summary.json), `759.0s`, `nan=0`):** Đo thấy mismatch bên trong `Reverb` (`Spearman u_wb` giảm `0.4052 -> 0.2917`) và chứng minh `A2_SphPmag` (pha $S$ + biên độ $P$) gây **STFT inconsistency cao nhất (`0.3169`)** và méo nặng hơn giữ $P$ (`1.1246 > 1.0864`).
   - **Iterative Round (`V5-Iter1-U` `nthkhanh`, `249.7s` + `V5-BlindRoute Iter1` `maitvng`, `6385s`):** Học từ `A1/A3/A4` của `v3` (`zero train optimism`; `AUROC Rev=0.9730`; `global_spearman_g=0.3700`, `reverb_spearman_u=0.2853`; `dz=[0.25, 0.47]`, `gamma_cond_scale=0.8054`), đạt **`All KL = 0.9520`**, `SSIM = 0.8174`, `Clip FAD = 0.1185` (tốt nhất bảng) và `0/15` vi phạm, tạo đường Pareto rõ ràng với `v3`.
 - **Bảo trì môi trường chấm (`2026-12-02`):** Do `tmp/rescore_failure_segments/` bị thiếu trong quá trình chạy, đã khôi phục lại `roberta_config.json`, `630k-audioset-best.pt` (`laion_clap`), và `audiobox_checkpoint.pt` (từ cache local HF `facebook/audiobox-aesthetics`, xác nhận `EXACT_MATCH_OK` trước khi chấm `v3` và `Iter1`).
-- **Trạng thái hiện tại:** Đã chốt **`V5-BlindRoute v3`** làm cấu hình chính (kèm `Iter1` làm ablation); `Locked Confirm` (`280` nguồn = `1,960` clips) vẫn chưa đụng tới; sẵn sàng lập plan cho giai đoạn tiếp theo (`Locked Confirm` / `val_manifest` 500-source / bài dài / listening).
+- **Trạng thái đến 2026-12-03:** Đã chốt **`V5-BlindRoute v3`** làm cấu hình chính và giữ `Iter1` làm biến thể đối chứng. `Locked Confirm` vẫn khóa ở thời điểm này.
+
+---
+
+## [2026-12-05] Hybrid-V5 P0 · Locked Confirm và audit utility v3
+
+### Locked Confirm · 1.960 clip từ 280 nguồn
+
+- Đã khóa danh sách mẫu, checkpoint, scorer và phép so sánh trước khi suy luận. Các nguồn Confirm tách biệt với Pilot Train, Pilot Val và Dev. Tái dùng WAV SonicMaster A0 đã có, chạy Base-CTF và BlindRoute-v3 trên Kaggle. Chọn một đầu ra cho mỗi shard, kiểm tra SHA-256 và đối soát đủ **7.840 dòng điểm** cho bốn hệ. [Giao thức đã khóa](artifacts/10_extension/v5/confirm_1960/protocol.json) · [Manifest đầu ra](artifacts/10_extension/v5/confirm_1960/manifest.json)
+- PQ của Input/A0 được chấm trên Kaggle Tesla T4. PQ của Base-CTF/v3 được chấm trên GTX 1650 local với cùng SHA-256 trọng số Audiobox. So sánh trên ba clip Input đối chiếu cho sai lệch tuyệt đối tối đa `4,77×10⁻⁷ PQ`. [Provenance PQ](artifacts/10_extension/v5/confirm_1960/gpu_baseline_scores/kaggle_pq_selected_provenance.json)
+
+| Hệ | Mel-SSIM ↑ | Mel-KL×1000 ↓ | FAD-CLAP ↓ | Audiobox PQ ↑ |
+|---|---:|---:|---:|---:|
+| Input | 0,7820 | 5,0984 | 0,1226 | 7,0643 |
+| SonicMaster A0 | 0,6112 | 0,8841 | 0,0855 | **7,7081** |
+| V5-Base-CTF | **0,8313** | 0,9130 | 0,0855 | 7,3520 |
+| V5-BlindRoute-v3 | 0,8133 | **0,8075** | **0,0502** | 7,6434 |
+
+- Trên **724 clip reverb**, v3 đạt PQ `7,3797` so với `6,7201` của Base-CTF, chênh **+0,6596** với CI 95% `[+0,6011; +0,7223]` theo bootstrap cặp trên `source_id`. Trên toàn tập, so với A0, v3 tăng Mel-SSIM `+0,2020`, giảm FAD khoảng `41%` và giảm PQ `−0,0647` với CI 95% `[−0,0830; −0,0476]`. [Bảng tổng hợp](artifacts/10_extension/v5/confirm_1960/summary.json) · [CI theo nguồn](artifacts/10_extension/v5/confirm_1960/bootstrap_ci.json)
+- **14/15 thuộc tính đạt ngưỡng.** `clip` vượt ngưỡng trên `335` clip. Sai số trung bình là `6,363×10⁻⁴` ở v3 và `2,591×10⁻⁴` ở A0, với mức tăng chuẩn hóa `+0,5551` so với ngưỡng `+0,05`. Ghi riêng đánh đổi này khi báo cáo kết quả Confirm. [Bảng kiểm thuộc tính](artifacts/10_extension/v5/confirm_1960/guard_audit.json) · [Điểm từng clip](artifacts/10_extension/v5/confirm_1960/per_clip.csv)
+
+### Audit utility · Pilot Val 560 trên checkpoint v3 đóng băng
+
+- Đã render đủ `560` clip từ `80` nguồn. Sai lệch parity tối đa `0,0`, số NaN quan sát được `0`. So sánh `keepP` với `routeS` sau iSTFT theo lỗi modulation và log-magnitude. Trong `214` clip reverb, Spearman cấp clip đạt **`0,569`** theo modulation (CI 95% `[0,458; 0,664]`) và **`0,404`** theo log-magnitude (CI 95% `[0,250; 0,542]`). Ở cấp ô thời gian–tần số, Spearman theo mức giảm lỗi modulation là `0,284`. [Kết quả audit](artifacts/10_extension/v5/v3_action_audit/extended/action_benefit.json)
+- Mở `routeS` hết mức giảm lỗi log-magnitude ở **27,6%** clip reverb. Điểm radar cao hơn thường đi cùng lợi ích tương đối lớn hơn trong nhóm reverb. Chất lượng sau render còn phụ thuộc mức mở gate và thước đo dùng để đánh giá. [Đường cong lợi ích theo điểm radar](artifacts/10_extension/v5/v3_action_audit/extended/action_benefit.png)
+
+Đã hoàn tất A, B1 và bộ chẩn đoán B2 + Oracle E1–E5 (`0` giờ train mới). Các đối chứng cần train (`B3–B6`), clean retrain trước khi chấm official test 7.000 và đánh giá nghe mù vẫn đang chờ thực hiện. [Kế hoạch Hybrid-V5](PLAN_HYBRID_V5_FINAL.md)
+
+---
+
+## [2026-12-06] Hybrid-V5 P0 · Chẩn đoán B2 & Oracle E1–E5 trên Dev 280 (`v3` đóng băng, `0` giờ train)
+
+- **Giao thức & Khớp chuẩn:** Chạy streaming lượng tử hóa `PCM_16` trong RAM qua `io.BytesIO` trên toàn bộ `280` clip / `40` nguồn (`Dev 280`, không ghi WAV tạm ra đĩa, không chạm `Locked Confirm` hay `Official Test`) bằng [v5_oracle_b2_stream.py](scripts/extension/v5_oracle_b2_stream.py) và [v5_oracle_b2_score.py](scripts/extension/v5_oracle_b2_score.py). Parity `E0_v3_orig` khớp [matched_dev_v5_blind_route_v3/summary.json](artifacts/10_extension/v5/matched_dev_v5_blind_route_v3/summary.json) với `max_diff = 4,62×10⁻⁶` (`KL×1000`), `pq_diff = 0,0`, `fad_diff = 6,41×10⁻⁸`.
+- **Hồ sơ:** [Bảng kết quả](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md) · [summary.json](artifacts/10_extension/v5/oracle_b2_dev280/summary.json) · [bootstrap_ci.json](artifacts/10_extension/v5/oracle_b2_dev280/bootstrap_ci.json) · [guard_audit.json](artifacts/10_extension/v5/oracle_b2_dev280/guard_audit.json) · [infer_meta.json](artifacts/10_extension/v5/oracle_b2_dev280/infer_meta.json)
+
+| Arm | All SSIM ↑ | All KL×1000 ↓ | All FAD ↓ | All PQ ↑ | Rev PQ ↑ (`106`) | Rev FAD ↓ | Rev MSD ↓ | NonRev PQ ↑ (`174`) | Clip PQ ↑ (`48`) | Clip Err×10⁶ ↓ | Guards Fail (`15`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| `input` | 0,7852 | 5,1335 | 0,2043 | 7,0311 | 6,3466 | 0,4453 | 0,5309 | 7,4481 | 6,7856 | 6,514 | `12` thuộc tính |
+| `A0` (SonicMaster) | 0,6064 | 1,1064 | 0,1674 | **7,6452** | **7,5946** | **0,2029** | 0,3853 | 7,6761 | **7,5831** | 0,166 | `0/15` |
+| `E0_v3_orig` | 0,8089 | 0,9932 | 0,1037 | 7,5737 | 7,4051 | 0,2355 | **0,3791** | 7,6764 | 7,4856 | 0,126 | `0/15` |
+| **`B2_gamma1`** | 0,7910 | 1,0217 | **0,0968** | **7,5982** | **7,4664** | **0,2096** | 0,3834 | **7,6785** | **7,5189** | 0,121 | `0/15` |
+| `B2_thr_050_075` | **0,8271** | 1,0453 | 0,1114 | 7,4348 | 7,1295 | 0,2653 | 0,3892 | 7,6207 | 7,2540 | 0,096 | `bright` (`+0,0893`) |
+| `E1_oracle_xs` | 0,8095 | **0,9732** | 0,1033 | 7,5604 | 7,3864 | 0,2291 | 0,3867 | 7,6665 | 7,4357 | 0,114 | `0/15` |
+| `E2_oracle_ps` | 0,8105 | 1,0071 | 0,1016 | 7,5530 | 7,3580 | 0,2284 | 0,3867 | 7,6718 | 7,4371 | 0,103 | `0/15` |
+| `E3_oracle_indep` | 0,8069 | 1,0554 | 0,1078 | 7,5180 | 7,2983 | 0,2425 | 0,3888 | 7,6519 | 7,4034 | **0,095** | `0/15` |
+| `E4_oracle_ps_gamma1` | 0,7951 | 1,0322 | **0,0959** | 7,5805 | 7,4313 | 0,2070 | 0,3982 | 7,6714 | 7,4724 | 0,099 | `0/15` |
+| `E5_no_align` | 0,8101 | 0,9964 | 0,1046 | 7,5741 | 7,4054 | 0,2385 | 0,3792 | 7,6768 | 7,4826 | 0,131 | `0/15` |
+
+- **Kết luận chính (`B=2.000` paired source-clustered bootstrap vs `E0_v3_orig`):**
+  1. **Nút thắt trực tiếp là trần biên độ `gamma_band` (`B2_gamma1`):** Ép `gamma = 1,0` nâng `All PQ` `+0,0245` (`[+0,0143; +0,0357]`), `Reverb PQ` `+0,0612` (`[+0,0356; +0,0877]`), đưa `Rev FAD` về `0,2096` (sát `A0 = 0,2029`) và `All FAD` về `0,0968`, giữ `0/15` guard failures với đánh đổi `ΔAll SSIM = −0,0178` (`[−0,0214; −0,0148]`).
+  2. **Đổi ngưỡng sang `[0,50; 0,75]` (`B2_thr_050_075`) gây sụp cổng trên Reverb:** Do điểm dự đoán co cụm (`u_loc` trung bình `0,4719` trên Reverb), ngưỡng `[0,50; 0,75]` kéo `u_eff` trên Reverb từ `0,6071 → 0,2758`, làm `Rev PQ` tụt `−0,2756` (`[−0,3514; −0,2059]`) và vi phạm guard `bright` (`+0,0893`).
+  3. **Radar không phải nút thắt, nhưng thước đo modulation tại `E1/E2` không mở cao hơn trên Reverb:** Thay Radar bằng oracle `E1_oracle_xs` hay `E2_oracle_ps` đều không tăng `PQ` so với `E0` (`7,5604 / 7,5530` vs `7,5737`), vì `keepP` đã giảm một phần sai số modulation nên `u_eff` của `E2` trên Reverb chỉ đạt `0,5074` (thấp hơn `0,6071` của `E0`). Tách 3 cổng độc lập bằng log-mag (`E3_oracle_indep`) làm giảm `All PQ` `−0,0556` (`[−0,0856; −0,0280]`) và `Rev PQ` `−0,1068` (`[−0,1644; −0,0558]`) do mất đồng bộ pha–biên độ (`u_A = 0,3832`, `u_phi = 0,5074`, `u_R = 0,7860` trên Reverb).
+  4. **Chẩn đoán căn chỉnh & triệt tiêu pha (`E5`):** `174/280` clip có `lag != 0` (trung bình `|lag| = 22,1` mẫu / `0,50 ms`, p95 `156,2` mẫu, max `474` mẫu), nhưng bỏ alignment (`E5_no_align`) chỉ lệch `ΔAll PQ = +0,0004` (`[−0,0032; +0,0042]`) và hơi tăng `Rev FAD` (`0,2355 → 0,2385`). Cosine pha `cos(P, S)` phân rã theo dải tần (`0,7356` ở `0–1k`, `0,2881` ở `1–4k`, `0,0013` ở `4–12k`, `−0,0004` ở `12–22k`), và tỷ lệ ô gần triệt tiêu `|u_mix| < 0,2` chỉ là `0,55%` toàn tập (`1,10%` trên ô mở cổng `gp > 0,05`).

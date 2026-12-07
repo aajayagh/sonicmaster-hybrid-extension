@@ -392,19 +392,19 @@
 <line x1="490.0" y1="218.0" x2="280.0" y2="290.0" stroke="#2563eb" stroke-width="2.4" marker-end="url(#fig01_arr-blue)"/>
 <line x1="630.0" y1="218.0" x2="840.0" y2="290.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#fig01_arr-orange)"/>
 <rect x="50.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#fig01_shadow)"/>
-<text x="265.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#15803d" text-anchor="middle">Chuyên gia 1: Nhánh P (Discriminative Filter)</text>
-<text x="265.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">&quot;Thợ sửa đồng hồ tỉ mỉ&quot;</text>
-<text x="70.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Giữ nguyên pha &amp; khung sóng (SSIM ~ 0.82–0.83)</text>
-<text x="70.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Chỉnh EQ, stereo, volume siêu chuẩn (không tạo artifact)</text>
-<text x="70.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Bó tay trước đuôi vang reverb dài &amp; đỉnh vỡ nặng</text>
-<text x="70.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đầu ra F_w &amp; r_ms, chỉ 1.95M tham số nhẹ nhàng)</text>
+<text x="265.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#15803d" text-anchor="middle">Nhánh P: Bộ lọc phân biệt (Discriminative Filter)</text>
+<text x="265.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">Xử lý trực tiếp trên miền STFT tuyến tính</text>
+<text x="70.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Bảo toàn pha &amp; cấu trúc sóng (SSIM ~ 0.82–0.83)</text>
+<text x="70.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Sửa EQ, stereo, volume chính xác (không tạo artifact)</text>
+<text x="70.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Không tự tái tạo được vang reverb dài &amp; đỉnh vỡ nặng</text>
+<text x="70.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đầu ra F_w &amp; r_ms, 1.95M tham số huấn luyện)</text>
 <rect x="640.0" y="294.0" width="430.0" height="162.0" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6" filter="url(#fig01_shadow)"/>
-<text x="855.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15.5" font-weight="bold" fill="#c2410c" text-anchor="middle">Chuyên gia 2: Nhánh S (Teacher SonicMaster A0)</text>
-<text x="855.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">&quot;Họa sĩ vẽ lại âm thanh bằng Diffusion&quot;</text>
-<text x="660.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Khử vang tốt, tái tạo nội dung mới (All PQ = 7.645)</text>
-<text x="660.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Đi qua VAE + Diffusion nên bị TRÔI PHA (SSIM = 0.606)</text>
-<text x="660.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Có thể làm sai màu sáng (bright) hoặc hẹp stereo nếu dùng bừa</text>
-<text x="660.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đóng băng 100%, không bao giờ fine-tune lại A0)</text>
+<text x="855.0" y="322.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#c2410c" text-anchor="middle">Nhánh S: Mô hình tạo sinh (SonicMaster)</text>
+<text x="855.0" y="344.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412" text-anchor="middle">Flow Matching trong không gian ẩn VAE</text>
+<text x="660.0" y="370.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#1e293b" text-anchor="start">✓ Khử vang tốt, tái tạo tín hiệu mất (All PQ = 7.645)</text>
+<text x="660.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Nút thắt VAE + Flow Matching làm trôi pha (SSIM = 0.606)</text>
+<text x="660.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13" font-weight="normal" fill="#b91c1c" text-anchor="start">✗ Dễ sai lệch bright hoặc hẹp stereo trên vùng nhạc sạch</text>
+<text x="660.0" y="438.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">   (Đóng băng 100%, không fine-tune lại SonicMaster)</text>
 <line x1="265.0" y1="456.0" x2="420.0" y2="502.0" stroke="#16a34a" stroke-width="2.4" marker-end="url(#fig01_arr-green)"/>
 <line x1="855.0" y1="456.0" x2="700.0" y2="502.0" stroke="#ea580c" stroke-width="2.4" marker-end="url(#fig01_arr-orange)"/>
 <rect x="140.0" y="504.0" width="840.0" height="96.0" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="2.2" filter="url(#fig01_shadow)"/>
@@ -551,7 +551,7 @@
 <circle cx="973.4" cy="197.8" r="4.5" fill="#16a34a"/>
 <text x="994.7" y="180.3" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#6d28d9" text-anchor="start">Z (|Z| = độ dài)</text>
 <text x="979.4" y="211.8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="bold" fill="#15803d" text-anchor="start">u = pha đơn vị</text>
-<text x="974.0" y="295.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="middle" fill="#475569" text-anchor="start">Nén: Zc = Z · |Z|^(0.3-1)</text>
+<text x="974.0" y="295.0" font-family="Consolas, Courier New, monospace" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">Nén: Zc = Z · |Z|^(0.3-1)</text>
 <rect x="35.0" y="338.0" width="1054.0" height="248.0" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6" filter="url(#fig02_shadow)"/>
 <text x="55.0" y="368.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="15" font-weight="bold" fill="#0f172a" text-anchor="start">TẠI SAO PHẢI HIỂU 4 KHÁI NIỆM NÀY TRƯỚC KHI HỌC HYBRID-V5?</text>
 <rect x="55.0" y="390.0" width="240.0" height="172.0" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
@@ -757,7 +757,7 @@
 <text x="560.0" y="60.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="normal" fill="#475569" text-anchor="middle">Tại sao mạng V5-Base-CTF ghép thẳng số phức lại đóng chặt cổng và làm hỏng Reverb?</text>
 <rect x="40.0" y="88.0" width="520.0" height="440.0" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="1.6" filter="url(#fig04_shadow)"/>
 <text x="300.0" y="118.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="bold" fill="#b91c1c" text-anchor="middle">A. Cộng số phức ngây thơ (V5-Base-CTF)</text>
-<text x="300.0" y="140.0" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="middle" fill="#7f1d1d" text-anchor="start">Z_hat = (1 - g)·P + g·S   với P và S lệch pha lớn (~140°)</text>
+<text x="300.0" y="140.0" font-family="Consolas, Courier New, monospace" font-size="12.5" font-weight="normal" fill="#7f1d1d" text-anchor="middle">Z_hat = (1 - g)·P + g·S   với P và S lệch pha lớn (~140°)</text>
 <line x1="100.0" y1="290.0" x2="410.0" y2="290.0" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#fig04_arr-dark)"/>
 <line x1="240.0" y1="410.0" x2="240.0" y2="170.0" stroke="#94a3b8" stroke-width="1.2" marker-end="url(#fig04_arr-dark)"/>
 <circle cx="240" cy="290" r="105" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>
@@ -1257,7 +1257,7 @@
 <text x="65.0" y="335.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">   nhưng giữ thấp ~0.20 ở dải siêu cao cận Nyquist.</text>
 <rect x="55.0" y="365.0" width="290.0" height="82.0" rx="8" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.6"/>
 <text x="200.0" y="392.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e40af" text-anchor="middle">Cơ chế &#x27;sàn + trần&#x27;:</text>
-<text x="200.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="middle" fill="#1e293b" text-anchor="start">Biên độ chỉ là số dương -&gt; cộng thẳng</text>
+<text x="200.0" y="414.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="middle">Biên độ chỉ là số dương -&gt; cộng thẳng</text>
 <text x="200.0" y="434.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e40af" text-anchor="middle">KHÔNG BAO GIỜ bị triệt tiêu âm/dương!</text>
 <rect x="395.0" y="90.0" width="330.0" height="375.0" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6" filter="url(#fig08_shadow)"/>
 <text x="560.0" y="120.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="bold" fill="#15803d" text-anchor="middle">Ngả 2: Trộn &amp; Chuẩn Hóa Pha</text>
@@ -1287,7 +1287,7 @@
 <text x="780.0" y="354.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="start">  vùng đang được Teacher S tái tạo lại!</text>
 <rect x="775.0" y="378.0" width="290.0" height="69.0" rx="8" fill="#ffedd5" stroke="#fb923c" stroke-width="1.6"/>
 <text x="920.0" y="405.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#9a3412" text-anchor="middle">Bước cuối: iSTFT -&gt; ms_to_lr</text>
-<text x="920.0" y="426.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="middle" fill="#1e293b" text-anchor="start">Biến lại thành âm thanh Stereo L/R 44.1 kHz</text>
+<text x="920.0" y="426.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="normal" fill="#1e293b" text-anchor="middle">Biến lại thành âm thanh Stereo L/R 44.1 kHz</text>
 <rect x="35.0" y="485.0" width="1050.0" height="78.0" rx="10" fill="#faf5ff" stroke="#8b5cf6" stroke-width="1.6"/>
 <text x="560.0" y="514.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="bold" fill="#5b21b6" text-anchor="middle">Chứng minh thực nghiệm trên Pilot Val 560 (Bước A Audit):</text>
 <text x="560.0" y="540.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1e293b" text-anchor="middle">Nếu tách lẻ lấy Pha S + Biên độ P (A2_SphPmag): STFT inconsistency tăng vọt 0.3169 &amp; chất lượng Reverb tệ nhất (1.1246).</text>
@@ -1400,13 +1400,13 @@
 <text x="560.0" y="410.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a" text-anchor="middle">Lịch Trình Huấn Luyện 20 Epochs (400 nguồn Pilot Train, mỗi batch 12 đoạn 4.0s, lr = 5e-4, γ lr×5)</text>
 <rect x="60.0" y="434.0" width="250.0" height="74.0" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
 <text x="185.0" y="460.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Giai đoạn ấm máy: Epoch 1 -&gt; 5</text>
-<text x="185.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="middle" fill="#1e293b" text-anchor="start">Stage 1 Losses (chưa bật phạt gate/stereo)</text>
-<text x="185.0" y="498.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="middle" fill="#475569" text-anchor="start">Giúp mạng học cân bằng phổ &amp; lọc P trước</text>
+<text x="185.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#1e293b" text-anchor="middle">Stage 1 Losses (chưa bật phạt gate/stereo)</text>
+<text x="185.0" y="498.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11" font-weight="normal" fill="#475569" text-anchor="middle">Giúp mạng học cân bằng phổ &amp; lọc P trước</text>
 <line x1="312.0" y1="471.0" x2="344.0" y2="471.0" stroke="#334155" stroke-width="2.2" marker-end="url(#fig09_arr-dark)"/>
 <rect x="348.0" y="434.0" width="712.0" height="74.0" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
 <text x="704.0" y="460.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#15803d" text-anchor="middle">Giai đoạn khóa chuẩn: Epoch 6 -&gt; 20 (stage2_epoch = 6)</text>
 <text x="704.0" y="482.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d" text-anchor="middle">Bật thêm: Stereo M/S Loss (λ_ms = 0.75) + Gate Reg (λ_g = 0.002) + Filter Weight Reg (λ_w = 0.005)</text>
-<text x="704.0" y="499.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="middle" fill="#166534" text-anchor="start">Checkpoint best.pt được chọn tại Epoch 20 (best_score = 1.6928, nan = 0, parity = 0.0)</text>
+<text x="704.0" y="499.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#166534" text-anchor="middle">Checkpoint best.pt được chọn tại Epoch 20 (best_score = 1.6928, nan = 0, parity = 0.0)</text>
 <text x="560.0" y="538.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="middle">Tổng thời gian train 20 epochs trên Kaggle GPU: ~6.483 giây (~1.8 giờ) — nhẹ hơn hàng chục lần so với train lại Diffusion!</text>
 </svg></div><figcaption>Bản đồ hàm mất mát và lịch trình 20 epochs</figcaption></figure>
 <h3>7.1. Hai nhóm Hàm Mất Mát &amp; Bước ngoặt <code>Counterfactual Utility-Weighted Complex Loss</code></h3>
