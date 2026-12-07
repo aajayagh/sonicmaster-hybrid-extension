@@ -1,6 +1,7 @@
 """Pooled CLAP FAD and paired, source-clustered BCa intervals for V36."""
 
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -168,7 +169,7 @@ def audit(rows, systems, scores, baseline):
     return {"rules": result, "fail_counts": counts}
 
 
-def analyze(panel, out):
+def analyze(panel, out, summary_ref=None, score_refs=()):
     if not Path("/kaggle/working").is_dir():
         raise RuntimeError("Run scoring statistics on Kaggle")
     out.mkdir(parents=True, exist_ok=False)
@@ -208,13 +209,13 @@ def analyze(panel, out):
     else:
         (manifest,) = root.rglob("medley/manifest.json")
         contrasts = [[a, "A0"] for a in systems if a in ("v3", "v3_gamma1")]
+        if "v3_gamma1" in systems and "v3" in systems:
+            contrasts.append(["v3_gamma1", "v3"])
     by_id = {r["sample_id"]: r for r in json.loads(manifest.read_text())}
     if set(by_id) != set(ids) or set(spectral) != set(ids) or set(pq) != set(ids):
         raise ValueError("Scorer coverage differs from manifest")
     rows = [by_id[s] for s in ids]
     file = pq_path.parent / "embeddings.npz"
-    import hashlib
-
     with file.open("rb") as f:
         if hashlib.file_digest(f, "sha256").hexdigest() != pq_pr["embeddings_sha256"]:
             raise ValueError("CLAP archive changed")
@@ -249,6 +250,9 @@ def analyze(panel, out):
         "bootstrap": protocol["bootstrap"],
         "groups": {},
         "provenance": {"spectral": spec_pr, "perceptual": pq_pr},
+        "summary_kernel": summary_ref,
+        "score_kernels": list(score_refs),
+        "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
     }
     result["fad_equivalence_abs"] = verify_fad(emb["clean"], emb["input"])
     draw = all_weights[1]
@@ -389,6 +393,9 @@ def analyze(panel, out):
             reasons.append("radar_auroc")
         result["BLIND_PROMPT_ALERT"] = bool(reasons)
         result["alert_reasons"] = reasons
+    result["per_clip_sha256"] = hashlib.sha256(
+        (out / "per_clip.csv").read_bytes()
+    ).hexdigest()
     (out / "summary.json").write_text(
         json.dumps(result, indent=2, allow_nan=False) + "\n"
     )
@@ -400,6 +407,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("panel", choices=("dev", "medley"))
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--summary-ref")
+    p.add_argument("--score-ref", action="append", default=[])
     a = p.parse_args()
     with threadpool_limits(1):
-        analyze(a.panel, a.out)
+        analyze(a.panel, a.out, a.summary_ref, a.score_ref)

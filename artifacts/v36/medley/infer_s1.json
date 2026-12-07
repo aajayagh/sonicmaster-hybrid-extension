@@ -1,0 +1,239 @@
+{
+  "manifest_sha256": "b3022df7dc86befcd07ae8fb131daeb8ae9cfa2edf37453b4ac493ad3f61e0a4",
+  "config": {
+    "teacher_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+    "revisions": {
+      "sonicmaster": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+      "vae": "f21265c1e2710b3bd2386596943f0007f55f802e",
+      "text": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    },
+    "weight_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+    "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+    "radar_sha256": "eb02cc4890c6b8b8e1b479f80e4b08b54597014563e1f9ef172bf25ce4bc0702",
+    "torch": "2.11.0+cpu",
+    "backend": "cpu",
+    "cuda": null,
+    "gpu": null,
+    "device_count": 0,
+    "tf32_matmul": true,
+    "tf32_cudnn": true,
+    "steps": 10,
+    "solver": "Euler",
+    "seed": 0,
+    "guidance": 1.0,
+    "duration_s": 30,
+    "precision": "fp32",
+    "packages": {
+      "diffusers": "0.35.1",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "audiobox-aesthetics": "0.0.4",
+      "soundfile": "0.14.0"
+    }
+  },
+  "parity_sha256": "e9a55f7379447174ac94153455f61bd638158b4b3768507221289a24a52bfc75",
+  "cpu_shard": 1,
+  "b2_proof": "be462359163abfe127f39990bb29a6be7139f9fd6face275a5879e49fe29498f",
+  "rows": [
+    {
+      "sample_id": "Phoenix_ScotchMorris_bright",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "819c91ca0eb0780c4c360e7b547deb3cae20e8b142453f5b222dab44172d7149",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "4f0ae62b37854101d58842eaf6c51c58c47bce0924e39d3544e5336f08371864",
+          "frames": 1320960,
+          "u_loc_mean": 0.13746244460344315,
+          "u_eff_mean": 0.0167160039337533,
+          "chunk_parity_max_abs": 0.0
+        },
+        "v3_gamma1": {
+          "sha256": "948762301b84e044d936924762aede6c5783c28190614cf3b701928f0a29eb14",
+          "frames": 1320960,
+          "u_loc_mean": 0.13746244460344315,
+          "u_eff_mean": 0.0167160039337533,
+          "chunk_parity_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_dark",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "7a54f6608d7d12a319bfefb3dc9b349b107060ac494600576915b43f3a308d24",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "b208e40c4f8e8a9ce078b56e7b0cd54590f0f27102f469272ae8accf5c41a724",
+          "frames": 1320960,
+          "u_loc_mean": 0.12055292559994592,
+          "u_eff_mean": 0.0010631193451647253,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "c4f477bc5d00e7c1420c76c817cc0ec5410e40001ce1b2bdcd4f7cd45bfcf4cf",
+          "frames": 1320960,
+          "u_loc_mean": 0.12055292559994592,
+          "u_eff_mean": 0.0010631193451647253,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_boom",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "d468096deb7ebcff350c6c27f7b84dfae3804aa6d0b71a3f7c4f2128311c4b29",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "d482497b4f829020f14354731d9cd6e03532a6fb4fe4520e1e46ee6719f810c8",
+          "frames": 1320960,
+          "u_loc_mean": 0.15861447900533676,
+          "u_eff_mean": 0.02377363294363022,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "8aa46b147006bca846b506c79debe5a959150777e1ca44212aa8646e76aae58c",
+          "frames": 1320960,
+          "u_loc_mean": 0.15861447900533676,
+          "u_eff_mean": 0.02377363294363022,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_volume",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "7088087e5f1aa78cbffdb8a9ef456549007b44e8e100f90b95a7c245ebfa1624",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "ce81b3e87c2b3b136a181ff136ed50ab1d206202de69ccae380c08799c14e6e9",
+          "frames": 1320960,
+          "u_loc_mean": 0.055237660391463175,
+          "u_eff_mean": 0.0001598401447861559,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "5999e3ec0172d720b9a12fd34f279a5ac3a00e1b9ca522d6df12a8ddd0ffc707",
+          "frames": 1320960,
+          "u_loc_mean": 0.055237660391463175,
+          "u_eff_mean": 0.0001598401447861559,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_stereo",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "8cd470c16b7c2b4512c91395aa93361e4a40f81d696abe18119babb11592c152",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "c1dcf8e9982fe80a55be40bed03e5a0beb03e2deb40785df6958d278071c40fc",
+          "frames": 1320960,
+          "u_loc_mean": 0.02056916192587879,
+          "u_eff_mean": 0.0,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "c1dcf8e9982fe80a55be40bed03e5a0beb03e2deb40785df6958d278071c40fc",
+          "frames": 1320960,
+          "u_loc_mean": 0.02056916192587879,
+          "u_eff_mean": 0.0,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_clip",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "818cdeb3d43402f2d5cc9233bd175cc9d0ec51d42971c6d179bce92e0a88cad4",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "c7b200a3a9fd9401c82d566ee4c5cb34cfa138d81f9ea8a73cf037ea01a3dbdf",
+          "frames": 1320960,
+          "u_loc_mean": 0.10955826275878483,
+          "u_eff_mean": 0.0016301651194225997,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "f0d19ea4f2ea81ab4368c3f7dfc10690f0dd79a9637709876fc074fa69ca5a49",
+          "frames": 1320960,
+          "u_loc_mean": 0.10955826275878483,
+          "u_eff_mean": 0.0016301651194225997,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_mix",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "77e567ef9645ce7e0d4fdeb18432bb6ede5ce4d8fff5397e6682dca980504973",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "90fabaa8840fbf9716a291f0640632cb928fcf6611b91aa127941142afc3ad30",
+          "frames": 1320960,
+          "u_loc_mean": 0.4537105725871192,
+          "u_eff_mean": 0.6123718288209703,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "941da9b19291b39445f611ae52492708178258f4bcfcc0c854cf432754981cb6",
+          "frames": 1320960,
+          "u_loc_mean": 0.4537105725871192,
+          "u_eff_mean": 0.6123718288209703,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "Phoenix_ScotchMorris_bright_mix",
+      "source_id": "Phoenix_ScotchMorris",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "7b8f36658f9cae38fe382aaf6ac18d166ed95b6877396fe8a80cec5fb12a537a",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "fd4472fcd474b96ddef23425a37501fa40f0fd23686e8cb72275d1e94830393f",
+          "frames": 1320960,
+          "u_loc_mean": 0.505235622326533,
+          "u_eff_mean": 0.7397211359606849,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "9d6d4db519399fc6a671b54d04474cd4b1904216c8b4de19c23ee300048930d2",
+          "frames": 1320960,
+          "u_loc_mean": 0.505235622326533,
+          "u_eff_mean": 0.7397211359606849,
+          "chunk_parity_max_abs": null
+        }
+      }
+    }
+  ]
+}

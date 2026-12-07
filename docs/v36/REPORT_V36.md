@@ -29,7 +29,7 @@ SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6
 
 Hai checkpoint khớp SHA-256. Danh sách 10 clip và giao thức W4 đã khóa trước khi suy luận. W4 dùng cùng backend CPU đã đối chiếu với A0 lưu trữ trên 10 clip. [Chọn clip](../../artifacts/v36/parity/selection.json) · [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
 
-Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Điểm MedleyDB sẽ lấy từ cùng lượt chấm bốn arm trên hai bài này. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
+Đã xác thực WAV clean và input cho 40 nguồn/280 clip, cùng 280 WAV A0 gốc. Hai bài MedleyDB Sample có đủ 16 clip trên tám CASES. Hai scorer đã chấm mới cả bốn arm trên cùng 16 clip. [Manifest Sample](../../artifacts/v36/medley/sample_manifest.json)
 
 ### Kiểm tra scorer trên WAV A0 lưu trữ
 
@@ -90,7 +90,7 @@ Arm `B2_gamma1` đạt hai dung sai đã đăng ký trên 40 nguồn và 280 cli
 
 ## MedleyDB — Mốc nhóm báo ngày 30/11
 
-Bảng tham khảo dưới đây dùng số Bảo cung cấp cho bộ cũ gồm 5 bài và 40 clip. Hàng A1 thấp hơn A0 0,0469 PQ trên toàn bộ bộ cũ. Các phép đo V36 sẽ dùng scorer mới chạy trên cùng danh sách arm.
+Bảng tham khảo dưới đây dùng số Bảo cung cấp cho bộ cũ gồm 5 bài và 40 clip. Hàng A1 thấp hơn A0 0,0469 PQ trên toàn bộ bộ cũ. Bảng đo mới của V36 bên dưới dùng hai bài Sample và cùng lượt chấm cho cả bốn arm.
 
 | Arm cũ | Nguồn / clip | All PQ | All Mel-SSIM | ΔPQ so với A0 cũ |
 |---|---:|---:|---:|---:|
@@ -98,3 +98,34 @@ Bảng tham khảo dưới đây dùng số Bảo cung cấp cho bộ cũ gồm 
 | A1 | 5 / 40 | 7,6238 | 0,8625 | −0,0469 |
 
 Bản ghi tóm tắt Bảo cung cấp chưa cho số V3 cũ. Scorer dùng Mel mono và chuẩn hóa theo đỉnh. Vì vậy input của hai trường hợp volume và stereo đã có thể gần 1 Mel-SSIM.
+
+<!-- V36 medley BEGIN -->
+## MedleyDB — Đo ngoài miền
+
+Trên 2 bài và 16 clip, v3 **nằm dưới ngưỡng −0,05 PQ** của nhóm. ΔPQ ghép với A0 là −0,0751 [−0,3792 đến +0,2291].
+
+Với γ=1, ΔPQ so với A0 là −0,0685 [−0,3648 đến +0,2278]. Ước lượng điểm **dưới ngưỡng**. Hiệu PQ ghép theo bài giữa γ=1 và v3 là +0,0066 [−0,0013 đến +0,0145]. Thảo Anh quyết định γ.
+
+CI95 BCa lấy mẫu ghép theo bài 2.000 lần, seed 20261119. Với hai bài Sample, các khoảng chỉ mang tính mô tả. Ba đoạn 30 s còn thiếu để đo đủ bộ năm bài. [Nguồn đang thiếu](BLOCKED_FOR_BAO.md)
+
+| Bài / tổng | Arm | Nguồn / clip | Mel-SSIM | Mel-KL×1000 | FAD-CLAP | PQ | Reverb MSD | ΔPQ với A0 | Ngưỡng −0,05 |
+|---|---|---|---|---|---|---|---|---|---|
+| all | input | 2 / 16 | 0,9471 [0,9415 đến 0,9527] | 0,4906 [0,4268 đến 0,5545] | 0,0321 [0,0267 đến 0,0376] | 7,8671 [7,4679 đến 8,2663] | 0,1593 [0,1570 đến 0,1616] | — | — |
+| all | A0 | 2 / 16 | 0,6400 [0,6261 đến 0,6539] | 0,9771 [0,7209 đến 1,2334] | 0,2781 [0,2330 đến 0,3223] | 8,0076 [8,0070 đến 8,0082] | 0,2870 [0,2487 đến 0,3253] | — | — |
+| all | v3 | 2 / 16 | 0,8996 [0,8810 đến 0,9181] | 0,8432 [0,5125 đến 1,1739] | 0,0871 [0,0554 đến 0,1199] | 7,9326 [7,6290 đến 8,2361] | 0,2356 [0,1970 đến 0,2743] | −0,0751 [−0,3792 đến +0,2291] | Dưới ngưỡng |
+| all | v3_gamma1 | 2 / 16 | 0,8877 [0,8678 đến 0,9077] | 0,8280 [0,5152 đến 1,1409] | 0,0904 [0,0553 đến 0,1271] | 7,9391 [7,6435 đến 8,2348] | 0,2578 [0,2227 đến 0,2929] | −0,0685 [−0,3648 đến +0,2278] | Dưới ngưỡng |
+| LizNelson_Rainfall | input | 1 / 8 | 0,9415 | 0,4268 | 0,0283 | 8,2663 | 0,1616 | — | — |
+| LizNelson_Rainfall | A0 | 1 / 8 | 0,6261 | 0,7209 | 0,2386 | 8,0070 | 0,2487 | — | — |
+| LizNelson_Rainfall | v3 | 1 / 8 | 0,9181 | 0,5125 | 0,0584 | 8,2361 | 0,1970 | +0,2291 | Đạt |
+| LizNelson_Rainfall | v3_gamma1 | 1 / 8 | 0,9077 | 0,5152 | 0,0582 | 8,2348 | 0,2227 | +0,2278 | Đạt |
+| Phoenix_ScotchMorris | input | 1 / 8 | 0,9527 | 0,5545 | 0,0399 | 7,4679 | 0,1570 | — | — |
+| Phoenix_ScotchMorris | A0 | 1 / 8 | 0,6539 | 1,2334 | 0,3314 | 8,0082 | 0,3253 | — | — |
+| Phoenix_ScotchMorris | v3 | 1 / 8 | 0,8810 | 1,1739 | 0,1260 | 7,6290 | 0,2743 | −0,3792 | Dưới ngưỡng |
+| Phoenix_ScotchMorris | v3_gamma1 | 1 / 8 | 0,8678 | 1,1409 | 0,1336 | 7,6435 | 0,2929 | −0,3648 | Dưới ngưỡng |
+
+Mel-SSIM ngay ở input là 1,0000 cho volume và 1,0000 cho stereo. Scorer cộng hai kênh thành mono và chuẩn hóa theo đỉnh, nên hai hàng này có thể gần 1 ngay trước phục hồi.
+
+**regenerated, không so trực tiếp với số cũ**
+
+[Điểm đo mới và CI](../../artifacts/v36/medley/summary.json) · [Từng clip](../../artifacts/v36/medley/per_clip.csv)
+<!-- V36 medley END -->

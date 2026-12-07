@@ -2,11 +2,14 @@
 
 import argparse
 import contextlib
+import hashlib
 import io
 import json
+import os
 import re
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import requests
 
@@ -18,6 +21,41 @@ sys.path.insert(
     ),
 )
 from kaggle_access import authenticate, output_pages
+
+
+def check_private_package(api, ref):
+    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+
+    request = ApiGetKernelRequest()
+    request.user_name, request.kernel_slug = ref.split("/")
+    with api.build_kaggle_client() as client:
+        remote = client.kernels.kernels_api_client.get_kernel(request)
+    if remote.metadata.ref != ref or not remote.metadata.is_private:
+        raise ValueError("Expected a private V36 kernel: " + ref)
+    receipt = ROOT / ".git/v36-jobs" / ref / "receipt.json"
+    if (
+        receipt.is_file()
+        and hashlib.sha256(remote.blob.source.encode()).hexdigest()
+        != json.loads(receipt.read_text())["request_sha256"]
+    ):
+        raise ValueError("Remote source differs from the dispatched package: " + ref)
+
+
+def keep_bytes(path, data):
+    if path.is_file():
+        if path.read_bytes() != data:
+            raise ValueError("Conflicting recorded evidence: " + str(path))
+        return
+    with TemporaryDirectory(dir=path.parent) as work:
+        staged = Path(work) / path.name
+        staged.write_bytes(data)
+        try:
+            os.link(staged, path)
+        except FileExistsError:
+            if path.read_bytes() != data:
+                raise ValueError(
+                    "Conflicting concurrent evidence: " + str(path)
+                ) from None
 
 
 def inspect(ref, names):
@@ -67,9 +105,7 @@ def inspect(ref, names):
                 if r.status_code != 200:
                     raise RuntimeError("Output unavailable: " + f.file_name)
                 data = r.content
-            if dest.is_file() and dest.read_bytes() != data:
-                raise ValueError("Immutable output changed: " + f.file_name)
-            dest.write_bytes(data)
+            keep_bytes(dest, data)
             found.add(f.file_name)
     print("Retrieved", sorted(found), "missing", sorted(set(names) - found), flush=True)
 

@@ -145,6 +145,9 @@ def pack(cmd, shard, version, part, panel, kind, refs, plain, cpu=False):
         args = [panel, "--out", f"/kaggle/working/{panel}_summary"]
         if len(refs) != 2:
             raise ValueError("Supply both fresh scoring jobs")
+        args.extend(["--summary-ref", f"{owner}/sc203-v36-{name}-r{version}"])
+        for ref in refs:
+            args.extend(["--score-ref", ref])
         kernels = [*refs]
         if panel == "medley":
             kernels.append(MEDLEY)

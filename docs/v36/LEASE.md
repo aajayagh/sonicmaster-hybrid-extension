@@ -68,3 +68,9 @@ Mỗi dòng dưới ghi lại lần kiểm quota và phiên đang chạy ngay tr
 - 2026-12-07T22:15:52+07:00 — maitvng/sc203-v36-medley-cpu-s0-r1 (CPU), 29.42 GPU-giờ còn lại, 4 kernel đang hoạt động.
 
 - 2026-12-07T22:18:16+07:00 — maitvng/sc203-v36-medley-cpu-s1-r1 (CPU), 29.42 GPU-giờ còn lại, 5 kernel đang hoạt động.
+
+- 2026-12-08T01:33:05+07:00 — maitvng/sc203-v36-medley-spectral-r1 (CPU), 29.42 GPU-giờ còn lại, 4 kernel đang hoạt động.
+
+- 2026-12-08T01:33:13+07:00 — maitvng/sc203-v36-medley-perceptual-cpu-r1 (CPU), 29.42 GPU-giờ còn lại, 5 kernel đang hoạt động.
+
+- 2026-12-08T01:42:49+07:00 — maitvng/sc203-v36-medley-summary-r1 (CPU), 29.42 GPU-giờ còn lại, 4 kernel đang hoạt động.

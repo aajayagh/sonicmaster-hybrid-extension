@@ -21,7 +21,8 @@ def build(owner, slug, title, entry, files, args, datasets=(), kernels=(), gpu=F
             or source.suffix not in (".py", ".json", ".csv")
         ):
             raise ValueError(f"Unsupported package member {name}")
-        payload[name] = source.read_text()
+        # The official validation CSV is hashed with its original CRLF line endings.
+        payload[name] = source.read_bytes().decode("utf-8")
     encoded = base64.b64encode(zlib.compress(json.dumps(payload).encode(), 9)).decode()
     code = f"""import base64, json, os, runpy, sys, zlib
 from pathlib import Path
@@ -30,7 +31,7 @@ root.mkdir(parents=True, exist_ok=True)
 for name, data in json.loads(zlib.decompress(base64.b64decode({encoded!r}))).items():
     p = root / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(data)
+    p.write_bytes(data.encode("utf-8"))
 os.chdir(root)
 sys.path.insert(0, str(root))
 sys.argv = [{entry!r}, *{args!r}]

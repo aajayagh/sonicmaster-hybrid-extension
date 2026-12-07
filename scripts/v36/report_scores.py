@@ -64,9 +64,11 @@ def blind(d):
     alert = d["BLIND_PROMPT_ALERT"]
     pieces = [
         "## W4 — Blind-Prompt trên Dev 280",
-        f"Trên 40 nguồn và 280 clip, PQ của v3 đổi {estimate(direct, True)} khi chuyển sang prompt chung. "
-        f"So với A0 cũng dùng prompt chung, ΔPQ của v3 là {estimate(base, True)}. "
-        f"Phép so với ngưỡng −0,05 của nhóm cho kết quả **{threshold(base).lower()}**.",
+        (
+            f"Trên 40 nguồn và 280 clip, PQ của v3 đổi {estimate(direct, True)} khi chuyển sang prompt chung. "
+            f"So với A0 cũng dùng prompt chung, ΔPQ của v3 là {estimate(base, True)}. "
+            f"Phép so với ngưỡng −0,05 của nhóm cho kết quả **{threshold(base).lower()}**."
+        ),
         ("Các điều kiện kích hoạt cảnh báo gồm " + ", ".join(d["alert_reasons"]) + ".")
         if alert
         else "Cả bốn điều kiện cảnh báo đều dưới mức kích hoạt.",
@@ -229,14 +231,27 @@ def medley(d):
     total = groups["all"]
     cs = total["contrasts"]
     pq = cs["v3-vs-A0"]["pq"]
+    position = "đạt" if pq["estimate"] >= -0.05 else "nằm dưới"
     sections = [
         "## MedleyDB — Đo ngoài miền",
-        f"Trên {total['sources']} bài và {total['clips']} clip, ΔPQ của v3 so với A0 là {estimate(pq, True)}. "
-        f"Kết quả theo ngưỡng −0,05 của nhóm là **{threshold(pq).lower()}**.",
+        (
+            f"Trên {total['sources']} bài và {total['clips']} clip, v3 **{position} ngưỡng −0,05 PQ** của nhóm. "
+            f"ΔPQ ghép với A0 là {estimate(pq, True)}."
+        ),
     ]
+    if "v3_gamma1-vs-A0" in cs:
+        delta = cs["v3_gamma1-vs-A0"]["pq"]
+        comparison = (
+            f"Với γ=1, ΔPQ so với A0 là {estimate(delta, True)}. "
+            f"Ước lượng điểm **{threshold(delta).lower()}**."
+        )
+        if "v3_gamma1-vs-v3" in cs:
+            comparison += f" Hiệu PQ ghép theo bài giữa γ=1 và v3 là {estimate(cs['v3_gamma1-vs-v3']['pq'], True)}."
+        sections.append(comparison + " Thảo Anh quyết định γ.")
     if total["sources"] < 5:
         sections.append(
-            "Kết quả mới mô tả hai bài Sample. CI95 theo hai nguồn chỉ mang tính mô tả. Ba đoạn extended còn thiếu được ghi trong BLOCKED_FOR_BAO.md."
+            "CI95 BCa lấy mẫu ghép theo bài 2.000 lần, seed 20261119. Với hai bài Sample, các khoảng chỉ mang tính mô tả. "
+            "Ba đoạn 30 s còn thiếu để đo đủ bộ năm bài. [Nguồn đang thiếu](BLOCKED_FOR_BAO.md)"
         )
     else:
         sections.append(

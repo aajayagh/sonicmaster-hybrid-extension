@@ -15,3 +15,7 @@ Năm shard đã có receipt đủ 700 input mỗi shard. S3 R3 dùng lại 47 FL
 CPU check của v3 đạt 0 max abs cho một chunk. A0-load xác nhận hash đúng ba bộ tensor. γ=1 đã tái lập trên Dev 280. Receipt `artifacts/v36/medley/gamma_gate.json` đã đủ để chạy arm này trên hai bài Sample sau parity A0/v3 của backend tương ứng.
 
 Kaggle CPU đã đạt parity trên mười clip. Receipt `medley_cpu_result.json` và phép chẩn đoán `cpu_audio_diagnostics.json` ghi kết quả A0/v3. Ba shard W4 và hai shard MedleyDB đã dùng backend CPU. Các ref và bước chấm nằm trong NEXT_ACTIONS.md. Cổng GPU `result.json` phục vụ năm shard xuất A0 val.
+
+Hai bài MedleyDB Sample đã hoàn tất. `maitvng/sc203-v36-medley-summary-r1` đã được đối chiếu với các scorer spectral và perceptual-cpu R1. Trong `artifacts/v36/medley/`, hai tệp `infer_s0.json`, `infer_s1.json` ghi từng FLAC, `per_clip.csv` chứa 64 hàng mới và `summary.json` chứa bảng tổng, từng bài, CI và provenance. Đọc mục “MedleyDB — Đo ngoài miền” trong REPORT_V36.md. Ba bài extended còn cần đoạn cắt cũ.
+
+Hai package chấm Dev CPU đã chuẩn bị cho cả ba ref W4. `verify_w4.py` xác nhận từng file đầu ra được liệt kê trên Kaggle và từng ID trong receipt trước khi gửi scorer. `record_scores.py` đối chiếu các SHA của shard mà hai scorer thật sự đã dùng. Gói val bảo toàn dấu xuống dòng của manifest khóa.

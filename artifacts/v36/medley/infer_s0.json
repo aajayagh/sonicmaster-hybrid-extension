@@ -1,0 +1,239 @@
+{
+  "manifest_sha256": "b3022df7dc86befcd07ae8fb131daeb8ae9cfa2edf37453b4ac493ad3f61e0a4",
+  "config": {
+    "teacher_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+    "revisions": {
+      "sonicmaster": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+      "vae": "f21265c1e2710b3bd2386596943f0007f55f802e",
+      "text": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+    },
+    "weight_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+    "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+    "radar_sha256": "eb02cc4890c6b8b8e1b479f80e4b08b54597014563e1f9ef172bf25ce4bc0702",
+    "torch": "2.11.0+cpu",
+    "backend": "cpu",
+    "cuda": null,
+    "gpu": null,
+    "device_count": 0,
+    "tf32_matmul": true,
+    "tf32_cudnn": true,
+    "steps": 10,
+    "solver": "Euler",
+    "seed": 0,
+    "guidance": 1.0,
+    "duration_s": 30,
+    "precision": "fp32",
+    "packages": {
+      "diffusers": "0.35.1",
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "audiobox-aesthetics": "0.0.4",
+      "soundfile": "0.14.0"
+    }
+  },
+  "parity_sha256": "e9a55f7379447174ac94153455f61bd638158b4b3768507221289a24a52bfc75",
+  "cpu_shard": 0,
+  "b2_proof": "be462359163abfe127f39990bb29a6be7139f9fd6face275a5879e49fe29498f",
+  "rows": [
+    {
+      "sample_id": "LizNelson_Rainfall_bright",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "404b1b07099916b9f3ba0d61368313f264bcf5eb974881b4f71a9d45f93eb62f",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "f6f836b235c0062a23adb5c219f2f35414fcbfeab7227cefd06e4bc435cfe8fc",
+          "frames": 1320960,
+          "u_loc_mean": 0.14740420712365043,
+          "u_eff_mean": 0.0782836493550955,
+          "chunk_parity_max_abs": 0.0
+        },
+        "v3_gamma1": {
+          "sha256": "450102d76b6a8949596a03d01263abef4214e0c8328d8c2d7388d4e0621ab54e",
+          "frames": 1320960,
+          "u_loc_mean": 0.14740420712365043,
+          "u_eff_mean": 0.0782836493550955,
+          "chunk_parity_max_abs": 0.0
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_dark",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "cee22251c9e53e1657e725b0a5f2eb8775e5de2fce92e01f207aa691c7df799a",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "3eaaf5f23327b6396e3316fc71580288d6e39a79583a749fa33852b2fb97f589",
+          "frames": 1320960,
+          "u_loc_mean": 0.17501533197032082,
+          "u_eff_mean": 0.11595105493648185,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "d4eadb771ce0bf16b12cd079cfad76ab76dbffee6c5f62778cb390390cd870fb",
+          "frames": 1320960,
+          "u_loc_mean": 0.17501533197032082,
+          "u_eff_mean": 0.11595105493648185,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_boom",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "913acd1ba918ea8dd1bfb342c5012578302dc46db1cc41e27f873016cbc035a6",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "84022f06b7b0f8df02f46715c0c5af2a15758d2d52715a3923bcf5b3bf23aaaf",
+          "frames": 1320960,
+          "u_loc_mean": 0.18033523029751247,
+          "u_eff_mean": 0.04375549669687947,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "8ad0fc21d770e5cde1db39967d0f1a2fadb37736fd5a700a2f4341741a20244a",
+          "frames": 1320960,
+          "u_loc_mean": 0.18033523029751247,
+          "u_eff_mean": 0.04375549669687947,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_volume",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "c914f1b40caf7e16f319a517ac92ddaaec3f78aab0443dcdfdcdf358b1779b72",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "a16eb50eea0d059ed423007640af0785481fc4791d49a99a5c3bd86682bea1d2",
+          "frames": 1320960,
+          "u_loc_mean": 0.10536483882202043,
+          "u_eff_mean": 0.017764179242981806,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "fadb9f8a688dcc505fe55c50707c866760b66168c9319481f858aa6f99bc959b",
+          "frames": 1320960,
+          "u_loc_mean": 0.10536483882202043,
+          "u_eff_mean": 0.017764179242981806,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_stereo",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "ecd4c6bebd2b9ba4a6f9df7352adc7f7424c319ee11d9c186cfca79cb7f7a383",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "88004d22ebc51acc86586b273b4431c9791ad9cf32bc20927721652e0279d2ea",
+          "frames": 1320960,
+          "u_loc_mean": 0.017837785598304536,
+          "u_eff_mean": 0.0,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "88004d22ebc51acc86586b273b4431c9791ad9cf32bc20927721652e0279d2ea",
+          "frames": 1320960,
+          "u_loc_mean": 0.017837785598304536,
+          "u_eff_mean": 0.0,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_clip",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "022446432b0cc118e5db8a92168659e3c2ead48f57057c59c7321561ff1cb14c",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "5fdd78ebb876befb9d8ed00d0642094bc5d4d6856f52eafc650bbfa58dc132d2",
+          "frames": 1320960,
+          "u_loc_mean": 0.1076701937450303,
+          "u_eff_mean": 0.002323487922694767,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "1c8be179400b9a52f22ad21a4bf533e6cd11f74f7a2a064e01fcde58a3387242",
+          "frames": 1320960,
+          "u_loc_mean": 0.1076701937450303,
+          "u_eff_mean": 0.002323487922694767,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_mix",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "388b59b2c3352cf59024c6b9abc86b7472d2e7be6ffbb91e001cf57ddefea793",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "352d99ed20c66068110f378b2fc5daa311c86bff49387864a141e4f23bdfccf1",
+          "frames": 1320960,
+          "u_loc_mean": 0.3336015972826216,
+          "u_eff_mean": 0.2902475446462631,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "5ed1b6715101864b11ce03b5d3146f998c983bde8e51732b76f222edbe3a1c8f",
+          "frames": 1320960,
+          "u_loc_mean": 0.3336015972826216,
+          "u_eff_mean": 0.2902475446462631,
+          "chunk_parity_max_abs": null
+        }
+      }
+    },
+    {
+      "sample_id": "LizNelson_Rainfall_bright_mix",
+      "source_id": "LizNelson_Rainfall",
+      "frames": 1320960,
+      "arms": {
+        "A0": {
+          "sha256": "09b021193d9c3d54e760253cedd61fe541ecca997847ce31fed65d7bfafab085",
+          "frames": 1320960
+        },
+        "v3": {
+          "sha256": "0fc412eff455a11d47a8c114494e7d0a2c3db2f7c20a63402cbf2e9bcc11c507",
+          "frames": 1320960,
+          "u_loc_mean": 0.40332510736253524,
+          "u_eff_mean": 0.493082645866606,
+          "chunk_parity_max_abs": null
+        },
+        "v3_gamma1": {
+          "sha256": "6c5c930fca59fd128beb39ea08b5c4dd292015a5fb86c88ecbcf62b600e30ccd",
+          "frames": 1320960,
+          "u_loc_mean": 0.40332510736253524,
+          "u_eff_mean": 0.493082645866606,
+          "chunk_parity_max_abs": null
+        }
+      }
+    }
+  ]
+}
