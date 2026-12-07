@@ -11,8 +11,9 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 | Giao val ∩ test | 0 | — | Đếm toàn bộ | — |
 | IAD cũ có mặt trong val | 275 | — | Đếm toàn bộ | — |
 | Mỗi shard trong 5 shard | 100 | 700 | Đếm toàn bộ | — |
+| A0 prompt gốc đã thu và khớp SHA (shard 0, 1, 3) | 300 | 2.100 | Đếm tệp | — |
 
-SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Bản FLAC A0 prompt gốc và bản tùy chọn prompt chung chưa có kết quả kiểm đếm.
+SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. **Đã nhận và đối chiếu SHA-256 của 2.100/3.500 FLAC A0 prompt gốc.** Ba shard 0, 1 và 3 có đúng 300 nguồn, mỗi nguồn bảy clip. Từng tệp khớp output của worker. Các biên nhận ghi đủ 1.320.960 frame/clip và đỉnh PCM dương cho cả 2.100 clip. Bước đọc lại dataset riêng tư sẽ thực hiện khi đủ năm shard. [Shard 0](../../artifacts/v36/val/gt_download_s0.json) · [Shard 1](../../artifacts/v36/val/gt_download_s1.json) · [Shard 3](../../artifacts/v36/val/gt_download_s3.json)
 
 **Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
 

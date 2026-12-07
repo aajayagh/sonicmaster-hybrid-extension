@@ -1,0 +1,16 @@
+{
+  "stage": "kernel_output_download",
+  "kind": "gt",
+  "shard": 1,
+  "kernel": "maitvng/sc203-v36-val-a0-gt-s1-r1",
+  "n_files_verified_by_sha256": 700,
+  "n_sources": 100,
+  "frame_counts": {
+    "1320960": 700
+  },
+  "min_peak_pcm_at_generation": 8905,
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "generation_receipt_sha256": "c32b99b1fc452e35b76942bfe81c7d3eea9c0f26d34bbd2392b5a4bca10424e7",
+  "local_download_receipt_sha256": "56ae09dac2ccf71a0337c8adc57be804324a69aa9a2a61114e5c8bbe19af6142"
+}

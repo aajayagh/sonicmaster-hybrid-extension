@@ -15,6 +15,6 @@ DONE — CPU parity 10/10. Max |ΔPQ| 0,00011826, trung bình |ΔPQ| 0,00002756,
 DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 ID/500 nguồn, gồm 1.822 FLAC riêng và 1.678 FLAC Parquet. Shard 3 đã qua bước chuẩn bị PCM trên Kaggle CPU, đủ 700/700.
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
-IN PROGRESS — W4 CPU đã ghi 64/98, 66/91 và 68/91 clip lúc 02:21 ngày 08/12 (ít nhất 198/280). C1 đã gửi đủ 5 shard A0 val prompt gốc lên GPU. Ref và SHA ở gt_generation_jobs.json.
+IN PROGRESS — W4 CPU đã ghi ít nhất 270/280 clip lúc 03:48 ngày 08/12. S1, S2 đã COMPLETE, S0 đạt 88/98. C1 đã thu và xác minh SHA đủ 2.100 FLAC A0 trên 300 nguồn của shard 0, 1, 3. Shard 2, 4 còn xếp hàng ở lần kiểm 03:48.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

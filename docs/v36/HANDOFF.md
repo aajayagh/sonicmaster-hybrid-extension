@@ -21,3 +21,5 @@ Hai bài MedleyDB Sample đã hoàn tất. `maitvng/sc203-v36-medley-summary-r1`
 Hai package chấm Dev CPU đã chuẩn bị cho cả ba ref W4. `verify_w4.py` xác nhận từng file đầu ra được liệt kê trên Kaggle và từng ID trong receipt trước khi gửi scorer. `record_scores.py` đối chiếu các SHA của shard mà hai scorer thật sự đã dùng. Gói val bảo toàn dấu xuống dòng của manifest khóa.
 
 Sau khi sửa đóng gói val, `doanemily/sc203-v36-val-mount-s3-r1` đã kiểm được đủ 700 clip qua đúng bước chuẩn bị PCM của runner. Kết quả `artifacts/v36/val/mount_s3.json` ghi 0 lượt suy luận A0. GPU R1 đã tái tạo 10/10 WAV A0 trùng byte, chunk v3 có max abs 0. Cả năm job val prompt gốc đã gửi và được đối chiếu đúng ref, mã, chủ tài khoản và nguồn private. [Năm ref và SHA](../../artifacts/v36/val/gt_generation_jobs.json)
+
+Đã đối chiếu SHA và thu đủ 2.100 FLAC A0 prompt gốc của shard 0, 1 và 3. Ba biên nhận `gt_download_s0.json`, `gt_download_s1.json`, `gt_download_s3.json` trong `artifacts/v36/val/` ghi SHA biên nhận của kernel và bản thu cục bộ. FLAC ở `.git/v36-delivery/gt/audio/`. Tiếp tục từ hai ref s2, s4 của lượt R1 rồi kiểm dataset sau khi thu đủ năm shard.

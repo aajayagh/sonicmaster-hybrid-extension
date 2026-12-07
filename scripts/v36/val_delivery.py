@@ -3,11 +3,13 @@
 import argparse
 import contextlib
 import csv
+import hashlib
 import io
 import json
 import os
 import re
 import tarfile
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -82,9 +84,47 @@ def registered_input_hashes(shard, official, ready):
     return hashes | isolated
 
 
-def collect(ref, kind, shard):
-    import hashlib
+def record_shard_download(ref, kind, shard, raw):
+    """Keep a small handoff receipt after all FLAC transfers passed their SHA checks."""
+    check_workspace()
+    folder = STORE / kind
+    verified = folder / f"shard_{shard}.json"
+    source = json.loads(raw)
+    if (
+        not source["complete"]
+        or (source["kind"], source["shard"]) != (kind, shard)
+        or json.loads(verified.read_text()) != {**source, "kernel_ref": ref}
+    ):
+        raise ValueError("Verified downloads differ from the Kaggle generation receipt")
+    rows = source["rows"]
+    ids = {r["sample_id"] for r in rows}
+    if (
+        len(rows) != 700
+        or len(ids) != 700
+        or any(not (folder / "audio" / (sid + ".flac")).is_file() for sid in ids)
+    ):
+        raise ValueError("The verified shard is missing local FLACs")
+    summary = {
+        "stage": "kernel_output_download",
+        "kind": kind,
+        "shard": shard,
+        "kernel": ref,
+        "n_files_verified_by_sha256": len(ids),
+        "n_sources": len({r["source_id"] for r in rows}),
+        "frame_counts": dict(Counter(r["frames"] for r in rows)),
+        "min_peak_pcm_at_generation": min(r["peak_pcm"] for r in rows),
+        "val_manifest_sha256": source["val_manifest_sha256"],
+        "parity_receipt_sha256": source["parity_receipt_sha256"],
+        "generation_receipt_sha256": hashlib.sha256(raw).hexdigest(),
+        "local_download_receipt_sha256": sha(verified),
+    }
+    keep_bytes(
+        VAL / f"{kind}_download_s{shard}.json",
+        (json.dumps(summary, indent=2) + "\n").encode(),
+    )
 
+
+def collect(ref, kind, shard):
     check_workspace()
     owner, slug = ref.split("/")
     if not re.fullmatch(f"sc203-v36-val-a0-{kind}-s{shard}-r[0-9]+", slug):
@@ -105,11 +145,13 @@ def collect(ref, kind, shard):
     }
     intended = {base + "audio/" + sid + ".flac": sid for sid in official}
     entries = {}
-    doc = None
+    raw = None
     for page in output_pages(api, ref):
         for f in page.files:
             if f.file_name == index:
-                doc = json.loads(download(f.url))
+                if raw is not None:
+                    raise ValueError("Duplicate generation receipt")
+                raw = download(f.url)
             if f.file_name.endswith(".flac"):
                 sid = intended.get(f.file_name)
                 if sid is None or sid in entries:
@@ -117,6 +159,7 @@ def collect(ref, kind, shard):
                         "Unexpected or duplicate FLAC in the output inventory"
                     )
                 entries[sid] = f.url
+    doc = json.loads(raw) if raw is not None else None
     if (
         not doc
         or not doc.get("complete")
@@ -166,6 +209,9 @@ def collect(ref, kind, shard):
             or r["path"] != f"audio/{sid}.flac"
         ):
             raise ValueError("Mismatched output: " + sid)
+    raw_path = ROOT / ".git/v36-jobs" / ref / "outputs" / index
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
+    keep_bytes(raw_path, raw)
     folder = STORE / kind / "audio"
     folder.mkdir(parents=True, exist_ok=True)
 
@@ -194,6 +240,7 @@ def collect(ref, kind, shard):
     doc["kernel_ref"] = ref
     receipt = STORE / kind / (f"shard_{shard}.json")
     keep_bytes(receipt, (json.dumps(doc, indent=2) + "\n").encode())
+    record_shard_download(ref, kind, shard, raw)
     print("Verified shard", shard, len(info), flush=True)
 
 
@@ -208,16 +255,42 @@ def create(owner, kind):
         )
     folder = STORE / kind
     upload = folder / "upload"
-    upload.mkdir(parents=True, exist_ok=True)
-    allrows = []
+    collected = []
     origins = []
-    source_sets = []
+    val_sha = sha(VAL / "val_manifest.csv")
     for shard in range(5):
-        doc = json.loads((folder / f"shard_{shard}.json").read_text())
-        if not doc["complete"] or doc["val_manifest_sha256"] != sha(
-            VAL / "val_manifest.csv"
+        receipt = folder / f"shard_{shard}.json"
+        if not receipt.is_file():
+            raise ValueError(f"Shard {shard} has not finished collection")
+        doc = json.loads(receipt.read_text())
+        if (
+            not doc["complete"]
+            or (doc["kind"], doc["shard"]) != (kind, shard)
+            or doc["val_manifest_sha256"] != val_sha
         ):
             raise ValueError("Wrong generation manifest")
+        origin = {
+            "shard": shard,
+            "kernel_ref": doc["kernel_ref"],
+            "config": doc["config"],
+            "parity_receipt_sha256": doc["parity_receipt_sha256"],
+        }
+        note = VAL / f"{kind}_download_s{shard}.json"
+        if note.is_file():
+            evidence = json.loads(note.read_text())
+            if (
+                evidence["local_download_receipt_sha256"] != sha(receipt)
+                or evidence["kernel"] != doc["kernel_ref"]
+            ):
+                raise ValueError(f"Shard {shard} differs from its verified download")
+            origin["generation_receipt_sha256"] = evidence["generation_receipt_sha256"]
+        collected.append(doc)
+        origins.append(origin)
+
+    upload.mkdir(parents=True, exist_ok=True)
+    allrows = []
+    source_sets = []
+    for shard, doc in enumerate(collected):
         stem = f"a0_{kind}_s{shard}"
         with tarfile.open(upload / (stem + ".tar"), "w") as tar:
             for r in doc["rows"]:
@@ -228,14 +301,6 @@ def create(owner, kind):
                 check_workspace()
                 tar.add(path, arcname=path.name, recursive=False)
                 allrows.append({**r, "shard": shard, "path": stem + "/" + path.name})
-        origins.append(
-            {
-                "shard": shard,
-                "kernel_ref": doc["kernel_ref"],
-                "config": doc["config"],
-                "parity_receipt_sha256": doc["parity_receipt_sha256"],
-            }
-        )
         source_sets.append({r["source_id"] for r in doc["rows"]})
     ids = {r["sample_id"] for r in allrows}
     if (
@@ -253,7 +318,7 @@ def create(owner, kind):
     metadata = {
         "kind": kind,
         "ref": ref,
-        "official_val_manifest_sha256": sha(VAL / "val_manifest.csv"),
+        "official_val_manifest_sha256": val_sha,
         "manifest_sha256": sha(manifest),
         "shards": origins,
         "clips": 3500,
@@ -297,6 +362,12 @@ def record(ref, kind):
     api = api_for(owner)
     check_private_package(api, ref)
     version = private_version(api, dataset)
+    upload = STORE / kind / "upload/v36_dataset.json"
+    if (
+        upload.is_file()
+        and json.loads(upload.read_text())["manifest_sha256"] != doc["manifest_sha256"]
+    ):
+        raise ValueError("The published manifest differs from the prepared upload")
     if (
         doc["ref"] != dataset
         or doc["kind"] != kind
