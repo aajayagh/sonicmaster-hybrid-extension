@@ -1,0 +1,10 @@
+{
+  "scope": "synthetic software check, no audio or model scores",
+  "seed": 20261119,
+  "replicates": 2000,
+  "n_sources": 40,
+  "bca_max_abs_vs_scipy": 5.551115123125783e-16,
+  "fad_abs_vs_covariance": 1.5396887551588634e-06,
+  "weighted_fad_abs_vs_explicit_expansion": 3.375077994860476e-14,
+  "passed": true
+}

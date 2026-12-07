@@ -1,0 +1,330 @@
+"""Render the Vietnamese report from completed, source-validated statistics."""
+
+import argparse
+import json
+
+from kaggle_control import ROOT, check_workspace
+
+GROUPS = {
+    "all": "All",
+    "reverb": "Reverb",
+    "non_reverb": "Non-Reverb",
+    "clip": "Clip",
+    "single": "Single",
+    "multiple": "Multiple",
+}
+W4 = ("input", "A0_gt", "v3_gt", "A0_blind", "v3_blind")
+
+
+def number(x, signed=False):
+    return (
+        format(float(x), "+.4f" if signed else ".4f")
+        .replace(".", ",")
+        .replace("-", "−")
+    )
+
+
+def estimate(r, signed=False, ci=True):
+    if r is None:
+        return "—"
+    out = number(r["estimate"], signed)
+    if ci and r["ci95"] is not None:
+        out += (
+            " ["
+            + number(r["ci95"][0], signed)
+            + " đến "
+            + number(r["ci95"][1], signed)
+            + "]"
+        )
+    return out
+
+
+def table(head, rows):
+    return "\n".join(
+        [
+            "| " + " | ".join(head) + " |",
+            "|" + "|".join("---" for _ in head) + "|",
+            *["| " + " | ".join(map(str, r)) + " |" for r in rows],
+        ]
+    )
+
+
+def threshold(r):
+    if r is None:
+        return "—"
+    return "Đạt" if r["estimate"] >= -0.05 else "Dưới ngưỡng"
+
+
+def blind(d):
+    groups = d["groups"]
+    allg = groups["all"]
+    key = "v3_blind-vs-v3_gt"
+    direct = allg["contrasts"][key]["pq"]
+    base = allg["contrasts"]["v3_blind-vs-A0_blind"]["pq"]
+    alert = d["BLIND_PROMPT_ALERT"]
+    pieces = [
+        "## W4 — Blind-Prompt trên Dev 280",
+        f"Trên 40 nguồn và 280 clip, PQ của v3 đổi {estimate(direct, True)} khi chuyển sang prompt chung. "
+        f"So với A0 cũng dùng prompt chung, ΔPQ của v3 là {estimate(base, True)}. "
+        f"Phép so với ngưỡng −0,05 của nhóm cho kết quả **{threshold(base).lower()}**.",
+        ("Các điều kiện kích hoạt cảnh báo gồm " + ", ".join(d["alert_reasons"]) + ".")
+        if alert
+        else "Cả bốn điều kiện cảnh báo đều dưới mức kích hoạt.",
+        "Mỗi số trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000. PQ dùng cùng checkpoint "
+        + d["provenance"]["perceptual"]["weight_sha256"]["audiobox_checkpoint.pt"]
+        + ". Tất cả arm được chấm mới trong cùng lượt của từng scorer.",
+        "### Điểm đo mới trên All",
+    ]
+    values = []
+    for a in W4:
+        s = allg["arms"][a]
+        comparison = {
+            "v3_gt": "v3_gt-vs-A0_gt",
+            "v3_blind": "v3_blind-vs-A0_blind",
+        }.get(a)
+        delta = allg["contrasts"][comparison]["pq"] if comparison else None
+        values.append(
+            [
+                a,
+                "40 / 280",
+                estimate(s["ssim"]),
+                estimate(s["kl1000"]),
+                estimate(s["fad_clap"]),
+                estimate(s["pq"]),
+                estimate(s.get("reverb_msd")),
+                estimate(delta, True),
+                threshold(delta),
+            ]
+        )
+    pieces.append(
+        table(
+            [
+                "Arm",
+                "Nguồn / clip",
+                "Mel-SSIM",
+                "Mel-KL×1000",
+                "FAD-CLAP",
+                "PQ",
+                "Reverb MSD",
+                "ΔPQ so với A0 cùng prompt",
+                "Ngưỡng −0,05",
+            ],
+            values,
+        )
+    )
+    for contrast in (
+        key,
+        "v3_blind-vs-A0_blind",
+        "A0_blind-vs-A0_gt",
+        "v3_gt-vs-A0_gt",
+    ):
+        alt, base_name = contrast.split("-vs-")
+        pieces.append(f"### {alt} trừ {base_name}")
+        values = []
+        for name, label in GROUPS.items():
+            g = groups[name]
+            c = g["contrasts"][contrast]
+            values.append(
+                [
+                    label,
+                    f"{g['sources']} / {g['clips']}",
+                    *[
+                        estimate(c.get(k), True)
+                        for k in ("pq", "ssim", "kl1000", "fad_clap", "reverb_msd")
+                    ],
+                    threshold(c["pq"])
+                    if contrast in ("v3_gt-vs-A0_gt", "v3_blind-vs-A0_blind")
+                    else "—",
+                ]
+            )
+        pieces.append(
+            table(
+                [
+                    "Nhóm",
+                    "Nguồn / clip",
+                    "ΔPQ",
+                    "ΔMel-SSIM",
+                    "ΔMel-KL×1000",
+                    "ΔFAD-CLAP",
+                    "ΔReverb MSD",
+                    "Ngưỡng −0,05 PQ",
+                ],
+                values,
+            )
+        )
+    pieces.append(
+        "MSD chỉ dùng các clip có reverb trong từng hàng. FAD của mỗi nhóm và mỗi lần bootstrap đều tính từ embedding gộp."
+    )
+    auc = d["radar_auc"]
+    pieces.extend(
+        [
+            "### Radar và 15 guard",
+            f"AUROC reverb từ u_loc là {estimate(auc['v3_gt'])} khi dùng prompt gốc và {estimate(auc['v3_blind'])} khi dùng prompt chung. Hiệu là {estimate(auc['blind-minus-gt'], True)}.",
+        ]
+    )
+    values = []
+    for name, label in GROUPS.items():
+        g = groups[name]
+        guard = g.get("guards", d["guards"] if name == "all" else None)
+        counts = guard["fail_counts"] if guard else {}
+        values.append(
+            [
+                label,
+                f"{g['sources']} / {g['clips']}",
+                estimate(g["arms"]["v3_gt"]["u_eff"]),
+                estimate(g["arms"]["v3_blind"]["u_eff"]),
+                counts.get("v3_gt", "—"),
+                counts.get("v3_blind", "—"),
+            ]
+        )
+    pieces.append(
+        table(
+            [
+                "Nhóm",
+                "Nguồn / clip",
+                "u_eff v3_gt",
+                "u_eff v3_blind",
+                "Guard trượt gt",
+                "Guard trượt blind",
+            ],
+            values,
+        )
+    )
+    values = []
+    for attr, item in d["guards"]["rules"].items():
+        norm = item["normalized"]
+        values.append(
+            [
+                attr,
+                item["n"],
+                "Có" if item["eligible"] else "Không",
+                number(norm["v3_gt"], True) if "v3_gt" in norm else "—",
+                number(norm["v3_blind"], True) if "v3_blind" in norm else "—",
+                ", ".join(a for a in item["failed"] if a in ("v3_gt", "v3_blind"))
+                or "—",
+            ]
+        )
+    pieces.append(
+        table(
+            [
+                "Guard All",
+                "Clip",
+                "Đủ điều kiện",
+                "Hiệu chuẩn hóa v3_gt",
+                "Hiệu chuẩn hóa v3_blind",
+                "Arm v3 trượt",
+            ],
+            values,
+        )
+    )
+    pieces.append(
+        "Guard dùng A0 tương ứng với prompt. Kết quả theo cùng một mốc A0_gt cũng có trong JSON. "
+        "[Điểm và CI theo nhóm](../../artifacts/v36/blind_prompt/summary.json) · [Từng clip](../../artifacts/v36/blind_prompt/per_clip.csv)"
+    )
+    return "\n\n".join(pieces)
+
+
+def medley(d):
+    groups = d["groups"]
+    total = groups["all"]
+    cs = total["contrasts"]
+    pq = cs["v3-vs-A0"]["pq"]
+    sections = [
+        "## MedleyDB — Đo ngoài miền",
+        f"Trên {total['sources']} bài và {total['clips']} clip, ΔPQ của v3 so với A0 là {estimate(pq, True)}. "
+        f"Kết quả theo ngưỡng −0,05 của nhóm là **{threshold(pq).lower()}**.",
+    ]
+    if total["sources"] < 5:
+        sections.append(
+            "Kết quả mới mô tả hai bài Sample. Ba đoạn extended còn thiếu được ghi trong BLOCKED_FOR_BAO.md."
+        )
+    else:
+        sections.append(
+            "Năm bài là đơn vị độc lập. Các khoảng theo nguồn chỉ mang tính mô tả ở cỡ mẫu này."
+        )
+    values = []
+    for key in ["all", *sorted(k for k in groups if k.startswith("source_id/"))]:
+        g = groups[key]
+        for a, s in g["arms"].items():
+            k = a + "-vs-A0"
+            delta = g["contrasts"].get(k, {}).get("pq")
+            values.append(
+                [
+                    key.removeprefix("source_id/"),
+                    a,
+                    f"{g['sources']} / {g['clips']}",
+                    *[
+                        estimate(s.get(m), ci=key == "all")
+                        for m in ("ssim", "kl1000", "fad_clap", "pq", "reverb_msd")
+                    ],
+                    estimate(delta, True, ci=key == "all"),
+                    threshold(delta),
+                ]
+            )
+    sections.append(
+        table(
+            [
+                "Bài / tổng",
+                "Arm",
+                "Nguồn / clip",
+                "Mel-SSIM",
+                "Mel-KL×1000",
+                "FAD-CLAP",
+                "PQ",
+                "Reverb MSD",
+                "ΔPQ với A0",
+                "Ngưỡng −0,05",
+            ],
+            values,
+        )
+    )
+    vol = groups["case/volume"]["arms"]["input"]["ssim"]
+    stereo = groups["case/stereo"]["arms"]["input"]["ssim"]
+    sections.append(
+        "Mel-SSIM ngay ở input là "
+        + estimate(vol, ci=False)
+        + " cho volume và "
+        + estimate(stereo, ci=False)
+        + " cho stereo. Scorer cộng hai kênh thành mono và chuẩn hóa theo đỉnh, nên hai hàng này có thể gần 1 ngay trước phục hồi."
+    )
+    a0 = total["arms"]["A0"]["pq"]["estimate"]
+    if abs(a0 - 7.6707) > 0.02:
+        sections.append("**regenerated, không so trực tiếp với số cũ**")
+    sections.extend(
+        [
+            "[Điểm đo mới và CI](../../artifacts/v36/medley/summary.json) · [Từng clip](../../artifacts/v36/medley/per_clip.csv)",
+        ]
+    )
+    return "\n\n".join(sections)
+
+
+def main(panel):
+    check_workspace()
+    task = "blind_prompt" if panel == "dev" else "medley"
+    source = ROOT / "artifacts/v36" / task / "summary.json"
+    d = json.loads(source.read_text())
+    if d["panel"] != panel or d["bootstrap"]["B"] != 2000:
+        raise ValueError("Unexpected panel or bootstrap")
+    text = blind(d) if panel == "dev" else medley(d)
+    report = ROOT / "docs/v36/REPORT_V36.md"
+    current = report.read_text()
+    begin = f"<!-- V36 {task} BEGIN -->"
+    end = f"<!-- V36 {task} END -->"
+    section = f"{begin}\n{text}\n{end}"
+    if begin in current:
+        start = current.index(begin)
+        stop = current.index(end, start) + len(end)
+        current = current[:start] + section + current[stop:]
+    else:
+        current = current.rstrip() + "\n\n" + section + "\n"
+    if panel == "dev":
+        current = current.removeprefix("BLIND_PROMPT_ALERT\n\n")
+        if d["BLIND_PROMPT_ALERT"]:
+            current = "BLIND_PROMPT_ALERT\n\n" + current
+    report.write_text(current)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("panel", choices=("dev", "medley"))
+    main(p.parse_args().panel)

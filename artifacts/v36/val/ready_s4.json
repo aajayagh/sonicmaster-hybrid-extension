@@ -1,0 +1,13 @@
+{
+  "shard": 4,
+  "owner": "hoangan269",
+  "kernel": "hoangan269/sc203-v36-val-input-s4-r1",
+  "dataset": "hoangan269/sc203-v36-val-native-s4",
+  "private": true,
+  "native_inputs": 375,
+  "hf_inputs": 325,
+  "total": 700,
+  "n_sources": 100,
+  "hf_shared_page_rows": 108,
+  "hf_receipt_sha256": "e5320e0424d3067cbe512b0528848f9c77add22130b22a88bb61937dd95e2f9c"
+}

@@ -29,3 +29,20 @@ Trên 10 clip đầu của hai nguồn Dev, sai khác PQ tuyệt đối lớn nh
 | Chấm lại WAV A0 lưu trữ trên Kaggle CPU | 2 | 10 | 0,0000047684 | Biên 0,05 lớn gấp 10.486 lần sai khác scorer |
 
 Checkpoint PQ thực chấm có SHA-256 `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32`. Cùng bộ tài nguyên này đã khóa hash CLAP và cấu hình RoBERTa. [Provenance scorer](../../artifacts/v36/blind_prompt/scorer_assets.json)
+
+### Parity v3 trên CPU Kaggle
+
+Trên clip 1029127_deg1, hai đường suy luận cho cùng một chunk 8 s trùng nhau đến max abs bằng 0. Với cả đoạn đã căn teacher và xuất PCM16, Mel-SSIM bằng 0,76003850, chênh −0,000000089 so với điểm v3 đã lưu. Đây là phép kiểm kỹ thuật trên một clip và một nguồn. Biên chấp nhận cho chunk là 0,0001. [Receipt CPU](../../artifacts/v36/parity/v3_cpu_check.json)
+
+Kiểm toán thống kê trên dữ liệu tổng hợp, B = 2.000, cho sai khác lớn nhất giữa hai cận BCa và SciPy là 5,55 × 10⁻¹⁶. FAD tính từ số lần nguồn được rút và từ danh sách embedding có lặp khác nhau 3,38 × 10⁻¹⁴. [Kiểm tra phương pháp](../../artifacts/v36/blind_prompt/statistics_check.json)
+
+## MedleyDB — Mốc nhóm báo ngày 30/11
+
+Bảng tham khảo dưới đây dùng số Bảo cung cấp cho bộ cũ gồm 5 bài và 40 clip. Hàng A1 thấp hơn A0 0,0469 PQ trên toàn bộ bộ cũ. Các phép đo V36 sẽ dùng scorer mới chạy trên cùng danh sách arm.
+
+| Arm cũ | Nguồn / clip | All PQ | All Mel-SSIM | ΔPQ so với A0 cũ |
+|---|---:|---:|---:|---:|
+| A0 | 5 / 40 | 7,6707 | — | — |
+| A1 | 5 / 40 | 7,6238 | 0,8625 | −0,0469 |
+
+Bản ghi tóm tắt Bảo cung cấp chưa cho số V3 cũ. Scorer dùng Mel mono và chuẩn hóa theo đỉnh. Vì vậy input của hai trường hợp volume và stereo đã có thể gần 1 Mel-SSIM.

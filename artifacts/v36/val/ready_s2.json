@@ -1,0 +1,13 @@
+{
+  "shard": 2,
+  "owner": "doanemily",
+  "kernel": "doanemily/sc203-v36-val-input-s2-r1",
+  "dataset": "doanemily/sc203-v36-val-native-s2",
+  "private": true,
+  "native_inputs": 353,
+  "hf_inputs": 347,
+  "total": 700,
+  "n_sources": 100,
+  "hf_shared_page_rows": 135,
+  "hf_receipt_sha256": "58abf34dfbd4e3627965d5ad534cc255302ab3ec6b37fb09369c254f85d9aba9"
+}

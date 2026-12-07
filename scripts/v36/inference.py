@@ -74,13 +74,13 @@ def fetch(url, path, digest, size=None):
     return path
 
 
-def load_teacher():
+def load_teacher(device="cuda"):
     import torch
     import yaml
     from diffusers import AutoencoderOobleck
     from safetensors.torch import load_file
 
-    if not torch.cuda.is_available():
+    if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("A0 requires Kaggle GPU")
     (lock,) = Path("/kaggle/input").rglob("SC203_ASSETS.json")
     if sha(lock) != "db7ec26647a678a0d1b7a757bedc81500765514fd0548ba39f740b8208bc22e1":
@@ -124,7 +124,7 @@ def load_teacher():
     vae = AutoencoderOobleck.from_pretrained(
         str(TEMP / "vae/vae"), local_files_only=True
     )
-    return model.to("cuda").eval(), vae.to("cuda").eval()
+    return model.to(device).eval(), vae.to(device).eval()
 
 
 def array(path, frames=-1):
@@ -186,7 +186,7 @@ def a0(teacher, x, prompt):
         )
 
 
-def load_v3(gamma_one=False):
+def load_v3(gamma_one=False, device="cuda"):
     import torch
     from scripts.extension.v5_core import V5BlindRouteNet
 
@@ -226,7 +226,7 @@ def load_v3(gamma_one=False):
         gamma_init_hi=cfg["gamma_init_hi"],
     )
     model.load_state_dict(ckpt["model"], strict=True)
-    return model.cuda().eval()
+    return model.to(device).eval()
 
 
 def hybrid(model, x, s, check_chunk=False):
@@ -235,7 +235,10 @@ def hybrid(model, x, s, check_chunk=False):
     from scripts.extension.v4_models import compute_track_norm
 
     aligned = align_teacher_to_input(x.T.copy(), s.T.copy(), max_lag=512)
-    xt, st = (torch.from_numpy(a.copy()).unsqueeze(0).cuda() for a in (x.T, aligned))
+    xt, st = (
+        torch.from_numpy(a.copy()).unsqueeze(0).to(next(model.parameters()).device)
+        for a in (x.T, aligned)
+    )
     with torch.inference_mode():
         diff = None
         if check_chunk:

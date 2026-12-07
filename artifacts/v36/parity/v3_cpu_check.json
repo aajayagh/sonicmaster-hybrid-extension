@@ -1,0 +1,22 @@
+{
+  "sample_id": "1029127_deg1",
+  "source_id": "1029127",
+  "backend": "cpu",
+  "torch": "2.11.0+cpu",
+  "v3_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+  "radar_sha256": "eb02cc4890c6b8b8e1b479f80e4b08b54597014563e1f9ef172bf25ce4bc0702",
+  "chunk_max_abs": 0.0,
+  "chunk_lt_1e_4": true,
+  "ssim": 0.7600385021453995,
+  "delta_ssim_vs_archived": -8.858686506574287e-08,
+  "kl1000": 0.674734590575099,
+  "delta_kl1000_vs_archived": -9.260178824721521e-05,
+  "radar": {
+    "u_loc_mean": 0.16479627788066864,
+    "u_eff_mean": 0.06692802119586203
+  },
+  "output": {
+    "sha256": "5fced486b15e4f9bf6cc356c682c143c6678653796e49cbef821a62ecafb199f",
+    "frames": 1320960
+  }
+}

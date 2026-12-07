@@ -1,0 +1,22 @@
+{
+  "teacher_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "revisions": {
+    "sonicmaster": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+    "vae": "f21265c1e2710b3bd2386596943f0007f55f802e",
+    "text": "0613663d0d48ea86ba8cb3d7a44f0f65dc596a2a"
+  },
+  "model_parameters": 862987328,
+  "vae_parameters": 156112514,
+  "backend": "cpu",
+  "forward_calls": 0,
+  "dtype": "float32",
+  "teacher_weights_sha256": "d6af20753f79824321b62a797780ff04ff277590804793f56bd83a2f3b7a5ed4",
+  "vae_weights_sha256": "2131cdb52020b2473707465449d8bdb4f6cca61c93150a947baca02bc58ffd7b",
+  "text_weights_sha256": "a9dd06ce490f139af36e9eb77dd3758b4fd07a08a73d5a1abe5ff2591e2d388e",
+  "packages": {
+    "torch": "2.11.0+cpu",
+    "diffusers": "0.35.1",
+    "transformers": "4.57.1",
+    "safetensors": "0.8.0"
+  }
+}

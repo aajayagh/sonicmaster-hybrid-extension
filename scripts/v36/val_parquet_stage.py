@@ -51,30 +51,58 @@ class InputColumns(io.RawIOBase):
         self.transferred = 0
 
     def request(self, extent):
-        for attempt in range(3):
+        # Keep received bytes on a short read. The next request starts at the
+        # first missing byte and uses a smaller interval, never the full page.
+        data = bytearray()
+        start = end = None
+        if not extent.startswith("-"):
+            start, end = map(int, extent.split("-"))
+        attempts = 0
+        width = 2 << 20
+        length = None
+        while end is None or len(data) < end - start + 1:
+            current = start + len(data) if start is not None else None
+            requested = (
+                extent
+                if current is None
+                else f"{current}-{min(end, current + width - 1)}"
+            )
             try:
                 with requests.get(
                     self.url,
-                    params={"range": extent},
-                    headers={"Range": "bytes=" + extent},
+                    params={"v36_interval": requested},
+                    headers={"Range": "bytes=" + requested},
                     timeout=(20, 90),
                     stream=True,
                 ) as r:
                     r.raise_for_status()
                     if r.status_code != 206:
                         raise ValueError("Source did not honor a byte range")
-                    cr = r.headers["Content-Range"]
-                    data = r.content
-                    actual = cr.split()[1].split("/")[0]
-                    start, end = map(int, actual.split("-"))
-                    if (not extent.startswith("-") and actual != extent) or len(
-                        data
-                    ) != end - start + 1:
-                        raise ValueError("Range extent mismatch")
-                    return data, cr
-            except (requests.RequestException, ValueError):
-                if attempt == 2:
+                    bounds, total = r.headers["Content-Range"].split()[1].split("/")
+                    lo, hi = map(int, bounds.split("-"))
+                    if current is not None and bounds != requested:
+                        raise ValueError("Unexpected range in response")
+                    if current is None:
+                        if hi - lo + 1 != int(extent[1:]):
+                            raise ValueError("Unexpected suffix range")
+                        start, end = lo, hi
+                    if length is not None and total != length:
+                        raise ValueError("Object size changed")
+                    length = total
+                    for block in r.iter_content(16 << 10):
+                        data.extend(block)
+                    if len(data) != hi - start + 1:
+                        raise ValueError("Invalid byte count")
+            except (
+                requests.ConnectionError,
+                requests.Timeout,
+                requests.exceptions.ChunkedEncodingError,
+            ):
+                attempts += 1
+                if attempts >= 3:
                     raise
+                width = max(256 << 10, width // 2)
+        return bytes(data), f"bytes {start}-{end}/{length}"
 
     def readable(self):
         return True
@@ -104,7 +132,7 @@ class InputColumns(io.RawIOBase):
             if hi > lo:
                 result[lo - start : hi - start] = b[lo - s : hi - s]
         ranges = []
-        step = 8 << 20
+        step = 2 << 20
         for left, right in self.parts:
             lo, hi = max(left, start), min(right, end)
             ranges.extend((s, min(s + step, hi)) for s in range(lo, hi, step))
@@ -115,7 +143,7 @@ class InputColumns(io.RawIOBase):
             result[lo - start : hi - start] = data
 
         if ranges:
-            with ThreadPoolExecutor(3) as pool:
+            with ThreadPoolExecutor(2) as pool:
                 list(pool.map(fill, ranges))
             self.transferred += sum(hi - lo for lo, hi in ranges)
         return bytes(result)
@@ -142,13 +170,48 @@ def run(shard, out):
         or any(r["split"] != "val" for r in rows)
     ):
         raise ValueError("Unexpected source shard")
-    groups = defaultdict(list)
-    for row in rows:
-        if row["sample_id"] not in native:
-            groups[loc["rows"][row["sample_id"]]["parquet"]].append(row)
     folder = out / "inputs"
     folder.mkdir(parents=True, exist_ok=False)
-    done = []
+    copied = {}
+    markers = list(Path("/kaggle/input").rglob("v36_preserved.json"))
+    if markers:
+        (marker,) = markers
+        previous = json.loads(marker.read_text())
+        eligible = {r["sample_id"]: r for r in rows if r["sample_id"] not in native}
+        if previous["shard"] != shard or not set(previous["files"]) <= eligible.keys():
+            raise ValueError("Unexpected prior stage registration")
+        for sid, expected in previous["files"].items():
+            (f,) = marker.parent.rglob(sid + ".flac")
+            payload = f.read_bytes()
+            if hashlib.sha256(payload).hexdigest() != expected:
+                raise ValueError("Prior input changed: " + sid)
+            with sf.SoundFile(io.BytesIO(payload)) as wav:
+                if (wav.frames, wav.channels, wav.samplerate) != (1323000, 2, 44100):
+                    raise ValueError("Invalid preserved extent")
+                audio = wav.read(dtype="float32", always_2d=True)
+                if (
+                    len(audio) != 1323000
+                    or not np.isfinite(audio).all()
+                    or not np.any(audio)
+                ):
+                    raise ValueError("Invalid preserved samples")
+            (folder / (sid + ".flac")).write_bytes(payload)
+            addr = loc["rows"][sid]
+            copied[sid] = {
+                "sample_id": sid,
+                "source_id": eligible[sid]["source_id"],
+                "sha256": expected,
+                "frames": 1323000,
+                "source_parquet": addr["parquet"],
+                "shared_with_test": bool(addr["other_test_rows"]),
+                "preserved_from": previous["previous_kernel"],
+            }
+    groups = defaultdict(list)
+    for row in rows:
+        sid = row["sample_id"]
+        if sid not in native and sid not in copied:
+            groups[loc["rows"][sid]["parquet"]].append(row)
+    done = list(copied.values())
     for idx, (part, batch) in enumerate(sorted(groups.items())):
         data, ids, digest = sidecar(int(Path(part).stem))
         wanted = {r["sample_id"]: r for r in batch}

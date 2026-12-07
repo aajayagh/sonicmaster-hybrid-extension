@@ -148,6 +148,21 @@ def get_listing(panel):
     return listing, arms, radar
 
 
+def link_scoring_weights():
+    (manifest,) = Path("/kaggle/input").rglob("v36_scorers.json")
+    weights = ROOT / "tmp/rescore_failure_segments"
+    weights.mkdir(parents=True, exist_ok=True)
+    hashes = {}
+    for name, (_, expected, _) in LOCK.items():
+        src = manifest.parent / name
+        actual = inf.sha(src)
+        if actual != expected:
+            raise ValueError("Scorer hash mismatch: " + name)
+        (weights / name).symlink_to(src)
+        hashes[name] = actual
+    return hashes
+
+
 def run(panel, part, out):
     from scripts.extension import a1_followup_score as original
 
@@ -185,17 +200,7 @@ def run(panel, part, out):
 
         if not torch.cuda.is_available():
             raise RuntimeError("Perceptual score requires GPU")
-        (manifest,) = Path("/kaggle/input").rglob("v36_scorers.json")
-        weights = ROOT / "tmp/rescore_failure_segments"
-        weights.mkdir(parents=True, exist_ok=True)
-        run["weight_sha256"] = {}
-        for name, (_, expected, _) in LOCK.items():
-            src = manifest.parent / name
-            actual = inf.sha(src)
-            if actual != expected:
-                raise ValueError("Scorer hash mismatch: " + name)
-            (weights / name).symlink_to(src)
-            run["weight_sha256"][name] = actual
+        run["weight_sha256"] = link_scoring_weights()
         original.score_pq(listing, out)
         torch.cuda.empty_cache()
         model = load_clap(torch, "cuda")

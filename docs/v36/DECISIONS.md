@@ -18,3 +18,9 @@
 - Sau khi soát đủ cache cũ, 1.822/3.500 đầu vào có FLAC riêng đã kiểm SHA. 1.678 đầu vào lấy từ Parquet gốc, trong đó 611 nằm ở khối có test ngoài Dev. Các stage chỉ xuất ID val trên manifest. Bản val sinh mới toàn bộ A0, không dùng output A0 cũ của IAD.
 - Đã kiểm cú pháp Python và so AST decoder γ=1. Hai phương thức trùng kể cả decorator tắt autocast sau khi bỏ đúng dòng gán gamma_bins = torch.ones_like(gamma_bins).
 - Tái dùng trạng thái kết thúc đã xác minh khi API trả cùng phiên bản hoặc cùng mốc last_run_time cũ. Trước mỗi submit vẫn đọc quota, danh sách kernel hiện tại và trạng thái các phiên mới, gần đây hay còn hoạt động. CANCEL_ACKNOWLEDGED là cuối phiên.
+
+- Val input R1 cho s1 và s3 dừng khi máy chủ ngắt dải 8 MiB. Hai kernel đã xuất lần lượt 7 và 14 FLAC hợp lệ. R2 bảo toàn các tệp này, đọc mỗi dải tối đa 2 MiB và nối lại từ byte đã nhận. Các shard 0, 2, 4 đã đủ 700 clip và 100 nguồn mỗi shard.
+- Mã evaluator chính thức có SHA-256 c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456 với LF. Chuyển chính nội dung này sang CRLF cho SHA 41f028cacd05e7870268ac70ffb8ca47fd335a3177f393f764d47f2bdd607613 như protocol của nhóm.
+
+- A0-load R1 kiểm riêng việc nạp teacher trên Kaggle CPU trong khi parity GPU xếp hàng. Biên nhận ghi số lần forward là 0. Giữ nguyên một job GPU cho 10 ID.
+- Tìm trên Drive đã kết nối theo thư mục và tên ba bản phối, cùng danh sách release của repo nhóm, đều chưa tìm được bộ MedleyDB extended. Sử dụng số cũ do Bảo cung cấp trong bảng tham khảo riêng.

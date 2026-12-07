@@ -335,6 +335,18 @@ def analyze(panel, out):
                 for k, v in arrays[alt].items()
                 if k in arrays[base] and np.isfinite(v[0])
             }
+        if panel == "dev":
+            block["guards"] = audit(
+                [r for r, keep in zip(rows, mask) if keep],
+                systems,
+                spectral,
+                {
+                    "input": "A0_gt",
+                    "v3_gt": "A0_gt",
+                    "v3_gamma1_gt": "A0_gt",
+                    "v3_blind": "A0_blind",
+                },
+            )
         result["groups"][group] = block
         print("Summarized", group, block["clips"], flush=True)
     if panel == "dev":

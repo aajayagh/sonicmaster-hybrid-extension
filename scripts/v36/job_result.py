@@ -32,7 +32,7 @@ def inspect(ref, names):
     status = str(api.kernels_status(ref).status).rsplit(".", 1)[-1]
     print(ref, status, flush=True)
     if status not in {"COMPLETE", "ERROR", "CANCELLED"}:
-        return
+        return status
     out = ROOT / ".git/v36-jobs" / ref / "outputs"
     out.mkdir(parents=True, exist_ok=True)
     found = set()
@@ -72,6 +72,8 @@ def inspect(ref, names):
             dest.write_bytes(data)
             found.add(f.file_name)
     print("Retrieved", sorted(found), "missing", sorted(set(names) - found), flush=True)
+
+    return status
 
 
 if __name__ == "__main__":

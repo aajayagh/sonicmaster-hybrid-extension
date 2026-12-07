@@ -8,7 +8,9 @@ DONE — Dữ liệu Dev — WAV input/clean và A0 gốc đã khớp SHA cho 28
 DONE — Kaggle Medley Sample R1 tạo 16 clip đúng tám CASES cho hai bài.
 DONE — Scorer PQ trên 10 WAV A0 lưu trữ khớp cột pq_A0 trong 0,00000477.
 DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng số scorer khớp SHA.
-IN PROGRESS — GPU parity R1 ở hàng đợi. Năm shard CPU đang chuẩn bị đầu vào val.
+DONE — v3 trên CPU: max abs một chunk = 0; sai khác Mel-SSIM toàn clip = −8,86e−8.
+DONE — Phép thử BCa và FAD có lặp nguồn đạt đối chiếu độc lập trên Kaggle CPU.
+IN PROGRESS — GPU parity R1 ở hàng đợi. Các shard val 0, 2, 4 đủ input; 1, 3 đang phục hồi kết nối.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 NOT STARTED — Điểm W4, điểm MedleyDB và xuất A0 val.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
