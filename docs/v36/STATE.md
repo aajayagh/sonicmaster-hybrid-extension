@@ -16,5 +16,5 @@ BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 DONE — W4, 40 nguồn/280 clip. BLIND_PROMPT_ALERT do guard trượt từ 0 lên 2 (dark, vocal). ΔPQ v3_blind − A0_blind bằng −0,09457, CI95 [−0,14375 đến −0,05029].
 DONE — C1 prompt gốc v1, Kaggle đã xác minh SHA FLAC và PCM của đủ 3.500 clip/500 nguồn, 0 tệp im lặng. Tài khoản aajayagh có quyền Reader và đã đọc đúng manifest cùng một FLAC.
 DONE — C1 prompt chung v1, đã kiểm 3.500 FLAC và PCM, 0 tệp im lặng. Cả 3.500 cặp trùng ID, nguồn, shard, SHA input và số frame. Tài khoản aajayagh đã tải đúng manifest và một FLAC.
-Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
-END_REASON=ACTIVE_WORK
+Lịch kiểm 15 phút của chat mang ID `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`. Đã xác minh bản bàn giao trên origin. [Bản bàn giao tại e53517a](https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/e53517ab067a0d7d97ac74220d5f80eb6af58759/docs/v36/HANDOFF_FOR_THAO_ANH.md)
+END_REASON=ALL_DONE_REPORT_WRITTEN
