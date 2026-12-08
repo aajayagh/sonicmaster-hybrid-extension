@@ -1,6 +1,6 @@
 # Tiếp tục V36
 
-Bản prompt gốc đã lên dataset private v1. Lượt đọc lại đang chạy trên CPU với ref `maitvng/sc203-v36-val-verify-gt-r1`. Lệnh ghi biên nhận ở NEXT_ACTIONS. [Bàn giao cho Thảo Anh](HANDOFF_FOR_THAO_ANH.md)
+Bản prompt gốc v1 đã hoàn tất và `aajayagh` đã tải thử manifest cùng một FLAC. Năm lượt GPU prompt chung đã gửi sau khi hoàn tất cổng đọc lại. [Biên nhận dataset gốc](../../artifacts/v36/val/gt_dataset_receipt.json) · [Trạng thái và lệnh tiếp tục](NEXT_ACTIONS.md) · [Bàn giao cho Thảo Anh](HANDOFF_FOR_THAO_ANH.md)
 
 Nhánh làm việc là bao/v5-blindprompt-ext-valgen trong clone sc203-hybrid-v36. Môi trường SDK trên Mac ở .git/v36-runtime. Gọi scripts/v36/job_result.py với slug và tên tệp cần lấy, một lần cho mỗi lần đối soát. Biên nhận nằm dưới .git/v36-jobs và trên Kaggle.
 

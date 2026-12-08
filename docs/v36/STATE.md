@@ -5,7 +5,6 @@ DONE — Đủ bảy ghi chép, khóa 10 ID parity, giao thức W4 và roster IA
 DONE — Audit Kaggle R2, val 500 nguồn/3.500 clip, hai giao rỗng, IAD 275, năm shard 700 clip.
 DONE — Dữ liệu Dev — WAV input/clean và A0 gốc đã khớp SHA cho 280 clip, gồm 10 clip parity.
 DONE — MedleyDB Sample đã chấm đủ 64 hàng, 2 bài/16 clip. ΔPQ so với A0 là −0,0751 cho v3 và −0,0685 cho γ=1. Cả hai ước lượng điểm dưới −0,05.
-DONE — Scorer PQ trên 10 WAV A0 lưu trữ khớp cột pq_A0 trong 0,00000477.
 DONE — Bốn dataset input Dev/parity đã xác minh private. Cả ba trọng số scorer khớp SHA.
 DONE — v3 trên CPU: max abs một chunk = 0; sai khác Mel-SSIM toàn clip = −8,86e−8.
 DONE — Phép thử BCa và FAD có lặp nguồn đạt đối chiếu độc lập trên Kaggle CPU.
@@ -15,6 +14,7 @@ DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 DONE — W4, 40 nguồn/280 clip. BLIND_PROMPT_ALERT do guard trượt từ 0 lên 2 (dark, vocal). ΔPQ v3_blind − A0_blind bằng −0,09457, CI95 [−0,14375 đến −0,05029].
-IN PROGRESS — C1 đã thu và kiểm SHA đủ 3.500 FLAC A0 prompt gốc trên 500 nguồn. Dataset private maitvng/sc203-v36-val-a0-gt v1 đã ready. CPU val-verify-gt-r1 đang kiểm tra nội dung.
+DONE — C1 prompt gốc v1, Kaggle đã xác minh SHA FLAC và PCM của đủ 3.500 clip/500 nguồn, 0 tệp im lặng. Tài khoản aajayagh có quyền Reader và đã đọc đúng manifest cùng một FLAC.
+IN PROGRESS — C1 prompt chung, đã gửi năm shard GPU theo biên nhận blind_generation_jobs.json. Thu đủ các shard rồi tạo dataset private riêng, đọc lại và cấp quyền Reader cho Thảo Anh.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

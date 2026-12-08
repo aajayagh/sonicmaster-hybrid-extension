@@ -57,3 +57,5 @@
 - Lưu nguyên byte ba đầu ra JSON của scorer phổ W4 R1 để truy ngược lỗi guard và radar cho từng clip. Lượt gộp ghi SHA-256 của bảng phổ, radar, PQ và kho embedding CLAP. Khi ghi báo cáo, đối chiếu các SHA này với output của đúng hai scorer và với bản đã lưu cho ref tương ứng.
 
 - Kaggle summary R1 của W4 dùng B=2.000, seed 20261119, ghép theo 40 nguồn. Đã xác minh 1.400 điểm PQ, sáu ma trận CLAP 280 × 512 hữu hạn, ba trọng số scorer, bốn SHA file đầu vào và từng hàng CSV. Cảnh báo đăng ký kích hoạt ở số guard trượt với A0 cùng prompt. Cả ba cổng PQ, Mel-SSIM và AUROC ở dưới mức kích hoạt. Quyết định γ thuộc Thảo Anh.
+
+- Ngày 08/12, sau khi verifier xác minh đủ SHA FLAC và PCM của 3.500 clip từ dataset gốc v1, Bảo đã cho phép cấp riêng quyền đọc cho Thảo Anh trên các bộ A0 val đã hoàn tất. Account chủ maitvng đã cấp Reader cho aajayagh. Đọc lại bằng account người nhận xác minh được manifest và một FLAC. Ba tài khoản đã lease đều còn GPU rảnh, nên triển khai bản prompt chung tùy chọn trên đúng năm shard cũ. [Quyền đọc bộ gốc](../../artifacts/v36/val/gt_reader_access.json) · [Biên nhận gửi GPU](../../artifacts/v36/val/blind_generation_jobs.json)

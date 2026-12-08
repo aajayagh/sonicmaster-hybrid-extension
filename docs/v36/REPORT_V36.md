@@ -2,20 +2,22 @@ BLIND_PROMPT_ALERT
 
 # Báo cáo V36
 
-## C1 — Manifest val
+## C1 — A0 cho official val
 
-Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và test đều rỗng. Kernel CPU private R2 tải metadata theo khoảng, đối chiếu SHA-256 của toàn bộ JSONL với Git LFS và xuất CSV từ đúng split. [Audit](../../artifacts/v36/val/clean_splits_audit.json) · [Manifest](../../artifacts/v36/val/val_manifest.csv)
+**Thảo Anh đã có quyền đọc bản prompt gốc v1. Kaggle đã mở và giải mã đủ 3.500 FLAC thuộc 500 nguồn từ chính dataset private.** SHA-256 của từng FLAC và từng mảng PCM16 đều khớp manifest của bộ sinh. Mỗi tệp có 1.320.960 frame stereo ở 44,1 kHz. Đỉnh PCM nhỏ nhất là 2.405. Tài khoản `aajayagh` đã tải lại manifest và FLAC `1004606_deg1` với SHA đúng. [Dataset private v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [Biên nhận đọc lại](../../artifacts/v36/val/gt_dataset_receipt.json) · [Biên nhận quyền đọc](../../artifacts/v36/val/gt_reader_access.json)
 
-| Đại lượng đo mới | Nguồn | Clip | CI95 | So với ngưỡng −0,05 PQ |
+| Phép kiểm | Nguồn | Clip | Phạm vi | Ngưỡng ΔPQ ≥ −0,05 |
 |---|---:|---:|---|---|
-| Val chính thức | 500 | 3.500 | Đếm toàn bộ | Chưa có PQ |
-| Giao val ∩ train | 0 | — | Đếm toàn bộ | — |
-| Giao val ∩ test | 0 | — | Đếm toàn bộ | — |
-| IAD cũ có mặt trong val | 275 | — | Đếm toàn bộ | — |
-| Mỗi shard trong 5 shard | 100 | 700 | Đếm toàn bộ | — |
-| A0 prompt gốc đã thu và khớp SHA | 500 | 3.500 | Đếm tệp | — |
+| Official val | 500 | 3.500 | Toàn bộ split | C1 sinh dữ liệu |
+| Giao nguồn giữa val và train / test | 0 / 0 | — | Toàn bộ nguồn | — |
+| Phần val mà IAD đã dùng | 275 | 1.562 | Biến thể focus_union | — |
+| Mỗi shard trong năm shard | 100 | 700 | Bảy biến thể mỗi nguồn | — |
+| FLAC prompt gốc đã đối chiếu trên dataset v1 | 500 | 3.500 | SHA của FLAC, PCM, số frame và đỉnh PCM | — |
+| Tệp im lặng / tệp có mẫu không hữu hạn | — | 0 / 0 | Toàn bộ 3.500 FLAC | — |
 
-SHA-256 của manifest input là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. **Đã thu và đối chiếu SHA-256 của cả 3.500 FLAC A0 prompt gốc.** Năm shard bao phủ 500 nguồn riêng biệt, mỗi nguồn bảy clip. Mọi output có 1.320.960 frame stereo ở 44,1 kHz và đỉnh PCM dương theo biên nhận GPU. Dataset riêng tư v1 đã sẵn sàng trên Kaggle. Danh mục có đúng 3.500 đường dẫn FLAC. Lượt kiểm đang đọc từng FLAC từ bản v1 để đối chiếu SHA của tệp và của PCM sau giải mã. [Dataset private v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [Lượt đọc lại](https://www.kaggle.com/code/maitvng/sc203-v36-val-verify-gt-r1) [Shard 0](../../artifacts/v36/val/gt_download_s0.json) · [Shard 1](../../artifacts/v36/val/gt_download_s1.json) · [Shard 2](../../artifacts/v36/val/gt_download_s2.json) · [Shard 3](../../artifacts/v36/val/gt_download_s3.json) · [Shard 4](../../artifacts/v36/val/gt_download_s4.json)
+SHA-256 của manifest input là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. SHA-256 của `a0_manifest.csv` trong dataset gốc là `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff`. Bản trong nhánh Git giữ nguyên byte từ Kaggle. [Manifest input](../../artifacts/v36/val/val_manifest.csv) · [Manifest FLAC prompt gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Audit trùng nguồn](../../artifacts/v36/val/clean_splits_audit.json)
+
+Sau khi xác minh bộ gốc, cả ba tài khoản đã lease đều còn GPU rảnh. Năm lượt sinh bản tùy chọn dùng cùng 3.500 input, cùng cấu hình A0 và prompt `Restore and master this music track`. [Năm lượt GPU prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
 
 **Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
 

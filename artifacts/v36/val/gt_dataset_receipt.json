@@ -1,0 +1,21 @@
+{
+  "kind": "gt",
+  "ref": "maitvng/sc203-v36-val-a0-gt",
+  "dataset_version": 1,
+  "n_files": 3500,
+  "n_sources": 500,
+  "manifest_sha256": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "frame_counts": {
+    "1320960": 3500
+  },
+  "min_peak_pcm": 2405,
+  "nonfinite_files": 0,
+  "silent_files": 0,
+  "complete": true,
+  "pcm_format": "FLAC signed PCM_16, stereo 44100 Hz; all decoded hashes verified",
+  "private": true,
+  "verification_kernel": "maitvng/sc203-v36-val-verify-gt-r1",
+  "readback_sha256": "5577fe1ad1d898b17c3097e4cf189322a79f57edea666f6e1c3c3c6aaaea6d12"
+}

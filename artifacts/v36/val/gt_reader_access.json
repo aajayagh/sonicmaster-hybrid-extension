@@ -1,0 +1,16 @@
+{
+  "ref": "maitvng/sc203-v36-val-a0-gt",
+  "dataset_id": 14146139,
+  "dataset_version": 1,
+  "private": true,
+  "recipient": "aajayagh",
+  "role": "READER",
+  "manifest_sha256_read_as_recipient": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+  "n_rows": 3500,
+  "verified_file": {
+    "sample_id": "1004606_deg1",
+    "path": "a0_gt_s0/1004606_deg1.flac",
+    "sha256": "724eff6af679655a5eb411db0139e95673f727f808ac791772bf2cc63653a2b7"
+  },
+  "verified_at_utc": "2026-12-08T01:00:40.105657+00:00"
+}
