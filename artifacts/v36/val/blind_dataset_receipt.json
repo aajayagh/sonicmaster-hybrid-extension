@@ -1,0 +1,21 @@
+{
+  "kind": "blind",
+  "ref": "maitvng/sc203-v36-val-a0-blind",
+  "dataset_version": 1,
+  "n_files": 3500,
+  "n_sources": 500,
+  "manifest_sha256": "cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c",
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "frame_counts": {
+    "1320960": 3500
+  },
+  "min_peak_pcm": 1409,
+  "nonfinite_files": 0,
+  "silent_files": 0,
+  "complete": true,
+  "pcm_format": "FLAC signed PCM_16, stereo 44100 Hz; all decoded hashes verified",
+  "private": true,
+  "verification_kernel": "maitvng/sc203-v36-val-verify-blind-r1",
+  "readback_sha256": "12e469be297c2aa3b12f1b3b557bd093b3c835fd3a67f2b419f2e4169d59cee2"
+}

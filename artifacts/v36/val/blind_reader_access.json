@@ -1,0 +1,16 @@
+{
+  "ref": "maitvng/sc203-v36-val-a0-blind",
+  "dataset_id": 14149245,
+  "dataset_version": 1,
+  "private": true,
+  "recipient": "aajayagh",
+  "role": "READER",
+  "manifest_sha256_read_as_recipient": "cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c",
+  "n_rows": 3500,
+  "verified_file": {
+    "sample_id": "1004606_deg1",
+    "path": "a0_blind_s0/1004606_deg1.flac",
+    "sha256": "53d17c8f9f604661c4d40826f99f6d1dfcd285dff1bb9bba4875a5e83f7beadc"
+  },
+  "verified_at_utc": "2026-12-08T03:29:33.572308+00:00"
+}

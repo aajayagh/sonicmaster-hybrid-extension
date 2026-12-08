@@ -1,0 +1,16 @@
+{
+  "matched_clips": 3500,
+  "fields": [
+    "sample_id",
+    "source_id",
+    "shard",
+    "input_sha256",
+    "frames"
+  ],
+  "original_ref": "maitvng/sc203-v36-val-a0-gt",
+  "original_version": 1,
+  "original_manifest_sha256": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+  "blind_ref": "maitvng/sc203-v36-val-a0-blind",
+  "blind_version": 1,
+  "blind_manifest_sha256": "cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c"
+}

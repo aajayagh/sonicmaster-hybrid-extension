@@ -4,24 +4,26 @@ BLIND_PROMPT_ALERT
 
 ## C1 — A0 cho official val
 
-**Thảo Anh đã có quyền đọc bản prompt gốc v1. Kaggle đã mở và giải mã đủ 3.500 FLAC thuộc 500 nguồn từ chính dataset private.** SHA-256 của từng FLAC và từng mảng PCM16 đều khớp manifest của bộ sinh. Mỗi tệp có 1.320.960 frame stereo ở 44,1 kHz. Đỉnh PCM nhỏ nhất là 2.405. Tài khoản `aajayagh` đã tải lại manifest và FLAC `1004606_deg1` với SHA đúng. [Dataset private v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [Biên nhận đọc lại](../../artifacts/v36/val/gt_dataset_receipt.json) · [Biên nhận quyền đọc](../../artifacts/v36/val/gt_reader_access.json)
+**Thảo Anh có thể đọc cả hai dataset A0 private v1 bằng tài khoản `aajayagh`.** Mỗi bản chứa cùng 3.500 clip từ 500 nguồn. Kaggle đã mở toàn bộ FLAC từ mỗi dataset, kiểm SHA-256 của tệp và của PCM sau giải mã, số frame và đỉnh PCM. Từ tài khoản người nhận đã tải đúng manifest và FLAC `1004606_deg1` ở cả hai bản. [Quyền đọc bản gốc](../../artifacts/v36/val/gt_reader_access.json) · [Quyền đọc bản prompt chung](../../artifacts/v36/val/blind_reader_access.json)
 
-| Phép kiểm | Nguồn | Clip | Phạm vi | Ngưỡng ΔPQ ≥ −0,05 |
+| Phép kiểm | Prompt gốc v1 | Prompt chung v1 | Phạm vi / CI95 | So với ngưỡng −0,05 PQ |
 |---|---:|---:|---|---|
-| Official val | 500 | 3.500 | Toàn bộ split | C1 sinh dữ liệu |
-| Giao nguồn giữa val và train / test | 0 / 0 | — | Toàn bộ nguồn | — |
-| Phần val mà IAD đã dùng | 275 | 1.562 | Biến thể focus_union | — |
-| Mỗi shard trong năm shard | 100 | 700 | Bảy biến thể mỗi nguồn | — |
-| FLAC prompt gốc đã đối chiếu trên dataset v1 | 500 | 3.500 | SHA của FLAC, PCM, số frame và đỉnh PCM | — |
-| Tệp im lặng / tệp có mẫu không hữu hạn | — | 0 / 0 | Toàn bộ 3.500 FLAC | — |
+| Nguồn / clip | 500 / 3.500 | 500 / 3.500 | Toàn bộ val | C1 sinh dữ liệu |
+| FLAC khớp SHA tệp và PCM | 3.500 | 3.500 | Đếm toàn bộ | — |
+| Frame mỗi clip, stereo 44,1 kHz | 1.320.960 | 1.320.960 | Mọi tệp | — |
+| Đỉnh PCM16 nhỏ nhất giữa các clip | 2.405 | 1.409 | Mọi tệp | — |
+| Tệp im lặng / có mẫu không hữu hạn | 0 / 0 | 0 / 0 | Mọi tệp | — |
 
-SHA-256 của manifest input là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. SHA-256 của `a0_manifest.csv` trong dataset gốc là `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff`. Bản trong nhánh Git giữ nguyên byte từ Kaggle. [Manifest input](../../artifacts/v36/val/val_manifest.csv) · [Manifest FLAC prompt gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Audit trùng nguồn](../../artifacts/v36/val/clean_splits_audit.json)
+Bản prompt gốc dùng câu trong từng hàng val. Bản prompt chung dùng `Restore and master this music track` cho mọi clip. Mỗi bản có năm shard, mỗi shard 100 nguồn và 700 clip. Hai manifest ghép đủ 3.500 cặp theo `sample_id`, khớp cả `source_id`, shard, SHA-256 input và số frame. [Đối chiếu hai manifest](../../artifacts/v36/val/prompt_input_pairing.json) · [Năm lượt GPU prompt gốc](../../artifacts/v36/val/gt_generation_jobs.json) · [Năm lượt GPU prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
 
-Bản prompt chung `Restore and master this music track` đã thu đủ 3.500 FLAC của 500 nguồn. Từng tệp khớp SHA ở đầu ra GPU. Cả 3.500 cặp khớp với bộ gốc về ID, nguồn, shard, SHA input và số frame. Dataset private v1 (ID 14149245) đã ready. Kaggle liệt kê đúng 3.500 đường dẫn với tổng 9.693.623.949 byte FLAC. Manifest v1 khớp byte gói upload, SHA-256 `cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c`. Lượt CPU `maitvng/sc203-v36-val-verify-blind-r1` đang đọc lại nội dung. [Dataset v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-blind/versions/1) · [Năm lượt GPU](../../artifacts/v36/val/blind_generation_jobs.json) · [Shard 0](../../artifacts/v36/val/blind_download_s0.json) · [Shard 1](../../artifacts/v36/val/blind_download_s1.json) · [Shard 2](../../artifacts/v36/val/blind_download_s2.json) · [Shard 3](../../artifacts/v36/val/blind_download_s3.json) · [Shard 4](../../artifacts/v36/val/blind_download_s4.json)
+| Dataset private | ID Kaggle | SHA-256 của manifest trong v1 | Bằng chứng |
+|---|---:|---|---|
+| [Prompt gốc v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) | 14146139 | `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff` | [CSV](../../artifacts/v36/val/gt_a0_manifest.csv) · [Đọc lại 3.500 FLAC](../../artifacts/v36/val/gt_dataset_receipt.json) |
+| [Prompt chung v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-blind/versions/1) | 14149245 | `cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c` | [CSV](../../artifacts/v36/val/blind_a0_manifest.csv) · [Đọc lại 3.500 FLAC](../../artifacts/v36/val/blind_dataset_receipt.json) |
+
+Manifest input có SHA-256 `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. Val có bảy biến thể mỗi nguồn, giao với train và test theo nguồn đều rỗng. IAD cũ đã dùng 275 nguồn và 1.562 biến thể `focus_union` trong val. [Manifest input](../../artifacts/v36/val/val_manifest.csv) · [Audit theo nguồn](../../artifacts/v36/val/clean_splits_audit.json)
 
 **Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
-
-Cả năm job GPU private đã hoàn tất, mỗi job sinh đúng 700 clip từ cùng biên nhận parity và hai nguồn input đã đăng ký cho shard. [Năm job, phiên bản và SHA mã chạy](../../artifacts/v36/val/gt_generation_jobs.json)
 
 | Shard | Nguồn | FLAC riêng | FLAC từ Parquet | Tổng input |
 |---:|---:|---:|---:|---:|

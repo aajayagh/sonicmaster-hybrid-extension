@@ -1,14 +1,19 @@
 # Bàn giao V36 cho Thảo Anh
 
-**BLIND_PROMPT_ALERT.** Trên Dev 280, khi cả v3 và A0 dùng prompt chung, toàn bộ CI95 của ΔPQ nằm dưới ngưỡng −0,05 của nhóm. Cảnh báo đăng ký kích hoạt vì v3 trượt thêm hai guard, `dark` (14 clip) và `vocal` (12 clip). Ba tiêu chí về mức thay đổi PQ, Mel-SSIM và AUROC khi đổi prompt đều nằm trong giới hạn đăng ký. [Báo cáo W4 và các guard](REPORT_V36.md#w4--blind-prompt-trên-dev-280)
+**BLIND_PROMPT_ALERT.** Trên Dev 280, khi cả v3 và A0 dùng prompt chung, toàn bộ CI95 của ΔPQ nằm dưới ngưỡng −0,05 của nhóm. Trong cùng phép so, Mel-SSIM tăng 0,20285 và FAD-CLAP giảm 0,06030. Cảnh báo kích hoạt vì số guard v3 trượt tăng từ 0 lên 2, ở `dark` (14 clip) và `vocal` (12 clip). [Báo cáo W4 và các guard](REPORT_V36.md#w4--blind-prompt-trên-dev-280)
 
-## Dataset A0 cho official val
+## Hai bộ A0 cho official val
 
-**Thảo Anh có thể dùng bản prompt gốc v1 ngay bằng tài khoản `aajayagh`.** Lượt đọc lại từ dataset đã xác minh đủ 3.500 FLAC của 500 nguồn, gồm SHA tệp, SHA PCM16 và 1.320.960 frame stereo 44,1 kHz mỗi clip. Cả 3.500 clip đều có tín hiệu. SHA-256 manifest là `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff`. [Dataset private v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [Manifest gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Biên nhận đọc lại](../../artifacts/v36/val/gt_dataset_receipt.json)
+Tài khoản `aajayagh` có quyền Reader trên cả hai dataset private. Mỗi bản có 3.500 FLAC cho cùng 500 nguồn. Kaggle đã giải mã từng tệp, đối chiếu SHA-256 của tệp và PCM16, xác nhận mọi clip có tín hiệu và đủ 1.320.960 frame stereo ở 44,1 kHz. [Biên nhận prompt gốc](../../artifacts/v36/val/gt_dataset_receipt.json) · [Biên nhận prompt chung](../../artifacts/v36/val/blind_dataset_receipt.json)
 
-Tài khoản `aajayagh` có quyền Reader và đã tải đúng manifest cùng FLAC ví dụ bên dưới. Bản prompt chung đã thu và kiểm SHA của cả 3.500 FLAC. Dataset private v1 đã ready. Kaggle đang kiểm lại nội dung trước khi cấp quyền đọc. [Kiểm quyền đọc](../../artifacts/v36/val/gt_reader_access.json) · [Các lượt sinh prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
+| Prompt của A0 | SHA-256 của `a0_manifest.csv` | Dataset và manifest |
+|---|---|---|
+| Gốc của từng clip | `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff` | [Kaggle v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [CSV](../../artifacts/v36/val/gt_a0_manifest.csv) |
+| `Restore and master this music track` | `cc2bef5aac4b9cd19e6893510c6d6fd257deb7ca4d0b790949a093b5d37f9b5c` | [Kaggle v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-blind/versions/1) · [CSV](../../artifacts/v36/val/blind_a0_manifest.csv) |
 
-Trong dataset, mở `a0_manifest.csv`, tìm dòng theo `sample_id` rồi ghép cột `path` với thư mục chứa CSV. Ví dụ, ID `1004606_deg1` trỏ tới `a0_gt_s0/1004606_deg1.flac`. Cột `sha256` dùng kiểm byte FLAC, `pcm_sha256` dùng kiểm PCM16 sau giải mã. Val có 275 nguồn từng dùng ở IAD. Giao nguồn với train và test đều rỗng. [Manifest val chính thức](../../artifacts/v36/val/val_manifest.csv) · [Audit theo nguồn](../../artifacts/v36/val/clean_splits_audit.json)
+Tìm `sample_id` trong CSV, rồi mở đường dẫn ở cột `path` tính từ thư mục chứa CSV. Với `1004606_deg1`, Thảo Anh có thể mở `a0_gt_s0/1004606_deg1.flac` trong bản gốc và `a0_blind_s0/1004606_deg1.flac` trong bản prompt chung. Đã thử tải cả hai bằng tài khoản của Thảo Anh. [Kiểm quyền đọc bản gốc](../../artifacts/v36/val/gt_reader_access.json) · [Kiểm quyền đọc bản prompt chung](../../artifacts/v36/val/blind_reader_access.json)
+
+Ghép hai CSV bằng `sample_id`. Cả 3.500 cặp trùng nguồn, shard, SHA input và số frame. Val có 275 nguồn từng dùng ở IAD. Giao nguồn với train và test đều rỗng. [Đối chiếu hai manifest](../../artifacts/v36/val/prompt_input_pairing.json) · [Audit theo nguồn](../../artifacts/v36/val/clean_splits_audit.json)
 
 ## Kết quả để quyết định γ
 
