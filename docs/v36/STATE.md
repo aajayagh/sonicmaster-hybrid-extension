@@ -15,6 +15,6 @@ DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 DONE — W4, 40 nguồn/280 clip. BLIND_PROMPT_ALERT do guard trượt từ 0 lên 2 (dark, vocal). ΔPQ v3_blind − A0_blind bằng −0,09457, CI95 [−0,14375 đến −0,05029].
 DONE — C1 prompt gốc v1, Kaggle đã xác minh SHA FLAC và PCM của đủ 3.500 clip/500 nguồn, 0 tệp im lặng. Tài khoản aajayagh có quyền Reader và đã đọc đúng manifest cùng một FLAC.
-IN PROGRESS — C1 prompt chung, đã gửi năm shard GPU theo biên nhận blind_generation_jobs.json. Thu đủ các shard rồi tạo dataset private riêng, đọc lại và cấp quyền Reader cho Thảo Anh.
+IN PROGRESS — C1 prompt chung, shard 0 và 4 đã thu 1.400 FLAC/200 nguồn, khớp SHA từng tệp và input của bộ gốc. Shard 1–3 đang chạy. Sau khi đủ 3.500 clip, tạo và kiểm dataset riêng rồi cấp Reader cho Thảo Anh.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

@@ -6,7 +6,7 @@
 
 **Thảo Anh có thể dùng bản prompt gốc v1 ngay bằng tài khoản `aajayagh`.** Lượt đọc lại từ dataset đã xác minh đủ 3.500 FLAC của 500 nguồn, gồm SHA tệp, SHA PCM16 và 1.320.960 frame stereo 44,1 kHz mỗi clip. Cả 3.500 clip đều có tín hiệu. SHA-256 manifest là `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff`. [Dataset private v1](https://www.kaggle.com/datasets/maitvng/sc203-v36-val-a0-gt/versions/1) · [Manifest gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Biên nhận đọc lại](../../artifacts/v36/val/gt_dataset_receipt.json)
 
-Tài khoản `aajayagh` có quyền Reader và đã tải đúng manifest cùng FLAC ví dụ bên dưới. Bản prompt chung đang sinh trên năm GPU. [Kiểm quyền đọc](../../artifacts/v36/val/gt_reader_access.json) · [Các lượt sinh prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
+Tài khoản `aajayagh` có quyền Reader và đã tải đúng manifest cùng FLAC ví dụ bên dưới. Bản prompt chung đã thu và kiểm SHA của 1.400/3.500 FLAC. Ba shard còn lại đang sinh. [Kiểm quyền đọc](../../artifacts/v36/val/gt_reader_access.json) · [Các lượt sinh prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
 
 Trong dataset, mở `a0_manifest.csv`, tìm dòng theo `sample_id` rồi ghép cột `path` với thư mục chứa CSV. Ví dụ, ID `1004606_deg1` trỏ tới `a0_gt_s0/1004606_deg1.flac`. Cột `sha256` dùng kiểm byte FLAC, `pcm_sha256` dùng kiểm PCM16 sau giải mã. Val có 275 nguồn từng dùng ở IAD. Giao nguồn với train và test đều rỗng. [Manifest val chính thức](../../artifacts/v36/val/val_manifest.csv) · [Audit theo nguồn](../../artifacts/v36/val/clean_splits_audit.json)
 

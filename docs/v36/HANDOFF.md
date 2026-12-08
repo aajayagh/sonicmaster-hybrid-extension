@@ -1,6 +1,6 @@
 # Tiếp tục V36
 
-Bản prompt gốc v1 đã hoàn tất và `aajayagh` đã tải thử manifest cùng một FLAC. Năm lượt GPU prompt chung đã gửi sau khi hoàn tất cổng đọc lại. [Biên nhận dataset gốc](../../artifacts/v36/val/gt_dataset_receipt.json) · [Trạng thái và lệnh tiếp tục](NEXT_ACTIONS.md) · [Bàn giao cho Thảo Anh](HANDOFF_FOR_THAO_ANH.md)
+Bản prompt gốc v1 đã hoàn tất và `aajayagh` đã tải thử manifest cùng một FLAC. Đã thu đủ 700 FLAC trên mỗi shard 0 và 4 của bản prompt chung. Ba shard còn lại đang chạy. [Biên nhận shard 0](../../artifacts/v36/val/blind_download_s0.json) · [Biên nhận shard 4](../../artifacts/v36/val/blind_download_s4.json). [Biên nhận dataset gốc](../../artifacts/v36/val/gt_dataset_receipt.json) · [Trạng thái và lệnh tiếp tục](NEXT_ACTIONS.md) · [Bàn giao cho Thảo Anh](HANDOFF_FOR_THAO_ANH.md)
 
 Nhánh làm việc là bao/v5-blindprompt-ext-valgen trong clone sc203-hybrid-v36. Môi trường SDK trên Mac ở .git/v36-runtime. Gọi scripts/v36/job_result.py với slug và tên tệp cần lấy, một lần cho mỗi lần đối soát. Biên nhận nằm dưới .git/v36-jobs và trên Kaggle.
 

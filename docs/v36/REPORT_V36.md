@@ -17,7 +17,7 @@ BLIND_PROMPT_ALERT
 
 SHA-256 của manifest input là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. SHA-256 của `a0_manifest.csv` trong dataset gốc là `19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff`. Bản trong nhánh Git giữ nguyên byte từ Kaggle. [Manifest input](../../artifacts/v36/val/val_manifest.csv) · [Manifest FLAC prompt gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Audit trùng nguồn](../../artifacts/v36/val/clean_splits_audit.json)
 
-Sau khi xác minh bộ gốc, cả ba tài khoản đã lease đều còn GPU rảnh. Năm lượt sinh bản tùy chọn dùng cùng 3.500 input, cùng cấu hình A0 và prompt `Restore and master this music track`. [Năm lượt GPU prompt chung](../../artifacts/v36/val/blind_generation_jobs.json)
+Bản prompt chung `Restore and master this music track` đã thu được 1.400/3.500 FLAC, từ 200 nguồn của shard 0 và 4. Từng FLAC khớp SHA ở đầu ra GPU. Cả 1.400 cặp khớp với bản gốc về ID, nguồn, shard, SHA input và số frame. Ba shard còn lại đang sinh. [Năm lượt GPU](../../artifacts/v36/val/blind_generation_jobs.json) · [Biên nhận shard 0](../../artifacts/v36/val/blind_download_s0.json) · [Biên nhận shard 4](../../artifacts/v36/val/blind_download_s4.json)
 
 **Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
 

@@ -11,13 +11,14 @@ import re
 import tarfile
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from operator import itemgetter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import requests
 from job_result import check_private_package, inspect, keep_bytes
-from kaggle_control import ROOT, authenticate, check_workspace
 from kaggle_access import output_pages
+from kaggle_control import ROOT, authenticate, check_workspace
 from val_native_inputs import sha
 
 VAL = ROOT / "artifacts/v36/val"
@@ -325,13 +326,25 @@ def create(owner, kind):
         "sources": 500,
     }
     (upload / "v36_dataset.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    prompt_note = (
+        "Each clip uses its original official prompt."
+        if kind == "gt"
+        else f'Every clip uses the same prompt: "{BLIND}".'
+    )
     (upload / "dataset-metadata.json").write_text(
         json.dumps(
             {
                 "id": ref,
                 "title": "SC203 V36 Val A0 " + kind,
                 "licenses": [{"name": "other"}],
-                "description": "Private SC203 original validation recordings restored with frozen SonicMaster (amaai-lab/SonicMasterDataset, CC BY 2.0). Source revision 04cc0dd51ff748b41373308d9ee152796c840233. See the two manifests for individual prompts and provenance.",
+                "description": (
+                    "Frozen SonicMaster A0 outputs for 3,500 official validation clips "
+                    "from 500 sources in amaai-lab/SonicMasterDataset (CC BY 2.0, "
+                    "revision 04cc0dd51ff748b41373308d9ee152796c840233). "
+                    f"{prompt_note} In a0_manifest.csv, look up sample_id and open its "
+                    "relative path. The manifest records the input, FLAC and decoded "
+                    "PCM hashes. Generation details are in v36_dataset.json."
+                ),
             }
         )
     )
@@ -346,6 +359,50 @@ def create(owner, kind):
     if getattr(response, "error", ""):
         raise RuntimeError("Kaggle rejected final private dataset")
     print("Submitted private dataset", ref, metadata["manifest_sha256"], flush=True)
+
+
+def record_input_pairing(blind_manifest, blind):
+    """Match the two published datasets by clip, independent of CSV row order."""
+    original_manifest = VAL / "gt_a0_manifest.csv"
+    original = json.loads((VAL / "gt_dataset_receipt.json").read_bytes())
+    if (
+        not original["complete"]
+        or not original["private"]
+        or original["kind"] != "gt"
+        or original["manifest_sha256"] != sha(original_manifest)
+        or original["val_manifest_sha256"] != blind["val_manifest_sha256"]
+        or original["parity_receipt_sha256"] != blind["parity_receipt_sha256"]
+    ):
+        raise ValueError("The original-prompt reference differs from its readback")
+
+    fields = ("sample_id", "source_id", "shard", "input_sha256", "frames")
+    key = itemgetter(*fields)
+    with (
+        original_manifest.open(newline="") as gt_file,
+        blind_manifest.open(newline="") as blind_file,
+    ):
+        expected = Counter(map(key, csv.DictReader(gt_file)))
+        actual = Counter(map(key, csv.DictReader(blind_file)))
+    if (
+        expected != actual
+        or len(expected) != original["n_files"]
+        or actual.total() != blind["n_files"]
+    ):
+        raise ValueError("The published prompt manifests have different input rows")
+
+    proof = {
+        "matched_clips": actual.total(),
+        "fields": fields,
+        "original_ref": original["ref"],
+        "original_version": original["dataset_version"],
+        "original_manifest_sha256": original["manifest_sha256"],
+        "blind_ref": blind["ref"],
+        "blind_version": blind["dataset_version"],
+        "blind_manifest_sha256": blind["manifest_sha256"],
+    }
+    keep_bytes(
+        VAL / "prompt_input_pairing.json", (json.dumps(proof, indent=2) + "\n").encode()
+    )
 
 
 def record(ref, kind):
@@ -398,6 +455,8 @@ def record(ref, kind):
                 "Published manifest differs from the verified FLAC inventory"
             )
         check_workspace()
+        if kind == "blind":
+            record_input_pairing(manifest, doc)
         receipt = temp / "receipt.json"
         receipt.write_text(
             json.dumps(
