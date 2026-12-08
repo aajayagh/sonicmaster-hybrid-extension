@@ -15,6 +15,6 @@ DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
 DONE — W4, 40 nguồn/280 clip. BLIND_PROMPT_ALERT do guard trượt từ 0 lên 2 (dark, vocal). ΔPQ v3_blind − A0_blind bằng −0,09457, CI95 [−0,14375 đến −0,05029].
-IN PROGRESS — C1 đã thu và kiểm SHA đủ 3.500 FLAC A0 prompt gốc trên 500 nguồn. Đang tạo dataset private để đọc lại trên Kaggle.
+IN PROGRESS — C1 đã thu và kiểm SHA đủ 3.500 FLAC A0 prompt gốc trên 500 nguồn. Dataset private maitvng/sc203-v36-val-a0-gt v1 đã ready. CPU val-verify-gt-r1 đang kiểm tra nội dung.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

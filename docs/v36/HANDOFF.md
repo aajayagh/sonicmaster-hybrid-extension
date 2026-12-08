@@ -1,5 +1,7 @@
 # Tiếp tục V36
 
+Bản prompt gốc đã lên dataset private v1. Lượt đọc lại đang chạy trên CPU với ref `maitvng/sc203-v36-val-verify-gt-r1`. Lệnh ghi biên nhận ở NEXT_ACTIONS. [Bàn giao cho Thảo Anh](HANDOFF_FOR_THAO_ANH.md)
+
 Nhánh làm việc là bao/v5-blindprompt-ext-valgen trong clone sc203-hybrid-v36. Môi trường SDK trên Mac ở .git/v36-runtime. Gọi scripts/v36/job_result.py với slug và tên tệp cần lấy, một lần cho mỗi lần đối soát. Biên nhận nằm dưới .git/v36-jobs và trên Kaggle.
 
 Danh sách 280 ID khóa bằng hash manifest gốc. Các tệp WAV gốc riêng của những ID ấy đã được xác thực trong .git/v36-transfer. CPU val-audit-r2 và medley-stage-r1 đã hoàn tất. Trước khi dùng GPU, xem STATE, NEXT_ACTIONS, DECISIONS và LEASE, kiểm STOP và dung lượng đĩa.
