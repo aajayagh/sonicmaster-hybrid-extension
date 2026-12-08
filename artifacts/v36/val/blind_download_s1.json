@@ -1,0 +1,16 @@
+{
+  "stage": "kernel_output_download",
+  "kind": "blind",
+  "shard": 1,
+  "kernel": "maitvng/sc203-v36-val-a0-blind-s1-r1",
+  "n_files_verified_by_sha256": 700,
+  "n_sources": 100,
+  "frame_counts": {
+    "1320960": 700
+  },
+  "min_peak_pcm_at_generation": 8378,
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "generation_receipt_sha256": "b087cd86faeb28910b61c31943fad617697752223cfcd2af2d79ab6782d45144",
+  "local_download_receipt_sha256": "8ded1462bd24f9f1935bc04c0a0e902e6079b36b5aa5a8d68a73949521892487"
+}
