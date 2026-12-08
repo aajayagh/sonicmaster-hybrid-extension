@@ -1,3 +1,5 @@
+BLIND_PROMPT_ALERT
+
 # Báo cáo V36
 
 ## C1 — Manifest val
@@ -11,9 +13,9 @@ Val có đủ 500 nguồn và 3.500 clip, giao theo source_id với train và te
 | Giao val ∩ test | 0 | — | Đếm toàn bộ | — |
 | IAD cũ có mặt trong val | 275 | — | Đếm toàn bộ | — |
 | Mỗi shard trong 5 shard | 100 | 700 | Đếm toàn bộ | — |
-| A0 prompt gốc đã thu và khớp SHA (shard 0, 1, 3) | 300 | 2.100 | Đếm tệp | — |
+| A0 prompt gốc đã thu và khớp SHA | 500 | 3.500 | Đếm tệp | — |
 
-SHA-256 của CSV là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. **Đã nhận và đối chiếu SHA-256 của 2.100/3.500 FLAC A0 prompt gốc.** Ba shard 0, 1 và 3 có đúng 300 nguồn, mỗi nguồn bảy clip. Từng tệp khớp output của worker. Các biên nhận ghi đủ 1.320.960 frame/clip và đỉnh PCM dương cho cả 2.100 clip. Bước đọc lại dataset riêng tư sẽ thực hiện khi đủ năm shard. [Shard 0](../../artifacts/v36/val/gt_download_s0.json) · [Shard 1](../../artifacts/v36/val/gt_download_s1.json) · [Shard 3](../../artifacts/v36/val/gt_download_s3.json)
+SHA-256 của manifest input là `ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b`. **Đã thu và đối chiếu SHA-256 của cả 3.500 FLAC A0 prompt gốc.** Năm shard bao phủ 500 nguồn riêng biệt, mỗi nguồn bảy clip. Mọi output có 1.320.960 frame stereo ở 44,1 kHz và đỉnh PCM dương theo biên nhận GPU. Dataset riêng tư đang được đóng gói để kiểm lại từng tệp sau khi tải lên. [Shard 0](../../artifacts/v36/val/gt_download_s0.json) · [Shard 1](../../artifacts/v36/val/gt_download_s1.json) · [Shard 2](../../artifacts/v36/val/gt_download_s2.json) · [Shard 3](../../artifacts/v36/val/gt_download_s3.json) · [Shard 4](../../artifacts/v36/val/gt_download_s4.json)
 
 **Đã đối soát trên Kaggle đủ 3.500 input private của 500 nguồn.** Danh mục thực tế của năm dataset FLAC riêng và năm kernel Parquet khớp toàn bộ ID đã đăng ký. Trong 1.678 input Parquet, 611 ID val có khối nén chung với test và được lọc theo ID val trước khi giải mã waveform. Runner GPU đã đạt parity trên đủ 10 clip Dev trước bước sinh A0 val. [Receipt gộp cùng ref và phiên bản từng shard](../../artifacts/v36/val/input_readiness.json)
 
@@ -148,9 +150,111 @@ Mel-SSIM ngay ở input là 1,0000 cho volume và 1,0000 cho stereo. Scorer cộ
 <!-- V36 blind_prompt BEGIN -->
 ## W4 — Blind-Prompt trên Dev 280
 
-Đã xác minh đủ 840 FLAC suy luận trên 40 nguồn và 280 clip Dev. Mỗi clip có ba đầu ra mới gồm `A0_blind`, `v3_gt` và `v3_blind`. Tất cả dùng cùng cấu hình CPU đã đạt parity. Prompt chung là `Restore and master this music track`. [Danh sách shard và SHA](../../artifacts/v36/blind_prompt/inference.json)
+Trên 40 nguồn và 280 clip, v3 với prompt chung trượt 2 guard. Với prompt gốc, v3 trượt 0 guard. Các guard trượt với prompt chung gồm `dark`, `vocal`.
 
-Scorer phổ đã chấm mới đủ 1.400 hàng trên năm arm. Cả 280 clip có Mel-SSIM và Mel-KL cho từng arm, 106 clip có reverb có thêm MSD. Tệp điểm chứa đủ 15 loại guard đã đăng ký. Cả 560 cặp giá trị radar `u_loc` và `u_eff` của hai arm v3 khớp biên nhận suy luận theo ID. [Phổ và lỗi từng guard](../../artifacts/v36/blind_prompt/spectral_r1/spectral.json) · [Radar theo clip](../../artifacts/v36/blind_prompt/spectral_r1/radar.json) · [Nguồn và khoảng frame](../../artifacts/v36/blind_prompt/spectral_r1/score_provenance.json)
+Khi đổi từ prompt gốc sang prompt chung, PQ của v3 thay đổi −0,0094 [−0,0254 đến +0,0065]. Khi cả hai cùng dùng prompt chung, v3 trừ A0 có ΔPQ −0,0946 [−0,1437 đến −0,0503]. Toàn bộ CI95 nằm dưới ngưỡng −0,05 PQ. Cùng phép so này cho ΔMel-SSIM +0,2029 [+0,1849 đến +0,2231] và ΔFAD-CLAP −0,0603 [−0,0751 đến −0,0377].
 
-Scorer PQ/CLAP đang chấm cùng năm arm. Lượt gộp trên Kaggle sẽ dùng cả hai bộ điểm để tính các hiệu ghép theo nguồn và xét bốn điều kiện cảnh báo. [Giao thức W4](../../artifacts/v36/blind_prompt/protocol.json)
+### Bốn điều kiện cảnh báo trên All
+
+| Chỉ số | Prompt chung so với prompt gốc của v3 | Điều kiện đã đăng ký | Kích hoạt |
+|---|---|---|---|
+| ΔPQ | −0,0094 [−0,0254 đến +0,0065] | ≤ −0,05 và cận trên CI95 < 0 | Không |
+| ΔMel-SSIM | −0,0026 [−0,0064 đến −0,0002] | ≤ −0,02 và cận trên CI95 < 0 | Không |
+| Số guard trượt | 0 → 2 | Tăng khi dùng prompt chung | Có |
+| ΔAUROC reverb | −0,0100 [−0,0269 đến +0,0024] | < −0,05 | Không |
+
+Các khoảng trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000, seed 20261119. Cột ngưỡng so ước lượng điểm ΔPQ với −0,05. Tất cả arm được chấm mới trong cùng lượt của từng scorer. Checkpoint Audiobox thực chấm có SHA-256 `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32`.
+
+### Điểm đo mới trên All
+
+| Arm | Nguồn / clip | Mel-SSIM | Mel-KL×1000 | FAD-CLAP | PQ | Reverb MSD | ΔPQ so với A0 cùng prompt | Ngưỡng −0,05 |
+|---|---|---|---|---|---|---|---|---|
+| input | 40 / 280 | 0,7852 [0,7654 đến 0,8061] | 5,1335 [4,4299 đến 5,8878] | 0,2043 [0,1944 đến 0,1986] | 7,0311 [6,7806 đến 7,2414] | 0,5309 [0,4925 đến 0,5694] | — | — |
+| A0_gt | 40 / 280 | 0,6064 [0,5904 đến 0,6229] | 1,1064 [0,9303 đến 1,5587] | 0,1674 [0,1585 đến 0,1593] | 7,6452 [7,4749 đến 7,7836] | 0,3853 [0,3554 đến 0,4133] | — | — |
+| v3_gt | 40 / 280 | 0,8089 [0,7917 đến 0,8245] | 0,9932 [0,8204 đến 1,3974] | 0,1036 [0,1014 đến 0,1017] | 7,5737 [7,3786 đến 7,7256] | 0,3791 [0,3489 đến 0,4081] | −0,0716 [−0,1185 đến −0,0310] | Dưới ngưỡng |
+| A0_blind | 40 / 280 | 0,6034 [0,5881 đến 0,6191] | 1,4048 [1,1725 đến 2,0299] | 0,1692 [0,1599 đến 0,1613] | 7,6589 [7,4886 đến 7,7937] | 0,3984 [0,3659 đến 0,4268] | — | — |
+| v3_blind | 40 / 280 | 0,8063 [0,7899 đến 0,8217] | 1,3630 [1,1225 đến 1,9904] | 0,1089 [0,1059 đến 0,1061] | 7,5643 [7,3655 đến 7,7184] | 0,3933 [0,3600 đến 0,4233] | −0,0946 [−0,1437 đến −0,0503] | Dưới ngưỡng |
+
+Trên All, ước lượng điểm FAD-CLAP tuyệt đối nằm ngoài khoảng BCa của chính nó ở 5/5 arm. Các khoảng cho ΔFAD-CLAP trong những bảng dưới lấy hiệu giữa hai arm ở từng lần rút lại nguồn.
+
+### v3_blind trừ v3_gt
+
+| Nhóm | Nguồn / clip | ΔPQ | ΔMel-SSIM | ΔMel-KL×1000 | ΔFAD-CLAP | ΔReverb MSD | Ngưỡng −0,05 PQ |
+|---|---|---|---|---|---|---|---|
+| All | 40 / 280 | −0,0094 [−0,0254 đến +0,0065] | −0,0026 [−0,0064 đến −0,0002] | +0,3698 [+0,2800 đến +0,5731] | +0,0053 [+0,0008 đến +0,0084] | +0,0142 [+0,0090 đến +0,0218] | — |
+| Reverb | 38 / 106 | −0,0459 [−0,0805 đến −0,0209] | −0,0015 [−0,0066 đến +0,0017] | +0,3860 [+0,2701 đến +0,5176] | +0,0132 [+0,0031 đến +0,0232] | +0,0142 [+0,0090 đến +0,0218] | — |
+| Non-Reverb | 40 / 174 | +0,0128 [−0,0006 đến +0,0322] | −0,0032 [−0,0075 đến −0,0004] | +0,3599 [+0,2430 đến +0,6602] | +0,0024 [−0,0009 đến +0,0049] | — | — |
+| Clip | 31 / 48 | −0,0291 [−0,0963 đến +0,0250] | −0,0016 [−0,0071 đến +0,0040] | +0,1935 [+0,0968 đến +0,3079] | −0,0055 [−0,0139 đến +0,0024] | +0,0262 [+0,0060 đến +0,0568] | — |
+| Single | 40 / 160 | +0,0115 [+0,0007 đến +0,0320] | −0,0018 [−0,0053 đến +0,0001] | +0,2047 [+0,1350 đến +0,3396] | +0,0032 [+0,0003 đến +0,0066] | +0,0051 [+0,0009 đến +0,0119] | — |
+| Multiple | 40 / 120 | −0,0373 [−0,0717 đến −0,0090] | −0,0036 [−0,0088 đến +0,0007] | +0,5900 [+0,4232 đến +0,8811] | +0,0098 [+0,0012 đến +0,0189] | +0,0197 [+0,0127 đến +0,0292] | — |
+
+### v3_blind trừ A0_blind
+
+| Nhóm | Nguồn / clip | ΔPQ | ΔMel-SSIM | ΔMel-KL×1000 | ΔFAD-CLAP | ΔReverb MSD | Ngưỡng −0,05 PQ |
+|---|---|---|---|---|---|---|---|
+| All | 40 / 280 | −0,0946 [−0,1437 đến −0,0503] | +0,2029 [+0,1849 đến +0,2231] | −0,0419 [−0,1089 đến +0,0262] | −0,0603 [−0,0751 đến −0,0377] | −0,0052 [−0,0124 đến +0,0019] | Dưới ngưỡng |
+| Reverb | 38 / 106 | −0,1969 [−0,2765 đến −0,1439] | +0,0860 [+0,0729 đến +0,1014] | −0,0278 [−0,1316 đến +0,0476] | +0,0408 [+0,0241 đến +0,0603] | −0,0052 [−0,0124 đến +0,0019] | Dưới ngưỡng |
+| Non-Reverb | 40 / 174 | −0,0322 [−0,0819 đến +0,0335] | +0,2740 [+0,2546 đến +0,2960] | −0,0504 [−0,1240 đến +0,0350] | −0,1090 [−0,1174 đến −0,0915] | — | Đạt |
+| Clip | 31 / 48 | −0,1340 [−0,2172 đến +0,0421] | +0,2094 [+0,1786 đến +0,2443] | −0,0755 [−0,2110 đến +0,1394] | −0,0851 [−0,1083 đến −0,0425] | −0,0194 [−0,0359 đến −0,0040] | Dưới ngưỡng |
+| Single | 40 / 160 | −0,0451 [−0,0917 đến −0,0010] | +0,2478 [+0,2248 đến +0,2737] | −0,1170 [−0,2036 đến −0,0545] | −0,0883 [−0,1045 đến −0,0578] | −0,0053 [−0,0149 đến +0,0046] | Đạt |
+| Multiple | 40 / 120 | −0,1605 [−0,2315 đến −0,1003] | +0,1429 [+0,1242 đến +0,1611] | +0,0583 [−0,0242 đến +0,1846] | −0,0174 [−0,0381 đến +0,0069] | −0,0051 [−0,0122 đến +0,0014] | Dưới ngưỡng |
+
+### A0_blind trừ A0_gt
+
+| Nhóm | Nguồn / clip | ΔPQ | ΔMel-SSIM | ΔMel-KL×1000 | ΔFAD-CLAP | ΔReverb MSD | Ngưỡng −0,05 PQ |
+|---|---|---|---|---|---|---|---|
+| All | 40 / 280 | +0,0136 [−0,0038 đến +0,0368] | −0,0030 [−0,0059 đến −0,0013] | +0,2984 [+0,2078 đến +0,4836] | +0,0018 [−0,0025 đến +0,0060] | +0,0132 [+0,0083 đến +0,0200] | — |
+| Reverb | 38 / 106 | −0,0384 [−0,0682 đến −0,0143] | −0,0040 [−0,0082 đến −0,0014] | +0,3451 [+0,2197 đến +0,4739] | +0,0049 [−0,0038 đến +0,0140] | +0,0132 [+0,0083 đến +0,0200] | — |
+| Non-Reverb | 40 / 174 | +0,0453 [+0,0261 đến +0,0728] | −0,0024 [−0,0055 đến −0,0002] | +0,2700 [+0,1591 đến +0,5197] | +0,0002 [−0,0045 đến +0,0043] | — | — |
+| Clip | 31 / 48 | +0,0074 [−0,0562 đến +0,0703] | −0,0030 [−0,0079 đến −0,0001] | +0,2027 [+0,0931 đến +0,3320] | +0,0004 [−0,0162 đến +0,0093] | +0,0250 [+0,0023 đến +0,0531] | — |
+| Single | 40 / 160 | +0,0355 [+0,0193 đến +0,0666] | −0,0011 [−0,0033 đến +0,0005] | +0,1485 [+0,0712 đến +0,2814] | −0,0004 [−0,0046 đến +0,0052] | +0,0037 [+0,0002 đến +0,0086] | — |
+| Multiple | 40 / 120 | −0,0156 [−0,0453 đến +0,0118] | −0,0055 [−0,0094 đến −0,0025] | +0,4983 [+0,3533 đến +0,7509] | +0,0057 [−0,0017 đến +0,0141] | +0,0189 [+0,0120 đến +0,0285] | — |
+
+### v3_gt trừ A0_gt
+
+| Nhóm | Nguồn / clip | ΔPQ | ΔMel-SSIM | ΔMel-KL×1000 | ΔFAD-CLAP | ΔReverb MSD | Ngưỡng −0,05 PQ |
+|---|---|---|---|---|---|---|---|
+| All | 40 / 280 | −0,0716 [−0,1185 đến −0,0310] | +0,2025 [+0,1849 đến +0,2231] | −0,1133 [−0,1816 đến −0,0505] | −0,0638 [−0,0771 đến −0,0417] | −0,0062 [−0,0132 đến +0,0006] | Dưới ngưỡng |
+| Reverb | 38 / 106 | −0,1895 [−0,2645 đến −0,1362] | +0,0836 [+0,0711 đến +0,0981] | −0,0687 [−0,1750 đến −0,0051] | +0,0325 [+0,0151 đến +0,0512] | −0,0062 [−0,0132 đến +0,0006] | Dưới ngưỡng |
+| Non-Reverb | 40 / 174 | +0,0003 [−0,0494 đến +0,0630] | +0,2749 [+0,2562 đến +0,2969] | −0,1404 [−0,2161 đến −0,0569] | −0,1112 [−0,1183 đến −0,0949] | — | Đạt |
+| Clip | 31 / 48 | −0,0976 [−0,1762 đến +0,0711] | +0,2080 [+0,1772 đến +0,2438] | −0,0663 [−0,1797 đến +0,1156] | −0,0792 [−0,1055 đến −0,0402] | −0,0206 [−0,0351 đến −0,0083] | Dưới ngưỡng |
+| Single | 40 / 160 | −0,0212 [−0,0671 đến +0,0255] | +0,2486 [+0,2261 đến +0,2740] | −0,1732 [−0,2574 đến −0,1081] | −0,0919 [−0,1051 đến −0,0671] | −0,0068 [−0,0161 đến +0,0030] | Đạt |
+| Multiple | 40 / 120 | −0,1387 [−0,2047 đến −0,0854] | +0,1410 [+0,1226 đến +0,1597] | −0,0334 [−0,1082 đến +0,0752] | −0,0215 [−0,0411 đến +0,0023] | −0,0058 [−0,0124 đến +0,0009] | Dưới ngưỡng |
+
+MSD chỉ dùng các clip có reverb trong từng hàng. FAD của mỗi nhóm và mỗi lần bootstrap đều tính từ embedding gộp.
+
+### Radar và 15 guard
+
+AUROC reverb từ u_loc là 0,9504 [0,9211 đến 0,9711] khi dùng prompt gốc và 0,9404 [0,9022 đến 0,9658] khi dùng prompt chung. Hiệu là −0,0100 [−0,0269 đến +0,0024].
+
+| Nhóm | Nguồn / clip | u_eff v3_gt | u_eff v3_blind | Guard trượt gt | Guard trượt blind |
+|---|---|---|---|---|---|
+| All | 40 / 280 | 0,2861 [0,2450 đến 0,3304] | 0,2734 [0,2359 đến 0,3164] | 0 | 2 |
+| Reverb | 38 / 106 | 0,6071 [0,5401 đến 0,6744] | 0,5802 [0,5033 đến 0,6509] | 0 | 0 |
+| Non-Reverb | 40 / 174 | 0,0905 [0,0684 đến 0,1258] | 0,0866 [0,0621 đến 0,1205] | 0 | 0 |
+| Clip | 31 / 48 | 0,2818 [0,2012 đến 0,3613] | 0,2567 [0,1793 đến 0,3378] | 0 | 0 |
+| Single | 40 / 160 | 0,1714 [0,1303 đến 0,2263] | 0,1587 [0,1182 đến 0,2129] | 1 | 0 |
+| Multiple | 40 / 120 | 0,4390 [0,3793 đến 0,4942] | 0,4264 [0,3728 đến 0,4792] | 0 | 1 |
+
+| Guard All | Clip | Đủ điều kiện | Hiệu chuẩn hóa v3_gt | Hiệu chuẩn hóa v3_blind | Arm v3 trượt |
+|---|---|---|---|---|---|
+| airy | 6 | Không | −0,0782 | −0,0697 | — |
+| boom | 13 | Có | +0,0138 | +0,0171 | — |
+| bright | 19 | Có | −0,0028 | −0,0021 | — |
+| clarity | 8 | Không | −0,1243 | +0,0735 | — |
+| clip | 48 | Có | −0,0061 | +0,0064 | — |
+| comp | 51 | Có | −0,0668 | +0,0048 | — |
+| dark | 14 | Có | +0,0161 | +0,0854 | v3_blind |
+| mic | 26 | Có | +0,0040 | +0,0254 | — |
+| mud | 14 | Có | +0,0093 | −0,0004 | — |
+| punch | 20 | Có | −0,0918 | −0,0682 | — |
+| stereo | 40 | Có | +0,0273 | +0,0073 | — |
+| vocal | 12 | Có | −0,0166 | +0,0655 | v3_blind |
+| volume | 22 | Có | +0,0004 | +0,0002 | — |
+| warm | 9 | Không | −0,0022 | +0,0288 | — |
+| xband | 32 | Có | +0,0032 | −0,0117 | — |
+
+Bảng guard dùng A0 cùng prompt làm mốc. Trong phép kiểm phụ lấy A0_gt làm mốc chung, v3_gt trượt 0 guard, v3_blind trượt 8 và A0_blind trượt 8. [Điểm và CI theo nhóm](../../artifacts/v36/blind_prompt/summary.json) · [Từng clip](../../artifacts/v36/blind_prompt/per_clip.csv)
+
+[Phổ và lỗi guard từng clip](../../artifacts/v36/blind_prompt/spectral_r1/spectral.json) · [Radar từng clip](../../artifacts/v36/blind_prompt/spectral_r1/radar.json)
 <!-- V36 blind_prompt END -->

@@ -1,0 +1,16 @@
+{
+  "stage": "kernel_output_download",
+  "kind": "gt",
+  "shard": 4,
+  "kernel": "hoangan269/sc203-v36-val-a0-gt-s4-r1",
+  "n_files_verified_by_sha256": 700,
+  "n_sources": 100,
+  "frame_counts": {
+    "1320960": 700
+  },
+  "min_peak_pcm_at_generation": 5050,
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "generation_receipt_sha256": "045c0ab77f247e9d13ce04482e54c0dd4d3e44621cf5d2161fe994f8db46596b",
+  "local_download_receipt_sha256": "d7d628d7c21307ef42beca8059a0eafe79e6a810e608b5c74dff45bd68759b7b"
+}

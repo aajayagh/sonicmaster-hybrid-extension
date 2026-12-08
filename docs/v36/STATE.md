@@ -1,7 +1,6 @@
 # Trạng thái V36
 Nhánh `bao/v5-blindprompt-ext-valgen`, gốc `1a47f1cfa5d5e113781c5c61265fb0a4aa5dd374`.
-DONE — Đã kiểm STOP, dung lượng, tạo nhánh từ origin/main và đặt hai cấu hình bảo vệ push.
-DONE — SHA-256 của best.pt và standalone_u.pt khớp hồ sơ khóa.
+DONE — Đã kiểm STOP, dung lượng, tạo nhánh từ origin/main và đặt hai cấu hình bảo vệ push. Hai checkpoint đã khớp SHA-256.
 DONE — Đủ bảy ghi chép, khóa 10 ID parity, giao thức W4 và roster IAD 275 nguồn.
 DONE — Audit Kaggle R2, val 500 nguồn/3.500 clip, hai giao rỗng, IAD 275, năm shard 700 clip.
 DONE — Dữ liệu Dev — WAV input/clean và A0 gốc đã khớp SHA cho 280 clip, gồm 10 clip parity.
@@ -15,6 +14,7 @@ DONE — CPU parity 10/10. Max |ΔPQ| 0,00011826, trung bình |ΔPQ| 0,00002756,
 DONE — Cả 5 shard val đủ input. Đối soát Kaggle private đúng 3.500 ID/500 nguồn, gồm 1.822 FLAC riêng và 1.678 FLAC Parquet. Shard 3 đã qua bước chuẩn bị PCM trên Kaggle CPU, đủ 700/700.
 DONE — Scorer phổ trên 10 clip khóa, 20 hàng input/A0. Max |ΔMel-SSIM| 3,38×10⁻⁸, MSD khớp, 7 guard hiện diện khớp danh sách.
 BLOCKED_FOR_BAO — Ba đoạn MedleyDB đầy đủ, xem BLOCKED_FOR_BAO.md.
-IN PROGRESS — W4 đã xác minh đủ 280 ID/40 nguồn và 840 FLAC. Scorer phổ đã chấm đủ 1.400 hàng, scorer PQ/CLAP đang chạy. C1 đã thu và đối chiếu SHA của 2.100 FLAC A0 trên 300 nguồn. Shard val 2, 4 còn xếp hàng ở lần kiểm 04:52.
+DONE — W4, 40 nguồn/280 clip. BLIND_PROMPT_ALERT do guard trượt từ 0 lên 2 (dark, vocal). ΔPQ v3_blind − A0_blind bằng −0,09457, CI95 [−0,14375 đến −0,05029].
+IN PROGRESS — C1 đã thu và kiểm SHA đủ 3.500 FLAC A0 prompt gốc trên 500 nguồn. Đang tạo dataset private để đọc lại trên Kaggle.
 Automation của chat — `a20bbb3e-e2e8-49f3-83f9-40ce3309a4fc`, mỗi 15 phút.
 END_REASON=ACTIVE_WORK

@@ -90,3 +90,5 @@ Mỗi dòng dưới ghi lại lần kiểm quota và phiên đang chạy ngay tr
 - 2026-12-08T04:38:13+07:00 — maitvng/sc203-v36-dev-spectral-r1 (CPU), 26.97 GPU-giờ còn lại, 0 kernel đang hoạt động.
 
 - 2026-12-08T04:38:20+07:00 — maitvng/sc203-v36-dev-perceptual-cpu-r1 (CPU), 26.97 GPU-giờ còn lại, 1 kernel đang hoạt động.
+
+- 2026-12-08T07:24:01+07:00 — maitvng/sc203-v36-dev-summary-r1 (CPU), 26.97 GPU-giờ còn lại, 0 kernel đang hoạt động.

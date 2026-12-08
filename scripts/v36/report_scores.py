@@ -59,22 +59,77 @@ def blind(d):
     groups = d["groups"]
     allg = groups["all"]
     key = "v3_blind-vs-v3_gt"
-    direct = allg["contrasts"][key]["pq"]
-    base = allg["contrasts"]["v3_blind-vs-A0_blind"]["pq"]
-    alert = d["BLIND_PROMPT_ALERT"]
+    primary = allg["contrasts"][key]
+    hybrid = allg["contrasts"]["v3_blind-vs-A0_blind"]
+    direct, base = primary["pq"], hybrid["pq"]
+    counts = d["guards"]["fail_counts"]
+    failed = [k for k, v in d["guards"]["rules"].items() if "v3_blind" in v["failed"]]
+    guard_text = (
+        f"Trên {allg['sources']} nguồn và {allg['clips']} clip, v3 với prompt chung trượt "
+        f"{counts['v3_blind']} guard. Với prompt gốc, v3 trượt {counts['v3_gt']} guard."
+    )
+    if failed:
+        guard_text += (
+            " Các guard trượt với prompt chung gồm "
+            + ", ".join(f"`{k}`" for k in failed)
+            + "."
+        )
+    ci_note = ""
+    if base["ci95"] is not None:
+        lo, hi = base["ci95"]
+        if hi < -0.05:
+            ci_note = " Toàn bộ CI95 nằm dưới ngưỡng −0,05 PQ."
+        elif lo > -0.05:
+            ci_note = " Toàn bộ CI95 nằm trên ngưỡng −0,05 PQ."
+        else:
+            ci_note = " CI95 chứa ngưỡng −0,05 PQ."
+    checks = [
+        ("pq", "ΔPQ", estimate(direct, True), "≤ −0,05 và cận trên CI95 < 0"),
+        (
+            "ssim",
+            "ΔMel-SSIM",
+            estimate(primary["ssim"], True),
+            "≤ −0,02 và cận trên CI95 < 0",
+        ),
+        (
+            "guards",
+            "Số guard trượt",
+            f"{counts['v3_gt']} → {counts['v3_blind']}",
+            "Tăng khi dùng prompt chung",
+        ),
+        (
+            "radar_auroc",
+            "ΔAUROC reverb",
+            estimate(d["radar_auc"]["blind-minus-gt"], True),
+            "< −0,05",
+        ),
+    ]
     pieces = [
         "## W4 — Blind-Prompt trên Dev 280",
+        guard_text,
         (
-            f"Trên 40 nguồn và 280 clip, PQ của v3 đổi {estimate(direct, True)} khi chuyển sang prompt chung. "
-            f"So với A0 cũng dùng prompt chung, ΔPQ của v3 là {estimate(base, True)}. "
-            f"Phép so với ngưỡng −0,05 của nhóm cho kết quả **{threshold(base).lower()}**."
+            f"Khi đổi từ prompt gốc sang prompt chung, PQ của v3 thay đổi {estimate(direct, True)}. "
+            f"Khi cả hai cùng dùng prompt chung, v3 trừ A0 có ΔPQ {estimate(base, True)}.{ci_note} "
+            f"Cùng phép so này cho ΔMel-SSIM {estimate(hybrid['ssim'], True)} và ΔFAD-CLAP {estimate(hybrid['fad_clap'], True)}."
         ),
-        ("Các điều kiện kích hoạt cảnh báo gồm " + ", ".join(d["alert_reasons"]) + ".")
-        if alert
-        else "Cả bốn điều kiện cảnh báo đều dưới mức kích hoạt.",
-        "Các khoảng trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000. Cột ngưỡng so ước lượng điểm ΔPQ với −0,05. PQ dùng cùng checkpoint "
-        + d["provenance"]["perceptual"]["weight_sha256"]["audiobox_checkpoint.pt"]
-        + ". Tất cả arm được chấm mới trong cùng lượt của từng scorer.",
+        "### Bốn điều kiện cảnh báo trên All",
+        table(
+            [
+                "Chỉ số",
+                "Prompt chung so với prompt gốc của v3",
+                "Điều kiện đã đăng ký",
+                "Kích hoạt",
+            ],
+            [
+                [label, value, cutoff, "Có" if flag in d["alert_reasons"] else "Không"]
+                for flag, label, value, cutoff in checks
+            ],
+        ),
+        (
+            f"Các khoảng trong ngoặc vuông là CI95 BCa ghép cặp theo nguồn, B = 2.000, seed {d['bootstrap']['seed']}. "
+            "Cột ngưỡng so ước lượng điểm ΔPQ với −0,05. Tất cả arm được chấm mới trong cùng lượt của từng scorer. "
+            f"Checkpoint Audiobox thực chấm có SHA-256 `{d['provenance']['perceptual']['weight_sha256']['audiobox_checkpoint.pt']}`."
+        ),
         "### Điểm đo mới trên All",
     ]
     values = []
@@ -114,6 +169,16 @@ def blind(d):
             values,
         )
     )
+    absolute_fad = [allg["arms"][arm]["fad_clap"] for arm in W4]
+    outside = sum(
+        r["ci95"] is not None and not r["ci95"][0] <= r["estimate"] <= r["ci95"][1]
+        for r in absolute_fad
+    )
+    if outside:
+        pieces.append(
+            f"Trên All, ước lượng điểm FAD-CLAP tuyệt đối nằm ngoài khoảng BCa của chính nó ở {outside}/{len(W4)} arm. "
+            "Các khoảng cho ΔFAD-CLAP trong những bảng dưới lấy hiệu giữa hai arm ở từng lần rút lại nguồn."
+        )
     for contrast in (
         key,
         "v3_blind-vs-A0_blind",
@@ -219,10 +284,22 @@ def blind(d):
             values,
         )
     )
+    common = d["guards_common_gt"]["fail_counts"]
     pieces.append(
-        "Guard dùng A0 tương ứng với prompt. Kết quả theo cùng một mốc A0_gt cũng có trong JSON. "
+        "Bảng guard dùng A0 cùng prompt làm mốc. Trong phép kiểm phụ lấy A0_gt làm mốc chung, "
+        f"v3_gt trượt {common['v3_gt']} guard, v3_blind trượt {common['v3_blind']} và A0_blind trượt {common['A0_blind']}. "
         "[Điểm và CI theo nhóm](../../artifacts/v36/blind_prompt/summary.json) · [Từng clip](../../artifacts/v36/blind_prompt/per_clip.csv)"
     )
+    for ref in d.get("score_kernels", []):
+        if "/sc203-v36-dev-spectral-" in ref:
+            folder = "spectral_" + ref.rsplit("-", 1)[-1]
+            if (
+                ROOT / "artifacts/v36/blind_prompt" / folder / "spectral.json"
+            ).is_file():
+                pieces.append(
+                    f"[Phổ và lỗi guard từng clip](../../artifacts/v36/blind_prompt/{folder}/spectral.json) · "
+                    f"[Radar từng clip](../../artifacts/v36/blind_prompt/{folder}/radar.json)"
+                )
     return "\n\n".join(pieces)
 
 

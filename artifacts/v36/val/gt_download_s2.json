@@ -1,0 +1,16 @@
+{
+  "stage": "kernel_output_download",
+  "kind": "gt",
+  "shard": 2,
+  "kernel": "doanemily/sc203-v36-val-a0-gt-s2-r1",
+  "n_files_verified_by_sha256": 700,
+  "n_sources": 100,
+  "frame_counts": {
+    "1320960": 700
+  },
+  "min_peak_pcm_at_generation": 9076,
+  "val_manifest_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "parity_receipt_sha256": "a092d5f28b5ced2504c9b32ce9f4f0853d8b3db866135ac610344bb08606eef0",
+  "generation_receipt_sha256": "edc43de25017eef0d2923b04a645442af0f582ec1818433a4a492bff61d77f0c",
+  "local_download_receipt_sha256": "5093ea99d3ff56ab810ee2a563c0a237861db6352f9ab1b6c78a5f0780fc4fa8"
+}

@@ -55,3 +55,5 @@
 - W4 đã đối chiếu config và SHA biên nhận trên cả ba shard với parity CPU. Sáu phép đối chiếu chunk ở đầu các shard cho `v3_gt` và `v3_blind` đều có max abs 0. Hai scorer CPU private phiên bản 1 dùng cùng ba ref suy luận, cùng hai dataset Dev. Scorer PQ/CLAP gắn thêm bộ trọng số đã khóa. SHA-256 mã scorer phổ là `df94dcc54514ef3575a8a6999234a3a2f96be0adc043de62ce7e00779c1c7f73`, scorer PQ/CLAP là `8154c9c9e7843a8145b0555259a4658efebe2473100939d5c81101a7833b3253`.
 
 - Lưu nguyên byte ba đầu ra JSON của scorer phổ W4 R1 để truy ngược lỗi guard và radar cho từng clip. Lượt gộp ghi SHA-256 của bảng phổ, radar, PQ và kho embedding CLAP. Khi ghi báo cáo, đối chiếu các SHA này với output của đúng hai scorer và với bản đã lưu cho ref tương ứng.
+
+- Kaggle summary R1 của W4 dùng B=2.000, seed 20261119, ghép theo 40 nguồn. Đã xác minh 1.400 điểm PQ, sáu ma trận CLAP 280 × 512 hữu hạn, ba trọng số scorer, bốn SHA file đầu vào và từng hàng CSV. Cảnh báo đăng ký kích hoạt ở số guard trượt với A0 cùng prompt. Cả ba cổng PQ, Mel-SSIM và AUROC ở dưới mức kích hoạt. Quyết định γ thuộc Thảo Anh.
