@@ -11,7 +11,7 @@ import torch
 
 from scripts.extension.v4_alignment import align_teacher_to_input
 from scripts.extension.v4_models import HybridV4Net
-from scripts.extension.v5_core import V5BlindRouteNet
+from scripts.extension.v5_core import V5BaseCTFNet, V5BlindRouteNet
 from scripts.extension.v5_global_radar import GlobalRouteNet
 from scripts.v36 import dev_infer, inference as inf
 
@@ -26,6 +26,9 @@ def render(checkpoint, arm, out, audio_dir=None, teacher_dir=None, device="cuda"
         model = HybridV4Net(**data["config"])
         if model.has_teacher:
             raise ValueError("B3 must run with x alone")
+    elif arm == "base_ctf":
+        cfg = data["inference_config"]
+        model = V5BaseCTFNet(hop=cfg["hop"], gate_bias_init=cfg["gate_bias_init"])
     else:
         cfg = data["inference_config"]
         cls = GlobalRouteNet if cfg.get("global_radar") else V5BlindRouteNet
@@ -70,7 +73,7 @@ def render(checkpoint, arm, out, audio_dir=None, teacher_dir=None, device="cuda"
                     x, inf.array(tp, frames).T.copy(), max_lag=512
                 )
                 s = torch.from_numpy(s.copy())[None].to(device)
-            y, diag = model.forward_track(
+            y, _ = model.forward_track(
                 torch.from_numpy(x)[None].to(device),
                 s,
                 chunk_sec=8.0,

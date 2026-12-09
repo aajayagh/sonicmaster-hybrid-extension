@@ -11,7 +11,10 @@ import time
 import zlib
 from pathlib import Path
 
-from kaggle.api.kaggle_api_extended import KaggleApi
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from kaggle.api.kaggle_api_extended import KaggleApi
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def get_api(line_idx: int = 1) -> tuple[KaggleApi, str]:
     lines = [l.strip() for l in Path("C:/Users/ADMIN/.kaggle/access_token.txt").read_text().splitlines() if l.strip()]
     os.environ["KAGGLE_API_TOKEN"] = lines[line_idx]
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
     api = KaggleApi()
     api.authenticate()
     return api, str(api.config_values["username"])
@@ -70,6 +75,7 @@ def main() -> None:
     ap.add_argument("--use-iter-gamma", action="store_true")
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--seed", type=int, default=20261201)
+    ap.add_argument("--global-radar", action="store_true", help="B5 matched-capacity clip-level utility head")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -99,6 +105,10 @@ def main() -> None:
         'os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")\n\n'
     )
 
+    model_name = "GlobalRouteNet" if args.global_radar else "V5BlindRouteNet"
+    global_metadata = '"global_radar": True,' if args.global_radar else ''
+    if args.global_radar:
+        v5_src += "\n" + _strip_extension_imports((ROOT / "scripts/extension/v5_global_radar.py").read_text("utf-8"))
     driver = f'''
 import base64, hashlib, json, random, time, zipfile, zlib
 from pathlib import Path
@@ -124,13 +134,14 @@ u_ckpt_path.write_bytes(u_bytes)
 print(f"Verified embedded standalone_u.pt sha256={{got_sha[:16]}}... bytes={{len(u_bytes)}}", flush=True)
 
 INPUT_ROOT = Path("/kaggle/input")
-DATA_DIR = None
-for _ in range(60):
-    found = list(INPUT_ROOT.rglob("pilot_meta.json"))
-    if found:
-        DATA_DIR = found[0].parent
-        break
-    time.sleep(5)
+DATA_DIR = Path(os.environ["SC203_PILOT_DIR"]) if "SC203_PILOT_DIR" in os.environ else None
+if DATA_DIR is None:
+    for _ in range(60):
+        found = list(INPUT_ROOT.rglob("pilot_meta.json"))
+        if found:
+            DATA_DIR = found[0].parent
+            break
+        time.sleep(5)
 if DATA_DIR is None:
     raise RuntimeError("pilot_meta.json not found under /kaggle/input")
 
@@ -300,7 +311,7 @@ ds_va = PilotCropDataset(meta["val_rows"], DATA_DIR, False)
 dl_tr = DataLoader(ds_tr, batch_size={int(args.batch_size)}, shuffle=True, num_workers=2, pin_memory=True, drop_last=True)
 dl_va = DataLoader(ds_va, batch_size={int(args.batch_size)}, shuffle=False, num_workers=2, pin_memory=True)
 
-model = V5BlindRouteNet(
+model = {model_name}(
     hop=512,
     gate_bias_init={float(args.gate_bias_init)},
     u_deadzone_lo={float(args.u_deadzone_lo)},
@@ -385,6 +396,7 @@ for ep in range(1, EPOCHS + 1):
             "gamma_init_hi": {float(args.gamma_init_hi)},
             "use_iter_gamma": {bool(args.use_iter_gamma)},
             "chunk_sec": 8.0,
+            {global_metadata}
         }},
     }}
     torch.save(ckpt_obj, out_dir / "last.pt")

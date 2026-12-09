@@ -36,6 +36,17 @@ ARMS = (
 )
 
 
+def spearman_point(prediction, target):
+    """A constant or singleton sample has no rank correlation. Store JSON null."""
+    if prediction.shape != target.shape or prediction.ndim != 1:
+        raise ValueError("Spearman requires paired vectors")
+    if not (np.isfinite(prediction).all() and np.isfinite(target).all()):
+        raise ValueError("Nonfinite pilot predictions or targets")
+    if prediction.size < 2 or np.ptp(prediction) == 0 or np.ptp(target) == 0:
+        return None
+    return float(spearmanr(prediction, target).statistic)
+
+
 class PilotWindows(Dataset):
     def __init__(self, root, rows):
         self.root, self.rows = root, rows
@@ -170,6 +181,8 @@ def fit(arm, train, val, device):
                 ).sum()
                 / vw.sum()
             )
+        if not np.isfinite(error):
+            raise ValueError(f"Nonfinite validation BCE for {arm} at epoch {epoch}")
         history.append(error)
         if error < best:
             best, ep = error, epoch
@@ -206,7 +219,26 @@ def run(root, out, phase, screen_dev=False):
                 best_epoch=state["epoch"], val_wbce=hist, parameters=state["params"]
             )
         with torch.inference_mode():
-            probs = model(va["features"].to(device)).sigmoid().cpu().numpy()
+            logits = model(va["features"].to(device)).cpu()
+            prob = logits.sigmoid()
+            weights = va["weights"]
+            weight_sum = weights.sum()
+            if weight_sum <= 0:
+                raise ValueError("No active Pilot Val targets")
+            radar_error = {}
+            own_target = "local" if arm == "global" else arm
+            for target in dict.fromkeys(("local", own_target)):
+                labels = va[target]
+                bce = F.binary_cross_entropy_with_logits(
+                    logits, labels, reduction="none"
+                )
+                radar_error[target] = {
+                    "weighted_bce": float((weights * bce).sum() / weight_sum),
+                    "weighted_mae": float(
+                        (weights * (prob - labels).abs()).sum() / weight_sum
+                    ),
+                }
+            probs = prob.numpy()
         scores[arm] = probs.mean((1, 2))
         groups = {}
         is_rev = np.array(
@@ -221,15 +253,13 @@ def run(root, out, phase, screen_dev=False):
             mod = va["delta_modulation"].numpy()[mask]
             groups[name] = dict(
                 n=int(mask.sum()),
-                rho_modulation=float(spearmanr(clip, mod.mean((1, 2))).statistic),
-                rho_logmag=float(
-                    spearmanr(clip, va["delta_logmag"].numpy()[mask]).statistic
-                ),
-                rho_cell_modulation=float(
-                    spearmanr(probs[mask].ravel(), mod.ravel()).statistic
-                ),
+                rho_modulation=spearman_point(clip, mod.mean((1, 2))),
+                rho_logmag=spearman_point(clip, va["delta_logmag"].numpy()[mask]),
+                rho_cell_modulation=spearman_point(probs[mask].ravel(), mod.ravel()),
             )
-        result.setdefault(arm, dict(parameters=92473)).update(action_benefit=groups)
+        result.setdefault(arm, dict(parameters=92473)).update(
+            radar_error=radar_error, action_benefit=groups
+        )
         print(arm, groups["reverb"], flush=True)
     with (out / "pilot_val.csv").open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")

@@ -59,3 +59,47 @@ def test_b5_reuses_one_logit_in_all_overlap_add_windows():
                     windows[0].flatten()[0], observed[0].flatten()[0]
                 )
     hook.remove()
+
+
+def test_dev_fad_matches_explicit_paired_resampling():
+    from scripts.extension.v5_plan_dev_stats import PooledFAD
+    from scripts.extension.v5_confirm_score import fad_from_covariance
+
+    rng = np.random.default_rng(110)
+    clean = np.repeat(rng.normal(size=(12, 5)), 3, axis=0)
+    candidate = 0.6 * clean + rng.normal(size=clean.shape)
+    weights = np.repeat(rng.multinomial(12, np.ones(12) / 12), 3)
+    ix = np.repeat(np.arange(len(clean)), weights)
+    value = PooledFAD(clean, candidate)(weights)
+    np.testing.assert_allclose(
+        value, fad_from_covariance(clean[ix], candidate[ix]), atol=1e-8
+    )
+
+
+def test_b1_re_ranks_ties_and_repeated_sources():
+    from scipy.stats import spearmanr
+    from scripts.extension.v5_b1_radar_audit import correlations
+
+    x = np.array([0.3, 0.2, 0.7, 0.3, 0.7, 0.5, 0.1, 0.3])
+    y = np.array([0.1, 0.0, 0.4, 0.1, 0.2, 0.5, 0.2, 0.5])
+    source = np.repeat(np.arange(4), 2)
+    draws = np.array([[1, 1, 1, 1], [0, 1, 1, 2], [2, 1, 0, 1]])
+    pred = correlations(x, y, source, draws)
+    expected = []
+    for counts in draws:
+        ix = np.repeat(np.arange(len(x)), counts[source])
+        expected.append(spearmanr(x[ix], y[ix]).statistic)
+    np.testing.assert_allclose(pred, expected, atol=1e-12)
+
+
+def test_undefined_pilot_correlation_is_serializable():
+    import json
+    import pytest
+    from scripts.extension.v5_radar_controls import spearman_point
+
+    y = np.arange(3, dtype=float)
+    assert json.dumps(spearman_point(np.ones(3), y), allow_nan=False) == "null"
+    assert spearman_point(y[:1], y[:1]) is None
+    assert spearman_point(y, -y) == -1
+    with pytest.raises(ValueError, match="Nonfinite"):
+        spearman_point(np.array([0, np.nan, 1]), y)

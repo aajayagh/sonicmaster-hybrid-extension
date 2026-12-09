@@ -58,11 +58,19 @@ Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/
 
 ## Giao thức pilot B3–B5
 
-B3 huấn luyện predictor chỉ nhận audio suy giảm. Mô hình có 1.936.192 tham số, so với 1.953.094 tham số trainable của v3. Encoder, residual, hệ số chuẩn hóa và đường suy luận đều dùng x. Pilot Train gồm 400 nguồn, Pilot Val gồm 80 nguồn. Lượt train dùng 20 epoch, batch 12, crop 4 giây và seed 20261201. Từ epoch 6, chọn checkpoint theo cùng tổng loss validation của thí nghiệm v3. Bảng Dev dùng cùng 280 clip, bốn metric và 15 guard cho đối chứng.
+B3 huấn luyện predictor chỉ nhận audio suy giảm. Mô hình có 1.936.192 tham số, so với 1.953.094 tham số trainable của v3. Encoder, residual, hệ số chuẩn hóa và đường suy luận đều dùng x. Pilot Train gồm 400 nguồn, Pilot Val gồm 80 nguồn. Lượt train dùng 20 epoch, batch 12, crop 4 giây và seed 20261201. B3 và v3 đều chọn checkpoint trên Pilot Val từ epoch 6. Bảng Dev dùng cùng 280 clip, bốn metric và 15 guard cho đối chứng.
+
+**Đính chính về cách chọn epoch.** Mã B3 đã gửi dùng điểm `STFT + 0,5 KL + 0,5 Mod + 0,25 EQ + 0,25 MS`. Trong v3, hai hệ số cuối là 0,40 và 0,75. Công thức v3 tái lập điểm từng epoch trong lịch sử gốc với sai số tối đa 2,3×10⁻¹⁶. Cả hai công thức đều chọn epoch 20 trên lịch sử **v3**. Với **B3**, checkpoint chính là checkpoint do lượt đã gửi chọn. Phép kiểm tra bổ sung sẽ tính lại epoch theo trọng số v3 trên cùng lịch sử Pilot Val của B3. Khi huấn luyện, hệ số EQ cũng khác nhau (B3 0,25 và v3 0,40). Vì vậy, so sánh trên Dev đo chênh lệch giữa hai hệ thống cụ thể. [Mã B3 tại thời điểm gửi](../../scripts/extension/v5_b3_predictive.py) · [Lịch sử v3](../../artifacts/10_extension/v5/v5_blind_route_v3/out/v5_blind_route_v3/history.json)
 
 B4 giữ 28 đặc trưng radar, cặp (x, S) và trọng số từng ô cố định để so hard winner, sigmoid của chênh lệch modulation chưa chuẩn hóa (nhiệt độ 0,08) và relative utility theo log-magnitude. So riêng tác động của cặp tạo target bằng modulation trên (x, S), (P, S) và (keepP, routeS). Mỗi radar học trong 40 epoch và chọn epoch có weighted BCE thấp nhất trên Pilot Val. B5 dùng target modulation gốc, cùng 92.473 tham số. Đầu global gộp đặc trưng trên toàn clip trước lớp dự đoán. Một logit duy nhất được dùng ở mọi cửa sổ khi suy luận bài dài.
 
 Quy tắc chọn trước khi xem kết quả mới. Mỗi radar được gắn vào Stage 2 v3 đóng băng để đo trên Dev. Trong ba target thay thế và trong hai cặp tín hiệu thay thế, mỗi nhóm chọn một radar theo Spearman với lợi ích log-magnitude của hành động trên reverb ở Pilot Val. Nếu bằng nhau, dùng Spearman modulation rồi thứ tự tên. Hai radar đã chọn cùng radar global B5 được huấn luyện lại Stage 2 với lịch v3. Bảng kết quả ghi rõ lượt sàng lọc trên Stage 2 đóng băng và lượt huấn luyện đầy đủ. Thảo Anh chốt cấu hình và γ trước khi train sạch và chấm Official Test 7.000.
+
+### Đối chiếu cửa sổ Pilot Val của B1
+
+Bản B1 gốc đo đoạn 5–10 giây khi clip đủ dài. Lần đối chiếu đã dựng lại đúng cửa sổ và thứ tự của 560 clip từ 80 nguồn. Chênh lệch log-magnitude giữa hai cách render khớp trên cả 560 clip, sai lệch tuyệt đối lớn nhất 0,00000208 so với dung sai 0,0001. Điểm radar của `1150733_deg2`, `1150733_deg4` và chênh lệch modulation của `1698784_deg6` vượt dung sai, cao nhất 0,000120.
+
+Khi đánh giá các radar mới, mục tiêu theo clip lấy nguyên từ bảng B1 đã lưu. Các giá trị modulation theo ô thời gian–tần số được tính lại từ audio. Phép kiểm tra độ nhạy sẽ chọn lại radar sau khi bỏ ba clip nói trên. Trong nhóm reverb có một clip bị loại ở lần kiểm tra này. [Phiếu đối chiếu từng sai lệch](../../artifacts/10_extension/v5/plan_followup/b1_replay.json) · [Mã đánh giá](../../scripts/extension/v5_b1_radar_audit.py)
 
 ## B3 · Lượt huấn luyện
 

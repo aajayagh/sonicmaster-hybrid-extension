@@ -1,0 +1,36 @@
+{
+  "cohort": "B1 Pilot Val, original clip IDs, crop offsets, alignment and post-render targets",
+  "clips": 560,
+  "sources": 80,
+  "archive_csv_sha256": "816c4e775522f986db21ec7df07580592f8f9df4ca5a180e773fe1e54d7aed63",
+  "v3_checkpoint_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+  "tolerance": 0.0001,
+  "max_abs_error": {
+    "u_wb_mean": 0.00010094417095185548,
+    "delta_modulation": 0.00011998694390058517,
+    "delta_logmag": 2.078711986541748e-06
+  },
+  "all_three_within_tolerance": false,
+  "primary_logmag_within_tolerance": true,
+  "outside_tolerance": {
+    "u_wb_mean": [
+      {
+        "sample_id": "1150733_deg2",
+        "absolute_error": 0.00010073386669159912
+      },
+      {
+        "sample_id": "1150733_deg4",
+        "absolute_error": 0.00010094417095185548
+      }
+    ],
+    "delta_modulation": [
+      {
+        "sample_id": "1698784_deg6",
+        "absolute_error": 0.00011998694390058517
+      }
+    ],
+    "delta_logmag": []
+  },
+  "clip_targets": "Original B1 CSV for every clip. Recomputed cell gains are a separate diagnostic.",
+  "features_file_sha256": "31d4b8c485bfc13e2ca5640fa8f0a415a43bf1430bd249039abc83b6d1daa1fc"
+}
