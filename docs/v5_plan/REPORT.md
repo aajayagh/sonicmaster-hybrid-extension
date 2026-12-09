@@ -75,3 +75,32 @@ Khi đánh giá các radar mới, mục tiêu theo clip lấy nguyên từ bản
 ## B3 · Lượt huấn luyện
 
 Kaggle đã nhận lượt B3 đầu tiên trên worker riêng của dự án. Gói train đọc x và RMS của x từ bộ pilot. Kiểm thử đã chạy được cả forward, backward và suy luận khi tệp mẫu chỉ chứa x và RMS của nó. [Lượt Kaggle](https://www.kaggle.com/code/maitvng/sc203-v5-plan-b3-r1) · [Đăng ký đầu vào và mã SHA](../../artifacts/10_extension/v5/plan_followup/b3/run.json) · [Mã huấn luyện](../../scripts/extension/v5_b3_predictive.py)
+
+<!-- results-b3-dev -->
+
+### Kết quả B3 trên Dev
+
+B3 hoàn tất 20 epoch trên Tesla T4. Tiêu chí đã gửi chọn epoch 19. Trọng số chọn epoch của v3 áp lại trên cùng lịch sử B3 chọn epoch 19. Huấn luyện và validation mất 0,91 giờ. Chi phí suy luận A0 đo riêng ở mục W3/W4. [Phiếu kiểm tra checkpoint và dữ liệu](../../artifacts/10_extension/v5/plan_followup/b3/training.json) · [Lịch sử 20 epoch](../../artifacts/10_extension/v5/plan_followup/b3/history.json)
+
+| Hệ thống | SSIM ↑ | KL×1000 ↓ | FAD-CLAP ↓ | PQ ↑ | PQ reverb ↑ | Guard đạt/đủ mẫu |
+|---|---:|---:|---:|---:|---:|---:|
+| Input | 0,7852 | 5,1335 | 0,2043 | 7,0311 | 6,3466 | 0/12 |
+| A0 | 0,6064 | 1,1064 | 0,1674 | 7,6452 | 7,5946 | 12/12 |
+| Base-CTF | 0,8304 | 1,0802 | 0,1502 | 7,2657 | 6,7586 | 9/12 |
+| V5 v3 | 0,8089 | 0,9932 | 0,1036 | 7,5737 | 7,4052 | 12/12 |
+| B3 · chỉ nhận x | 0,7494 | 5,2645 | 0,2948 | 6,8277 | 6,2056 | 0/12 |
+
+Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu ít nhất 10 clip. Các nhãn chưa đủ mẫu gồm airy, clarity, warm. [Điểm theo nhóm, 15 guard và CI theo nguồn](../../artifacts/10_extension/v5/plan_followup/b3/dev/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b3/dev/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b3/dev/source_deltas.csv)
+
+| B3 trừ v3 | Chênh lệch trên toàn tập | Tâm ước lượng của CI | CI 95% |
+|---|---:|---:|---|
+| SSIM | -0,05949 | -0,05949 | [-0,07506, -0,04714] |
+| KL×1000 | 4,27131 | 4,27131 | [3,66096, 5,02596] |
+| FAD-CLAP | 0,19122 | 0,15019 | [0,12082, 0,17956] |
+| PQ | -0,74602 | -0,74602 | [-0,87593, -0,64188] |
+
+Guard vượt ngưỡng của B3 gồm boom, bright, clip, comp, dark, mic, mud, punch, stereo, vocal, volume, xband.
+
+Khoảng FAD dùng jackknife chia nhóm và thuộc về tâm đã hiệu chỉnh trong cột thứ ba.
+
+<!-- /results-b3-dev -->
