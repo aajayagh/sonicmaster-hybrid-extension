@@ -202,7 +202,13 @@ def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
         raise ValueError("Invalid CLAP shape or coverage")
     if locked:
         archive = json.loads((OUT / "fad_bootstrap_cache.json").read_text())
-        if fad_cache_key(emb) != archive["key"]:
+        # Git normalizes this tracked Windows JSON to LF. Accept only the two
+        # byte encodings of the same line endings, preserving every other byte.
+        protocol_bytes = (OUT / "protocol.json").read_bytes().replace(b"\r\n", b"\n")
+        hashes = {hashlib.sha256(data).hexdigest() for data in
+                  (protocol_bytes, protocol_bytes.replace(b"\n", b"\r\n"))}
+        if (archive["key"]["protocol_sha256"] not in hashes
+                or fad_cache_key(emb)["embeddings"] != archive["key"]["embeddings"]):
             raise ValueError("Confirm protocol or embedding SHA-256 differs from the historical FAD cache")
     config = protocol["bootstrap"]
     blocks = {src: [] for src in sorted({row["source_id"] for row in rows})}
@@ -217,7 +223,8 @@ def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
             raise ValueError("Historical point or percentile interval failed replay")
         dest = OUT.parent / "plan_followup/w2_confirm.json"
         record = dict(contrast="blind_route_v3 minus A0", clips=len(ids), seed=config["seed"],
-                      original=old, revised=result, hashes=fad_cache_key(emb))
+                      original=old, revised=result, hashes=fad_cache_key(emb),
+                      archive_protocol_sha256=archive["key"]["protocol_sha256"])
         dest.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile("w", dir=dest.parent, delete=False) as tmp:
             json.dump(record, tmp, indent=2, allow_nan=False)

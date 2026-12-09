@@ -1,0 +1,69 @@
+{
+  "cohort": "Locked Confirm",
+  "n_clips": 335,
+  "outliers": 6,
+  "input_manifest_sha256": "2dd9808a812324b0abc98ccba1115388eee564750f8b8aefa98c981fef8c0b13",
+  "checkpoint_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+  "protocol_sha256": "bd222c3a1c16774bfe8c19eab7c3e87439d852b4d047a5eafd03cd5f2160b33e",
+  "checkout_protocol_sha256": "b77707015135a019c255c6fc3a74760365b6e741eca309741fc4e8c095c91203",
+  "torch_version": "2.8.0",
+  "diagnostics": "Unweighted mean of chunk-level means from the canonical 8 s / 50% OLA forward_track.",
+  "fraction_of_signed_total_clip_error_delta": 1.0017412562491161,
+  "better_pq": 5,
+  "results": [
+    {
+      "sample_id": "1134121_deg2",
+      "source_id": "1134121",
+      "u_loc": 0.027606608139144048,
+      "u_eff": 0.0,
+      "clip_error_a0": 0.007760233061279185,
+      "clip_error_v3": 0.03626200441776432,
+      "delta_pq": 0.05466747283935547
+    },
+    {
+      "sample_id": "1134121_deg5",
+      "source_id": "1134121",
+      "u_loc": 0.27911017338434857,
+      "u_eff": 0.3732321626610226,
+      "clip_error_a0": 0.022956052025325704,
+      "clip_error_v3": 0.03592403801469798,
+      "delta_pq": 0.08785820007324219
+    },
+    {
+      "sample_id": "1134121_deg6",
+      "source_id": "1134121",
+      "u_loc": 0.1316256183716986,
+      "u_eff": 0.027760859423627455,
+      "clip_error_a0": 0.005507822611555864,
+      "clip_error_v3": 0.036250509385166475,
+      "delta_pq": 0.012932777404785156
+    },
+    {
+      "sample_id": "1134121_deg7",
+      "source_id": "1134121",
+      "u_loc": 0.24264050854576957,
+      "u_eff": 0.20615955193837485,
+      "clip_error_a0": 0.01571692064992855,
+      "clip_error_v3": 0.03626328710688288,
+      "delta_pq": -0.031208038330078125
+    },
+    {
+      "sample_id": "1484137_deg4",
+      "source_id": "1484137",
+      "u_loc": 0.1335190050303936,
+      "u_eff": 0.06069626252994769,
+      "clip_error_a0": 0.005412744514611607,
+      "clip_error_v3": 0.028435472088392012,
+      "delta_pq": 0.07318830490112305
+    },
+    {
+      "sample_id": "1484137_deg7",
+      "source_id": "1484137",
+      "u_loc": 0.17387822187609142,
+      "u_eff": 0.12280769030460054,
+      "clip_error_a0": 0.0290343884156256,
+      "clip_error_v3": 0.039841294764917844,
+      "delta_pq": 0.15224313735961914
+    }
+  ]
+}

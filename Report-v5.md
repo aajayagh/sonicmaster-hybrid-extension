@@ -1,6 +1,6 @@
 # Báo Cáo Tiến Độ & Kỹ Thuật Hybrid-V5
 
-**Đề tài:** Phục hồi & Mastering Âm nhạc Đa Suy Hao Không Nhãn Suy Hao và Không Giám Sát Bằng Điểm Cảm Nhận (`Degradation-Label-Free & PQ-Free Hybrid Music Restoration`)  
+**Đề tài** — Degradation-Label-Free Fusion/Routing over a Frozen Prompt-Conditioned Teacher. Nhánh V5 học từ các cặp audio suy giảm và sạch. SonicMaster (A0) đóng băng và nhận prompt suy hao gốc khi sinh tín hiệu teacher ở phép so chuẩn.
 
 ---
 
@@ -33,8 +33,8 @@ Công trình gần nhất với hướng đi hiện tại của nhóm là bài b
 
 ### 2.2. Ba giả thuyết dẫn đường (`H1`–`H3`)
 
-- **H1 (Sụp đổ ghép phức khi thiếu SQA/PQ):** Khi cộng thẳng hai số phức từ $P$ và $S$ mà không có giám sát `SQA/PQ`, sự lệch pha lớn giữa $P$ và $S$ ở vùng vang gây triệt tiêu biên độ và bị các hàm loss tái tạo nhạy pha phạt nặng, đẩy cổng trộn sụp về `0` (bỏ rơi $S$).
-- **H2 (Radar mù phản thực tế hai thang thời gian):** Có thể thay thế hoàn toàn nhãn loại suy hao (như nhãn `reverb`) và điểm `PQ` bằng một mạng đứng độc lập (`StandaloneBlindUtilityNet`), học dự đoán **lợi ích tương đối** giữa $P$ và $S$ qua khoảng cách phổ điều chế ở hai thang thời gian (`10–80 Hz` và `0.5–10 Hz`).
+- **H1.** Đo cổng và chất lượng của Base-CTF trên reverb dưới cấu hình loss đã chọn. Tác động riêng của việc bổ sung giám sát PQ cần một đối chứng cùng kiến trúc.
+- **H2.** Kiểm tra mức độ điểm radar từ input và A0 dự báo được lợi ích của việc tăng teacher sau khi render. B1 đo lợi ích theo modulation và log-magnitude.
 - **H3 (Định tuyến tách 3 ngả + Vùng chết + Nới lỏng mất mát cục bộ):** Dùng bản đồ lợi ích từ Stage 1 (sau khi cắt qua vùng chết hiệu chỉnh theo phân vị không nhãn) để điều khiển tách riêng Biên độ, Pha đơn vị và Residual, đồng thời giảm phạt phức cục bộ tại đúng nơi $S$ hữu ích, sẽ giúp khử vang/vỡ đỉnh mạnh mẽ mà vẫn giữ nguyên `0/15` vi phạm an toàn ở các bài tuyến tính.
 
 ---
@@ -75,12 +75,12 @@ Thay vì đọc trạng thái ẩn `h` của mạng chính $P$ hay học phân l
 2. **Luồng dưới (Vùng chết Deadzone hiệu chỉnh không nhãn):**  
    Đầu ra Radar `u_wb` được làm mượt lên lưới STFT thành `u_loc`, rồi đi qua vùng chết:
    $$u_{\mathrm{eff}}(t, f) = \operatorname{clip}\!\left(\frac{u_{\mathrm{loc}}(t, f) - 0.25}{0.57 - 0.25},\; 0.0,\; 1.0\right)$$
-   Hai ngưỡng `[0.25, 0.57]` khớp đúng phân vị `[p50 = 0.2404, p85 = 0.5656]` đo hoàn toàn không nhãn trên `Pilot Val`: dưới `0.25` bị ép về `0.0` tuyệt đối (bảo vệ 100% bài sạch/tuyến tính), trên `0.57` mở tối đa `1.0`.
+   Hai ngưỡng `[0.25, 0.57]` khớp đúng phân vị `[p50 = 0.2404, p85 = 0.5656]` đo hoàn toàn không nhãn trên `Pilot Val`: dưới `0.25` bị ép về `0.0` tuyệt đối trên các ô có điểm trong khoảng này, trên `0.57` mở tối đa `1.0`.
 3. **Định tuyến Tách 3 Ngả (`Decoupled Routing`) & Trần Biên Độ `γ(f)`:**
 
    ![Định tuyến tách 3 ngả](docs/v5_book/figures/fig08_decoupled_routing.svg)
 
-   - **Ngả 1 — Biên độ:** $g_{m,\mathrm{eff}} = g_{\mathrm{ms}} + u_{\mathrm{eff}} \cdot \gamma(f) \cdot (1 - g_{\mathrm{ms}})$ và $|Z|_{\mathrm{fused}} = (1 - g_{m,\mathrm{eff}})|F_w| + g_{m,\mathrm{eff}}|Z_S|$. Vì biên độ luôn dương nên **không bao giờ triệt tiêu**. Riêng 24 tham số $\gamma(f) \in (0, 0.90)$ là tỷ lệ trần tối đa của $S$ ở từng dải: mạng tự học mở mạnh `0.62–0.83` ở dải trung–cao và **tự hạ về `0.191 / 0.205` ở 2 dải siêu cao cận Nyquist** để chặn sạn/chói `bright`!
+   - **Ngả 1 — Biên độ:** $g_{m,\mathrm{eff}} = g_{\mathrm{ms}} + u_{\mathrm{eff}} \cdot \gamma(f) \cdot (1 - g_{\mathrm{ms}})$ và $|Z|_{\mathrm{fused}} = (1 - g_{m,\mathrm{eff}})|F_w| + g_{m,\mathrm{eff}}|Z_S|$. Vì biên độ luôn dương nên **không bao giờ triệt tiêu**. Trần $\gamma(f)$ học được bằng 0,191 và 0,205 ở hai dải cao nhất. Khi đặt $\gamma=1$ trên Dev 280, guard bright vẫn đạt (−0,0174).
    - **Ngả 2 — Pha đơn vị:** Trộn vector hướng $u_{\mathrm{mix}} = (1 - u_{\mathrm{eff}}) u_P + u_{\mathrm{eff}} u_S$ rồi kéo dài lại đúng bán kính `1.0` ($\hat{u} = u_{\mathrm{mix}} / \sqrt{|u_{\mathrm{mix}}|^2 + 10^{-6}}$).
    - **Ngả 3 — Thu hồi Residual:** $\hat{Z} = |Z|_{\mathrm{fused}} \cdot \hat{u} + 0.5\,(1 - u_{\mathrm{eff}})\,r_{\mathrm{ms}}$. Khi $S$ chiếm ưu thế ($u_{\mathrm{eff}} \to 1$), `r_ms` được tắt dần (`1 - u_eff → 0`) để không cộng ngược sai lệch pha từ $Z_x$ lên vùng tín hiệu đã được $S$ khôi phục. Cuối cùng `iSTFT` + `ms_to_lr` + cân bằng RMS mù `rms_s / rms_y` tái tạo lại sóng `44.1 kHz`.
 4. **Hàm mất mát Stage 2 (0 nhãn, 0 PQ):**  
@@ -118,7 +118,7 @@ Thay vì đọc trạng thái ẩn `h` của mạng chính $P$ hay học phân l
 
 | Hệ thống | Rev SSIM $\uparrow$ | Rev KL $\downarrow$ | Rev PQ $\uparrow$ | Rev FAD $\downarrow$ | Rev MSD $\downarrow$ | NR SSIM $\uparrow$ | NR KL $\downarrow$ | NR PQ $\uparrow$ | Clip KL $\downarrow$ | Clip PQ $\uparrow$ | Clip FAD $\downarrow$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| *SonicMaster* | `0.5678` | `1.4762` | **`7.5946`** | **`0.2029`** | — | — | — | — | `0.8700` | **`7.5831`** | `0.2017` |
+| *SonicMaster* | `0.5678` | `1.4762` | **`7.5946`** | **`0.2029`** | `0.3853` | `0.6299` | `0.8812` | `7.6761` | `0.8700` | **`7.5831`** | `0.2017` |
 | `V4-8 A1` *(có nhãn)* | `0.6567` | **`1.3431`** | `7.4006` | `0.2548` | `0.3805` | **`0.9227`** | **`0.6367`** | **`7.6925`** | **`0.7911`** | `7.4941` | **`0.1187`** |
 | `V5-Base-CTF` | **`0.6845`** | `1.5767` | `6.7586` | `0.3481` | `0.4004` | `0.9192` | `0.7778` | `7.5746` | `0.9850` | `7.0941` | `0.1577` |
 | `V5-BlindRoute v1` | `0.6750` | `1.4252` | `7.2528` | `0.2649` | `0.3831` | `0.9159` | `0.6872` | `7.6537` | `0.8456` | `7.3716` | `0.1249` |
@@ -130,21 +130,17 @@ Thay vì đọc trạng thái ẩn `h` của mạng chính $P$ hay học phân l
 ![Bản đồ u_eff và gm_eff của V5-BlindRoute-v3 trên 2 đoạn nhạc thật](docs/v5_book/figures/fig10_real_clips_v3.svg)
 
 Khi chạy trực tiếp checkpoint `v5_blind_route_v3/best.pt` trên **cùng 1 đoạn nhạc gốc `1144328` (giây `10.0–18.0`)** ở 2 dạng suy hao khác nhau:
-- **`1144328_deg4` (*Reverb thật `real`*):** `u_eff_mean = 0.4473`, `gm_eff_mean = 0.4569` — Radar mở đường mạnh ở vùng trầm–trung để khử vang, trong khi 2 dải trên cùng tự hạ trần `0.191 / 0.205` để chống chói.
+- **`1144328_deg4` (*Reverb thật `real`*):** `u_eff_mean = 0.4473`, `gm_eff_mean = 0.4569` — Radar mở đường mạnh ở vùng trầm–trung để khử vang, trong khi 2 dải trên cùng tự hạ trần `0.191 / 0.205` trong checkpoint đã khóa. B2 kiểm tra tác động của trần trên Dev 280.
 - **`1144328_deg1` (*EQ `boom`*):** `u_eff_mean = 0.0076` (thấp hơn **~58 lần**), `gm_eff_mean = 0.0304` — Radar đóng chặt cổng, giữ trọn tay nghề của $P$ để sửa EQ tuyến tính sạch sẽ.
 
 ---
 
 ## 5. Kết Luận, Giới Hạn Trung Thực & Kế Hoạch Tiếp Theo
 
-1. **Tổng kết theo 3 giả thuyết:**
-   - **H1 khẳng định:** Không dùng `SQA/PQ`, ghép phức trực tiếp (`V5-Base-CTF`) đóng cổng trên Reverb (`g_M = 0.0697`, `Reverb PQ = 6.7586`) và hỏng `3/15` guards.
-   - **H2 & H3 khẳng định:** `V5-BlindRoute-v3` khôi phục hoàn toàn thất bại đó (`+0.6465 Reverb PQ`, `-31% FAD`, `0/15` guards), giữ `All SSIM = 0.8089` (`+0.2025` so với *SonicMaster*), và đạt hiệu năng tương đương (`comparable`) với mốc có nhãn `V4-8 A1` mà không dùng nhãn suy hao hay `PQ`.
-2. **Giới hạn trung thực:**
-   - `All PQ` của `v3` vẫn thấp hơn *SonicMaster* một chút (`7.5737` vs `7.6452`, $\Delta PQ = -0.0715$).
-   - Các kết quả hiện tại mới nằm trên `Dev 280`; chưa chạy đánh giá trên `Locked Confirm (1.960)`, chưa có bảng ablation cô lập từng thành phần, chưa retrain sạch trên nguồn rời rạc và chưa có Listening Study.
-3. **Kế hoạch**
-   - **Giai đoạn A (`Locked Confirm 1.960`, 0h train):** Chạy kiểm chứng một lần duy nhất trên `280` nguồn giữ sạch kèm Bootstrap `95% CI`.
-   - **Giai đoạn B (`Ablation Dev 280`):** Cô lập từng thành phần (`11` runs mới + phân tích đường cong lệch pha $\Delta\phi$ & `within-degradation Spearman`).
-   - **Giai đoạn C (`Clean Retrain` trên `val_manifest.csv` `500` nguồn & `Official Test 7.000`):** Train lại từ đầu trên tập nguồn độc lập hoàn toàn với `Official Test`, chấm đủ `7.000` clips theo Bảng 1–3 + kiểm tra RIR chưa từng thấy.
-   - **Giai đoạn D (`Listening Study`):** Đánh giá nghe mù đôi với người nghe thật trên `35–40` mẫu phân tầng và kiểm tra nhạc dài (`full-song`).
+Trên Dev 280, Base-CTF đạt Reverb PQ 6,7586 và v3 đạt 7,4051. Cả hai cùng dùng loss tái tạo. Để xác định tác động riêng của giám sát PQ cần thêm đối chứng giữ cùng kiến trúc. Trong B1, trên 214 clip Pilot Val có reverb, tương quan Spearman của radar với lợi ích sau render là 0,569 theo modulation và 0,404 theo log-magnitude. Ở cấp ô, tương quan modulation là 0,284. Hành động tăng teacher thắng theo log-magnitude trên 27,6% clip. [B1](artifacts/10_extension/v5/v3_action_audit/extended/action_benefit.json)
+
+Trên Dev, Iter1 đạt SSIM 0,8174, KL×1000 0,9520, FAD 0,1056 và PQ 7,5372. Trong B2, γ=1 tăng Reverb PQ thêm 0,0612 và giữ 15/15 guard. Hai oracle modulation E1/E2 và cách tách ba cổng E3 đều có All PQ thấp hơn E0. E4 kết hợp oracle với γ=1. Ở E5, chỉ 0,55% ô có độ lớn hỗn hợp pha dưới 0,2. [Bảng B2 và E1–E5](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
+
+Trên Locked Confirm (280 nguồn, 1.960 clip), v3 đã khóa đạt SSIM 0,8133, KL×1000 0,8075, FAD-CLAP 0,0502 và Audiobox PQ 7,6434. Có 14/15 guard đạt. Guard clip vượt ngưỡng. Trong W4 trên Dev, khi cả A0 và V5 dùng một prompt chung, ΔPQ của v3 so với A0 là −0,09457, CI 95% [−0,14375, −0,05029], với hai guard dark và vocal vượt ngưỡng. [Confirm](artifacts/10_extension/v5/confirm_1960/summary.json) · [W4](docs/v36/HANDOFF_FOR_THAO_ANH.md)
+
+Các đối chứng B3, B4 và B5 dùng Pilot/Dev. Nhóm khóa cấu hình trước khi train sạch và chấm Official Test 7.000. [Báo cáo W1, W2, W5 và chi phí](docs/v5_plan/REPORT.md)

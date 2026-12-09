@@ -18,6 +18,22 @@ Trên Dev, 280 audio input, 280 A0 và 40 clean có sẵn theo manifest của V3
 
 Danh sách khóa gồm bốn clip của nguồn 1134121 và hai clip của nguồn 1484137. Chẩn đoán dùng checkpoint v3, audio input/A0 lưu trữ và quy trình ghép đoạn 8 giây của phép đo gốc. [Mã W5](../../scripts/extension/v5_w5_outliers.py)
 
+| Clip | u_loc | u_eff | Δ sai số clip | ΔPQ |
+|---|---:|---:|---:|---:|
+| 1134121_deg2 | 0.0276 | 0.0000 | +0.02850 | +0.05467 |
+| 1134121_deg5 | 0.2791 | 0.3732 | +0.01297 | +0.08786 |
+| 1134121_deg6 | 0.1316 | 0.0278 | +0.03074 | +0.01293 |
+| 1134121_deg7 | 0.2426 | 0.2062 | +0.02055 | -0.03121 |
+| 1484137_deg4 | 0.1335 | 0.0607 | +0.02302 | +0.07319 |
+| 1484137_deg7 | 0.1739 | 0.1228 | +0.01081 | +0.15224 |
+
+Các hiệu số lấy v3 trừ A0. Guard clip đo sai số độ phẳng phổ so với clean. Sáu clip đóng góp 100,17% tổng chênh lệch có dấu trên 335 clip mang nhãn clip. Các clip còn lại bù nhẹ theo chiều ngược lại. Năm trong sáu clip vẫn tăng PQ. Clip 1134121_deg2 có u_eff bằng 0 dù sai số clip tăng. [Số liệu và mã SHA](../../artifacts/10_extension/v5/plan_followup/w5.json)
+
+
+## W3/W4 · Bản thảo và chi phí
+
+Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/bright, kết quả B1/B2, Iter1, W4 và Confirm. Bảng Dev có thêm Reverb MSD của A0 (0,3853) và các số Non-Reverb của A0 (SSIM 0,6299, KL×1000 0,8812, PQ 7,6761). Phép đo chi phí chạy riêng A0, V5 và chuỗi A0+V5 trên cùng các clip Dev, cùng máy T4, với một lượt làm nóng trước ba lượt bấm giờ. [Bản tiếng Việt](../../Report-v5.md) · [Nguồn LaTeX](../../SC203_Week05_Music_Restoration.tex) · [Mã đo](../../scripts/extension/v5_profile_inference.py)
+
 ## Các mốc sau P0
 
 B3 đánh giá predictor chỉ nhận audio suy giảm. B4 so các target cho radar. B5 so radar global và local cùng dung lượng. Thảo Anh chốt cấu hình và γ trước khi train sạch và chấm Official Test 7.000.

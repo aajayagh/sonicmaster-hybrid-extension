@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def build(owner, slug, title, entry, files, args, datasets=(), kernels=(), gpu=False):
-    package = ROOT / ".git/v36-packages" / owner / slug
+def build(owner, slug, title, entry, files, args, datasets=(), kernels=(), gpu=False, *, package_root=None):
+    package = (package_root or ROOT / ".git/v36-packages") / owner / slug
     package.mkdir(parents=True, exist_ok=True)
     payload = {}
     for name in [entry, *files]:

@@ -1,6 +1,5 @@
 """Measure the frozen v3 router on the six preregistered Confirm clipping outliers."""
 import argparse
-import csv
 import json
 from pathlib import Path
 
@@ -23,6 +22,9 @@ def run(staged, embedded_manifest, output):
     manifest = json.loads(embedded_manifest.read_text())
     if [(r["sample_id"], r["source_id"]) for r in manifest] != [(r["sample_id"], r["source_id"]) for r in selection]:
         raise ValueError("Archive and locked manifest disagree")
+    archive_protocol = embedded_manifest.parent / "protocol.json"
+    if json.loads(archive_protocol.read_text()) != protocol:
+        raise ValueError("Archived protocol differs from the tracked protocol")
     recorded = {r["sample_id"]: r for r in manifest}
     ck = protocol["checkpoints"]["blind_route_v3"]
     checkpoint = ROOT / ck["path"]
@@ -65,7 +67,7 @@ def run(staged, embedded_manifest, output):
     total_sum = sum(map(contribution,all_clip))
     result = dict(cohort="Locked Confirm", n_clips=len(all_clip), outliers=len(records),
                   input_manifest_sha256=sha256(embedded_manifest), checkpoint_sha256=ck["sha256"],
-                  protocol_sha256=sha256(OUT / "protocol.json"), torch_version=str(torch.__version__),
+                  protocol_sha256=sha256(archive_protocol), checkout_protocol_sha256=sha256(OUT / "protocol.json"), torch_version=str(torch.__version__),
                   diagnostics="Unweighted mean of chunk-level means from the canonical 8 s / 50% OLA forward_track.",
                   fraction_of_signed_total_clip_error_delta=outlier_sum/total_sum,
                   better_pq=sum(r["delta_pq"]>0 for r in records), results=records)
