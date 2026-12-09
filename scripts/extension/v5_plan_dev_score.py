@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import shutil
 from tempfile import NamedTemporaryFile
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import numpy as np
@@ -212,6 +213,8 @@ def measure(cfg):
         if not (folder / "spectral.json").is_file():
             original.spectrum(listing, folder)
         if not (folder / "pq.json").is_file():
+            from audiobox_aesthetics import infer
+
             pq_rows = [
                 dict(
                     r,
@@ -220,7 +223,23 @@ def measure(cfg):
                 )
                 for r in rows
             ]
-            perceptual.score_pq(pq_rows, ids, torch, out=folder, arms=(arm,))
+            initialize = infer.initialize_predictor
+
+            def record_predictor(path):
+                model = initialize(path)
+                atomic_json(
+                    folder / "devices.json",
+                    dict(
+                        waveform="cpu",
+                        clap="cpu",
+                        audiobox_pq=str(model.device),
+                        evidence="AudioBox predictor.device at scoring time",
+                    ),
+                )
+                return model
+
+            with patch.object(infer, "initialize_predictor", record_predictor):
+                perceptual.score_pq(pq_rows, ids, torch, out=folder, arms=(arm,))
         if not (folder / "embeddings.npz").is_file():
             if clap is None:
                 clap = perceptual.load_clap(torch, "cpu")

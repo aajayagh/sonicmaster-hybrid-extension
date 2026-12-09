@@ -180,11 +180,24 @@ def summarize(measures, targets, out):
             measures / arm, ids, sources
         )
         folder = measures / arm
+        device_file = folder / "devices.json"
         inputs[arm] = dict(
             render=reg["render"],
             csv_sha256=sha256(folder / "per_clip.csv"),
             embeddings_sha256=sha256(folder / "embeddings.npz"),
+            devices=json.loads(device_file.read_text())
+            if device_file.is_file()
+            else dict(waveform="cpu", clap=protocol["device"], audiobox_pq=None),
         )
+    pq_devices = {
+        v["devices"]["audiobox_pq"]
+        for v in inputs.values()
+        if v["devices"]["audiobox_pq"] is not None
+    }
+    if len(pq_devices) > 1:
+        raise ValueError("The panel mixes AudioBox execution devices")
+    # The historical cache key 'device' identifies the explicitly loaded CLAP model.
+    protocol["clap_device"] = protocol.pop("device")
     out.mkdir(parents=True, exist_ok=True)
     result = dict(
         manifest_sha256=sha256(DEV),
