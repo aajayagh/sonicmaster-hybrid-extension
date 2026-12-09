@@ -186,7 +186,7 @@ Proposed Hybrid (v2) & $0.6689$ & $1.4142$ & $7.2746$ & $0.2550$ & $0.3848$ & $0
 
 \noindent\textbf{Key Observations:}
 \begin{itemize}
-    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and passes all fifteen original development checks. W1 examines volume after RMS matching.
+    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and passes all fifteen original development checks. On the 22 volume-tagged Dev clips, RMS matching changes the Base-CTF normalized volume error from $+0.1544$ to $+0.0042$ (threshold $+0.05$).
     \item \textbf{Complementary Balance with \textit{SonicMaster}:} Compared to running \textit{SonicMaster} alone, Hybrid (v3) increases structural similarity SSIM by \textbf{$+0.2025$} ($0.6064 \to 0.8089$), reduces overall FAD by $38\%$ ($0.1674 \to 0.1037$), and improves tonal balance KL by $10\%$, while staying closely competitive on perceptual quality ($\Delta\text{PQ} = -0.0715$).
     \item \textbf{Matching Label-Supervised Routing:} The audio-only fusion module follows a prompt-conditioned teacher. The observed v3 and labeled reference values are close across overall FAD ($0.1037$ vs.\ $0.1040$), reverberation PQ ($7.4051$ vs.\ $7.4006$), and reverberation MSD ($0.3791$ vs.\ $0.3805$).
 \end{itemize}

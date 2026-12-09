@@ -123,7 +123,7 @@ def run(args):
                    scope="Volume guard; full split RMS transforms, tagged clips enter the guard.")
     args.out.mkdir(parents=True, exist_ok=True)
     with (args.out / f"w1_{args.split}.csv").open("w",newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(records[0]))
+        writer = csv.DictWriter(f, fieldnames=list(records[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
     (args.out / f"w1_{args.split}.json").write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")

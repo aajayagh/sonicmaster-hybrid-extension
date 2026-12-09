@@ -14,6 +14,8 @@ Kaggle còn giữ danh sách mẫu, audio đầu vào/A0 và các bản render B
 
 Trên Dev, 280 audio input, 280 A0 và 40 clean có sẵn theo manifest của V36. Bản render Base-CTF Dev được dựng lại từ checkpoint đóng băng. Phép đối chứng lấy PCM16 trước, nhân với tỉ số RMS của A0 đã căn thời gian và Base-CTF, rồi lượng tử hóa như khi xuất WAV. Guard volume dùng RMS của tín hiệu mono so với clean trên các clip có nhãn volume. Trung bình input, A0 và Base-CTF trước xử lý phải tái lập số đã công bố. [Mã W1](../../scripts/extension/v5_w1_rms.py)
 
+**Dev hoàn tất.** Cả 280 clip từ 40 nguồn đã qua phép cân RMS. Trên 22 clip mang nhãn volume, chênh lệch chuẩn hóa so với A0 giảm từ +0,154414 xuống +0,004153. Base-CTF chuyển sang đạt ngưỡng +0,05. Sai khác lớn nhất so với ba trung bình gốc trước cân là 6,91×10⁻⁹. Kết luận này chỉ áp dụng cho guard volume. [Số liệu Dev](../../artifacts/10_extension/v5/plan_followup/w1_dev.json) · [Hệ số RMS của từng clip](../../artifacts/10_extension/v5/plan_followup/w1_dev.csv)
+
 ## W5 · Hai nguồn ngoại lai
 
 Danh sách khóa gồm bốn clip của nguồn 1134121 và hai clip của nguồn 1484137. Chẩn đoán dùng checkpoint v3, audio input/A0 lưu trữ và quy trình ghép đoạn 8 giây của phép đo gốc. [Mã W5](../../scripts/extension/v5_w5_outliers.py)

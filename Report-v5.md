@@ -137,6 +137,8 @@ Khi chạy trực tiếp checkpoint `v5_blind_route_v3/best.pt` trên **cùng 1 
 
 ## 5. Kết Luận, Giới Hạn Trung Thực & Kế Hoạch Tiếp Theo
 
+Trên 22 clip Dev mang nhãn volume, W1 đưa chênh lệch chuẩn hóa của Base-CTF từ +0,1544 xuống +0,0042 sau cân RMS (ngưỡng +0,05). [Đối chứng W1](artifacts/10_extension/v5/plan_followup/w1_dev.json)
+
 Trên Dev 280, Base-CTF đạt Reverb PQ 6,7586 và v3 đạt 7,4051. Cả hai cùng dùng loss tái tạo. Để xác định tác động riêng của giám sát PQ cần thêm đối chứng giữ cùng kiến trúc. Trong B1, trên 214 clip Pilot Val có reverb, tương quan Spearman của radar với lợi ích sau render là 0,569 theo modulation và 0,404 theo log-magnitude. Ở cấp ô, tương quan modulation là 0,284. Hành động tăng teacher thắng theo log-magnitude trên 27,6% clip. [B1](artifacts/10_extension/v5/v3_action_audit/extended/action_benefit.json)
 
 Trên Dev, Iter1 đạt SSIM 0,8174, KL×1000 0,9520, FAD 0,1056 và PQ 7,5372. Trong B2, γ=1 tăng Reverb PQ thêm 0,0612 và giữ 15/15 guard. Hai oracle modulation E1/E2 và cách tách ba cổng E3 đều có All PQ thấp hơn E0. E4 kết hợp oracle với γ=1. Ở E5, chỉ 0,55% ô có độ lớn hỗn hợp pha dưới 0,2. [Bảng B2 và E1–E5](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)

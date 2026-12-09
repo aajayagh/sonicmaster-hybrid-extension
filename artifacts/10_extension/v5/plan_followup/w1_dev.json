@@ -1,0 +1,23 @@
+{
+  "split": "dev",
+  "manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "clips": 280,
+  "sources": 40,
+  "volume_clips": 22,
+  "source_of_base": "frozen checkpoint re-render, CPU then PCM16",
+  "checkpoint_sha256": "9bdb169bda4c8e32f99ee6b6b9137f09a6c875f3af0a0769cf8fad4d4faf5668",
+  "guard_mean_abs_error": {
+    "input": 0.1718036622343574,
+    "A0": 0.04656143569211417,
+    "base_ctf": 0.0730903545804217,
+    "base_ctf_rms": 0.04727493579706314
+  },
+  "normalized_vs_a0": {
+    "base_ctf": 0.15441416407130729,
+    "base_ctf_rms": 0.004152997064612548
+  },
+  "threshold": 0.05,
+  "max_abs_diff_from_archived_unmatched_means": 6.906073907186894e-09,
+  "torch_version": "2.8.0",
+  "scope": "Volume guard; full split RMS transforms, tagged clips enter the guard."
+}
