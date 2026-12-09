@@ -75,5 +75,5 @@
 <text x="755.0" y="536.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="end">0</text>
 <text x="759.0" y="550.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="start">10s</text>
 <text x="1017.0" y="550.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="10" font-weight="normal" fill="#475569" text-anchor="end">18s</text>
-<text x="560.0" y="594.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#0f172a" text-anchor="middle">Nhận xét thật: Trên bài Reverb, dải thấp-trung sáng rực màu vàng/đỏ (gm_eff cao) còn 2 dải trên cùng tối lại (γ≈0.20 chống chói); trên bài EQ tuyến tính, gần như toàn bộ bản đồ xanh thẫm giữ nguyên P!</text>
+<text x="560.0" y="594.0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#0f172a" text-anchor="middle">Ở clip reverb, gₘ,eff cao hơn ở dải thấp và trung. Hai dải cao nhất có γ xấp xỉ 0,20. Clip EQ có mức định tuyến thấp.</text>
 </svg>

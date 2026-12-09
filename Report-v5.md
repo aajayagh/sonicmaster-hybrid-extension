@@ -16,7 +16,7 @@ Công trình gần nhất với hướng đi hiện tại của nhóm là bài b
 - **Nhóm đã học được gì và phải thay đổi gì khi áp dụng sang Music Restoration?**
   1. **Điểm kế thừa:** Cách tiếp cận dùng một mạng gọn nhẹ trên miền Thời gian–Tần số nhìn cả hai đầu ra để quyết định tỷ lệ trộn cục bộ theo từng vùng tần số và thời điểm.
   2. **Rào cản khi đưa vào bài toán của nhóm:** Trong benchmark *SonicMaster*, điểm cảm nhận **Audiobox PQ** chính là thước đo chấm thi ở tập Test. Để giữ chuẩn khoa học và tránh hiện tượng học tủ theo metric (*Goodhart's Law* — tối ưu metric khiến điểm số cao giả tạo nhưng tai nghe thực tế lại kém), nhóm **tuyệt đối không đưa `PQ` hay bất kỳ mô hình thẩm mỹ (`SQA`) nào vào hàm mất mát khi train**.
-  3. **Vấn đề nảy sinh khi bỏ `SQA/PQ`:** Khi nhóm thử cài đặt đúng kiểu ghép phức trực tiếp tương tự Tongyi nhưng không có `SQA/PQ` (gọi là baseline **`V5-Base-CTF`**), đầu ra bị sập cổng thê thảm trên các bài có vang dài (`reverb`). Lý do nằm ở sự **lệch pha** giữa sóng gốc và mô hình tạo sinh — đây chính là xuất phát điểm cho toàn bộ kiến trúc `Hybrid-V5`.
+  3. **Đối chứng trên nhạc.** Với loss tái tạo của Base-CTF, cổng biên độ trung bình trên reverb là 0,0697. B1 và các phép oracle đo ảnh hưởng của quyết định định tuyến sau khi render.
 
 ---
 

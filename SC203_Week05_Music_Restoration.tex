@@ -4,7 +4,7 @@
 \usepackage[a4paper,margin=2.2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb,booktabs}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{setspace}
 \setstretch{1.15}
 \setlength{\parindent}{1.2em}
@@ -15,7 +15,7 @@
 \large Degradation-Label-Free Fusion/Routing over a Frozen Prompt-Conditioned Teacher\\[0.5em]
 \normalsize SC203 -- Weekly Project Report, Week 05}
 \author{\small Ngô Thảo Anh \quad $\cdot$ \quad Nguyễn Thái Bảo \quad $\cdot$ \quad Lê Quang Nhật}
-\date{December 01 -- December 04, 2026}
+\date{December 1--4, 2026\\Updated December 10, 2026}
 \maketitle
 
 \begin{abstract}
@@ -49,7 +49,7 @@ Here, $L_{\mathrm{MRSTFT}}$ and $L_{\mathrm{L1}}$ measure spectral and waveform 
 \begin{itemize}
     \item \textbf{Core Architectural Insight:} We adopted Tongyi's principle of using a compact fusion network that observes both the degraded input and the generative output to decide locally which source should dominate at each time and frequency.
     \item \textbf{Avoiding Metric Gaming:} Unlike Tongyi's speech setup, our music benchmark uses the \textit{Audiobox} perceptual quality score directly at test time. Optimizing a test metric inside the training loss risks metric gaming, where scores rise artificially without genuine restoration gains \cite{pesqetarian2024}. We therefore strictly exclude all perceptual quality models from training.
-    \item \textbf{Solving Phase Mismatch Without Quality Models:} When we removed quality-model supervision from a Tongyi-style direct complex fusion baseline, the fusion gate collapsed on reverberant music due to phase mismatch. Hybrid-V5 replaces direct complex blending and quality-model losses with a counterfactual modulation radar and decoupled amplitude--phase routing.
+    \item \textbf{Direct complex fusion on music.} With the reconstruction objective used here, Base-CTF assigns little teacher weight to reverberant audio. The B1 and oracle comparisons examine the effects of the routing actions after rendering.
 \end{itemize}
 
 \section{Proposed Architecture}
@@ -161,7 +161,7 @@ Proposed Hybrid (v2) & 0 labels, 0 PQ & $0.8224$ & $0.9856$ & $7.5067$ & $0.1088
     \label{fig:dev280}
 \end{figure}
 
-\subsection*{Breakdown by Degradation Type: Reverberation, Non-Reverberation, and Clipping}
+\subsection*{Results for Reverberant, Non-Reverberant and Clipped Audio}
 Table~\ref{tab:dev280_sub} separates performance across reverberant clips ($N=106$), non-reverberant clips ($N=174$), and clipped clips ($N=48$). Reverberation Modulation Spectral Distance (Rev MSD$\downarrow$) measures remaining room-echo smearing.
 
 \begin{table}[htbp]
@@ -184,9 +184,9 @@ Proposed Hybrid (v2) & $0.6689$ & $1.4142$ & $7.2746$ & $0.2550$ & $0.3848$ & $0
 \end{tabular}}
 \end{table}
 
-\noindent\textbf{Key Observations:}
+\noindent\subsubsection*{Comparisons on Dev 280}
 \begin{itemize}
-    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and passes all fifteen original development checks. On the 22 volume-tagged Dev clips, RMS matching changes the Base-CTF normalized volume error from $+0.1544$ to $+0.0042$ (threshold $+0.05$).
+    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and passes all fifteen original development checks. On the 22 volume-tagged Dev clips, RMS matching changes the normalized volume difference relative to A0 from $+0.1544$ to $+0.0042$ (threshold $+0.05$).
     \item \textbf{Complementary Balance with \textit{SonicMaster}:} Compared to running \textit{SonicMaster} alone, Hybrid (v3) increases structural similarity SSIM by \textbf{$+0.2025$} ($0.6064 \to 0.8089$), reduces overall FAD by $38\%$ ($0.1674 \to 0.1037$), and improves tonal balance KL by $10\%$, while staying closely competitive on perceptual quality ($\Delta\text{PQ} = -0.0715$).
     \item \textbf{Matching Label-Supervised Routing:} The audio-only fusion module follows a prompt-conditioned teacher. The observed v3 and labeled reference values are close across overall FAD ($0.1037$ vs.\ $0.1040$), reverberation PQ ($7.4051$ vs.\ $7.4006$), and reverberation MSD ($0.3791$ vs.\ $0.3805$).
 \end{itemize}
@@ -200,7 +200,7 @@ On Dev, Iter1 gave SSIM 0.8174, KL$\times1000$ 0.9520, FAD 0.1056 and PQ 7.5372.
 \subsection*{Confirmation and remaining comparisons}
 Locked Confirm produced 14/15 passing checks. The six clipping outliers are reported with their routing diagnostics in the branch report. The W4 common-prompt test flagged dark and vocal on Dev. Configuration selection uses Pilot Val and Dev. The official 7,000-clip comparison follows fresh training on the independent validation-source split. The planned listening study uses ratings from human listeners.
 
-On the 117 volume-tagged Confirm clips, RMS matching changes the Base-CTF normalized volume error from $+0.07425$ to $-0.00113$ (threshold $+0.05$). The pooled FAD contrast (v3 minus A0) on all 1,960 clips is $-0.03525$. The bias-corrected delete-group jackknife estimate is $-0.02637$ with a 95\% interval of $[-0.03116,-0.02158]$ from 20 source groups.
+On the 117 volume-tagged Confirm clips, RMS matching changes the normalized volume difference relative to A0 from $+0.07425$ to $-0.00113$ (threshold $+0.05$). The pooled FAD contrast (v3 minus A0) on all 1,960 clips is $-0.03525$. The bias-corrected delete-group jackknife estimate is $-0.02637$ with a 95\% interval of $[-0.03116,-0.02158]$ from 20 source groups.
 
 \subsection*{Inference cost on Tesla T4}
 We measured three fixed Dev clips of 29.95 seconds each after one warmup, at batch size one. RTF divides processing time by audio duration. Peak allocated GPU memory is measured separately for each resident system. Standalone V5 receives a stored A0 signal.
@@ -211,6 +211,7 @@ V5 & 2,045,567 & 0.694 & 0.0676 & 2.023 \\
 A0+V5 & 1,021,145,409 & 7.604 & 0.2565 & 7.682 \\
 \bottomrule\end{tabular}\end{center}
 
+\clearpage
 \begin{thebibliography}{9}
     \bibitem{sonicmaster2026} J. Melechovsky et al., ``SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering,'' \textit{ICML 2026}, \url{https://arxiv.org/abs/2508.03448}.
     \bibitem{tongyi2026} Y. Liu et al. (Tongyi AI Lab), ``A Hybrid Discriminative and Generative System for Universal Speech Enhancement,'' \textit{ICASSP 2026 URGENT Challenge}, \url{https://arxiv.org/abs/2601.19113}.
