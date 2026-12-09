@@ -145,6 +145,8 @@ Trên Dev, Iter1 đạt SSIM 0,8174, KL×1000 0,9520, FAD 0,1056 và PQ 7,5372. 
 
 Trên Locked Confirm (280 nguồn, 1.960 clip), v3 đã khóa đạt SSIM 0,8133, KL×1000 0,8075, FAD-CLAP 0,0502 và Audiobox PQ 7,6434. Có 14/15 guard đạt. Guard clip vượt ngưỡng. Trong W4 trên Dev, khi cả A0 và V5 dùng một prompt chung, ΔPQ của v3 so với A0 là −0,09457, CI 95% [−0,14375, −0,05029], với hai guard dark và vocal vượt ngưỡng. [Confirm](artifacts/10_extension/v5/confirm_1960/summary.json) · [W4](docs/v36/HANDOFF_FOR_THAO_ANH.md)
 
+Trên 117 clip Confirm mang nhãn volume, W1 đưa chênh lệch chuẩn hóa của Base-CTF từ +0,07425 xuống −0,00113. Trong W2, Δ FAD v3 − A0 tính trực tiếp là −0,03525. Ước lượng jackknife đã hiệu chỉnh độ chệch là −0,02637 với CI 95% [−0,03116, −0,02158]. [Đối chứng RMS và bất định của FAD](docs/v5_plan/REPORT.md)
+
 ### Chi phí suy luận
 
 Trên Tesla T4, nhóm chạy một clip làm nóng rồi đo riêng mỗi hệ thống trên cùng ba clip Dev dài 29,95 giây, batch size 1. RTF bằng thời gian thực thi chia cho thời lượng audio. VRAM là đỉnh cấp phát của PyTorch trong ba lượt đo. V5 chạy riêng nhận A0 đã lưu. Phép đo A0+V5 bao gồm cả hai bước và chuyển đổi PCM giữa chúng.

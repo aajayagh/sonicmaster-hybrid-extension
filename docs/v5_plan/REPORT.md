@@ -1,6 +1,6 @@
 # Kết quả thực hiện plan Hybrid V5
 
-Ngày 09/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../../PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
+Cập nhật 10/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../../PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
 
 ## W2 · Khoảng tin cậy của FAD-CLAP
 
@@ -8,13 +8,25 @@ Tập Confirm gồm 280 nguồn, mỗi nguồn bảy clip. Phép so đã đăng 
 
 Scorer lấy lại mẫu ghép theo nguồn 2.000 lần với seed 20261119. Mỗi lần tính hai FAD trên các embedding gộp. Khoảng BCa hiệu chỉnh độ chệch và dùng jackknife bỏ từng nguồn để tính gia tốc. Quy tắc dự phòng đã chốt trước khi xem kết quả mới. Khi mẫu bootstrap thiếu phần đuôi để ước lượng điểm cuối BCa, scorer báo rõ chẩn đoán và dùng jackknife chia 20 nhóm cân bằng, mỗi nhóm gồm 14 nguồn. Bảng kết quả phân biệt Δ trên toàn tập với tâm ước lượng jackknife. Phép thử hồi quy đối chiếu với SciPy dùng dữ liệu mô phỏng và kiểm tra rằng cache percentile cũ không bị dùng lại. [Scorer](../../scripts/extension/v5_confirm_score.py) · [Phép thử](../../scripts/extension/test_v5_confirm_fad.py)
 
-Kaggle còn giữ danh sách mẫu, audio đầu vào/A0 và các bản render Base-CTF/v3 trong bốn shard. Trong các đầu ra V5 tìm được, notebook render xuất FLAC và thông tin suy luận, còn notebook baseline PQ xuất điểm PQ. Chưa tìm thấy ba ma trận CLAP lịch sử khớp SHA. Chạy lại chính xác W2 từ tệp gộp bằng `python -m scripts.extension.v5_confirm_score w2 --clap-cache /path/to/clap_embeddings.npz`. Dạng tách đôi dùng `baseline_scores/clap_embeddings.npz` (hoặc `gpu_baseline_scores`) và `v5_scores/clap_embeddings.npz` trong thư mục Confirm. [Dataset Confirm](https://www.kaggle.com/datasets/tietietie/sonicmaster-v5-confirm-1960-inputs)
+**W2 hoàn tất bằng cách trích lại CLAP từ audio lưu trên Kaggle.** Ba ma trận có cùng thứ tự 1.960 ID và dùng đúng SHA-256 của scorer. FAD tính lại là 0,08546542 cho A0 và 0,05021490 cho v3. Sai lệch lớn nhất khi đối chiếu hai FAD, Δ và hai mút percentile cũ là 0,00000308, trong dung sai đăng ký 0,00001. Các ma trận tái trích có SHA khác bộ ma trận lịch sử. [Phiếu đối chiếu](../../artifacts/10_extension/v5/plan_followup/w2_confirm_replay.json) · [Nguồn audio Confirm](https://www.kaggle.com/datasets/tietietie/sonicmaster-v5-confirm-1960-inputs)
+
+| Phép tính | Ước lượng Δ FAD (v3 − A0) | CI 95% | Diễn giải |
+|---|---:|---:|---|
+| Percentile lịch sử | −0,035252 | [−0,047599, −0,036162] | Giá trị đã công bố |
+| Percentile tái lập, 2.000 lượt | −0,035251 | [−0,047597, −0,036160] | Đối chiếu cùng giao thức |
+| Jackknife hiệu chỉnh độ chệch, 20 nhóm | **−0,026369** | **[−0,031160, −0,021579]** | Kết quả W2, mỗi lần bỏ 14 nguồn |
+
+Có 1.973/2.000 lượt bootstrap cho Δ thấp hơn giá trị toàn tập. CI BCa có mút trên sát cực đại quan sát nên áp dụng quy tắc jackknife đã đăng ký. Khoảng cuối là khoảng cho ước lượng jackknife đã hiệu chỉnh. Một phép tính độc lập dùng SVD trên các tích chéo từ mẫu tái lập cả điểm và hai mút với sai lệch tuyệt đối tối đa 0,000000069. [Kiểm tra số học](../../artifacts/10_extension/v5/plan_followup/w2_numeric_check.json)
+
+Lệnh tái lập từ audio và các phiếu trích xuất là \`python -m scripts.extension.v5_confirm_score w2 --replay-dir /path/to/replay\`. Nếu có tệp embedding lịch sử, dùng \`--clap-cache /path/to/clap_embeddings.npz\` để đối chiếu tới SHA của từng ma trận. [Mã trích CLAP](../../scripts/extension/v5_confirm_clap_replay.py)
 
 ## W1 · Âm lượng Base-CTF
 
 Trên Dev, 280 audio input, 280 A0 và 40 clean có sẵn theo manifest của V36. Bản render Base-CTF Dev được dựng lại từ checkpoint đóng băng. Phép đối chứng lấy PCM16 trước, nhân với tỉ số RMS của A0 đã căn thời gian và Base-CTF, rồi lượng tử hóa như khi xuất WAV. Guard volume dùng RMS của tín hiệu mono so với clean trên các clip có nhãn volume. Trung bình input, A0 và Base-CTF trước xử lý phải tái lập số đã công bố. [Mã W1](../../scripts/extension/v5_w1_rms.py)
 
 **Dev hoàn tất.** Cả 280 clip từ 40 nguồn đã qua phép cân RMS. Trên 22 clip mang nhãn volume, chênh lệch chuẩn hóa so với A0 giảm từ +0,154414 xuống +0,004153. Base-CTF chuyển sang đạt ngưỡng +0,05. Sai khác lớn nhất so với ba trung bình gốc trước cân là 6,91×10⁻⁹. Kết luận này chỉ áp dụng cho guard volume. [Số liệu Dev](../../artifacts/10_extension/v5/plan_followup/w1_dev.json) · [Hệ số RMS của từng clip](../../artifacts/10_extension/v5/plan_followup/w1_dev.csv)
+
+**Confirm hoàn tất trên 1.960 bản render Base-CTF lưu từ lần chạy khóa.** Có 117 clip mang nhãn volume. Sai số trung bình giảm từ 0,067143 xuống 0,053107 sau cân RMS, so với A0 là 0,053317. Chênh lệch chuẩn hóa giảm từ +0,074252 xuống −0,001130 và đạt ngưỡng +0,05. Ba trung bình gốc trước xử lý khớp với bảng Confirm. [Số liệu Confirm](../../artifacts/10_extension/v5/plan_followup/w1_confirm.json) · [Hệ số RMS theo clip](../../artifacts/10_extension/v5/plan_followup/w1_confirm.csv)
 
 ## W5 · Hai nguồn ngoại lai
 
@@ -44,6 +56,10 @@ Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/
 
 [Số đo từng clip](../../artifacts/10_extension/v5/plan_followup/cost.json) · [Job Kaggle](https://www.kaggle.com/code/maitvng/sc203-v5-plan-cost-r1) · [Mã đo](../../scripts/extension/v5_profile_inference.py)
 
-## Các mốc sau P0
+## Giao thức pilot B3–B5
 
-B3 đánh giá predictor chỉ nhận audio suy giảm. B4 so các target cho radar. B5 so radar global và local cùng dung lượng. Thảo Anh chốt cấu hình và γ trước khi train sạch và chấm Official Test 7.000.
+B3 huấn luyện predictor chỉ nhận audio suy giảm. Mô hình có 1.936.192 tham số, so với 1.953.094 tham số trainable của v3. Encoder, residual, hệ số chuẩn hóa và đường suy luận đều dùng x. Pilot Train gồm 400 nguồn, Pilot Val gồm 80 nguồn. Lượt train dùng 20 epoch, batch 12, crop 4 giây và seed 20261201. Từ epoch 6, chọn checkpoint theo cùng tổng loss validation của thí nghiệm v3. Bảng Dev dùng cùng 280 clip, bốn metric và 15 guard cho đối chứng.
+
+B4 giữ 28 đặc trưng radar, cặp (x, S) và trọng số từng ô cố định để so hard winner, sigmoid của chênh lệch modulation chưa chuẩn hóa (nhiệt độ 0,08) và relative utility theo log-magnitude. So riêng tác động của cặp tạo target bằng modulation trên (x, S), (P, S) và (keepP, routeS). Mỗi radar học trong 40 epoch và chọn epoch có weighted BCE thấp nhất trên Pilot Val. B5 dùng target modulation gốc, cùng 92.473 tham số. Đầu global gộp đặc trưng trên toàn clip trước lớp dự đoán. Một logit duy nhất được dùng ở mọi cửa sổ khi suy luận bài dài.
+
+Quy tắc chọn trước khi xem kết quả mới. Mỗi radar được gắn vào Stage 2 v3 đóng băng để đo trên Dev. Trong ba target thay thế và trong hai cặp tín hiệu thay thế, mỗi nhóm chọn một radar theo Spearman với lợi ích log-magnitude của hành động trên reverb ở Pilot Val. Nếu bằng nhau, dùng Spearman modulation rồi thứ tự tên. Hai radar đã chọn cùng radar global B5 được huấn luyện lại Stage 2 với lịch v3. Bảng kết quả ghi rõ lượt sàng lọc trên Stage 2 đóng băng và lượt huấn luyện đầy đủ. Thảo Anh chốt cấu hình và γ trước khi train sạch và chấm Official Test 7.000.

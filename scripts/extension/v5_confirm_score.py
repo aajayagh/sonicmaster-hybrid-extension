@@ -184,12 +184,16 @@ def fad_cache_key(emb):
                            for arm in ("clean", "A0", "blind_route_v3")}}
 
 
-def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
+def prepare_fad(rows, baseline_dir, *, merged=None, locked=False, replay=None):
     ids = [r["sample_id"] for r in rows]
     names = ("clean", "A0", "blind_route_v3")
     caches = [(merged, names)] if merged else [
         (OUT / baseline_dir / "clap_embeddings.npz", names[:2]),
         (OUT / "v5_scores" / "clap_embeddings.npz", names[2:])]
+    receipts = {}
+    if replay is not None:
+        caches = [(replay / (arm + ".npz"), (arm,)) for arm in names]
+        receipts = {arm: json.loads((replay / (arm + ".json")).read_text()) for arm in names}
     emb = {}
     for path, arms in caches:
         with np.load(path, allow_pickle=False) as bundle:
@@ -207,9 +211,21 @@ def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
         protocol_bytes = (OUT / "protocol.json").read_bytes().replace(b"\r\n", b"\n")
         hashes = {hashlib.sha256(data).hexdigest() for data in
                   (protocol_bytes, protocol_bytes.replace(b"\n", b"\r\n"))}
-        if (archive["key"]["protocol_sha256"] not in hashes
-                or fad_cache_key(emb)["embeddings"] != archive["key"]["embeddings"]):
-            raise ValueError("Confirm protocol or embedding SHA-256 differs from the historical FAD cache")
+        key = fad_cache_key(emb)
+        if archive["key"]["protocol_sha256"] not in hashes:
+            raise ValueError("Frozen Confirm protocol differs")
+        if replay is None and key["embeddings"] != archive["key"]["embeddings"]:
+            raise ValueError("Embedding SHA-256 differs from historical FAD cache")
+        if replay is not None:
+            weights = {name: protocol["scorers_sha256"]["tmp/rescore_failure_segments/" + name]
+                       for name in ("630k-audioset-best.pt", "roberta_config.json")}
+            for arm, receipt in receipts.items():
+                if (receipt["arm"] != arm or receipt["weights"] != weights
+                        or receipt["array_sha256"] != key["embeddings"][arm]
+                        or receipt["protocol_sha256"] != key["protocol_sha256"]
+                        or not receipt["ordered_inputs_sha256"]):
+                    raise ValueError("Unregistered re-extraction input for " + arm)
+
     config = protocol["bootstrap"]
     blocks = {src: [] for src in sorted({row["source_id"] for row in rows})}
     for i, row in enumerate(rows):
@@ -218,13 +234,22 @@ def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
     result = paired_fad_interval(emb, list(blocks.values()), draws, reuse_precomputed=True)
     if locked:
         old = json.loads((OUT / "bootstrap_ci.json").read_text())["all"]["blind_route_v3_vs_A0"]["fad_clap"]
-        if not np.allclose([old["delta"], *old["ci95"]], [result["delta"], *result["percentile_ci95"]],
-                           atol=1e-5, rtol=0):
-            raise ValueError("Historical point or percentile interval failed replay")
-        dest = OUT.parent / "plan_followup/w2_confirm.json"
+        systems = json.loads((OUT / "summary.json").read_text())["groups"]["all"]["systems"]
+        actual = {arm: fad_from_covariance(emb["clean"], emb[arm]) for arm in names[1:]}
+        errors = {arm: actual[arm] - systems[arm]["fad_clap"] for arm in actual}
+        replay_error = max(abs(v) for v in [*errors.values(), old["delta"] - result["delta"],
+                                            *np.subtract(old["ci95"], result["percentile_ci95"])])
+        if replay_error > 1e-5 and replay is None:
+            raise ValueError("Historical FAD or percentile interval failed replay")
+        filename = "w2_confirm.json" if replay is None else "w2_confirm_replay.json"
+        dest = OUT.parent / "plan_followup" / filename
         record = dict(contrast="blind_route_v3 minus A0", clips=len(ids), seed=config["seed"],
                       original=old, revised=result, hashes=fad_cache_key(emb),
-                      archive_protocol_sha256=archive["key"]["protocol_sha256"])
+                      archive_protocol_sha256=archive["key"]["protocol_sha256"], arm_fad=actual,
+                      arm_fad_delta_from_archive=errors, original_matrix_hashes=archive["key"]["embeddings"],
+                      exact_arrays=(fad_cache_key(emb)["embeddings"] == archive["key"]["embeddings"]),
+                      historical_metrics_reproduced=bool(replay_error <= 1e-5), tolerance=1e-5,
+                      max_abs_replay_error=replay_error, extraction=receipts)
         dest.parent.mkdir(parents=True, exist_ok=True)
         with NamedTemporaryFile("w", dir=dest.parent, delete=False) as tmp:
             json.dump(record, tmp, indent=2, allow_nan=False)
@@ -361,12 +386,15 @@ if __name__ == "__main__":
     parser.add_argument("--perceptual-baseline-dir", choices=("baseline_scores", "gpu_baseline_scores"),
                         default="baseline_scores")
     parser.add_argument("--clap-cache", type=Path, help="Merged Confirm CLAP archive for W2")
+    parser.add_argument("--replay-dir", type=Path, help="Three audited, freshly extracted W2 arms")
     args = parser.parse_args()
+    if args.replay_dir and args.clap_cache:
+        parser.error("Choose historical merged cache or audited re-extraction")
     if args.step == "match":
         matched_manifest()
     elif args.step == "w2":
         selection = json.loads((OUT / "protocol.json").read_text())["selection"]
-        prepare_fad(selection, args.perceptual_baseline_dir, merged=args.clap_cache, locked=True)
+        prepare_fad(selection, args.perceptual_baseline_dir, merged=args.clap_cache, locked=True, replay=args.replay_dir)
     else:
         filename = "inputs.json" if args.step == "spectral" and args.score_arms == "baseline" else "manifest.json"
         rows = json.loads((OUT / filename).read_text(encoding="utf-8"))

@@ -1,0 +1,11 @@
+{
+  "method": "Nuclear norm of centered sample-factor cross product; equal clean rows compressed by sqrt multiplicity.",
+  "point": -0.035250522391914174,
+  "pseudovalue_mean": -0.026369096778114498,
+  "ci95": [
+    -0.031159622020062235,
+    -0.02157857153616676
+  ],
+  "maximum_absolute_difference": 6.839388194332385e-08,
+  "deleted_source_groups": 20
+}
