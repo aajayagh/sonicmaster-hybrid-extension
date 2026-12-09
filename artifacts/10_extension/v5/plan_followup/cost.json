@@ -1,0 +1,85 @@
+{
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "arms": {
+    "A0": {
+      "parameters": 1019099842,
+      "warmup_id": "1029127_deg1",
+      "samples": [
+        {
+          "sample_id": "1029127_deg2",
+          "seconds": 5.153913440999986,
+          "peak_bytes": 8187419648,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg1",
+          "seconds": 5.1917744200000016,
+          "peak_bytes": 8187980800,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg3",
+          "seconds": 5.226698303999967,
+          "peak_bytes": 8190858240,
+          "duration": 29.95374149659864
+        }
+      ],
+      "rtf": 0.1732937232206118,
+      "peak_allocated_bytes": 8190858240
+    },
+    "V5": {
+      "parameters": 2045567,
+      "warmup_id": "1029127_deg1",
+      "samples": [
+        {
+          "sample_id": "1029127_deg2",
+          "seconds": 2.015709608999998,
+          "peak_bytes": 745370624,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg1",
+          "seconds": 2.042164864999961,
+          "peak_bytes": 745370624,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg3",
+          "seconds": 2.0126252900000168,
+          "peak_bytes": 745370624,
+          "duration": 29.95374149659864
+        }
+      ],
+      "rtf": 0.0675541625263442,
+      "peak_allocated_bytes": 745370624
+    },
+    "A0+V5": {
+      "parameters": 1021145409,
+      "warmup_id": "1029127_deg1",
+      "samples": [
+        {
+          "sample_id": "1029127_deg2",
+          "seconds": 7.578271184000016,
+          "peak_bytes": 8163656704,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg1",
+          "seconds": 7.689765894000004,
+          "peak_bytes": 8162319360,
+          "duration": 29.95374149659864
+        },
+        {
+          "sample_id": "1033260_deg3",
+          "seconds": 7.7770497579999756,
+          "peak_bytes": 8164776960,
+          "duration": 29.95374149659864
+        }
+      ],
+      "rtf": 0.25645195652343744,
+      "peak_allocated_bytes": 8164776960
+    }
+  },
+  "metric": "Wall seconds divided by common audio duration, warm process, one clip at a time."
+}

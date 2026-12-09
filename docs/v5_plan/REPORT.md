@@ -34,7 +34,15 @@ Các hiệu số lấy v3 trừ A0. Guard clip đo sai số độ phẳng phổ 
 
 ## W3/W4 · Bản thảo và chi phí
 
-Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/bright, kết quả B1/B2, Iter1, W4 và Confirm. Bảng Dev có thêm Reverb MSD của A0 (0,3853) và các số Non-Reverb của A0 (SSIM 0,6299, KL×1000 0,8812, PQ 7,6761). Phép đo chi phí chạy riêng A0, V5 và chuỗi A0+V5 trên cùng các clip Dev, cùng máy T4, với một lượt làm nóng trước ba lượt bấm giờ. [Bản tiếng Việt](../../Report-v5.md) · [Nguồn LaTeX](../../SC203_Week05_Music_Restoration.tex) · [Mã đo](../../scripts/extension/v5_profile_inference.py)
+Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/bright, kết quả B1/B2, Iter1, W4 và Confirm. Bảng Dev có thêm Reverb MSD của A0 (0,3853) và các số Non-Reverb của A0 (SSIM 0,6299, KL×1000 0,8812, PQ 7,6761). Trên Tesla T4, nhóm chạy một clip làm nóng rồi đo riêng mỗi hệ thống trên cùng ba clip Dev dài 29,95 giây, batch size 1. RTF bằng thời gian thực thi chia cho thời lượng audio. VRAM là đỉnh cấp phát của PyTorch trong ba lượt đo. V5 chạy riêng nhận A0 đã lưu. Phép đo A0+V5 bao gồm cả hai bước và chuyển đổi PCM giữa chúng.
+
+| Hệ thống | Số tham số | VRAM cấp phát cực đại (GiB) | RTF | Giây/clip |
+|---|---:|---:|---:|---:|
+| A0 | 1,019,099,842 | 7.628 | 0.1733 | 5.191 |
+| V5 | 2,045,567 | 0.694 | 0.0676 | 2.023 |
+| A0+V5 | 1,021,145,409 | 7.604 | 0.2565 | 7.682 |
+
+[Số đo từng clip](../../artifacts/10_extension/v5/plan_followup/cost.json) · [Job Kaggle](https://www.kaggle.com/code/maitvng/sc203-v5-plan-cost-r1) · [Mã đo](../../scripts/extension/v5_profile_inference.py)
 
 ## Các mốc sau P0
 

@@ -145,4 +145,16 @@ Trên Dev, Iter1 đạt SSIM 0,8174, KL×1000 0,9520, FAD 0,1056 và PQ 7,5372. 
 
 Trên Locked Confirm (280 nguồn, 1.960 clip), v3 đã khóa đạt SSIM 0,8133, KL×1000 0,8075, FAD-CLAP 0,0502 và Audiobox PQ 7,6434. Có 14/15 guard đạt. Guard clip vượt ngưỡng. Trong W4 trên Dev, khi cả A0 và V5 dùng một prompt chung, ΔPQ của v3 so với A0 là −0,09457, CI 95% [−0,14375, −0,05029], với hai guard dark và vocal vượt ngưỡng. [Confirm](artifacts/10_extension/v5/confirm_1960/summary.json) · [W4](docs/v36/HANDOFF_FOR_THAO_ANH.md)
 
+### Chi phí suy luận
+
+Trên Tesla T4, nhóm chạy một clip làm nóng rồi đo riêng mỗi hệ thống trên cùng ba clip Dev dài 29,95 giây, batch size 1. RTF bằng thời gian thực thi chia cho thời lượng audio. VRAM là đỉnh cấp phát của PyTorch trong ba lượt đo. V5 chạy riêng nhận A0 đã lưu. Phép đo A0+V5 bao gồm cả hai bước và chuyển đổi PCM giữa chúng.
+
+| Hệ thống | Số tham số | VRAM cấp phát cực đại (GiB) | RTF | Giây/clip |
+|---|---:|---:|---:|---:|
+| A0 | 1,019,099,842 | 7.628 | 0.1733 | 5.191 |
+| V5 | 2,045,567 | 0.694 | 0.0676 | 2.023 |
+| A0+V5 | 1,021,145,409 | 7.604 | 0.2565 | 7.682 |
+
+[Số đo từng clip](artifacts/10_extension/v5/plan_followup/cost.json)
+
 Các đối chứng B3, B4 và B5 dùng Pilot/Dev. Nhóm khóa cấu hình trước khi train sạch và chấm Official Test 7.000. [Báo cáo W1, W2, W5 và chi phí](docs/v5_plan/REPORT.md)

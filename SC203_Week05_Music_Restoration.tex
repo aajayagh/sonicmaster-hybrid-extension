@@ -200,6 +200,15 @@ On Dev, Iter1 gave SSIM 0.8174, KL$\times1000$ 0.9520, FAD 0.1056 and PQ 7.5372.
 \subsection*{Confirmation and remaining comparisons}
 Locked Confirm produced 14/15 passing checks. The six clipping outliers are reported with their routing diagnostics in the branch report. The W4 common-prompt test flagged dark and vocal on Dev. Configuration selection uses Pilot Val and Dev. The official 7,000-clip comparison follows fresh training on the independent validation-source split. The planned listening study uses ratings from human listeners.
 
+\subsection*{Inference cost on Tesla T4}
+We measured three fixed Dev clips of 29.95 seconds each after one warmup, at batch size one. RTF divides processing time by audio duration. Peak allocated GPU memory is measured separately for each resident system. Standalone V5 receives a stored A0 signal.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+System & Parameters & Peak (GiB) & RTF & Seconds/clip \\ \midrule
+A0 & 1,019,099,842 & 7.628 & 0.1733 & 5.191 \\
+V5 & 2,045,567 & 0.694 & 0.0676 & 2.023 \\
+A0+V5 & 1,021,145,409 & 7.604 & 0.2565 & 7.682 \\
+\bottomrule\end{tabular}\end{center}
+
 \begin{thebibliography}{9}
     \bibitem{sonicmaster2026} J. Melechovsky et al., ``SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering,'' \textit{ICML 2026}, \url{https://arxiv.org/abs/2508.03448}.
     \bibitem{tongyi2026} Y. Liu et al. (Tongyi AI Lab), ``A Hybrid Discriminative and Generative System for Universal Speech Enhancement,'' \textit{ICASSP 2026 URGENT Challenge}, \url{https://arxiv.org/abs/2601.19113}.

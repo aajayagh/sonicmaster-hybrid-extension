@@ -667,6 +667,8 @@ Shard5-16 chua chuan bi. Coordinator van running, pause_new=False. Haiworker dan
 | **`V4-3` (`Dilated MF9 + MelKL`)** | Giãn tầm lọc lên **9 tap `{-18,-12,-8,-5,-3,-2,-1,0,+1}` (~220 ms)**; **Free Gate** (`bias=-1.5`, `λ_g=0.0`); thêm **`MelKLLoss` (`λ_kl=2.0`)**, tăng `λ_ms=0.5`; **Output RMS match `rms(s)`** | `1.69M` | `0.8236` | `1.1135` | **`0.1775`** | **`7.3809`** | **`2/12`** |
 | **`V4-4` (`+Additive Residual R`)** | Nền `V4-3` + nhánh **Additive Complex Residual $R_\theta(Z_x, Z_s)$** (zero-init, scale theo `band_rms`); tăng `λ_ms=1.0`, `λ_kl=2.5` | `1.95M` | `0.8284` | **`1.0468`** | `0.1865` | `7.3339` | **`2/12`** |
 
+Ghi chú đối chiếu ngày 09/12/2026. Bảng lịch sử này dùng mốc A0 FAD 0,2083. Bảng Dev khớp theo ID dùng 0,1674 với cửa sổ CLAP giữa clip dài tối đa 10 giây. Confirm 1.960 dùng 0,0855 trên tập nguồn riêng. Mỗi chênh lệch trong báo cáo V5 dùng mốc A0 của cùng tập và giao thức. [Dev](artifacts/10_extension/v4/matched_dev_recheck/summary.json) · [Confirm](artifacts/10_extension/v5/confirm_1960/summary.json)
+
 - **Phân tích `V4-3` (`nthkhanh/sonicmaster-v4-pilot-v4-3-run`, Ep 20):**
   - Sửa triệt để `4/6` guard lỗi của `V4-2`: `boom` (`+0.167 → -0.011`), `mic` (`+0.082 → +0.012`), `vocal` (`+0.181 → -0.030`), `volume` (`+0.087 → +0.005`).
   - `FAD-CLAP = 0.1775` (tốt hơn `A0 = 0.2083` khoảng `-14.8%`), `Reverb_106 ΔPQ` cải thiện từ `-0.7072 → -0.6439`, `Clip_48 ΔPQ` từ `-0.4420 → -0.3991`.
