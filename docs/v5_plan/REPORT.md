@@ -18,7 +18,7 @@ Scorer lấy lại mẫu ghép theo nguồn 2.000 lần với seed 20261119. M�
 
 Có 1.973/2.000 lượt bootstrap cho Δ thấp hơn giá trị toàn tập. CI BCa có mút trên sát cực đại quan sát nên áp dụng quy tắc jackknife đã đăng ký. Khoảng cuối là khoảng cho ước lượng jackknife đã hiệu chỉnh. Một phép tính độc lập dùng SVD trên các tích chéo từ mẫu tái lập cả điểm và hai mút với sai lệch tuyệt đối tối đa 0,000000069. [Kiểm tra số học](../../artifacts/10_extension/v5/plan_followup/w2_numeric_check.json)
 
-Lệnh tái lập từ audio và các phiếu trích xuất là \`python -m scripts.extension.v5_confirm_score w2 --replay-dir /path/to/replay\`. Nếu có tệp embedding lịch sử, dùng \`--clap-cache /path/to/clap_embeddings.npz\` để đối chiếu tới SHA của từng ma trận. [Mã trích CLAP](../../scripts/extension/v5_confirm_clap_replay.py)
+Lệnh tái lập từ audio và các phiếu trích xuất là `python -m scripts.extension.v5_confirm_score w2 --replay-dir /path/to/replay`. Nếu có tệp embedding lịch sử, dùng `--clap-cache /path/to/clap_embeddings.npz` để đối chiếu tới SHA của từng ma trận. [Mã trích CLAP](../../scripts/extension/v5_confirm_clap_replay.py)
 
 ## W1 · Âm lượng Base-CTF
 
@@ -63,3 +63,7 @@ B3 huấn luyện predictor chỉ nhận audio suy giảm. Mô hình có 1.936.1
 B4 giữ 28 đặc trưng radar, cặp (x, S) và trọng số từng ô cố định để so hard winner, sigmoid của chênh lệch modulation chưa chuẩn hóa (nhiệt độ 0,08) và relative utility theo log-magnitude. So riêng tác động của cặp tạo target bằng modulation trên (x, S), (P, S) và (keepP, routeS). Mỗi radar học trong 40 epoch và chọn epoch có weighted BCE thấp nhất trên Pilot Val. B5 dùng target modulation gốc, cùng 92.473 tham số. Đầu global gộp đặc trưng trên toàn clip trước lớp dự đoán. Một logit duy nhất được dùng ở mọi cửa sổ khi suy luận bài dài.
 
 Quy tắc chọn trước khi xem kết quả mới. Mỗi radar được gắn vào Stage 2 v3 đóng băng để đo trên Dev. Trong ba target thay thế và trong hai cặp tín hiệu thay thế, mỗi nhóm chọn một radar theo Spearman với lợi ích log-magnitude của hành động trên reverb ở Pilot Val. Nếu bằng nhau, dùng Spearman modulation rồi thứ tự tên. Hai radar đã chọn cùng radar global B5 được huấn luyện lại Stage 2 với lịch v3. Bảng kết quả ghi rõ lượt sàng lọc trên Stage 2 đóng băng và lượt huấn luyện đầy đủ. Thảo Anh chốt cấu hình và γ trước khi train sạch và chấm Official Test 7.000.
+
+## B3 · Lượt huấn luyện
+
+Kaggle đã nhận lượt B3 đầu tiên trên worker riêng của dự án. Gói train đọc x và RMS của x từ bộ pilot. Kiểm thử đã chạy được cả forward, backward và suy luận khi tệp mẫu chỉ chứa x và RMS của nó. [Lượt Kaggle](https://www.kaggle.com/code/maitvng/sc203-v5-plan-b3-r1) · [Đăng ký đầu vào và mã SHA](../../artifacts/10_extension/v5/plan_followup/b3/run.json) · [Mã huấn luyện](../../scripts/extension/v5_b3_predictive.py)
