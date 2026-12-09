@@ -8,6 +8,8 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import numpy as np
 
@@ -113,21 +115,67 @@ def fad_from_covariance(x, y):
 
 
 def paired_fad_interval(emb, cluster_indices, draws, *, reuse_precomputed=False):
-    sampled = []
-    cache_path = OUT / "fad_bootstrap_cache.json"
-    key = fad_cache_key(emb) if reuse_precomputed else None
-    for i, draw in enumerate(draws, 1):
-        if key is not None and (i == 1 or i % 25 == 0) and cache_path.is_file():
-            cached = json.loads(cache_path.read_text(encoding="utf-8"))
-            if cached.get("key") == key:
-                return cached["ci95"]
-        ix = np.concatenate([cluster_indices[j] for j in draw])
-        clean = emb["clean"][ix]
-        sampled.append(fad_from_covariance(clean, emb["blind_route_v3"][ix]) -
-                       fad_from_covariance(clean, emb["A0"][ix]))
-        if i % 100 == 0:
-            print(f"Paired FAD bootstrap {i}/{len(draws)}", flush=True)
-    return np.percentile(sampled, [2.5, 97.5]).tolist()
+    """Paired source bootstrap with delete-one acceleration, keeping the legacy receipt."""
+    from scipy.stats import t
+    from scripts.v36.summarize_scores import bca
+
+    clusters = [np.asarray(ix, dtype=np.intp) for ix in cluster_indices]
+    n = len(clusters)
+    full = np.arange(len(emb["clean"]))
+    if n < 3 or not np.array_equal(np.sort(np.concatenate(clusters)), full):
+        raise ValueError("Invalid source partition")
+    if draws.ndim != 2 or draws.shape[1] != n or len(draws) < 2 or draws.min() < 0 or draws.max() >= n:
+        raise ValueError("Invalid paired source draws")
+    offsets = np.cumsum([len(ix) for ix in clusters], dtype="<i8")
+    key = dict(fad_cache_key(emb), method="source-bca-v1",
+               draws_sha256=hashlib.sha256(np.asarray(draws, dtype="<i8").tobytes()).hexdigest(),
+               clusters_sha256=hashlib.sha256(offsets.tobytes() + np.concatenate(clusters).astype("<i8").tobytes()).hexdigest())
+    cache = OUT / "fad_bootstrap_cache_bca.json"
+    if reuse_precomputed and cache.is_file():
+        cached = json.loads(cache.read_text())
+        if cached.get("key") == key:
+            return cached["result"]
+
+    def delta(indices):
+        clean = emb["clean"][indices]
+        return (fad_from_covariance(clean, emb["blind_route_v3"][indices])
+                - fad_from_covariance(clean, emb["A0"][indices]))
+
+    point = delta(full)
+    boots = np.empty(len(draws))
+    for i, draw in enumerate(draws):
+        boots[i] = delta(np.concatenate([clusters[j] for j in draw]))
+        if (i + 1) % 100 == 0:
+            print(f"Paired source bootstrap {i + 1}/{len(draws)}", flush=True)
+    jack = np.array([delta(np.setdiff1d(full, ix, assume_unique=True)) for ix in clusters])
+    if not np.isfinite(boots).all() or not np.isfinite(jack).all() or not np.isfinite(point):
+        raise ValueError("Non-finite FAD replicate")
+    corrected = bca(point, boots, jack)
+    ci = corrected["ci95"]
+    ordered = np.sort(boots)
+    result = dict(delta=point, ci95=ci, method="paired source BCa", draws=len(draws), sources=n,
+                  bootstrap_range=[float(ordered[0]), float(ordered[-1])],
+                  draws_below_point=int(np.sum(boots < point)),
+                  percentile_ci95=np.quantile(boots, [0.025, 0.975]).tolist(), bca_ci95=ci)
+    # Two order statistics must support each tail. A clipped BCa endpoint at the
+    # simulation boundary is otherwise reported as if its tail had been observed.
+    if ci is None or ci[0] < ordered[1] or ci[1] > ordered[-2]:
+        groups = 20 if n % 20 == 0 else n
+        perm = np.random.default_rng(20261119).permutation(n)
+        blocked = np.array([delta(np.setdiff1d(full, np.concatenate([clusters[k] for k in block])))
+                            for block in np.split(perm, groups)])
+        pseudo = groups * point - (groups - 1) * blocked
+        center = float(pseudo.mean())
+        half_width = t.ppf(0.975, groups - 1) * pseudo.std(ddof=1) / np.sqrt(groups)
+        result.update(method="paired delete-group jackknife t", ci95=[center-half_width, center+half_width],
+                      jackknife_estimate=center, deleted_sources_per_group=n // groups,
+                      jackknife_groups=groups, group_seed=20261119,
+                      fallback_reason="BCa pole or endpoint outside supported empirical tails")
+    if reuse_precomputed:
+        with NamedTemporaryFile("w", dir=cache.parent, delete=False) as tmp:
+            json.dump(dict(key=key, result=result), tmp, indent=2, allow_nan=False)
+        Path(tmp.name).replace(cache)
+    return result
 
 
 def fad_cache_key(emb):
@@ -136,25 +184,46 @@ def fad_cache_key(emb):
                            for arm in ("clean", "A0", "blind_route_v3")}}
 
 
-def prepare_fad(rows, baseline_dir):
-    from scripts.extension.v4_rescore_dev import save
-
+def prepare_fad(rows, baseline_dir, *, merged=None, locked=False):
     ids = [r["sample_id"] for r in rows]
-    with (np.load(OUT / baseline_dir / "clap_embeddings.npz", allow_pickle=False) as baseline,
-          np.load(OUT / "v5_scores" / "clap_embeddings.npz", allow_pickle=False) as v5):
-        if list(baseline["ids"]) != ids or list(v5["ids"]) != ids:
-            raise ValueError("CLAP ID order differs from frozen manifest")
-        emb = {"clean": baseline["clean"], "A0": baseline["A0"], "blind_route_v3": v5["blind_route_v3"]}
-    if any(not np.isfinite(matrix).all() or len(matrix) != len(ids) for matrix in emb.values()):
-        raise ValueError("Invalid CLAP coverage")
-    config = json.loads((OUT / "protocol.json").read_text(encoding="utf-8"))["bootstrap"]
-    source_ids = sorted({row["source_id"] for row in rows})
-    blocks = {src: [] for src in source_ids}
-    for index, row in enumerate(rows):
-        blocks[row["source_id"]].append(index)
+    names = ("clean", "A0", "blind_route_v3")
+    caches = [(merged, names)] if merged else [
+        (OUT / baseline_dir / "clap_embeddings.npz", names[:2]),
+        (OUT / "v5_scores" / "clap_embeddings.npz", names[2:])]
+    emb = {}
+    for path, arms in caches:
+        with np.load(path, allow_pickle=False) as bundle:
+            if list(bundle["ids"]) != ids:
+                raise ValueError(f"CLAP ID order differs from frozen manifest: {path}")
+            emb.update({arm: bundle[arm] for arm in arms})
+    protocol = json.loads((OUT / "protocol.json").read_text())
+    shape = (len(ids), 512)
+    if any(matrix.shape != shape or not np.isfinite(matrix).all() for matrix in emb.values()):
+        raise ValueError("Invalid CLAP shape or coverage")
+    if locked:
+        archive = json.loads((OUT / "fad_bootstrap_cache.json").read_text())
+        if fad_cache_key(emb) != archive["key"]:
+            raise ValueError("Confirm protocol or embedding SHA-256 differs from the historical FAD cache")
+    config = protocol["bootstrap"]
+    blocks = {src: [] for src in sorted({row["source_id"] for row in rows})}
+    for i, row in enumerate(rows):
+        blocks[row["source_id"]].append(i)
     draws = np.random.default_rng(config["seed"]).integers(len(blocks), size=(config["replicates"], len(blocks)))
-    interval = paired_fad_interval(emb, list(blocks.values()), draws)
-    save(OUT / "fad_bootstrap_cache.json", dict(key=fad_cache_key(emb), ci95=interval))
+    result = paired_fad_interval(emb, list(blocks.values()), draws, reuse_precomputed=True)
+    if locked:
+        old = json.loads((OUT / "bootstrap_ci.json").read_text())["all"]["blind_route_v3_vs_A0"]["fad_clap"]
+        if not np.allclose([old["delta"], *old["ci95"]], [result["delta"], *result["percentile_ci95"]],
+                           atol=1e-5, rtol=0):
+            raise ValueError("Historical point or percentile interval failed replay")
+        dest = OUT.parent / "plan_followup/w2_confirm.json"
+        record = dict(contrast="blind_route_v3 minus A0", clips=len(ids), seed=config["seed"],
+                      original=old, revised=result, hashes=fad_cache_key(emb))
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with NamedTemporaryFile("w", dir=dest.parent, delete=False) as tmp:
+            json.dump(record, tmp, indent=2, allow_nan=False)
+            tmp.write("\n")
+        Path(tmp.name).replace(dest)
+    return result
 
 
 def summarize(rows):
@@ -209,10 +278,7 @@ def summarize(rows):
                 sampled = sums[draws].sum(axis=1) / counts[draws].sum(axis=1)
                 result[k] = dict(delta=float(deltas.mean()), ci95=np.percentile(sampled, [2.5, 97.5]).tolist())
             if group == "all" and base == "A0":
-                ci = paired_fad_interval(emb, cluster_indices, draws, reuse_precomputed=True)
-                result["fad_clap"] = dict(delta=groups[group]["systems"][alt]["fad_clap"] -
-                                          groups[group]["systems"][base]["fad_clap"],
-                                          ci95=ci)
+                result["fad_clap"] = paired_fad_interval(emb, cluster_indices, draws, reuse_precomputed=True)
     guards = {}
     for attr in ATTRIBUTES:
         matched = [sid for sid in ids if all(attr in values[sid, arm]["errors"] for arm in ARMS)]
@@ -282,14 +348,18 @@ def merge_spectral(rows):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=("match", "spectral", "prepare-fad", "merge-perceptual", "merge-spectral", "summarize"))
+    parser.add_argument("step", choices=("match", "spectral", "prepare-fad", "w2", "merge-perceptual", "merge-spectral", "summarize"))
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--score-arms", choices=("all", "baseline", "v5"), default="all")
     parser.add_argument("--perceptual-baseline-dir", choices=("baseline_scores", "gpu_baseline_scores"),
                         default="baseline_scores")
+    parser.add_argument("--clap-cache", type=Path, help="Merged Confirm CLAP archive for W2")
     args = parser.parse_args()
     if args.step == "match":
         matched_manifest()
+    elif args.step == "w2":
+        selection = json.loads((OUT / "protocol.json").read_text())["selection"]
+        prepare_fad(selection, args.perceptual_baseline_dir, merged=args.clap_cache, locked=True)
     else:
         filename = "inputs.json" if args.step == "spectral" and args.score_arms == "baseline" else "manifest.json"
         rows = json.loads((OUT / filename).read_text(encoding="utf-8"))
