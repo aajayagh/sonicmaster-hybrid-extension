@@ -104,3 +104,37 @@ Guard vượt ngưỡng của B3 gồm boom, bright, clip, comp, dark, mic, mud,
 Khoảng FAD dùng jackknife chia nhóm và thuộc về tâm đã hiệu chỉnh trong cột thứ ba.
 
 <!-- /results-b3-dev -->
+
+<!-- results-b4-screen -->
+
+## B4 · Radar và Stage 2 đóng băng
+
+Mỗi radar mới học trên 400 nguồn và chọn epoch trên 80 nguồn Pilot Val. Bảng ghi sai số so với target modulation gốc và tương quan với lợi ích sau render trên 214 clip reverb của B1.
+
+| Radar | Tham số | BCE có trọng số | MAE có trọng số | ρ log-magnitude | ρ modulation |
+|---|---:|---:|---:|---:|---:|
+| local | 92.473 | 0,4261 | 0,1732 | 0,4041 | 0,5687 |
+| hard | 92.473 | 0,4392 | 0,1675 | 0,4169 | 0,5656 |
+| raw_soft | 92.473 | 0,4329 | 0,1826 | 0,4103 | 0,5635 |
+| spectral_relative | 92.473 | 0,8434 | 0,3185 | 0,3582 | 0,3764 |
+| predictor_teacher | 92.473 | 0,4510 | 0,1836 | 0,4141 | 0,5661 |
+| action_pair | 92.473 | 0,4436 | 0,1840 | 0,4006 | 0,5501 |
+
+[Sai số theo từng target](../../artifacts/10_extension/v5/plan_followup/b4/radar.json) · [CI theo nguồn và tương quan B1](../../artifacts/10_extension/v5/plan_followup/b4/b1_action_audit.json) · [Điểm theo clip Pilot Val](../../artifacts/10_extension/v5/plan_followup/b4/pilot_val.csv)
+
+Trên Dev, mỗi hàng dưới đây chỉ thay radar của Stage 2 v3 đã đóng băng.
+
+| Hệ thống | SSIM ↑ | KL×1000 ↓ | FAD-CLAP ↓ | PQ ↑ | PQ reverb ↑ | Guard đạt/đủ mẫu |
+|---|---:|---:|---:|---:|---:|---:|
+| V5 v3 | 0,8089 | 0,9932 | 0,1036 | 7,5737 | 7,4052 | 12/12 |
+| hard | 0,8093 | 1,0033 | 0,1027 | 7,5652 | 7,3949 | 12/12 |
+| raw_soft | 0,8080 | 0,9952 | 0,1043 | 7,5668 | 7,3967 | 12/12 |
+| spectral_relative | 0,7836 | 1,0122 | 0,1205 | 7,5344 | 7,3145 | 11/12 |
+| predictor_teacher | 0,8104 | 0,9952 | 0,1029 | 7,5685 | 7,3956 | 12/12 |
+| action_pair | 0,8153 | 0,9947 | 0,1030 | 7,5673 | 7,3954 | 12/12 |
+
+Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu ít nhất 10 clip. Các nhãn chưa đủ mẫu gồm airy, clarity, warm. [Điểm theo nhóm, 15 guard và CI theo nguồn](../../artifacts/10_extension/v5/plan_followup/b4/screen/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b4/screen/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b4/screen/source_deltas.csv)
+
+Pilot Val chọn **hard** cho định nghĩa target và **predictor_teacher** cho cặp tín hiệu. Khi loại các clip vượt dung sai tái lập B1, hai lựa chọn là **hard**, **predictor_teacher**.
+
+<!-- /results-b4-screen -->
