@@ -2,6 +2,26 @@
 
 Cập nhật 10/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../../PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
 
+<!-- results-pilot-comparison -->
+
+## Kết quả B3–B5 sau huấn luyện
+
+Đã chấm đủ bốn metric cho 14 cấu hình trên cùng 280 clip Dev từ 40 nguồn, gồm 4 mốc đối chiếu, 6 lượt thay radar trên Stage 2 đóng băng và 4 đối chứng huấn luyện đầy đủ. Bảng dưới đặt 4 đối chứng sau huấn luyện cạnh v3. FAD-CLAP dùng embedding gộp của cả tập. Khi tính lại FAD từ ma trận hiệp phương sai cho 4 đối chứng này, sai lệch tuyệt đối lớn nhất là 1,74×10⁻⁷. Cột PQ reverb dùng 106 clip có nhãn reverb. Mũi tên chỉ hướng tốt hơn.
+
+| Hệ thống | SSIM ↑ | KL×1000 ↓ | FAD-CLAP ↓ | PQ ↑ | PQ reverb ↑ | Guard đạt/đủ mẫu |
+|---|---:|---:|---:|---:|---:|---:|
+| V5 v3 · radar local | 0,8089 | 0,9932 | 0,1036 | 7,5737 | 7,4052 | 12/12 |
+| B3 · chỉ dùng audio suy giảm | 0,7494 | 5,2645 | 0,2948 | 6,8277 | 6,2056 | 0/12 |
+| B4 · hard | 0,8091 | 0,9920 | 0,1032 | 7,5629 | 7,3910 | 11/12 |
+| B4 · predictor_teacher | 0,8074 | 0,9801 | 0,1031 | 7,5659 | 7,3916 | 11/12 |
+| B5 · global | 0,8161 | 0,9727 | 0,1086 | 7,5517 | 7,3871 | 12/12 |
+
+Radar local của v3 cho PQ cao hơn và FAD-CLAP thấp hơn B5 global trên toàn tập. B5 global cho SSIM cao hơn. Khoảng tin cậy của chênh lệch KL giữa hai hệ thống chứa 0. Cả hai qua 12 guard đủ mẫu. Hai nhánh B4 cùng vượt ngưỡng ở nhãn bright. [Chênh lệch từng metric so với v3, CI và mã SHA](../../artifacts/10_extension/v5/plan_followup/pilot_comparison.json)
+
+Các số trên thuộc Pilot/Dev. B6 là đối chứng P2 nếu nhóm cần tách tác dụng của trọng số loss cục bộ và định tuyến. Trước khi huấn luyện sạch cho Official Test 7.000, Thảo Anh chốt cấu hình và γ. [Kế hoạch của nhóm](../../PLAN_HYBRID_V5_FINAL.md)
+
+<!-- /results-pilot-comparison -->
+
 ## W2 · Khoảng tin cậy của FAD-CLAP
 
 Tập Confirm gồm 280 nguồn, mỗi nguồn bảy clip. Phép so đã đăng ký là FAD của v3 trừ FAD của A0, cùng tham chiếu clean. Kết quả gốc có Δ = −0,03525194 và khoảng percentile 95% [−0,04759916, −0,03616179]. Kết quả này được lưu riêng để đối chiếu khi chấm lại. [Kết quả gốc](../../artifacts/10_extension/v5/confirm_1960/bootstrap_ci.json) · [SHA-256 của ba ma trận](../../artifacts/10_extension/v5/confirm_1960/fad_bootstrap_cache.json)
@@ -203,3 +223,23 @@ Mốc global lịch sử có 3.825 tham số, BCE 0,4964 và MAE 0,2251 trên Pi
 Trên 8.560 ô thời gian–tần số tái dựng của 214 clip reverb Pilot Val, tương quan Spearman với lợi ích modulation sau render là 0,2842 cho local và 0,2247 cho global. Chênh lệch global trừ local là −0,0595, CI 95% từ −0,0893 đến −0,0323. Khi gộp lên cấp clip và xét lợi ích log-magnitude, chênh lệch là −0,0121, CI 95% từ −0,0448 đến +0,0164. [Kết quả B1 theo ô và theo clip](../../artifacts/10_extension/v5/plan_followup/b5/b1_action_audit.json)
 
 Kiểm tra trực tiếp radar global đã chọn ở epoch 35 cho cùng một xác suất trên cả 10 cửa sổ và 4 dải tần trong từng crop B1. Giữa 560 crop, xác suất thay đổi từ 0,00551 đến 0,90766. Trên hai clip Dev dài 29,95 giây, mỗi clip dùng lại đúng một điểm cho cả chín đoạn render chồng lấn. Lượt huấn luyện lại Stage 2 nạp đúng radar này, xác minh bằng SHA-256 của trọng số nhúng trong mã Kaggle. [Kiểm tra theo clip](../../artifacts/10_extension/v5/plan_followup/b5/global_scope.json) · [Phiếu gửi Stage 2](../../artifacts/10_extension/v5/plan_followup/b5/fit/global/submission.json)
+
+<!-- results-b5-fit -->
+
+### B5 sau khi huấn luyện lại Stage 2
+
+Radar global có 92.473 tham số, bằng radar local của v3. Stage 1 chọn radar ở epoch 35. Stage 2 chạy đủ 20 epoch và chọn epoch 19 trên Pilot Val. Trọng số radar trong checkpoint xuất audio khớp với radar đã đăng ký. [Phiếu xác minh checkpoint](../../artifacts/10_extension/v5/plan_followup/b5/fit/global/run.json) · [Lịch sử 20 epoch](../../artifacts/10_extension/v5/plan_followup/b5/fit/global/history.json) · [Lượt Kaggle](https://www.kaggle.com/code/maitvng/sc203-v5-plan-b5-fit-global-r1)
+
+| Phép đo | B5 global trừ v3 local | CI 95% ghép theo nguồn |
+|---|---:|---|
+| SSIM | +0,00729 | +0,00508 đến +0,00954 |
+| KL×1000 | −0,02044 | −0,06947 đến +0,01100 |
+| FAD-CLAP | +0,00496 | +0,00115 đến +0,00816 |
+| PQ | −0,02202 | −0,03952 đến −0,00576 |
+| PQ trên reverb | −0,01801 | −0,04446 đến +0,01354 |
+
+Các khoảng BCa dùng 2.000 lượt lấy mẫu ghép theo nguồn. Trên toàn tập, khoảng của ΔPQ nằm hoàn toàn dưới 0. Trên riêng nhóm reverb, khoảng này đi qua 0. Cả hai mô hình đạt ngưỡng trên 12 thuộc tính đủ mẫu. Ba nhãn airy, clarity và warm có lần lượt 6, 8 và 9 clip, dưới ngưỡng 10 clip để xét guard. [Số đo của sáu nhóm Dev](../../artifacts/10_extension/v5/plan_followup/b5/retrained/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b5/retrained/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b5/retrained/source_deltas.csv)
+
+Trên Tesla T4, chuẩn bị đặc trưng Stage 1 dùng chung mất 370,9 giây. Fit và validation radar global trong 40 epoch mất 15,5 giây. Huấn luyện và validation Stage 2 mất 1,75 giờ. Vòng render 280 clip, gồm cả đọc và ghi audio, mất 12,34 phút. Chi phí suy luận của teacher A0 được đo riêng ở mục W3/W4.
+
+<!-- /results-b5-fit -->

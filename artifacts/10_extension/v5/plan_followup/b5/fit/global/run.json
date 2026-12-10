@@ -1,0 +1,16 @@
+{
+  "job": {
+    "ref": "maitvng/sc203-v5-plan-b5-fit-global-r1",
+    "url": "https://www.kaggle.com/code/maitvng/sc203-v5-plan-b5-fit-global-r1",
+    "sha256": "689ce4a5606cc0340e84bd43a1479e69d6ae85d621b0f19de972cd486b2d689a",
+    "version": 1
+  },
+  "arm": "b5_fit_global",
+  "radar_sha256": "a064250ce2c0fa5739548db43f47e7419be4ee88f3dd1e59962372c13985660b",
+  "checkpoint_sha256": "6006e7aacdae50b8a4039cc8909b3d7593c51ee32c993311f0741f69a246d469",
+  "selected_epoch": 19,
+  "score": 1.6740622812347052,
+  "cuda_wall_seconds": 6317.100000000001,
+  "render_receipt_sha256": "b737fa1ca97eb69569135084c1d4207c0357638b3f4c0750be323f93c774cef1",
+  "parity": 0.0
+}

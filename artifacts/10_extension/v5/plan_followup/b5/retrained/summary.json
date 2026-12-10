@@ -1,0 +1,1949 @@
+{
+  "manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+  "seed": 20261119,
+  "replicates": 2000,
+  "unit": "source_id",
+  "scorers": {
+    "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+    "weights": {
+      "audiobox_checkpoint.pt": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+      "630k-audioset-best.pt": "8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037",
+      "roberta_config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9"
+    },
+    "attribute_sha256": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.17.1",
+      "torch": "2.8.0",
+      "torchaudio": "2.8.0",
+      "librosa": "0.11.0",
+      "scikit-image": "0.25.2",
+      "laion-clap": "1.1.7",
+      "audiobox-aesthetics": "0.0.4"
+    },
+    "scope": "full common span for waveform/PQ; canonical middle 10 s for CLAP",
+    "clap_device": "cpu"
+  },
+  "inputs": {
+    "input": {
+      "render": {
+        "role": "input",
+        "source": "frozen Dev manifest"
+      },
+      "csv_sha256": "767203c28182d6549e5a70e83682368d5de019064858238fc5ab394fc0564cea",
+      "embeddings_sha256": "3559b3d7b229d5b433c2dcb2c70b4fae943bd711f34b95d82d6bf589d1e89199",
+      "devices": {
+        "waveform": "cpu",
+        "clap": "cpu",
+        "audiobox_pq": "mps",
+        "evidence": "AudioBox 0.0.4 device selection and MPS runtime log",
+        "log_sha256": "51224ca6ff58a5c695ee4596bb68d4395709b36604bead7700386f5cd1d2a684"
+      }
+    },
+    "A0": {
+      "render": {
+        "role": "A0",
+        "source": "frozen Dev manifest"
+      },
+      "csv_sha256": "4ffe74e5efb3f15e1cb7ee962bcf9d99e1bc1f5595c8f70583bb4cc3096471b2",
+      "embeddings_sha256": "d6f270af8de0802292f0fab94a4585b3dc9de672f00b6ed79a2dad1e50f6f14d",
+      "devices": {
+        "waveform": "cpu",
+        "clap": "cpu",
+        "audiobox_pq": "mps",
+        "evidence": "AudioBox 0.0.4 device selection and MPS runtime log",
+        "log_sha256": "51224ca6ff58a5c695ee4596bb68d4395709b36604bead7700386f5cd1d2a684"
+      }
+    },
+    "base_ctf": {
+      "render": {
+        "arm": "base_ctf",
+        "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+        "checkpoint_sha256": "9bdb169bda4c8e32f99ee6b6b9137f09a6c875f3af0a0769cf8fad4d4faf5668",
+        "selected_epoch": 20,
+        "parameters": 1953070,
+        "elapsed_seconds": 2294.486501459003,
+        "device": "cpu",
+        "receipt_sha256": "5a461c261c9d647334beddeee6e8f4e2545bb9ffe7b239437c96fce7983911cb"
+      },
+      "csv_sha256": "d0be1fee5b13f083f97c023fb6bb370c9952c5dd393fb60b810d3adec77978ee",
+      "embeddings_sha256": "a57b60d47f5f0d5119bf86b4e0d357af9f09a17cbe99522e87bc58eed7193d14",
+      "devices": {
+        "waveform": "cpu",
+        "clap": "cpu",
+        "audiobox_pq": "mps",
+        "evidence": "AudioBox 0.0.4 device selection and MPS runtime log",
+        "log_sha256": "402ecc4b538c162d40cfcd270ad2be3684e8bb5264d0be01b7af0cf8725477e8"
+      }
+    },
+    "v3": {
+      "render": {
+        "arm": "v3",
+        "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+        "checkpoint_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+        "selected_epoch": 20,
+        "parameters": 2045567,
+        "elapsed_seconds": 2592.516872041997,
+        "device": "cpu",
+        "receipt_sha256": "ad859db42f67aedae63aea63bdca1e9b226866140eb6015813bd10b4b332f68f"
+      },
+      "csv_sha256": "d6e36b6bb45d894747641cecee5a1106f05e6654ebd065f489157b5e2c263c09",
+      "embeddings_sha256": "8a7e26cf0baae55e83ce158ff471977060aaf97c9b5c42b7ce73607e1384e359",
+      "devices": {
+        "waveform": "cpu",
+        "clap": "cpu",
+        "audiobox_pq": "mps",
+        "evidence": "AudioBox predictor.device at scoring time"
+      }
+    },
+    "b5_fit_global": {
+      "render": {
+        "arm": "b5_fit_global",
+        "dev_manifest_sha256": "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09",
+        "checkpoint_sha256": "6006e7aacdae50b8a4039cc8909b3d7593c51ee32c993311f0741f69a246d469",
+        "selected_epoch": 19,
+        "parameters": 2045567,
+        "elapsed_seconds": 740.325647357,
+        "device": "cuda",
+        "receipt_sha256": "b737fa1ca97eb69569135084c1d4207c0357638b3f4c0750be323f93c774cef1"
+      },
+      "csv_sha256": "cf0f89026ef05c7d034045dbac7b8ad69f4f5f313243afabed7363a4989146f8",
+      "embeddings_sha256": "1e94c095cd5c0447c2e8008bfb35ba64f04f9f295f793299229e42faa6d2b474",
+      "devices": {
+        "waveform": "cpu",
+        "clap": "cpu",
+        "audiobox_pq": "mps",
+        "evidence": "AudioBox predictor.device at scoring time"
+      }
+    }
+  },
+  "clean_file_sha256": "f25329edc905bcba7e6b15434ddb934f629abad9f0565f432a5e3728ef51224b",
+  "groups": {
+    "all": {
+      "clips": 280,
+      "sources": 40,
+      "systems": {
+        "input": {
+          "ssim": 0.7852194381374145,
+          "kl1000": 5.133520137982485,
+          "pq": 7.03107630440167,
+          "fad_clap": 0.2043028361372921
+        },
+        "A0": {
+          "ssim": 0.6064000305174513,
+          "kl1000": 1.1064159048796032,
+          "pq": 7.645239043235779,
+          "fad_clap": 0.16740212188985207
+        },
+        "base_ctf": {
+          "ssim": 0.8303630753719892,
+          "kl1000": 1.0802002481731117,
+          "pq": 7.265650675977979,
+          "fad_clap": 0.15021365139642717
+        },
+        "v3": {
+          "ssim": 0.8088598685813798,
+          "kl1000": 0.9931600639512388,
+          "pq": 7.573689007759095,
+          "fad_clap": 0.10361351581297744
+        },
+        "b5_fit_global": {
+          "ssim": 0.8161476811416425,
+          "kl1000": 0.9727250394332388,
+          "pq": 7.551673340797424,
+          "fad_clap": 0.10857667673527653
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.2097476506241912,
+            "ci95": [
+              0.19139960762734629,
+              0.23133894037404149
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.13369086544636433,
+            "ci95": [
+              -0.21551210806535778,
+              -0.07193851035373934
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.09356570243835449,
+            "ci95": [
+              -0.14379120721827027,
+              -0.05302099881421198
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.05882544515457554,
+            "ci95": [
+              -0.07440625125798371,
+              -0.03486442161003671
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.014215394230346678,
+            "ci95": [
+              -0.0202962630774655,
+              -0.007992536976561389
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.10747520873987282,
+            "ci95": [
+              -0.15671578061314032,
+              -0.05887964110267954
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.2860226648194448,
+            "ci95": [
+              0.22202087041000046,
+              0.38276521295006766
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.04163697466115064,
+            "ci95": [
+              -0.05525625562504604,
+              -0.023275581678438587
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.007287812560262674,
+            "ci95": [
+              0.005081833489695451,
+              0.009536551171191978
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.020435024517999945,
+            "ci95": [
+              -0.06947111464798031,
+              0.0109971260656633
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.022015666961670455,
+            "ci95": [
+              -0.039519925055964904,
+              -0.005762022109280826
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.0049631609222990924,
+            "ci95": [
+              0.0011497092755346323,
+              0.00816306100530842
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    },
+    "reverb": {
+      "clips": 106,
+      "sources": 38,
+      "systems": {
+        "input": {
+          "ssim": 0.6175595678709671,
+          "kl1000": 5.97290172492031,
+          "pq": 6.346577934499057,
+          "reverb_msd": 0.5309071732017229,
+          "fad_clap": 0.4452563308555254
+        },
+        "A0": {
+          "ssim": 0.5677860975726587,
+          "kl1000": 1.476156768852511,
+          "pq": 7.5946359319506955,
+          "reverb_msd": 0.3852590644415819,
+          "fad_clap": 0.20286209728483684
+        },
+        "base_ctf": {
+          "ssim": 0.6844822088880157,
+          "kl1000": 1.576666497265182,
+          "pq": 6.758559244983601,
+          "reverb_msd": 0.4003876052656264,
+          "fad_clap": 0.3480400391438986
+        },
+        "v3": {
+          "ssim": 0.6513533845612244,
+          "kl1000": 1.4074457958142959,
+          "pq": 7.405150112116112,
+          "reverb_msd": 0.3790742320553312,
+          "fad_clap": 0.23539030031457836
+        },
+        "b5_fit_global": {
+          "ssim": 0.6519395169515436,
+          "kl1000": 1.3964271256897844,
+          "pq": 7.3871399276661425,
+          "reverb_msd": 0.3817221518113928,
+          "fad_clap": 0.2514136004584956
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.08415341937888488,
+            "ci95": [
+              0.07131961688207782,
+              0.10110004584395722
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.07972964316272657,
+            "ci95": [
+              -0.19104169088662817,
+              -0.00015871759766557605
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.20749600428455306,
+            "ci95": [
+              -0.286023130284375,
+              -0.15574217717578198
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "reverb_msd": {
+            "estimate": -0.0035369126301891263,
+            "ci95": [
+              -0.009435730956777409,
+              0.0025339754932928987
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.04855150317365875,
+            "ci95": [
+              0.025564791420505318,
+              0.06629823533382061
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.03254269193647208,
+            "ci95": [
+              -0.041860598108304364,
+              -0.01997054692372679
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.1802393715753976,
+            "ci95": [
+              -0.2798207059013222,
+              -0.09178148386403255
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.6285806826825411,
+            "ci95": [
+              0.4859901176658589,
+              0.8215460690633586
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "reverb_msd": {
+            "estimate": -0.018665453454233594,
+            "ci95": [
+              -0.02596674919885547,
+              -0.01146881748581326
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.096626438685403,
+            "ci95": [
+              -0.13810878637827054,
+              -0.05130119038230001
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.0005861323903192384,
+            "ci95": [
+              -0.0031142951972499954,
+              0.004066340116030104
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.01101867012451141,
+            "ci95": [
+              -0.06395375714645717,
+              0.02874549954296555
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.01801018444996938,
+            "ci95": [
+              -0.04445549197769404,
+              0.013540208717343323
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "reverb_msd": {
+            "estimate": 0.002647919756061601,
+            "ci95": [
+              -0.0013536192367876827,
+              0.006730556871187848
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.01602330014391723,
+            "ci95": [
+              0.0058326023202775615,
+              0.02384589528602129
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    },
+    "non_reverb": {
+      "clips": 174,
+      "sources": 40,
+      "systems": {
+        "input": {
+          "ssim": 0.8873570602537559,
+          "kl1000": 4.622172734445649,
+          "pq": 7.4480695642274,
+          "fad_clap": 0.10524144305037834
+        },
+        "A0": {
+          "ssim": 0.629923460932095,
+          "kl1000": 0.8811714705053032,
+          "pq": 7.676066225972669,
+          "fad_clap": 0.15903737745770002
+        },
+        "base_ctf": {
+          "ssim": 0.9192330285173981,
+          "kl1000": 0.7777552918296664,
+          "pq": 7.5745684442849,
+          "fad_clap": 0.06898203808556815
+        },
+        "v3": {
+          "ssim": 0.9048120944787158,
+          "kl1000": 0.7407791008622501,
+          "pq": 7.6763621280933245,
+          "fad_clap": 0.04782956540100529
+        },
+        "b5_fit_global": {
+          "ssim": 0.9161825397861855,
+          "kl1000": 0.7146076765413203,
+          "pq": 7.651906339601538,
+          "fad_clap": 0.048333241701502085
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.2862590788540905,
+            "ci95": [
+              0.2679860025301692,
+              0.30802169106446103
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.1665637939639829,
+            "ci95": [
+              -0.25038781457466774,
+              -0.09652063534647805
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.024159886371130312,
+            "ci95": [
+              -0.0805129664601073,
+              0.0334740360189371
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.11070413575619795,
+            "ci95": [
+              -0.10843327916835555,
+              -0.06846227730473306
+            ],
+            "valid_draws": 2000,
+            "method": "paired delete-group jackknife t",
+            "jackknife_estimate": -0.0884477782365443,
+            "bca_ci95": [
+              -0.11934933225586325,
+              -0.094155715845313
+            ],
+            "groups": 20
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.0030504887312126083,
+            "ci95": [
+              -0.010055018358507348,
+              0.0024679215583187568
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.06314761528834612,
+            "ci95": [
+              -0.10332837944047821,
+              -0.0150703584703182
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.0773378953166386,
+            "ci95": [
+              0.04418155649938516,
+              0.12453950218345149
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.02064879638406606,
+            "ci95": [
+              -0.0354220742045875,
+              -0.005743607587537173
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.011370445307469668,
+            "ci95": [
+              0.00921909559832352,
+              0.014071362933220973
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.02617142432092978,
+            "ci95": [
+              -0.07881114860855697,
+              0.00880802570896698
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.0244557884917862,
+            "ci95": [
+              -0.04720820821799698,
+              -0.009615122465914993
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.0005036763004967956,
+            "ci95": [
+              -0.0019223692889424207,
+              0.005483603723763189
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    },
+    "clip": {
+      "clips": 48,
+      "sources": 31,
+      "systems": {
+        "input": {
+          "ssim": 0.7787696087847396,
+          "kl1000": 3.5047217618284776,
+          "pq": 6.785555730263392,
+          "fad_clap": 0.20639621219967108
+        },
+        "A0": {
+          "ssim": 0.5993876689487704,
+          "kl1000": 0.8700186775361848,
+          "pq": 7.583140591780345,
+          "fad_clap": 0.2017160295773615
+        },
+        "base_ctf": {
+          "ssim": 0.8314776283829257,
+          "kl1000": 0.9850315024474791,
+          "pq": 7.094118297100067,
+          "fad_clap": 0.15759089390017073
+        },
+        "v3": {
+          "ssim": 0.8073749967539033,
+          "kl1000": 0.8037377413074864,
+          "pq": 7.485570291678111,
+          "fad_clap": 0.12254946750385817
+        },
+        "b5_fit_global": {
+          "ssim": 0.8090554233577101,
+          "kl1000": 0.8523363831045572,
+          "pq": 7.427603681882222,
+          "fad_clap": 0.13526430124641958
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.2096677544089397,
+            "ci95": [
+              0.17491607674900403,
+              0.24790072787025783
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.01768229443162761,
+            "ci95": [
+              -0.15317920840046736,
+              0.16547067536055737
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.15553690989812274,
+            "ci95": [
+              -0.24864865519318954,
+              -0.016603462045493525
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.06645172833094193,
+            "ci95": [
+              -0.10068190084139683,
+              -0.028806267559580274
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.022422205025215636,
+            "ci95": [
+              -0.040891815670300875,
+              -0.01072119199522403
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.13269511934292189,
+            "ci95": [
+              -0.20072182353689674,
+              -0.07339254159548446
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.33348538478215506,
+            "ci95": [
+              0.20395452183404178,
+              0.5011482123679002
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.022326592653751143,
+            "ci95": [
+              -0.06234928057953466,
+              0.023743776001767334
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.0016804266038067395,
+            "ci95": [
+              -0.006585768931326254,
+              0.01052177026055822
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": 0.04859864179707074,
+            "ci95": [
+              0.0028864092391577708,
+              0.11419784554063157
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.05796660979588886,
+            "ci95": [
+              -0.12699159654658715,
+              -0.0040854656865436986
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.01271483374256141,
+            "ci95": [
+              -0.0035931735512835785,
+              0.02737910425686453
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    },
+    "single": {
+      "clips": 160,
+      "sources": 40,
+      "systems": {
+        "input": {
+          "ssim": 0.8454754528246653,
+          "kl1000": 3.6624435566268376,
+          "pq": 7.326872062683106,
+          "fad_clap": 0.13775713681787208
+        },
+        "A0": {
+          "ssim": 0.6224509983122847,
+          "kl1000": 0.8228613928622508,
+          "pq": 7.690633219480515,
+          "fad_clap": 0.15703395061142272
+        },
+        "base_ctf": {
+          "ssim": 0.8859869627759938,
+          "kl1000": 0.6855638127376551,
+          "pq": 7.514399468898773,
+          "fad_clap": 0.09790855255778591
+        },
+        "v3": {
+          "ssim": 0.8710298359505243,
+          "kl1000": 0.6497022193570956,
+          "pq": 7.669469356536865,
+          "fad_clap": 0.06518852777403775
+        },
+        "b5_fit_global": {
+          "ssim": 0.8809177772387826,
+          "kl1000": 0.6145733020275657,
+          "pq": 7.646002390980721,
+          "fad_clap": 0.0695682005578994
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.25846677892649794,
+            "ci95": [
+              0.23468882104283229,
+              0.2846939061453983
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.20828809083468514,
+            "ci95": [
+              -0.313254517151916,
+              -0.1382992861116338
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.04463082849979383,
+            "ci95": [
+              -0.09997274262917415,
+              0.0070056998578427844
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.08746575005352332,
+            "ci95": [
+              -0.09482788418159599,
+              -0.04689751046174497
+            ],
+            "valid_draws": 2000,
+            "method": "paired delete-group jackknife t",
+            "jackknife_estimate": -0.07086269732167048,
+            "bca_ci95": [
+              -0.10339365954588042,
+              -0.059023297138688695
+            ],
+            "groups": 20
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.0050691855372111405,
+            "ci95": [
+              -0.009857264296284054,
+              -0.0007426915059538043
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.07099051071008944,
+            "ci95": [
+              -0.12009741893931589,
+              -0.038622023549497925
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.13160292208194768,
+            "ci95": [
+              0.08212568379435921,
+              0.25455335945055124
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.028340351999886507,
+            "ci95": [
+              -0.04581308437414939,
+              -0.0121026163260169
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.009887941288258317,
+            "ci95": [
+              0.006996685264703729,
+              0.013424744176773829
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.03512891732952994,
+            "ci95": [
+              -0.08400339749206732,
+              -0.002556858070164562
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.02346696555614436,
+            "ci95": [
+              -0.047282672610343586,
+              -0.009841852512177562
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.004379672783861657,
+            "ci95": [
+              -0.0019185927953978919,
+              0.009532151762584555
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    },
+    "multiple": {
+      "clips": 120,
+      "sources": 40,
+      "systems": {
+        "input": {
+          "ssim": 0.7048780852210798,
+          "kl1000": 7.094955579790015,
+          "pq": 6.636681960026423,
+          "fad_clap": 0.317827522589904
+        },
+        "A0": {
+          "ssim": 0.5849987401243398,
+          "kl1000": 1.4844885875694065,
+          "pq": 7.5847134749094645,
+          "fad_clap": 0.1912050152995283
+        },
+        "base_ctf": {
+          "ssim": 0.7561978921666498,
+          "kl1000": 1.6063821620870538,
+          "pq": 6.933985618750254,
+          "fad_clap": 0.2374346348809654
+        },
+        "v3": {
+          "ssim": 0.7259665787558539,
+          "kl1000": 1.4511038567434298,
+          "pq": 7.4459818760553995,
+          "fad_clap": 0.16969198097994737
+        },
+        "b5_fit_global": {
+          "ssim": 0.7297875530121225,
+          "kl1000": 1.4502606893074699,
+          "pq": 7.425901273886363,
+          "fad_clap": 0.17584925777360758
+        }
+      },
+      "paired_contrasts": {
+        "b5_fit_global_minus_A0": {
+          "ssim": {
+            "estimate": 0.14478881288778267,
+            "ci95": [
+              0.12564198953614192,
+              0.16579385663899882
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.03422789826193662,
+            "ci95": [
+              -0.11013735963904504,
+              0.05856102570947615
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.15881220102310145,
+            "ci95": [
+              -0.2293868743223443,
+              -0.11290402375273785
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.015355757525920721,
+            "ci95": [
+              -0.03650355580244553,
+              0.009642582208483907
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_base_ctf": {
+          "ssim": {
+            "estimate": -0.026410339154527285,
+            "ci95": [
+              -0.0377803606557471,
+              -0.015040735668149527
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.15612147277958388,
+            "ci95": [
+              -0.241324349437259,
+              -0.05909937973387001
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": 0.4919156551361086,
+            "ci95": [
+              0.3746270497999378,
+              0.6361183746898144
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.061585377107357814,
+            "ci95": [
+              -0.09171378074871632,
+              -0.026127576594149767
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        },
+        "b5_fit_global_minus_v3": {
+          "ssim": {
+            "estimate": 0.0038209742562685944,
+            "ci95": [
+              -0.00022003203248963687,
+              0.008043561522764269
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.0008431674359599128,
+            "ci95": [
+              -0.05882672958489843,
+              0.042885026019917484
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "pq": {
+            "estimate": -0.02008060216903651,
+            "ci95": [
+              -0.05078824695913174,
+              0.010324400981910927
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.00615727679366021,
+            "ci95": [
+              -0.00043154943203552024,
+              0.01177399487866023
+            ],
+            "valid_draws": 2000,
+            "method": "paired source BCa"
+          }
+        }
+      }
+    }
+  },
+  "guards": {
+    "input": {
+      "eligible": 12,
+      "violations": [
+        "boom",
+        "bright",
+        "clip",
+        "comp",
+        "dark",
+        "mic",
+        "mud",
+        "punch",
+        "stereo",
+        "vocal",
+        "volume",
+        "xband"
+      ],
+      "attributes": {
+        "airy": {
+          "n": 6,
+          "mean_errors": {
+            "input": 0.0037212785537121817,
+            "A0": 0.0016672292549628764
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "boom": {
+          "n": 13,
+          "mean_errors": {
+            "input": 0.3601177747433002,
+            "A0": 0.07259326943984398
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.7984179773087011,
+          "violated": true
+        },
+        "bright": {
+          "n": 19,
+          "mean_errors": {
+            "input": 0.012556874597641198,
+            "A0": 0.006125614647508452
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.5121704370083344,
+          "violated": true
+        },
+        "clarity": {
+          "n": 8,
+          "mean_errors": {
+            "input": 0.029332443547900766,
+            "A0": 0.012304133793804795
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "clip": {
+          "n": 48,
+          "mean_errors": {
+            "input": 6.513995262765378e-06,
+            "A0": 1.659062465580082e-07
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.9745308002438466,
+          "violated": true
+        },
+        "comp": {
+          "n": 51,
+          "mean_errors": {
+            "input": 0.04572746289127013,
+            "A0": 0.024880184664153586
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.455902796896622,
+          "violated": true
+        },
+        "dark": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.07383771120969738,
+            "A0": 0.007250036813534929
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.9018111924820503,
+          "violated": true
+        },
+        "mic": {
+          "n": 26,
+          "mean_errors": {
+            "input": 0.3180438784452585,
+            "A0": 0.010999931738926815
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.965413791981473,
+          "violated": true
+        },
+        "mud": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.42926925686853273,
+            "A0": 0.05384510635797467
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.8745656589741175,
+          "violated": true
+        },
+        "punch": {
+          "n": 20,
+          "mean_errors": {
+            "input": 0.12164094746112823,
+            "A0": 0.08825644552707672
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.274451183017297,
+          "violated": true
+        },
+        "stereo": {
+          "n": 40,
+          "mean_errors": {
+            "input": 0.4071974609047174,
+            "A0": 0.07342267967760563
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.8196877762585405,
+          "violated": true
+        },
+        "vocal": {
+          "n": 12,
+          "mean_errors": {
+            "input": 0.25018265936523676,
+            "A0": 0.049191442939142384
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.8033778877243096,
+          "violated": true
+        },
+        "volume": {
+          "n": 22,
+          "mean_errors": {
+            "input": 0.17180366424674337,
+            "A0": 0.04656143249435858
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.7289846366286616,
+          "violated": true
+        },
+        "warm": {
+          "n": 9,
+          "mean_errors": {
+            "input": 0.48015034861034817,
+            "A0": 0.039738608731163874
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "xband": {
+          "n": 32,
+          "mean_errors": {
+            "input": 0.2219121064990759,
+            "A0": 0.0729274321347475
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.6713679425369647,
+          "violated": true
+        }
+      }
+    },
+    "A0": {
+      "eligible": 12,
+      "violations": [],
+      "attributes": {
+        "airy": {
+          "n": 6,
+          "mean_errors": {
+            "input": 0.0037212785537121817,
+            "A0": 0.0016672292549628764
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "boom": {
+          "n": 13,
+          "mean_errors": {
+            "input": 0.3601177747433002,
+            "A0": 0.07259326943984398
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "bright": {
+          "n": 19,
+          "mean_errors": {
+            "input": 0.012556874597641198,
+            "A0": 0.006125614647508452
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "clarity": {
+          "n": 8,
+          "mean_errors": {
+            "input": 0.029332443547900766,
+            "A0": 0.012304133793804795
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "clip": {
+          "n": 48,
+          "mean_errors": {
+            "input": 6.513995262765378e-06,
+            "A0": 1.659062465580082e-07
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "comp": {
+          "n": 51,
+          "mean_errors": {
+            "input": 0.04572746289127013,
+            "A0": 0.024880184664153586
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "dark": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.07383771120969738,
+            "A0": 0.007250036813534929
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "mic": {
+          "n": 26,
+          "mean_errors": {
+            "input": 0.3180438784452585,
+            "A0": 0.010999931738926815
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "mud": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.42926925686853273,
+            "A0": 0.05384510635797467
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "punch": {
+          "n": 20,
+          "mean_errors": {
+            "input": 0.12164094746112823,
+            "A0": 0.08825644552707672
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "stereo": {
+          "n": 40,
+          "mean_errors": {
+            "input": 0.4071974609047174,
+            "A0": 0.07342267967760563
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "vocal": {
+          "n": 12,
+          "mean_errors": {
+            "input": 0.25018265936523676,
+            "A0": 0.049191442939142384
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "volume": {
+          "n": 22,
+          "mean_errors": {
+            "input": 0.17180366424674337,
+            "A0": 0.04656143249435858
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        },
+        "warm": {
+          "n": 9,
+          "mean_errors": {
+            "input": 0.48015034861034817,
+            "A0": 0.039738608731163874
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "xband": {
+          "n": 32,
+          "mean_errors": {
+            "input": 0.2219121064990759,
+            "A0": 0.0729274321347475
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0,
+          "violated": false
+        }
+      }
+    },
+    "base_ctf": {
+      "eligible": 12,
+      "violations": [
+        "bright",
+        "stereo",
+        "volume"
+      ],
+      "attributes": {
+        "airy": {
+          "n": 6,
+          "mean_errors": {
+            "input": 0.0037212785537121817,
+            "A0": 0.0016672292549628764,
+            "base_ctf": 0.0015883230613932635
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "boom": {
+          "n": 13,
+          "mean_errors": {
+            "input": 0.3601177747433002,
+            "A0": 0.07259326943984398,
+            "base_ctf": 0.06883862270758702
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.010426163315413569,
+          "violated": false
+        },
+        "bright": {
+          "n": 19,
+          "mean_errors": {
+            "input": 0.012556874597641198,
+            "A0": 0.006125614647508452,
+            "base_ctf": 0.007858295716639412
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.13798665071135166,
+          "violated": true
+        },
+        "clarity": {
+          "n": 8,
+          "mean_errors": {
+            "input": 0.029332443547900766,
+            "A0": 0.012304133793804795,
+            "base_ctf": 0.008238911803346127
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "clip": {
+          "n": 48,
+          "mean_errors": {
+            "input": 6.513995262765378e-06,
+            "A0": 1.659062465580082e-07,
+            "base_ctf": 6.824334934189362e-08
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.014992779895675558,
+          "violated": false
+        },
+        "comp": {
+          "n": 51,
+          "mean_errors": {
+            "input": 0.04572746289127013,
+            "A0": 0.024880184664153586,
+            "base_ctf": 0.021747992008778395
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.06849697003358479,
+          "violated": false
+        },
+        "dark": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.07383771120969738,
+            "A0": 0.007250036813534929,
+            "base_ctf": 0.009056437802168407
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.024464477013694814,
+          "violated": false
+        },
+        "mic": {
+          "n": 26,
+          "mean_errors": {
+            "input": 0.3180438784452585,
+            "A0": 0.010999931738926815,
+            "base_ctf": 0.014670876356271597
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.011542258367901969,
+          "violated": false
+        },
+        "mud": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.42926925686853273,
+            "A0": 0.05384510635797467,
+            "base_ctf": 0.05946190495576177
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.013084558253160196,
+          "violated": false
+        },
+        "punch": {
+          "n": 20,
+          "mean_errors": {
+            "input": 0.12164094746112823,
+            "A0": 0.08825644552707672,
+            "base_ctf": 0.07460274994373321
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.11224588321877961,
+          "violated": false
+        },
+        "stereo": {
+          "n": 40,
+          "mean_errors": {
+            "input": 0.4071974609047174,
+            "A0": 0.07342267967760563,
+            "base_ctf": 0.17663672752678394
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.25347419313434766,
+          "violated": true
+        },
+        "vocal": {
+          "n": 12,
+          "mean_errors": {
+            "input": 0.25018265936523676,
+            "A0": 0.049191442939142384,
+            "base_ctf": 0.054933265782892704
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.02295052286324907,
+          "violated": false
+        },
+        "volume": {
+          "n": 22,
+          "mean_errors": {
+            "input": 0.17180366424674337,
+            "A0": 0.04656143249435858,
+            "base_ctf": 0.07309035770595074
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.15441419906790507,
+          "violated": true
+        },
+        "warm": {
+          "n": 9,
+          "mean_errors": {
+            "input": 0.48015034861034817,
+            "A0": 0.039738608731163874,
+            "base_ctf": 0.039210117525524564
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "xband": {
+          "n": 32,
+          "mean_errors": {
+            "input": 0.2219121064990759,
+            "A0": 0.0729274321347475,
+            "base_ctf": 0.07342198677361012
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0022286059407248668,
+          "violated": false
+        }
+      }
+    },
+    "v3": {
+      "eligible": 12,
+      "violations": [],
+      "attributes": {
+        "airy": {
+          "n": 6,
+          "mean_errors": {
+            "input": 0.0037212785537121817,
+            "A0": 0.0016672292549628764,
+            "v3": 0.0013761346126557328
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "boom": {
+          "n": 13,
+          "mean_errors": {
+            "input": 0.3601177747433002,
+            "A0": 0.07259326943984398,
+            "v3": 0.07757351719416104
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.01382949719120943,
+          "violated": false
+        },
+        "bright": {
+          "n": 19,
+          "mean_errors": {
+            "input": 0.012556874597641198,
+            "A0": 0.006125614647508452,
+            "v3": 0.006089836028159449
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.0028493252099311265,
+          "violated": false
+        },
+        "clarity": {
+          "n": 8,
+          "mean_errors": {
+            "input": 0.029332443547900766,
+            "A0": 0.012304133793804795,
+            "v3": 0.00865895365132019
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "clip": {
+          "n": 48,
+          "mean_errors": {
+            "input": 6.513995262765378e-06,
+            "A0": 1.659062465580082e-07,
+            "v3": 1.2629733088057962e-07
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.006080587117377401,
+          "violated": false
+        },
+        "comp": {
+          "n": 51,
+          "mean_errors": {
+            "input": 0.04572746289127013,
+            "A0": 0.024880184664153586,
+            "v3": 0.02182474023863381
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.06681858630086153,
+          "violated": false
+        },
+        "dark": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.07383771120969738,
+            "A0": 0.007250036813534929,
+            "v3": 0.008435343092839633
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0160528578132448,
+          "violated": false
+        },
+        "mic": {
+          "n": 26,
+          "mean_errors": {
+            "input": 0.3180438784452585,
+            "A0": 0.010999931738926815,
+            "v3": 0.01228038164285513
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.004026016504979534,
+          "violated": false
+        },
+        "mud": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.42926925686853273,
+            "A0": 0.05384510635797467,
+            "v3": 0.05782944562711886
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.009281678586091774,
+          "violated": false
+        },
+        "punch": {
+          "n": 20,
+          "mean_errors": {
+            "input": 0.12164094746112823,
+            "A0": 0.08825644552707672,
+            "v3": 0.07708583176136016
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.09183267640435186,
+          "violated": false
+        },
+        "stereo": {
+          "n": 40,
+          "mean_errors": {
+            "input": 0.4071974609047174,
+            "A0": 0.07342267967760563,
+            "v3": 0.08454120494425296
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.02730499655362297,
+          "violated": false
+        },
+        "vocal": {
+          "n": 12,
+          "mean_errors": {
+            "input": 0.25018265936523676,
+            "A0": 0.049191442939142384,
+            "v3": 0.04504786245524883
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.016562220956506897,
+          "violated": false
+        },
+        "volume": {
+          "n": 22,
+          "mean_errors": {
+            "input": 0.17180366424674337,
+            "A0": 0.04656143249435858,
+            "v3": 0.04663402468643405
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0004225299407538447,
+          "violated": false
+        },
+        "warm": {
+          "n": 9,
+          "mean_errors": {
+            "input": 0.48015034861034817,
+            "A0": 0.039738608731163874,
+            "v3": 0.03868542114893595
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "xband": {
+          "n": 32,
+          "mean_errors": {
+            "input": 0.2219121064990759,
+            "A0": 0.0729274321347475,
+            "v3": 0.0736457072198391
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0032367548414695526,
+          "violated": false
+        }
+      }
+    },
+    "b5_fit_global": {
+      "eligible": 12,
+      "violations": [],
+      "attributes": {
+        "airy": {
+          "n": 6,
+          "mean_errors": {
+            "input": 0.0037212785537121817,
+            "A0": 0.0016672292549628764,
+            "b5_fit_global": 0.0015497460626647808
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "boom": {
+          "n": 13,
+          "mean_errors": {
+            "input": 0.3601177747433002,
+            "A0": 0.07259326943984398,
+            "b5_fit_global": 0.06382862879679753
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.024338261695896795,
+          "violated": false
+        },
+        "bright": {
+          "n": 19,
+          "mean_errors": {
+            "input": 0.012556874597641198,
+            "A0": 0.006125614647508452,
+            "b5_fit_global": 0.006717892939616975
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.047167652070028813,
+          "violated": false
+        },
+        "clarity": {
+          "n": 8,
+          "mean_errors": {
+            "input": 0.029332443547900766,
+            "A0": 0.012304133793804795,
+            "b5_fit_global": 0.005900302610825747
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "clip": {
+          "n": 48,
+          "mean_errors": {
+            "input": 6.513995262765378e-06,
+            "A0": 1.659062465580082e-07,
+            "b5_fit_global": 8.227045505497059e-08
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.012839400111496523,
+          "violated": false
+        },
+        "comp": {
+          "n": 51,
+          "mean_errors": {
+            "input": 0.04572746289127013,
+            "A0": 0.024880184664153586,
+            "b5_fit_global": 0.022301573744591546
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.056390859158169576,
+          "violated": false
+        },
+        "dark": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.07383771120969738,
+            "A0": 0.007250036813534929,
+            "b5_fit_global": 0.0094014728716242
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.02913736115112292,
+          "violated": false
+        },
+        "mic": {
+          "n": 26,
+          "mean_errors": {
+            "input": 0.3180438784452585,
+            "A0": 0.010999931738926815,
+            "b5_fit_global": 0.01534572931436392
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.013664144698150825,
+          "violated": false
+        },
+        "mud": {
+          "n": 14,
+          "mean_errors": {
+            "input": 0.42926925686853273,
+            "A0": 0.05384510635797467,
+            "b5_fit_global": 0.06498950733137983
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.025961330319115367,
+          "violated": false
+        },
+        "punch": {
+          "n": 20,
+          "mean_errors": {
+            "input": 0.12164094746112823,
+            "A0": 0.08825644552707672,
+            "b5_fit_global": 0.07836918830871582
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.08128231014905965,
+          "violated": false
+        },
+        "stereo": {
+          "n": 40,
+          "mean_errors": {
+            "input": 0.4071974609047174,
+            "A0": 0.07342267967760563,
+            "b5_fit_global": 0.08414829187095166
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.02634007630969924,
+          "violated": false
+        },
+        "vocal": {
+          "n": 12,
+          "mean_errors": {
+            "input": 0.25018265936523676,
+            "A0": 0.049191442939142384,
+            "b5_fit_global": 0.048846625722944736
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.0013782618550482967,
+          "violated": false
+        },
+        "volume": {
+          "n": 22,
+          "mean_errors": {
+            "input": 0.17180366424674337,
+            "A0": 0.04656143249435858,
+            "b5_fit_global": 0.046733283353122795
+          },
+          "eligible": true,
+          "normalized_vs_A0": 0.0010002747002962784,
+          "violated": false
+        },
+        "warm": {
+          "n": 9,
+          "mean_errors": {
+            "input": 0.48015034861034817,
+            "A0": 0.039738608731163874,
+            "b5_fit_global": 0.03345257043838501
+          },
+          "eligible": false,
+          "normalized_vs_A0": null,
+          "violated": false
+        },
+        "xband": {
+          "n": 32,
+          "mean_errors": {
+            "input": 0.2219121064990759,
+            "A0": 0.0729274321347475,
+            "b5_fit_global": 0.07289492338895798
+          },
+          "eligible": true,
+          "normalized_vs_A0": -0.00014649379117882093,
+          "violated": false
+        }
+      }
+    }
+  },
+  "reference_recheck": {
+    "input": {
+      "ssim": 5.370508482371861e-10,
+      "kl1000": 3.3595136805786296e-07,
+      "pq": 2.093826021010159e-06,
+      "fad_clap": -2.026980041119897e-06
+    },
+    "A0": {
+      "ssim": 5.423509419344441e-10,
+      "kl1000": 1.3413747557144973e-07,
+      "pq": 1.374312809332423e-06,
+      "fad_clap": -4.55153111333928e-06
+    },
+    "base_ctf": {
+      "ssim": -6.574853739227393e-08,
+      "kl1000": -2.7443512715663587e-06,
+      "pq": -3.414494651465816e-07,
+      "fad_clap": -1.878832999302471e-05
+    },
+    "v3": {
+      "ssim": -9.531859723743707e-08,
+      "kl1000": -2.2431455970473024e-06,
+      "pq": 1.4390264242436501e-06,
+      "fad_clap": -4.676998361048679e-05
+    }
+  }
+}
