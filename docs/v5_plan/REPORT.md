@@ -29,7 +29,9 @@ Cách cắt đoạn kế thừa giao thức pilot. Mã căn A0 với đầu vào
 
 Đối chiếu độc lập từng mẫu với PCM của các FLAC gốc xác nhận đúng cả 500 đoạn sạch, 3.500 đoạn suy hao và 3.500 đoạn A0 sau căn thời gian. Sai lệch tuyệt đối lớn nhất khi tính lại hai giá trị RMS trên toàn đoạn là 0 ở độ chính xác float32. Cả 500 bản sạch có mã SHA-256 PCM khác nhau. Kiểm tra 4.000 tệp dữ liệu trên Mac ghi nhận 0 tệp thiếu, 0 đoạn im lặng và 0 đoạn chứa giá trị không hữu hạn. [Biên nhận kiểm tra C3](../../artifacts/10_extension/v5/clean_retrain/data_readiness.json)
 
-Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được của v3 hay cố định `γ = 1.0`. [Giao thức C3](../../PLAN_HYBRID_V5_FINAL.md)
+Dataset riêng tư v1 trên tài khoản Kaggle `maitvng` có 4.000 tệp dữ liệu và một manifest. Job CPU đã đọc lại toàn bộ từ dataset này và cho cùng kết quả với Mac trên cả 7.500 đoạn âm thanh. SHA-256 của manifest là `f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607`. [Dataset Kaggle v1](https://www.kaggle.com/datasets/maitvng/sc203-v5-c3-clean-5s/versions/1) · [Lượt kiểm tra CPU](https://www.kaggle.com/code/maitvng/sc203-v5-plan-c3-data-check-r1) · [Biên nhận trên nhánh V5](../../artifacts/10_extension/v5/clean_retrain/data_readiness.json)
+
+Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được theo từng dải tần của v3 hay cố định `γ = 1.0`. Sau khi chốt, dùng dữ liệu này để huấn luyện Stage1-U, hiệu chỉnh hai ngưỡng p50/p85 trên split sạch, rồi huấn luyện Base-CTF, BlindRoute và đối chứng có nhãn. [Giao thức C3](../../PLAN_HYBRID_V5_FINAL.md)
 
 <!-- results-pilot-comparison -->
 

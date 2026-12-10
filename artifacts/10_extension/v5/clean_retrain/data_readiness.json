@@ -63,5 +63,57 @@
         "matched_files": 8
       }
     ]
+  },
+  "kaggle": {
+    "recorded_at_utc": "2026-12-10T09:59:34.041731+00:00",
+    "dataset": {
+      "dataset": "maitvng/sc203-v5-c3-clean-5s",
+      "version": 1,
+      "private": true,
+      "catalog_files": 4001,
+      "manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607"
+    },
+    "upload_archives": [
+      {
+        "archive": "s0.tar",
+        "sha256": "cb04b0a3f02a00302da4b5e4dbb3293a2677b891a07e1b772029ac1721c2e3bf",
+        "bytes": 1324400640,
+        "files": 800
+      },
+      {
+        "archive": "s1.tar",
+        "sha256": "992b2b786d2d1733b2231d8f77564f0c3631a05c6b1bd65be969f1fd47e6c7ec",
+        "bytes": 1324400640,
+        "files": 800
+      },
+      {
+        "archive": "s2.tar",
+        "sha256": "9404917ed970d1b9225e1927e0b08a3636fbb3ed99672aeb84a1f7ed12362ee1",
+        "bytes": 1324400640,
+        "files": 800
+      },
+      {
+        "archive": "s3.tar",
+        "sha256": "9d640ec49a791cb54174abf496035f79006e35d6de18b1e2f58ef1a0620cf3a0",
+        "bytes": 1324400640,
+        "files": 800
+      },
+      {
+        "archive": "s4.tar",
+        "sha256": "fd755278d1242c93db61762d17e75dd62de17157cca3b57dcdfcd3f7dce7cbce",
+        "bytes": 1324400640,
+        "files": 800
+      }
+    ],
+    "worker": {
+      "ref": "maitvng/sc203-v5-plan-c3-data-check-r1",
+      "version": 1,
+      "source_sha256": "b3b90b4cf751255481fa7e72ff6e72b33235171895ebbd90b8d493365ac150dc",
+      "device": "CPU",
+      "status": "COMPLETE",
+      "readback_file": "c3_readback.json",
+      "readback_sha256": "679e8d3d28c9af8b8748cc174e1f9c9c876ca8435895e1279a4b57f8f20736d0"
+    },
+    "matches_local_readback": true
   }
 }
