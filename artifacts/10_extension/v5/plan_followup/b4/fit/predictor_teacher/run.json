@@ -1,0 +1,16 @@
+{
+  "job": {
+    "ref": "maitvng/sc203-v5-plan-b4-fit-predictor-teacher-r1",
+    "url": "https://www.kaggle.com/code/maitvng/sc203-v5-plan-b4-fit-predictor-teacher-r1",
+    "sha256": "18e8f839e3c6a4926f985afe99078de6b81877f4b82deb21fd9d6930b479798e",
+    "version": 1
+  },
+  "arm": "b4_fit_predictor_teacher",
+  "radar_sha256": "e887576333a37b4ad7394568a03e4c01ae99d4aa2972d87af8ede0485dd93062",
+  "checkpoint_sha256": "91a2efe71fb27cc161ee98a95e92e1386c14529b1fa4d5966b4a9374ebaa698e",
+  "selected_epoch": 20,
+  "score": 1.6790062995028108,
+  "cuda_wall_seconds": 6407.700000000001,
+  "render_receipt_sha256": "2793e396db9f216b13804f67f5cfb9b59fc48cc228b80d87f4a9cdc767bec4fc",
+  "parity": 0.0
+}

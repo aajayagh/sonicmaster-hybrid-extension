@@ -150,3 +150,24 @@ Sau bước chuẩn bị đặc trưng dùng chung, thời gian từ kết quả
 ### B4 hard sau khi huấn luyện lại
 
 Lượt hard chọn epoch 20 và mất 1,76 giờ cho huấn luyện và validation. Trên 280 clip Dev, SSIM đạt **0,80908**, KL×1000 **0,99201**, FAD-CLAP **0,10323** và PQ **7,56295**. So với v3, PQ giảm 0,01074 điểm (CI 95% từ −0,01858 đến −0,00455). Trên 106 clip reverb, PQ giảm 0,01417 điểm. Khoảng tin cậy của chênh lệch SSIM, KL và FAD đều chứa 0. Mô hình đạt **11/12 guard** đủ mẫu. Riêng brightness, sai lệch chuẩn hóa so với A0 là +0,06250 trên 19 clip, vượt ngưỡng +0,05. [Điểm, CI và guard](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/dev_check.json) · [Checkpoint và thời gian](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/run.json)
+
+<!-- results-b4-fit -->
+
+### B4 sau khi huấn luyện lại Stage 2
+
+Mỗi dòng dùng radar đã chọn trên Pilot Val và Stage 2 huấn luyện đủ 20 epoch theo lịch v3.
+
+| Hệ thống | SSIM ↑ | KL×1000 ↓ | FAD-CLAP ↓ | PQ ↑ | PQ reverb ↑ | Guard đạt/đủ mẫu |
+|---|---:|---:|---:|---:|---:|---:|
+| A0 | 0,6064 | 1,1064 | 0,1674 | 7,6452 | 7,5946 | 12/12 |
+| Base-CTF | 0,8304 | 1,0802 | 0,1502 | 7,2657 | 6,7586 | 9/12 |
+| V5 v3 | 0,8089 | 0,9932 | 0,1036 | 7,5737 | 7,4052 | 12/12 |
+| hard | 0,8091 | 0,9920 | 0,1032 | 7,5629 | 7,3910 | 11/12 |
+| predictor_teacher | 0,8074 | 0,9801 | 0,1031 | 7,5659 | 7,3916 | 11/12 |
+
+Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu ít nhất 10 clip. Các nhãn chưa đủ mẫu gồm airy, clarity, warm. [Điểm theo nhóm, 15 guard và CI theo nguồn](../../artifacts/10_extension/v5/plan_followup/b4/retrained/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b4/retrained/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b4/retrained/source_deltas.csv)
+
+- **hard** chọn epoch 20, train và validation mất 1,76 giờ. ΔPQ so với v3 là -0,0107, CI 95% [-0,0186, -0,0045]. [Phiếu xác minh Stage 2](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/run.json)
+- **predictor_teacher** chọn epoch 20, train và validation mất 1,78 giờ. ΔPQ so với v3 là -0,0078, CI 95% [-0,0222, 0,0047]. [Phiếu xác minh Stage 2](../../artifacts/10_extension/v5/plan_followup/b4/fit/predictor_teacher/run.json)
+
+<!-- /results-b4-fit -->
