@@ -19,6 +19,18 @@ Kiểm tra độc lập trên metadata gốc cho **0 nguồn trùng** giữa tra
 
 C3 dùng `train_sources` và `val_sources` để lọc `val_manifest.csv` theo `source_id`, rồi ghép A0 bằng cặp `(source_id, sample_id)`. Đối chiếu độc lập với cả A0 dùng prompt gốc và A0 dùng prompt blind đều khớp đủ 2.940 clip train và 560 clip validation. Tạo lại bản chia từ metadata đã đăng ký cho tệp giống từng byte, với SHA-256 `3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669`. [Manifest official validation](../../artifacts/v36/val/val_manifest.csv) · [Manifest A0 gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Manifest A0 blind](../../artifacts/v36/val/blind_a0_manifest.csv)
 
+## C3. Dữ liệu huấn luyện
+
+Đã chuẩn bị đoạn stereo 5 giây ở 44,1 kHz cho đủ 2.940 clip huấn luyện từ 420 nguồn và 560 clip validation từ 80 nguồn theo C2. Mỗi clip ghép đầu vào suy hao với đầu ra SonicMaster A0 dùng prompt gốc của chính clip đó. Mỗi nguồn có một bản thu sạch dùng chung cho cả bảy biến thể. [Danh sách clip, vị trí cắt và SHA-256](../../artifacts/10_extension/v5/clean_retrain/clean_meta.json) · [Manifest A0 dùng prompt gốc](../../artifacts/v36/val/gt_a0_manifest.csv)
+
+Đã đối chiếu SHA-256 của 3.500 đầu vào và 3.500 đầu ra A0 với C1. Trong 500 bản thu sạch, 303 bản lấy từ các lượt Kaggle đã lưu, 74 bản từ bản sao trên Mac có biên nhận và 123 bản đọc từ cột `gt_flac` của bản phát hành SonicMaster đã khóa. Đọc lại từ nhà phát hành một nguồn của mỗi nhóm lưu trữ trước đó cho kết quả trùng cả FLAC và PCM. [Nguồn gốc và mã kiểm tra của 500 bản sạch](../../artifacts/10_extension/v5/clean_retrain/clean_targets.json)
+
+Cách cắt đoạn kế thừa giao thức pilot. Mã căn A0 với đầu vào trên 1.320.960 frame chung, rồi lấy cùng 220.500 frame cho bản sạch, đầu vào và A0. Chạy lại mã pilot gốc trên một nguồn train và một nguồn validation cho 16/16 tệp trùng từng byte. Trong `clean_meta.json`, chọn `train_rows` hoặc `val_rows`, rồi lấy số shard từ `sources[source_id].shard`. Tệp `s{shard}/clips/{sample_id}.npz` chứa `x`, `s` và hai giá trị RMS toàn đoạn. Tệp `s{shard}/clean/{source_id}.npy` chứa bản sạch. Nhánh đối chứng có nhãn có thể ghép nhãn riêng từ manifest C1 theo `source_id` và `sample_id`. [Mã chuẩn bị và kiểm tra dữ liệu](../../scripts/extension/v5_clean_data.py) · [Mã đọc bản sạch chính thức](../../scripts/extension/v5_clean_targets.py)
+
+Đối chiếu độc lập từng mẫu với PCM của các FLAC gốc xác nhận đúng cả 500 đoạn sạch, 3.500 đoạn suy hao và 3.500 đoạn A0 sau căn thời gian. Sai lệch tuyệt đối lớn nhất khi tính lại hai giá trị RMS trên toàn đoạn là 0 ở độ chính xác float32. Cả 500 bản sạch có mã SHA-256 PCM khác nhau. Kiểm tra 4.000 tệp dữ liệu trên Mac ghi nhận 0 tệp thiếu, 0 đoạn im lặng và 0 đoạn chứa giá trị không hữu hạn. [Biên nhận kiểm tra C3](../../artifacts/10_extension/v5/clean_retrain/data_readiness.json)
+
+Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được của v3 hay cố định `γ = 1.0`. [Giao thức C3](../../PLAN_HYBRID_V5_FINAL.md)
+
 <!-- results-pilot-comparison -->
 
 ## Kết quả B3–B5 sau huấn luyện

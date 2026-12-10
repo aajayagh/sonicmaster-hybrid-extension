@@ -9,7 +9,6 @@ import random
 import shutil
 import sys
 import time
-import zipfile
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
@@ -42,12 +41,13 @@ def load_stereo_np(path: Path, frames: int = 1320960) -> np.ndarray:
     raise RuntimeError(f"Failed to load {path}")
 
 
-def process_source_group(
+def stage_source_crops(
     src: str,
     srows: list[dict[str, str]],
-    clean_out_dir_str: str,
-    clips_out_dir_str: str,
-) -> tuple[str, int]:
+    clean_out_dir: str | Path,
+    clips_out_dir: str | Path,
+) -> int:
+    """Write paired crops and return their shared start frame in the source excerpt."""
     from scripts.extension.v4_alignment import align_teacher_to_input
     c_path = res(srows[0]["path_clean"])
     c_full = load_stereo_np(c_path)
@@ -74,9 +74,8 @@ def process_source_group(
         best_st, en = 0, n_c
 
     c_crop = c_full[:, best_st:en].astype(np.float16)
-    np.save(Path(clean_out_dir_str) / f"{src}.npy", c_crop)
+    np.save(Path(clean_out_dir) / f"{src}.npy", c_crop)
 
-    saved = 0
     for r in srows:
         sid = r["sample_id"]
         x_full = load_stereo_np(res(r["path_x"]))
@@ -90,14 +89,23 @@ def process_source_group(
         rms_s_full = float(np.sqrt(np.mean(s_full.astype(np.float64) ** 2)) + 1e-8)
 
         np.savez(
-            Path(clips_out_dir_str) / f"{sid}.npz",
+            Path(clips_out_dir) / f"{sid}.npz",
             x=x_full[:, best_st:en].astype(np.float16),
             s=s_full[:, best_st:en].astype(np.float16),
             rms_x=np.float32(rms_x_full),
             rms_s=np.float32(rms_s_full),
         )
-        saved += 1
-    return src, saved
+    return best_st
+
+
+def process_source_group(
+    src: str,
+    srows: list[dict[str, str]],
+    clean_out_dir_str: str,
+    clips_out_dir_str: str,
+) -> tuple[str, int]:
+    stage_source_crops(src, srows, clean_out_dir_str, clips_out_dir_str)
+    return src, len(srows)
 
 
 def get_api(line_idx: int = 0):

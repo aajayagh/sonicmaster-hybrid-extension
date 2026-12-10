@@ -25,9 +25,12 @@ class RangeUnavailable(OSError):
 
 
 class InputColumns(io.RawIOBase):
-    """Expose only ID, input rate, input FLAC and Parquet metadata to Arrow."""
+    """Expose ID, one audio signal and its rate, plus the Parquet footer."""
 
-    def __init__(self, url):
+    def __init__(self, url, *, signal="input"):
+        if signal not in {"input", "gt"}:
+            raise ValueError("Unknown SonicMaster audio column")
+        self.columns = ["id", signal + "_sr", signal + "_flac"]
         self.url = url
         self.pos = 0
         tail, header = self.request("-8")
@@ -45,7 +48,7 @@ class InputColumns(io.RawIOBase):
             group = meta.row_group(i)
             for c in range(group.num_columns):
                 col = group.column(c)
-                if col.path_in_schema.split(".")[0] in {"id", "input_flac", "input_sr"}:
+                if col.path_in_schema.split(".")[0] in self.columns:
                     offset = (
                         col.dictionary_page_offset
                         if col.has_dictionary_page
@@ -164,12 +167,15 @@ class InputColumns(io.RawIOBase):
         return bytes(result)
 
 
-def read_selected(part, wanted):
-    with InputColumns(BASE + part) as raw, pa.PythonFile(raw, mode="r") as stream:
+def read_selected(part, wanted, *, signal="input"):
+    with (
+        InputColumns(BASE + part, signal=signal) as raw,
+        pa.PythonFile(raw, mode="r") as stream,
+    ):
         fmt = ds.ParquetFileFormat()
         fragment = fmt.make_fragment(stream, file_size=raw.length)
         return fragment.to_table(
-            columns=["id", "input_sr", "input_flac"],
+            columns=raw.columns,
             filter=ds.field("id").isin(list(wanted)),
             use_threads=False,
             fragment_scan_options=ds.ParquetFragmentScanOptions(pre_buffer=False),

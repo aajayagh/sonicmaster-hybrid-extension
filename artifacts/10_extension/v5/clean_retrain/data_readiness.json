@@ -1,0 +1,67 @@
+{
+  "phase": "Hybrid V5 C3 data preparation",
+  "a0_dataset": "maitvng/sc203-v36-val-a0-gt/versions/1",
+  "raw_sources": {
+    "kaggle": 303,
+    "official_parquet": 123,
+    "registered_local": 74
+  },
+  "crop_seconds": 5,
+  "staged_bytes": 6619141013,
+  "clean_pcm_hashes_shared_by_train_and_validation": 0,
+  "local_readback": {
+    "complete": true,
+    "manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+    "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+    "targets_sha256": "4838543df5bc5f1374c23443e1793895a582221b0caca95347b63a038f913c9a",
+    "a0_manifest_sha256": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+    "groups": {
+      "train": {
+        "sources": 420,
+        "clips": 2940
+      },
+      "val": {
+        "sources": 80,
+        "clips": 560
+      }
+    },
+    "array_files": 4000,
+    "checked_waveforms": 7500,
+    "missing_files": 0,
+    "nonfinite_waveforms": 0,
+    "silent_waveforms": 0,
+    "sample_rate": 44100,
+    "crop_frames": 220500
+  },
+  "independent_raw_pcm_comparison": {
+    "verified_clean_crops_from_raw_pcm": 500,
+    "verified_degraded_crops_from_raw_pcm": 3500,
+    "verified_aligned_a0_crops_from_raw_pcm": 3500,
+    "split_counts": {
+      "train": 2940,
+      "val": 560
+    },
+    "max_abs_full_track_rms_difference": 0.0,
+    "lag_samples_min": -509,
+    "lag_samples_max": 512,
+    "lag_samples_zero": 1171,
+    "manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607"
+  },
+  "legacy_crop_parity": {
+    "pilot_script_revision": "32848d1090c41174f5f63c9082bb52f6d165b5fd",
+    "sources": [
+      {
+        "split": "train",
+        "source_id": "1004606",
+        "start_frame": 767793,
+        "matched_files": 8
+      },
+      {
+        "split": "val",
+        "source_id": "1027377",
+        "start_frame": 1055521,
+        "matched_files": 8
+      }
+    ]
+  }
+}
