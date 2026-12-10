@@ -60,7 +60,7 @@ Hai bản thảo đã cập nhật phạm vi nhãn và prompt, diễn giải γ/
 
 B3 huấn luyện predictor chỉ nhận audio suy giảm. Mô hình có 1.936.192 tham số, so với 1.953.094 tham số trainable của v3. Encoder, residual, hệ số chuẩn hóa và đường suy luận đều dùng x. Pilot Train gồm 400 nguồn, Pilot Val gồm 80 nguồn. Lượt train dùng 20 epoch, batch 12, crop 4 giây và seed 20261201. B3 và v3 đều chọn checkpoint trên Pilot Val từ epoch 6. Bảng Dev dùng cùng 280 clip, bốn metric và 15 guard cho đối chứng.
 
-**Đính chính về cách chọn epoch.** Mã B3 đã gửi dùng điểm `STFT + 0,5 KL + 0,5 Mod + 0,25 EQ + 0,25 MS`. Trong v3, hai hệ số cuối là 0,40 và 0,75. Công thức v3 tái lập điểm từng epoch trong lịch sử gốc với sai số tối đa 2,3×10⁻¹⁶. Cả hai công thức đều chọn epoch 20 trên lịch sử **v3**. Với **B3**, checkpoint chính là checkpoint do lượt đã gửi chọn. Phép kiểm tra bổ sung sẽ tính lại epoch theo trọng số v3 trên cùng lịch sử Pilot Val của B3. Khi huấn luyện, hệ số EQ cũng khác nhau (B3 0,25 và v3 0,40). Vì vậy, so sánh trên Dev đo chênh lệch giữa hai hệ thống cụ thể. [Mã B3 tại thời điểm gửi](../../scripts/extension/v5_b3_predictive.py) · [Lịch sử v3](../../artifacts/10_extension/v5/v5_blind_route_v3/out/v5_blind_route_v3/history.json)
+**Đính chính về cách chọn epoch.** Mã B3 đã gửi dùng điểm `STFT + 0,5 KL + 0,5 Mod + 0,25 EQ + 0,25 MS`. Trong v3, hai hệ số cuối là 0,40 và 0,75. Công thức v3 tái lập điểm từng epoch trong lịch sử gốc với sai số tối đa 2,3×10⁻¹⁶. Cả hai công thức chọn epoch 20 trên lịch sử v3 và epoch 19 trên lịch sử B3. Khi huấn luyện, hệ số EQ cũng khác nhau (B3 0,25 và v3 0,40). So sánh trên Dev vì vậy đo chênh lệch giữa hai hệ thống cụ thể. [Mã B3 tại thời điểm gửi](../../scripts/extension/v5_b3_predictive.py) · [Lịch sử v3](../../artifacts/10_extension/v5/v5_blind_route_v3/out/v5_blind_route_v3/history.json) · [Đối chiếu trên lịch sử B3](../../artifacts/10_extension/v5/plan_followup/b3/training.json)
 
 B4 giữ 28 đặc trưng radar, cặp (x, S) và trọng số từng ô cố định để so hard winner, sigmoid của chênh lệch modulation chưa chuẩn hóa (nhiệt độ 0,08) và relative utility theo log-magnitude. So riêng tác động của cặp tạo target bằng modulation trên (x, S), (P, S) và (keepP, routeS). Mỗi radar học trong 40 epoch và chọn epoch có weighted BCE thấp nhất trên Pilot Val. B5 dùng target modulation gốc, cùng 92.473 tham số. Đầu global gộp đặc trưng trên toàn clip trước lớp dự đoán. Một logit duy nhất được dùng ở mọi cửa sổ khi suy luận bài dài.
 
@@ -70,7 +70,7 @@ Quy tắc chọn trước khi xem kết quả mới. Mỗi radar được gắn 
 
 Bản B1 gốc đo đoạn 5–10 giây khi clip đủ dài. Lần đối chiếu đã dựng lại đúng cửa sổ và thứ tự của 560 clip từ 80 nguồn. Chênh lệch log-magnitude giữa hai cách render khớp trên cả 560 clip, sai lệch tuyệt đối lớn nhất 0,00000208 so với dung sai 0,0001. Điểm radar của `1150733_deg2`, `1150733_deg4` và chênh lệch modulation của `1698784_deg6` vượt dung sai, cao nhất 0,000120.
 
-Khi đánh giá các radar mới, mục tiêu theo clip lấy nguyên từ bảng B1 đã lưu. Các giá trị modulation theo ô thời gian–tần số được tính lại từ audio. Phép kiểm tra độ nhạy sẽ chọn lại radar sau khi bỏ ba clip nói trên. Trong nhóm reverb có một clip bị loại ở lần kiểm tra này. [Phiếu đối chiếu từng sai lệch](../../artifacts/10_extension/v5/plan_followup/b1_replay.json) · [Mã đánh giá](../../scripts/extension/v5_b1_radar_audit.py)
+Khi đánh giá các radar mới, mục tiêu theo clip lấy nguyên từ bảng B1 đã lưu. Các giá trị modulation theo ô thời gian–tần số được tính lại từ audio. Phép kiểm tra độ nhạy B4 chọn lại radar sau khi bỏ ba clip nói trên. Nhóm reverb còn 213 clip và cho cùng hai lựa chọn. [Phiếu đối chiếu từng sai lệch](../../artifacts/10_extension/v5/plan_followup/b1_replay.json) · [Mã đánh giá](../../scripts/extension/v5_b1_radar_audit.py)
 
 ## B3 · Lượt huấn luyện
 
@@ -102,6 +102,10 @@ Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu �
 Guard vượt ngưỡng của B3 gồm boom, bright, clip, comp, dark, mic, mud, punch, stereo, vocal, volume, xband.
 
 Khoảng FAD dùng jackknife chia nhóm và thuộc về tâm đã hiệu chỉnh trong cột thứ ba.
+
+Ở cả bốn metric toàn tập, B3 đạt kết quả kém hơn cả input suy giảm. PQ thấp hơn v3 0,7460 điểm, với khoảng tin cậy cho chênh lệch từ −0,8759 đến −0,6419. Trong hệ thống B3, RMS của x quyết định hệ số chuẩn hóa và khôi phục thang biên độ đầu ra. Kết quả ủng hộ việc giữ teacher cho cấu hình pilot đang dùng.
+
+Bốn mốc đối chiếu cùng dùng CPU cho SSIM, KL, CLAP và GPU của Mac qua MPS cho AudioBox PQ. Sai lệch lớn nhất trong 16 số đo so với các bảng lịch sử là 0,00004677, ở FAD của v3 render lại. Các chênh lệch giữa biến thể trong báo cáo dùng điểm trên cùng lượt tái chấm. [Đối chiếu từng metric và mã SHA](../../artifacts/10_extension/v5/plan_followup/dev_reference_replay.json)
 
 <!-- /results-b3-dev -->
 
@@ -136,5 +140,7 @@ Trên Dev, mỗi hàng dưới đây chỉ thay radar của Stage 2 v3 đã đó
 Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu ít nhất 10 clip. Các nhãn chưa đủ mẫu gồm airy, clarity, warm. [Điểm theo nhóm, 15 guard và CI theo nguồn](../../artifacts/10_extension/v5/plan_followup/b4/screen/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b4/screen/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b4/screen/source_deltas.csv)
 
 Pilot Val chọn **hard** cho định nghĩa target và **predictor_teacher** cho cặp tín hiệu. Khi loại các clip vượt dung sai tái lập B1, hai lựa chọn là **hard**, **predictor_teacher**.
+
+Trên nhóm reverb của Pilot Val, ρ log-magnitude của hard cao hơn local 0,0128 và của predictor_teacher cao hơn 0,0100. Khoảng tin cậy ghép theo nguồn cho hai chênh lệch đều chứa 0. Khi giữ nguyên Stage 2 và chỉ thay radar trên Dev, PQ của hard giảm 0,0085 so với v3 (CI 95% từ −0,0148 đến −0,0038). Với predictor_teacher, chênh lệch là −0,0052 (từ −0,0183 đến +0,0051). Cả hai đạt 12/12 guard đủ mẫu.
 
 <!-- /results-b4-screen -->
