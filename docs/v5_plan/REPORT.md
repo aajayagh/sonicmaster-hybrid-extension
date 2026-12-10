@@ -2,6 +2,23 @@
 
 Cập nhật 10/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../../PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
 
+## C2. Chia 500 nguồn official validation
+
+Đã khóa 420 nguồn cho huấn luyện và 80 nguồn cho validation. Cả bảy biến thể của mỗi `source_id` luôn thuộc cùng một tập. C2 lấy toàn bộ 500 nguồn từ official validation. Lượt pilot 400/80 trước đó lấy nguồn từ Official Test. Hàng Official Test trong bảng dùng thống kê nhãn suy hao từ metadata. [Danh sách nguồn C2](../../artifacts/10_extension/v5/clean_retrain/clean_splits.json) · [Nguồn dữ liệu pilot và C2](../../PLAN_HYBRID_V5_FINAL.md)
+
+| Tập | Nguồn | Clip | Một suy hao | Hai suy hao | Ba suy hao | Clip có reverb | Tỷ lệ reverb |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train_V5_Clean | 420 | 2.940 | 1.680 | 840 | 420 | 1.125 | 38,27% |
+| Val_V5_Clean | 80 | 560 | 320 | 160 | 80 | 214 | 38,21% |
+| Official validation | 500 | 3.500 | 2.000 | 1.000 | 500 | 1.339 | 38,26% |
+| Official Test | 1.000 | 7.000 | 4.000 | 2.000 | 1.000 | 2.676 | 38,23% |
+
+Mỗi nguồn có bốn clip với một suy hao, hai clip với hai suy hao và một clip với ba suy hao. Bộ chia phân 500 nguồn thành 17 tầng theo số clip có reverb trong nhóm một suy hao và nhóm nhiều suy hao. Mỗi tầng dành khoảng 80/500 số nguồn cho validation. Khi làm tròn lên hoặc xuống, bộ chia ưu tiên giảm độ lệch tỷ lệ reverb lớn nhất của hai tập so với Official Test. Trong mỗi tầng, nguồn được chọn theo thứ tự SHA-256 của chuỗi `seed:source_id` với seed `20261201`. [Mã tạo bản chia](../../scripts/extension/v5_clean_splits.py)
+
+Kiểm tra độc lập trên metadata gốc cho **0 nguồn trùng** giữa train C2 và validation C2. Hợp của hai tập cũng có **0 nguồn trùng** với 1.000 nguồn Official Test và **0 nguồn trùng** với 23.500 nguồn train gốc của SonicMaster. Về lịch sử sử dụng, 275 nguồn từng xuất hiện trong IAD, gồm 227 nguồn ở train C2 và 48 nguồn ở validation C2. [Ba phép kiểm tra](../../artifacts/10_extension/v5/clean_retrain/clean_splits.json) · [Danh sách IAD từ C1](../../artifacts/v36/val/clean_splits_audit.json)
+
+C3 dùng `train_sources` và `val_sources` để lọc `val_manifest.csv` theo `source_id`, rồi ghép A0 bằng cặp `(source_id, sample_id)`. Đối chiếu độc lập với cả A0 dùng prompt gốc và A0 dùng prompt blind đều khớp đủ 2.940 clip train và 560 clip validation. Tạo lại bản chia từ metadata đã đăng ký cho tệp giống từng byte, với SHA-256 `3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669`. [Manifest official validation](../../artifacts/v36/val/val_manifest.csv) · [Manifest A0 gốc](../../artifacts/v36/val/gt_a0_manifest.csv) · [Manifest A0 blind](../../artifacts/v36/val/blind_a0_manifest.csv)
+
 <!-- results-pilot-comparison -->
 
 ## Kết quả B3–B5 sau huấn luyện
