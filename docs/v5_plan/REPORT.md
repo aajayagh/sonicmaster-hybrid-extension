@@ -149,7 +149,7 @@ Sau bước chuẩn bị đặc trưng dùng chung, thời gian từ kết quả
 
 ### B4 hard sau khi huấn luyện lại
 
-Lượt hard chọn epoch 20 và mất 1,76 giờ cho huấn luyện và validation. Trên 280 clip Dev, SSIM đạt **0,80908**, KL×1000 **0,99201**, FAD-CLAP **0,10323** và PQ **7,56295**. So với v3, PQ giảm 0,01074 điểm (CI 95% từ −0,01858 đến −0,00455). Trên 106 clip reverb, PQ giảm 0,01417 điểm. Khoảng tin cậy của chênh lệch SSIM, KL và FAD đều chứa 0. Mô hình đạt **11/12 guard** đủ mẫu. Riêng brightness, sai lệch chuẩn hóa so với A0 là +0,06250 trên 19 clip, vượt ngưỡng +0,05. [Điểm, CI và guard](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/dev_check.json) · [Checkpoint và thời gian](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/run.json)
+Nhóm chấm riêng 280 clip của hard trước khi nhận kết quả của predictor_teacher. Khi gộp hai nhánh B4, điểm từng nhóm và CI so với v3 của hard khớp với lần chấm riêng trên cả sáu nhóm Dev. Trên 106 clip reverb, PQ của hard giảm 0,01417 so với v3 (CI 95% từ −0,02919 đến −0,00321). [Điểm và CI của lượt chấm riêng](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/dev_check.json)
 
 <!-- results-b4-fit -->
 
@@ -171,6 +171,8 @@ Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu �
 - **predictor_teacher** chọn epoch 20, train và validation mất 1,78 giờ. ΔPQ so với v3 là -0,0078, CI 95% [-0,0222, 0,0047]. [Phiếu xác minh Stage 2](../../artifacts/10_extension/v5/plan_followup/b4/fit/predictor_teacher/run.json)
 
 <!-- /results-b4-fit -->
+
+Cả hai nhánh B4 sau khi train lại đều vượt ngưỡng **bright** trên 19 clip. Chênh lệch chuẩn hóa của hard là +0,06250 và của predictor_teacher là +0,07467, so với ngưỡng +0,05. Khoảng tin cậy ghép theo nguồn của ΔSSIM, ΔKL và ΔFAD so với v3 đều chứa 0 ở cả hai nhánh. Bảng Dev cho thấy v3 duy trì đủ 12 guard trong phép so này. [Số đo và khoảng tin cậy B4](../../artifacts/10_extension/v5/plan_followup/b4/retrained/summary.json)
 
 <!-- results-b5-screen -->
 
@@ -197,3 +199,7 @@ Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu �
 Mốc global lịch sử có 3.825 tham số, BCE 0,4964 và MAE 0,2251 trên Pilot Val. Mốc local lịch sử có 92.473 tham số, BCE 0,4261 và MAE 0,1732. [Kết quả Stage 1 gốc](../../artifacts/10_extension/v5/v5_stage1_u/out/v5_stage1_u/summary.json)
 
 <!-- /results-b5-screen -->
+
+Trên 8.560 ô thời gian–tần số tái dựng của 214 clip reverb Pilot Val, tương quan Spearman với lợi ích modulation sau render là 0,2842 cho local và 0,2247 cho global. Chênh lệch global trừ local là −0,0595, CI 95% từ −0,0893 đến −0,0323. Khi gộp lên cấp clip và xét lợi ích log-magnitude, chênh lệch là −0,0121, CI 95% từ −0,0448 đến +0,0164. [Kết quả B1 theo ô và theo clip](../../artifacts/10_extension/v5/plan_followup/b5/b1_action_audit.json)
+
+Kiểm tra trực tiếp radar global đã chọn ở epoch 35 cho cùng một xác suất trên cả 10 cửa sổ và 4 dải tần trong từng crop B1. Giữa 560 crop, xác suất thay đổi từ 0,00551 đến 0,90766. Trên hai clip Dev dài 29,95 giây, mỗi clip dùng lại đúng một điểm cho cả chín đoạn render chồng lấn. Lượt huấn luyện lại Stage 2 nạp đúng radar này, xác minh bằng SHA-256 của trọng số nhúng trong mã Kaggle. [Kiểm tra theo clip](../../artifacts/10_extension/v5/plan_followup/b5/global_scope.json) · [Phiếu gửi Stage 2](../../artifacts/10_extension/v5/plan_followup/b5/fit/global/submission.json)

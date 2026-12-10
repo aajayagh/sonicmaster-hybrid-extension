@@ -1,0 +1,12 @@
+{
+  "ref": "maitvng/sc203-v5-plan-b5-fit-global-r1",
+  "url": "https://www.kaggle.com/code/maitvng/sc203-v5-plan-b5-fit-global-r1",
+  "sha256": "689ce4a5606cc0340e84bd43a1479e69d6ae85d621b0f19de972cd486b2d689a",
+  "version": 1,
+  "embedded_trained_radar_sha256": "a064250ce2c0fa5739548db43f47e7419be4ee88f3dd1e59962372c13985660b",
+  "radar_selected_epoch": 35,
+  "expected_system": "GlobalRouteNet",
+  "epochs": 20,
+  "first_selection_epoch": 6,
+  "source_verified_private": true
+}

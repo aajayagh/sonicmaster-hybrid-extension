@@ -1,0 +1,29 @@
+{
+  "cohort": "B1 5-second windows and first/last registered Dev examples, CPU replay of the trained global head",
+  "radar_sha256": "a064250ce2c0fa5739548db43f47e7419be4ee88f3dd1e59962372c13985660b",
+  "frozen_stage2_checkpoint_sha256": "101c8486e8e0d710f3ff676caedaf0d04fda001ba775ac5033405f5b245bd962",
+  "b1": {
+    "clips": 560,
+    "windows_per_crop": 10,
+    "bands": 4,
+    "max_within_clip_probability_range": 0.0,
+    "min_clip_probability": 0.005510781425982714,
+    "max_clip_probability": 0.9076648950576782
+  },
+  "full_track_overlap_add": [
+    {
+      "sample_id": "1144328_deg1",
+      "frames": 1320960,
+      "chunk_count": 9,
+      "max_within_track_logit_range": 0.0,
+      "global_probability": 0.11231076717376709
+    },
+    {
+      "sample_id": "1573697_deg7",
+      "frames": 1320960,
+      "chunk_count": 9,
+      "max_within_track_logit_range": 0.0,
+      "global_probability": 0.4379957616329193
+    }
+  ]
+}
