@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from pathlib import Path
+import time
 
 import numpy as np
 import torch
@@ -203,8 +204,12 @@ def run(root, out, phase, screen_dev=False):
     validate(ordered, json.loads(SPLIT.read_text())["pilot"])
     device = torch.device("cuda")
     frozen = inference.load_v3(device="cuda")
+    torch.cuda.synchronize(device)
+    started = time.monotonic()
     tr = prepare(frozen, root, ordered["train_rows"], device)
     va = prepare(frozen, root, ordered["val_rows"], device)
+    torch.cuda.synchronize(device)
+    feature_seconds = time.monotonic() - started
     out.mkdir(parents=True, exist_ok=True)
     rows = ordered["val_rows"]
     result = {}
@@ -213,10 +218,17 @@ def run(root, out, phase, screen_dev=False):
         if arm == "local":
             model = frozen.utility_net.eval()
         else:
+            torch.cuda.synchronize(device)
+            started = time.monotonic()
             model, state, hist = fit(arm, tr, va, device)
+            torch.cuda.synchronize(device)
+            fit_seconds = time.monotonic() - started
             torch.save(state, out / (arm + ".pt"))
             result[arm] = dict(
-                best_epoch=state["epoch"], val_wbce=hist, parameters=state["params"]
+                best_epoch=state["epoch"],
+                val_wbce=hist,
+                parameters=state["params"],
+                fit_and_validation_seconds=fit_seconds,
             )
         with torch.inference_mode():
             logits = model(va["features"].to(device)).cpu()
@@ -282,6 +294,8 @@ def run(root, out, phase, screen_dev=False):
                 phase=phase,
                 results=result,
                 seed=SEED,
+                device=torch.cuda.get_device_name(device),
+                shared_feature_seconds=feature_seconds,
                 action_scope="B1 render definitions recomputed on the same active 5 s crop as each prediction.",
             ),
             indent=2,

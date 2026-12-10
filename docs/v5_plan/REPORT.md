@@ -143,4 +143,10 @@ Pilot Val chọn **hard** cho định nghĩa target và **predictor_teacher** ch
 
 Trên nhóm reverb của Pilot Val, ρ log-magnitude của hard cao hơn local 0,0128 và của predictor_teacher cao hơn 0,0100. Khoảng tin cậy ghép theo nguồn cho hai chênh lệch đều chứa 0. Khi giữ nguyên Stage 2 và chỉ thay radar trên Dev, PQ của hard giảm 0,0085 so với v3 (CI 95% từ −0,0148 đến −0,0038). Với predictor_teacher, chênh lệch là −0,0052 (từ −0,0183 đến +0,0051). Cả hai đạt 12/12 guard đủ mẫu.
 
+Sau bước chuẩn bị đặc trưng dùng chung, thời gian từ kết quả của radar trước đến kết quả của radar tiếp theo là 7,77–13,15 giây, gồm fit 40 epoch, validation và ghi checkpoint. Từng lượt render 280 clip qua cả hệ thống 2.045.567 tham số mất 594–622 giây, gồm cả đọc và ghi audio. [Thời gian theo radar và bản render](../../artifacts/10_extension/v5/plan_followup/b4/screen_cost.json)
+
 <!-- /results-b4-screen -->
+
+### B4 hard sau khi huấn luyện lại
+
+Lượt hard chọn epoch 20 và mất 1,76 giờ cho huấn luyện và validation. Trên 280 clip Dev, SSIM đạt **0,80908**, KL×1000 **0,99201**, FAD-CLAP **0,10323** và PQ **7,56295**. So với v3, PQ giảm 0,01074 điểm (CI 95% từ −0,01858 đến −0,00455). Trên 106 clip reverb, PQ giảm 0,01417 điểm. Khoảng tin cậy của chênh lệch SSIM, KL và FAD đều chứa 0. Mô hình đạt **11/12 guard** đủ mẫu. Riêng brightness, sai lệch chuẩn hóa so với A0 là +0,06250 trên 19 clip, vượt ngưỡng +0,05. [Điểm, CI và guard](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/dev_check.json) · [Checkpoint và thời gian](../../artifacts/10_extension/v5/plan_followup/b4/fit/hard/run.json)

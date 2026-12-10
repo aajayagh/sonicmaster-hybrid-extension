@@ -1,0 +1,50 @@
+{
+  "ref": "maitvng/sc203-v5-plan-b4-r1",
+  "version": 1,
+  "source_sha256": "64c2a2e9fb4bbab234e740ff8d2c07e054fd024c8a320bfcfe67d2a737f8061e",
+  "log_sha256": "270e85cc343f73db9872c497618aa9d96ea2f79fe151ab17edbd081285c8692e",
+  "stage1_timing": "Elapsed between consecutive Pilot Val head result log events, including 40 fit epochs, validation and checkpoint writing. Shared data preparation precedes these events.",
+  "dev_timing": "End-to-end frozen Stage 2 Dev render loop including audio file operations.",
+  "arms": {
+    "hard": {
+      "stage1_plus_evaluation_seconds": 13.152566718999992,
+      "dev_render_seconds": 594.348980424,
+      "radar_parameters": 92473,
+      "system_parameters": 2045567,
+      "clips": 280,
+      "device": "cuda"
+    },
+    "raw_soft": {
+      "stage1_plus_evaluation_seconds": 7.773708288999956,
+      "dev_render_seconds": 617.006293635,
+      "radar_parameters": 92473,
+      "system_parameters": 2045567,
+      "clips": 280,
+      "device": "cuda"
+    },
+    "spectral_relative": {
+      "stage1_plus_evaluation_seconds": 7.793834632000028,
+      "dev_render_seconds": 622.1369307069999,
+      "radar_parameters": 92473,
+      "system_parameters": 2045567,
+      "clips": 280,
+      "device": "cuda"
+    },
+    "predictor_teacher": {
+      "stage1_plus_evaluation_seconds": 7.832950649999987,
+      "dev_render_seconds": 618.5451865340001,
+      "radar_parameters": 92473,
+      "system_parameters": 2045567,
+      "clips": 280,
+      "device": "cuda"
+    },
+    "action_pair": {
+      "stage1_plus_evaluation_seconds": 7.774480477999987,
+      "dev_render_seconds": 619.111627326,
+      "radar_parameters": 92473,
+      "system_parameters": 2045567,
+      "clips": 280,
+      "device": "cuda"
+    }
+  }
+}
