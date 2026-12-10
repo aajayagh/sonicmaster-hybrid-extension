@@ -1,0 +1,471 @@
+{
+  "phase": "b5",
+  "seed": 20261119,
+  "unit": "source_id",
+  "replicates": 2000,
+  "head_hashes": {
+    "global": "a064250ce2c0fa5739548db43f47e7419be4ee88f3dd1e59962372c13985660b"
+  },
+  "replay": {
+    "cohort": "B1 Pilot Val, original clip IDs, crop offsets, alignment and post-render targets",
+    "clips": 560,
+    "sources": 80,
+    "archive_csv_sha256": "816c4e775522f986db21ec7df07580592f8f9df4ca5a180e773fe1e54d7aed63",
+    "v3_checkpoint_sha256": "af4e8e2f180ecedf156d8e89d3d08fb388012a0c1dd0d5078cae77a7d2c45bde",
+    "tolerance": 0.0001,
+    "max_abs_error": {
+      "u_wb_mean": 0.00010094417095185548,
+      "delta_modulation": 0.00011998694390058517,
+      "delta_logmag": 2.078711986541748e-06
+    },
+    "all_three_within_tolerance": false,
+    "primary_logmag_within_tolerance": true,
+    "outside_tolerance": {
+      "u_wb_mean": [
+        {
+          "sample_id": "1150733_deg2",
+          "absolute_error": 0.00010073386669159912
+        },
+        {
+          "sample_id": "1150733_deg4",
+          "absolute_error": 0.00010094417095185548
+        }
+      ],
+      "delta_modulation": [
+        {
+          "sample_id": "1698784_deg6",
+          "absolute_error": 0.00011998694390058517
+        }
+      ],
+      "delta_logmag": []
+    },
+    "clip_targets": "Original B1 CSV for every clip. Recomputed cell gains are a separate diagnostic.",
+    "features_file_sha256": "31d4b8c485bfc13e2ca5640fa8f0a415a43bf1430bd249039abc83b6d1daa1fc"
+  },
+  "groups": {
+    "all": {
+      "sources": 80,
+      "clips": 560,
+      "arms": {
+        "local": {
+          "clip_modulation": {
+            "spearman": 0.8405490235268374,
+            "ci95": [
+              0.8100034729062346,
+              0.8665935935487423
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.7614806842849966,
+            "ci95": [
+              0.7218611119616538,
+              0.7970899742530798
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.6457263354507549,
+            "ci95": [
+              0.6198840450348009,
+              0.6681803447686241
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          }
+        },
+        "global": {
+          "clip_modulation": {
+            "spearman": 0.8406220605872265,
+            "ci95": [
+              0.8062226972705401,
+              0.8706043618633801
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 7.303706038919167e-05,
+              "ci95": [
+                -0.010103864648516047,
+                0.010076412814503381
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.7484198342157107,
+            "ci95": [
+              0.7032082855425621,
+              0.7914553372268954
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.013060850069285923,
+              "ci95": [
+                -0.026268524860800717,
+                -0.0006484248166663641
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.598106168485362,
+            "ci95": [
+              0.5674588687192884,
+              0.6267190077087581
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.04762016696539284,
+              "ci95": [
+                -0.06343224333302107,
+                -0.031645161441712776
+              ],
+              "valid_draws": 2000
+            }
+          }
+        }
+      }
+    },
+    "reverb": {
+      "sources": 79,
+      "clips": 214,
+      "arms": {
+        "local": {
+          "clip_modulation": {
+            "spearman": 0.5687379657208629,
+            "ci95": [
+              0.4564548465537203,
+              0.6668319973610379
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.4041062720596563,
+            "ci95": [
+              0.24499908516341734,
+              0.5384508264114434
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.2842322286952993,
+            "ci95": [
+              0.23670025848388743,
+              0.33075457421112425
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          }
+        },
+        "global": {
+          "clip_modulation": {
+            "spearman": 0.5853565207808468,
+            "ci95": [
+              0.4708259989575015,
+              0.68326595433054
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.016618555059983886,
+              "ci95": [
+                -0.015777568527890504,
+                0.0474804289616729
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.39204398309002025,
+            "ci95": [
+              0.23430663203028018,
+              0.5239383169384302
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.01206228896963607,
+              "ci95": [
+                -0.04483313347585096,
+                0.016440412230411615
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.22469742633961393,
+            "ci95": [
+              0.17368552682616653,
+              0.2716901477640933
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.05953480235568537,
+              "ci95": [
+                -0.08928581876359397,
+                -0.03233787103493428
+              ],
+              "valid_draws": 2000
+            }
+          }
+        }
+      }
+    },
+    "clip": {
+      "sources": 61,
+      "clips": 91,
+      "arms": {
+        "local": {
+          "clip_modulation": {
+            "spearman": 0.7617803861359399,
+            "ci95": [
+              0.6379345973044352,
+              0.853927843038429
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.7353907285881214,
+            "ci95": [
+              0.6128745688868005,
+              0.8277999241127382
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.5423083917613079,
+            "ci95": [
+              0.47329919006683535,
+              0.5994474946502168
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          }
+        },
+        "global": {
+          "clip_modulation": {
+            "spearman": 0.7598662207357859,
+            "ci95": [
+              0.6311630657099961,
+              0.8564611702934519
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.0019141654001539887,
+              "ci95": [
+                -0.03983080047057379,
+                0.03234583524732945
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.7406752667622233,
+            "ci95": [
+              0.6253530094899737,
+              0.832377093952472
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.005284538174101905,
+              "ci95": [
+                -0.025700573254159795,
+                0.03691250926822738
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.4556585790168363,
+            "ci95": [
+              0.35729138101642954,
+              0.533142018821991
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.08664981274447153,
+              "ci95": [
+                -0.13800159494431716,
+                -0.04476105247083078
+              ],
+              "valid_draws": 2000
+            }
+          }
+        }
+      }
+    },
+    "other": {
+      "sources": 80,
+      "clips": 297,
+      "arms": {
+        "local": {
+          "clip_modulation": {
+            "spearman": 0.47566815244237287,
+            "ci95": [
+              0.360465680500356,
+              0.5795398184313514
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.40390935653902027,
+            "ci95": [
+              0.28307066850840523,
+              0.5018396422136674
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.3960002545802695,
+            "ci95": [
+              0.34049720472151124,
+              0.44992351413217035
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "valid_draws": 2000
+            }
+          }
+        },
+        "global": {
+          "clip_modulation": {
+            "spearman": 0.4706828100254458,
+            "ci95": [
+              0.35077987609051514,
+              0.584066934177775
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.004985342416927052,
+              "ci95": [
+                -0.04791333551170553,
+                0.03864815799397103
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "clip_logmag": {
+            "spearman": 0.36359636717171917,
+            "ci95": [
+              0.2511271991160102,
+              0.4656542254961491
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.0403129893673011,
+              "ci95": [
+                -0.08614682385771877,
+                0.0045890203107499285
+              ],
+              "valid_draws": 2000
+            }
+          },
+          "cell_modulation": {
+            "spearman": 0.24056854188822177,
+            "ci95": [
+              0.17812135122050166,
+              0.2987838147233882
+            ],
+            "valid_draws": 2000,
+            "delta_vs_local": {
+              "spearman": -0.15543171269204772,
+              "ci95": [
+                -0.196465909904503,
+                -0.11185882434183712
+              ],
+              "valid_draws": 2000
+            }
+          }
+        }
+      }
+    }
+  }
+}

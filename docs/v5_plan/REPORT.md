@@ -171,3 +171,29 @@ Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu �
 - **predictor_teacher** chọn epoch 20, train và validation mất 1,78 giờ. ΔPQ so với v3 là -0,0078, CI 95% [-0,0222, 0,0047]. [Phiếu xác minh Stage 2](../../artifacts/10_extension/v5/plan_followup/b4/fit/predictor_teacher/run.json)
 
 <!-- /results-b4-fit -->
+
+<!-- results-b5-screen -->
+
+## B5 · Radar và Stage 2 đóng băng
+
+Mỗi radar mới học trên 400 nguồn và chọn epoch trên 80 nguồn Pilot Val. Bảng ghi sai số so với target modulation gốc và tương quan với lợi ích sau render trên 214 clip reverb của B1.
+
+| Radar | Tham số | BCE có trọng số | MAE có trọng số | ρ log-magnitude | ρ modulation |
+|---|---:|---:|---:|---:|---:|
+| local | 92.473 | 0,4261 | 0,1732 | 0,4041 | 0,5687 |
+| global | 92.473 | 0,4693 | 0,2019 | 0,3920 | 0,5854 |
+
+[Sai số theo từng target](../../artifacts/10_extension/v5/plan_followup/b5/radar.json) · [CI theo nguồn và tương quan B1](../../artifacts/10_extension/v5/plan_followup/b5/b1_action_audit.json) · [Điểm theo clip Pilot Val](../../artifacts/10_extension/v5/plan_followup/b5/pilot_val.csv)
+
+Trên Dev, mỗi hàng dưới đây chỉ thay radar của Stage 2 v3 đã đóng băng.
+
+| Hệ thống | SSIM ↑ | KL×1000 ↓ | FAD-CLAP ↓ | PQ ↑ | PQ reverb ↑ | Guard đạt/đủ mẫu |
+|---|---:|---:|---:|---:|---:|---:|
+| V5 v3 | 0,8089 | 0,9932 | 0,1036 | 7,5737 | 7,4052 | 12/12 |
+| global | 0,8132 | 1,0278 | 0,1076 | 7,5552 | 7,4092 | 12/12 |
+
+Guard dùng ngưỡng sai lệch chuẩn hóa +0,05 so với A0 và yêu cầu ít nhất 10 clip. Các nhãn chưa đủ mẫu gồm airy, clarity, warm. [Điểm theo nhóm, 15 guard và CI theo nguồn](../../artifacts/10_extension/v5/plan_followup/b5/screen/summary.json) · [Điểm từng clip](../../artifacts/10_extension/v5/plan_followup/b5/screen/per_clip.csv) · [Chênh lệch từng nguồn](../../artifacts/10_extension/v5/plan_followup/b5/screen/source_deltas.csv)
+
+Mốc global lịch sử có 3.825 tham số, BCE 0,4964 và MAE 0,2251 trên Pilot Val. Mốc local lịch sử có 92.473 tham số, BCE 0,4261 và MAE 0,1732. [Kết quả Stage 1 gốc](../../artifacts/10_extension/v5/v5_stage1_u/out/v5_stage1_u/summary.json)
+
+<!-- /results-b5-screen -->
