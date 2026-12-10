@@ -1,16 +1,16 @@
 # Kế hoạch Hybrid-V5 sau phản biện
 
-**Trạng thái ngày 06/12/2026.** Đã hoàn tất **A (`Locked Confirm 1.960`)**, **B1 (`v3_action_audit`)**, và **B2 + Oracle E1–E5 (`oracle_b2_dev280`)** trên checkpoint `V5-BlindRoute-v3` đóng băng (`0` giờ train mới). Trên `Locked Confirm 1.960`, `v3` đạt `SSIM 0.8133`, `KL×1000 0.8075`, `FAD 0.0502`, `PQ 7.6434`, `Rev PQ 7.3797` (`+0.6596` vs `Base-CTF`), `14/15` guards (trượt `clip`). Trên `Dev 280` B2+Oracle, mở trần `gamma=1.0` (`B2_gamma1`) nâng `Rev PQ` `+0.0612` (`7.4664`) và hạ `Rev FAD` xuống `0.2096` (`0/15` guards), trong khi `B2_thr_050_075`, `E1/E2` modulation oracle và `E3` tách 3 cổng đều không vượt `E0_v3_orig` về `PQ`. Tiếp theo là các đối chứng cần train **B3 → B5** trước `C (Clean Retrain -> Official Test 7.000)`. [Bảng Dev B2+Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
+**Trạng thái ngày 10/12/2026.** Đã hoàn tất **A (`Locked Confirm 1.960`)**, **B1 (`v3_action_audit`)**, **B2 + Oracle E1–E5 (`oracle_b2_dev280`)**, và trên các nhánh `bao/v5-blindprompt-ext-valgen` (`aac5149`) / `codex/v5-plan` (`d0014f4`) đã hoàn tất **`W1`**, **`W2`**, **`W5`**, **`W3/W4`** (đo chi phí `A0/V5`, Blind-Prompt, `MedleyDB` OOD), **`B3–B5`**, cùng chuẩn bị dữ liệu sạch **`C1`–`C3-data`** (`clean_splits.json` 420/80 và `clean_meta.json` 3.500 crop 5s). Điểm còn mở duy nhất trước khi chạy **`C (Clean Retrain -> Official Test 7.000)`** là **chốt cách xử lý `gamma`** — quy trình A/B và quy tắc chọn khóa trước trên `Val_V5_Clean` (`80` nguồn / `560` clip) đã được chốt tại Mục 4 (`Bước C3b`). [Bảng Dev B2+Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
 
 | Thứ tự ưu tiên | Việc cần làm | Trạng thái & kết quả chính | Sản phẩm |
 |---|---|---|---|
 | **P0.1** | Chốt giao thức rồi chạy A, Locked Confirm 1.960 | **Hoàn tất** (`All FAD 0.0502`, `Rev PQ +0.6596` vs `Base-CTF`, `14/15` guards, trượt `clip +0.5551`) | [Summary Confirm](artifacts/10_extension/v5/confirm_1960/summary.json) |
 | **P0.2** | B1, kiểm tra radar dự đoán lợi ích của hành động sau render đến đâu | **Hoàn tất** (Pilot Val `Reverb 214`: `Spearman 0.569` mod, `0.404` log-mag) | [Action Audit](artifacts/10_extension/v5/v3_action_audit/extended/action_benefit.json) |
 | **P0.3** | B2 + Oracle E1–E5 trên Dev 280 (`0` giờ train) | **Hoàn tất** (`B2_gamma1` `All PQ 7.5982`, `Rev PQ +0.0612`, `0/15` guards; `B2_thr_050_075` tụt `Rev PQ −0.2756`; `E1/E2/E3` không vượt `E0`; `E5` `|u_mix|<0.2` chỉ `0.55%/1.10%`) | [Bảng B2+Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md) |
-| **P0, tiếp theo (0h train)** | **Sửa lỗi kỹ thuật & thống kê (Nhóm A) + đồng bộ bản thảo (Nhóm B)** | Kiểm tra `Base-CTF + RMS match` (`W1`), sửa bootstrap CI cho `FAD-CLAP` (`W2`), đo `u_loc` của 6 clip ngoại lai `clip` (`W5`), và đồng bộ `Report-v5` / `SC203_Week05` (`W3`, `W4`, chi phí `A0+V5`) | Bảng đối chứng RMS, CI FAD hợp lệ (`BCa`/jackknife), phụ lục `clip`, và bản thảo cập nhật |
-| **P1.1 → P1.4** | **B3 (`Predictive-only`) → B4 (Target) → B5 (Global/Local 92.5k) → Blind-Prompt (`W4`)** | B3 train predictor từ đầu. B4–B5 train radar. Blind-Prompt chỉ infer `Dev 280` (`0h` train) | Bảng đối chứng giá trị teacher, target, tính cục bộ và mức phụ thuộc prompt `A0` |
-| **P2** | **B6 (`Local` vs `Uniform` complex loss) & `Base-CTF + LocalUtilityComplexLoss`** | Train lại Stage 2 để tách rạch ròi vai trò của loss cục bộ vs định tuyến tách pha | Bằng chứng cô lập cơ chế loss vs routing |
-| **Trước báo cáo official** | **C, clean retrain rồi test 7.000 → D, nghe mù và kiểm tra bài dài** | Khóa cấu hình cuối (`v3` gốc vs mở trần `gamma=1.0`), train trên `val_manifest.csv` (`500` nguồn), kèm mốc có nhãn cùng split. D dùng checkpoint clean | Bảng official `7.000` clips, dữ liệu người nghe thật và audit bài dài |
+| **P0, tiếp theo (0h train)** | **Sửa lỗi kỹ thuật & thống kê (Nhóm A) + đồng bộ bản thảo (Nhóm B)** | **Đã chạy trên `codex/v5-plan` & `v36`:** hoàn tất `W1` (`Base-CTF + RMS` đạt guard `volume`), `W2` (jackknife ΔFAD `−0.0264`, CI `[−0.0312, −0.0216]`), `W5` (6 clip ngoại lai), `W3/W4` (chi phí `A0+V5`, `MedleyDB`) | Bảng đối chứng RMS, CI FAD hợp lệ (`BCa`/jackknife), phụ lục `clip`, và bản thảo cập nhật |
+| **P1.1 → P1.4** | **B3 (`Predictive-only`) → B4 (Target) → B5 (Global/Local 92.5k) → Blind-Prompt (`W4`)** | **Đã chạy trên `codex/v5-plan`:** `B3` sụt nặng (`PQ 6.8277`, `0/12` guards); `B4` retrain vượt guard `bright`; `B5 global` thua `v3 local` về `PQ/FAD` | Bảng đối chứng giá trị teacher, target, tính cục bộ và mức phụ thuộc prompt `A0` |
+| **P2** | **B6 (`Local` vs `Uniform` complex loss) & `Base-CTF + LocalUtilityComplexLoss`** | Dự phòng tùy chọn nếu cần cô lập thêm vai trò `LocalUtilityComplexLoss` vs tách pha | Bằng chứng cô lập cơ chế loss vs routing |
+| **Trước báo cáo official** | **C, clean retrain (`C3`–`C3b` khóa `gamma`) rồi test `7.000` (`C4`) → D** | **Sẵn sàng chạy train (`C1/C2/C3-data` đã xong):** giao thức A/B xử lý `gamma` trên `Val_V5_Clean` (`80` nguồn / `560` clip) đã khóa tại Mục 4 (`Bước C3b`) trước khi mở `Official Test 7.000` | `locked_c4_selection.json`, bảng official `7.000` clips, dữ liệu người nghe thật và audit bài dài |
 
 P0.1 xác nhận **ứng viên v3 đã chọn**. B1–B6 nghiên cứu **vì sao mô hình hoạt động** trên Pilot/Dev. Mọi thay đổi từ B mang mã biến thể riêng. Locked Confirm chỉ được dùng theo giao thức A đã chốt.
 
@@ -156,13 +156,39 @@ Hiện tại `pilot` (`400/80`) và `Dev 280` (`40`) được tách từ các ng
   - `(Train_V5_Clean ∪ Val_V5_Clean) ∩ SM_Train_23500 == ∅`
   - Xuất `artifacts/10_extension/v5/clean_retrain/clean_splits.json`.
 
-#### Bước `C3` — Huấn Luyện Sạch Từ Đầu (Clean Retrain From Scratch)
+#### Bước `C3` — Huấn Luyện Sạch Từ Đầu & Khóa Cấu Hình `gamma` (`C3 → C3b`)
+- **Trạng thái chuẩn bị dữ liệu (`C1`, `C2`, `C3-data` trên `codex/v5-plan`):** Đã chuẩn bị xong và đối chiếu SHA-256 cho toàn bộ `3.500` crop 5s stereo `44.1 kHz` (`2.940` train / `560` val) trong `artifacts/10_extension/v5/clean_retrain/clean_splits.json` và `clean_meta.json`.
+- **Cơ sở thực nghiệm cho bài toán `gamma` (từ `B2`, `MedleyDB`, `B3–B5`):**
+  - Trên `Dev 280`, đặt `gamma = 1.0` lúc suy luận (`B2_gamma1`, `0h` train lại) trên checkpoint `v3` giúp **`All PQ` `7.5737 → 7.5982`** (`+0.0245`, CI95 `[+0.0143, +0.0357]`, kéo `ΔPQ vs A0` từ `-0.0716` lên `-0.0470`), **`Rev PQ` `7.4051 → 7.4664`** (`+0.0612`), **`All FAD` `0.1037 → 0.0968`**, **`Rev FAD` `0.2355 → 0.2096`**, đạt **`0/15` guards** (`bright = -0.0174`), đổi lại `All SSIM` giảm nhẹ `-0.0178` (`0.8089 → 0.7910`, vẫn hơn `A0 = 0.6064` tới `+0.1846`) và `All KL×1000 +0.0286` (CI chứa 0). Trên `MedleyDB OOD (N=16)`, `gamma = 1.0` cũng không sụp (`PQ 7.9326 → 7.9391`, `KL 0.8432 → 0.8280`).
+  - Tuy nhiên, **không được cứng hóa thẳng `gamma = 1.0` lúc train rồi đẩy ngay lên `Official Test 7.000` mà chưa kiểm tra trên `Val_V5_Clean`**: `B2_gamma1` mới kiểm chứng ở *inference* trên trọng số train kiểu `v3`, trong khi đối chứng `B4` cho thấy guard `bright` rất nhạy khi đổi động lực huấn luyện Stage 2 (`B4 hard +0.0625`, `B4 predictor_teacher +0.0747` vượt ngưỡng `+0.05`, chỉ `v3` giữ trọn `12/12` guard đủ mẫu).
+- **Cấu hình lõi đã chốt cho Clean Retrain (sau `B3–B5`):**
+  - **Radar Stage 1:** Giữ `StandaloneBlindUtilityNet` (`local`, `92.473` params, target modulation gốc trên `(x, S)` — vì `B3` sụt nặng, `B4` trượt `bright`, `B5 global` thua `v3 local` về `PQ` và `FAD`).
+  - **Lịch & hệ số loss Stage 2 khóa đúng chuẩn `v3`:** `epochs=20`, `stage2_epoch=6`, `batch_size=12`, `lr=5e-4`, `seed=20261201`, `gate_bias_init=-3.5`, `lambda_ms=0.75`, `lambda_g=0.002`, `local_comp_eta=0.8`; chọn epoch bằng công thức validation loss gốc `v3` (`STFT + 0.5*KL + 0.5*Mod + 0.40*EQ + 0.75*MS`, từ epoch `6` trở đi).
+
 1. **Train `V5-Stage1-U (Clean)`** trên `420/80` (`Train_V5_Clean / Val_V5_Clean`), không rò rỉ dữ liệu `test_manifest.jsonl`.
-   - Hiệu chỉnh lại deadzone `[u_lo, u_hi] = [p50, p85]` hoàn toàn **không nhãn** trên tập `Val_V5_Clean` (hoặc `Train_V5_Clean`), khóa lại thành `u_deadzone_lo_clean`, `u_deadzone_hi_clean`.
+   - Hiệu chỉnh lại deadzone `[u_lo_clean, u_hi_clean] = [p50, p85]` hoàn toàn **không nhãn** trên `Val_V5_Clean` (`560` clip) từ `V5-Stage1-U (Clean)`, rồi khóa cố định giá trị này cho mọi nhánh Stage 2 bên dưới.
 2. **Train `V5-Base-CTF (Clean)`** làm mốc đối chứng PQ-free không định tuyến.
-3. **Train `V5-BlindRoute-v3 (Clean)`** (hoặc cấu hình khóa sau bước A/B — chốt rõ trước khi chạy có giữ `gamma_band` gốc hay mở trần `gamma=1.0` từ `B2_gamma1`), trên split C2. Kèm đối chứng có nhãn (`V4-8 A1` hoặc classifier cùng split C2) để so sánh ngang hàng trên `Official Test 7.000`. Công khai nguồn pilot/Dev đã dùng trong quá trình phát triển khi diễn giải kết quả official.
+3. **Chạy A/B xử lý `gamma` (train 2 biến thể Stage 2 trên `Train_V5_Clean`, tuyệt đối chưa chạm `Official Test 7.000`):**
+   - **Ứng viên 1 — `C4_gamma1_fixed` (Kiến trúc tối giản):** Thêm cờ `--fixed-gamma-one` vào `V5BlindRouteNet` ([v5_core.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v5_core.py)) và [v5_kaggle_train_blind_route.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v5_kaggle_train_blind_route.py) — không tạo/không học `gamma_band_logits`, cố định `gamma = 1.0` (`gm_eff = g_ms + u_eff * (1.0 - g_ms)`) trong cả train lẫn infer, bỏ `gamma_init_hi` và `gamma_lr_mult`, ghi `"fixed_gamma_one": true` vào metadata checkpoint (`1.953.070` trainable / `2.045.543` total params).
+   - **Ứng viên 2 — `C4_v3_learned` (Đối chứng an toàn theo `v3` gốc):** Giữ `gamma_band = 0.90 * sigmoid(gamma_band_logits)` (`--gamma-init-hi 1.2657 --gamma-lr-mult 5.0`) khi train Stage 2. Khi đánh giá trên `Val_V5_Clean`, suy luận đủ **2 chế độ** từ cùng 1 checkpoint này:
+     - `C4_v3_learned (infer=learned)` — giữ nguyên `gamma_band` đã học.
+     - `C4_v3_learned (infer=gamma1)` — ghi đè `gamma = 1.0` lúc suy luận (lưu cờ `"infer_gamma_override": 1.0` trong biên nhận).
+   - *(Mốc đối chứng cùng split)*: Kèm đối chứng có nhãn (`V4-8 A1` hoặc classifier cùng split C2) để so sánh ngang hàng trên `Official Test 7.000`. Công khai nguồn pilot/Dev đã dùng trong quá trình phát triển khi diễn giải kết quả official.
 4. *(Tùy chọn)* Train `V5-Iter1-U` + `V5-BlindRoute-Iter1 (Clean)` nếu cần báo cáo thêm ở Phụ lục.
-- **Dự toán thời gian `C3`:** `V5-Stage1-U` (`~4 phút`) + `V5-Base-CTF` (`~105 phút`) + `V5-BlindRoute-v3` (`~105 phút`) = `~3.5 GPU-hours` (chạy song song 2 notebook mất `~1.8 giờ` wall-clock).
+
+#### Bước `C3b` — Đánh Giá Trên `Val_V5_Clean` (`560` clip full 30s) & Quy Tắc Chọn Khóa Trước (`Pre-Registered Selection`)
+- **Chấm đủ trên `80` nguồn / `560` clip full 30s của `Val_V5_Clean` (đối chiếu với `A0` và `V5-Base-CTF (Clean)` cùng split):** `SSIM`, `KL×1000`, `FAD-CLAP` (pooled `560` clip), `Audiobox PQ` (All & Reverb), `Reverb MSD`, `15` Attribute Guards (`<= +0.05` so với `A0` trên mọi nhãn có `n >= 10`), và `Paired BCa / Jackknife 95% CI` theo `80` nguồn.
+- **Tầng 1 — Lọc cứng (`Hard Gate` trên `Val_V5_Clean`):**
+  - `0` vi phạm trên tất cả Attribute Guards đủ mẫu (`n >= 10`, đặc biệt soi `bright`, `clip`, `stereo`, `volume`).
+  - `All KL×1000 <= 1.05 × A0` và `All SSIM >= A0 + 0.12`.
+- **Tầng 2 — Quy tắc chọn đúng 1 cấu hình V5 Clean duy nhất cho `Official Test 7.000`:**
+  - **Trường hợp 1 (Ưu tiên kiến trúc tối giản):** Nếu `C4_gamma1_fixed` qua Tầng 1 **và** đạt `All PQ >= C4_v3_learned(infer=gamma1) - 0.01` **và** `All FAD-CLAP <= C4_v3_learned(infer=gamma1) + 0.005` → **Chốt `C4_gamma1_fixed`** chạy `Official Test 7.000`.
+  - **Trường hợp 2 (Dự phòng an toàn):** Nếu `C4_gamma1_fixed` trượt Tầng 1 hoặc kém `C4_v3_learned(infer=gamma1)` ngoài biên ở Trường hợp 1 → **Chốt `C4_v3_learned`**:
+    - Nếu `infer=gamma1` qua Tầng 1 và đạt `All PQ` cao hơn `infer=learned` mà `All FAD-CLAP` không xấu hơn → chọn **`infer=gamma1`** làm điểm vận hành chính chạy `Official Test 7.000` (giữ `infer=learned` làm 1 dòng ablation Pareto trên `Val_V5_Clean`).
+    - Ngược lại, nếu chỉ `infer=learned` qua Tầng 1 → chốt **`infer=learned`**.
+  - **Trường hợp 3 (Dừng kiểm tra):** Nếu không ứng viên nào qua trọn Tầng 1 → **Dừng trước `Official Test 7.000`**, kiểm tra nguyên nhân lỗi guard trên `Val_V5_Clean` (theo kiểu `W5`), tuyệt đối không chạy tiếp lên Test.
+- **Biên nhận khóa trước (`Single-Shot Lock`):** Ghi kết quả so sánh `Val_V5_Clean`, ứng viên được chọn, SHA-256 checkpoint, `u_deadzone_lo_clean / hi_clean`, và chế độ `gamma` vào `artifacts/10_extension/v5/clean_retrain/locked_c4_selection.json` **trước** khi chạy `C4`. Trên `Official Test 7.000` chỉ chạy **đúng 1 mô hình V5 Clean đã khóa** (tuyệt đối không chạy nhiều biến thể `gamma` trên Test rồi chọn sau).
+- **Dự toán thời gian `C3 → C3b`:** `V5-Stage1-U` (`~4 phút`) + `V5-Base-CTF` (`~105 phút`) + `C4_gamma1_fixed` (`~105 phút`) + `C4_v3_learned` (`~105 phút`) = `~5.3 GPU-hours` (chạy song song 2–3 notebook trên Kaggle mất `~1.8–2.0 giờ` wall-clock), cộng `~30–45 phút` render & chấm `Val_V5_Clean (560)`.
 
 #### Bước `C4` — Đánh Giá Trên Toàn Bộ Official Test Set (`7.000` clips / `1.000` nguồn)
 1. Chạy suy luận `V5-Base-CTF (Clean)` và `V5-BlindRoute-v3 (Clean)` trên toàn bộ `7.000` clips của `test_manifest.jsonl` (chia shard theo `source_id`, mỗi arm `~2.1 GPU-hours` tổng cộng, chạy 2–3 shard song song mất **`~45–60 phút` wall-clock**).
@@ -231,7 +257,7 @@ Hiện tại `pilot` (`400/80`) và `Dev 280` (`40`) được tách từ các ng
 |---|---|
 | A, B1, B2 | 0 lượt train. A dự trù khoảng 35 phút infer mỗi arm trên Kaggle và 1,5–2 giờ chấm mỗi arm theo ước lượng cũ. B1 phải render lại hành động của v3. B2 có hai cấu hình mới trên Dev. Đo thời gian một batch để ước tính render, scoring và bootstrap. |
 | B3–B6 | B3 một predictor mới. B4 tối thiểu ba radar đối chứng mới nếu tái dùng mốc v3. B5 một radar global mới. Mỗi arm được chọn để đánh giá sau huấn luyện đầy đủ cần thêm một lượt Stage 2. B6 thêm một lượt Stage 2 uniform. Mốc tham khảo từ pilot là khoảng 4 phút/Stage 1 và 105 phút/Stage 2, chưa gồm infer/chấm. Chốt số run sau B1 và sàng lọc B4. |
-| C | Ba lượt train clean cho Stage 1, Base-CTF và v3. Dự toán cũ khoảng 15,7 GPU-giờ gồm tạo A0 cho official val và đánh giá official test. Ghi riêng các arm bổ sung. |
+| C | Bốn lượt train clean (`Stage 1`, `Base-CTF`, `C4_gamma1_fixed`, `C4_v3_learned`) khoảng `5,3` GPU-giờ cộng `~30–45` phút chấm `Val_V5_Clean (560)` để khóa `locked_c4_selection.json` trước khi chạy `Official Test 7.000`. Phần `C1` tạo A0 cho `3.500` val đã xong; phần đánh giá `7.000` test khoảng `4,2` GPU-giờ infer cho 2 arm (`Base-CTF` + 1 ứng viên V5 đã khóa) cộng scoring. Ghi riêng các arm bổ sung. |
 | D, E | D dùng checkpoint clean, cần thời gian của người nghe. E lập ngân sách riêng theo teacher và tập kiểm chứng được chọn. |
 
 ## 8. Thứ tự bàn giao
@@ -239,4 +265,4 @@ Hiện tại `pilot` (`400/80`) và `Dev 280` (`40`) được tách từ các ng
 1. Khóa protocol A và hash checkpoint. Chuẩn bị B1 trên Pilot Val cùng lúc. Giao bảng Confirm và audit v3 thành hai kết quả độc lập.
 2. Dựa vào B1 để khóa ngưỡng thử ở B2. Xuất bảng Dev ba cấu hình và bản thảo đã hiệu chỉnh.
 3. Chạy B3, B4, B5 theo thứ tự ưu tiên. Ghi kết luận cho từng câu hỏi và chọn ablation P2 có liên quan.
-4. Khóa cấu hình trước C. Train sạch, đánh giá official test, rồi thu dữ liệu nghe mù và kiểm tra full-song.
+4. Hoàn tất A/B xử lý `gamma` trên `Train_V5_Clean / Val_V5_Clean` (`C3 → C3b`) và khóa `artifacts/10_extension/v5/clean_retrain/locked_c4_selection.json` **trước** khi mở `Official Test 7.000`; sau đó đánh giá `Official Test 7.000` (`C4`) bằng đúng 1 mô hình V5 Clean đã khóa, kiểm tra `C5`, rồi thu dữ liệu nghe mù và kiểm tra full-song (`D`).
