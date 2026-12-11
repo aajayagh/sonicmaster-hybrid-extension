@@ -1,6 +1,6 @@
 # Kế hoạch Hybrid-V5 sau phản biện
 
-**Trạng thái ngày 10/12/2026.** Đã hoàn tất **A (`Locked Confirm 1.960`)**, **B1 (`v3_action_audit`)**, **B2 + Oracle E1–E5 (`oracle_b2_dev280`)**, và trên các nhánh `bao/v5-blindprompt-ext-valgen` (`aac5149`) / `codex/v5-plan` (`d0014f4`) đã hoàn tất **`W1`**, **`W2`**, **`W5`**, **`W3/W4`** (đo chi phí `A0/V5`, Blind-Prompt, `MedleyDB` OOD), **`B3–B5`**, cùng chuẩn bị dữ liệu sạch **`C1`–`C3-data`** (`clean_splits.json` 420/80 và `clean_meta.json` 3.500 crop 5s). Điểm còn mở duy nhất trước khi chạy **`C (Clean Retrain -> Official Test 7.000)`** là **chốt cách xử lý `gamma`** — quy trình A/B và quy tắc chọn khóa trước trên `Val_V5_Clean` (`80` nguồn / `560` clip) đã được chốt tại Mục 4 (`Bước C3b`). [Bảng Dev B2+Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
+**Trạng thái ngày 11/12/2026.** Đã hoàn tất A (Locked Confirm 1.960), B1–B5, Oracle E1–E5 và W1–W5. Hai nhánh `bao/v5-blindprompt-ext-valgen` (`aac5149`) và `codex/v5-plan` (`cbc3f56`) lưu các kết quả bổ sung. C1, C2 và C3-data đã hoàn tất, gồm split 420/80 và kiểm tra đọc lại bộ crop trên Kaggle. Hai việc tiếp theo có thể chạy song song là B6 trên Pilot/Dev và C3–C3b trên split sạch. Sau khi khóa cấu hình C3b, thực hiện C4, C5 và D. [Kết quả B2 và Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
 
 | Thứ tự ưu tiên | Việc cần làm | Trạng thái & kết quả chính | Sản phẩm |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | **P0.3** | B2 + Oracle E1–E5 trên Dev 280 (`0` giờ train) | **Hoàn tất** (`B2_gamma1` `All PQ 7.5982`, `Rev PQ +0.0612`, `0/15` guards; `B2_thr_050_075` tụt `Rev PQ −0.2756`; `E1/E2/E3` không vượt `E0`; `E5` `|u_mix|<0.2` chỉ `0.55%/1.10%`) | [Bảng B2+Oracle](artifacts/10_extension/v5/oracle_b2_dev280/results_table.md) |
 | **P0, tiếp theo (0h train)** | **Sửa lỗi kỹ thuật & thống kê (Nhóm A) + đồng bộ bản thảo (Nhóm B)** | **Đã chạy trên `codex/v5-plan` & `v36`:** hoàn tất `W1` (`Base-CTF + RMS` đạt guard `volume`), `W2` (jackknife ΔFAD `−0.0264`, CI `[−0.0312, −0.0216]`), `W5` (6 clip ngoại lai), `W3/W4` (chi phí `A0+V5`, `MedleyDB`) | Bảng đối chứng RMS, CI FAD hợp lệ (`BCa`/jackknife), phụ lục `clip`, và bản thảo cập nhật |
 | **P1.1 → P1.4** | **B3 (`Predictive-only`) → B4 (Target) → B5 (Global/Local 92.5k) → Blind-Prompt (`W4`)** | **Đã chạy trên `codex/v5-plan`:** `B3` sụt nặng (`PQ 6.8277`, `0/12` guards); `B4` retrain vượt guard `bright`; `B5 global` thua `v3 local` về `PQ/FAD` | Bảng đối chứng giá trị teacher, target, tính cục bộ và mức phụ thuộc prompt `A0` |
-| **P2** | **B6 (`Local` vs `Uniform` complex loss) & `Base-CTF + LocalUtilityComplexLoss`** | Dự phòng tùy chọn nếu cần cô lập thêm vai trò `LocalUtilityComplexLoss` vs tách pha | Bằng chứng cô lập cơ chế loss vs routing |
+| **P1.5** | **B6 · Trọng số loss cục bộ và định tuyến** | Còn hai lượt train Stage 2 trên Pilot: `V5 + Uniform` và `Base-CTF + LocalUtilityComplexLoss`. | Bảng Dev 280 với hai phép so ghép theo nguồn ở Mục 3 |
 | **Trước báo cáo official** | **C, clean retrain (`C3`–`C3b` khóa `gamma`) rồi test `7.000` (`C4`) → D** | **Sẵn sàng chạy train (`C1/C2/C3-data` đã xong):** giao thức A/B xử lý `gamma` trên `Val_V5_Clean` (`80` nguồn / `560` clip) đã khóa tại Mục 4 (`Bước C3b`) trước khi mở `Official Test 7.000` | `locked_c4_selection.json`, bảng official `7.000` clips, dữ liệu người nghe thật và audit bài dài |
 
 P0.1 xác nhận **ứng viên v3 đã chọn**. B1–B6 nghiên cứu **vì sao mô hình hoạt động** trên Pilot/Dev. Mọi thay đổi từ B mang mã biến thể riêng. Locked Confirm chỉ được dùng theo giao thức A đã chốt.
@@ -24,6 +24,7 @@ P0.1 xác nhận **ứng viên v3 đã chọn**. B1–B6 nghiên cứu **vì sao
    - Các baseline không định tuyến dùng thuật ngữ **"PQ-free complex TF fusion baseline inspired by Tongyi [arXiv:2601.19113]"**.
    - **Đóng băng phản thực tế không gian lận gradient:** Trong `v5_core.py`, `utility_net` luôn đóng băng (`requires_grad_(False)` + `eval()` + `torch.no_grad()`) và `LocalUtilityComplexLoss` gọi `u_eff_tf.detach()`, đảm bảo gradient tái tạo tuyệt đối không chảy ngược vào radar.
    - **Câu hỏi nghiên cứu.** Điểm radar tính từ `(x,s)` dự đoán được đến đâu lợi ích khi tăng phần teacher trong bản phục hồi? Stage 1 của v3 học lợi ích tương đối theo modulation với paired clean. B1 kiểm tra quan hệ với waveform sau render. Spearman `0.7494` gộp và `0.2917` trong reverb là số của audit **v2** trên Pilot Val. [Kết quả audit](HYBRID_V5_REPORT.md)
+   - **Giả thuyết cần kiểm chứng.** Một bản đồ lợi ích ước lượng từ biến thiên năng lượng ở hai thang thời gian có thể vừa phối hợp cách lấy pha, biên độ và residual khi ghép, vừa xác định vùng nên giảm trọng số sai số STFT phức trong huấn luyện. B6 đo riêng tác động của từng lựa chọn. Teacher A0 chính dùng prompt suy hao gốc. Nhánh fusion được huấn luyện bằng bản sạch ghép cặp, dùng validation loss để chọn epoch. C3b dùng thêm PQ và FAD trên validation để chọn cấu hình cuối.
    - **Phạm vi tuyên bố.** Nêu rõ teacher A0 đóng băng, v3 dùng chung utility cho pha, biên độ, residual và loss. Phân biệt tiêu chí chọn epoch bằng validation loss với lựa chọn phiên bản qua Dev. Mô tả từng metric đối với A0 và V4-8 A1. Kết luận nhân quả về việc bỏ PQ supervision cần đối chứng có/không PQ cùng cấu hình.
 
 3. **Bảo vệ tập `Locked Confirm` (`280` nguồn = `1.960` clips) và `Official Test` (`1.000` nguồn = `7.000` clips):**
@@ -50,7 +51,7 @@ P0.1 xác nhận **ứng viên v3 đã chọn**. B1–B6 nghiên cứu **vì sao
 
 - **Nhóm A — Sửa lỗi kỹ thuật & thống kê bắt buộc (`0h` train):**
   1. **`W1` (Bất đối xứng RMS `Base-CTF` vs `v3`):** Chạy đối chứng công bằng `Base-CTF + RMS match` (nhân scalar `rms_s / rms_y` trên output đã lưu của `Dev 280` và `Confirm 1.960`) trước khi so sánh `volume` guard hay số guard fail.
-  2. **`W2` (Lỗi bootstrap CI của `FAD-CLAP`):** Trong `confirm_1960/bootstrap_ci.json`, `delta = -0.03525` nằm ngoài CI percentile `[-0.04760, -0.03616]` do độ chệch mẫu hữu hạn của hiệp phương sai 512 chiều khi rút có hoàn lại. Sửa `v5_confirm_score.py` sang **BCa / bias-corrected bootstrap** hoặc **delete-$d$ jackknife / `FAD_∞`** (Gui et al., ICASSP 2024).
+  2. **`W2` (Lỗi bootstrap CI của `FAD-CLAP`):** Trong `confirm_1960/bootstrap_ci.json`, `delta = -0.03525` nằm ngoài CI percentile `[-0.04760, -0.03616]` do độ chệch mẫu hữu hạn của hiệp phương sai 512 chiều khi rút có hoàn lại. Sửa `v5_confirm_score.py` sang **BCa / bias-corrected bootstrap** hoặc **delete-$d$ jackknife / `FAD_∞`** (Gui et al., 2024).
   3. **`W5` (Phân tích 2 nguồn ngoại lai `clip` trên `Confirm 1.960`):** Đo `u_loc / u_eff` của 6 clip thuộc `1134121` và `1484137` (chiếm `100.1%` chênh lệch `mean`, trong khi `v3` có `median = 2.75e-8 < A0 3.48e-8` và thắng `A0` về `PQ` trên `5/6` clip).
 - **Nhóm B — Sửa nội dung, tuyên bố & trích dẫn trong bản thảo (`SC203_Week05_Music_Restoration.tex` & `Report-v5.md`):**
   1. **Sửa `W3`:** Xóa tuyên bố "`gamma(f)` hạ xuống `0.19/0.20` để chống chói `bright`" (đã bị `B2_gamma1` phủ nhận: `gamma=1.0` cho `bright = -0.0174` và `All PQ +0.0245`, `Rev PQ +0.0612`, `0/15` guards); hạ tuyên bố H1 (chưa có đối chứng `Base-CTF + PQ`) và H2 theo số `B1` (`Spearman` ô `0.284` trên Reverb, `27.6%` log-mag) và `E1/E2` (oracle modulation không vượt `E0` về `PQ`).
@@ -113,7 +114,7 @@ Kỳ vọng từ pilot để đối chiếu gồm SSIM cao hơn, FAD và KL th�
   - `E3_oracle_indep` (`PQ 7.5180`, `Rev PQ −0.1068`): tách 3 cổng độc lập bằng log-mag làm mất đồng bộ pha–biên độ (`u_A 0.3832`, `u_phi 0.5074`, `u_R 0.7860`) và làm xấu `PQ`/`KL`.
   - `E5_no_align` (`ΔPQ +0.0004`, `Rev FAD 0.2385 vs 0.2355`): `cos(P, S)` giảm `0.7356 → 0.0013 / −0.0004` ở trung–cao tần, nhưng ô gần triệt tiêu `|u_mix| < 0.2` chỉ chiếm `0.55%` toàn tập (`1.10%` khi `gp > 0.05`).
 
-### B3–B6. Đối chứng cần huấn luyện trên pilot
+### B3–B6. Đối chứng phương pháp trên Pilot/Dev
 
 Dùng cùng Pilot Train 400 nguồn / Pilot Val 80 nguồn, seed, crop, ngân sách tương ứng từng stage và quy tắc chọn epoch. Chấm cùng 280 clip Dev sau khi khóa cấu hình. Mọi arm báo số tham số, chi phí, metric waveform và guard theo cùng giao thức. Lưu cấu hình, checkpoint, log và bảng chênh lệch theo nguồn.
 
@@ -123,8 +124,16 @@ Dùng cùng Pilot Train 400 nguồn / Pilot Val 80 nguồn, seed, crop, ngân s�
 | **B4 · P1.2** | Giá trị của utility target | Cùng radar 28 cue, fit riêng hard winner `1[dS<dP]`, soft gate từ chênh lệch chưa chuẩn hóa và relative utility từ khoảng cách phổ (log-magnitude hoặc MR-STFT, chọn trước). Dùng radar two-scale hiện có làm mốc nếu giao thức khớp. Cố định cặp tín hiệu tạo target và chỉ thay định nghĩa target. | Chấm cùng ΔD sau render của B1. Gắn từng radar vào Stage 2 v3 đóng băng để sàng lọc, rồi train lại Stage 2 cùng ngân sách cho các arm dùng để kết luận về hệ thống hoàn chỉnh. Báo PQ/SSIM/FAD và guards. |
 | **B4 tiếp theo B1** | Lệch giữa target và hành động | Giữ modulation, kiến trúc, ngưỡng và quy tắc γ như nhau. Tạo target train từ `(x,S)`, `(P,S)` hoặc `(keepP,routeS)` với model sinh target đã đóng băng. Train radar trên Pilot Train, chọn epoch trên Pilot Val. Ưu tiên cặp target mà B1 chỉ ra có chênh lệch. | Bảng cô lập việc đổi cặp tín hiệu. Iter1 làm mốc tham khảo vì đã thay đổi đồng thời target, γ và deadzone. Nếu lợi ích gắn với modulation, tiếp tục so fast-only và slow-only. |
 | **B5 · P1.3** | Radar global và local cùng dung lượng | Giữ backbone radar 92.473 tham số và dữ liệu. Train bản global với phép gộp đặc trưng tạo một dự đoán/clip, broadcast để chấm trên cùng ô và cùng trọng số target. So bản local có cùng ngân sách, áp dụng cùng quy trình Stage 2 như B4. | Bảng cả sai số radar và chất lượng phục hồi. Giữ global 3.825 tham số làm mốc phụ. Làm phẳng bản đồ local lúc infer chỉ đo độ nhạy của checkpoint. |
-| **B6 · P2** | Vai trò loss cục bộ vs tách pha (`W3`) | Đóng băng radar gốc, train lại Stage 2: (1) `Uniform` với hằng số bằng trung bình của chính `w(t,f)=1−0.8u_eff(t,f)` trong từng clip; và (2) `Base-CTF + LocalUtilityComplexLoss` (không tách pha). Giữ nguyên phép nén, miền M/S, reduction và hệ số ngoài loss. | Bảng tách rạch ròi tác động của *trọng số cục bộ*, *giảm đều `w_comp`*, và *định tuyến tách pha*. [Mã train](scripts/extension/v5_kaggle_train_blind_route.py) |
+| **B6 · P1.5** | Vai trò loss cục bộ vs tách pha (`W3`) | Đóng băng radar gốc, train lại Stage 2: (1) `Uniform` với hằng số bằng trung bình của chính `w(t,f)=1−0.8u_eff(t,f)` trong từng clip; và (2) `Base-CTF + LocalUtilityComplexLoss` (không tách pha). Giữ nguyên phép nén, miền M/S, reduction và hệ số ngoài loss. | Bảng tách rạch ròi tác động của *trọng số cục bộ*, *giảm đều `w_comp`*, và *định tuyến tách pha*. [Mã train](scripts/extension/v5_kaggle_train_blind_route.py) |
 | **Blind-Prompt · P1.4** | Mức phụ thuộc prompt của `A0` (`W4`) | `0` giờ train (infer `Dev 280`): chạy `A0` với 1 prompt chung duy nhất (`"Restore and master this music track"`) rồi cho qua `v3` đóng băng. | Đo `AUROC` của Radar, `FAD`, `PQ`, `SSIM` khi không có prompt ground-truth lúc inference. |
+
+**Kết quả B4–B5 đã có.** B4 đã sàng lọc `spectral_relative` (target log-magnitude) trên Stage 2 đóng băng. Hai nhánh được chọn để train lại Stage 2 là `hard` và `predictor_teacher`. Chỉ cần train lại Stage 2 cho `spectral_relative` nếu so sánh hai hệ thống đã tối ưu đầy đủ theo từng target. B5 đã train lại đối chứng global/local cùng 92.473 tham số. Trên Dev, local có PQ cao hơn và FAD thấp hơn, global có SSIM cao hơn. [Báo cáo và bảng ablation](https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/cbc3f56909b7090c93766fcc0ba8fdf8a3a88f1f/docs/v5_plan/REPORT.md)
+
+**Cách chạy và đọc kết quả B6.** Dùng cùng split, radar đóng băng, seed, lịch Stage 2 và quy tắc chọn epoch của v3. Chấm trên cùng 280 clip Dev với cùng cách cân RMS. Báo PQ toàn tập và reverb, SSIM, KL×1000, FAD-CLAP gộp, các guard đủ mẫu và CI 95% cho chênh lệch ghép theo nguồn.
+
+- So v3 với `V5 + Uniform` để đo giá trị của **vị trí** giảm trọng số loss. Kiểm tra trọng số trung bình theo từng clip khớp giữa hai nhánh.
+- So v3 với `Base-CTF + LocalUtilityComplexLoss` để đo phần thay đổi do **cơ chế ghép của v3** khi hai nhánh cùng dùng loss cục bộ. Phép so này đánh giá cả cơ chế ghép, gồm pha, biên độ và residual.
+- Nếu CI chứa 0, báo độ lớn và độ bất định của chênh lệch. Kết luận tương đương cần biên tương đương và kiểm định riêng.
 
 ### Quyết định sau B và các thí nghiệm có điều kiện
 
@@ -182,11 +191,9 @@ Hiện tại `pilot` (`400/80`) và `Dev 280` (`40`) được tách từ các ng
   - `0` vi phạm trên tất cả Attribute Guards đủ mẫu (`n >= 10`, đặc biệt soi `bright`, `clip`, `stereo`, `volume`).
   - `All KL×1000 <= 1.05 × A0` và `All SSIM >= A0 + 0.12`.
 - **Tầng 2 — Quy tắc chọn đúng 1 cấu hình V5 Clean duy nhất cho `Official Test 7.000`:**
-  - **Trường hợp 1 (Ưu tiên kiến trúc tối giản):** Nếu `C4_gamma1_fixed` qua Tầng 1 **và** đạt `All PQ >= C4_v3_learned(infer=gamma1) - 0.01` **và** `All FAD-CLAP <= C4_v3_learned(infer=gamma1) + 0.005` → **Chốt `C4_gamma1_fixed`** chạy `Official Test 7.000`.
-  - **Trường hợp 2 (Dự phòng an toàn):** Nếu `C4_gamma1_fixed` trượt Tầng 1 hoặc kém `C4_v3_learned(infer=gamma1)` ngoài biên ở Trường hợp 1 → **Chốt `C4_v3_learned`**:
-    - Nếu `infer=gamma1` qua Tầng 1 và đạt `All PQ` cao hơn `infer=learned` mà `All FAD-CLAP` không xấu hơn → chọn **`infer=gamma1`** làm điểm vận hành chính chạy `Official Test 7.000` (giữ `infer=learned` làm 1 dòng ablation Pareto trên `Val_V5_Clean`).
-    - Ngược lại, nếu chỉ `infer=learned` qua Tầng 1 → chốt **`infer=learned`**.
-  - **Trường hợp 3 (Dừng kiểm tra):** Nếu không ứng viên nào qua trọn Tầng 1 → **Dừng trước `Official Test 7.000`**, kiểm tra nguyên nhân lỗi guard trên `Val_V5_Clean` (theo kiểu `W5`), tuyệt đối không chạy tiếp lên Test.
+  1. Xét ba cấu hình `C4_gamma1_fixed`, `C4_v3_learned(infer=learned)` và `C4_v3_learned(infer=gamma1)`. Nếu cả ba trượt Tầng 1, dừng trước C4 và kiểm tra nguyên nhân trên validation. Nếu chỉ một cấu hình đạt, chọn cấu hình đó.
+  2. Nếu có ít nhất hai cấu hình đạt, ưu tiên `C4_gamma1_fixed` khi cấu hình này đạt Tầng 1 và khi so với `C4_v3_learned(infer=gamma1)`, PQ thấp hơn tối đa 0.01 và FAD-CLAP cao hơn tối đa 0.005. Dùng số chưa làm tròn và giữ nguyên mốc so sánh ở cả hai điều kiện.
+  3. Các trường hợp còn lại chọn trong các chế độ của `C4_v3_learned` đạt Tầng 1. Nếu chỉ một chế độ đạt, chọn chế độ đó. Nếu cả hai đạt, chọn `infer=gamma1` khi PQ cao hơn và FAD-CLAP bằng hoặc thấp hơn `infer=learned`. Khi hai chỉ số đánh đổi hoặc PQ bằng nhau, dùng `infer=learned`; chế độ này cũng là mặc định cho mọi trường hợp còn lại.
 - **Biên nhận khóa trước (`Single-Shot Lock`):** Ghi kết quả so sánh `Val_V5_Clean`, ứng viên được chọn, SHA-256 checkpoint, `u_deadzone_lo_clean / hi_clean`, và chế độ `gamma` vào `artifacts/10_extension/v5/clean_retrain/locked_c4_selection.json` **trước** khi chạy `C4`. Trên `Official Test 7.000` chỉ chạy **đúng 1 mô hình V5 Clean đã khóa** (tuyệt đối không chạy nhiều biến thể `gamma` trên Test rồi chọn sau).
 - **Dự toán thời gian `C3 → C3b`:** `V5-Stage1-U` (`~4 phút`) + `V5-Base-CTF` (`~105 phút`) + `C4_gamma1_fixed` (`~105 phút`) + `C4_v3_learned` (`~105 phút`) = `~5.3 GPU-hours` (chạy song song 2–3 notebook trên Kaggle mất `~1.8–2.0 giờ` wall-clock), cộng `~30–45 phút` render & chấm `Val_V5_Clean (560)`.
 
@@ -256,13 +263,13 @@ Hiện tại `pilot` (`400/80`) và `Dev 280` (`40`) được tách từ các ng
 | Giai đoạn | Chi phí cần tính khi lập lịch |
 |---|---|
 | A, B1, B2 | 0 lượt train. A dự trù khoảng 35 phút infer mỗi arm trên Kaggle và 1,5–2 giờ chấm mỗi arm theo ước lượng cũ. B1 phải render lại hành động của v3. B2 có hai cấu hình mới trên Dev. Đo thời gian một batch để ước tính render, scoring và bootstrap. |
-| B3–B6 | B3 một predictor mới. B4 tối thiểu ba radar đối chứng mới nếu tái dùng mốc v3. B5 một radar global mới. Mỗi arm được chọn để đánh giá sau huấn luyện đầy đủ cần thêm một lượt Stage 2. B6 thêm một lượt Stage 2 uniform. Mốc tham khảo từ pilot là khoảng 4 phút/Stage 1 và 105 phút/Stage 2, chưa gồm infer/chấm. Chốt số run sau B1 và sàng lọc B4. |
+| B3–B6 | B3–B5 đã chạy. B6 còn hai lượt Stage 2, mỗi lượt khoảng 105 phút theo thời gian pilot, tổng khoảng 3,5 GPU-giờ. Tính riêng chi phí render và chấm trên Dev 280. |
 | C | Bốn lượt train clean (`Stage 1`, `Base-CTF`, `C4_gamma1_fixed`, `C4_v3_learned`) khoảng `5,3` GPU-giờ cộng `~30–45` phút chấm `Val_V5_Clean (560)` để khóa `locked_c4_selection.json` trước khi chạy `Official Test 7.000`. Phần `C1` tạo A0 cho `3.500` val đã xong; phần đánh giá `7.000` test khoảng `4,2` GPU-giờ infer cho 2 arm (`Base-CTF` + 1 ứng viên V5 đã khóa) cộng scoring. Ghi riêng các arm bổ sung. |
 | D, E | D dùng checkpoint clean, cần thời gian của người nghe. E lập ngân sách riêng theo teacher và tập kiểm chứng được chọn. |
 
 ## 8. Thứ tự bàn giao
 
-1. Khóa protocol A và hash checkpoint. Chuẩn bị B1 trên Pilot Val cùng lúc. Giao bảng Confirm và audit v3 thành hai kết quả độc lập.
-2. Dựa vào B1 để khóa ngưỡng thử ở B2. Xuất bảng Dev ba cấu hình và bản thảo đã hiệu chỉnh.
-3. Chạy B3, B4, B5 theo thứ tự ưu tiên. Ghi kết luận cho từng câu hỏi và chọn ablation P2 có liên quan.
-4. Hoàn tất A/B xử lý `gamma` trên `Train_V5_Clean / Val_V5_Clean` (`C3 → C3b`) và khóa `artifacts/10_extension/v5/clean_retrain/locked_c4_selection.json` **trước** khi mở `Official Test 7.000`; sau đó đánh giá `Official Test 7.000` (`C4`) bằng đúng 1 mô hình V5 Clean đã khóa, kiểm tra `C5`, rồi thu dữ liệu nghe mù và kiểm tra full-song (`D`).
+1. Dùng các kết quả đã lưu của A, B1–B5 và W1–W5 để đồng bộ bảng và diễn giải trên nhánh làm việc. Ghi rõ mốc có RMS match, CI FAD đã sửa, phạm vi prompt và các guard đủ mẫu.
+2. Chạy hai nhánh B6 và báo hai chênh lệch đã nêu ở Mục 3. Song song, hiện thực và kiểm tra cờ `--fixed-gamma-one` ở cả đường train và infer, sau đó chạy C3 trên split sạch 420/80.
+3. Chấm ba cấu hình trên Val 560, áp dụng C3b và lưu `locked_c4_selection.json` nếu có cấu hình đạt.
+4. Dùng cấu hình đã khóa để chấm C4 trên 7.000 clip cùng các mốc đối chứng. Tiếp theo kiểm tra RIR và suy hao mới (C5), thu phiếu nghe thật và kiểm tra biên nối trên bài dài (D).
