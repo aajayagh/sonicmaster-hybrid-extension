@@ -13,14 +13,14 @@ import py_compile
 import time
 from pathlib import Path
 
-from kaggle.api.kaggle_api_extended import KaggleApi
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def get_api(line_idx: int = 2) -> tuple[KaggleApi, str]:
     lines = [l.strip() for l in Path("C:/Users/ADMIN/.kaggle/access_token.txt").read_text().splitlines() if l.strip()]
     os.environ["KAGGLE_API_TOKEN"] = lines[line_idx]
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
     api = KaggleApi()
     api.authenticate()
     return api, str(api.config_values["username"])
@@ -95,8 +95,10 @@ torch.manual_seed(SEED)
 torch.cuda.manual_seed_all(SEED)
 
 INPUT_ROOT = Path("/kaggle/input")
-DATA_DIR = None
+DATA_DIR = Path(os.environ["SC203_PILOT_DIR"]) if "SC203_PILOT_DIR" in os.environ else None
 for _ in range(60):
+    if DATA_DIR is not None:
+        break
     found = list(INPUT_ROOT.rglob("pilot_meta.json"))
     if found:
         DATA_DIR = found[0].parent

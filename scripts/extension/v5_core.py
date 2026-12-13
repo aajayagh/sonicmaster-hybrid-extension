@@ -85,12 +85,13 @@ class MultiBandSpectralRatioLoss(nn.Module):
 class LocalUtilityComplexLoss(nn.Module):
     """Local TF utility-weighted compressed complex STFT L1 loss."""
 
-    def __init__(self, n_fft: int = 2048, hop: int = 512, eta: float = 0.8, eps: float = 1e-8) -> None:
+    def __init__(self, n_fft: int = 2048, hop: int = 512, eta: float = 0.8, eps: float = 1e-8, *, uniform: bool = False) -> None:
         super().__init__()
         self.n_fft = n_fft
         self.hop = hop
         self.eta = float(eta)
         self.eps = eps
+        self.uniform = uniform
 
     def forward(self, y_hat: torch.Tensor, target: torch.Tensor, u_eff_tf: torch.Tensor) -> torch.Tensor:
         zh_c = compress_stft(stft_ms(lr_to_ms(y_hat.float()), n_fft=self.n_fft, hop=self.hop))
@@ -104,6 +105,8 @@ class LocalUtilityComplexLoss(nn.Module):
         w = torch.clamp(1.0 - self.eta * u_w, min=0.0, max=1.0)
         if w.shape[1] == 1 and diff.shape[1] > 1:
             w = w.expand(-1, diff.shape[1], -1, -1)
+        if self.uniform:
+            w = w.mean(dim=(1, 2, 3), keepdim=True)
         return (w * diff).mean()
 
 
@@ -567,6 +570,7 @@ class V5BlindRouteNet(HybridV4Net):
         u_deadzone_hi: float = 0.75,
         gamma_init_hi: float = 0.0,
         use_iter_gamma: bool = False,
+        fixed_gamma_one: bool = False,
     ) -> None:
         super().__init__(
             variant="v4_4",
@@ -581,14 +585,19 @@ class V5BlindRouteNet(HybridV4Net):
         self.u_deadzone_lo = float(u_deadzone_lo)
         self.u_deadzone_hi = float(u_deadzone_hi)
         self.use_iter_gamma = bool(use_iter_gamma)
+        self.fixed_gamma_one = bool(fixed_gamma_one)
+        self.infer_gamma_override: float | None = None
+        if self.fixed_gamma_one and self.use_iter_gamma:
+            raise ValueError("Fixed gamma and conditional gamma are mutually exclusive")
 
         self.utility_net = V5IterUtilityNet(in_dim=28, hid=64) if self.use_iter_gamma else StandaloneBlindUtilityNet(in_dim=28, hid=64)
         self.utility_net.requires_grad_(False)
         self.utility_net.eval()
 
         self.register_buffer("band_map_4", build_band_map_4(n_freqs=n_fft // 2 + 1), persistent=False)
-        gamma_init = torch.tensor([0.0] * 8 + [float(gamma_init_hi)] * (len(BAND_WIDTHS) - 8), dtype=torch.float32)
-        self.gamma_band_logits = nn.Parameter(gamma_init)
+        if not self.fixed_gamma_one:
+            gamma_init = torch.tensor([0.0] * 8 + [float(gamma_init_hi)] * (len(BAND_WIDTHS) - 8), dtype=torch.float32)
+            self.gamma_band_logits = nn.Parameter(gamma_init)
         if self.use_iter_gamma:
             self.gamma_cond_scale = nn.Parameter(torch.tensor(1.0, dtype=torch.float32))
 
@@ -696,7 +705,10 @@ class V5BlindRouteNet(HybridV4Net):
         u_p = f_w / mag_p
         u_s = z_s_c / mag_s
 
-        if self.use_iter_gamma:
+        if self.fixed_gamma_one or (not self.training and self.infer_gamma_override is not None):
+            value = 1.0 if self.fixed_gamma_one else self.infer_gamma_override
+            gamma_bins = g_ms.new_full((1, 1, g_ms.shape[-2], 1), value)
+        elif self.use_iter_gamma:
             base_logits = self.gamma_band_logits[dec.band_map][None, None, :, None]
             gamma_bins = 0.90 * torch.sigmoid(base_logits + self.gamma_cond_scale * g_delta_tf)
         else:

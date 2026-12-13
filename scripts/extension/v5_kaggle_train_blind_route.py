@@ -11,14 +11,14 @@ import time
 import zlib
 from pathlib import Path
 
-from kaggle.api.kaggle_api_extended import KaggleApi
-
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def get_api(line_idx: int = 1) -> tuple[KaggleApi, str]:
     lines = [l.strip() for l in Path("C:/Users/ADMIN/.kaggle/access_token.txt").read_text().splitlines() if l.strip()]
     os.environ["KAGGLE_API_TOKEN"] = lines[line_idx]
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
     api = KaggleApi()
     api.authenticate()
     return api, str(api.config_values["username"])
@@ -67,15 +67,24 @@ def main() -> None:
     ap.add_argument("--u-deadzone-lo", type=float, default=0.25)
     ap.add_argument("--u-deadzone-hi", type=float, default=0.75)
     ap.add_argument("--local-comp-eta", type=float, default=0.0)
+    b6 = ap.add_mutually_exclusive_group()
+    b6.add_argument("--uniform-comp", action="store_true")
+    b6.add_argument("--ctf-local-comp", action="store_true")
     ap.add_argument("--use-iter-gamma", action="store_true")
+    ap.add_argument("--fixed-gamma-one", action="store_true")
+    ap.add_argument("--mounted-clean-radar", action="store_true")
     ap.add_argument("--lr", type=float, default=5e-4)
     ap.add_argument("--seed", type=int, default=20261201)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    if (args.uniform_comp or args.ctf_local_comp) and (args.local_comp_eta <= 0.0 or args.use_iter_gamma):
+        ap.error("The B6 controls require positive local-comp-eta and the standalone radar")
 
-    if not args.u_ckpt.is_file():
+    if args.fixed_gamma_one and (args.use_iter_gamma or args.ctf_local_comp):
+        ap.error("Fixed gamma is for standalone blind routing")
+    if not args.mounted_clean_radar and not args.u_ckpt.is_file():
         raise FileNotFoundError(f"Missing frozen V5-Stage1-U checkpoint: {args.u_ckpt}")
-    u_raw = args.u_ckpt.read_bytes()
+    u_raw = b"" if args.mounted_clean_radar else args.u_ckpt.read_bytes()
     u_sha256 = hashlib.sha256(u_raw).hexdigest()
     u_b64 = base64.b64encode(zlib.compress(u_raw, level=9)).decode("ascii")
 
@@ -115,17 +124,32 @@ torch.cuda.manual_seed_all(SEED)
 U_CKPT_SHA256 = {u_sha256!r}
 U_CKPT_ZLIB_B64 = {u_b64!r}
 
-u_bytes = zlib.decompress(base64.b64decode(U_CKPT_ZLIB_B64.encode("ascii")))
+u_deadzone_lo, u_deadzone_hi = {float(args.u_deadzone_lo)}, {float(args.u_deadzone_hi)}
+if {args.mounted_clean_radar!r}:
+    (receipt,) = Path("/kaggle/input").rglob("clean_radar.json")
+    radar = json.loads(receipt.read_text())
+    u_ckpt_path = receipt.with_name("standalone_u.pt")
+    u_bytes = u_ckpt_path.read_bytes()
+    U_CKPT_SHA256 = radar["checkpoint_sha256"]
+    u_deadzone_lo, u_deadzone_hi = radar["u_deadzone_lo"], radar["u_deadzone_hi"]
+    if (radar["n_train"], radar["n_val"], radar["validation_clips"]) != (2940, 560, 560) or not (
+        0 <= u_deadzone_lo < u_deadzone_hi <= 1
+    ):
+        raise ValueError("Invalid C3 radar receipt")
+else:
+    u_bytes = zlib.decompress(base64.b64decode(U_CKPT_ZLIB_B64.encode("ascii")))
+    u_ckpt_path = Path("/kaggle/working/standalone_u.pt")
+    u_ckpt_path.write_bytes(u_bytes)
 got_sha = hashlib.sha256(u_bytes).hexdigest()
 if got_sha != U_CKPT_SHA256:
     raise RuntimeError(f"Embedded standalone_u.pt SHA-256 mismatch: {{got_sha}} != {{U_CKPT_SHA256}}")
-u_ckpt_path = Path("/kaggle/working/standalone_u.pt")
-u_ckpt_path.write_bytes(u_bytes)
 print(f"Verified embedded standalone_u.pt sha256={{got_sha[:16]}}... bytes={{len(u_bytes)}}", flush=True)
 
 INPUT_ROOT = Path("/kaggle/input")
-DATA_DIR = None
+DATA_DIR = Path(os.environ["SC203_PILOT_DIR"]) if "SC203_PILOT_DIR" in os.environ else None
 for _ in range(60):
+    if DATA_DIR is not None:
+        break
     found = list(INPUT_ROOT.rglob("pilot_meta.json"))
     if found:
         DATA_DIR = found[0].parent
@@ -150,6 +174,24 @@ print(f"Loaded meta: train={{len(meta['train_rows'])}} val={{len(meta['val_rows'
 
 CHUNK_SAMPLES = 44100 * 4
 REVERB_TAGS = {{"small", "big", "mix", "real"}}
+CTF_LOCAL_COMP = {args.ctf_local_comp!r}
+
+
+@torch.no_grad()
+@torch.amp.autocast("cuda", enabled=False)
+def ctf_loss_diagnostics(x_in, s_in, raw_stats, diag):
+    z_x = stft_ms(lr_to_ms(x_in), n_fft=2048, hop=512).to(torch.complex64)
+    z_s = stft_ms(lr_to_ms(s_in), n_fft=2048, hop=512).to(torch.complex64)
+    rms_x = torch.exp(raw_stats[:, 0].float())
+    feats = extract_standalone_blind_features(x_in.float(), s_in.float(), z_x, z_s, rms_x_raw=rms_x)
+    u_wb = torch.sigmoid(loss_radar.utility_net(feats))
+    u_loc = upsample_gate_to_stft(u_wb, n_frames=z_x.shape[-1], band_map_4=loss_radar.band_map_4)
+    span = max(loss_radar.u_deadzone_hi - loss_radar.u_deadzone_lo, 1e-4)
+    u_eff = torch.clamp((u_loc - loss_radar.u_deadzone_lo) / span, 0.0, 1.0)
+    diag["u_eff_tf"] = u_eff
+    diag["u_eff_clip"] = u_eff.mean(dim=(1, 2, 3))
+    diag["gm_eff_mean"] = (diag["g_mean_M"] + diag["g_mean_S"]) * 0.5
+    diag["gamma_mean"] = u_eff.new_zeros(())
 
 
 class PilotCropDataset(Dataset):
@@ -215,6 +257,8 @@ def run_epoch(model, loader, criterion, eq_loss_fn, local_comp_fn, optimizer, sc
         with torch.set_grad_enabled(is_train):
             with torch.amp.autocast(device_type="cuda", enabled=True):
                 y_hat, diag = model.forward_normalized(x_in, s_in, raw_stats)
+            if CTF_LOCAL_COMP:
+                ctf_loss_diagnostics(x_in, s_in, raw_stats, diag)
 
             w_comp_global = 0.0 if local_comp_fn is not None else 0.5
             loss, parts = criterion(
@@ -300,21 +344,31 @@ ds_va = PilotCropDataset(meta["val_rows"], DATA_DIR, False)
 dl_tr = DataLoader(ds_tr, batch_size={int(args.batch_size)}, shuffle=True, num_workers=2, pin_memory=True, drop_last=True)
 dl_va = DataLoader(ds_va, batch_size={int(args.batch_size)}, shuffle=False, num_workers=2, pin_memory=True)
 
-model = V5BlindRouteNet(
+if CTF_LOCAL_COMP:
+    model = V5BaseCTFNet(hop=512, gate_bias_init={float(args.gate_bias_init)}).to(device)
+route_model = V5BlindRouteNet(
     hop=512,
     gate_bias_init={float(args.gate_bias_init)},
-    u_deadzone_lo={float(args.u_deadzone_lo)},
-    u_deadzone_hi={float(args.u_deadzone_hi)},
+    u_deadzone_lo=u_deadzone_lo,
+    u_deadzone_hi=u_deadzone_hi,
     gamma_init_hi={float(args.gamma_init_hi)},
     use_iter_gamma={bool(args.use_iter_gamma)},
-).to(device)
-model.load_utility_checkpoint(u_ckpt_path)
+    fixed_gamma_one={args.fixed_gamma_one!r},
+)
+route_model.load_utility_checkpoint(u_ckpt_path)
+if CTF_LOCAL_COMP:
+    # Retain only the frozen utility head and spectral band map for the loss.
+    loss_radar = route_model.requires_grad_(False).eval()
+    loss_radar.utility_net.to(device)
+    loss_radar.band_map_4 = loss_radar.band_map_4.to(device)
+else:
+    model = route_model.to(device)
 
 trainable_params = [p for p in model.parameters() if p.requires_grad]
 gamma_param_names = {{"gamma_band_logits", "gamma_cond_scale"}}
 gamma_params = [p for n, p in model.named_parameters() if p.requires_grad and n in gamma_param_names]
 other_params = [p for n, p in model.named_parameters() if p.requires_grad and n not in gamma_param_names]
-frozen_params = [p for p in model.utility_net.parameters()]
+frozen_params = [p for p in route_model.utility_net.parameters()]
 assert all(not p.requires_grad for p in frozen_params)
 print(
     f"=== {{OUT_NAME}} params: {{count_parameters_breakdown(model)}} | "
@@ -322,13 +376,15 @@ print(
     f"frozen_u={{sum(p.numel() for p in frozen_params)}} | "
     f"gate_bias={float(args.gate_bias_init)} gamma_hi={float(args.gamma_init_hi)} "
     f"gamma_lr_mult={float(args.gamma_lr_mult)} lambda_ms={float(args.lambda_ms)} lambda_g={float(args.lambda_g)} "
-    f"u_dz=[{float(args.u_deadzone_lo)},{float(args.u_deadzone_hi)}] local_comp_eta={float(args.local_comp_eta)} ===",
+    f"u_dz=[{{u_deadzone_lo}},{{u_deadzone_hi}}] local_comp_eta={float(args.local_comp_eta)} ===",
     flush=True,
 )
 
 criterion = HybridV4Loss().to(device)
 eq_loss_fn = MultiBandSpectralRatioLoss().to(device)
-local_comp_fn = LocalUtilityComplexLoss(n_fft=2048, hop=512, eta={float(args.local_comp_eta)}).to(device) if {float(args.local_comp_eta)} > 0.0 else None
+local_comp_fn = LocalUtilityComplexLoss(
+    n_fft=2048, hop=512, eta={float(args.local_comp_eta)}, uniform={args.uniform_comp!r},
+).to(device) if {float(args.local_comp_eta)} > 0.0 else None
 opt = torch.optim.AdamW(
     [
         {{"params": other_params, "lr": {float(args.lr)}, "weight_decay": 1e-4}},
@@ -380,11 +436,13 @@ for ep in range(1, EPOCHS + 1):
         "inference_config": {{
             "hop": 512,
             "gate_bias_init": {float(args.gate_bias_init)},
-            "u_deadzone_lo": {float(args.u_deadzone_lo)},
-            "u_deadzone_hi": {float(args.u_deadzone_hi)},
+            "u_deadzone_lo": u_deadzone_lo,
+            "u_deadzone_hi": u_deadzone_hi,
             "gamma_init_hi": {float(args.gamma_init_hi)},
             "use_iter_gamma": {bool(args.use_iter_gamma)},
+            "fixed_gamma_one": {args.fixed_gamma_one!r},
             "chunk_sec": 8.0,
+            "ctf_local_comp": CTF_LOCAL_COMP,
         }},
     }}
     torch.save(ckpt_obj, out_dir / "last.pt")
@@ -408,7 +466,7 @@ with torch.no_grad():
     y_a = y_norm * sc
     rms_s = torch.sqrt(torch.mean(s0.float() ** 2) + 1e-12)
     rms_y = torch.sqrt(torch.mean(y_a.float() ** 2) + 1e-12)
-    if rms_s > 1e-6 and rms_y > 1e-6:
+    if not CTF_LOCAL_COMP and rms_s > 1e-6 and rms_y > 1e-6:
         y_a = y_a * (rms_s / rms_y).to(y_a.dtype)
     y_trk, _ = model.forward_track(x0, s0, chunk_sec=8.0, overlap_ratio=0.5)
     parity_diff = float(torch.max(torch.abs(y_a - y_trk)).item())
@@ -425,6 +483,8 @@ with torch.no_grad():
             "nan_count": total_nans,
             "u_ckpt_sha256": U_CKPT_SHA256,
             "local_comp_eta": {float(args.local_comp_eta)},
+            "uniform_comp": {args.uniform_comp!r},
+            "ctf_local_comp": CTF_LOCAL_COMP,
             "history": hist,
         }},
         indent=2,

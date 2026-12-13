@@ -1,0 +1,32 @@
+{
+  "scope": "V5 C3 clean retrain",
+  "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "crop_manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "checkpoints": [
+    {
+      "arm": "base_ctf",
+      "path": "base/out/v5_base_ctf/best.pt",
+      "bytes": 7881441,
+      "sha256": "0698936e374a96d8881319fb2693758b2a0477066c749fdabed68f649c7d655c"
+    },
+    {
+      "arm": "c4_gamma1_fixed",
+      "path": "fixed/out/c4_gamma1_fixed/best.pt",
+      "bytes": 8255077,
+      "sha256": "b56b527b823b4db07dda431c91200589a29d7c55f26a21a3ac45cede9871c230"
+    },
+    {
+      "arm": "c4_v3_learned",
+      "path": "learned/out/c4_v3_learned/best.pt",
+      "bytes": 8255456,
+      "sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+      "m0_infer_gamma_override": 1.0
+    },
+    {
+      "arm": "standalone_u",
+      "path": "radar/out/v5_stage1_u/standalone_u.pt",
+      "bytes": 374425,
+      "sha256": "91c7a769e27d51ff12e65715f0ee163c641369796c7956d4fd4eefa611a6ce09"
+    }
+  ]
+}

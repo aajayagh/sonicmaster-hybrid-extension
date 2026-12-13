@@ -245,6 +245,31 @@ def test_local_utility_complex_loss_and_v5_ueff_tf() -> None:
         assert float(torch.max(torch.abs(y_a - y_b)).item()) < 1e-4
 
 
+def test_uniform_complex_loss_uses_each_clips_mean_weight() -> None:
+    generator = torch.Generator().manual_seed(6)
+    prediction = torch.randn(2, 2, 1024, generator=generator, requires_grad=True)
+    target = torch.randn(2, 2, 1024, generator=generator)
+    utility = torch.zeros(2, 1, 33, 65, requires_grad=True)
+    with torch.no_grad():
+        utility[0, :, :8] = 1.0
+        utility[1, :, :16] = 0.75
+
+    eta = 0.8
+    loss_fn = LocalUtilityComplexLoss(n_fft=64, hop=16, eta=eta, uniform=True)
+    unweighted_fn = LocalUtilityComplexLoss(n_fft=64, hop=16, eta=0.0)
+    unweighted = torch.stack([
+        unweighted_fn(y, clean, u)
+        for y, clean, u in zip(prediction.split(1), target.split(1), utility.split(1), strict=True)
+    ])
+    weights = (1.0 - eta * utility.detach()).mean(dim=(1, 2, 3))
+    loss = loss_fn(prediction, target, utility)
+
+    torch.testing.assert_close(loss, (weights * unweighted).mean())
+    loss.backward()
+    assert prediction.grad is not None and prediction.grad.isfinite().all()
+    assert utility.grad is None
+
+
 def test_v5_iter_action_targets_and_cond_gamma() -> None:
     torch.manual_seed(43)
     n5 = 44100 * 5
