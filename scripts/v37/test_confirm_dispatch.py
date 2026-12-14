@@ -40,6 +40,23 @@ class DispatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             constraints(AUDIT,{**head,'id':PRIMARY+'/'+AUDIT})
 
+    def test_medley_is_disjoint_and_frozen(self):
+        from .independent_access import MEDLEY_JOB, MEDLEY_REFS, MEDLEY_SOURCES, COMMON
+        from .confirm_dispatch import ROOT_DATA
+        proof=read(ROOT_DATA/'medley_route.json')
+        self.assertEqual(proof['inputs'],MEDLEY_REFS)
+        self.assertEqual(len(MEDLEY_SOURCES),3)
+        self.assertEqual(set(REFS)&set(MEDLEY_REFS),{PRIMARY+'/'+s for s in COMMON})
+        head=read(CACHE/'packages'/RENDER/'kernel-metadata.json')
+        medley={**head,'id':PRIMARY+'/'+MEDLEY_JOB,'kernel_sources':MEDLEY_REFS}
+        self.assertEqual(constraints(MEDLEY_JOB,medley),{**medley,'id':CONFIRM_READER+'/'+MEDLEY_JOB})
+        for change in [{'enable_gpu':False},{'enable_internet':True},{'is_private':False},
+                       {'kernel_sources':REFS},{'kernel_sources':MEDLEY_REFS+REFS[:1]}]:
+            with self.assertRaises(ValueError):
+                constraints(MEDLEY_JOB,{**medley,**change})
+        with self.assertRaises(ValueError):
+            constraints(RENDER,{**head,'kernel_sources':MEDLEY_REFS})
+
     def test_policy_checks(self):
         class Policy:
             def __init__(self,rows):

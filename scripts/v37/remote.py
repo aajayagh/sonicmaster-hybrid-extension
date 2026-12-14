@@ -146,6 +146,10 @@ if __name__=='__main__':
                 (docs/(name+'.md')).read_text()
             inv,active=inventory(api)
             prevent_duplicate(slug,CACHE)
+            if slug.startswith('sc203-v37-medley-'):
+                from .independent_access import MEDLEY_JOB
+                assert slug==MEDLEY_JOB and OWNER==CONFIRM_READER and gpu and not meta['enable_internet']
+                assert not list((CACHE/'receipts').glob('sc203-v37-medley-*'))
             if slug.startswith('sc203-v37-seed'):
                 from .seed_contract import allow_replication
                 allow_replication(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,slug)

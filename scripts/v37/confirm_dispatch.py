@@ -7,6 +7,7 @@ import zlib
 
 from .confirm_contract import PHASES, digest, read, run_name, validate_lock
 from .independent_access import LEASE, REFS, ROOT_DATA, SOURCES, pin, verify_pool
+from .independent_access import MEDLEY_JOB,MEDLEY_REFS,MEDLEY_LEASE,MEDLEY_SOURCES,COMMON
 from .remote import CACHE, PRIMARY, CONFIRM_READER, ROOT, check
 from .roster import require, registered, fingerprint
 
@@ -65,11 +66,14 @@ def verify_audit(result):
 
 
 def constraints(slug,metadata):
-    require(slug in JOBS or slug==AUDIT,'Not an external study job')
+    require(slug in JOBS or slug in (AUDIT,MEDLEY_JOB),'Not an external study job')
     require(metadata['id']==PRIMARY+'/'+slug and metadata['code_file']=='kernel.py','Wrong input owner')
-    require(metadata['is_private'] is True and metadata['enable_gpu']==(slug==RENDER),'Unexpected compute')
+    require(metadata['is_private'] is True and metadata['enable_gpu']==(slug in (RENDER,MEDLEY_JOB)),'Unexpected compute')
     require(not any(metadata.get(k) for k in ['enable_internet','enable_tpu','model_sources','competition_sources','dataset_sources']),
             'Unregistered resources')
+    if slug==MEDLEY_JOB:
+        require(metadata['kernel_sources']==MEDLEY_REFS,'Unexpected Medley sources')
+        return {**metadata,'id':CONFIRM_READER+'/'+slug}
     deps=[] if slug in [RENDER,AUDIT] else [RENDER]
     if JOBS.get(slug)=='reduce':
         deps+=[run_name(f'column{i}') for i in range(4)]
@@ -84,30 +88,51 @@ def prepare(slug,owner,folder,meta):
     check()
     require(owner==CONFIRM_READER,'Wrong delegated account')
     verify_pool()
-    require(not (LEASE/'closed.json').exists() and not list(LEASE.glob('revoke-*.json')),'Expired input lease')
-    proof=read(LEASE/'reader.json')
-    require(proof['reader']==owner and proof['can_read'] and proof['inputs']==[pin(s) for s in SOURCES],
-            'Missing reader verification')
-    for source in SOURCES:
-        require(read(LEASE/f'grant-{source}.json')['expected_access'] is True,'Unverified grant')
-    cfg=constraints(slug,meta)
-    validate_lock(ROOT_DATA)
-    if slug==AUDIT:
-        pinned=read(LEASE/'checker.json')
-        require(digest(folder/'kernel.py')==pinned['code'] and digest(folder/'kernel-metadata.json')==pinned['metadata'],
-                'Different preflight package')
-    else:
-        verify_audit(read(AUDIT_FILE))
-        require(read(CACHE/'receipts'/AUDIT)['ref']==owner+'/'+AUDIT,'Wrong preflight account')
-        orig=original()
-        require(not (CACHE/'receipts'/slug).exists(),'Already booked')
-        if slug!=RENDER:
-            require(read(CACHE/'receipts'/RENDER)['ref']==owner+'/'+RENDER,'Not the render owner')
-        require(orig['sha256']==digest(CACHE/'packages'/RENDER/'kernel.py'),'Different inference source')
+    if slug==MEDLEY_JOB:
+        require(not (MEDLEY_LEASE/'closed.json').exists() and not list(MEDLEY_LEASE.glob('revoke-*.json')),
+                'Expired Medley lease')
+        proof=read(MEDLEY_LEASE/'reader.json')
+        require(proof['reader']==owner and proof['can_read'] and proof['inputs']==[pin(s) for s in MEDLEY_SOURCES],
+                'Medley reader not verified')
+        for item in COMMON:
+            require(not (LEASE/f'revoke-intent-{item}.json').exists() and read(LEASE/f'grant-{item}.json')['expected_access'],
+                    'Missing shared model permission')
+        cfg=constraints(slug,meta)
+        pinned=read(ROOT_DATA/'medley_route.json')
+        require(not list((CACHE/'receipts').glob('sc203-v37-medley-*')),'Prior Medley attempt')
+        require(digest(folder/'kernel.py')==pinned['sha256'] and digest(folder/'kernel-metadata.json')==pinned['metadata_sha256'],
+                'Changed Medley package')
+        require(pinned['candidate']==digest(ROOT_DATA/'candidate.json'),'Medley candidate drift')
         files=unbundle(folder/'kernel.py')
         job=json.loads(files['build.json'])
-        require(job['phase']==JOBS[slug] and job['candidate']==orig['candidate'],'Stage or model drift')
-        require(all(digest(ROOT/k)==v for k,v in job['files'].items()),'Packaged code drift')
+        require(job['stage']=='medley' and job['candidate']==pinned['candidate'],'Invalid Medley job')
+        require(job['pinned_inputs']['ordered_ids']==pinned['ordered_ids'],'Medley inputs changed')
+        require(all(digest(ROOT/k)==v for k,v in job['files'].items()),'Code drift')
+    else:
+        require(not (LEASE/'closed.json').exists() and not list(LEASE.glob('revoke-*.json')),'Expired input lease')
+        proof=read(LEASE/'reader.json')
+        require(proof['reader']==owner and proof['can_read'] and proof['inputs']==[pin(s) for s in SOURCES],
+                'Missing reader verification')
+        for source in SOURCES:
+            require(read(LEASE/f'grant-{source}.json')['expected_access'] is True,'Unverified grant')
+        cfg=constraints(slug,meta)
+        validate_lock(ROOT_DATA)
+        if slug==AUDIT:
+            pinned=read(LEASE/'checker.json')
+            require(digest(folder/'kernel.py')==pinned['code'] and digest(folder/'kernel-metadata.json')==pinned['metadata'],
+                    'Different preflight package')
+        else:
+            verify_audit(read(AUDIT_FILE))
+            require(read(CACHE/'receipts'/AUDIT)['ref']==owner+'/'+AUDIT,'Wrong preflight account')
+            orig=original()
+            require(not (CACHE/'receipts'/slug).exists(),'Already booked')
+            if slug!=RENDER:
+                require(read(CACHE/'receipts'/RENDER)['ref']==owner+'/'+RENDER,'Not the render owner')
+            require(orig['sha256']==digest(CACHE/'packages'/RENDER/'kernel.py'),'Different inference source')
+            files=unbundle(folder/'kernel.py')
+            job=json.loads(files['build.json'])
+            require(job['phase']==JOBS[slug] and job['candidate']==orig['candidate'],'Stage or model drift')
+            require(all(digest(ROOT/k)==v for k,v in job['files'].items()),'Packaged code drift')
     dest=CACHE/'packages'/owner/slug
     dest.mkdir(parents=True,exist_ok=True)
     for name in ('kernel.py','kernel-metadata.json'):

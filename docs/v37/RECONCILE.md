@@ -52,3 +52,7 @@
 ## Cập nhật lúc 23:09 VN
 
 Đã đối chiếu 560 ID của mỗi mức M1. Thu hồi quyền Val560 của hoangan269 sau M1, xác minh HTTP 403. Không thu hồi nhầm quyền crop dành cho hai seed hoặc quyền Val560 của doanemily còn phục vụ codec. Trên pool, nthkhanh chỉ nhận quyền xem tạm thời [năm nguồn xác nhận](../../artifacts/10_extension/v5/post_c3b/r05/external_route.json), kiểm từ cả hai phía bằng [biên nhận](ACCESS.jsonl).
+
+## MedleyDB lúc 23:20 VN
+
+Đã kiểm [ba đầu vào V36](../../artifacts/10_extension/v5/post_c3b/r05/medley_route.json) gồm 16 input, hai clean và A0 từ hai shard. Các nguồn và tệp khớp [manifest](../../artifacts/v36/medley/sample_manifest.json). Không đưa các bản phối vào gói xác nhận độc lập. [LEASE](LEASE.md) và [ACCESS](ACCESS.jsonl) tách riêng lượt chạy và quyền xem. Chưa có điểm của ứng viên trên MedleyDB.
