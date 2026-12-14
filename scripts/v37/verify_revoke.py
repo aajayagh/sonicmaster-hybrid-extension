@@ -18,10 +18,19 @@ def main(scope="crop"):
         ref,suffix=DATASET,'val560-'+OWNER
     else:
         raise ValueError('Unknown grant')
-    proof=json.loads((CACHE/f'revoked-{suffix}.json').read_bytes())
-    assert proof['owner']+'/'+proof['dataset']==ref and proof['action']=='revoke'
+    # grant.py archives the original grant marker. The owner records revocation in the journal.
+    grant=json.loads((CACHE/f'revoked-{suffix}.json').read_bytes())
+    assert grant['reader']==OWNER and grant['owner']+'/'+grant['dataset']==ref
+    assert grant['action']=='grant' and grant['phase']=='verified' and not grant['preexisting']
+    rows=[json.loads(line) for line in (ROOT/'docs/v37/ACCESS.jsonl').read_text().splitlines() if line.strip()]
+    events=[r for r in rows if r.get('reader')==OWNER and r.get('dataset')==grant['dataset']
+            and r.get('owner')==PRIMARY and r.get('phase')=='verified' and r.get('scope')==grant.get('scope')]
+    assert len(events)>=2 and events[-2]==grant
+    proof=events[-1]
+    assert proof['action']=='revoke' and proof['expected_access'] is False
+    assert proof['metadata_sha256']==grant['metadata_sha256'] and proof['private'] is True
     try:
-        info=api.dataset_list_files(ref,page_size=1)
+        api.dataset_list_files(ref,page_size=1)
     except Exception as e:
         status=getattr(getattr(e,'response',None),'status_code',None)
         if status not in (403,404):raise SystemExit('Unconfirmed: '+type(e).__name__) from None

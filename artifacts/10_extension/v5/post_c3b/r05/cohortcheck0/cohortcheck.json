@@ -1,0 +1,26 @@
+{
+  "stage": "input_verification",
+  "clips": 420,
+  "sources": 60,
+  "identity": "3b53993ad4e60a1085f5fe2eabeac6121c6e6368a743aeaae0cc5d78d8c26ecb",
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "protocol": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1",
+  "inputs": {
+    "ordered_ids": "3b53993ad4e60a1085f5fe2eabeac6121c6e6368a743aeaae0cc5d78d8c26ecb",
+    "teacher": "b157ffb48a4bd402907a883a269338723e4e3cbf5a0a9e248b164378013afd2e",
+    "maestro": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11"
+  },
+  "render_package": "e874847c8afd292757d068da5508ca2f428267e6e3b9598b9579747f06720fd9",
+  "checker": "80a87caee0a72467124b7f0e5cc22caf07c6446bb9181ce3a069b26713356541",
+  "evaluated_clips": 0,
+  "scored_clips": 0
+}

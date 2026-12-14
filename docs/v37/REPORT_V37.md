@@ -259,3 +259,31 @@ Cả hai điểm EnvA0 nằm bên trái mức PQ thấp nhất của M1. Chỉ 3
 ## T5 và T9 · Chốt một ứng viên nghiên cứu
 
 [Ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) là M0-PCM24, c4_v3_learned epoch 20, ghi đè γ=1, F111, κ=0 và seed 20261201. Quyết định dựa trên đầu ra T2 và T3 đã đăng ký. [C4 đóng](NO_C4_REPORT.md). M3, codec, hai seed kiểm độ ổn định, blind và tập độc lập vẫn được theo dõi riêng. Không dùng chúng để chọn lại seed hoặc tinh chỉnh κ.
+
+## T6.4 và T10.5 · Gói nghe đã kiểm, chưa có kết quả người nghe
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r05/listening-job0/receipt.json) xác nhận 40 câu từ 40 nguồn Val khác nhau. Mỗi nhóm reverb, EQ, dynamics và đa suy hao có 10 câu. Đã đối chiếu danh sách 240 tệp WAV, sáu bản cho từng câu, giao diện cục bộ và khóa đặt riêng. Sai lệch lớn nhất sau cân âm lượng dưới 0,000001 LU so với mục tiêu của từng câu.
+
+Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ nhóm thua và 22 ca ngẫu nhiên. Đây là cách lấy mẫu phát triển. Chưa phát phiếu, chưa tính MOS, CI hoặc kiểm định dựa trên ý kiến người nghe. Không dùng gói này để quyết định PQ hay mở C4. [Hướng dẫn điều phối](LISTENING_PACK.md).
+
+### T3 · M1 giảm lợi ích của M0 khi tăng mức dùng A0
+
+**Mọi r dương đã đăng ký đều làm tăng MR-STFT trung bình so với M0.** Với r=0,25, PQ cải thiện so với M0, nhưng chỉ giữ 76,34% [75,33%, 77,28%] tổng lợi ích MR-STFT trên các clip mà M0 thắng A0. Mức giảm thiệt hại trên các clip còn lại là 4,80% [−1,56%, 15,67%], chưa rõ dấu.
+
+| Hệ | MR-STFT [CI95] | Tăng loss tương đối [CI95] | P95 của H | Trung bình 10% H cao nhất | Biên PQ / hard gate |
+|---|---|---|---:|---:|---|
+| M0 | 1,02457 [0,97794, 1,07896] | Mốc | 0,00826 | 0,06178 | Đạt / trượt |
+| r=0,25 | 1,10866 [1,06240, 1,16291] | 8,21% [7,17%, 9,18%] | 0,00797 | 0,05939 | Đạt / trượt |
+| r=0,5 | 1,23944 [1,19478, 1,29106] | 20,97% [18,56%, 23,15%] | 0,01408 | 0,06368 | Đạt / trượt |
+| r=0,75 | 1,32479 [1,28020, 1,37493] | 29,30% [25,88%, 32,41%] | 0,02095 | 0,05750 | Đạt / trượt |
+| r=1 | 1,37625 [1,33054, 1,42624] | 34,32% [29,84%, 38,13%] | 0,00717 | 0,01476 | Đạt / trượt |
+
+[Thống kê M1](../../artifacts/10_extension/v5/post_c3b/r05/m1tail0/m1_tail.json), [mốc M0](../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json) và [điểm PQ, guard](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). Mỗi hàng có 560 clip, 80 nguồn, 56 clip trong phần đuôi. H là chênh lệch loss với A0. Bootstrapping ghép theo nguồn 10.000 lượt, seed 42. Mức tăng trình bày ở đây đổi dấu từ mức giảm trong JSON. Chi phí CPU bổ sung là 3.482,88 giây.
+
+Đối chiếu trên 560 ID cho thấy r=0 khớp từng byte với F111. Ở r=1, độ lệch mẫu cực đại so với F000 là 5,96 × 10⁻⁷ và so với A0 đã căn là 7,75 × 10⁻⁷. So với A0 chưa căn, cực đại là 1,99997. Sai lệch theo mẫu phụ thuộc căn thời gian. Giữ riêng A0 phát hành khi so chất lượng.
+
+### T6.2 · Xác minh môi trường trước khi chạy độc lập
+
+[Tài khoản dự phòng](../../artifacts/10_extension/v5/post_c3b/r05/external_route.json) đã đọc được đúng năm nguồn riêng tư. [Kiểm tra CPU](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) đối chiếu đúng SHA, thời lượng, số kênh, ánh xạ 420 clip từ 60 nguồn, checkpoint và phiên bản bộ chấm. Không có clip nào được suy luận hoặc chấm điểm trong phép kiểm này.
+
+Đã gửi một lượt suy luận duy nhất, giữ nguyên SHA của [gói đã đóng](../../artifacts/10_extension/v5/post_c3b/r05/independent_render_package.json). Chưa có kết quả xác nhận độc lập. Việc chuyển tài khoản không thay đổi cấu hình hay quyết định đóng C4.

@@ -513,7 +513,7 @@
     "gate": false
   },
   "M1": {
-    "state": "SCORED_TAIL_ACTIVE",
+    "state": "DONE",
     "account": "hoangan269",
     "preflight": "pool-mount0/pool_ready.json",
     "gpu": "mix0-r3",
@@ -554,7 +554,400 @@
     "score_transfer_manifest": "17d4ffb1ac54c6bd457fa36e872495e6b539d91b7497a5a34f5447ca61db6afa",
     "tail_job": "m1tail0-r1",
     "evidence": "env_result.json",
-    "matched_better": false
+    "matched_better": false,
+    "tail_evidence": "m1tail0/m1_tail.json",
+    "tail_sha256": "38f246d4b15affae898d957c5def56ca3e68bd30e14a5297f2dee6469e7e17e2",
+    "additional_cpu_seconds": 3482.8777242300002,
+    "tail_summary": {
+      "sources": 80,
+      "clips": 560,
+      "draws": 10000,
+      "seed": 42,
+      "tail_clips": 56,
+      "arms": {
+        "r0.25": {
+          "mrstft": {
+            "estimate": 1.1086575473525695,
+            "ci95": [
+              1.06239969950583,
+              1.1629078697282962
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "delta": {
+            "estimate": 0.08408873472362757,
+            "ci95": [
+              0.07522313385934172,
+              0.09272975634315156
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "relative_improvement": {
+            "estimate": -0.08207231538491233,
+            "ci95": [
+              -0.09177823275208269,
+              -0.07171250732568674
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95": {
+            "estimate": 0.007969307899474889,
+            "ci95": [
+              0.00023499131202696363,
+              0.058963400125503274
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.05939245756183352,
+            "ci95": [
+              0.020123203319726498,
+              0.192110448608725
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95_minus_m0": {
+            "estimate": -0.00029135942459121086,
+            "ci95": [
+              -0.008413004875183004,
+              0.014732448505000575
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90_minus_m0": {
+            "estimate": -0.002389571496418545,
+            "ci95": [
+              -0.005971169960175425,
+              0.000780504610660297
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "gain_retained": {
+            "estimate": 0.7633511665379955,
+            "ci95": [
+              0.7533460769697643,
+              0.7728289333484369
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.04795247917305475,
+            "ci95": [
+              -0.015587839673455652,
+              0.15672337214927598
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "win_to_loss": 2,
+          "loss_to_win": 3
+        },
+        "r0.5": {
+          "mrstft": {
+            "estimate": 1.239436183550528,
+            "ci95": [
+              1.1947813018214086,
+              1.2910551443607527
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "delta": {
+            "estimate": 0.21486737092158625,
+            "ci95": [
+              0.19611267090524628,
+              0.23230124365067178
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "relative_improvement": {
+            "estimate": -0.20971492424238236,
+            "ci95": [
+              -0.2315423103673737,
+              -0.18563368068610003
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95": {
+            "estimate": 0.014078396558761535,
+            "ci95": [
+              0.0021961987018584432,
+              0.13237771987914898
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.06367611033575875,
+            "ci95": [
+              0.021931545160957158,
+              0.20608331605135
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95_minus_m0": {
+            "estimate": 0.005817729234695436,
+            "ci95": [
+              -0.00011500716209392192,
+              0.10390828847885134
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90_minus_m0": {
+            "estimate": 0.0018940812775066831,
+            "ci95": [
+              -0.005088787053329242,
+              0.012420949790552931
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "gain_retained": {
+            "estimate": 0.3975082157029294,
+            "ci95": [
+              0.3876915874877615,
+              0.4063391746297621
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.014576273101477579,
+            "ci95": [
+              -0.10167846732917779,
+              0.2160349403016721
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "win_to_loss": 10,
+          "loss_to_win": 3
+        },
+        "r0.75": {
+          "mrstft": {
+            "estimate": 1.324786303192377,
+            "ci95": [
+              1.2802004245945637,
+              1.374926345749539
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "delta": {
+            "estimate": 0.3002174905634352,
+            "ci95": [
+              0.2741153169455436,
+              0.3244610879105119
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "relative_improvement": {
+            "estimate": -0.2930183769629948,
+            "ci95": [
+              -0.32406397237480417,
+              -0.2587650574342677
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95": {
+            "estimate": 0.020945382118225067,
+            "ci95": [
+              0.00657702684402464,
+              0.05792248249053926
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.05750228464603424,
+            "ci95": [
+              0.023182001418868513,
+              0.16679385138686284
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95_minus_m0": {
+            "estimate": 0.012684714794158967,
+            "ci95": [
+              0.005503517389297271,
+              0.07430970668792725
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90_minus_m0": {
+            "estimate": -0.004279744412217824,
+            "ci95": [
+              -0.020604513250675548,
+              0.006420567301884115
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "gain_retained": {
+            "estimate": 0.1563208160517898,
+            "ci95": [
+              0.1505933811549145,
+              0.16165670933289925
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.2243312665895183,
+            "ci95": [
+              0.016236613428746997,
+              0.487487086725606
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "win_to_loss": 27,
+          "loss_to_win": 3
+        },
+        "r1": {
+          "mrstft": {
+            "estimate": 1.3762480096093246,
+            "ci95": [
+              1.330538995157585,
+              1.4262415193385882
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "delta": {
+            "estimate": 0.3516791969803827,
+            "ci95": [
+              0.3154962603861399,
+              0.3807214651582911
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "relative_improvement": {
+            "estimate": -0.3432460491140745,
+            "ci95": [
+              -0.38128990242379385,
+              -0.2983977618118356
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95": {
+            "estimate": 0.007167083024978613,
+            "ci95": [
+              0.003918051719665527,
+              0.010049819946289062
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.014757481004510607,
+            "ci95": [
+              0.010123412996080466,
+              0.021272236605839535
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "p95_minus_m0": {
+            "estimate": -0.0010935842990874864,
+            "ci95": [
+              -0.05166527541455298,
+              0.0070528421992514375
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90_minus_m0": {
+            "estimate": -0.047024548053741455,
+            "ci95": [
+              -0.17205344618375468,
+              -0.007287862771706849
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "gain_retained": {
+            "estimate": 0.0001246666986977322,
+            "ci95": [
+              8.484043443290398e-05,
+              0.0002774898162190128
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.926918588806642,
+            "ci95": [
+              0.7530739557211003,
+              0.9932600549070578
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "win_to_loss": 186,
+          "loss_to_win": 20
+        }
+      },
+      "endpoint_max_abs": {
+        "ola": {
+          "maximum": 4.76837158203125e-07,
+          "median": 0.0,
+          "p95": 2.384185791015625e-07,
+          "largest_id": "2092930_deg5"
+        },
+        "r0_vs_F111": {
+          "maximum": 0.0,
+          "median": 0.0,
+          "p95": 0.0,
+          "largest_id": "1027377_deg1"
+        },
+        "r1_vs_F000": {
+          "maximum": 5.960464477539062e-07,
+          "median": 3.5762786865234375e-07,
+          "p95": 4.76837158203125e-07,
+          "largest_id": "1149548_deg1"
+        },
+        "r1_vs_S": {
+          "maximum": 7.748603820800781e-07,
+          "median": 4.76837158203125e-07,
+          "p95": 6.556510925292969e-07,
+          "largest_id": "1643101_deg7"
+        },
+        "r1_vs_A0": {
+          "maximum": 1.9999699592590332,
+          "median": 0.6947326064109802,
+          "p95": 1.9017305612564086,
+          "largest_id": "2058351_deg7"
+        }
+      }
+    },
+    "passes_primary_threshold": false
   },
   "M2": {
     "state": "DONE",

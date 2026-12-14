@@ -75,3 +75,12 @@
 - 22:21 VN. Hình gốc có chồng nhãn ở sát M0. Đã dùng một CPU chỉ đọc env_result.json qua hash để vẽ lại tách cửa sổ chi tiết. Không đo lại hoặc thay đổi kết luận. Đã đối soát danh sách và đóng gói lượt suy luận độc lập duy nhất. Chưa gửi, ưu tiên GPU chính khi giải phóng một suất.
 
 - 22:25 VN. Hai gói huấn luyện dùng đúng bản radar đã xác minh trong pool-mount0-r1, tài khoản phụ chỉ đọc bộ crop. Mỗi biên nhận phải khớp hash trước khi chuyển hai checkpoint thành dữ liệu riêng tư cho maitvng. seed_return.py chỉ vận chuyển và kiểm byte, không nạp mô hình tại Mac. Tập chấm T6.2 có đúng năm nguồn kernel, không Internet, chưa gửi vì hai suất GPU chính đều đang xếp hàng.
+
+- 22:43 VN. listening-job0-r1 COMPLETE. Khớp SHA ứng viên và mã đóng gói, 40 nguồn riêng, 10 câu mỗi nhóm. Kiểm qua metadata Kaggle, mỗi mã câu có 6 WAV và khóa ở ngoài thư mục nghe. Chỉ nhận receipt.json, không tải khóa hoặc audio, không phát phiếu. Đã đủ yêu cầu chuẩn bị T6.4 và T10.5.
+
+- 23:02 VN. Đã nhập bảng phần đuôi M1 gồm 560 ID và kiểm từng SHA. Thu hồi Val560 trên hoangan269, vẫn để quyền phục vụ seed trên bộ crop riêng. Bước kiểm ban đầu đọc nhầm biên nhận cấp quyền được đổi tên khi thu hồi. Đã sửa verify_revoke để ghép đúng biên nhận cấp ban đầu với sự kiện thu hồi trong ACCESS.jsonl trước khi kiểm lại từ phía người đọc. HTTP 403, không cần cấp hay thu lại.
+
+- 23:05 VN. Hai suất GPU chính vẫn có M3 và blind. Kiểm API tài khoản nthkhanh thuộc pool READY đã kiểm bootstrap, 66 kernel lịch sử, 0 đang hoạt động, 27,32284 giờ khả dụng. Không có lượt xác nhận trước đó. Dùng đúng gói đã đóng, chỉ đổi chủ phiên và đường dẫn đến các phiên con. Khóa chéo giữa tài khoản chính và phụ theo biên nhận chung. Không gửi trùng hoặc hủy bất kỳ job đang chờ.
+- Đã ghi và kiểm VIEWER tạm trên năm nguồn private từ maitvng. Từ bên nhận trước cấp trả 403, sau cấp trả 200 và khớp chủ, mã, phiên bản. Không đổi quyền editor, không tải lại kho âm thanh lên tài khoản mới. Gửi một lượt CPU chỉ kiểm SHA, độ dài, mẫu, scorer và tên tệp trước suy luận. Kiểm tra này không chấm mô hình. T9 vẫn đóng.
+
+- 23:10 VN. Kiểm dữ liệu độc lập qua CPU đạt cho 60 nguồn, 420 clip và 0 lượt chấm. Lần nhập đầu có lỗi khi in đường dẫn tuyệt đối so với đường dẫn tương đối. Tệp biên nhận đã lưu đúng, chỉ sửa cách hiển thị, đối chiếu lại SHA và không chạy lại phiên. Kiểm không có bất kỳ lần gửi independent nào trước khi gửi đúng một bản trên nthkhanh. Bản chạy có SHA e874847c8afd292757d068da5508ca2f428267e6e3b9598b9579747f06720fd9. Không ghi lại gói gốc và không đổi mã chấm.

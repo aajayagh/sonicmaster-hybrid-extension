@@ -1,7 +1,7 @@
 """Import only registered metric evidence from one completed private r05 notebook."""
 from pathlib import Path
 import json,hashlib,sys,re,csv
-from .remote import OWNER,CACHE,check,authenticate,state
+from .remote import OWNER,CACHE,check,authenticate,state,CONFIRM_READER
 from .pull import get
 from .build_val import R
 from .roster import verify_teacher, registered, fingerprint
@@ -20,7 +20,10 @@ def archive(p,dest):
 def main(name):
     check()
     slug='sc203-v37-'+name
-    if slug in ALL_JOBS:
+    if OWNER==CONFIRM_READER:
+        from .confirm_dispatch import validate_import
+        validate_import(slug)
+    elif slug in ALL_JOBS:
         if OWNER!=(CODEC_READER if slug==CODEC_ONLY else READER):raise ValueError('Use the assigned Val pool account')
         validate_package(slug,load(CACHE/'packages'/slug/'kernel-metadata.json'),OWNER)
         packages=load(R/package_file(slug))
@@ -33,6 +36,7 @@ def main(name):
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'cohortcheck':r'^cohortcheck[.]json$',
         'm3base0':r'^m0_pcm16_loss[.]json$',
         'm1tail0':r'^m1_tail[.]json$',
         'm2tail0':r'^m2_tail[.]json$',
@@ -80,7 +84,12 @@ def main(name):
         verify(R,core,files)
     for p in files:
         d=load(p) if p.suffix=='.json' else {}
-        if core.startswith('independent-'):
+        if core=='cohortcheck':
+            from .confirm_dispatch import verify_audit,AUDIT_FILE
+            assert OWNER==CONFIRM_READER and len(files)==1
+            verify_audit(d)
+            dest=AUDIT_FILE
+        elif core.startswith('independent-'):
             assert len(files)==1
             validate_result(R,phase,d)
             dest=R/'independent'/('result.json' if phase=='reduce' else relative)
@@ -223,5 +232,5 @@ def main(name):
             if core=='risk':assert d.get('clips',2940)==2940
             dest=R/('c3e' if core=='risk' else core)/p.name
         archive(p,dest)
-        print(dest.relative_to(R),sha(dest)[:12])
+        print(dest.resolve().relative_to(R.resolve()),sha(dest)[:12])
 if __name__=='__main__':main(sys.argv[1])

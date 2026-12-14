@@ -1,0 +1,126 @@
+{
+  "cohort": "development",
+  "selected": 40,
+  "candidate": {
+    "scope": "research candidate for independent validation only",
+    "arm": "c4_v3_learned_gamma1",
+    "seed": 20261201,
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "epoch": 20,
+    "inference_config": {
+      "hop": 512,
+      "gate_bias_init": -3.5,
+      "u_deadzone_lo": 0.2557595819234848,
+      "u_deadzone_hi": 0.5646280527114867,
+      "gamma_init_hi": 1.2657,
+      "use_iter_gamma": false,
+      "fixed_gamma_one": false,
+      "chunk_sec": 8.0,
+      "ctf_local_comp": false
+    },
+    "gamma_override": 1.0,
+    "kappa": 0,
+    "F": "111",
+    "export": "PCM_24",
+    "gate": false,
+    "delta_pq": -0.04576333761215157,
+    "pq_ok": true,
+    "violations": [
+      "bright",
+      "clip"
+    ],
+    "arm_score": {
+      "pq": 7.601089114802225,
+      "ssim": 0.789078685199272,
+      "kl1000": 0.7547887422333588,
+      "fad_clap": 0.07886791194221936
+    },
+    "A1_selection": null,
+    "env_result": {
+      "kappa": 0,
+      "arm": "c4_v3_learned_gamma1",
+      "passes": false,
+      "pq_margin_met": true,
+      "matched_better": false
+    },
+    "claim_better": false,
+    "C4_authorized": false,
+    "selection_code_base": "e7cb596f3cc5dc812f8ace53fe2c7f2bd855a135",
+    "inputs": {
+      "c3b_A1_selection.json": "4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a",
+      "env_result.json": "eb04a3a1d04944ae86cd7afe2950944631b2fa9365cae990812493bdbb4b8eb1",
+      "protocol_A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "protocol_envA0.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "confirm_protocol.json": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1"
+    }
+  },
+  "submitted_ballots": 0,
+  "audit": {
+    "cards": 40,
+    "files": 240,
+    "unique_sources": 40,
+    "key_separate": true,
+    "max_abs_loudness_gap": 9.91671479155798e-07,
+    "strata": {
+      "reverb": 10,
+      "eq": 10,
+      "dynamics": 10,
+      "multi": 10
+    },
+    "sampling": {
+      "win": 12,
+      "loss": 6,
+      "random": 22
+    }
+  },
+  "build": {
+    "stage": "listening_job",
+    "part": 0,
+    "commit_base": "e7cb596f3cc5dc812f8ace53fe2c7f2bd855a135",
+    "registry": "8a5416e7fe0b5fdeebcc584d8fa3b906cdd2a1ea1aa31ec4d697d5a070ef65ab",
+    "files": {
+      "artifacts/10_extension/v5/clean_retrain/clean_splits.json": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+      "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530",
+      "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+      "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+      "scripts/extension/v4_losses.py": "8abd46ff95f51360faefe5e7a3479faa0a1a1fb53cce3171e93802e0c1762007",
+      "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+      "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+      "scripts/neural_codec_bypass/fallback_attributes.py": "96339bf227f302b5f11787f813a194ea6d505592f7c314abda4ceb5d5c8cdf1b",
+      "SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+      "scripts/extension/v5_c3_jobs.py": "43ec1b63e403703af44dd39eace313ab9c55259e431f306c055e131a21571b1c",
+      "scripts/extension/v5_b6_jobs.py": "f7c21171368c8d22e8e724e8fe8695ea136586cbb4cd7fb543b7e7f9a19330d4",
+      "scripts/extension/v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+      "scripts/extension/v5_c3_release.py": "5838f8aa884701b89f3d87203fe71f0558d1bd85676be0ee4432b285e3489a2c",
+      "scripts/extension/a1_followup_score.py": "810ab1e6e08a4d9a455310c0c5d2619e2e4fb032a8ded0c78d0a5bf7cd5ca484",
+      "scripts/extension/v4_rescore_dev.py": "5c89feb9372fba289ad85de10145db86b691360d8f209570059d9371081fbe65",
+      "scripts/extension/v4_rescore_perceptual.py": "edfda243e9ee673826bee2c9a4208f04e676958de4487451e90912bd734c5da6",
+      "scripts/extension/v4_clap.py": "9bb5cb3ab6e57b497e7294c2be092f12bc08f7d2d582d32d51f69cc131977480",
+      "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+      "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+      "scripts/extension/v5_c3c_probe.py": "07487e2ca98db302aa55e2dcdb1dde3d4b891aba7b5aacf3d1b50a7a1c7c15b7",
+      "scripts/extension/v5_c3c_harm.py": "35a07fab826e3390e0ac85af019b5790cdeae27506296c3001ff764e12cf9c70",
+      "scripts/extension/v5_c3d_score.py": "5a97cc1f1d7f5909d0d1545a3c79c780154de2dca3b5eb539714bec33525edf3",
+      "scripts/extension/v5_c3d_guard_effects.py": "6fb33e6f6526ccfcc0d5aef5756d83a52daca0ead1ce6b6152e9decf7469c242",
+      "scripts/extension/v5_c3e_worker.py": "3e32184d3a958c2d5cc6e9123933faafc1764db004048305e70b58b923567d73",
+      "scripts/v36/inference.py": "899d3bb73e50ad479711d96f08141f73623f4bb707629b2c5a27140c78d58bb5",
+      "scripts/v36/scorer_assets.py": "60bb00f1cf6786f24cd47af2ac6272233f97196c32f26585caf4b5da7de159a8",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/v37/worker.py": "87675b0d13cda64893c032e56ae499a524f414c145da95a844eb37f2e6350f03",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "scripts/v37/listening_job.py": "85b6d499c704936a7952bf230e10f7fe5f242eb70c8746fd745a74db73183d98",
+      "scripts/v37/listening.py": "1a40b2d0ec2d3be801272e818c820eefe9598d71436ddee004bbaf3cfc929383",
+      "scripts/v37/export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b",
+      "artifacts/v36/val/c3b_registered.json": "8a5416e7fe0b5fdeebcc584d8fa3b906cdd2a1ea1aa31ec4d697d5a070ef65ab",
+      "original_refs.json": "34e5c86850f698507d0ba0c1aa89c0e51bcc34457735279932ca6e32234e7809",
+      "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+      "A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "env.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "diagnostics.json": "f3cf9cf8ee6b0d415d01b5161976569cfd230a4cf0697ea285fe7d1bfdec03bd",
+      "wheels.json": "6a71e291eb772cc3c9105e836ac1fcaebdd53896ec8f09008198127ef15923c4",
+      "listener.html": "a4c6d1d8c6fc38444bc3c2f2f61406d1f0f576dbbe32e6c9b257eedff759042c",
+      "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40"
+    }
+  },
+  "no_external_distribution": true
+}

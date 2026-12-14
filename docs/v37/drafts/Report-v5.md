@@ -235,3 +235,11 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 ![Đường M1 và các điểm EnvA0](../../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png)
 
 Theo [quy tắc dự phòng](../CONFIG_CANDIDATE.md), dùng γ=1 ở suy luận, F111, κ=0 và seed 20261201. Phân tích bỏ từng nguồn chỉ đánh giá độ nhạy. [Báo cáo không mở C4](../NO_C4_REPORT.md) giữ đầy đủ mọi nguồn ở điểm chính.
+
+### Mức dùng A0 và tổn thất phổ
+
+Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1tail0/m1_tail.json), cả bốn mức tăng đồng loạt vai trò A0 đều làm tăng MR-STFT so với M0. Với r=0,25, mức tăng là 8,21% [7,17%, 9,18%]. Phần lợi ích của M0 giữ lại trên nhóm thắng là 76,34% [75,33%, 77,28%]. Ở r=1, tín hiệu đầu ra khớp với A0 sau căn chỉnh đến sai số cực đại 7,75 × 10⁻⁷. Cần giữ A0 phát hành làm mốc riêng do khác căn chỉnh theo thời gian.
+
+### Chuẩn bị đánh giá nghe
+
+[Gói thử nghiệm nội bộ](../../../artifacts/10_extension/v5/post_c3b/r05/listening-job0/receipt.json) gồm 40 câu lấy từ 40 nguồn Val, chia đều giữa reverb, EQ, dynamics và đa suy hao. Mỗi câu có một tham chiếu hiện và năm bản ẩn danh đã cân âm lượng, gồm một bản sạch ẩn. Trong 40 câu, nhóm chọn 12 ca tăng SSIM và 6 ca giảm SSIM so với A0, 22 ca còn lại được lấy ngẫu nhiên. Chưa thu phiếu và chưa thể kết luận về sở thích người nghe.

@@ -48,3 +48,7 @@
 ## Bổ sung lúc 22:05 VN ngày 14/12
 
 Đã gộp a4f6e72 vào codex/v5-plan ở 1d67874, chỉ thêm sáu tệp r04 của Thảo Anh. Các cặp ID và nguồn khớp Val 560. Bảng hiệu ứng gồm 3.014 hàng, trong đó MR-STFT PCM16, MR-STFT float, SSIM, KL và PQ có đủ 560 clip mỗi phép, MSD có 214 clip reverb trên 79 nguồn. Bảng parity ghi sai số overlap-add tối đa 4,77 × 10⁻⁷. Trường original_max_abs của r04 để trống. Kết quả tái lập PCM16 mới ở r05 được kiểm riêng. Hai quyền tạm với bộ crop đã thu hồi. Hai quyền Val560 khác còn phục vụ codec và thống kê M1, xem [nhật ký](ACCESS.jsonl).
+
+## Cập nhật lúc 23:09 VN
+
+Đã đối chiếu 560 ID của mỗi mức M1. Thu hồi quyền Val560 của hoangan269 sau M1, xác minh HTTP 403. Không thu hồi nhầm quyền crop dành cho hai seed hoặc quyền Val560 của doanemily còn phục vụ codec. Trên pool, nthkhanh chỉ nhận quyền xem tạm thời [năm nguồn xác nhận](../../artifacts/10_extension/v5/post_c3b/r05/external_route.json), kiểm từ cả hai phía bằng [biên nhận](ACCESS.jsonl).

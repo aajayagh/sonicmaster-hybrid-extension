@@ -1,0 +1,53 @@
+{
+  "purpose": "T6.2 one independent assessment only",
+  "account": "nthkhanh",
+  "original_owner": "maitvng",
+  "render_code_sha256": "e874847c8afd292757d068da5508ca2f428267e6e3b9598b9579747f06720fd9",
+  "candidate_sha256": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "inputs": [
+    {
+      "ref": "maitvng/sc203-v37-degrade-r2",
+      "private": true,
+      "id": 151979620,
+      "version": 1,
+      "source_sha256": "e7133d79bae4d5dbeec89cbdfcb900ea3a3db082172d757d56c1118430d09922"
+    },
+    {
+      "ref": "maitvng/sc203-v37-teacher-r1",
+      "private": true,
+      "id": 152003362,
+      "version": 1,
+      "source_sha256": "1d054f548b79f38b3462b68e4231d2d71cc63c0a0e1751bda209a97a5ce5c39c"
+    },
+    {
+      "ref": "maitvng/sc203-v37-maestro-r1",
+      "private": true,
+      "id": 151977502,
+      "version": 1,
+      "source_sha256": "05c06c2235ae7a5a41e389466ee9dd21c0c33526c16c0e281a3206c67b1b0ee3"
+    },
+    {
+      "ref": "maitvng/sc203-v37-assets-r1",
+      "private": true,
+      "id": 151974920,
+      "version": 1,
+      "source_sha256": "7e69fecbc978f70b6c2be9e14b9e7ebd5c1fc43c8eb617cdb55fc516da3080f0"
+    },
+    {
+      "ref": "maitvng/sc203-v5-c3d-public-wheels-v1",
+      "private": true,
+      "id": 151701549,
+      "version": 1,
+      "source_sha256": "8b7c2515e218a3fc6462cb30b1f9d1717ca00c33692c3af154dc2e0d935bdf0a"
+    }
+  ],
+  "preflight": {
+    "code": "02d354051ec286ffb2311861320ea69ec4057662e915a13b312edcf5149f1cb9",
+    "metadata": "2b5108ddb8f95b58f880843d1c20f6906b17c463b4783f4f48923818f02cce92",
+    "render": "e874847c8afd292757d068da5508ca2f428267e6e3b9598b9579747f06720fd9"
+  },
+  "permission": "temporary private viewer. Revoke after the last consumer.",
+  "training": false,
+  "network": false,
+  "attempts": 1
+}

@@ -12,6 +12,6 @@
 
 [Điểm và CI](REPORT_V37.md) · [Độ nhạy](../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv) · [Đường M1](../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png). ΔPQ M0-PCM24 so A0 là −0,04576 [−0,08143, −0,01634]. M0 qua biên PQ theo điểm, KL và SSIM nhưng hai guard vượt +0,05. Bỏ riêng 1458848 làm clip về −0,03189, bỏ 1466090 làm bright về +0,02410. Giữ mọi nguồn. Cả hai mức EnvA0 dương nằm ngoài miền PQ của M1.
 
-**Việc còn lại.** Hai seed lặp lại đã gửi. Đã kiểm 470 đầu ra A0, chưa đánh giá ứng viên trên 420 clip độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Tiếp tục blind, M3, codec, MedleyDB 16 clip, C5, bài dài và chuẩn bị nghe. Thiếu ba bản MedleyDB đầy đủ. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
+**Việc còn lại.** Hai seed lặp lại đã gửi. Đã kiểm 470 đầu ra A0, đã đối chiếu [420 clip độc lập](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) và gửi một lượt suy luận. Chưa có điểm độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Tiếp tục blind, M3, codec, MedleyDB 16 clip, C5 và bài dài. Đã kiểm [gói nghe nội bộ](LISTENING_PACK.md) gồm 40 câu từ 40 nguồn Val, chưa phát. Thiếu ba bản MedleyDB đầy đủ. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
 
 [Không chạy C4](NO_C4_REPORT.md). Điều kiện Val đã trượt. Chưa mở hai tập khóa. [Mã và bằng chứng chọn](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) · [Tiến độ](STATE.md)

@@ -9,8 +9,9 @@ BASE = Path.home() / 'Documents/ChatGPT/sc203-hybrid-v36'
 CACHE = BASE / '.git/v37'
 PRIMARY='maitvng'
 FOLD_READERS={'doanemily':(2,3),'hoangan269':(4,)}
+CONFIRM_READER='nthkhanh'
 OWNER=os.getenv('V37_ACCOUNT',PRIMARY)
-if OWNER not in [PRIMARY,*FOLD_READERS]:raise ValueError('account outside the V37 lease plan')
+if OWNER not in [PRIMARY,*FOLD_READERS,CONFIRM_READER]:raise ValueError('account outside the V37 lease plan')
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(BASE.parent / 'sc203/.worktrees/research-v5-panel/scripts/v24'))
 from kaggle_access import authenticate,quota,output_pages
@@ -45,8 +46,13 @@ def inventory(api):
     check()
     found=listing(api)
     prev=CACHE/('inventory.json' if OWNER==PRIMARY else 'inventory-'+OWNER+'.json')
-    old=json.loads(prev.read_text()) if prev.exists() else {k:[v['version'],v['status']] for k,v in
-        json.loads((CACHE.parent/f'v36-terminal-{OWNER}.json').read_text()).items()}
+    legacy=CACHE.parent/f'v36-terminal-{OWNER}.json'
+    if prev.exists():
+        old=json.loads(prev.read_text())
+    elif legacy.exists():
+        old={k:[v['version'],v['status']] for k,v in json.loads(legacy.read_text()).items()}
+    else:
+        old={}  # A newly assigned account needs fresh status for every listed notebook.
     final={'COMPLETE','ERROR','CANCELLED','CANCELED','CANCEL_ACKNOWLEDGED'}
     def fetch(ref):
         previous=old.get(ref,[])
@@ -99,7 +105,11 @@ if __name__=='__main__':
         meta=json.loads((folder/'kernel-metadata.json').read_text())
         ref=OWNER+'/'+slug
         from .pool_contract import ALL_JOBS,DATASET,check_assignment,prevent_duplicate
-        if slug in ALL_JOBS:
+        external=OWNER==CONFIRM_READER
+        if external:
+            from .confirm_dispatch import prepare
+            folder,meta=prepare(slug,OWNER,folder,meta)
+        elif slug in ALL_JOBS:
             check_assignment(slug,meta,OWNER,CACHE)
         elif OWNER!=PRIMARY:
             synthetic={'sc203-v37-transferqa-r1':'e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353',
@@ -124,7 +134,8 @@ if __name__=='__main__':
             shutil.copyfile(CACHE/'packages'/slug/'kernel.py',folder/'kernel.py')
         assert meta['id']==ref and meta['is_private'] is True and meta['code_file']=='kernel.py'
         assert not meta['enable_tpu'] and not meta['competition_sources']
-        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) for n in meta['kernel_sources'])
+        if not external:
+            assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) for n in meta['kernel_sources'])
         assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) or n in ('aajayagh/sc203-frozen-assets-20261104','maitvng/sc203-v5-c3-clean-5s',DATASET) for n in meta['dataset_sources'])
         gpu=meta['enable_gpu']
         assert type(gpu) is bool
@@ -142,7 +153,14 @@ if __name__=='__main__':
                 from .confirm_contract import check_stage
                 phase=slug.removeprefix('sc203-v37-independent-').rsplit('-r',1)[0]
                 check_stage(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,phase,slug)
-                assert OWNER==PRIMARY and gpu==(phase=='render') and not meta['enable_internet']
+                assert gpu==(phase=='render') and not meta['enable_internet']
+                if OWNER==PRIMARY:
+                    scope=CACHE/'external-access'
+                    assert not (scope/'reader.json').exists() or (scope/'closed.json').is_file()
+                    for p in (CACHE/'receipts').glob('sc203-v37-independent-*'):
+                        assert json.loads(p.read_bytes())['ref'].startswith(PRIMARY+'/')
+                else:
+                    assert OWNER==CONFIRM_READER
             rec=CACHE/'receipts'/slug
             rec.parent.mkdir(exist_ok=True)
             if rec.exists() or ref in inv:raise RuntimeError('Existing job, check receipts first')
