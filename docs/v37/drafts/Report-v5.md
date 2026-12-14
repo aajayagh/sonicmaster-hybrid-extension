@@ -281,6 +281,18 @@ Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1t
 
 Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19, [xuất](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và [chấm 560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
 
+### MedleyDB Sample
+
+**Hiệu PQ của M0 so A0 đổi dấu giữa hai bài.** Mỗi bài có [tám biến thể của một đoạn nhạc](../../../artifacts/v36/medley/sample_manifest.json). Ước lượng điểm gộp +0,01313 che khuất mức tăng trên Rainfall và mức giảm trên Scotch Morris.
+
+| Bài | Clip | PQ đầu vào | PQ A0 | PQ Base-CTF | PQ M0 | M0 − A0 |
+|---|---:|---:|---:|---:|---:|---:|
+| [Liz Nelson, Rainfall](../../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) | 8 | 8,26627 | 8,00699 | 8,24047 | 8,23358 | +0,22658 |
+| [Phoenix, Scotch Morris](../../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) | 8 | 7,46795 | 8,00824 | 7,70102 | 7,80792 | −0,20032 |
+| [Gộp hai nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) | 16 | 7,86711 | 8,00762 | 7,97074 | 8,02075 | +0,01313 |
+
+[Trên cả hai bài](../../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json), M0 có SSIM cao hơn và FAD thấp hơn A0, nhưng kém Base-CTF về cả hai chỉ số. [Khoảng mô tả 95%](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json) của ΔPQ so A0 là [−0,20032, +0,22658]. Dù lấy lại mẫu 10.000 lần, hai nguồn chỉ có ba cách phân bổ trọng số. Ba bản phối còn thiếu. Nhóm không dùng mẫu này để chọn cấu hình hay kết luận về khả năng tổng quát hóa.
+
 ### Chuẩn bị đánh giá nghe
 
 [Gói thử nghiệm nội bộ](../../../artifacts/10_extension/v5/post_c3b/r05/listening-job0/receipt.json) gồm 40 câu lấy từ 40 nguồn Val, chia đều giữa reverb, EQ, dynamics và đa suy hao. Mỗi câu có một tham chiếu hiện và năm bản ẩn danh đã cân âm lượng, gồm một bản sạch ẩn. Trong 40 câu, nhóm chọn 12 ca tăng SSIM và 6 ca giảm SSIM so với A0, 22 ca còn lại được lấy ngẫu nhiên. Chưa thu phiếu và chưa thể kết luận về sở thích người nghe.

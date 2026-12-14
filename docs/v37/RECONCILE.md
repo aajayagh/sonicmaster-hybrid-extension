@@ -70,3 +70,9 @@ Trong danh sách kernel SC203 của nthkhanh, phiên Medley duy nhất tìm đư
 Đã đối chiếu [bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv) với 560 ID và 80 nguồn của Val. Mọi đầu ra PCM16 của A0 khớp từng mẫu. Sau khi lấy kết quả, tài khoản chủ thu hồi quyền Val560 của doanemily lúc 03:15 VN và giữ nguyên các quyền khác. Từ doanemily, yêu cầu đọc danh sách tệp trả HTTP 403. Hoangan269 vẫn có READER riêng cho T6.1. [Nhật ký truy cập](ACCESS.jsonl).
 
 [Phiên CPU tính BCa](../../scripts/v37/codec_report.py) chỉ nhận bảng số, biên nhận gốc, mã và giao thức. Không gắn dữ liệu Kaggle hoặc mở Internet. Đã đối chiếu các SHA, ước lượng điểm và CI percentile trước khi báo [kết quả ghép cặp](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json).
+
+## T6.3 ngày 15/12, 04:02 VN
+
+Đã đối chiếu [kết quả V37](../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) với [danh sách V36](../../artifacts/v36/medley/sample_manifest.json), hai biên nhận A0 của V36 và SHA của ứng viên. Đủ tám biến thể mỗi bài. [Bản phân tích từng bài](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) tái lập bảng gộp trong sai số 10⁻⁶. Không lấy số của các mô hình Pilot V36 làm số của ứng viên clean V37. Không đủ ba bản phối còn lại để báo kết quả năm bài.
+
+[Nhật ký](ACCESS.jsonl) ghi ba lần từ chối đọc riêng cho nguồn Medley sau thu hồi. Năm nguồn T6.2 vẫn giữ quyền đã cấp riêng trong thời gian xác nhận. Bản ghi điểm và embedding của lần đo duy nhất chỉ dùng để tổng hợp nội bộ. Git lưu kết quả gộp và mã băm.

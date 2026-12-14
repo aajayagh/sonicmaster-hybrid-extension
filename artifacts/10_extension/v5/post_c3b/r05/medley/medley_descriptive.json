@@ -1,0 +1,235 @@
+{
+  "scope": "Two songs yield only three distinct resampling weight patterns. Intervals are descriptive and cannot support a population or threshold claim. Not part of the independent test.",
+  "inputs": {
+    "pq.json": "6acd9cd0592509295dece27a1344f6d0c300357e3029003cb808409d6c4b3b9f",
+    "spectral.json": "607812ed775331fdecdc5e04dee5dfb836c3ff1418e83e9745d9db58b0bcee18",
+    "embeddings.npz": "8bb2a822c388077b3e22c64ada12885b2364ec1f369f9137aa36ad004e19cc5e",
+    "result.json": "40adc2e4233cd31e7ea96bcd6ab6a6b2c07490b4204777c269ca030c5690df25",
+    "protocol_medley_report.json": "f423b0bd6c910c0fcb3ff15a3802d083dc8122f8112fbf713e8ad6f70953eaf5",
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "scripts/v37/oodreport.py": "a9bb988a5cfc4277f3e5b362b11517f0fa5a338b941af26f61e90316d2e014af",
+    "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236"
+  },
+  "pooled": {
+    "clips": 16,
+    "sources": 2,
+    "draws": 10000,
+    "seed": 42,
+    "systems": {
+      "input": {
+        "pq": 7.867109149694443,
+        "ssim": 0.9471309660978692,
+        "kl1000": 0.49071253364818546,
+        "fad_clap": 0.03211443510102439
+      },
+      "A0": {
+        "pq": 8.007619172334671,
+        "ssim": 0.640031764664484,
+        "kl1000": 0.9772066805453505,
+        "fad_clap": 0.2781422447156978
+      },
+      "base_ctf": {
+        "pq": 7.970744967460632,
+        "ssim": 0.9079887416304959,
+        "kl1000": 0.7326007980736904,
+        "fad_clap": 0.06184533491385502
+      },
+      "candidate": {
+        "pq": 8.020750105381012,
+        "ssim": 0.8894517730641597,
+        "kl1000": 0.8620483486083685,
+        "fad_clap": 0.08677568555146938
+      }
+    },
+    "paired_contrasts": {
+      "candidate_minus_A0": {
+        "pq": {
+          "estimate": 0.013130933046340942,
+          "ci95": [
+            -0.20031869411468506,
+            0.22658056020736694
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": 0.2494200083996757,
+          "ci95": [
+            0.21686029991457456,
+            0.28197971688477674
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.115158331936982,
+          "ci95": [
+            -0.14169852693157736,
+            -0.08861813694238663
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": -0.19136655916422846,
+          "ci95": [
+            -0.20355451322865734,
+            -0.17686288122462937
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      },
+      "candidate_minus_base_ctf": {
+        "pq": {
+          "estimate": 0.05000513792037964,
+          "ci95": [
+            -0.006899416446685791,
+            0.10690969228744507
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": -0.018536968566336243,
+          "ci95": [
+            -0.020610226773162155,
+            -0.01646371035951044
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": 0.12944755053467816,
+          "ci95": [
+            0.0630352005828172,
+            0.19585990048653912
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": 0.024930350637614354,
+          "ci95": [
+            0.01921779899872507,
+            0.03145068732732548
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      },
+      "candidate_minus_input": {
+        "pq": {
+          "estimate": 0.1536409556865692,
+          "ci95": [
+            -0.03269237279891968,
+            0.3399742841720581
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": -0.0576791930337095,
+          "ci95": [
+            -0.08193274054313582,
+            -0.033425645524283176
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": 0.3713358149601831,
+          "ci95": [
+            0.15243896495853448,
+            0.5902326649618317
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": 0.05466125045044499,
+          "ci95": [
+            0.029432040947699238,
+            0.08114712408971583
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      }
+    }
+  },
+  "songs": {
+    "LizNelson_Rainfall": {
+      "clips": 8,
+      "systems": {
+        "input": {
+          "pq": 8.266267657279968,
+          "ssim": 0.9415368163327861,
+          "kl1000": 0.4268249172145744,
+          "fad_clap": 0.028295307006950647
+        },
+        "A0": {
+          "pq": 8.006994724273682,
+          "ssim": 0.626131453923726,
+          "kl1000": 0.7209624091046862,
+          "fad_clap": 0.23862094701021316
+        },
+        "base_ctf": {
+          "pq": 8.240474700927734,
+          "ssim": 0.9287213975816652,
+          "kl1000": 0.38340398168656975,
+          "fad_clap": 0.038971769256653035
+        },
+        "candidate": {
+          "pq": 8.233575284481049,
+          "ssim": 0.908111170808503,
+          "kl1000": 0.5792638821731089,
+          "fad_clap": 0.05923780575654693
+        }
+      },
+      "candidate_minus_A0": {
+        "pq": 0.22658056020736694,
+        "ssim": 0.28197971688477697,
+        "kl1000": -0.14169852693157736,
+        "fad_clap": -0.17938314125366622
+      }
+    },
+    "Phoenix_ScotchMorris": {
+      "clips": 8,
+      "systems": {
+        "input": {
+          "pq": 7.467950642108917,
+          "ssim": 0.9527251158629522,
+          "kl1000": 0.5546001500817965,
+          "fad_clap": 0.03989485073188875
+        },
+        "A0": {
+          "pq": 8.00824362039566,
+          "ssim": 0.6539320754052418,
+          "kl1000": 1.2334509519860148,
+          "fad_clap": 0.33139763763639385
+        },
+        "base_ctf": {
+          "pq": 7.70101523399353,
+          "ssim": 0.8872560856793268,
+          "kl1000": 1.081797614460811,
+          "fad_clap": 0.09174912869058392
+        },
+        "candidate": {
+          "pq": 7.807924926280975,
+          "ssim": 0.8707923753198163,
+          "kl1000": 1.1448328150436282,
+          "fad_clap": 0.12491388813235285
+        }
+      },
+      "candidate_minus_A0": {
+        "pq": -0.20031869411468506,
+        "ssim": 0.21686029991457456,
+        "kl1000": -0.08861813694238663,
+        "fad_clap": -0.206483749504041
+      }
+    }
+  },
+  "seconds": 4.463831468999956
+}

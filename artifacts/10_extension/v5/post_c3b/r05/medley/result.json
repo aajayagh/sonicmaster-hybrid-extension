@@ -1,0 +1,222 @@
+{
+  "cohort": "medley",
+  "candidate": {
+    "scope": "research candidate for independent validation only",
+    "arm": "c4_v3_learned_gamma1",
+    "seed": 20261201,
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "epoch": 20,
+    "inference_config": {
+      "hop": 512,
+      "gate_bias_init": -3.5,
+      "u_deadzone_lo": 0.2557595819234848,
+      "u_deadzone_hi": 0.5646280527114867,
+      "gamma_init_hi": 1.2657,
+      "use_iter_gamma": false,
+      "fixed_gamma_one": false,
+      "chunk_sec": 8.0,
+      "ctf_local_comp": false
+    },
+    "gamma_override": 1.0,
+    "kappa": 0,
+    "F": "111",
+    "export": "PCM_24",
+    "gate": false,
+    "delta_pq": -0.04576333761215157,
+    "pq_ok": true,
+    "violations": [
+      "bright",
+      "clip"
+    ],
+    "arm_score": {
+      "pq": 7.601089114802225,
+      "ssim": 0.789078685199272,
+      "kl1000": 0.7547887422333588,
+      "fad_clap": 0.07886791194221936
+    },
+    "A1_selection": null,
+    "env_result": {
+      "kappa": 0,
+      "arm": "c4_v3_learned_gamma1",
+      "passes": false,
+      "pq_margin_met": true,
+      "matched_better": false
+    },
+    "claim_better": false,
+    "C4_authorized": false,
+    "selection_code_base": "e7cb596f3cc5dc812f8ace53fe2c7f2bd855a135",
+    "inputs": {
+      "c3b_A1_selection.json": "4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a",
+      "env_result.json": "eb04a3a1d04944ae86cd7afe2950944631b2fa9365cae990812493bdbb4b8eb1",
+      "protocol_A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "protocol_envA0.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "confirm_protocol.json": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1"
+    }
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "build": {
+    "base": "8b7a18eafacdd610b5b945be37955371529d85db",
+    "stage": "medley",
+    "phase": null,
+    "pinned_inputs": {
+      "ordered_ids": "c096490f0b1e31a8010e06fca1c3b3989b6c0e6eec2b96c449d7d7f2fbd3341d"
+    },
+    "files": {
+      "scripts/v36/inference.py": "899d3bb73e50ad479711d96f08141f73623f4bb707629b2c5a27140c78d58bb5",
+      "scripts/v36/dev_infer.py": "cf008fa08456018af63a34e731ab5827e3d60bfe17032216e71403fbe8fe25e7",
+      "scripts/v37/confirm.py": "ed9c3d9f55787940e4069c2f27a08521550dc96af056c6ffbba8f61cb3e68bbf",
+      "scripts/v37/roster.py": "55d6b404aa648233e4c2391fb0ca496f5ddc292bfc6d3fcfa9f35239a851e9e1",
+      "artifacts/v36/medley/sample_manifest.json": "b3022df7dc86befcd07ae8fb131daeb8ae9cfa2edf37453b4ac493ad3f61e0a4",
+      "artifacts/v36/medley/infer_s0.json": "0fd16f13dbae80b7a8e6844b3d36e394a518b6791a3caeed35993aaad33708a8",
+      "artifacts/v36/medley/infer_s1.json": "2705941d684d621fd424bf7fda16fd18aa66066607a1032d4f169a3ebfb14dbf",
+      "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530",
+      "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+      "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+      "scripts/extension/v4_losses.py": "8abd46ff95f51360faefe5e7a3479faa0a1a1fb53cce3171e93802e0c1762007",
+      "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+      "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+      "scripts/neural_codec_bypass/fallback_attributes.py": "96339bf227f302b5f11787f813a194ea6d505592f7c314abda4ceb5d5c8cdf1b",
+      "SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+      "scripts/v36/scorer_assets.py": "60bb00f1cf6786f24cd47af2ac6272233f97196c32f26585caf4b5da7de159a8",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/extension/v5_c3_jobs.py": "43ec1b63e403703af44dd39eace313ab9c55259e431f306c055e131a21571b1c",
+      "scripts/extension/v5_b6_jobs.py": "f7c21171368c8d22e8e724e8fe8695ea136586cbb4cd7fb543b7e7f9a19330d4",
+      "scripts/extension/v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+      "scripts/extension/v5_c3_release.py": "5838f8aa884701b89f3d87203fe71f0558d1bd85676be0ee4432b285e3489a2c",
+      "scripts/extension/a1_followup_score.py": "810ab1e6e08a4d9a455310c0c5d2619e2e4fb032a8ded0c78d0a5bf7cd5ca484",
+      "scripts/extension/v4_rescore_dev.py": "5c89feb9372fba289ad85de10145db86b691360d8f209570059d9371081fbe65",
+      "scripts/extension/v4_rescore_perceptual.py": "edfda243e9ee673826bee2c9a4208f04e676958de4487451e90912bd734c5da6",
+      "scripts/extension/v4_clap.py": "9bb5cb3ab6e57b497e7294c2be092f12bc08f7d2d582d32d51f69cc131977480",
+      "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+      "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+      "scripts/extension/v5_c3c_probe.py": "07487e2ca98db302aa55e2dcdb1dde3d4b891aba7b5aacf3d1b50a7a1c7c15b7",
+      "scripts/extension/v5_c3c_harm.py": "35a07fab826e3390e0ac85af019b5790cdeae27506296c3001ff764e12cf9c70",
+      "scripts/v37/summary.py": "cff846320512ffa06ecee6222d0781d6d60f731c52b9d45b238ce58bbc9e3fcd",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "scripts/v37/worker.py": "87675b0d13cda64893c032e56ae499a524f414c145da95a844eb37f2e6350f03",
+      "scripts/v37/export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b"
+    },
+    "protocol": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1",
+    "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40"
+  },
+  "ordered_ids": "c096490f0b1e31a8010e06fca1c3b3989b6c0e6eec2b96c449d7d7f2fbd3341d",
+  "sources": 2,
+  "clips": 16,
+  "diagnostics": [
+    {
+      "id": "LizNelson_Rainfall_boom",
+      "u_eff_mean": 0.07299282453540298,
+      "sha256": "dd84d9ce36baada04637949346838c2b98d694a6d3bfe83d195b06d14550ce15"
+    },
+    {
+      "id": "LizNelson_Rainfall_bright",
+      "u_eff_mean": 0.03957170675534548,
+      "sha256": "2df4a3c4992341ebb432694a77e449bba583da6c6c8cd217ae28bb05a378ec20"
+    },
+    {
+      "id": "LizNelson_Rainfall_bright_mix",
+      "u_eff_mean": 0.4653930763403575,
+      "sha256": "ab518faf412c0623eb7407b16748730ea8377b4411a18958650d66ae1b781063"
+    },
+    {
+      "id": "LizNelson_Rainfall_clip",
+      "u_eff_mean": 0.000836194109221348,
+      "sha256": "7edc0ce4864a24acc5560aa96142c184f48d28df09d1de3ce981dc5e0901f810"
+    },
+    {
+      "id": "LizNelson_Rainfall_dark",
+      "u_eff_mean": 0.06892844155016872,
+      "sha256": "6a34653c3d91b853e5a56a4a49d97e55a3104c4df598db6ca9af5eebe658e6b9"
+    },
+    {
+      "id": "LizNelson_Rainfall_mix",
+      "u_eff_mean": 0.2994847525325086,
+      "sha256": "5e87e63ea041d995cf3e59953276f44b9f5e19f6404cfb55c09dc5d7446125a5"
+    },
+    {
+      "id": "LizNelson_Rainfall_stereo",
+      "u_eff_mean": 0.0,
+      "sha256": "42011af25b9c478f276024ca5722731610b49a507c71f222056dced8343dffbd"
+    },
+    {
+      "id": "LizNelson_Rainfall_volume",
+      "u_eff_mean": 0.009578145729998747,
+      "sha256": "e4eab08143916ef1422d7a5dcad14bfe06817ead7d1f2758e747d63512e09a84"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_boom",
+      "u_eff_mean": 0.02179047382540173,
+      "sha256": "c5468d4822264d105c1cd2854fb559500c6e9c7b8bf7be9a130d7adfa586bc6a"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_bright",
+      "u_eff_mean": 0.011754310198335184,
+      "sha256": "a6977cc98c7623494f690cf3f882bb1a121fa56767e252ab03d9bfce919e73f1"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_bright_mix",
+      "u_eff_mean": 0.6148012512260013,
+      "sha256": "76799d768f3b4005ecf00a822fa96d859b43790858a45092545d0de6b9e613c9"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_clip",
+      "u_eff_mean": 0.006939438372177796,
+      "sha256": "561d57d7966db4b239bf54eb3dba80a5ce0bd4cc826445402c0017fcc87d64aa"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_dark",
+      "u_eff_mean": 0.0015043981515595482,
+      "sha256": "ce4141e44cc106e5ee74a15b3629fd932151aa4ae353b5c045ba4b54499c9f6a"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_mix",
+      "u_eff_mean": 0.36569062372048694,
+      "sha256": "e975b0b3de28c8e77cfab362b7554fe4bacc6ccf065b158da04e01e320c51b4f"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_stereo",
+      "u_eff_mean": 0.0,
+      "sha256": "e45529b0791e8c11668eb39e04062a7840a4021393e7b99c61fdd02ff077ca4e"
+    },
+    {
+      "id": "Phoenix_ScotchMorris_volume",
+      "u_eff_mean": 0.0,
+      "sha256": "c8077c1cc7b1dfb238402d425f01a168cff0f6d77fd9c8bb27c5189871b7c038"
+    }
+  ],
+  "systems": {
+    "input": {
+      "pq": 7.867109149694443,
+      "ssim": 0.9471309660978691,
+      "kl1000": 0.49071253364818546,
+      "fad_clap": 0.032114435101024505
+    },
+    "A0": {
+      "pq": 8.007619172334671,
+      "ssim": 0.640031764664484,
+      "kl1000": 0.9772066805453505,
+      "fad_clap": 0.27814224471569765
+    },
+    "base_ctf": {
+      "pq": 7.970744967460632,
+      "ssim": 0.907988741630496,
+      "kl1000": 0.7326007980736904,
+      "fad_clap": 0.061845334913855125
+    },
+    "candidate": {
+      "pq": 8.020750105381012,
+      "ssim": 0.8894517730641597,
+      "kl1000": 0.8620483486083685,
+      "fad_clap": 0.08677568555146956
+    }
+  },
+  "seconds": 134.542914572
+}

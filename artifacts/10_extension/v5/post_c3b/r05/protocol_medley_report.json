@@ -1,0 +1,109 @@
+{
+  "role": "T6.3 and T10.2 descriptive supplement after seeing aggregate Medley scores, before importing any per-song measurements. No selection, model, waveform access or rescoring.",
+  "job": "sc203-v37-medley-r1",
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "result": "40adc2e4233cd31e7ea96bcd6ab6a6b2c07490b4204777c269ca030c5690df25",
+  "manifest": "b3022df7dc86befcd07ae8fb131daeb8ae9cfa2edf37453b4ac493ad3f61e0a4",
+  "ordered_ids": "c096490f0b1e31a8010e06fca1c3b3989b6c0e6eec2b96c449d7d7f2fbd3341d",
+  "sample": [
+    [
+      "LizNelson_Rainfall_boom",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_bright",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_bright_mix",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_clip",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_dark",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_mix",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_stereo",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "LizNelson_Rainfall_volume",
+      "LizNelson_Rainfall"
+    ],
+    [
+      "Phoenix_ScotchMorris_boom",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_bright",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_bright_mix",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_clip",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_dark",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_mix",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_stereo",
+      "Phoenix_ScotchMorris"
+    ],
+    [
+      "Phoenix_ScotchMorris_volume",
+      "Phoenix_ScotchMorris"
+    ]
+  ],
+  "arms": [
+    "input",
+    "A0",
+    "base_ctf",
+    "candidate"
+  ],
+  "metrics": [
+    "pq",
+    "ssim",
+    "kl1000",
+    "fad_clap"
+  ],
+  "contrasts": [
+    [
+      "candidate",
+      "A0"
+    ],
+    [
+      "candidate",
+      "base_ctf"
+    ],
+    [
+      "candidate",
+      "input"
+    ]
+  ],
+  "procedure": "Show both source means and retain all eight variants from each song. Joint source resampling across all arms for the pooled contrasts only. Recompute pooled FAD in each draw. Source-specific FAD is never averaged to get the total.",
+  "stats": {
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "unit": "source_id",
+    "interval": "paired BCa with W2 fallback for FAD"
+  },
+  "limitations": "Two songs yield only three distinct resampling weight patterns. Intervals are descriptive and cannot support a population or threshold claim. Not part of the independent test."
+}

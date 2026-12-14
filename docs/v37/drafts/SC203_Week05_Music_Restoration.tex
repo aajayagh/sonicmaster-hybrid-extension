@@ -312,6 +312,26 @@ $\kappa=1$ & $+0.00705\ [0.00123,0.01407]$ & $-0.01096\ [-0.01691,-0.00550]$ \\
 \end{center}
 Both strengths improved PQ slightly on reverberant clips and reduced it elsewhere. A recording can contribute to both groups. We did not test the interaction between group and method. The model receives no reverberation labels.
 
+\subsection*{MedleyDB Sample}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json}{PQ difference between M0 and A0} changed sign between the two songs. Each song contributes eight versions of the same excerpt.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Song & A0 & Base-CTF & M0 & M0 minus A0 \\
+\midrule
+Rainfall & 8.00699 & 8.24047 & 8.23358 & $+0.22658$ \\
+Scotch Morris & 8.00824 & 7.70102 & 7.80792 & $-0.20032$ \\
+\midrule
+Pooled & 8.00762 & 7.97074 & 8.02075 & $+0.01313$ \\
+\bottomrule
+\end{tabular}
+
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/medley/result.json}{Audiobox PQ across 16 clips from two songs.}
+\end{center}
+M0 had higher SSIM and lower FAD than A0 on both songs. Base-CTF scored better than M0 on both reference metrics. After reviewing the pooled scores, we \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json}{specified a source-level summary} before retrieving the individual clip scores. With two sources there are only three distinct bootstrap weight patterns. The paired 95\% interval for the PQ difference, $[-0.20032,0.22658]$, is descriptive. The other three mixes were unavailable. We excluded this sample from model selection and independent confirmation.
+
 \subsection*{Common prompt and replication}
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json}{common-prompt comparison} uses \emph{Restore and master this music track}. We compare M0 with A0 under that prompt and with M0 under the original prompt. A warning requires a PQ change of at most $-0.05$ with a negative upper confidence bound, an SSIM change of at most $-0.02$, or an increase in failed guards. Both comparisons are pending.
 

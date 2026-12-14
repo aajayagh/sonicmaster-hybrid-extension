@@ -455,3 +455,35 @@ Khi bỏ riêng từng nguồn, mức tăng loss trên toàn Val nằm trong kho
 [Worker GPU](../../scripts/v37/codec.py) mất 4.930,91 giây cho toàn lượt, gồm chuẩn bị, suy luận và đo. Không có đồng hồ riêng cho VAE. [Tổng hợp CPU](../../scripts/v37/codec_report.py) mất 0,79 giây cho phần tính từ bảng cũ. Không đo PQ, FAD hoặc 15 guard của T nên không đưa ra kết luận về biên PQ −0,05 hoặc hard gate của V5 từ phép thử này. Không mở nhánh thay S trong decoder. [Quyền đọc tạm](ACCESS.jsonl) cho codec đã thu hồi và kiểm lại HTTP 403.
 
 **T5 đã hoàn tất.** [Quyết định từng nhánh](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) và [bảng đối chứng](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) ghi các phép đo và lý do không mở nhánh tiếp theo. Các phép xác nhận, prompt chung và kiểm tra ngoài phân bố vẫn dùng ứng viên đã chọn trước đó.
+
+## T6.3 và T10.2 · Hai bài MedleyDB có hiệu PQ trái dấu
+
+**So với A0, M0-PCM24 tăng PQ 0,22658 trên Rainfall và giảm 0,20032 trên Scotch Morris.** Hiệu gộp +0,01313 che khuất sự khác biệt này. Bộ Sample có hai nguồn độc lập, mỗi nguồn tám biến thể. Chỉ mô tả trên phần có sẵn. Ba bản phối đầy đủ còn [thiếu](BLOCKED_FOR_BAO.md), nên chưa có kết quả cho bộ năm bài.
+
+| Bài | Số clip | PQ đầu vào | PQ A0 | PQ Base-CTF | PQ M0 | M0 − A0 |
+|---|---:|---:|---:|---:|---:|---:|
+| Liz Nelson · Rainfall | 8 | 8,26627 | 8,00699 | 8,24047 | 8,23358 | +0,22658 |
+| Phoenix · Scotch Morris | 8 | 7,46795 | 8,00824 | 7,70102 | 7,80792 | −0,20032 |
+
+[Danh sách 16 clip](../../artifacts/v36/medley/sample_manifest.json) gồm bright, dark, boom, volume, stereo, clip, mix và bright kết hợp mix. Mỗi bài được đo trên cùng đoạn nhạc ở cả tám trường hợp. [Kết quả theo bài](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) dùng A0 đã lưu của V36 và đúng checkpoint clean của V37. Trên Rainfall, cả A0 và M0 có PQ thấp hơn đầu vào. Trên Scotch Morris, cả hai có PQ cao hơn đầu vào.
+
+### Điểm gộp trên 2 nguồn, 16 clip
+
+| Hệ | PQ | SSIM | KL×1000 | FAD-CLAP |
+|---|---:|---:|---:|---:|
+| Đầu vào | 7,86711 | 0,94713 | 0,49071 | 0,03211 |
+| A0 | 8,00762 | 0,64003 | 0,97721 | 0,27814 |
+| Base-CTF | 7,97074 | 0,90799 | 0,73260 | 0,06185 |
+| M0-PCM24 | 8,02075 | 0,88945 | 0,86205 | 0,08678 |
+
+[Biên nhận chính](../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) ghi 134,54 giây trong bước suy luận và chấm. M0 có PQ cao nhất trong bảng. SSIM, KL và FAD của M0 tốt hơn A0 nhưng kém Base-CTF và đầu vào. Điểm theo tham chiếu và PQ trả lời những câu hỏi khác nhau. Chưa có ý kiến người nghe.
+
+| M0 trừ mốc | ΔPQ [CI95] | ΔSSIM [CI95] | ΔKL×1000 [CI95] | ΔFAD [CI95] |
+|---|---|---|---|---|
+| A0 | +0,01313 [−0,20032, +0,22658] | +0,24942 [+0,21686, +0,28198] | −0,11516 [−0,14170, −0,08862] | −0,19137 [−0,20355, −0,17686] |
+| Base-CTF | +0,05001 [−0,00690, +0,10691] | −0,01854 [−0,02061, −0,01646] | +0,12945 [+0,06304, +0,19586] | +0,02493 [+0,01922, +0,03145] |
+| Đầu vào | +0,15364 [−0,03269, +0,33997] | −0,05768 [−0,08193, −0,03343] | +0,37134 [+0,15244, +0,59023] | +0,05466 [+0,02943, +0,08115] |
+
+[Phụ lục báo cáo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json) được ghi sau khi biết tổng điểm, trước khi đọc các tệp điểm từng clip. [Tổng hợp bằng CPU](../../scripts/v37/oodreport.py) mất 4,46 giây, không suy luận lại. Bootstrap ghép theo bài 10.000 lượt với seed 42, giữ đủ tám biến thể của từng bài. FAD tính từ embedding gộp trong từng lượt rồi lấy hiệu. Với hai bài chỉ có ba cách phân bổ trọng số. Những khoảng trên chỉ mô tả độ nhạy của mẫu. Không dùng chúng để suy luận cho nhạc nói chung, xét biên −0,05 PQ hay thay thế hard gate của T6.2.
+
+Đã thu hồi ba quyền xem riêng cho MedleyDB và xác minh cả ba trả HTTP 403. [Biên nhận quyền](ACCESS.jsonl). Không thay đổi ứng viên hoặc quyết định đóng C4.

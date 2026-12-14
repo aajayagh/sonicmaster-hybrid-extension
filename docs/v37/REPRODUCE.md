@@ -75,6 +75,10 @@ Các tên r1, r2, r3 là phiên bản của từng gói Kaggle trong cùng giao 
 
 Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian thực thi ở biên nhận kết quả và mốc gửi ở LEASE. Không suy ra thời gian chờ bằng cách cộng các lượt chạy.
 
+### Soát kết quả MedleyDB Sample
+
+[Báo cáo chính](../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) có bốn hệ trong trường `systems`. [Bảng bổ sung](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) giữ hai bài trong `songs` và hiệu M0 trừ A0 trong `pooled.paired_contrasts.candidate_minus_A0`. Tra theo thứ tự ID đã khóa trong [phụ lục](../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json). Cả hai bảng dùng lại đúng 16 đầu ra từ cùng một lượt. FAD toàn mẫu tính trên toàn bộ embedding. Số nguồn độc lập chỉ là hai.
+
 ### Đối chiếu codec mà không chạy lại mô hình
 
 Đọc [8 ID thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) trước [560 dòng đo](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv). Trong [kết quả GPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/result.json), trường `reduction` là mức giảm tương đối của MR-STFT. Số âm nghĩa là T xấu hơn S. [Bản tổng hợp CPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) giữ CI cũ trong `original_percentile` và CI BCa trong `relative_improvement.ci95`. Bảng codec.csv giữ nguyên kết thúc dòng CRLF của Kaggle. Đổi sang LF sẽ làm sai SHA. Có thể đối chiếu trực tiếp SHA của bảng và mã ở trường `inputs`. Xem [quy ước đo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_codec_report.json) để phân biệt phép đo trước export và loss sau xuất PCM16.
