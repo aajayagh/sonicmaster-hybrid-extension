@@ -135,7 +135,7 @@ Khi chạy trực tiếp checkpoint `v5_blind_route_v3/best.pt` trên **cùng 1 
 
 ---
 
-## 5. Kết Luận, Giới Hạn Trung Thực & Kế Hoạch Tiếp Theo
+## 5. Kết quả trước C3b trên Pilot và Dev
 
 Trên 22 clip Dev mang nhãn volume, W1 đưa chênh lệch chuẩn hóa của Base-CTF từ +0,1544 xuống +0,0042 sau cân RMS (ngưỡng +0,05). [Đối chứng W1](../../../artifacts/10_extension/v5/plan_followup/w1_dev.json)
 
@@ -143,7 +143,7 @@ Trên Dev 280, Base-CTF đạt Reverb PQ 6,7586 và v3 đạt 7,4051. Cả hai c
 
 Trên Dev, Iter1 đạt SSIM 0,8174, KL×1000 0,9520, FAD 0,1056 và PQ 7,5372. Trong B2, γ=1 tăng Reverb PQ thêm 0,0612 và giữ 15/15 guard. Hai oracle modulation E1/E2 và cách tách ba cổng E3 đều có All PQ thấp hơn E0. E4 kết hợp oracle với γ=1. Ở E5, chỉ 0,55% ô có độ lớn hỗn hợp pha dưới 0,2. [Bảng B2 và E1–E5](../../../artifacts/10_extension/v5/oracle_b2_dev280/results_table.md)
 
-Trên Locked Confirm (280 nguồn, 1.960 clip), v3 đã khóa đạt SSIM 0,8133, KL×1000 0,8075, FAD-CLAP 0,0502 và Audiobox PQ 7,6434. Có 14/15 guard đạt. Guard clip vượt ngưỡng. Trong W4 trên Dev, khi cả A0 và V5 dùng một prompt chung, ΔPQ của v3 so với A0 là −0,09457, CI 95% [−0,14375, −0,05029], với hai guard dark và vocal vượt ngưỡng. [Confirm](../../../artifacts/10_extension/v5/confirm_1960/summary.json) · [W4](../../../docs/v36/HANDOFF_FOR_THAO_ANH.md)
+Theo báo cáo cũ trên Locked Confirm (280 nguồn, 1.960 clip), v3 đã khóa đạt SSIM 0,8133, KL×1000 0,8075, FAD-CLAP 0,0502 và Audiobox PQ 7,6434. Có 14/15 guard đạt. Guard clip vượt ngưỡng. Trong W4 trên Dev, khi cả A0 và V5 dùng một prompt chung, ΔPQ của v3 so với A0 là −0,09457, CI 95% [−0,14375, −0,05029], với hai guard dark và vocal vượt ngưỡng. [Confirm](../../../artifacts/10_extension/v5/confirm_1960/summary.json) · [W4](../../../docs/v36/HANDOFF_FOR_THAO_ANH.md)
 
 Trên 117 clip Confirm mang nhãn volume, W1 đưa chênh lệch chuẩn hóa của Base-CTF từ +0,07425 xuống −0,00113. Trong W2, Δ FAD v3 − A0 tính trực tiếp là −0,03525. Ước lượng jackknife đã hiệu chỉnh độ chệch là −0,02637 với CI 95% [−0,03116, −0,02158]. [Đối chứng RMS và bất định của FAD](../../../docs/v5_plan/REPORT.md)
 
@@ -161,9 +161,9 @@ Trên Tesla T4, nhóm chạy một clip làm nóng rồi đo riêng mỗi hệ t
 
 Các đối chứng B3, B4 và B5 dùng Pilot/Dev. Kết quả train sạch và các điều kiện mở test được cập nhật dưới đây. [Báo cáo W1, W2, W5 và chi phí](../../../docs/v5_plan/REPORT.md)
 
-## C3b và các đối chứng bổ sung
+## 6. C3b và các đối chứng bổ sung
 
-Chưa có cấu hình được chọn cho C4. Val đã được dùng để phát triển phương pháp. [Điểm C3b](../../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) trên 80 nguồn và 560 clip dùng A0 PCM16 đã phát hành.
+Vòng V37 dùng Val để phát triển phương pháp. Nhóm giữ [M0-PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) làm ứng viên nghiên cứu và [đóng C4](../NO_C4_REPORT.md) vì hai guard trượt. Các kết quả Locked Confirm phía trên thuộc v3 trước C3b. V37 không mở lại tập đó. [Điểm C3b](../../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) trên 80 nguồn và 560 clip dùng A0 PCM16 đã phát hành.
 
 | Cấu hình | PQ | SSIM | KL×1000 | FAD | Kiểm tra trượt |
 |---|---:|---:|---:|---:|---|
@@ -216,7 +216,7 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 
 Đối chứng M2 chuyển 156 trong 560 clip về A0 theo ngưỡng utility trung bình 0,5. Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json), M2 giữ 96,37% tổng lợi ích ở nhóm M0 thắng và loại 54,41% tổng thiệt hại ở nhóm M0 thua. MR-STFT trung bình vẫn tăng 0,00956 [0,00474, 0,01329] so M0. Cải thiện ở các ca xấu chưa đủ bù chi phí trên toàn tập. [Biên nhận từng quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json)
 
-[Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Kết quả trên Val ở dưới. Chưa có kết quả blind ghép cặp, đa seed hoặc xác nhận độc lập.
+[Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Các phép kiểm tiếp theo giữ nguyên ứng viên đã chọn trên Val.
 
 ### Kết quả A1 và quyết định xác nhận
 
@@ -236,9 +236,26 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 
 Theo [quy tắc dự phòng](../CONFIG_CANDIDATE.md), dùng γ=1 ở suy luận, F111, κ=0 và seed 20261201. Phân tích bỏ từng nguồn chỉ đánh giá độ nhạy. [Báo cáo không mở C4](../NO_C4_REPORT.md) giữ đầy đủ mọi nguồn ở điểm chính.
 
+### Ảnh hưởng của reverb đến PQ
+
+Trên [214 clip có reverb từ 79 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv), M0 có ΔPQ so với A0 là −0,11263 [−0,15374, −0,07997]. Trên 346 clip còn lại từ 80 nguồn, ΔPQ là −0,00441 [−0,05296, +0,03390]. Một nguồn có thể xuất hiện ở cả hai nhóm.
+
+| ΔPQ so M0 [CI95] | Có reverb | Không có reverb |
+|---|---|---|
+| EnvA0 κ=0,5 | +0,00501 [+0,00203, +0,00892] | −0,00358 [−0,00627, −0,00097] |
+| EnvA0 κ=1 | +0,00705 [+0,00123, +0,01407] | −0,01096 [−0,01691, −0,00550] |
+
+[So sánh ghép theo nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) cho thấy hai thay đổi trái dấu ở từng mức κ. Khoảng tin cậy của mỗi nhóm mô tả hiệu trong nhóm. Chưa kiểm định tương tác giữa nhóm và phương pháp. Nhãn reverb chỉ được dùng khi đánh giá.
+
 ### Mức dùng A0 và tổn thất phổ
 
 Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1tail0/m1_tail.json), cả bốn mức tăng đồng loạt vai trò A0 đều làm tăng MR-STFT so với M0. Với r=0,25, mức tăng là 8,21% [7,17%, 9,18%]. Phần lợi ích của M0 giữ lại trên nhóm thắng là 76,34% [75,33%, 77,28%]. Ở r=1, tín hiệu đầu ra khớp với A0 sau căn chỉnh đến sai số cực đại 7,75 × 10⁻⁷. Cần giữ A0 phát hành làm mốc riêng do khác căn chỉnh theo thời gian.
+
+### Kiểm tra prompt chung và độ ổn định
+
+[Phép kiểm prompt chung](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) dùng câu “Restore and master this music track”. Nhóm so M0 với A0 khi cả hai dùng cùng prompt, rồi so M0 dùng prompt chung với M0 dùng prompt gốc. Cảnh báo khi ΔPQ ≤ −0,05 và cận trên CI95 dưới 0, khi ΔSSIM ≤ −0,02 hoặc khi số guard trượt tăng. [Mốc A0](../../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) đã đủ 560 clip. Chưa có hai kết quả ghép cặp.
+
+Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19. Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
 
 ### Chuẩn bị đánh giá nghe
 

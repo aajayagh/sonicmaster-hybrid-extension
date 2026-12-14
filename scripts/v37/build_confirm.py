@@ -62,6 +62,13 @@ def main(stage,version,phase=None):
     files+=['scripts/extension/'+s+'.py' for s in ('v5_c3_jobs','v5_b6_jobs','v5_c3_validation','v5_c3_release','a1_followup_score',
             'v4_rescore_dev','v4_rescore_perceptual','v4_clap','v4_runtime','eval_dev','v5_c3c_probe','v5_c3c_harm')]
     files+=['scripts/v37/'+s+'.py' for s in ('summary','paired','worker','export')]
+    if stage=='c5':
+        files.append('scripts/v37/c5_report.py')
+        cfg=R/'protocol_C5_report.json'
+        extras[cfg.name]=cfg.read_bytes()
+        pins['c5_report']=pin(cfg)
+        assert all(pin(R/k)==v for k,v in json.loads(extras[cfg.name])['inputs'].items())
+
     if stage=='long':
         files.append('scripts/v37/confirm.py')
         extras['protocol_long.json']=(R/'protocol_long.json').read_bytes()
@@ -78,5 +85,8 @@ def main(stage,version,phase=None):
         if phase!='render':
             assert json.loads(extras['build.json'])['files']==json.loads((R/'independent'/RESULTS[0]).read_bytes())['build']['files']
         return pack(slug,'scripts.v37.independent',files,extras,kernels,datasets,gpu=phase=='render',args=[phase])
+    if stage=='c5':
+        return pack(slug,'scripts.v37.c5_report',files,extras,kernels,datasets,gpu=True)
+
     return pack(slug,'scripts.v37.'+('long' if stage=='long' else 'confirm'),files,extras,kernels,datasets,gpu=True,internet=stage=='long',args=[stage])
 if __name__=='__main__':main(*sys.argv[1:])

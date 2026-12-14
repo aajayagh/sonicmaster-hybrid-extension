@@ -1,0 +1,62 @@
+{
+  "run_id": "r05",
+  "purpose": "T10.1 descriptive C5 reporting only. Single inference pass after T6. No change to the cohort, systems, model, or C4 eligibility.",
+  "inputs": {
+    "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+    "external/c5.json": "2b20baceed384608972a18d21d08c3dc868515c089f415847a044dd386b98b41",
+    "teacher/receipt.json": "b157ffb48a4bd402907a883a269338723e4e3cbf5a0a9e248b164378013afd2e",
+    "protocol_external.json": "dae883744ca8c66d2d957444e2397d68d146c1ebfbede0c6c6504dc181159d1f",
+    "confirm_protocol.json": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1"
+  },
+  "groups": {
+    "all": 50,
+    "bright": 16,
+    "clip": 17,
+    "real": 17
+  },
+  "cohorts": "50 separate MAESTRO performances, one case per source. Use labels only for summaries after inference. No pooling with independent confirmation or Val.",
+  "systems": [
+    "input",
+    "A0",
+    "base_ctf",
+    "candidate"
+  ],
+  "contrasts": [
+    [
+      "candidate",
+      "A0"
+    ],
+    [
+      "candidate",
+      "base_ctf"
+    ],
+    [
+      "base_ctf",
+      "A0"
+    ]
+  ],
+  "metrics": [
+    "pq",
+    "ssim",
+    "kl1000",
+    "fad_clap"
+  ],
+  "bootstrap": {
+    "unit": "source_id",
+    "paired": true,
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "ci": "BCa, paired delete-group jackknife fallback for FAD",
+    "fad": "Pooled once per group. Pair the two FADs within every draw, no absolute percentile intervals.",
+    "sensitivity": "Ratio of sums per draw. Median of eY-eS divided by median of eX. Leave out each source, report flips and maximum absolute shift. Undefined values counted separately."
+  },
+  "diagnostics": [
+    "u_eff_mean",
+    "gate_zero",
+    "gate_one",
+    "phasor_below_02"
+  ],
+  "summary": "Distribution across recordings of the mean effective utility, fractions at zero and one and fraction of phase mixtures with magnitude below 0.2. Each includes overlapping decoder chunks and padding. Equal weight per recording. Mean with source BCa interval and descriptive 10th, 50th and 90th percentiles.",
+  "limits": "Subgroups are small. No guard-based selection, seed comparisons, parameter tuning or formal interaction claims. Preserve non-estimable intervals."
+}

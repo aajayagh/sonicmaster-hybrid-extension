@@ -248,6 +248,18 @@ M0 giảm guard clip từ +0,33071 ở PCM16 xuống +0,08409 ở PCM24 nhưng v
 | r=0,75 | −0,01719 | +0,00068 | −0,02160 | +0,00349 | −0,00343 | −0,00515 | +0,00012 | −0,04142 |
 | r=1 | +0,00000 | +0,00000 | −0,00007 | −0,00000 | −0,00001 | −0,00000 | +0,00000 | −0,00001 |
 
+### T3 · PQ theo nhóm có và không có reverb
+
+**So với M0, hai mức EnvA0 đều tăng PQ nhẹ trên clip có reverb và giảm PQ trên các clip còn lại.** Với κ=0,5, hai thay đổi gần như bù nhau trên toàn Val. So với A0, M0 mất nhiều PQ hơn ở nhóm reverb, dù SSIM tăng ở cả hai nhóm.
+
+| Hiệu PQ [CI95] | Reverb, 79 nguồn / 214 clip | Không reverb, 80 nguồn / 346 clip | Toàn Val, 80 nguồn / 560 clip | Biên PQ −0,05 so A0 / hard gate toàn Val |
+|---|---|---|---|---|
+| M0 − A0 | −0,11263 [−0,15374, −0,07997] | −0,00441 [−0,05296, +0,03390] | −0,04576 [−0,08143, −0,01634] | Đạt theo điểm / trượt |
+| EnvA0 κ=0,5 − M0 | +0,00501 [+0,00203, +0,00892] | −0,00358 [−0,00627, −0,00097] | −0,00029 [−0,00221, +0,00152] | Đạt theo điểm / trượt |
+| EnvA0 κ=1 − M0 | +0,00705 [+0,00123, +0,01407] | −0,01096 [−0,01691, −0,00550] | −0,00408 [−0,00809, −0,00043] | Đạt theo điểm / trượt |
+
+[Hiệu ghép cặp của từng nhóm](../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv) · [Điểm so A0 và kết luận theo guard](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). Các hàng EnvA0 lấy M0 làm mốc để tách ảnh hưởng của chuyển đường bao phổ. Cột cuối dùng A0 làm mốc cho cả ba hệ. Mỗi CI lấy từ 10.000 lượt ghép theo nguồn, seed 42. Một nguồn có thể góp clip cho cả hai nhóm. Chưa kiểm định tương tác giữa nhóm và phương pháp. Không dùng nhãn reverb để điều phối hoặc chọn lại κ.
+
 ### Đối chiếu M1 tại cùng mức PQ
 
 Cả hai điểm EnvA0 nằm bên trái mức PQ thấp nhất của M1. Chỉ 3.755/10.000 lượt với κ=0,5 và 151/10.000 lượt với κ=1 nội suy được, dưới mức 9.500. Không có ước lượng điểm tại cùng PQ. Không ngoại suy, không lấy CI của tập con nội suy được để kết luận EnvA0 tốt hơn.
@@ -293,3 +305,9 @@ Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ 
 **Seed 20261202 đã huấn luyện xong và chọn epoch 19 theo lịch v3.** [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) khớp radar, deadzone, danh sách 420 nguồn train và 80 nguồn Val, gồm 2.940 và 560 crop. Thời gian huấn luyện trên Kaggle là 6.915,44 giây. SHA-256 checkpoint là `6ddbd15089ec776f78544bf2519c24e92344d54954e79c5c27a72d24f5d474da`.
 
 [Đánh giá Val trọn đoạn](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_11_package.json) của seed này đã được gửi song song khi seed 20261203 còn xếp hàng. Đây là kết quả kiểm quy trình huấn luyện. Chưa đủ điểm ghép cặp, CI, kiểm biên PQ và hard gate của hai lượt lặp để kết luận về độ ổn định. Giữ seed gốc 20261201.
+
+### T10.1 · Chuẩn bị báo cáo C5
+
+**Đã tách 50 bản C5 khỏi tập xác nhận và đăng ký cách báo cáo trước khi chạy.** [Danh sách](../../artifacts/10_extension/v5/post_c3b/r05/external/c5.json) gồm 17 bản với đáp ứng phòng mới, 17 bản clipping và 16 bản EQ, mỗi nguồn có một clip. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) dùng một lượt suy luận và cùng bộ điểm để so ứng viên, A0 và Base-CTF. FAD được tính trên các embedding gộp trong từng nhóm và từng lượt ghép theo nguồn.
+
+[Bước tổng hợp](../../scripts/v37/c5_report.py) sẽ báo trung bình, CI95 và các phân vị 10, 50, 90 giữa các bản thu cho mức sử dụng A0 và tỷ lệ triệt pha. Thống kê từng bản tính cả vùng chồng lấn và phần đệm của bộ giải mã. Đã kiểm cấu trúc đầu vào và quy tắc [nhập kết quả](../../scripts/v37/verify_c5.py) bằng metadata. Chưa có điểm C5. Đây là phép kiểm mô tả, không áp biên PQ hoặc hard gate để chọn lại ứng viên.

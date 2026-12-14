@@ -15,11 +15,11 @@
 \large Degradation-Label-Free Fusion/Routing over a Frozen Prompt-Conditioned Teacher\\[0.5em]
 \normalsize SC203 -- Weekly Project Report, Week 05}
 \author{\small Ngô Thảo Anh \quad $\cdot$ \quad Nguyễn Thái Bảo \quad $\cdot$ \quad Lê Quang Nhật}
-\date{December 1--4, 2026\\Updated December 10, 2026}
+\date{December 1--4, 2026\\Updated December 15, 2026}
 \maketitle
 
 \begin{abstract}
-\noindent Hybrid-V5 combines a predictive filter with a frozen SonicMaster output (A0). The router learns from paired clean targets and receives audio at inference. In the standard comparison, A0 receives a prompt identifying the degradation. On 280 development clips, v3 raises reverberation PQ by 0.6465 over direct complex fusion. On the locked confirmation set of 1,960 clips from 280 sources, v3 reaches Mel-SSIM 0.8133, Mel-KL $\times 1000$ 0.8075, FAD-CLAP 0.0502 and Audiobox PQ 7.6434. Fourteen of fifteen attribute checks pass. The clipping check exceeds its threshold. When both systems use a common prompt on the development set, v3 minus A0 gives $\Delta$PQ $-0.09457$ (95\% source-clustered interval $[-0.14375,-0.05029]$).
+\noindent Hybrid-V5 combines a predictive filter with the output of a frozen SonicMaster teacher (A0). The router receives audio alone. A0 receives the original degradation prompt in the standard comparison. On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json}{560 development clips from 80 sources}, M0 with 24-bit FLAC increased Mel-SSIM by 0.19097 relative to A0 and reduced Audiobox PQ by 0.04576. Clipping and brightness exceeded the prespecified limits. Transferring the teacher's spectral envelope brought brightness within the limit at both tested positive strengths, while clipping remained above it. We retained \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{M0 for research confirmation}. Official evaluation remains closed.
 \end{abstract}
 
 \section{Background and Hypotheses}
@@ -186,7 +186,7 @@ Proposed Hybrid (v2) & $0.6689$ & $1.4142$ & $7.2746$ & $0.2550$ & $0.3848$ & $0
 
 \noindent\subsubsection*{Comparisons on Dev 280}
 \begin{itemize}
-    \item \textbf{Resolving Direct Fusion Collapse:} Compared to Baseline Complex Fusion, Proposed Hybrid (v3) increases overall PQ by $+0.3080$, boosts reverberation PQ by \textbf{$+0.6465$} ($6.7586 \to 7.4051$), reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$), and passes all fifteen original development checks. On the 22 volume-tagged Dev clips, RMS matching changes the normalized volume difference relative to A0 from $+0.1544$ to $+0.0042$ (threshold $+0.05$).
+    \item Relative to Baseline Complex Fusion, v3 raises overall PQ by $0.3080$ and reverberation PQ by \textbf{$0.6465$} ($6.7586 \to 7.4051$). It reduces overall FAD by $31\%$ ($0.1502 \to 0.1037$) and passes all fifteen original development checks. On the 22 volume-tagged Dev clips, RMS matching changes the normalized volume difference relative to A0 from $+0.1544$ to $+0.0042$ (threshold $+0.05$).
     \item \textbf{Complementary Balance with \textit{SonicMaster}:} Compared to running \textit{SonicMaster} alone, Hybrid (v3) increases structural similarity SSIM by \textbf{$+0.2025$} ($0.6064 \to 0.8089$), reduces overall FAD by $38\%$ ($0.1674 \to 0.1037$), and improves tonal balance KL by $10\%$, while staying closely competitive on perceptual quality ($\Delta\text{PQ} = -0.0715$).
     \item \textbf{Matching Label-Supervised Routing:} The audio-only fusion module follows a prompt-conditioned teacher. The observed v3 and labeled reference values are close across overall FAD ($0.1037$ vs.\ $0.1040$), reverberation PQ ($7.4051$ vs.\ $7.4006$), and reverberation MSD ($0.3791$ vs.\ $0.3805$).
 \end{itemize}
@@ -222,7 +222,7 @@ On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/6eed91e/a
 \subsection*{PCM16 replication and prediction of harm}
 We recovered all per-clip PQ scores exactly for the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/parity0.json}{learned and override arms} and the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/parity1.json}{fixed and Base-CTF arms}. The largest absolute discrepancy across all 60 guard values was $4.44\times10^{-16}$. This verifies the PCM16 implementation.
 
-On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{2,940 five-second crops from 420 sources}, a classifier using radar features achieved AUROC 0.9058 and AUPRC 0.5770, compared with 0.8224 and 0.4765 for the utility baseline. At \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv}{80\% coverage}, the paired MR-STFT loss difference was $-0.00739$ (95\% CI $[-0.01345,-0.00329]$). The relative improvement was below the 5\% screen. Generalization to full validation clips remains under study.
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{2,940 five-second crops from 420 sources}, a classifier using radar features achieved AUROC 0.9058 and AUPRC 0.5770, compared with 0.8224 and 0.4765 for the utility baseline. At \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv}{80\% coverage}, MR-STFT loss fell by $0.00739$. The 95\% CI for this reduction was $[0.00329,0.01345]$. The relative improvement was below the 5\% screen. Generalization to full validation clips remains under study.
 
 \subsection*{Limits of the independent cohort}
 We reserved \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/audit.json}{60 MAESTRO piano recordings with 420 corruptions}. No examples carried the vocal tag, compared with 39 in validation. The median \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/770f1b1/artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json}{RMS change} was $+0.40$ dB in this cohort and $-2.53$ dB in validation. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json}{Detmold room responses} because the original OpenAIR selection was unavailable.
@@ -239,7 +239,6 @@ On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-
 
 All four \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m1tail0/m1_tail.json}{positive M1 strengths} increased mean MR-STFT loss relative to M0 across 560 clips. At $r=0.25$, the increase was 8.21\% (95\% CI [7.17\%, 9.18\%]). At $r=1$, the largest sample difference from the time-aligned teacher was $7.75\times10^{-7}$. We retained the original A0 signal as a separate baseline.
 
-% V37 updates go here
 \subsection*{Development decision after PCM24 export}
 None of the three C3b candidates passed all guards under \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json}{protocol A1}. For M0, the paired PQ difference from A0 was $-0.04576$ (95\% CI $[-0.08143,-0.01634]$). The SSIM difference was $+0.19097$ (95\% CI $[0.17747,0.20438]$). The point estimate met the PQ margin, while the interval includes larger losses.
 
@@ -257,7 +256,30 @@ EnvA0, $\kappa=1$ & 7.59701 & 0.79024 & 0.07988 & 0.00684 \\
 \end{tabular}
 \end{center}
 
-\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/env_result.json}{Validation measurements across 80 sources and 560 clips} show that both positive strengths reduced the brightness guard below 0.05, while clipping remained above it. Both points fell outside the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png}{M1 frontier's PQ range}. Only 3,755 and 151 of 10,000 paired draws, respectively, admitted interpolation. We cannot establish a matched-PQ advantage. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{registered fallback} retains M0 with 24-bit FLAC, $\gamma=1$ at inference and $\kappa=0$ for research confirmation. Official evaluation remains closed. Replication, common-prompt comparisons and independent assessment are pending.
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/env_result.json}{Validation measurements across 80 sources and 560 clips} show that both positive strengths reduced the brightness guard below 0.05, while clipping remained above it. Both points fell outside the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png}{M1 frontier's PQ range}. Only 3,755 and 151 of 10,000 paired draws, respectively, admitted interpolation. We cannot establish a matched-PQ advantage. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{registered fallback} retains M0 with 24-bit FLAC, $\gamma=1$ at inference and $\kappa=0$ for research confirmation. Official evaluation remains closed. The independent assessment is pending.
+
+\subsection*{Perceptual quality by reverberation status}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv}{paired PQ difference between M0 and A0} was $-0.11263$ (95\% CI $[-0.15374,-0.07997]$) on 214 reverberant clips from 79 sources and $-0.00441$ (95\% CI $[-0.05296,0.03390]$) on 346 other clips from 80 sources. The table isolates the change from M0 after spectral envelope transfer.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+$\Delta$PQ vs.\ M0 & Reverb [95\% CI] & Other clips [95\% CI] \\
+\midrule
+$\kappa=0.5$ & $+0.00501\ [0.00203,0.00892]$ & $-0.00358\ [-0.00627,-0.00097]$ \\
+$\kappa=1$ & $+0.00705\ [0.00123,0.01407]$ & $-0.01096\ [-0.01691,-0.00550]$ \\
+\bottomrule
+\end{tabular}
+
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/env_result.json}{Source-paired estimates by group.}
+\end{center}
+Both strengths improved PQ slightly on reverberant clips and reduced it elsewhere. A recording can contribute to both groups. We did not test the interaction between group and method. The model receives no reverberation labels.
+
+\subsection*{Common prompt and replication}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json}{common-prompt comparison} uses \emph{Restore and master this music track}. We compare M0 with A0 under that prompt and with M0 under the original prompt. A warning requires a PQ change of at most $-0.05$ with a negative upper confidence bound, an SSIM change of at most $-0.02$, or an increase in failed guards. Both comparisons are pending.
+
+We retain \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{seed 20261201} and use 20261202 and 20261203 to measure training variability. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json}{first repeat selected epoch 19}. The three-seed mean and sample standard deviation require both validation runs.
 
 \section{Conclusion and Future Work}
 \subsection*{Mechanism and scope}
@@ -265,10 +287,12 @@ Both direct fusion and v3 were trained with reconstruction losses. A matched qua
 
 On Dev, Iter1 gave SSIM 0.8174, KL$\times1000$ 0.9520, FAD 0.1056 and PQ 7.5372. In B2, fixing $\gamma=1$ improved reverb PQ by 0.0612 and passed the brightness check (normalized delta $-0.0174$). Modulation oracles E1/E2 and the three-gate E3 variant each scored below E0 on overall PQ. E4 paired an oracle with a unit ceiling. E5 measured a phase-mixture magnitude below 0.2 on 0.55\% of cells.
 
-\subsection*{Confirmation and remaining comparisons}
-Locked Confirm produced 14/15 passing checks. The six clipping outliers are reported with their routing diagnostics in the branch report. The W4 common-prompt test flagged dark and vocal on Dev. Configuration selection uses Pilot Val and Dev. The official comparison remains closed after the failed development gate. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/listening-job0/receipt.json}{internal listening packet} includes 40 distinct development sources, ten each for reverb, equalization, dynamics and combined degradations. Each item has an explicit reference and five loudness-matched anonymous versions including a hidden reference. The sampling design selected 12 cases with higher SSIM than A0, six with lower SSIM and 22 at random. No listener ratings have been collected.
+\subsection*{Earlier v3 results and the current listening study}
+The earlier v3 study reported 14 of 15 passing checks on Locked Confirm. That data set remained closed during V37. The six clipping outliers are reported with their routing diagnostics in the branch report. The W4 common-prompt test flagged dark and vocal on Dev. These earlier results describe the Pilot models.
 
-On the 117 volume-tagged Confirm clips, RMS matching changes the normalized volume difference relative to A0 from $+0.07425$ to $-0.00113$ (threshold $+0.05$). The pooled FAD contrast (v3 minus A0) on all 1,960 clips is $-0.03525$. The bias-corrected delete-group jackknife estimate is $-0.02637$ with a 95\% interval of $[-0.03116,-0.02158]$ from 20 source groups.
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/listening-job0/receipt.json}{internal listening packet} includes 40 distinct development sources, ten each for reverb, equalization, dynamics and combined degradations. Each item has an explicit reference and five loudness-matched anonymous versions including a hidden reference. The sampling design selected 12 cases with higher SSIM than A0, six with lower SSIM and 22 at random. No listener ratings have been collected.
+
+In the earlier study, on the 117 volume-tagged Confirm clips, RMS matching changes the normalized volume difference relative to A0 from $+0.07425$ to $-0.00113$ (threshold $+0.05$). The pooled FAD contrast (v3 minus A0) on all 1,960 clips is $-0.03525$. The bias-corrected delete-group jackknife estimate is $-0.02637$ with a 95\% interval of $[-0.03116,-0.02158]$ from 20 source groups.
 
 \subsection*{Inference cost on Tesla T4}
 We measured three fixed Dev clips of 29.95 seconds each after one warmup, at batch size one. RTF divides processing time by audio duration. Peak allocated GPU memory is measured separately for each resident system. Standalone V5 receives a stored A0 signal.

@@ -51,7 +51,7 @@ def main(name):
         'mix0':'m1_manifest.json$','blind0':'blind_manifest.json$',
         **{f'arm-score{i}': (f'mixscore{i}/receipt.json$' if i<4 else 'blindscore/receipt.json$') for i in range(5)},'oracle0':'oracle/(result.json|region.csv)$',
         'codec0':'(codec_parity.json|result.json|failed_parity.json|codec.csv)$','risk':'risk.json$|risk_coverage.csv$',
-        'independent':'independent/result.json$','medley':'medley/result.json$','c5':'c5/result.json$',
+        'independent':'independent/result.json$','medley':'medley/result.json$','c5':r'^c5/(result|paired)[.]json$',
         'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
         'seedeval11':r'^seeds_manifest[.]json$','seedeval12':r'^seeds_manifest[.]json$','seedeval1':r'^replicate_20261202/receipt[.]json$',
         'seedeval2':r'^replicate_20261203/receipt[.]json$','seedeval3':r'^seeds/result[.]json$','seed20261202':r'^receipt[.]json$','seed20261203':r'^receipt[.]json$'}
@@ -82,9 +82,15 @@ def main(name):
     if core in ('oracle0','codec0'):
         from .verify_diagnostics import verify
         verify(R,core,files)
+    if core=='c5':
+        from .verify_c5 import verify_c5
+        verify_c5(R,files)
+        files=sorted(files,key=lambda p:p.name!='result.json')
     for p in files:
         d=load(p) if p.suffix=='.json' else {}
-        if core=='cohortcheck':
+        if core=='c5' and p.name=='paired.json':
+            dest=R/'c5'/p.name
+        elif core=='cohortcheck':
             from .confirm_dispatch import verify_audit,AUDIT_FILE
             assert OWNER==CONFIRM_READER and len(files)==1
             verify_audit(d)
@@ -109,6 +115,9 @@ def main(name):
             if p.suffix=='.json':
                 assert d['protocol']==sha(R/'protocol_A1.json') and d['sources']==80 and d['clips']==560
                 assert d['groups']['all']['draws']==10000 and d['groups']['all']['seed']==42
+                if core=='summary2':
+                    from .verify_followup import verify_blind
+                    verify_blind(R,d)
                 print('panel',list(d['groups']['all']['systems']),d.get('decision',d.get('warnings')))
             dest=R/p.name
         else:
@@ -191,6 +200,8 @@ def main(name):
                 assert d['versions']==load(R/'export0/receipt.json')['versions']
                 assert set(d['scores'])=={'pq.json','spectral.json','embeddings.npz'}
             if core=='seedeval3':
+                from .verify_followup import verify_replicas
+                verify_replicas(R,d)
                 assert d['deployment_seed']==20261201 and d['systems']==['20261201','20261202','20261203']
                 assert d['inputs']['candidate']==sha(R/'candidate.json')
                 assert d['inputs']['scores']==[sha(R/f'seedeval{i}/receipt.json') for i in (1,2)]

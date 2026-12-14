@@ -18,8 +18,8 @@
 | C3d.5 | Đã kiểm [2.800 dòng](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength.csv), năm mức trên đủ 560 ID. |
 | C3d.6 | Đã gửi codec0-r3. Cần kết quả smoke từ GPU trước khi diễn giải. |
 | C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Chưa có M3 toàn bài. |
-| M | Đã kiểm biên nhận M1, M2 và EnvA0. Đang tổng hợp so sánh cùng PQ. |
-| Xác nhận | Đã kiểm 470 bản A0 gồm dữ liệu độc lập và C5. Chưa chạy ứng viên. |
+| M | M1, M2 và EnvA0 đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
+| Xác nhận | Đã kiểm 470 bản A0. Lượt suy luận độc lập duy nhất đã gửi. Đã có biên nhận huấn luyện seed 20261202, chưa có điểm xác nhận. |
 | C4 | ĐÓNG. Không có quyết định qua gate. |
 
 ## Bảng đầu plan cuối
@@ -32,7 +32,7 @@
 | P0 W1–W5 | DONE phần có dữ liệu. plan_followup, docs/v5_plan/REPORT.md, docs/v36/REPORT_V36.md và artifacts/v36/medley. Ba bản đầy đủ còn thiếu. |
 | P1.1–P1.4 B3, B4, B5, W4 | DONE. plan_followup/b3,b4,b5 và artifacts/v36/blind_prompt. |
 | P1.5 B6 | DONE trên Kaggle dù bảng cũ ghi chưa chạy. Hai Stage 2 r1, score-r2 và [tính lại CI](../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json). |
-| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình. C4, C5, D chưa có kết quả mới. |
+| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình qua gate. C4 đóng. C5 đã chuẩn bị. [Gói nghe Val](LISTENING_PACK.md) đã kiểm, chưa thu phiếu. |
 
 ## Đĩa và Git từ 10/12
 
