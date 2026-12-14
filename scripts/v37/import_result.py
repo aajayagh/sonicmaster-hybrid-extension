@@ -36,6 +36,7 @@ def main(name):
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'codec-report':r'^codec_paired[.]json$',
         'followupqa':r'^followupqa[.]json$',
         'cohortcheck':r'^cohortcheck[.]json$',
         'm3base0':r'^m0_pcm16_loss[.]json$',
@@ -89,7 +90,12 @@ def main(name):
         files=sorted(files,key=lambda p:p.name!='result.json')
     for p in files:
         d=load(p) if p.suffix=='.json' else {}
-        if core=='followupqa':
+        if core=='codec-report':
+            from .build_codec_report import SLUG, verify_report
+            assert slug==SLUG and len(files)==1
+            verify_report(R,d)
+            dest=R/'codec0'/p.name
+        elif core=='followupqa':
             from .build_followupqa import SLUG, verify as verify_qa
             assert slug==SLUG and len(files)==1
             verify_qa(d)

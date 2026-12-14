@@ -357,3 +357,68 @@ Sau khi dừng đồng hồ, đo độ lệch của từng đầu ra so với đ
 **Trên 80 nguồn và 560 clip, sai lệch tuyệt đối lớn nhất của utility và waveform đều bằng 0.** [Lượt ghi đặc trưng GPU](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json) mất 1.338,86 giây, khắc phục chênh lệch của lượt CPU trước. Trong phép so chính, R1 và M2 cùng giữ V5 ở 404 clip. Đối chứng R0 cũng giữ 404 clip. Số lượng giống nhau không hàm ý cùng ID. Ở mức giữ 80%, R0 và R1 đều giữ 448 clip. Khi dùng ngưỡng đã học, R0 giữ 441 clip và R1 giữ 434 clip.
 
 [Luật so sánh](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) cố định các quyết định trên cả PCM16 và PCM24. Đã gửi bộ tổng hợp PCM16. Cần điểm ghép cặp và CI95 để kết luận về loss, biên PQ và hard gate.
+
+## T5 · M3 giảm thiệt hại ở các ca xấu, chưa cải thiện loss trung bình
+
+**M3 không qua sàng lọc trên cả hai định dạng. Giữ M0-PCM24.** Khi M3 và M2 cùng trả 156 trong 560 clip về A0, M3 loại được 95,88% tổng thiệt hại của M0 ở nhóm thua trên PCM24, còn M2 loại được 54,41%. Tuy nhiên, trên nhóm M0 thắng, M3 giữ ít lợi ích hơn. MR-STFT trung bình của M3 cao hơn M2 khoảng 0,29% theo ước lượng điểm. CI95 của mức giảm tương đối là [−0,89%, +0,36%], thấp hơn ngưỡng 5%. Bright vẫn vượt +0,05.
+
+### Phép so chính trên 80 nguồn và 560 clip
+
+R1 dùng 28 đặc trưng radar. R0 dùng utility trước và sau deadzone. M2 dùng ngưỡng utility hiệu dụng trung bình 0,5. Phép so chính giữ đầu ra V5 trên 404 clip có thiệt hại dự báo thấp nhất theo R1. Cách xếp hạng này cần biết cả danh sách và chỉ dùng cho chẩn đoán. [Chính sách đã cố định](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json) áp dụng cùng các ID cho cả hai định dạng. A0 giữ PCM16 phát hành.
+
+| M3, R1 giữ 404 clip | PQ | ΔPQ so A0 [CI95] | SSIM | KL×1000 | FAD | Clip | Bright | Biên PQ / hard gate |
+|---|---|---|---|---|---|---|---|---|
+| PCM16 | 7,62120 | −0,02565 [−0,05801, +0,00044] | 0,77403 | 0,75225 | 0,07978 | −0,00383 | +0,06355 | Đạt / trượt bright |
+| PCM24 | 7,62120 | −0,02565 [−0,05801, +0,00045] | 0,77403 | 0,75223 | 0,07956 | −0,00383 | +0,06355 | Đạt / trượt bright |
+
+[PCM16](../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) · [PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) · [Tiêu chí](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json). Trên PCM16, M3 − M2 có ΔMR-STFT +0,00256 [−0,00452, +0,00814], ΔPQ +0,00677 [−0,00243, +0,01669] và ΔFAD +0,00320 [−0,00030, +0,01281]. Ở cả hai định dạng, ΔPQ và ΔFAD theo điểm qua biên chẩn đoán −0,01 và +0,005. M3 trượt tiêu chí giảm loss và cận dưới CI dương. Mức giảm PQ so A0 qua biên −0,05 theo điểm, nhưng CI vẫn bao gồm mức giảm lớn hơn 0,05.
+
+### Đối chiếu trên PCM24
+
+Hiệu lấy hệ trước trừ hệ sau. Giảm loss tương đối dương nghĩa là tốt hơn. Mỗi CI95 ghép theo nguồn trong 10.000 lượt với seed 42. Mỗi lượt tính lại tỷ số và hiệu giữa hai FAD gộp. Hàng giữ 448 clip tương ứng mức 80%. Hàng 434 dùng ngưỡng xác định trên dữ liệu huấn luyện.
+
+| So sánh và số clip giữ V5 | ΔMR-STFT | Giảm loss tương đối | ΔPQ | ΔFAD |
+|---|---|---|---|---|
+| R1 − M2, 404 | +0,00304 [−0,00380, +0,00924] | −0,29% [−0,89%, +0,36%] | +0,00678 [−0,00242, +0,01669] | +0,00316 [−0,00035, +0,01281] |
+| R1 − R0, 404 | +0,00245 [−0,00431, +0,00820] | −0,24% [−0,79%, +0,42%] | +0,00634 [−0,00332, +0,01747] | +0,00347 [+0,00004, +0,01279] |
+| R1 − R0, 448 | +0,00022 [−0,00926, +0,00504] | −0,02% [−0,49%, +0,91%] | +0,00084 [−0,00815, +0,00813] | +0,00403 [+0,00071, +0,01456] |
+| R1 (404) − M0 | +0,01260 [+0,00116, +0,01817] | −1,23% [−1,76%, −0,07%] | +0,02011 [+0,00792, +0,03115] | +0,00070 [−0,00306, +0,01174] |
+| R1 (434) − M0 | +0,00667 [−0,00510, +0,01151] | −0,65% [−1,12%, +0,51%] | +0,01364 [+0,00240, +0,02357] | +0,00189 [−0,00159, +0,01265] |
+
+Ở mức giữ 404, M3 giảm SSIM so M2 với hiệu −0,00804 [−0,01682, −0,00275]. KL×1000 cũng giảm với hiệu −0,00922 [−0,02019, −0,00111]. So với M0, M3 tăng PQ nhưng mất SSIM và tăng MR-STFT. R1 có AUROC 0,92583 và AUPRC 0,52769 trên PCM24, cao hơn R0 ở 0,87258 và 0,40913. Ưu thế phân loại không chuyển thành lợi ích trung bình ở cùng tỷ lệ giữ.
+
+Ở mức 80%, hiệu MR-STFT R1 − R0 là −0,00032 [−0,01096, +0,00421] trên PCM16 và +0,00022 [−0,00926, +0,00504] trên PCM24. Ở 404 clip, hiệu đều dương và R1 giữ ít lợi ích hơn R0. Tín hiệu từ [crop ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv) chưa lặp lại ổn định trên toàn đoạn. Theo điều kiện đã đăng ký, không mở R3–R5 hoặc MLP. Các nhánh M4–M7 vẫn thiếu bằng chứng cục bộ.
+
+### Phần đuôi của chênh lệch MR-STFT trên PCM24
+
+H là MR-STFT của hệ đang xét trừ MR-STFT của A0. Mức giữ lợi ích và loại thiệt hại tính theo tổng ở nhóm M0 thắng và thua tương ứng. CVaR90 lấy trung bình 56 giá trị H cao nhất. CI ở bảng này là của từng hệ. Chưa tính CI trực tiếp cho hiệu giữa hai tỷ lệ loại thiệt hại.
+
+| Hệ và số clip giữ V5 | Trả về A0 | Lợi ích giữ lại [CI95] | Thiệt hại loại được [CI95] | P95 của H | CVaR90 [CI95] |
+|---|---|---|---|---|---|
+| M2, 404 | 156 | 96,37% [95,33%, 97,20%] | 54,41% [36,41%, 90,84%] | 0,00000 | 0,02826 [0,00332, 0,11733] |
+| R0, 404 | 156 | 96,25% [95,22%, 97,08%] | 51,98% [27,41%, 91,59%] | 0,00000 | 0,02977 [0,00270, 0,11306] |
+| R1, 404 | 156 | 94,80% [92,66%, 96,19%] | 95,88% [85,16%, 100,00%] | 0,00000 | 0,00255 [0,00073, 0,00612] |
+| R0, 448 | 112 | 98,33% [97,62%, 98,81%] | 36,01% [14,23%, 83,44%] | 0,00000 | 0,03966 [0,00483, 0,16657] |
+| R1, 448 | 112 | 97,29% [95,37%, 98,28%] | 92,50% [73,00%, 99,52%] | 0,00000 | 0,00465 [0,00150, 0,01277] |
+| R1, 434 | 126 | 96,52% [94,54%, 97,65%] | 92,50% [73,00%, 99,52%] | 0,00000 | 0,00465 [0,00150, 0,01277] |
+
+### Nhóm reverb và độ nhạy guard
+
+Có 79 nguồn và 214 clip reverb. Hai chính sách giữ nguyên quyết định trên toàn Val, không xếp hạng lại theo nhóm. Bảng dùng PCM24.
+
+| Reverb | M2 | M3 | M3 − M2 [CI95] |
+|---|---|---|---|
+| PQ | 7,38173 | 7,38515 | +0,003417 [−0,008673, +0,019887] |
+| SSIM | 0,58245 | 0,58339 | +0,000937 [−0,004424, +0,005287] |
+| KL×1000 | 1,16847 | 1,14921 | −0,019263 [−0,038568, −0,005039] |
+| FAD | 0,19611 | 0,19708 | +0,000970 [−0,006730, +0,007567] |
+| MSD | 0,37821 | 0,37734 | −0,000869 [−0,001938, +0,000004] |
+| MR-STFT | 1,41908 | 1,41482 | −0,004258 [−0,015702, +0,007737] |
+
+M3 có guard clip −0,00383 [−0,04445, +0,00110] trên 63 nguồn và 96 clip. Không lần bỏ riêng một nguồn nào đảo kết luận. Bright là +0,06355 [−0,01004, +0,18578] trên 28 nguồn và 30 clip. Bỏ riêng 1466090 hoặc 751372 đưa bright về +0,02492 hoặc +0,04880. Tỷ số theo median bằng 0. Vẫn giữ toàn bộ nguồn và kết luận trượt trên điểm chính.
+
+### Kiểm tra chéo và chi phí
+
+[Bộ tổng hợp](../../scripts/v37/m3.py) ghép điểm A0 và M0 đã lưu theo ID. [Lượt M2 riêng](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) chấm lại sau khi xuất PCM24. Hai cách khớp 156 quyết định, cả 15 guard, MR-STFT trung bình và FAD. Chênh lệch tuyệt đối PQ của M2 là 4,65 × 10⁻⁷ trên toàn Val và 1,17 × 10⁻⁶ trên nhóm reverb. Chênh lệch KL×1000 tương ứng là 4,25 × 10⁻⁷ và 1,09 × 10⁻⁶. Các sai lệch này nhỏ hơn một phần nghìn biên khoa học, giữ nguyên cả hai bộ điểm. Chưa quy nguyên nhân cho một phép tính cụ thể.
+
+Hai lượt tổng hợp CPU mất 248,86 giây cho PCM16 và 246,03 giây cho PCM24. Thời gian GPU ghi đặc trưng là 1.338,86 giây. Các lượt dùng lại loss và điểm đã có, nên các số này không phải phép đo độ trễ triển khai M3. [Quyết định](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) · [Bảng các phương pháp](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md).

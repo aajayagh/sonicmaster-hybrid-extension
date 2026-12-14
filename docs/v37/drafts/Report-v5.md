@@ -188,7 +188,7 @@ Trên 80 nguồn và 560 clip, cả bốn cấu hình đều tái lập đúng P
 
 ### Dự báo rủi ro trên 5 fold theo nguồn
 
-Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar cho loss thấp hơn R0 khi cả hai giữ V5 trên 80% số đoạn. Chênh lệch chưa đạt ngưỡng cải thiện 5%. Cần kiểm lại trên clip dài trước khi kết luận về định tuyến.
+Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar cho loss thấp hơn R0 khi cả hai giữ V5 trên 80% số đoạn. Chênh lệch chưa đạt ngưỡng cải thiện 5%. Nhóm kiểm lại các quyết định trên toàn đoạn Val trong phép so M3.
 
 | Tín hiệu | AUROC | AUPRC | MR-STFT | Chênh lệch với R0 và CI95 |
 |---|---:|---:|---:|---|
@@ -199,6 +199,17 @@ Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar ch
 [Phân loại](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) · [MR-STFT theo tỷ lệ giữ V5](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv)
 
 [R1 tìm lại 20,41%](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) số crop thuộc nhóm 5% có thiệt hại lớn nhất khi xét cùng số dự báo rủi ro cao. R0 tìm lại 6,12% và R2 tìm lại 21,09%. [Tại mức giữ V5 trên 80% số crop](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv), R2 làm tăng MR-STFT so với R0. Nhóm dùng mức chênh lệch loss tại cùng tỷ lệ giữ để quyết định bước tiếp theo.
+
+### Định tuyến trên toàn đoạn Val
+
+**M3 giảm thiệt hại ở các ca xấu, nhưng chưa cải thiện MR-STFT trung bình so với M2.** [M3](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) dùng R1 để giữ V5 ở 404 clip có rủi ro dự báo thấp nhất trong 560 clip. M2 cũng giữ 404 clip theo ngưỡng utility. Xếp hạng trên toàn tập chỉ dùng cho chẩn đoán. Dùng [cùng quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json) cho hai định dạng, 80 nguồn, mỗi khoảng tin cậy ghép theo nguồn.
+
+| M3 − M2 | ΔMR-STFT [CI95] | ΔPQ [CI95] | ΔFAD [CI95] |
+|---|---|---|---|
+| [PCM16](../../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) | +0,00256 [−0,00452, +0,00814] | +0,00677 [−0,00243, +0,01669] | +0,00320 [−0,00030, +0,01281] |
+| [PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) | +0,00304 [−0,00380, +0,00924] | +0,00678 [−0,00242, +0,01669] | +0,00316 [−0,00035, +0,01281] |
+
+Trên [PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json), M3 loại 95,88% tổng thiệt hại trên nhóm M0 thua A0 và giữ 94,80% lợi ích trên nhóm M0 thắng. Ở M2, hai tỷ lệ lần lượt là 54,41% và 96,37%. Mức giảm loss tương đối của M3 so M2 là −0,29% [−0,89%, +0,36%]. Guard clip đạt ở −0,00383, bright trượt ở +0,06355. So với A0, ΔPQ là −0,02565 [−0,05801, +0,00045]. [Quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) giữ M0-PCM24. Lợi ích của R1 so R0 ở mức giữ 80% trên crop chưa lặp lại ổn định khi dùng toàn đoạn.
 
 ### Phạm vi xác nhận độc lập
 

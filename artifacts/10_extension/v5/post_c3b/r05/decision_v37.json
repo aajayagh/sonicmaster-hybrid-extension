@@ -362,7 +362,7 @@
         "wins_preserved": "False"
       }
     ],
-    "next": "M3 full length check, below 5 percent promotion threshold"
+    "next": "No escalation to R3, R4, R5 or MLP. Full-clip R1 did not persistently outperform R0 in either coverage comparison and retained less benefit at matched coverage. See protocol_M3.json and M3."
   },
   "A1": {
     "state": "DONE",
@@ -1149,7 +1149,7 @@
     ]
   },
   "M3": {
-    "state": "PCM16_SUBMITTED",
+    "state": "DONE_SCREEN_FAILED",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
     "reporting_supplement": "protocol_M3_report.json",
@@ -1160,9 +1160,7 @@
       "max_abs_delta": 0.00011277116007274435,
       "tolerance": 1e-05
     },
-    "next": [
-      "sc203-v37-m31-r3"
-    ],
+    "next": [],
     "offline_loss_inputs": [
       "m3base0-r1",
       "m2tail0-r1"
@@ -1187,7 +1185,618 @@
         "R1_train": 434
       }
     },
-    "pcm16_job": "sc203-v37-m30-r3"
+    "pcm16_job": "sc203-v37-m30-r3",
+    "pcm24_job": "sc203-v37-m31-r3",
+    "PCM16": {
+      "path": "m30/result.json",
+      "sha256": "f863f26b8b9a4b2d9cbb08cf9c3825054da7d592c9b6381c0b7f216beaaff627",
+      "seconds": 248.86107260900008,
+      "R1_matched_minus_M2": {
+        "pq": {
+          "estimate": 0.0067742092268812115,
+          "ci95": [
+            -0.0024258734692971158,
+            0.01669224310609182
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": -0.008035908650795842,
+          "ci95": [
+            -0.01681886875684342,
+            -0.0027535967635254435
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.009222484082524018,
+          "ci95": [
+            -0.02018795898505757,
+            -0.0011114873685181376
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "mrstft": {
+          "estimate": 0.002556005439588116,
+          "ci95": [
+            -0.004522341850265821,
+            0.008139114559886845
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": 0.0032023160911261034,
+          "ci95": [
+            -0.00029615425074375245,
+            0.012810310950728952
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "relative_improvement": {
+          "estimate": -0.002448329358892609,
+          "ci95": [
+            -0.007765340131101363,
+            0.004345868547640106
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa",
+          "undefined_draws": 0
+        }
+      },
+      "R1_matched_minus_R0_matched": {
+        "estimate": -0.0018667601400736977,
+        "ci95": [
+          -0.006842341502834754,
+          0.004903200828939234
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "R1_80_minus_R0_80": {
+        "estimate": 0.0003117872697746549,
+        "ci95": [
+          -0.004044362942772386,
+          0.01059942748960675
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "failed_guards": [
+        "bright"
+      ],
+      "reference": "M2",
+      "primary_R1": {
+        "pq": 7.621202523367746,
+        "ssim": 0.7740344959499095,
+        "kl1000": 0.7522487663404068,
+        "mrstft": 1.0465354154418622,
+        "fad_clap": 0.07978316228203368
+      },
+      "versus_A0": {
+        "pq": {
+          "estimate": -0.025649929046630326,
+          "ci95": [
+            -0.05800662744551085,
+            0.00043825939662912655
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": 0.1759212448739722,
+          "ci95": [
+            0.15943256187994834,
+            0.19111245697994408
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.09143328219839275,
+          "ci95": [
+            -0.11583429359241518,
+            -0.06833816519785275
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "mrstft": {
+          "estimate": -0.32823918799736673,
+          "ci95": [
+            -0.35746185256876967,
+            -0.29604371250306016
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": -0.05297451144610586,
+          "ci95": [
+            -0.049961946123112194,
+            -0.027860656838929757
+          ],
+          "valid_draws": 10000,
+          "method": "paired delete-group jackknife t",
+          "jackknife_estimate": -0.038911301481020975,
+          "bca_ci95": [
+            -0.0544841647951693,
+            -0.04429412305260653
+          ],
+          "groups": 20
+        },
+        "relative_improvement": {
+          "estimate": 0.2387585478930302,
+          "ci95": [
+            0.2150888493538832,
+            0.259279095189789
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa",
+          "undefined_draws": 0
+        }
+      },
+      "R1_matched_minus_M0": {
+        "estimate": -0.009316169873002433,
+        "ci95": [
+          -0.014461515609583246,
+          0.0030644120471989703
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "tails": {
+        "R1_matched": {
+          "gain_retained": {
+            "estimate": 0.9519724536627113,
+            "ci95": [
+              0.9323216846286371,
+              0.9650426616313418
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.9564179993161784,
+            "ci95": [
+              0.8599246035465312,
+              0.998368630350005
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.0031514976705823627,
+            "ci95": [
+              0.0010091853993279593,
+              0.007359561357977358
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        },
+        "M2": {
+          "gain_retained": {
+            "estimate": 0.9673591474739677,
+            "ci95": [
+              0.9577217180525021,
+              0.9751248025878394
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.5755117831743257,
+            "ci95": [
+              0.39782651977394784,
+              0.9048016307060017
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.03069555333682469,
+            "ci95": [
+              0.0040424883825199535,
+              0.12318581920318497
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        },
+        "R0_matched": {
+          "gain_retained": {
+            "estimate": 0.9661201881987381,
+            "ci95": [
+              0.9563837913291494,
+              0.9738983824796347
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.5508391002776456,
+            "ci95": [
+              0.32052503460212467,
+              0.9111553573334624
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.03247968213898795,
+            "ci95": [
+              0.0034814966576439993,
+              0.11992957908802841
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        }
+      },
+      "guard_points": {
+        "bright": 0.06355188041250828,
+        "clip": -0.003831083167044217
+      },
+      "screen": {
+        "relative_improvement_5pct": false,
+        "lower_ci_above_zero": false,
+        "pq_margin_vs_M2": true,
+        "fad_margin_vs_M2": true,
+        "hard_gate": false,
+        "pq_margin_vs_A0": true,
+        "eligible": false
+      }
+    },
+    "PCM24": {
+      "path": "m31/result.json",
+      "sha256": "a07c78242e3c278391a48e31ef8ebde0f3070512369601fca7bc7d25638e1e7a",
+      "seconds": 246.03370513100003,
+      "R1_matched_minus_M2": {
+        "pq": {
+          "estimate": 0.0067754030227664686,
+          "ci95": [
+            -0.002423065831406003,
+            0.01669315922754315
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": -0.00803603464814806,
+          "ci95": [
+            -0.016819235631084686,
+            -0.002753817399250923
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.00922190824244995,
+          "ci95": [
+            -0.020190482179313938,
+            -0.0011071707339175782
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "mrstft": {
+          "estimate": 0.0030433589858667176,
+          "ci95": [
+            -0.003804013554551906,
+            0.009238538996317894
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": 0.0031621782349956773,
+          "ci95": [
+            -0.0003490544695645204,
+            0.012806330749313853
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "relative_improvement": {
+          "estimate": -0.002942931532220028,
+          "ci95": [
+            -0.008892264450234902,
+            0.0036481316787804956
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa",
+          "undefined_draws": 0
+        }
+      },
+      "R1_matched_minus_R0_matched": {
+        "estimate": -0.0023663902764352596,
+        "ci95": [
+          -0.00787262882397102,
+          0.004169768117671291
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "R1_80_minus_R0_80": {
+        "estimate": -0.00021872940277067876,
+        "ci95": [
+          -0.004887172411832092,
+          0.00906120829955292
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "failed_guards": [
+        "bright"
+      ],
+      "reference": "M2",
+      "primary_R1": {
+        "pq": 7.621202003104346,
+        "ssim": 0.7740349899307137,
+        "kl1000": 0.7522338964138596,
+        "mrstft": 1.0371683301404118,
+        "fad_clap": 0.07956394118111262
+      },
+      "versus_A0": {
+        "pq": {
+          "estimate": -0.0256504493100298,
+          "ci95": [
+            -0.058005282217059785,
+            0.00045421783416847093
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": 0.17592173885477647,
+          "ci95": [
+            0.15943298951441387,
+            0.191112958876299
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.09144815212493995,
+          "ci95": [
+            -0.11583201528697781,
+            -0.06834875147394504
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "mrstft": {
+          "estimate": -0.3376062732988172,
+          "ci95": [
+            -0.3671957904977416,
+            -0.3049544308187865
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": -0.05319373254702692,
+          "ci95": [
+            -0.05019608922862589,
+            -0.028027360233917005
+          ],
+          "valid_draws": 10000,
+          "method": "paired delete-group jackknife t",
+          "jackknife_estimate": -0.03911172473127145,
+          "bca_ci95": [
+            -0.05475345164287048,
+            -0.044445420110635486
+          ],
+          "groups": 20
+        },
+        "relative_improvement": {
+          "estimate": 0.24557209047522288,
+          "ci95": [
+            0.2214078046828944,
+            0.2666143536193163
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa",
+          "undefined_draws": 0
+        }
+      },
+      "R1_matched_minus_M0": {
+        "estimate": -0.012297385354860468,
+        "ci95": [
+          -0.017606895616896528,
+          -0.0006712087344027559
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "tails": {
+        "R1_matched": {
+          "gain_retained": {
+            "estimate": 0.9479721963451582,
+            "ci95": [
+              0.9265825444703673,
+              0.9619179328491082
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.9588426864250217,
+            "ci95": [
+              0.8515558037065735,
+              1.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.0025511490447180612,
+            "ci95": [
+              0.0007324942520686559,
+              0.006121003788744955
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        },
+        "M2": {
+          "gain_retained": {
+            "estimate": 0.9637244682028908,
+            "ci95": [
+              0.9533118905221759,
+              0.9720262254345169
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.5440962594427359,
+            "ci95": [
+              0.3641068324398314,
+              0.9084417225617518
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.028259336948394775,
+            "ci95": [
+              0.003319627472332546,
+              0.11732878216675349
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        },
+        "R0_matched": {
+          "gain_retained": {
+            "estimate": 0.962478062825239,
+            "ci95": [
+              0.9521818300543793,
+              0.9708328184519084
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "harm_removed": {
+            "estimate": 0.5198027800237366,
+            "ci95": [
+              0.274062946080154,
+              0.9159247598995702
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "undefined_draws": 0
+          },
+          "p95": {
+            "estimate": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "cvar90": {
+            "estimate": 0.029765175921576365,
+            "ci95": [
+              0.002702525683811733,
+              0.11305900185924996
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "returned_to_A0": 156
+        }
+      },
+      "guard_points": {
+        "bright": 0.06355203923696302,
+        "clip": -0.0038338745860808676
+      },
+      "screen": {
+        "relative_improvement_5pct": false,
+        "lower_ci_above_zero": false,
+        "pq_margin_vs_M2": true,
+        "fad_margin_vs_M2": true,
+        "hard_gate": false,
+        "pq_margin_vs_A0": true,
+        "eligible": false
+      }
+    },
+    "conclusion": "R1 lowered observed tail harm but did not reduce mean loss versus M2 at matched coverage. Bright failed on both exports. No promotion or independent candidate substitution.",
+    "arithmetic_note": "M3 reuses the stored A0 and M0 panel values per clip. The separate M2 PCM24 export rescored waveforms. The two routes agree on all 156 switches, guards, MR-STFT and pooled FAD. The largest absolute reported PQ discrepancy was 1.175e-6 or less (reverb). Original estimates preserved."
   },
   "M4": {
     "state": "NOT_OPEN",

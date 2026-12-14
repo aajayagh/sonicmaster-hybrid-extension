@@ -38,4 +38,4 @@ Mã gốc 15dcbfc791a89f2fdec7f8cec17091adc91f9a40. [Quy tắc và hash](../../a
 | parity0.json | `ca6a4ab2515820dd3c86ba2a14608a4a60a54b02c6cdd79a206a828c285694f2` |
 | export0/receipt.json | `cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa` |
 
-M3 và codec tiếp tục là chẩn đoán. Hai seed lặp lại chỉ đo độ ổn định. Giữ nguyên ứng viên này bất kể điểm blind, OOD và xác nhận độc lập.
+[M3](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) không giảm loss đủ 5% và trượt bright. Codec tiếp tục là chẩn đoán. Hai seed lặp lại chỉ đo độ ổn định. Giữ nguyên ứng viên này bất kể điểm blind, OOD và xác nhận độc lập.

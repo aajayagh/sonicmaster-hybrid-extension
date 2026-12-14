@@ -222,9 +222,25 @@ On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/6eed91e/a
 \subsection*{PCM16 replication and prediction of harm}
 We recovered all per-clip PQ scores exactly for the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/parity0.json}{learned and override arms} and the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/parity1.json}{fixed and Base-CTF arms}. The largest absolute discrepancy across all 60 guard values was $4.44\times10^{-16}$. This verifies the PCM16 implementation.
 
-On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{2,940 five-second crops from 420 sources}, a classifier using radar features achieved AUROC 0.9058 and AUPRC 0.5770, compared with 0.8224 and 0.4765 for the utility baseline. At \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv}{80\% coverage}, MR-STFT loss fell by $0.00739$. The 95\% CI for this reduction was $[0.00329,0.01345]$. The relative improvement was below the 5\% screen. Generalization to full validation clips remains under study.
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{2,940 five-second crops from 420 sources}, a classifier using radar features achieved AUROC 0.9058 and AUPRC 0.5770, compared with 0.8224 and 0.4765 for the utility baseline. At \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv}{80\% coverage}, MR-STFT loss fell by $0.00739$. The 95\% CI for this reduction was $[0.00329,0.01345]$. The relative improvement was below the 5\% screen. We then tested routing on complete validation clips.
 
-Among the 5\% of crops with the largest excess MR-STFT loss over A0, \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{recall at the same predicted fraction} was 6.12\% for R0, 20.41\% for R1 and 21.09\% for R2. Despite its higher recall, R2 increased loss at the prespecified coverage. R1 remains a diagnostic for full-length validation.
+Among the 5\% of crops with the largest excess MR-STFT loss over A0, \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{recall at the same predicted fraction} was 6.12\% for R0, 20.41\% for R1 and 21.09\% for R2. Despite its higher recall, R2 increased loss at the prespecified coverage. We evaluated R1 on the full validation clips at fixed coverage.
+
+\subsection*{Full-clip risk routing}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json}{M3 diagnostic} retained V5 on the 404 clips with the lowest predicted harm, matching the number retained by M2. Both policies returned 156 clips to A0. This ranking requires the full list of clips. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json}{identical decisions} across export formats and paired the comparisons by source.
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+M3 minus M2 & $\Delta$MR-STFT [95\% CI] & $\Delta$PQ [95\% CI] \\
+\midrule
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m30/result.json}{PCM16} & $+0.00256\ [-0.00452,0.00814]$ & $+0.00677\ [-0.00243,0.01669]$ \\
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m31/result.json}{PCM24} & $+0.00304\ [-0.00380,0.00924]$ & $+0.00678\ [-0.00242,0.01669]$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m31/result.json}{560 PCM24 clips from 80 sources}, M3 removed 95.88\% of the total excess loss where M0 lost to A0 and retained 94.80\% of the total gains elsewhere. The corresponding M2 values were 54.41\% and 96.37\%. The relative reduction in mean loss was $-0.29\%$ (95\% CI $[-0.89\%,0.36\%]$), below the 5\% threshold. The clipping guard passed at $-0.00383$, while brightness failed at $+0.06355$. The improvement over R0 on short crops did not persist on full clips.
 
 \subsection*{Limits of the independent cohort}
 We reserved \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/audit.json}{60 MAESTRO piano recordings with 420 corruptions}. No examples carried the vocal tag, compared with 39 in validation. The median \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/770f1b1/artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json}{RMS change} was $+0.40$ dB in this cohort and $-2.53$ dB in validation. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json}{Detmold room responses} because the original OpenAIR selection was unavailable.

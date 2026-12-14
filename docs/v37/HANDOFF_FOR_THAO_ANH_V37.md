@@ -1,4 +1,4 @@
-# Hybrid-V5 · bàn giao kết quả Val ngày 14/12/2026
+# Hybrid-V5 · bàn giao kết quả Val, cập nhật 15/12/2026
 
 **Đã chốt một ứng viên nghiên cứu. C4 đóng.** [M0-PCM24](CONFIG_CANDIDATE.md) dùng c4_v3_learned epoch 20, ghi đè γ=1 khi suy luận, F111, κ=0 và seed 20261201. SHA-256 checkpoint `452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50`. Luật A1 không chọn được cấu hình qua gate. EnvA0 cũng không có mức đạt nên giữ M0 để xác nhận theo phương án dự phòng.
 
@@ -14,6 +14,8 @@
 
 **Điểm yếu nằm ở nhóm reverb.** [ΔPQ của M0 so A0](../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv) là −0,11263 [−0,15374, −0,07997] trên 214 clip có reverb và −0,00441 [−0,05296, +0,03390] trên 346 clip còn lại. Hai mức EnvA0 cải thiện nhẹ PQ ở nhóm reverb nhưng làm giảm PQ ở nhóm còn lại.
 
-**Việc còn lại.** [Seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã [chấm đủ 560 clip Val](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Seed 20261203 đã gửi. Chưa kết luận đa seed. Đã kiểm 470 đầu ra A0, đã đối chiếu [420 clip độc lập](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) và gửi một lượt suy luận. Chưa có điểm độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Tiếp tục blind, M3, codec, MedleyDB 16 clip, C5 và bài dài. Đã kiểm [gói nghe nội bộ](LISTENING_PACK.md) gồm 40 câu từ 40 nguồn Val, chưa phát. Thiếu ba bản MedleyDB đầy đủ. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
+**M3 chưa đủ điều kiện thay M0.** [Khi giữ V5 trên 404 clip](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json), M3 loại 95,88% tổng thiệt hại ở nhóm M0 thua A0. So với M2, mức giảm MR-STFT trung bình là −0,29% [−0,89%, +0,36%], dưới mức yêu cầu 5%. Bright còn +0,06355.
+
+**Việc còn lại.** [Seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã [chấm đủ 560 clip Val](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Seed 20261203 đã gửi. Chưa kết luận đa seed. Đã kiểm 470 đầu ra A0, đã đối chiếu [420 clip độc lập](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) và gửi một lượt suy luận. Chưa có điểm độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Tiếp tục blind, codec, MedleyDB 16 clip, C5 và bài dài. Đã kiểm [gói nghe nội bộ](LISTENING_PACK.md) gồm 40 câu từ 40 nguồn Val, chưa phát. Thiếu ba bản MedleyDB đầy đủ. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
 
 [Không chạy C4](NO_C4_REPORT.md). Điều kiện Val đã trượt. Chưa mở hai tập khóa. [Mã và bằng chứng chọn](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) · [Kiểm tra từ Git](REPRODUCE.md) · [Tiến độ](STATE.md)

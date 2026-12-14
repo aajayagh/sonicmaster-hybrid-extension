@@ -105,3 +105,10 @@
 
 - 01:52 VN. Đã nhập biên nhận chấm 20261202 cho 560 clip, khớp SHA lượt render và phiên bản bộ chấm. Chưa gộp điểm, không chuyển tệp tới khi có cả hai biên nhận. Seed 20261203 còn trong hàng đợi. Chưa thu hồi quyền crop và repval.
 - 01:53 VN. Đã nhập chính sách M3. Trên 560 ID, sai lệch utility và waveform bằng 0, R0 và R1 đều giữ 404 clip khi so với M2. Giữ nguyên quyết định đã tính. Bắt đầu bằng phiên CPU m30-r3 trên PCM16 và chỉ tổng hợp PCM24 sau khi kiểm biên nhận PCM16. Codec đã chuyển sang RUNNING. Không đánh giá parity codec từ log.
+
+- 15/12, 01:59 VN. Đã nhập và kiểm PCM16 M3. Ở cùng 404 clip giữ V5, chênh lệch MR-STFT của R1 so M2 là +0,00256 [−0,00452, +0,00814]. R1 trượt bright. Giữ nguyên chính sách, gửi đúng một lượt tổng hợp PCM24. Các tệp gói giống nhau ở cả hai lượt trừ chỉ mục phiên và hai nguồn điểm định dạng khác nhau. Không huấn luyện hay suy luận mới.
+
+- 02:04 VN. Rà soát mã codec trước khi nhận điểm. Worker hiện tại lưu CI percentile cho mức giảm tương đối MR-STFT. Giao thức r05 đăng ký BCa. Chuẩn bị bộ tổng hợp CPU trên chính bảng codec.csv nếu và chỉ nếu qua parity đầy đủ. Kiểm lại giá trị điểm và CI percentile gốc trước khi báo BCa, cùng hai nhóm và cùng 10.000 lượt ghép theo nguồn, seed 42. Không tạo audio hay chạy lại mô hình.
+
+- 02:08 VN. Đã xác minh [M3 trên PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) dùng đúng chính sách ở PCM16. Cùng 404 clip giữ V5, R1 tăng MR-STFT 0,00304 [−0,00380, +0,00924] so với M2 và trượt bright. Giữ toàn bộ nguồn kể cả 1466090 và 751372. R1 không thắng bền vững R0 ở số clip M2 giữ hoặc ở mức 80%. Không mở R3–R5 hay MLP. Không đổi ứng viên T6.
+- M2 trong M3 dùng điểm được ghép từ A0 và M0. T3 chấm lại sau xuất. Đối chiếu thêm thấy sai khác tuyệt đối lớn nhất giữa hai bảng về PQ và KL×1000 ở reverb lần lượt 1,17 × 10⁻⁶ và 1,09 × 10⁻⁶. Khớp 156 ID trả về A0, toàn bộ guard, MR-STFT và FAD. Chênh lệch nhỏ hơn một phần nghìn biên khoa học theo mục 3. Giữ nguyên hai nguồn bằng chứng, báo sai khác và không chấm lại.
