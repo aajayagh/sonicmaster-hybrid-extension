@@ -69,6 +69,14 @@ def build(stage,part,attempt):
         paths+=['scripts/v37/blindref.py']
         kernels+=['sc203-v37-summary1-r2','sc203-v37-blindref0-r1']
         extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
+    if stage=='m1tail':
+        from .pool_contract import digest
+        assert OWNER==READER and part==0 and attempt==1
+        paths+=['scripts/v37/export.py','scripts/v37/m2tail.py','scripts/v37/transfer.py']
+        extra['m1tail.json']=(R/'protocol_M1_tail.json').read_bytes()
+        extra['tail_cases.json']=(R/'m2tail0/m2_tail.json').read_bytes()
+        extra['tail_inputs.json']=json.dumps(dict(baseline=digest(R/'m2tail0/m2_tail.json'),
+                                                  manifest=digest(R/'mix0/m1_manifest.json'))).encode()
     if stage=='m2tail':
         assert part==0 and attempt==1 and OWNER==PRIMARY
         paths+=['scripts/v37/export.py']

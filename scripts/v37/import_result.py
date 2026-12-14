@@ -6,7 +6,7 @@ from .pull import get
 from .build_val import R
 from .roster import verify_teacher, registered, fingerprint
 from .verify_panel import verify_export
-from .pool_contract import JOBS, READER, PREFLIGHT, CODEC_ONLY, CODEC_READER, validate_package
+from .pool_contract import ALL_JOBS, READER, PREFLIGHT, CODEC_ONLY, CODEC_READER, validate_package, package_file
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load(p):return json.loads(p.read_bytes())
@@ -20,15 +20,16 @@ def archive(p,dest):
 def main(name):
     check()
     slug='sc203-v37-'+name
-    if slug in JOBS or slug==CODEC_ONLY:
+    if slug in ALL_JOBS:
         if OWNER!=(CODEC_READER if slug==CODEC_ONLY else READER):raise ValueError('Use the assigned Val pool account')
         validate_package(slug,load(CACHE/'packages'/slug/'kernel-metadata.json'),OWNER)
-        packages=load(R/('codec_pool_package.json' if slug==CODEC_ONLY else 'val_pool_packages.json'))
+        packages=load(R/package_file(slug))
         assert packages['jobs'][slug]['sha256']==sha(CACHE/'packages'/slug/'kernel.py')
     elif OWNER!='maitvng':
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'm1tail0':r'^m1_tail[.]json$',
         'm2tail0':r'^m2_tail[.]json$',
         'pool-mount0':r'pool_ready[.]json$',
         'blindref0':r'blindref/receipt[.]json$',
@@ -98,6 +99,9 @@ def main(name):
                 assert d['protocol']==sha(R/'protocol_A1.json') and (d['clips'],d['sources'])==(560,80)
                 assert d['parity']=={**load(R/'parity0.json')['arms'],**load(R/'parity1.json')['arms']}
                 assert d['versions']==load(R/'selfcheck.json')['versions']
+            if core=='m1tail0':
+                from .verify_diagnostics import verify_m1
+                verify_m1(R,d)
             if core=='m2tail0':
                 from .verify_diagnostics import verify_m2
                 verify_m2(R,d)

@@ -14,6 +14,12 @@ ORACLE='sc203-v37-oracle0-r2'
 CODEC='sc203-v37-codec0-r2'
 SCORES=[f'sc203-v37-arm-score{i}-r2' for i in range(4)]
 JOBS={PREFLIGHT,MIX,ORACLE,CODEC,*SCORES}
+TAIL='sc203-v37-m1tail0-r1'
+ALL_JOBS=JOBS|{CODEC_ONLY,TAIL}
+
+
+def package_file(slug):
+    return {CODEC_ONLY:'codec_pool_package.json',TAIL:'m1_tail_package.json'}.get(slug,'val_pool_packages.json')
 
 
 def digest(path):
@@ -23,11 +29,11 @@ def digest(path):
 def mounts(slug):
     if slug==CODEC_ONLY:
         return dict(kernel_sources=[],dataset_sources=[DATASET,ASSETS],enable_gpu=True,enable_internet=True)
-    if slug not in JOBS:
+    if slug not in ALL_JOBS:
         raise ValueError('Unregistered Val pool job')
     data=[DATASET]+([ASSETS] if slug==CODEC else [])
     kernels=[] if slug==PREFLIGHT else [READER+'/'+PREFLIGHT]
-    if slug in SCORES:
+    if slug in SCORES or slug==TAIL:
         kernels.append(READER+'/'+MIX)
     return dict(kernel_sources=kernels,dataset_sources=data,enable_gpu=slug in (MIX,ORACLE,CODEC),
                 enable_internet=slug in (PREFLIGHT,CODEC))
@@ -49,20 +55,23 @@ def check_assignment(slug,meta,owner,cache):
     assert marker['action']=='grant' and marker['phase']=='verified' and marker['role']=='READER'
     assert marker['reader']==owner and marker['owner']+'/'+marker['dataset']==DATASET
     root=Path('artifacts/10_extension/v5/post_c3b/r05')
-    lock=json.loads((root/('codec_pool_package.json' if slug==CODEC_ONLY else 'val_pool_packages.json')).read_bytes())
+    lock=json.loads((root/package_file(slug)).read_bytes())
     folder=cache/'packages'/slug
     assert lock['jobs'][slug]['sha256']==digest(folder/'kernel.py')
     assert lock['jobs'][slug]['metadata_sha256']==digest(folder/'kernel-metadata.json')
     if slug not in (PREFLIGHT,CODEC_ONLY):
         rec=json.loads((root/'pool-mount0/pool_ready.json').read_bytes())
         assert rec['pool']['manifest_sha256']==lock['manifest_sha256']
-    if slug in SCORES:
+    if slug in SCORES or slug==TAIL:
         assert (root/'mix0/m1_manifest.json').is_file()
+    if slug==TAIL:
+        assert lock['inputs']['baseline']==digest(root/'m2tail0/m2_tail.json')
+        assert lock['inputs']['manifest']==digest(root/'mix0/m1_manifest.json')
 
 
 def prevent_duplicate(slug,cache):
     name=slug.rsplit('-r',1)[0]
-    if name not in {s.rsplit('-r',1)[0] for s in JOBS}:
+    if name not in {s.rsplit('-r',1)[0] for s in ALL_JOBS}:
         return
     for rec in (cache/'receipts').glob(name+'-r*'):
         data=json.loads(rec.read_bytes())

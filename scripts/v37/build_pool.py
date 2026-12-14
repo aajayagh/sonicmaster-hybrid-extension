@@ -6,6 +6,7 @@ import ast
 import base64
 import json
 import zlib
+import sys
 
 
 def inspect(folder):
@@ -48,5 +49,23 @@ def main():
     assert json.loads(path.read_bytes())==index
 
 
+def tail():
+    from .pool_contract import TAIL,package_file
+    check()
+    assert OWNER==READER
+    manifest=R/'mix0/m1_manifest.json'
+    baseline=R/'m2tail0/m2_tail.json'
+    assert json.loads(manifest.read_bytes())['ids']==[r['sample_id'] for r in json.loads(baseline.read_bytes())['cases']]
+    folder=build('m1tail',0,1)
+    assert folder.name==TAIL
+    package=dict(reader=OWNER,manifest_sha256=digest(CACHE/'val560-transfer/sc203-v37-val560-r1/pool_val560.json'),
+                 jobs={TAIL:inspect(folder)},inputs=dict(manifest=digest(manifest),baseline=digest(baseline)))
+    with (R/package_file(TAIL)).open('x') as out:
+        json.dump(package,out,indent=2)
+
+
 if __name__=='__main__':
-    main()
+    if sys.argv[1:]==['tail']:
+        tail()
+    else:
+        main()

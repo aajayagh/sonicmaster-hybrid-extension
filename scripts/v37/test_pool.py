@@ -37,6 +37,17 @@ class ValPoolTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             mounts('sc203-v37-seed20261202-r1')
 
+    def test_codec_and_tail_assignments(self):
+        from .pool_contract import TAIL,CODEC_ONLY,CODEC_READER,ASSETS,DATASET,PREFLIGHT
+        for owner,slug in ((READER,TAIL),(CODEC_READER,CODEC_ONLY)):
+            meta=dict(id=owner+'/'+slug,is_private=True,**mounts(slug))
+            validate_package(slug,meta,owner)
+            with self.assertRaises(ValueError):
+                validate_package(slug,meta,CODEC_READER if owner==READER else READER)
+        self.assertEqual(mounts(TAIL),dict(kernel_sources=[READER+'/'+PREFLIGHT,READER+'/'+MIX],
+            dataset_sources=[DATASET],enable_gpu=False,enable_internet=False))
+        self.assertEqual(mounts(CODEC_ONLY)['dataset_sources'],[DATASET,ASSETS])
+
     def test_duplicate_across_owners(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp)

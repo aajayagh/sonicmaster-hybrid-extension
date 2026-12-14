@@ -98,8 +98,8 @@ if __name__=='__main__':
         folder=CACHE/'packages'/slug
         meta=json.loads((folder/'kernel-metadata.json').read_text())
         ref=OWNER+'/'+slug
-        from .pool_contract import JOBS,CODEC_ONLY,DATASET,check_assignment,prevent_duplicate
-        if slug in JOBS or slug==CODEC_ONLY:
+        from .pool_contract import ALL_JOBS,DATASET,check_assignment,prevent_duplicate
+        if slug in ALL_JOBS:
             check_assignment(slug,meta,OWNER,CACHE)
         elif OWNER!=PRIMARY:
             synthetic={'sc203-v37-transferqa-r1':'e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353',

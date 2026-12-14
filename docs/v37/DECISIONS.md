@@ -54,3 +54,6 @@
 - T6.1 chỉ sau chọn T5. Kiểm SHA gói gốc, split, radar, deadzone và epoch từng seed. Một lượt GPU xuất cả hai seed, hai CPU chấm hai bộ riêng, một CPU tổng hợp cùng seed gốc. Cả ba dùng chung phiên bản CPU, cùng ánh xạ 560 ID. Chưa gửi hai lượt train lặp lại.
 
 - 14:18 VN. Đã xác minh đủ 16 nguồn định trước và 112 ID O3, điều kiện nhận từng clip, giao thức và số lượt. Giảm tương đối 0,03782% với CI95 [0,01290%, 0,10422%] nhỏ hơn ngưỡng 5%. O3 không đủ tín hiệu cục bộ để mở M4–M5 thích nghi. M6 và M7 chưa có điều kiện tiền đề. Giữ M1 hằng, đánh giá M3 cấp clip, không tăng ngân sách train.
+
+- 14:20 VN. Đối soát thêm hai tài khoản phụ, không thấy kernel hoặc dataset SC203 MedleyDB trong cả hai. Vẫn chỉ có 16 đoạn từ hai bản phối ở tài khoản chính.
+- 14:22 VN. Đăng ký [phân tích phần đuôi M1](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M1_tail.json) theo §5 trên chính bốn đầu ra M1. Dùng suất CPU thứ năm trên hoangan269 sau các phép chấm chính, không sinh thêm waveform. Mốc A0 và M0 lấy nguyên loss từ lượt M2 đã đóng băng. Phân tích này chỉ mô tả thiệt hại, không đổi quy tắc so sánh tại cùng PQ.

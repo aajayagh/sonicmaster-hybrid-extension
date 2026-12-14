@@ -108,3 +108,23 @@ def verify_m2(root,record):
     for k in ('relative_improvement','switch_fraction','m2_minus_m0','gain_retained','harm_removed'):
         if s[k]['estimate'] is not None:
             check_interval(s[k])
+
+
+def verify_m1(root,record):
+    pins=load(root/'protocol_M1_tail.json')
+    prior=load(root/'m2tail0/m2_tail.json')
+    require(record['diagnostic_only'] and record['protocol']==sha(root/'protocol_M1_tail.json'),'M1 protocol drift')
+    require(record['inputs']['manifest']==sha(root/'mix0/m1_manifest.json'),'Different M1 render')
+    require(record['inputs']['baseline']==sha(root/'m2tail0/m2_tail.json'),'Different M0 losses')
+    require(record['torch_version']==prior['torch_version'],'M1 software version drift')
+    s=record['summary']
+    require((s['sources'],s['clips'],s['draws'],s['seed'],s['tail_clips'])==(80,560,10000,42,56),'M1 resampling drift')
+    require(list(s['arms'])==pins['arms'],'Wrong M1 variants')
+    for row,original in zip(record['cases'],prior['cases'],strict=True):
+        require(all(row[k]==original[k] for k in ('source_id','sample_id','M0','A0')),'Different M0 case')
+        require(all(math.isfinite(row[k]) and row[k]>=0 for k in pins['arms']),'Invalid M1 loss')
+    for results in s['arms'].values():
+        for name in ('mrstft','delta','relative_improvement','p95','cvar90','p95_minus_m0','cvar90_minus_m0',
+                     'gain_retained','harm_removed'):
+            if results[name]['estimate'] is not None:
+                check_interval(results[name])

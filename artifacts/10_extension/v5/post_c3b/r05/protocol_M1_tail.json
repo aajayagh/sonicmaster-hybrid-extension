@@ -1,0 +1,18 @@
+{
+  "run_id": "r05",
+  "scope": "Paragraph 5, signed MR-STFT harm analysis on the four existing M1 outputs. No new model run, threshold or selection criterion.",
+  "parent": "15b583101e9e5cb18b767a8f65fc14ae63d3b136228ebb77321d9040fb0ad69c",
+  "env": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+  "a1": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+  "arms": [
+    "r0.25",
+    "r0.5",
+    "r0.75",
+    "r1"
+  ],
+  "roster": "All 560 registered IDs from 80 sources. Hash every PCM24 bitstream against the M1 GPU receipt. Reuse the exact A0 and M0 losses from m2tail0.",
+  "comparison": "H=MR-STFT(Y,C)-MR-STFT(A0,C). For each r versus M0 report paired mean loss, relative loss reduction, P95 and CVaR90 using the parent convention. No deleting sources.",
+  "retention": "On the M0 wins, sum max(-H,0) divided by the original total benefit. On M0 losses, 1 minus sum max(H,0) divided by the original total harm. Values are not clipped to [0,1]. Count sign reversals separately.",
+  "uncertainty": "BCa, paired source, 10000 draws, seed 42. Resample ratios and tails before taking differences. No extra FAD calculation or changing the matched-PQ decision.",
+  "role": "Descriptive only. Jobs use a spare fifth CPU worker and do not gate the registered M1/EnvA0 comparison."
+}
