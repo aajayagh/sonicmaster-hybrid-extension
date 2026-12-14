@@ -19,7 +19,7 @@
 | C3d.6 | DONE. Đã xác minh [8 ca thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) và 560 clip. [Tăng loss 22,78%](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json). |
 | C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Đã kiểm [chính sách M3 trên 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json). [PCM16](../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) và [PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) đã xong. Không đạt ngưỡng giảm loss. |
 | M | [M1, M2, M3 và EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
-| Xác nhận | Đã kiểm 470 bản A0. Lượt suy luận độc lập duy nhất đã gửi. Đã có [biên nhận chấm seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json), chưa có số đa seed hoặc điểm xác nhận độc lập. |
+| Xác nhận | Đã kiểm 470 bản A0. [Lượt suy luận độc lập duy nhất](../../artifacts/10_extension/v5/post_c3b/r05/independent/independent_manifest.json) đã xong và đã gửi đủ bốn lượt chấm CPU. Đã có [biên nhận chấm seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json), chưa có số đa seed hoặc điểm xác nhận độc lập. |
 | C4 | ĐÓNG. Không có quyết định qua gate. |
 
 ## Bảng đầu plan cuối

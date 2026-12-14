@@ -2180,7 +2180,7 @@
     "additional_training": 0
   },
   "blind": {
-    "state": "RENDER_SUBMITTED",
+    "state": "SCORING_SUBMITTED",
     "baseline": "blindref0-r1",
     "gpu": "blind0-r3",
     "cpu": "arm-score4-r3",
@@ -2188,7 +2188,13 @@
     "use_for_selection": false,
     "receipt": "blindref0/receipt.json",
     "seconds_reference": 3702.358490691,
-    "kappa": 0
+    "kappa": 0,
+    "render_manifest": "blind0/blind_manifest.json",
+    "manifest_sha256": "9a3a7f9edb159a8d2b58a073259de7d661697701883df823c6826c94ae373f8b",
+    "clips": 560,
+    "sources": 80,
+    "seconds_render": 1416.560918225,
+    "peak_vram_bytes": 757650432
   },
   "candidate": {
     "scope": "one fixed research candidate for T6 only",

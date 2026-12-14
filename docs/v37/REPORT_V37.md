@@ -487,3 +487,11 @@ Khi bỏ riêng từng nguồn, mức tăng loss trên toàn Val nằm trong kho
 [Phụ lục báo cáo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json) được ghi sau khi biết tổng điểm, trước khi đọc các tệp điểm từng clip. [Tổng hợp bằng CPU](../../scripts/v37/oodreport.py) mất 4,46 giây, không suy luận lại. Bootstrap ghép theo bài 10.000 lượt với seed 42, giữ đủ tám biến thể của từng bài. FAD tính từ embedding gộp trong từng lượt rồi lấy hiệu. Với hai bài chỉ có ba cách phân bổ trọng số. Những khoảng trên chỉ mô tả độ nhạy của mẫu. Không dùng chúng để suy luận cho nhạc nói chung, xét biên −0,05 PQ hay thay thế hard gate của T6.2.
 
 Đã thu hồi ba quyền xem riêng cho MedleyDB và xác minh cả ba trả HTTP 403. [Biên nhận quyền](ACCESS.jsonl). Không thay đổi ứng viên hoặc quyết định đóng C4.
+
+### T6.2 · Đã hoàn thành lượt suy luận độc lập duy nhất
+
+**Base-CTF và M0-PCM24 đều đã xuất đủ 420 clip trên 60 nguồn.** [Bản kê](../../artifacts/10_extension/v5/post_c3b/r05/independent/independent_manifest.json) có 840 SHA đầu ra. Thời gian vòng suy luận và xuất là 1.229,83 giây, đỉnh bộ nhớ cấp phát 755.376.128 byte. Bốn lượt [chấm CPU](LEASE.md) dùng cùng danh sách và cùng mã, mỗi hệ đủ 420 clip. Cần đủ biên nhận đầu vào, A0, Base-CTF và M0 mới tính hiệu ghép theo nguồn và FAD gộp. Chưa có kết quả điểm, CI hay phán quyết cho tập độc lập.
+
+### T4 · Hoàn tất xuất M0 với prompt chung
+
+**Đã xác minh 560 ID và mã băm đầu ra từ 80 nguồn.** [Biên nhận render](../../artifacts/10_extension/v5/post_c3b/r05/blind0/blind_manifest.json) khớp [A0 dùng prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json). Chỉ xuất M0 vì κ=0. Thời gian render 1.416,56 giây và đỉnh bộ nhớ GPU cấp phát 757.650.432 byte. Đã gửi phiên chấm riêng. Cần đủ điểm và CI để đối chiếu M0 với A0 trên prompt chung, rồi so M0 ở hai điều kiện prompt.

@@ -5,10 +5,10 @@ DONE T0, T1 C3d.4, T7 B6, T8. Còn thiếu ba bài đầy đủ MedleyDB, xem BL
 T2 đủ 4 parity PCM16 và 4 bộ điểm PCM24. A1 DONE, không cấu hình nào đạt guard.
 T3 EnvA0 đủ 24 dòng smoke và 1.120 dòng full. M1 đủ 4 mức, đã chuyển bộ điểm. EnvA0 không qua clip. κ=0 dự phòng.
 T3 M2 156/560 trả về A0. MR-STFT trung bình xấu hơn M0. m1tail0-r1 DONE, cả bốn mức r đều tăng loss.
-T4 blindref0-r1 DONE. blind0-r3 RUNNING lúc 03:43 VN với κ=0, chưa gửi CPU chấm.
+T4 blindref0-r1, blind0-r3 DONE, 560 ID. Đã gửi arm-score4-r3. Nhập kết quả trước khi gửi summary2-r3.
 T5 C3e và O3 DONE, dưới mức 5%. Chưa mở M4–M7. m3base0-r1 và m2tail0-r1 đã kiểm.
 T5 DONE. M3 trượt bright và tiêu chí loss. Codec đủ 560 clip, T tăng loss 22,78% so A0. Không mở R3–R5 hoặc MLP.
-T6.2 đã kiểm 470 A0 và 420 ID độc lập. independent-render-r1 RUNNING trên nthkhanh. Không gửi lại.
+T6.2 render DONE, 420 ID, 840 SHA. Đã gửi cả bốn CPU independent-column0…3-r1. Nhập đủ bốn biên nhận trước reduce.
 T6.2 giữ 5 quyền VIEWER riêng cho xác nhận, cần thu hồi và kiểm đủ cả 5 ngay sau independent-reduce-r1.
 T6.3 DONE trên 2 bài/16 clip, ΔPQ hai bài trái dấu. Đã thu 3 quyền Medley, xác minh 403. T10.2 còn thiếu 3 bài.
 T6.1 seed20261202-r1 DONE, epoch 19, biên nhận đã kiểm. seed20261203-r1 RUNNING lúc 03:43 VN. Thu hồi scope seed sau hai lượt.
