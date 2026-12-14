@@ -124,3 +124,5 @@
 - 15/12, 04:14 VN. Đã nhập bản kê xác nhận độc lập, khớp 420 ID và hai bộ 420 SHA. Đối chiếu mã đã đóng, cùng 32 tệp với gói render gốc, các phụ thuộc và phiên bản đã khóa. Bốn phiên CPU riêng tư trên nthkhanh chấm lần lượt đầu vào, A0, Base-CTF và ứng viên. Mỗi phiên dùng đủ 420 clip, không sinh lại waveform. Chỉ tổng hợp sau bốn biên nhận hợp lệ. Năm quyền T6.2 vẫn cần tới lúc đó.
 
 - 04:20 VN. Đã nhập 560 ID và SHA của M0 khi teacher dùng prompt chung. κ=0 nên không sinh thêm EnvA0. Khớp biên nhận A0, giao thức và parity. Đã gửi arm-score4-r3 một lần trên CPU. Cần biên nhận CPU trước khi gửi summary2-r3. Không lấy log 560/560 thay cho trạng thái COMPLETE.
+
+- 15/12, 05:07 VN. Đã xác minh ba cột input, A0 và Base-CTF của T6.2. Các gói chấm có cùng mã và cùng danh sách 420 ID. Arm-score4-r3 đã hoàn thành 560 clip prompt chung, khớp bản kê và bộ chấm A0. Gửi summary2-r3 duy nhất theo gói r3 đã chuẩn bị. Giữ riêng các phép so T4 và T6.2. Bảng rà soát chỉ trích điểm từ JSON của Kaggle, ghi rõ guard thiếu mẫu, mốc teacher và tâm jackknife khi có.

@@ -495,3 +495,7 @@ Khi bỏ riêng từng nguồn, mức tăng loss trên toàn Val nằm trong kho
 ### T4 · Hoàn tất xuất M0 với prompt chung
 
 **Đã xác minh 560 ID và mã băm đầu ra từ 80 nguồn.** [Biên nhận render](../../artifacts/10_extension/v5/post_c3b/r05/blind0/blind_manifest.json) khớp [A0 dùng prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json). Chỉ xuất M0 vì κ=0. Thời gian render 1.416,56 giây và đỉnh bộ nhớ GPU cấp phát 757.650.432 byte. Đã gửi phiên chấm riêng. Cần đủ điểm và CI để đối chiếu M0 với A0 trên prompt chung, rồi so M0 ở hai điều kiện prompt.
+
+### T4 · Chấm xong M0 với prompt chung
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r05/arm-score4/receipt.json) xác nhận đủ 560 clip của 80 nguồn và các tệp PQ, điểm phổ, embedding. Thời gian chấm CPU là 2.633,58 giây. Phiên bản phần mềm trùng với lượt chấm A0 dùng cùng prompt. Đã gửi bộ tổng hợp và chưa diễn giải điểm hoặc cảnh báo từ biên nhận kỹ thuật.

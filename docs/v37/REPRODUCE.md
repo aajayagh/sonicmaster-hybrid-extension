@@ -83,6 +83,10 @@ Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian 
 
 Đọc [8 ID thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) trước [560 dòng đo](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv). Trong [kết quả GPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/result.json), trường `reduction` là mức giảm tương đối của MR-STFT. Số âm nghĩa là T xấu hơn S. [Bản tổng hợp CPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) giữ CI cũ trong `original_percentile` và CI BCa trong `relative_improvement.ci95`. Bảng codec.csv giữ nguyên kết thúc dòng CRLF của Kaggle. Đổi sang LF sẽ làm sai SHA. Có thể đối chiếu trực tiếp SHA của bảng và mã ở trường `inputs`. Xem [quy ước đo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_codec_report.json) để phân biệt phép đo trước export và loss sau xuất PCM16.
 
+### Bảng rà soát các phép xác nhận
+
+[Tiện ích xuất bảng](../../scripts/v37/followup_tables.py) đọc trực tiếp JSON sau khi đã kiểm biên nhận. Các bảng `systems`, `contrasts` và `guards` mang tiền tố của từng nghiên cứu, kèm SHA của báo cáo gốc. Cột `jackknife_center` chỉ có giá trị khi khoảng FAD dùng tâm jackknife hiệu chỉnh. Cột `teacher` cho biết mốc dùng để tính từng guard, kể cả mốc A0 với prompt chung. Ô trống khi không có quan sát không mang nghĩa là đạt. Chẳng hạn, bộ piano độc lập không có clip mang nhãn vocal.
+
 ## Kiểm tra bổ sung trên máy điều phối SC203
 
 Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Điều kiện đầu đã trượt nên không mở C4 kể cả khi các điều kiện sau đạt. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.
