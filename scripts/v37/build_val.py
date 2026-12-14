@@ -37,6 +37,11 @@ def build(stage,part,attempt):
         datasets+=['sc203-v36-val-a0-blind']
         kernels+=['sc203-v37-summary1-r1']
         extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
+    if stage=='listening_job':
+        paths+=['scripts/v37/listening.py','scripts/v37/export.py']
+        extra['listener.html']=Path('scripts/v37/listener.html').read_bytes()
+        extra['candidate.json']=(R/'candidate.json').read_bytes()
+        kernels+=['sc203-v37-render0-r1','sc203-v37-render1-r1','sc203-v37-export0-r1','sc203-v37-export1-r1','sc203-v37-export2-r1']
     if stage=='seedeval':
         paths+=['scripts/v37/export.py','scripts/v37/summary.py']
         extra['candidate.json']=(R/'candidate.json').read_bytes()
@@ -52,6 +57,7 @@ def build(stage,part,attempt):
         datasets+=['aajayagh/sc203-frozen-assets-20261104']
     extra['build.json']=json.dumps(dict(stage=stage,part=part,commit_base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         registry=hashlib.sha256(reg).hexdigest(),files={str(k):hashlib.sha256(v).hexdigest() for k,v in {**files,**extra}.items()})).encode()
-    return pack(f'sc203-v37-{stage}{part}-r{attempt}','scripts.v37.'+stage,paths,extra,kernels,datasets,
-                gpu=stage in ('render','mix','blind','oracle','codec','seedeval'),internet=stage=='codec',args=[str(part)])
+    short_name=stage.replace('_','-')
+    return pack(f'sc203-v37-{short_name}{part}-r{attempt}','scripts.v37.'+stage,paths,extra,kernels,datasets,
+                gpu=stage in ('render','mix','blind','oracle','codec','seedeval'),internet=stage in ('codec','listening_job'),args=[str(part)])
 if __name__=='__main__':build(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))

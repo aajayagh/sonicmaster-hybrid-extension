@@ -65,3 +65,9 @@ Mỗi hàng có 80 nguồn/560 clip, hiệu so F111. Hai shard v2 đã chạy tr
 ## T6.2 và T10 · Nguồn ngoài
 
 Đã chuẩn bị [110 bản MAESTRO khác nhau](../../artifacts/10_extension/v5/post_c3b/r05/external/maestro_manifest.json) gồm 60 nguồn xác nhận, 10 bản dài trong đó và 50 nguồn dành riêng cho C5. Đây là piano độc tấu. Không ngoại suy ra toàn bộ nhạc có giọng hát. [Biên nhận IR](../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) gồm 20 POLIPHONE, 12 phản hồi phòng Detmold dùng cho xác nhận và 17 phản hồi khác cho C5. Không phục hồi được danh sách OpenAIR gốc. Chưa chấm ứng viên. Không có kết quả người nghe. [Hướng dẫn nghe](LISTENING_PACK.md) và hai bản sao tại drafts.
+
+### T6.2 · Đối soát sau sinh dữ liệu
+
+Đã sinh đủ 420 clip trên 60 bản độc lập và 50 trường hợp C5 riêng. Không trùng ID nguồn. Chuỗi suy hao gồm 240 Single, 120 Double và 60 Triple. Dữ liệu là piano, do đó không có nhãn vocal trong khi Val có 39. Có 30 trường hợp stereo trên 420 clip, Val có 81 trên 560. Có 22 clip bị clipping ẩn trong tập độc lập. [Phân bố](../../artifacts/10_extension/v5/post_c3b/r05/external/audit.json) · [Tham số từng clip](../../artifacts/10_extension/v5/post_c3b/r05/external/corruptions.json) · [C5](../../artifacts/10_extension/v5/post_c3b/r05/external/c5.json). Nhóm chưa chấm ứng viên. Các chỉ số chất lượng và hard gate chưa có kết luận.
+
+Ở bước tạo dữ liệu, Kaggle dừng phiên đầu do thay đổi API mô phỏng phòng. Phiên thứ hai dùng phép chuyển đổi của mã pyroomacoustics cũ, giữ nguyên seed và roster. Không có lần đánh giá xác nhận nào trước hoặc trong hai bước này.

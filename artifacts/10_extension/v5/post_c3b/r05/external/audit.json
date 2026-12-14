@@ -1,0 +1,66 @@
+{
+  "generated": {
+    "xband": 57,
+    "bright": 22,
+    "punch": 27,
+    "warm": 28,
+    "clip": 67,
+    "small": 25,
+    "comp": 78,
+    "mud": 24,
+    "real": 63,
+    "mix": 58,
+    "big": 28,
+    "mic": 43,
+    "stereo": 30,
+    "dark": 27,
+    "volume": 32,
+    "airy": 21,
+    "boom": 11,
+    "clarity": 19
+  },
+  "val": {
+    "xband": 66,
+    "vocal": 39,
+    "real": 86,
+    "clip": 96,
+    "big": 34,
+    "mic": 43,
+    "clarity": 26,
+    "mix": 70,
+    "punch": 40,
+    "mud": 28,
+    "stereo": 81,
+    "warm": 35,
+    "comp": 89,
+    "boom": 12,
+    "airy": 27,
+    "volume": 25,
+    "small": 24,
+    "bright": 30,
+    "dark": 29
+  },
+  "confirm_sources": 60,
+  "confirm_clips": 420,
+  "reference_sources": 80,
+  "reference_clips": 560,
+  "hidden_clipping": 22,
+  "p10_p50_p90": {
+    "delta_rms_db": [
+      -7.998819017410278,
+      0.40052084624767303,
+      15.039827632904057
+    ],
+    "relative_error_db": [
+      -8.697970199584962,
+      0.8142924308776855,
+      14.06727123260498
+    ],
+    "near_clip": [
+      0.0,
+      0.0,
+      0.014009863945578247
+    ]
+  },
+  "scope": "MAESTRO instrumental. Val tag audit only until Val audio is verified. Detmold replaces unavailable selected OpenAIR files. Source namespace, exact PCM within cohort and Val FLAC hashes checked. No test access."
+}

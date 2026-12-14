@@ -1,0 +1,454 @@
+{
+  "rows": [
+    {
+      "source_id": "maestro_31ff02d9085f016b",
+      "sample_id": "maestro_31ff02d9085f016b",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "164ad1d2846be354e30cd1015fc9e7485d1fb632b0cdd775bfffba24f9b188b5"
+    },
+    {
+      "source_id": "maestro_f2fdd0b1d71e6021",
+      "sample_id": "maestro_f2fdd0b1d71e6021",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "a8431799c32130366ae8aac252e4bc94e8a673569307634bf25f4dd36970bce6"
+    },
+    {
+      "source_id": "maestro_f52bf91161366418",
+      "sample_id": "maestro_f52bf91161366418",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "bea257f8f81b1b4ade1d895b5a6960db45ff63e0c5ece10c38a99df586a6d8a4"
+    },
+    {
+      "source_id": "maestro_4b583592c9b3d187",
+      "sample_id": "maestro_4b583592c9b3d187",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "9af2a43413e4f8ee2da5907f7ccb5a40f7edfe3cd042b084e9d858ee857e1fd9"
+    },
+    {
+      "source_id": "maestro_d4a37af4027f4fa4",
+      "sample_id": "maestro_d4a37af4027f4fa4",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "02ee8b1d8fff007ccba3f384adcc87d1dc25ce95b557f1598f941db33de8b6ec"
+    },
+    {
+      "source_id": "maestro_bf305a9a41dfe2e1",
+      "sample_id": "maestro_bf305a9a41dfe2e1",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "a815149e6982f5e55631b50f927803395ae7d4d0834cf0deaf69912423f29274"
+    },
+    {
+      "source_id": "maestro_e5b808a7bce4562e",
+      "sample_id": "maestro_e5b808a7bce4562e",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "403d846d3f82489281f12d3487a5ce1d61042a33fa287eb9b4a73711a96144f5"
+    },
+    {
+      "source_id": "maestro_76374c958e6dec3e",
+      "sample_id": "maestro_76374c958e6dec3e",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "ca10af549a80bb08ef0c37102ad7c3e13f5ce33a20d1b8c16a58a2097575129e"
+    },
+    {
+      "source_id": "maestro_4f441cf7fbaf884f",
+      "sample_id": "maestro_4f441cf7fbaf884f",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "96fb2aa39bbbea56bbb9e7da83f2b0f3083216ec498a76bf4006fe5a23274e1b"
+    },
+    {
+      "source_id": "maestro_745599c04c0bd256",
+      "sample_id": "maestro_745599c04c0bd256",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "b07afdcfece66f94f7e4dcce8c2c5e6d155234cf11919f6d06354ede9b44934f"
+    },
+    {
+      "source_id": "maestro_8ebaeb523ab6acac",
+      "sample_id": "maestro_8ebaeb523ab6acac",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "60befda19eb3a676b194927940120f8b459251cf1c8d3f61b5a88b84aa4c52fb"
+    },
+    {
+      "source_id": "maestro_0110146e26689d24",
+      "sample_id": "maestro_0110146e26689d24",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "a39d24165e6185dac45bcca2fae84e3308585724de08f2287e7872ae8c79a48c"
+    },
+    {
+      "source_id": "maestro_f79162608ad18e9b",
+      "sample_id": "maestro_f79162608ad18e9b",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "f87a5f786e7d054f36009c0a7d078a185a287de9b423a17c4a5fc1e8c1998bb9"
+    },
+    {
+      "source_id": "maestro_50a7a8850a9397ce",
+      "sample_id": "maestro_50a7a8850a9397ce",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "5daf38dc4a8538846e234e0faa6ab183dec1786d0973d8dd3b4c9dde36329a6a"
+    },
+    {
+      "source_id": "maestro_77a0033d8a85b359",
+      "sample_id": "maestro_77a0033d8a85b359",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "616b27d466459db788cf73d621cba303329acdfd2c53fca4d61ce7746bdcd3a7"
+    },
+    {
+      "source_id": "maestro_c7001cf5d9dbd4f2",
+      "sample_id": "maestro_c7001cf5d9dbd4f2",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "d54e5434f9ee373fb29484a5b35b3adf599debe71e8cea3598e76efd0b47508d"
+    },
+    {
+      "source_id": "maestro_01ef00c71c436407",
+      "sample_id": "maestro_01ef00c71c436407",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "7303a9be24a7ab39e953b33ecf4be27520e529e4cc42f0d7c5c7eee1fc55cef9"
+    },
+    {
+      "source_id": "maestro_cf44e91cca306d59",
+      "sample_id": "maestro_cf44e91cca306d59",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "367dd87d61e43e7ba92c6dbe4b2d2b3164231122a2b28b0a7a30e8d43d6562e0"
+    },
+    {
+      "source_id": "maestro_abcd456f769f5770",
+      "sample_id": "maestro_abcd456f769f5770",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "f4bb1fe3964733e23f4db26c3d8b477ad7da42b3744ba863358350e05b0854bf"
+    },
+    {
+      "source_id": "maestro_0f4992c93bcddf91",
+      "sample_id": "maestro_0f4992c93bcddf91",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "d8e6aa8a6593be14da94db8e05a9bfbfdb5a76d84276ebe59655787a39a8e7b8"
+    },
+    {
+      "source_id": "maestro_d38d41a7870c228e",
+      "sample_id": "maestro_d38d41a7870c228e",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "f1d9b1040aae40e8d641cde2fa2bbd4a0d2c88903816a206bb8b642f29659633"
+    },
+    {
+      "source_id": "maestro_b05297a8f2e39535",
+      "sample_id": "maestro_b05297a8f2e39535",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "b3ac0d89020a2a678cccb2fd45a46327ed99d42c16e0be3d24c398c356653bfc"
+    },
+    {
+      "source_id": "maestro_600fa24502cee45c",
+      "sample_id": "maestro_600fa24502cee45c",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "df69bfbcbb40cd2252298c0971d3dcf929cf8defdf2e3132e0c689acf64389d9"
+    },
+    {
+      "source_id": "maestro_88089381c91055ce",
+      "sample_id": "maestro_88089381c91055ce",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "253fb7dd80dfd5cba72febea70fdf7b2605614ee38874d912f798b1be89f5fb4"
+    },
+    {
+      "source_id": "maestro_089b4a213759ee43",
+      "sample_id": "maestro_089b4a213759ee43",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "3a21ef46e2b65c8ac10c62084a463c2ee1e312feb1de7c9c0988149abb7cba19"
+    },
+    {
+      "source_id": "maestro_3e5a41362b2b9b1a",
+      "sample_id": "maestro_3e5a41362b2b9b1a",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "2abdb6028c2687c5e593d223dfb41a416465f0fdfa48304019a3c0bab80ba89e"
+    },
+    {
+      "source_id": "maestro_1912a948b5d8e3f7",
+      "sample_id": "maestro_1912a948b5d8e3f7",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "f1e7de943d20422ba9f11324043c00c83fa33ea40b6740a551d74374364b7e3c"
+    },
+    {
+      "source_id": "maestro_526584eceac5e73a",
+      "sample_id": "maestro_526584eceac5e73a",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "825fe3886b15b842c6cf40bde049231611bd6460e5143c10a2dcc82a009bd10d"
+    },
+    {
+      "source_id": "maestro_a7664f59a70007be",
+      "sample_id": "maestro_a7664f59a70007be",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "54e459e4ed200fdf4057ce8a4ccc91b82f35b220343c9dbb1f67a410fb9843b7"
+    },
+    {
+      "source_id": "maestro_0c4649bcdc08d3fe",
+      "sample_id": "maestro_0c4649bcdc08d3fe",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "82207234c549dbbcb34d85f0f44bd08e3932ba2af97750318305205cb4b18dc7"
+    },
+    {
+      "source_id": "maestro_2cc37f213c21a349",
+      "sample_id": "maestro_2cc37f213c21a349",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "fb9f79b0581f04693efecd6c87d286592d2d6f0f468ad5331919ed377bbcfc6f"
+    },
+    {
+      "source_id": "maestro_af10c9ac0a405a14",
+      "sample_id": "maestro_af10c9ac0a405a14",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "4d9be2ec499cf2486cc980cb32fea9e2d565d4e8d9627d6cff272e4b6710b8b0"
+    },
+    {
+      "source_id": "maestro_86220745d4d27cbf",
+      "sample_id": "maestro_86220745d4d27cbf",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "7561359a849bb3d94814027b8c559d5e93127d3eeb33d89eb3cabf4b54c64b3b"
+    },
+    {
+      "source_id": "maestro_8e8ec73fbd25c758",
+      "sample_id": "maestro_8e8ec73fbd25c758",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "7e02893848a9105d3ae2d3885a8e0f0a9e7cc6af68af2a98c2a65448929b13bc"
+    },
+    {
+      "source_id": "maestro_d2f2a2970bd75533",
+      "sample_id": "maestro_d2f2a2970bd75533",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "30b88d2942b90370cc586e7a84ca6991d69be8f7fbf6b5dbd7269e9147519716"
+    },
+    {
+      "source_id": "maestro_775821ac3f53d6b8",
+      "sample_id": "maestro_775821ac3f53d6b8",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "67497ba15b8e4b28b57f64eb71ee43d627528c1d2a7b99fc490dc06890046086"
+    },
+    {
+      "source_id": "maestro_afc58b6824a93cb2",
+      "sample_id": "maestro_afc58b6824a93cb2",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "c3990b3f3422cc7def61fec937e938571eea33bc08d94304b35ebf5a2c0e9b48"
+    },
+    {
+      "source_id": "maestro_2362a8dda79e5521",
+      "sample_id": "maestro_2362a8dda79e5521",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "068bbeb7931317eb9bb4704a15c07dd15cba43abcb7ca20517e242b8b560dead"
+    },
+    {
+      "source_id": "maestro_60aeaa5eff4a65ae",
+      "sample_id": "maestro_60aeaa5eff4a65ae",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "c935643b4e5693ba835ec604892caf954099aef5f4db7f5ee55e46402395aace"
+    },
+    {
+      "source_id": "maestro_51075ae0a299259a",
+      "sample_id": "maestro_51075ae0a299259a",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "314855046a758209382a5bc29938130f447b8b341631f3c8566d4ee135550016"
+    },
+    {
+      "source_id": "maestro_79568024e2d39106",
+      "sample_id": "maestro_79568024e2d39106",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "f921086a32cc13207d73d6b1e72b22238a19bc8d03474795f2ff1e6560b8feea"
+    },
+    {
+      "source_id": "maestro_4bbde0c1fd7f7880",
+      "sample_id": "maestro_4bbde0c1fd7f7880",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "d10a9206ab960bc5f5af72004a2a875911e5f2fe99bb8c6e9b9048c6fd040089"
+    },
+    {
+      "source_id": "maestro_f39c83cfb891f5e5",
+      "sample_id": "maestro_f39c83cfb891f5e5",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "6dcb7744635bf2b01d77440b0f06dcd5977157bdbcc64b78883b5b584a426de0"
+    },
+    {
+      "source_id": "maestro_27eac186db0290dc",
+      "sample_id": "maestro_27eac186db0290dc",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "41ebbd3847d75693f028061c79885f6aec6169854c1715eb919840e6e185766b"
+    },
+    {
+      "source_id": "maestro_9bfaa49e2ad2462a",
+      "sample_id": "maestro_9bfaa49e2ad2462a",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "8b8afb787e260c85bf4221d3c6ae1a38b33ddb2366726f8ef492c6c3f98deb6c"
+    },
+    {
+      "source_id": "maestro_19eb5919cbaabfaa",
+      "sample_id": "maestro_19eb5919cbaabfaa",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "d1e9654e0649474089907d6f6d4c3ba634403f9eca8bbe6e55b2f96744198bd3"
+    },
+    {
+      "source_id": "maestro_cb2e64a01a2faeda",
+      "sample_id": "maestro_cb2e64a01a2faeda",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "93549ba41f26ef364d3668edef3da19c66912b0f856bd718730e1f0cfe9ef05f"
+    },
+    {
+      "source_id": "maestro_6ad36f8c146bcdf4",
+      "sample_id": "maestro_6ad36f8c146bcdf4",
+      "degradations": [
+        "bright"
+      ],
+      "prompt": "Restore the high frequencies to brighten this music.",
+      "input_sha256": "515a34ec2f4f1d14bc0cc9a8fc8047260254f00cbc5b9dc1b8e39b97e8b149f6"
+    },
+    {
+      "source_id": "maestro_4832ff94faec11f8",
+      "sample_id": "maestro_4832ff94faec11f8",
+      "degradations": [
+        "real"
+      ],
+      "prompt": "Remove the excess reverberation from the music.",
+      "input_sha256": "2f6bf5626dab3ac36d22638e0d8923ae5233759917d80cb8f6cee06160bb450f"
+    },
+    {
+      "source_id": "maestro_160a73633a8d11ee",
+      "sample_id": "maestro_160a73633a8d11ee",
+      "degradations": [
+        "clip"
+      ],
+      "prompt": "Reduce the clipping and reconstruct the lost audio, please.",
+      "input_sha256": "50acb1ab3a2f57cacc338dfb9146402626b1cbe86a4878d129cbbe55a5b68116"
+    }
+  ]
+}

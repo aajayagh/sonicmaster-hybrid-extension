@@ -39,3 +39,7 @@
 - sc203-hybrid-v36 ở bao/v5-blindprompt-ext-valgen aac5149 sạch trước khi liên kết docs/v37. Worktree codex/v5-plan sạch tại cbc3f56 trùng origin trước merge. Không có commit V37 cũ. Chỉ mở rộng sparse checkout cho các đường cần thiết.
 - sc203 ở master chưa có commit. Có bản cục bộ deliverables/V5-nghien-cuu-gamma-20261210.zip và ba thư mục v5-gamma-dev-20261210, v5-gamma-followup-20261210, v5-tone-width-20261210. Không dùng làm điểm C3. Không thấy tệp mới tương ứng ở sc203-ag-v26, sc203-ag-v34, sc203-lanes. Không có CLAUDE_REVIEW_20261213.md trong các thư mục đã kiểm. Không mở nội dung dữ liệu khóa.
 - Dùng docs/KAGGLE_POOL.md tại sc203/.worktrees/research-v5-panel và SDK cũ trong .git/v36-runtime. Cache riêng .git/v37. Chưa cấp quyền tạm. [Lịch sử submit](LEASE.md).
+
+## Kiểm tra lại ngày 14/12, 09:45 VN
+
+Đã phục hồi [640 file tham chiếu](../../artifacts/10_extension/v5/post_c3b/r05/reference_receipt.json) qua sc203-v37-ref-r1, khớp cả danh sách SHA ban đầu. [External](../../artifacts/10_extension/v5/post_c3b/r05/external) có đủ 420 trường hợp độc lập và 50 mẫu C5. V37 đã cấp **READER tạm thời** cho hai tài khoản của pool để chạy các fold chẩn đoán. Biên nhận [ACCESS](ACCESS.jsonl) ghi từng thay đổi và [LEASE](LEASE.md) ghi từng phiên. Chưa chấm ứng viên và không dùng kết quả ngoài cho chọn cấu hình.
