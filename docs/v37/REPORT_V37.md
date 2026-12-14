@@ -79,3 +79,21 @@ Không trùng PCM chính xác giữa 60 đoạn độc lập và 80 đoạn Val.
 **Kiểm thêm khi cho phép lệch mốc audio.** Dò 110 đoạn MAESTRO theo độ dịch thời gian với 500 crop C3 và lưới lấy mẫu trên 80 đoạn Val đủ độ dài. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json) có tương quan lớn nhất 0,486, không chạm mức cảnh báo 0,80. Phạm vi không bao gồm phần ngoài crop của 420 nguồn train, bản phối khác, thay tốc độ hoặc chuyển giọng. Không mở Official Test.
 
 **C3e, kiểm kê giữa lượt.** Đã kiểm bốn fold 0, 2, 3, 4. Mỗi fold đủ 84 nguồn và 588 dòng duy nhất, loss và feature hữu hạn. [Biên nhận từng fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/oof). Chưa xét thắng thua. Cả hai tài khoản phụ nhận HTTP 403 sau khi thu hồi quyền tạm, xem [biên nhận truy cập](ACCESS.jsonl).
+
+### T2 · Parity PCM16, cặp đầu
+
+Learned và M0 khớp PQ từng clip trên 80 nguồn/560 clip. [Sai lệch guard lớn nhất](../../artifacts/10_extension/v5/post_c3b/r05/parity0.json) lần lượt là 4,16×10⁻¹⁷ và 5,55×10⁻¹⁷. Sai lệch PQ bằng 0 cho cả hai. Đây là phép kiểm kỹ thuật trên PCM16, không đổi kết luận trượt hard gate của C3b.
+
+## T5 · C3e ngoài fold
+
+**R1 đáng kiểm trên clip đủ độ dài.** Khi giữ V5 ở 80% clip, R1 có loss thấp hơn R0, còn R2 cao hơn. Mức giảm của R1 còn xa ngưỡng tương đối 5%. Kết quả này mở chẩn đoán M3 và chưa cho phép thay ứng viên.
+
+| Đầu vào dự báo | AUROC | AUPRC | MR-STFT ở 80% | Δloss so R0 [CI95] | PQ −0,05 / gate |
+|---|---:|---:|---:|---|---|
+| R0, utility | 0,8224 | 0,4765 | 1,04592 | Mốc | Chưa chấm trên crop |
+| R1, 28 đặc trưng radar | 0,9058 | 0,5770 | 1,03853 | −0,00739 [−0,01345, −0,00329] | Chưa chấm trên crop |
+| R2, chênh lệch P và S | 0,6687 | 0,2136 | 1,06833 | +0,02241 [0,01792, 0,02731] | Chưa chấm trên crop |
+
+Mỗi hàng dùng 420 nguồn, 2.940 crop 5 giây. Mỗi fold giữ ngoài 84 nguồn. Ở coverage 0,8, 2.352 crop giữ V5. Tỷ lệ trường hợp MR-STFT của V5 xấu hơn A0 là 10,85%. Logistic cho dự báo nhị phân, ridge cho chênh lệch loss. Mọi chuẩn hóa chỉ dùng các fold fit. Khoảng tin cậy ghép theo nguồn tính trên hiệu loss của các quyết định đã chọn. [Điểm phân loại](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) · [Risk–coverage](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv) · [Biên nhận và thời gian](../../artifacts/10_extension/v5/post_c3b/r05/c3e/oof).
+
+Đã [đăng ký M3](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) sau sàng lọc crop, trước khi đo trên Val. Dùng 28 đặc trưng từ X và S đã căn, so cùng số quyết định giữ V5 với M2. Tách kết quả PCM16 và PCM24. Không chọn κ, seed hay đổi ứng viên theo phân tích này.

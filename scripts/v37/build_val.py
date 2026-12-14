@@ -37,6 +37,11 @@ def build(stage,part,attempt):
         datasets+=['sc203-v36-val-a0-blind']
         kernels+=['sc203-v37-summary1-r1']
         extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
+    if stage=='m3':
+        paths+=['scripts/v37/export.py','scripts/v37/summary.py']
+        kernels+=['sc203-v37-render0-r1','sc203-v37-m3fit-r1']
+        extra['protocol_M3.json']=(R/'protocol_M3.json').read_bytes()
+        if part==1:kernels+=['sc203-v37-render1-r1','sc203-v37-export0-r1','sc203-v37-m30-r1']
     if stage=='listening_job':
         paths+=['scripts/v37/listening.py','scripts/v37/export.py']
         extra['listener.html']=Path('scripts/v37/listener.html').read_bytes()

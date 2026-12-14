@@ -174,7 +174,7 @@
     "design": "16 sources, see protocol_diagnostics.json"
   },
   "C3e": {
-    "state": "IN_PROGRESS",
+    "state": "OOF_COMPLETE",
     "purpose": "diagnostic on 5 s OOF training crops",
     "folds_submitted": 5,
     "receipts": "../../../../../docs/v37/LEASE.md",
@@ -207,15 +207,111 @@
         "output_sha256": "84768a32dd551b6d7bf9578d1aab576d3fe3c0cf2dc8b22b93e3d8b9f8814b50",
         "checkpoint_sha256": "964e631495a3e7b7f3767c835f3cec83188b0e7c93082675c8cb57e29b77107e",
         "seconds": 5046.000408534
+      },
+      "fold_1": {
+        "clips": 588,
+        "epoch": 20,
+        "output_sha256": "f5f8508c74bd5e0278b1817ca2e34b04126fd92612545a16dc41cdabae79d679",
+        "checkpoint_sha256": "2453e94fb7978ed6103f56829ea0199aed287f77075f8d7cfb4e26874afdf39a",
+        "seconds": 4926.351336967
       }
     },
-    "temporary_readers": "revoked, verified 403 for both on 14 Dec"
+    "temporary_readers": "revoked, verified 403 for both on 14 Dec",
+    "cost_method": "seconds per job from /receipt.json. Includes radar training, Stage 2 and held-out evaluation. Wall times overlap.",
+    "metrics": {
+      "sources": 420,
+      "clips": 2940,
+      "seconds_per_crop": 5,
+      "arms": {
+        "R0": {
+          "auroc": 0.8223954340335293,
+          "auprc": 0.47650624856866336,
+          "brier": 0.07465365731839757,
+          "ece": 0.01892311623331292,
+          "spearman": 0.804602193591785,
+          "top5_recall": 0.061224489795918366
+        },
+        "R1": {
+          "auroc": 0.9057802963524655,
+          "auprc": 0.5770003617583268,
+          "brier": 0.06400998732239606,
+          "ece": 0.014234684890608133,
+          "spearman": 0.8526473591525671,
+          "top5_recall": 0.20408163265306123
+        },
+        "R2": {
+          "auroc": 0.6687055001859827,
+          "auprc": 0.21356064178806633,
+          "brier": 0.09311755617517788,
+          "ece": 0.007671708732311891,
+          "spearman": 0.33831642761126696,
+          "top5_recall": 0.2108843537414966
+        }
+      },
+      "prevalence": 0.10850340136054422,
+      "eligible_for_full_length_check": [
+        "R1"
+      ]
+    },
+    "coverage_80": [
+      {
+        "arm": "R0",
+        "coverage": "0.8",
+        "keep": "2352",
+        "loss": "1.0459189700330196",
+        "delta": "0.0",
+        "low": "0.0",
+        "high": "0.0",
+        "wins_preserved": "True"
+      },
+      {
+        "arm": "R1",
+        "coverage": "0.8",
+        "keep": "2352",
+        "loss": "1.038533010125971",
+        "delta": "-0.007385959907048414",
+        "low": "-0.013453019559190062",
+        "high": "-0.003290832404832682",
+        "wins_preserved": "True"
+      },
+      {
+        "arm": "R2",
+        "coverage": "0.8",
+        "keep": "2352",
+        "loss": "1.0683301543196042",
+        "delta": "0.02241118428658466",
+        "low": "0.01792303120372252",
+        "high": "0.027308657245520267",
+        "wins_preserved": "False"
+      },
+      {
+        "arm": "oracle",
+        "coverage": "0.8",
+        "keep": "2352",
+        "loss": "1.0325104195548565",
+        "delta": "-0.013408550478163219",
+        "low": "-0.019749400118545063",
+        "high": "-0.009458065326540673",
+        "wins_preserved": "True"
+      },
+      {
+        "arm": "random",
+        "coverage": "0.8",
+        "keep": "2352",
+        "loss": "1.0982790984973616",
+        "delta": "0.05236012846434197",
+        "low": "0.04613056423611468",
+        "high": "0.05842761171495625",
+        "wins_preserved": "False"
+      }
+    ],
+    "next": "M3 full length check, below 5 percent promotion threshold"
   },
   "A1": {
     "state": "IN_PROGRESS",
     "measured": "old C3b guard replay only",
     "preflight": "selfcheck.json",
-    "stage": "640 files reverified. First pair rendering, second pair not started."
+    "stage": "Learned and M0 pass all PCM16 technical tolerances, Base and fixed rendering"
   },
   "EnvA0": {
     "state": "PACKAGED",
@@ -224,7 +320,12 @@
   "M0": "PCM16 baseline only. No selection from C3b.",
   "M1": "PACKAGED, pending A1",
   "M2": "PACKAGED, pending A1",
-  "M3": "pending held-out signal versus R0 at matched coverage",
+  "M3": {
+    "state": "IN_PROGRESS",
+    "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
+    "protocol": "protocol_M3.json",
+    "task": "maitvng/sc203-v37-m30-r1"
+  },
   "M4": "pending incremental local evidence versus M3",
   "M5": "old r04 fixed sweep favors F111. Adaptive intervention requires incremental local evidence.",
   "M6": "requires M5 signal and matched retraining",

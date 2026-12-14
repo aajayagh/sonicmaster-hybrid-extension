@@ -1,0 +1,11 @@
+{
+  "run_id": "r05",
+  "role": "diagnostic development, never a C4 selection by itself",
+  "trigger": "C3e OOF R1 beat R0 at coverage 0.8 with paired upper CI below zero and retained wins. R2 did not.",
+  "train": "Use all 2940 existing source-held-out observations only. StandardScaler and Ridge(alpha=1) for continuous harm, LogisticRegression(C=1,max_iter=2000) for binary harm. No additional neural training.",
+  "signal": "Mean of the same 28 LayerNorm radar cues across the eight-second chunk grid. M0 and A0 are fixed. Only x and aligned s are observed.",
+  "primary": "At the number of decisions kept by M2 at its predeclared threshold, keep M0 on the lowest predicted harms, breaking ties by sample ID. Labels and clean excluded. This matched-coverage diagnostic is not an online policy.",
+  "secondary": "Coverage 0.8 as in the OOF diagnostic. Absolute threshold fixed at training prediction quantile 0.8, with achieved coverage reported.",
+  "comparison": "First evaluate held-out full-track signal using the stored PCM16 exports corresponding to the OOF objective, then re-use the precommitted selection on A1 PCM24. Pair over source ID, seed 42, 10000 draws. Do not promote without 5 percent loss decrease, lower CI above zero, delta PQ >= -0.01, delta FAD <=0.005, and independent confirmation.",
+  "higher_features": "Require persistent R1 improvement over R0 on full tracks at matched coverage before investing in R3-R5. M4-M5 require separate local evidence."
+}
