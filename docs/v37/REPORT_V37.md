@@ -422,3 +422,36 @@ M3 có guard clip −0,00383 [−0,04445, +0,00110] trên 63 nguồn và 96 clip
 [Bộ tổng hợp](../../scripts/v37/m3.py) ghép điểm A0 và M0 đã lưu theo ID. [Lượt M2 riêng](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) chấm lại sau khi xuất PCM24. Hai cách khớp 156 quyết định, cả 15 guard, MR-STFT trung bình và FAD. Chênh lệch tuyệt đối PQ của M2 là 4,65 × 10⁻⁷ trên toàn Val và 1,17 × 10⁻⁶ trên nhóm reverb. Chênh lệch KL×1000 tương ứng là 4,25 × 10⁻⁷ và 1,09 × 10⁻⁶. Các sai lệch này nhỏ hơn một phần nghìn biên khoa học, giữ nguyên cả hai bộ điểm. Chưa quy nguyên nhân cho một phép tính cụ thể.
 
 Hai lượt tổng hợp CPU mất 248,86 giây cho PCM16 và 246,03 giây cho PCM24. Thời gian GPU ghi đặc trưng là 1.338,86 giây. Các lượt dùng lại loss và điểm đã có, nên các số này không phải phép đo độ trễ triển khai M3. [Quyết định](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) · [Bảng các phương pháp](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md).
+
+## T5 · C3d.6 khép lại chẩn đoán codec
+
+**Cách trừ phần sai khác do codec làm tăng MR-STFT trung bình 22,78% so với A0 trên Val, CI95 [18,67%, 27,60%].** Trên 292 clip mà A0 vốn làm tốt hơn đầu vào, mức tăng là 49,99% [42,96%, 57,78%]. Nhánh này trượt ngay tiêu chí giảm loss 5%. Giữ nguyên tín hiệu A0 đưa vào V5. Không thay đổi [ứng viên](CONFIG_CANDIDATE.md) hay quyết định [đóng C4](NO_C4_REPORT.md).
+
+### Kiểm tra tín hiệu trước khi so chất lượng
+
+X là đầu vào suy hao, N là X sau một vòng mã hóa và giải mã không phục hồi, S là đầu ra A0 trước khi kẹp biên. Tín hiệu thử là T = X + (S − N). [Tám ca đầu tiên](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) đều tái lập A0 sau xuất PCM16 đến từng mẫu. [Cả 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv) tiếp tục khớp. Sai số tuyệt đối lớn nhất của đẳng thức S − X = (N − X) + (S − N) là 2,38 × 10⁻⁷, dưới mức 2 × 10⁻⁶. T được tính trong miền float và so với S sau cùng phép kẹp biên và xuất PCM16. Không dùng tín hiệu A0 đã lượng tử hóa để tính S − N.
+
+### So sánh ghép theo nguồn
+
+| Nhóm | Nguồn / clip | Loss X | Loss A0 | Loss T | T − A0 [CI95] | Giảm tương đối [CI95] |
+|---|---:|---:|---:|---:|---|---|
+| Toàn Val | 80 / 560 | 1,68487 | 1,37478 | 1,68791 | 0,31312 [0,25652, 0,37615] | −22,78% [−27,60%, −18,67%] |
+| A0 tốt hơn X | 79 / 292 | 2,40684 | 1,39355 | 2,09012 | 0,69657 [0,60336, 0,79765] | −49,99% [−57,78%, −42,96%] |
+
+Cột cuối bằng 1 trừ tỷ số tổng loss của T trên tổng loss của A0. Giá trị âm nghĩa là T làm tăng loss. Nhóm A0 tốt hơn X được xác định bằng chính MR-STFT và chỉ dùng để mô tả. Trong từng lượt bootstrap, giữ các biến thể đi cùng nguồn và tính lại tỷ số trên cùng các nguồn. [Báo cáo BCa](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) dùng 10.000 lượt, seed 42, kiểm lại ước lượng điểm và CI percentile của [worker gốc](../../artifacts/10_extension/v5/post_c3b/r05/codec0/result.json). Cả hai khoảng được lưu, bảng dùng BCa theo [giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_diagnostics.json).
+
+Khi bỏ riêng từng nguồn, mức tăng loss trên toàn Val nằm trong khoảng 22,09% đến 23,31%. Không lần nào T có lợi. Giữ đủ 80 nguồn trong phân tích chính. Mốc A0 trên GPU là 1,37478384, so với 1,37477460 ở [phép đo CPU M2](../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json). Độ lệch trung bình dưới 10⁻⁵. So sánh T và A0 luôn dùng số cùng lượt trên GPU.
+
+### Đặc trưng trước khi kẹp biên
+
+| Tín hiệu | Đỉnh tuyệt đối trung bình [CI95] | Số clip có đỉnh > 1 | Cosin pha trung bình so X [CI95] | Độ lệch tuyệt đối trung bình, mẫu [CI95] |
+|---|---|---:|---|---|
+| N | 1,06085 [1,01928, 1,10508] | 231 | 0,86230 [0,84225, 0,87827] | 0,152 [0,105, 0,241] |
+| S | 1,17315 [1,11880, 1,22871] | 403 | 0,72153 [0,70085, 0,74085] | 11,518 [8,354, 15,974] |
+| T | 1,50328 [1,42759, 1,57670] | 462 | 0,78088 [0,76553, 0,79559] | 8,086 [5,293, 12,084] |
+
+[Bảng trên](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) dùng 560 clip từ 80 nguồn. Cosin pha dùng trọng số theo tích biên độ phổ. Không có trường hợp chạm giới hạn tìm độ lệch ±512 mẫu. Đây là độ lệch so với đầu vào suy hao. T có pha gần X hơn theo điểm nhưng có nhiều đỉnh vượt biên hơn S. Phép thử không tách riêng nguyên nhân và không chứng minh codec là nguồn gây lỗi của mô hình.
+
+[Worker GPU](../../scripts/v37/codec.py) mất 4.930,91 giây cho toàn lượt, gồm chuẩn bị, suy luận và đo. Không có đồng hồ riêng cho VAE. [Tổng hợp CPU](../../scripts/v37/codec_report.py) mất 0,79 giây cho phần tính từ bảng cũ. Không đo PQ, FAD hoặc 15 guard của T nên không đưa ra kết luận về biên PQ −0,05 hoặc hard gate của V5 từ phép thử này. Không mở nhánh thay S trong decoder. [Quyền đọc tạm](ACCESS.jsonl) cho codec đã thu hồi và kiểm lại HTTP 403.
+
+**T5 đã hoàn tất.** [Quyết định từng nhánh](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) và [bảng đối chứng](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) ghi các phép đo và lý do không mở nhánh tiếp theo. Các phép xác nhận, prompt chung và kiểm tra ngoài phân bố vẫn dùng ứng viên đã chọn trước đó.

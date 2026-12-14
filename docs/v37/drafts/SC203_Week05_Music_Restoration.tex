@@ -242,6 +242,24 @@ M3 minus M2 & $\Delta$MR-STFT [95\% CI] & $\Delta$PQ [95\% CI] \\
 \end{center}
 On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m31/result.json}{560 PCM24 clips from 80 sources}, M3 removed 95.88\% of the total excess loss where M0 lost to A0 and retained 94.80\% of the total gains elsewhere. The corresponding M2 values were 54.41\% and 96.37\%. The relative reduction in mean loss was $-0.29\%$ (95\% CI $[-0.89\%,0.36\%]$), below the 5\% threshold. The clipping guard passed at $-0.00383$, while brightness failed at $+0.06355$. The improvement over R0 on short crops did not persist on full clips.
 
+\subsection*{Codec control}
+Let $X$ denote the degraded input, $N$ the output of an encode--decode pass without restoration, and $S$ the floating-point teacher output. We computed $T=X+(S-N)$ before clipping and compared $T$ and $S$ after identical PCM16 export. The teacher matched the released PCM samples on the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json}{eight initial cases} and on \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv}{all 560 validation clips}.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Group & Sources & Clips & Loss $S$ & Loss $T$ \\
+\midrule
+Validation & 80 & 560 & 1.37478 & 1.68791 \\
+Teacher improves on input & 79 & 292 & 1.39355 & 2.09012 \\
+\bottomrule
+\end{tabular}
+
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json}{MR-STFT loss after PCM16 export.}
+\end{center}
+Relative to $S$, $T$ increased loss by 22.78\% (95\% CI [18.67\%, 27.60\%]) overall and by 49.99\% [42.96\%, 57.78\%] where the teacher improved on the input. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_codec_report.json}{10,000 paired source draws} and BCa intervals. Loss increased in every analysis omitting a single source. Before clipping, absolute peaks exceeded one on 462 clips for $T$ and 403 for $S$. The test cannot separate clipping effects from decoder interactions. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/decision_v37.json}{prespecified loss screen} failed, so we retained the original teacher. We did not measure perceptual quality or FAD for $T$.
+
 \subsection*{Limits of the independent cohort}
 We reserved \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/audit.json}{60 MAESTRO piano recordings with 420 corruptions}. No examples carried the vocal tag, compared with 39 in validation. The median \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/770f1b1/artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json}{RMS change} was $+0.40$ dB in this cohort and $-2.53$ dB in validation. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json}{Detmold room responses} because the original OpenAIR selection was unavailable.
 

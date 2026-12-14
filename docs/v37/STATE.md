@@ -7,14 +7,14 @@ T3 EnvA0 đủ 24 dòng smoke và 1.120 dòng full. M1 đủ 4 mức, đã chuy�
 T3 M2 156/560 trả về A0. MR-STFT trung bình xấu hơn M0. m1tail0-r1 DONE, cả bốn mức r đều tăng loss.
 T4 blindref0-r1 DONE. Đã gửi blind0-r3 với κ=0, chưa gửi CPU chấm.
 T5 C3e và O3 DONE, dưới mức 5%. Chưa mở M4–M7. m3base0-r1 và m2tail0-r1 đã kiểm.
-T5 M3 DONE, cả hai định dạng trượt bright và ngưỡng giảm loss 5%. Không mở R3–R5 hoặc MLP. codec0-r3 RUNNING.
+T5 DONE. M3 trượt bright và tiêu chí loss. Codec đủ 560 clip, T tăng loss 22,78% so A0. Không mở R3–R5 hoặc MLP.
 T6.2 đã kiểm 470 A0 và toàn bộ 420 ID trên CPU. Đã gửi independent-render-r1 một lần trên nthkhanh. Không gửi lại.
 T6.2 tạm 5 nguồn. Thu hồi 3 nguồn audio sau independent-reduce-r1, hai tài nguyên chung sau cả T6.2 và T6.3.
 T6.3 đã gửi medley-r1, 16 clip 2 bài trên nthkhanh. Thu hồi riêng 3 VIEWER Medley khi có kết quả.
 T6.1 seed20261202-r1 DONE, epoch 19, biên nhận đã kiểm. seed20261203-r1 QUEUED. Thu hồi scope seed sau hai lượt.
 T6.1 Val hoangan269, seedeval11-r2 và seedeval1-r2 DONE. Đã kiểm 560 ID và biên nhận CPU. Giữ repval cho seed còn lại.
 T6.4, T10.5 DONE, gói Val 40 câu, 240 WAV, chưa phát phiếu. QA M3, C5 và bài dài đạt 11 ca. T10.4 đã tách reverb. Còn T10.1–4.
-Val560 M1 đã thu hồi 403. Thu hồi doanemily sau codec, hoangan269 scope repval sau hai bộ điểm. Không gộp các quyền.
+Val560 cấp cho M1 và codec đã thu hồi, cả hai kiểm HTTP 403. Giữ quyền repval riêng của hoangan269 đến khi đủ hai bộ điểm.
 Đọc NEXT_ACTIONS và API trước thao tác. Đã chốt duy nhất M0-PCM24 γ=1 κ=0 cho T6, candidate.json. Trượt Val, NO_C4_REPORT.md. Không khóa C4.
 AUTOMATION_ID=a5b3f9cd-51ed-4035-8bd7-e233f6488e7b (heartbeat 15 phút)
 END_REASON=ACTIVE_WORK

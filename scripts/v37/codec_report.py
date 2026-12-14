@@ -24,7 +24,21 @@ def describe(rows, previous):
     assert np.allclose(previous['ci95'], np.quantile(reduction[1:10001], [.025, .975]), atol=1e-12, rtol=0)
     effect = interval(reduction, n, g, False)
     assert effect['valid_draws'] == 10000 and effect['method'] == 'paired source BCa'
+    exposure = {}
+    for arm in ('N', 'S', 'T'):
+        peak, phase, lag = [np.array([float(r[arm + '_' + key]) for r in rows])
+                            for key in ('peak', 'phase_cosine', 'lag')]
+        assert np.isfinite([peak, phase, lag]).all() and np.all(np.abs(lag) <= 512) and np.all(peak >= 0)
+        exposure[arm] = {
+            'peak': interval((w @ peak) / sizes, n, g, False),
+            'phase_cosine': interval((w @ phase) / sizes, n, g, False),
+            'abs_lag_samples': interval((w @ np.abs(lag)) / sizes, n, g, False),
+            'above_one': int(np.count_nonzero(peak > 1)),
+            'at_lag_limit': int(np.count_nonzero(np.abs(lag) == 512)),
+        }
+    omitted = dict(zip(sorted(set(sources)), reduction[10001:10001+n].tolist(), strict=True))
     return {
+        'pre_export': exposure, 'leave_source_out': omitted,
         'sources': n, 'clips': len(rows), 'draws': 10000, 'seed': 42,
         'relative_improvement': effect, 'original_percentile': previous['ci95'],
         'loss': {k: interval(v / sizes, n, g, False) for k, v in totals.items()},
@@ -41,6 +55,8 @@ def main():
         rows = list(csv.DictReader(f))
     raw = json.loads(Path('result.json').read_bytes())
     spec = json.loads(Path('protocol_diagnostics.json').read_bytes())
+    extra = json.loads(Path('protocol_codec_report.json').read_bytes())
+    assert extra['parent'] == inputs['protocol_diagnostics.json']
     assert spec['stats']['seed'] == 42 and spec['stats']['draws'] == 10000
     assert len(rows) == len({row['sample_id'] for row in rows}) == 560
     assert len({row['source_id'] for row in rows}) == 80

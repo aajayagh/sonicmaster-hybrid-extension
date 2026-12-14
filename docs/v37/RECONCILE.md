@@ -16,7 +16,7 @@
 | C3d.3 | O1/O2 từ r04. [O3 đã đo trên 16 nguồn](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json), không đạt 5%. |
 | C3d.4 | DONE. Cả hai v2 COMPLETE, đủ 560, [tổng hợp](../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json). |
 | C3d.5 | Đã kiểm [2.800 dòng](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength.csv), năm mức trên đủ 560 ID. |
-| C3d.6 | Đã gửi codec0-r3. Cần kết quả smoke từ GPU trước khi diễn giải. |
+| C3d.6 | DONE. Đã xác minh [8 ca thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) và 560 clip. [Tăng loss 22,78%](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json). |
 | C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Đã kiểm [chính sách M3 trên 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json). [PCM16](../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) và [PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) đã xong. Không đạt ngưỡng giảm loss. |
 | M | [M1, M2, M3 và EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
 | Xác nhận | Đã kiểm 470 bản A0. Lượt suy luận độc lập duy nhất đã gửi. Đã có [biên nhận chấm seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json), chưa có số đa seed hoặc điểm xác nhận độc lập. |
@@ -64,3 +64,9 @@
 ## Kiểm bổ sung MedleyDB ngày 15/12
 
 Trong danh sách kernel SC203 của nthkhanh, phiên Medley duy nhất tìm được là medley-r1 của chính V37. Tìm theo SC203 trong dataset do tài khoản này sở hữu không trả thêm nguồn nào. Kiểm tên tệp mới trong thư mục dự án kể từ khi gửi Medley không thấy ba bản phối đầy đủ. [Danh sách còn thiếu](BLOCKED_FOR_BAO.md) giữ nguyên. Chỉ báo mô tả trên 16 đoạn thuộc hai bài khi có kết quả.
+
+## C3d.6 và quyền truy cập ngày 15/12
+
+Đã đối chiếu [bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv) với 560 ID và 80 nguồn của Val. Mọi đầu ra PCM16 của A0 khớp từng mẫu. Sau khi lấy kết quả, tài khoản chủ thu hồi quyền Val560 của doanemily lúc 03:15 VN và giữ nguyên các quyền khác. Từ doanemily, yêu cầu đọc danh sách tệp trả HTTP 403. Hoangan269 vẫn có READER riêng cho T6.1. [Nhật ký truy cập](ACCESS.jsonl).
+
+[Phiên CPU tính BCa](../../scripts/v37/codec_report.py) chỉ nhận bảng số, biên nhận gốc, mã và giao thức. Không gắn dữ liệu Kaggle hoặc mở Internet. Đã đối chiếu các SHA, ước lượng điểm và CI percentile trước khi báo [kết quả ghép cặp](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json).

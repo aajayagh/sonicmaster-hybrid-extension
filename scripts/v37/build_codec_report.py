@@ -1,7 +1,7 @@
 """Package a measurement-only reducer after full parity. Never attach a dataset or model."""
 import hashlib
 import json
-from math import isclose
+from math import isclose, isfinite
 from pathlib import Path
 
 from .build_recovery import stats
@@ -23,6 +23,9 @@ def inputs(root):
     verify_codec(root, paths, load(root/'c3b/pq.json')['ids'])
     files = {k: paths[k].read_bytes() for k in ('codec.csv', 'result.json')}
     files['protocol_diagnostics.json'] = (root/'protocol_diagnostics.json').read_bytes()
+    files['protocol_codec_report.json'] = (root/'protocol_codec_report.json').read_bytes()
+    require(load(root/'protocol_codec_report.json')['worker'] ==
+            load(CACHE/'receipts/sc203-v37-codec0-r3')['job_sha'], 'Different codec run')
     files.update(stats())
     for path in ('scripts/v37/codec_report.py', 'scripts/v36/summarize_scores.py'):
         files[path] = Path(path).read_bytes()
@@ -42,7 +45,15 @@ def verify_report(root, data):
                 isclose(group['relative_improvement']['estimate'], raw['reduction'], abs_tol=1e-12, rel_tol=0),
                 'Inconsistent codec comparison')
         require(set(group['loss']) == {'X', 'S', 'T'}, 'Missing codec control')
-        for effect in [group['relative_improvement'], group['T_minus_S'], *group['loss'].values()]:
+        sensitivity = group['leave_source_out']
+        require(len(sensitivity) == group['sources'] and all(map(isfinite, sensitivity.values())),
+                'Missing codec source sensitivity')
+        require(set(group['pre_export']) == {'N', 'S', 'T'}, 'Missing float evidence')
+        summaries = []
+        for row in group['pre_export'].values():
+            require(all(0 <= row[k] <= raw['clips'] for k in ('above_one', 'at_lag_limit')), 'Invalid counts')
+            summaries.extend(row[k] for k in ('peak', 'phase_cosine', 'abs_lag_samples'))
+        for effect in [group['relative_improvement'], group['T_minus_S'], *group['loss'].values(), *summaries]:
             check_interval(effect)
             require(effect['method'] == 'paired source BCa' and effect['valid_draws'] == 10000,
                     'Unexpected uncertainty estimate')

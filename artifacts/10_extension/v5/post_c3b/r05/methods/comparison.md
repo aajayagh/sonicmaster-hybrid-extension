@@ -70,4 +70,6 @@ M3 đạt clip ở −0,00383 và trượt bright ở +0,06355 [−0,01004, +0,1
 | M4, M5 thích nghi | [O3](../oracle0/result.json) giảm MR-STFT 0,03782% [0,01290%, 0,10422%] trên 16 nguồn và 112 clip. Chưa đủ căn cứ mở xử lý cục bộ. Các mức r cố định đã được kiểm ở M1. |
 | M6, M7 | [Thiếu điều kiện để huấn luyện](../decision_v37.json). M5 thích nghi chưa mở, M6 và M7 chưa có đối chứng vòng trước đủ điều kiện. |
 
+[C3d.6](../codec0/codec_paired.json) thử cộng vào X phần chênh giữa A0 và tín hiệu chỉ đi qua codec. Trên cùng 560 clip, MR-STFT tăng 22,78% [18,67%, 27,60%] so A0. Do trượt tiêu chí loss, không thay đầu vào A0 trong decoder. [Kết luận T5](../decision_v37.json) giữ nguyên M0-PCM24 cho xác nhận nghiên cứu.
+
 [Toàn bộ kết quả và giới hạn](../../../../../../docs/v37/REPORT_V37.md) · [Lý do đóng C4](../../../../../../docs/v37/NO_C4_REPORT.md)

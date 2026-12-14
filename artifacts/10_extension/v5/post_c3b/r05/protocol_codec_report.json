@@ -1,0 +1,19 @@
+{
+  "scope": "C3d.6 evidence from existing codec rows only. No rerender or selection. Full parity required.",
+  "parent": "f3cf9cf8ee6b0d415d01b5161976569cfd230a4cf0697ea285fe7d1bfdec03bd",
+  "worker": "e7223f2f2d72e38a65c0750eec279915aaf23d1ff4398c328520f82360b118f5",
+  "role": "Supplemental reporting details fixed before importing any codec outputs. No change to model, groups, thresholds or eligibility.",
+  "groups": {
+    "all": "All 560 registered clips.",
+    "a0_win": "S PCM16 MR-STFT strictly below X MR-STFT."
+  },
+  "loss": "Registered paired source BCa for T minus S and 1 - sum(T)/sum(S), recomputed per draw. Reconcile original estimates and preserve original percentile interval.",
+  "exposure": "For N, S and T before export, report mean peak, count exceeding 1, mean input-referenced phase cosine, mean absolute lag in samples and count at the 512-sample search limit.",
+  "sensitivity": "Report the range of the loss reduction when omitting each source separately. Keep all sources in the main analysis.",
+  "bootstrap": {
+    "seed": 42,
+    "draws": 10000,
+    "unit": "source_id",
+    "confidence": 0.95
+  }
+}

@@ -25,6 +25,9 @@ Mỗi lần làm một dòng. Khi xong, đánh dấu, ghi đường dẫn kết 
 | [ ] | M | Đối chứng M0–M7 theo từng vòng | `methods/comparison.md` | Chọn nhánh bằng kết quả C3d/C3e |
 | [ ] | Xác nhận | Đa seed, dữ liệu độc lập, OOD, nghe mù | `confirm/decision.json` | Đóng băng công thức và tiêu chí |
 | [ ] | C4 | Trở về giao thức test 7.000 | `clean_retrain/locked_c4_selection.json` | Chỉ khi đủ điều kiện khóa |
+| [x] | V37 / C3d.4 | Đã kiểm cả hai shard, 80 nguồn và 560 clip | [Đối chứng gate](artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json) | Dịch gate làm giảm PQ nhẹ |
+| [x] | V37 / C3d.6 | Khớp PCM16 của A0 trên 560 clip, T làm tăng loss 22,78% | [Đối chứng codec](artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) | Không thay đầu vào A0 |
+| [x] | V37 / C3e và M | Đủ 2.940 crop ngoài fold, đã đối chiếu M1–M3 trên Val. M4–M7 chưa đạt điều kiện mở | [So sánh](artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) · [Quyết định T5](artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) | [M0-PCM24](docs/v37/CONFIG_CANDIDATE.md) là ứng viên nghiên cứu. [C4 đóng](docs/v37/NO_C4_REPORT.md) |
 
 **Tiến độ ngày 13/12/2026.** C3d đã chấm đủ 560 clip và có kết quả factorial, PQ, FAD và quét cường độ. O1 giảm MR-STFT 0,70% so với M0. O2 giảm thêm 0,48% so với O1. Cả hai thấp hơn mức sàng lọc 5%. Guard clip của O2 giảm từ +0,3307 xuống −0,0604, còn guard bright xấp xỉ +0,0628. C3d.4 vẫn đang mở. [Kết quả oracle](artifacts/10_extension/v5/post_c3b/r04/c3d/oracle_screen.json) · [Quyết định](artifacts/10_extension/v5/post_c3b/r04/c3d/decision.json)
 
@@ -321,3 +324,4 @@ Sao chép một dòng sau mỗi lần chạy. Nếu dừng, ghi rõ điều ki�
 | 15/12/2026 | T5 / M3 | GPU, R0 và R1 | 80 / 560 | Sai số utility và waveform bằng 0. Giữ 404 clip ở mức M2, 448 clip tại 80% | [Chính sách](artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json) | Đã gửi PCM16 trước PCM24 |
 | 15/12/2026 | T5 / M3 PCM16 | R1 so M2, mỗi bên giữ V5 ở 404 clip | 80 / 560 | ΔMR-STFT +0,00256 [−0,00452, +0,00814], bright +0,06355 | [Kết quả PCM16](artifacts/10_extension/v5/post_c3b/r05/m30/result.json) | Đã gửi PCM24 với cùng quyết định |
 | 15/12/2026 | T5 / M3 PCM24 | R1 so M2, mỗi bên giữ V5 ở 404 clip | 80 / 560 | ΔMR-STFT +0,00304 [−0,00380, +0,00924], giảm tương đối −0,29%. Bright +0,06355 | [Kết quả](artifacts/10_extension/v5/post_c3b/r05/m31/result.json) và [đối chiếu](artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) | Không đạt 5%. Không mở R3–R5 hay MLP. Giữ M0-PCM24 |
+| 15/12/2026 | T5 / C3d.6 r05 | S và T cùng xuất PCM16 | 80 / 560, A0 tốt hơn X ở 79 / 292 | Khớp A0 từng mẫu. T tăng MR-STFT 22,78% [18,67%, 27,60%] trên Val và 49,99% [42,96%, 57,78%] trên nhóm A0 tốt hơn X | [Parity](artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) · [BCa](artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) | Không thay S. T5 hoàn tất. Giữ M0-PCM24, C4 đóng |

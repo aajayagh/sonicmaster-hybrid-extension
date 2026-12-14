@@ -211,6 +211,17 @@ Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar ch
 
 Trên [PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json), M3 loại 95,88% tổng thiệt hại trên nhóm M0 thua A0 và giữ 94,80% lợi ích trên nhóm M0 thắng. Ở M2, hai tỷ lệ lần lượt là 54,41% và 96,37%. Mức giảm loss tương đối của M3 so M2 là −0,29% [−0,89%, +0,36%]. Guard clip đạt ở −0,00383, bright trượt ở +0,06355. So với A0, ΔPQ là −0,02565 [−0,05801, +0,00045]. [Quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) giữ M0-PCM24. Lợi ích của R1 so R0 ở mức giữ 80% trên crop chưa lặp lại ổn định khi dùng toàn đoạn.
 
+### Đối chứng codec
+
+**Trừ sai khác của codec khỏi đầu ra A0 làm tăng MR-STFT trên Val.** Gọi X là tín hiệu suy hao, N là X sau mã hóa rồi giải mã không phục hồi và S là đầu ra A0 trước khi kẹp biên. Nhóm tính T = X + (S − N) trong miền float rồi so T và S sau cùng phép xuất PCM16. [Tám ca thử](../../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) và [560 đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv) đều tái lập A0 đến từng mẫu.
+
+| Nhóm | Nguồn / clip | MR-STFT của A0 | MR-STFT của T | Tăng tương đối [CI95] |
+|---|---:|---:|---:|---|
+| Toàn Val | 80 / 560 | 1,37478 | 1,68791 | 22,78% [18,67%, 27,60%] |
+| A0 có loss thấp hơn X | 79 / 292 | 1,39355 | 2,09012 | 49,99% [42,96%, 57,78%] |
+
+[CI95 BCa theo nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) dùng 10.000 lượt ghép, seed 42. Bảng đổi dấu từ mức giảm trong tệp và đảo thứ tự hai đầu khoảng. Mọi lần bỏ riêng một nguồn đều giữ nguyên chiều tăng loss trên toàn Val. Trước xuất, 462 đoạn của T và 403 đoạn của S có đỉnh tuyệt đối vượt 1. Không thể tách tác động của kẹp biên khỏi tương tác với bộ giải mã bằng phép thử này. [Quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) giữ nguyên A0 vì tiêu chí giảm MR-STFT 5% không đạt. Chưa đo PQ hoặc FAD cho T.
+
 ### Phạm vi xác nhận độc lập
 
 Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. Chưa có kết quả chấm ứng viên trên tập này. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)

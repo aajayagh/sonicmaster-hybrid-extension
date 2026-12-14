@@ -75,6 +75,10 @@ Các tên r1, r2, r3 là phiên bản của từng gói Kaggle trong cùng giao 
 
 Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian thực thi ở biên nhận kết quả và mốc gửi ở LEASE. Không suy ra thời gian chờ bằng cách cộng các lượt chạy.
 
+### Đối chiếu codec mà không chạy lại mô hình
+
+Đọc [8 ID thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) trước [560 dòng đo](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv). Trong [kết quả GPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/result.json), trường `reduction` là mức giảm tương đối của MR-STFT. Số âm nghĩa là T xấu hơn S. [Bản tổng hợp CPU](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) giữ CI cũ trong `original_percentile` và CI BCa trong `relative_improvement.ci95`. Bảng codec.csv giữ nguyên kết thúc dòng CRLF của Kaggle. Đổi sang LF sẽ làm sai SHA. Có thể đối chiếu trực tiếp SHA của bảng và mã ở trường `inputs`. Xem [quy ước đo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_codec_report.json) để phân biệt phép đo trước export và loss sau xuất PCM16.
+
 ## Kiểm tra bổ sung trên máy điều phối SC203
 
 Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Điều kiện đầu đã trượt nên không mở C4 kể cả khi các điều kiện sau đạt. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.
