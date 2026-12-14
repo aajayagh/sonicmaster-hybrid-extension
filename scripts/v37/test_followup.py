@@ -126,3 +126,41 @@ class TestC5Report(unittest.TestCase):
         groups['real']['diagnostics']['gate_one']['p10_p50_p90'] = [.7, .1, .9]
         with self.assertRaisesRegex(ValueError, 'distribution'):
             check_groups(groups, result, spec)
+
+
+class TestM3Report(unittest.TestCase):
+    def test_reporting_contract(self):
+        from .verify_followup import verify_m3
+        a1 = load(R/'c3b_A1_selection.json')
+        protocol = R/'protocol_M3_report.json'
+        spec = load(protocol)
+        policy = {arm: [True] * 404 + [False] * 156 for arm in spec['diagnostics']}
+        for arm in ('R1_80', 'R0_80'):
+            policy[arm] = [True] * 448 + [False] * 112
+        comparisons = [spec['primary'], *spec['secondary'], *spec['additional']]
+        interval = {'estimate': 0., 'ci95': [0., 0.], 'valid_draws': 10000, 'undefined_draws': 0}
+        data = {'report_protocol': sha(protocol), 'kept': {k: sum(v) for k, v in policy.items()},
+                'guards': dict.fromkeys(policy, a1['guards'][OVERRIDE]),
+                'diagnostics': {k: {'returned_to_A0': v.count(False)} for k, v in policy.items()}}
+        for label, counts in spec['groups'].items():
+            group = data if label == 'all' else data.setdefault(label, {})
+            group.update(counts)
+            m = a1['groups'][label]['systems']
+            group['systems'] = {k: {**m[k if k == 'A0' else OVERRIDE], 'mrstft': 1.}
+                                for k in [*policy, 'A0', OVERRIDE]}
+            fields = [*group['systems'][OVERRIDE], 'relative_improvement']
+            group['paired_contrasts'] = {'_minus_'.join(c): dict.fromkeys(fields, interval) for c in comparisons}
+        data['encoding'] = 'PCM24'
+        with patch('scripts.v37.verify_followup.load',
+                   side_effect=lambda p: {'keep': policy} if p.name == 'policy.json' else load(p)):
+            verify_m3(R, data)
+            with self.assertRaisesRegex(ValueError, 'reference mismatch'):
+                verify_m3(R, {**data, 'encoding': 'PCM16'})
+            with self.assertRaisesRegex(ValueError, 'coverage'):
+                verify_m3(R, {**data, 'kept': {}})
+            for label, key in [('all', 'R1_matched_minus_R0_matched'), ('reverb', 'R1_matched_minus_M2')]:
+                changed = deepcopy(data)
+                group = changed if label == 'all' else changed[label]
+                del group['paired_contrasts'][key]
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, 'Missing M3 contrast'):
+                    verify_m3(R, changed)

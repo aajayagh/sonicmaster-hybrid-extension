@@ -98,6 +98,20 @@ Mỗi hàng dùng 420 nguồn, 2.940 crop 5 giây. Mỗi fold giữ ngoài 84 ng
 
 Đã [đăng ký M3](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) sau sàng lọc crop, trước khi đo trên Val. Dùng 28 đặc trưng từ X và S đã căn, so cùng số quyết định giữ V5 với M2. Tách kết quả PCM16 và PCM24. Không chọn κ, seed hay đổi ứng viên theo phân tích này.
 
+### T5 · Khả năng nhận diện các ca thiệt hại lớn trên crop
+
+**R1 xếp hạng tốt hơn R0 nhưng chỉ tìm lại khoảng một phần năm nhóm thiệt hại lớn nhất.** Đây là [các số đã có từ C3e](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) trên 420 nguồn và 2.940 crop ngoài fold. Nhóm 5% được xác định theo mức tăng MR-STFT của V5 so A0. Recall đo tỷ lệ ca thật trong nhóm này cũng nằm trong 5% được dự báo có thiệt hại cao nhất.
+
+| Đầu vào | Brier ↓ | ECE ↓ | Spearman ↑ | Recall nhóm 5% ↑ |
+|---|---:|---:|---:|---:|
+| R0 | 0,07465 | 0,01892 | 0,8046 | 6,12% |
+| R1 | 0,06401 | 0,01423 | 0,8526 | 20,41% |
+| R2 | 0,09312 | 0,00767 | 0,3383 | 21,09% |
+
+[Ở mức giữ V5 80%](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv), so với R0, chọn ngẫu nhiên làm tăng MR-STFT 0,05236 [0,04613, 0,05843]. Nếu biết trước thiệt hại thật, mức thay đổi là −0,01341 [−0,01975, −0,00946]. R1 đạt −0,00739 [−0,01345, −0,00329]. R2 có ECE thấp nhất nhưng tăng loss ở cùng tỷ lệ giữ. Các chỉ số phân loại trong bảng là ước lượng điểm. CI95 đi kèm hiệu loss ghép theo nguồn. Biên PQ và hard gate Val không áp dụng cho các crop.
+
+[Phép so M3 trên Val](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3_report.json) sẽ giữ cùng số quyết định với M2 khi đối chiếu R0 và R1. Mọi clip trong nhóm reverb dùng quyết định đã cố định trên toàn Val. Chưa có kết quả M3 trên clip đủ độ dài.
+
 ### T2 · Hoàn tất kiểm PCM16
 
 Cả bốn cấu hình tái lập đúng PQ ở từng ID. [Base-CTF và fixed](../../artifacts/10_extension/v5/post_c3b/r05/parity1.json) có sai lệch guard tối đa tương ứng 5,55×10⁻¹⁷ và 4,44×10⁻¹⁶. Ghép với [cặp đầu](../../artifacts/10_extension/v5/post_c3b/r05/parity0.json) đủ 60 đối chiếu, mỗi cấu hình có 80 nguồn và 560 clip. Đây là đối soát kỹ thuật, không thay đổi điểm và CI ở T0. Đã chuyển sang A1 PCM24.
@@ -306,8 +320,18 @@ Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ 
 
 [Đánh giá Val trọn đoạn](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_11_package.json) của seed này đã được gửi song song khi seed 20261203 còn xếp hàng. Đây là kết quả kiểm quy trình huấn luyện. Chưa đủ điểm ghép cặp, CI, kiểm biên PQ và hard gate của hai lượt lặp để kết luận về độ ổn định. Giữ seed gốc 20261201.
 
+### T6.1 · Lượt xuất PCM24 của seed 20261202
+
+**Đã kiểm đủ 560 ID trên 80 nguồn của lần lặp thứ nhất.** Mỗi ID có một SHA đầu ra. [Manifest](../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) ghi thời gian render 1.200,12 giây và bộ nhớ GPU cấp phát cực đại 757.650.432 byte. [CPU chấm điểm](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_1_package.json) sử dụng đúng manifest này. Đây là biên nhận kỹ thuật. Chưa có kết quả PQ, CI95 hoặc hard gate của seed lặp. Giữ nguyên seed 20261201.
+
 ### T10.1 · Chuẩn bị báo cáo C5
 
 **Đã tách 50 bản C5 khỏi tập xác nhận và đăng ký cách báo cáo trước khi chạy.** [Danh sách](../../artifacts/10_extension/v5/post_c3b/r05/external/c5.json) gồm 17 bản với đáp ứng phòng mới, 17 bản clipping và 16 bản EQ, mỗi nguồn có một clip. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) dùng một lượt suy luận và cùng bộ điểm để so ứng viên, A0 và Base-CTF. FAD được tính trên các embedding gộp trong từng nhóm và từng lượt ghép theo nguồn.
 
 [Bước tổng hợp](../../scripts/v37/c5_report.py) sẽ báo trung bình, CI95 và các phân vị 10, 50, 90 giữa các bản thu cho mức sử dụng A0 và tỷ lệ triệt pha. Thống kê từng bản tính cả vùng chồng lấn và phần đệm của bộ giải mã. Đã kiểm cấu trúc đầu vào và quy tắc [nhập kết quả](../../scripts/v37/verify_c5.py) bằng metadata. Chưa có điểm C5. Đây là phép kiểm mô tả, không áp biên PQ hoặc hard gate để chọn lại ứng viên.
+
+### T5 và T10 · Kiểm thử trước khi tổng hợp M3 và C5
+
+**Cả 11 phép kiểm trên dữ liệu tổng hợp đều đạt.** [Biên nhận CPU Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/followupqa.json) khớp SHA của 28 tệp. Đã kiểm cách tính lại tỷ số từ các tổng, hiệu FAD khi hai quyết định trùng nhau, giữ quyết định M3 trên nhóm reverb, bốn nhóm báo cáo C5 và hai lưới nối ở 4 giây và 20 giây. Khi hai cửa sổ đều im lặng, phép kiểm đếm riêng các trường hợp không xác định được độ lệch pha.
+
+[Kiểm thử](../../scripts/v37/followupqa.py) không dùng bản ghi thật hoặc chạy mô hình. Chưa đánh giá chất lượng M3, C5 hay bài dài qua bước này.

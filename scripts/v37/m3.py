@@ -3,6 +3,7 @@ from .worker import *
 from .m2tail import tails
 from .paired import draw_weights,interval,paired
 from .summary import panel,guard_table
+from scripts.v36.summarize_scores import REVERB
 from sklearn.metrics import roc_auc_score,average_precision_score
 from threadpoolctl import threadpool_limits
 import torch
@@ -10,6 +11,30 @@ import torch
 def select(source,rendered,mask):
     return {k:([b if use else a for a,b,use in zip(source[k],rendered[k],mask,strict=True)]
                  if k=='errors' else np.where(mask[:,None] if k=='emb' else mask,rendered[k],source[k])) for k in source}
+
+def compare(rows, values, losses, clean, spec, group):
+    # Keep every choice from the full policy, including when selecting rows for reporting.
+    idx = [i for i, r in enumerate(rows) if group == 'all' or REVERB.intersection(r['degradations'])]
+    sources = [rows[i]['source_id'] for i in idx]
+    fields = {'pq': 'pq', 'ssim': 'ssim', 'kl1000': 'kl1000'}
+    if group == 'reverb':
+        fields[spec['reverb_extra']] = 'msd'
+    metrics = {a: {k: v[key][idx] for k, key in fields.items()} for a, v in values.items()}
+    for a in values:
+        metrics[a]['mrstft'] = losses[a][idx]
+    contrasts = [spec['primary'], *spec['secondary'], *spec['additional']]
+    report = paired(sources, metrics, clean[idx], {a: v['emb'][idx] for a, v in values.items()}, contrasts)
+    assert all(report[k] == expected for k, expected in spec['groups'][group].items())
+    w, n, g = draw_weights(sources)
+    totals = {a: w @ m['mrstft'] for a, m in metrics.items()}
+    for a, b in contrasts:
+        den = totals[b]
+        assert den[0] > 0
+        ratio = np.divide(totals[a], den, out=np.full(len(den), np.nan), where=den > 0)
+        gain = interval(1 - ratio, n, g, False)
+        gain['undefined_draws'] = int((den[1:10001] <= 0).sum())
+        report['paired_contrasts'][a + '_minus_' + b]['relative_improvement'] = gain
+    return report
 
 def main(part):
     torch.set_num_threads(3)
@@ -55,22 +80,23 @@ def main(part):
     val.update({M0:m0,'A0':old['A0']})
     losses={a:np.where(v,ey,es) for a,v in keep.items()}
     losses.update({M0:ey,'A0':es})
-    contrasts=[('R1_matched','M2'),('R1_80','R0_80'),('R1_train',M0),('R1_matched',M0)]
-    with np.load(prior/'embeddings.npz',allow_pickle=False) as z:clean=z['clean']
-    report=paired(sources,{a:dict(pq=v['pq'],ssim=v['ssim'],kl1000=v['kl1000'],mrstft=losses[a]) for a,v in val.items()},
-                  clean,{a:v['emb'] for a,v in val.items()},contrasts)
+    spec = read(Path('protocol_M3_report.json'))
+    assert spec['inputs']['protocol_M3.json'] == frozen['protocol_sha']
+    assert spec['primary'] == ['R1_matched', 'M2']
+    with np.load(prior/'embeddings.npz', allow_pickle=False) as z:
+        clean = z['clean']
+    report = compare(rows, val, losses, clean, spec, 'all')
+    report['reverb'] = compare(rows, val, losses, clean, spec, 'reverb')
+    report['report_protocol'] = sha(Path('protocol_M3_report.json'))
     w,n,g=draw_weights(sources)
-    for a,b in contrasts:
-        contrast=report['paired_contrasts'][a+'_minus_'+b]
-        contrast['relative_improvement']=interval(1-(w@losses[a])/(w@losses[b]),n,g,False)
-    report['guards']=guard_table(rows,{**val,'input':old['input']},['R1_matched','M2','R1_80','R0_80','R1_train'])
+    report['guards']=guard_table(rows,{**val,'input':old['input']},spec['diagnostics'])
     report['kept']={k:int(v.sum()) for k,v in keep.items()}
     report['classification']={a:dict(auroc=float(roc_auc_score(ey>es,v)),auprc=float(average_precision_score(ey>es,v))) for a,v in risk.items()}
     harm=ey-es
     benefit=np.maximum(-harm,0)
     damage=np.maximum(harm,0)
     report['diagnostics']={}
-    for arm in ('R1_matched','M2','R1_80','R0_80','R1_train'):
+    for arm in spec['diagnostics']:
         mask=keep[arm]
         h=losses[arm]-es
         p95,cvar=tails(w,h)

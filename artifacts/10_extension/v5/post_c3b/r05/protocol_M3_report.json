@@ -1,0 +1,79 @@
+{
+  "run_id": "r05",
+  "scope": "Reporting supplement for M3 before full-clip scoring. Original policy, primary contrast, decision thresholds, two export formats and candidate unchanged. No new arm or fit.",
+  "inputs": {
+    "protocol_M3.json": "f6b722c033d4b6ed3b8baba1d0aa897048bdcb2b13b776f21c5db854e725128e",
+    "m3fit/linear.json": "015ca41f876987214df5466bfd2e05752fcc3967891f5025c831aad2fcbc30dd",
+    "m2tail0/m2_tail.json": "8624ebe36b46a7c76141959bac1445c7ebe5445683be9635ced8513943b75b7d",
+    "m3base0/m0_pcm16_loss.json": "d54e03e28c5a4bcd94d8c443b9ab227808632f94813604bbd9927b5602267084",
+    "export0/receipt.json": "cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa",
+    "export3/receipt.json": "1a1ab5712cf60ec453e75b989fac7a5bb3ddf66e42a232acd06e57ab62ca2dcf",
+    "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40"
+  },
+  "policy_job": "b945321f310d88a41840db4ffcf8aa508bed86123e9f576a5e7272121b91d83d",
+  "primary": [
+    "R1_matched",
+    "M2"
+  ],
+  "secondary": [
+    [
+      "R1_80",
+      "R0_80"
+    ],
+    [
+      "R1_train",
+      "c4_v3_learned_gamma1"
+    ],
+    [
+      "R1_matched",
+      "c4_v3_learned_gamma1"
+    ]
+  ],
+  "additional": [
+    [
+      "R1_matched",
+      "R0_matched"
+    ],
+    [
+      "R1_matched",
+      "A0"
+    ],
+    [
+      "M2",
+      "A0"
+    ]
+  ],
+  "coverage": "R0 and R1 matched to the M2 count on all 560 validation clips. The separate 80% comparison uses 448 clips each. Never rerank within a subgroup.",
+  "diagnostics": [
+    "M2",
+    "R0_matched",
+    "R1_matched",
+    "R0_80",
+    "R1_80",
+    "R1_train"
+  ],
+  "groups": {
+    "all": {
+      "sources": 80,
+      "clips": 560,
+      "draws": 10000,
+      "seed": 42
+    },
+    "reverb": {
+      "sources": 79,
+      "clips": 214,
+      "draws": 10000,
+      "seed": 42
+    }
+  },
+  "metrics": [
+    "mrstft",
+    "pq",
+    "ssim",
+    "kl1000",
+    "fad_clap"
+  ],
+  "reverb_extra": "reverb_msd",
+  "stats": "Use the same locked source bootstrap, recomputing ratios and pooled FAD differences per draw with W2 fallback. Report absolute scores and paired 95% intervals. Preserve undefined intervals.",
+  "labels": "Use the reverb label only for reporting on already frozen decisions. Group results cannot promote a policy or reopen C4."
+}

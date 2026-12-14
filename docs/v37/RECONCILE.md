@@ -56,3 +56,7 @@
 ## MedleyDB lúc 23:20 VN
 
 Đã kiểm [ba đầu vào V36](../../artifacts/10_extension/v5/post_c3b/r05/medley_route.json) gồm 16 input, hai clean và A0 từ hai shard. Các nguồn và tệp khớp [manifest](../../artifacts/v36/medley/sample_manifest.json). Không đưa các bản phối vào gói xác nhận độc lập. [LEASE](LEASE.md) và [ACCESS](ACCESS.jsonl) tách riêng lượt chạy và quyền xem. Chưa có điểm của ứng viên trên MedleyDB.
+
+## Đánh giá seed ngày 15/12, 00:45 VN
+
+Đã đối chiếu [560 đầu ra PCM24 của 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) theo đúng thứ tự Val và 80 nguồn. Khớp SHA biên nhận huấn luyện, ứng viên gốc và giao thức. [Phiên CPU chấm điểm](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_1_package.json) được ràng buộc với manifest này. Hai quyền tạm của hoangan269 vẫn cần cho lượt huấn luyện 20261203 và chấm Val. Chưa chuyển điểm, âm thanh hay trọng số giữa hai tài khoản cho hai seed.

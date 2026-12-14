@@ -97,6 +97,10 @@ def build(stage,part,attempt):
         else:
             from .pool_contract import digest
             assert attempt==3 and part in (0,1) and OWNER==PRIMARY
+            extra['protocol_M3_report.json']=(R/'protocol_M3_report.json').read_bytes()
+            report=json.loads(extra['protocol_M3_report.json'])
+            assert all(digest(R/k)==v for k,v in report['inputs'].items())
+            assert report['policy_job']==json.loads((CACHE/'receipts/sc203-v37-m3route0-r1').read_bytes())['job_sha']
             paths+=['scripts/v37/summary.py','scripts/v37/m2tail.py']
             datasets=[]
             kernels=['sc203-v5-c3-score-r1','sc203-v37-m3route0-r1','sc203-v37-m2tail0-r1']

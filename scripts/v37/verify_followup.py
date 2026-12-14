@@ -100,3 +100,45 @@ def verify_replicas(root, data):
                   scores[seed]['kl1000'] <= 1.05 * scores['A0']['kl1000'] and
                   scores[seed]['ssim'] >= scores['A0']['ssim'] + .12)
         require(data['hard_gate'][seed] is passed, 'Inconsistent hard gate for ' + seed)
+
+
+def verify_m3(root, data):
+    """Compare the reported routing coverage to the policy and anchors to the correct encoding."""
+    protocol = root/'protocol_M3_report.json'
+    spec = load(protocol)
+    require(data['report_protocol'] == sha(protocol) and
+            all(sha(root/k) == v for k, v in spec['inputs'].items()), 'M3 reporting inputs changed')
+    policy = load(root/'m3route0/policy.json')['keep']
+    require(data['kept'] == {a: sum(mask) for a, mask in policy.items()}, 'Changed M3 coverage')
+    arms = set(spec['diagnostics'])
+    require(set(data['diagnostics']) == set(data['guards']) == arms, 'Missing routing diagnostics')
+    a1 = load(root/'c3b_A1_selection.json')
+    tags = set(a1['guards'][OVERRIDE]['attributes'])
+    for arm in arms:
+        checked_failures(data, arm, tags)
+        require(data['diagnostics'][arm]['returned_to_A0'] == policy[arm].count(False),
+                'Wrong number of A0 returns')
+    comparisons = {'_minus_'.join(c) for c in [spec['primary'], *spec['secondary'], *spec['additional']]}
+    require(data['encoding'] in ('PCM16', 'PCM24'), 'Unexpected M3 encoding')
+    original = OVERRIDE + ('_16' if data['encoding'] == 'PCM16' else '')
+    for label, counts in spec['groups'].items():
+        group = data if label == 'all' else data[label]
+        require(all(group[k] == count for k, count in counts.items()), 'Wrong M3 cohort')
+        fields = set(spec['metrics'])
+        if label == 'reverb':
+            fields.add(spec['reverb_extra'])
+        require(set(group['systems']) == {*policy, 'A0', OVERRIDE}, 'Different M3 systems')
+        for row in group['systems'].values():
+            require(set(row) == fields and all(map(isfinite, row.values())), 'Incomplete M3 measurements')
+        for key, anchor in [('A0', 'A0'), (OVERRIDE, original)]:
+            baseline = a1['groups'][label]['systems'][anchor]
+            require(all(isclose(group['systems'][key][k], v, abs_tol=1e-6, rel_tol=0)
+                        for k, v in baseline.items()), 'M3 encoding or reference mismatch')
+        require(set(group['paired_contrasts']) == comparisons, 'Missing M3 contrast')
+        for row in group['paired_contrasts'].values():
+            require(set(row) == fields | {'relative_improvement'}, 'Missing paired M3 measure')
+            for metric in row.values():
+                check_interval(metric)
+            effect = row['relative_improvement']
+            require(effect['valid_draws'] + effect['undefined_draws'] == counts['draws'],
+                    'Unaccounted M3 bootstrap draws')

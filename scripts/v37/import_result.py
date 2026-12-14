@@ -36,6 +36,7 @@ def main(name):
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'followupqa':r'^followupqa[.]json$',
         'cohortcheck':r'^cohortcheck[.]json$',
         'm3base0':r'^m0_pcm16_loss[.]json$',
         'm1tail0':r'^m1_tail[.]json$',
@@ -88,7 +89,12 @@ def main(name):
         files=sorted(files,key=lambda p:p.name!='result.json')
     for p in files:
         d=load(p) if p.suffix=='.json' else {}
-        if core=='c5' and p.name=='paired.json':
+        if core=='followupqa':
+            from .build_followupqa import SLUG, verify as verify_qa
+            assert slug==SLUG and len(files)==1
+            verify_qa(d)
+            dest=R/p.name
+        elif core=='c5' and p.name=='paired.json':
             dest=R/'c5'/p.name
         elif core=='cohortcheck':
             from .confirm_dispatch import verify_audit,AUDIT_FILE
@@ -154,6 +160,8 @@ def main(name):
             if core in ('m30','m31'):
                 assert d['policy_sha256']==sha(R/'m3route0/policy.json')
                 if name.endswith('-r3'):
+                    from .verify_followup import verify_m3
+                    verify_m3(R,d)
                     assert d['inputs']['m2_tail.json']==sha(R/'m2tail0/m2_tail.json')
                     if core=='m30':assert d['inputs']['m0_pcm16_loss.json']==sha(R/'m3base0/m0_pcm16_loss.json')
                     else:assert d['inputs']['panel0/receipt.json']==sha(R/'export0/receipt.json')

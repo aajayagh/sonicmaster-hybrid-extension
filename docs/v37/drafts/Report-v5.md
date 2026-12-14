@@ -198,6 +198,8 @@ Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar ch
 
 [Phân loại](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) · [MR-STFT theo tỷ lệ giữ V5](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv)
 
+[R1 tìm lại 20,41%](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) số crop thuộc nhóm 5% có thiệt hại lớn nhất khi xét cùng số dự báo rủi ro cao. R0 tìm lại 6,12% và R2 tìm lại 21,09%. [Tại mức giữ V5 trên 80% số crop](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv), R2 làm tăng MR-STFT so với R0. Nhóm dùng mức chênh lệch loss tại cùng tỷ lệ giữ để quyết định bước tiếp theo.
+
 ### Phạm vi xác nhận độc lập
 
 Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. Chưa có kết quả chấm ứng viên trên tập này. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)
@@ -255,7 +257,7 @@ Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1t
 
 [Phép kiểm prompt chung](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) dùng câu “Restore and master this music track”. Nhóm so M0 với A0 khi cả hai dùng cùng prompt, rồi so M0 dùng prompt chung với M0 dùng prompt gốc. Cảnh báo khi ΔPQ ≤ −0,05 và cận trên CI95 dưới 0, khi ΔSSIM ≤ −0,02 hoặc khi số guard trượt tăng. [Mốc A0](../../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) đã đủ 560 clip. Chưa có hai kết quả ghép cặp.
 
-Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19. Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
+Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19 và xuất [560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
 
 ### Chuẩn bị đánh giá nghe
 

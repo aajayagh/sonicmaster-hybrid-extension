@@ -1152,6 +1152,7 @@
     "state": "GPU_POLICY_QUEUED",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
+    "reporting_supplement": "protocol_M3_report.json",
     "task": "maitvng/sc203-v37-m3route0-r1",
     "previous": {
       "job": "sc203-v37-m30-r1",
