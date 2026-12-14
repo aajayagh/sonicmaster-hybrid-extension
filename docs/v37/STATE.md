@@ -8,13 +8,13 @@ T3 M2 156/560 trả về A0. MR-STFT trung bình xấu hơn M0. m1tail0-r1 DONE,
 T4 DONE, M0 blind − A0 blind ΔPQ −0,06198, trượt clip và dark. Không đổi cấu hình.
 T5 C3e và O3 DONE, dưới mức 5%. Chưa mở M4–M7. m3base0-r1 và m2tail0-r1 đã kiểm.
 T5 DONE. M3 trượt bright và tiêu chí loss. Codec đủ 560 clip, T tăng loss 22,78% so A0. Không mở R3–R5 hoặc MLP.
-T6.2 đủ 4 biên nhận. Đã gửi independent-reduce-r1 lúc 05:10 VN. Không gửi lại. Khi xong nhập, readiness, thu hồi 5 quyền.
-T6.2 giữ 5 quyền VIEWER riêng cho xác nhận, cần thu hồi và kiểm đủ cả 5 ngay sau independent-reduce-r1.
+T6.2 DONE 60/420, trượt ΔPQ −0,19290 và punch +0,19929. Quyết định confirm/decision.json. T9 trượt cả hai điều kiện đầu.
+T6.2 đã thu hồi 5 VIEWER và kiểm đủ 5 HTTP 403. Không chạy lại, không chỉnh cấu hình hoặc ngưỡng.
 T6.3 DONE trên 2 bài/16 clip, ΔPQ hai bài trái dấu. Đã thu 3 quyền Medley, xác minh 403. T10.2 còn thiếu 3 bài.
-T6.1 seed20261202-r1 DONE, epoch 19, biên nhận đã kiểm. seed20261203-r1 RUNNING lúc 03:43 VN. Thu hồi scope seed sau hai lượt.
+T6.1 seed20261202-r1 DONE, epoch 19, biên nhận đã kiểm. seed20261203-r1 RUNNING lúc 05:17 VN. Thu hồi scope seed sau hai lượt.
 T6.1 Val hoangan269, seedeval11-r2 và seedeval1-r2 DONE. Đã kiểm 560 ID và biên nhận CPU. Giữ repval cho seed còn lại.
-T6.4, T10.5 DONE, gói Val 40 câu, 240 WAV, chưa phát phiếu. QA M3, C5 và bài dài đạt 11 ca. T10.4 có Medley. Còn T10.1–4.
+T6.4, T10.5 DONE, gói Val 40 câu, 240 WAV, chưa phát phiếu. QA M3, C5 và bài dài đạt 11 ca. T10.4 có T4, T6.2, Medley. Còn đa seed, C5 và bài dài.
 Val560 cấp cho M1 và codec đã thu hồi, cả hai kiểm HTTP 403. Giữ quyền repval riêng của hoangan269 đến khi đủ hai bộ điểm.
-Đọc NEXT_ACTIONS và API trước thao tác. Đã chốt duy nhất M0-PCM24 γ=1 κ=0 cho T6, candidate.json. Trượt Val, NO_C4_REPORT.md. Không khóa C4.
+Đọc NEXT_ACTIONS và API trước thao tác. Đã chốt duy nhất M0-PCM24 γ=1 κ=0 cho T6, candidate.json. Trượt Val và MAESTRO, NO_C4_REPORT.md. Không khóa C4.
 AUTOMATION_ID=a5b3f9cd-51ed-4035-8bd7-e233f6488e7b (heartbeat 15 phút)
 END_REASON=ACTIVE_WORK

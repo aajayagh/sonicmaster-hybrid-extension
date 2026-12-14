@@ -1,6 +1,6 @@
 # Việc cần Bảo
 
-- **C4 đóng**. Ứng viên trượt gate Val. Clip +0,08409 và bright +0,06282 đều vượt 0,05. Muốn chạy C4 dù trượt thì Bảo nhắn lại. [Báo cáo và CI](NO_C4_REPORT.md). Vẫn tiếp tục các phép kiểm nghiên cứu T4–T6 và T10. Không cần quyết định để tiếp tục các phép kiểm này.
+- **C4 đóng do cả hai điều kiện đầu đều trượt.** Trên Val, clip +0,08409 và bright +0,06282 vượt 0,05. Trên 420 clip độc lập, punch +0,19929 và ΔPQ −0,19290 đều ngoài biên. [Báo cáo và CI](NO_C4_REPORT.md). Nếu Bảo muốn xem xét ngoại lệ dù trượt thì cần chỉ đạo mới. Không có ủy quyền mặc định để bỏ qua kết quả. T6.1, C5 và kiểm bài dài vẫn tiếp tục, không cần Bảo quyết định để làm các phần này.
 
 - **MedleyDB**. Chưa thấy ba bản phối đầy đủ Falling Sparks – Improvisation 2, Fennel Cartwright – Dear Tessie, Little Tybee – The Alchemist. Cần audio hợp lệ kèm mốc đoạn và nguồn nếu có. Đã hoàn tất [16 clip từ hai bài hiện có](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json). Không ngoại suy sang năm bài và vẫn tiếp tục T4, T6.1 và T6.2.
 - **Đã giải quyết**. Bảo xác nhận dùng SHA learned và radar trong public_release.json ngày 14/12/2026.

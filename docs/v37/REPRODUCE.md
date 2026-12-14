@@ -1,6 +1,6 @@
 # Đọc và kiểm lại V37
 
-**V37 giữ [M0-PCM24](CONFIG_CANDIDATE.md) làm ứng viên nghiên cứu. [C4 đóng](NO_C4_REPORT.md).** [Bảng so sánh phương pháp](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) tách kết quả đo trên Val, phép kiểm độ nhạy và các nhánh chưa mở.
+**V37 giữ [M0-PCM24](CONFIG_CANDIDATE.md) làm ứng viên nghiên cứu. [C4 đóng](NO_C4_REPORT.md).** [Xác nhận độc lập](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) trượt PQ và punch. [Bảng so sánh phương pháp](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) tách kết quả đo trên Val, phép kiểm độ nhạy và các nhánh chưa mở.
 
 ## Kiểm tra bằng bản sao Git
 
@@ -22,6 +22,14 @@ guard = a1["guards"][c["arm"]]
 require(a1["decision"]["selected"] is None and c["gate"] is False, "Unexpected Val decision")
 require(sorted(guard["violations"]) == sorted(c["violations"]) == ["bright", "clip"], "Guard mismatch")
 print(c["arm"], c["seed"], c["gamma_override"], c["F"], c["kappa"], c["export"])
+summary = r / "confirm/decision.json"
+require(digest(summary) == decision["independent"]["sha256"], "Confirmation record changed")
+confirmation = read(summary)
+for filename, expected_hash in confirmation["evidence"].items():
+    require(digest(r / filename) == expected_hash, filename)
+require(confirmation["t9_audit"]["gates"] == [False, False, None, None], "T9 outcome changed")
+print(confirmation["outcome"], confirmation["candidate_minus_A0"]["pq"])
+print(confirmation["failed_guard"]["attribute"], confirmation["failed_guard"]["guard"])
 for tag in c["violations"]:
     row = guard["attributes"][tag]
     print(tag, row["guard"], row["ci95"])
@@ -89,4 +97,4 @@ Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian 
 
 ## Kiểm tra bổ sung trên máy điều phối SC203
 
-Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Điều kiện đầu đã trượt nên không mở C4 kể cả khi các điều kiện sau đạt. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.
+Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Hai điều kiện đầu đã trượt và hai phép kiểm notebook chưa thực hiện. Không mở C4. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.

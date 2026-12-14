@@ -1,6 +1,6 @@
 {
   "run_id": "r05",
-  "stage": "T5_COMPLETE_RESEARCH_CONFIRMATION_PENDING",
+  "stage": "INDEPENDENT_CONFIRMATION_FAILED_NO_C4",
   "deployment": null,
   "C4": "CLOSED_VAL_FAILED",
   "source": "../r04/c3d/decision.json",
@@ -2308,6 +2308,17 @@
       ]
     },
     "interpretation": "PQ warning and more failed guards vs common-prompt A0. Changing the M0 prompt alone does not cross the warning thresholds. No tuning or reselection."
+  },
+  "independent": {
+    "outcome": "FAILED",
+    "attempts": 1,
+    "decision": "confirm/decision.json",
+    "sha256": "5bddca9762ba0b44c29c5444924278f7ac382aad76514e6c78852e20f9138a5d",
+    "failed_requirements": [
+      "punch",
+      "pq"
+    ],
+    "eligible_to_prepare_lock": false
   },
   "candidate": {
     "scope": "one fixed research candidate for T6 only",

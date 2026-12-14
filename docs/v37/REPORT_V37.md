@@ -1,6 +1,6 @@
 # Hybrid-V5 sau C3b · V37
 
-**Giữ [M0-PCM24](CONFIG_CANDIDATE.md) để xác nhận nghiên cứu. [C4 đóng](NO_C4_REPORT.md) vì clip và bright trượt trên Val.** Val là tập phát triển. Điểm PCM16 lấy nguyên từ C3b. CI mới chạy bằng Kaggle trên các file đã chấm, ghép theo nguồn, 10.000 lượt, seed 42. FAD tính trên embedding gộp rồi lấy hiệu từng lượt.
+**[M0-PCM24](CONFIG_CANDIDATE.md) trượt cả hai điều kiện đầu để mở C4.** Val trượt clip và bright. [MAESTRO](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) trượt PQ và punch. [Không chạy C4](NO_C4_REPORT.md). Val là tập phát triển. Điểm PCM16 lấy nguyên từ C3b. CI mới chạy bằng Kaggle trên các file đã chấm, ghép theo nguồn, 10.000 lượt, seed 42. FAD tính trên embedding gộp rồi lấy hiệu từng lượt.
 
 ## T0 · Val 80 nguồn, 560 clip
 
@@ -540,3 +540,59 @@ Teacher nhận câu “Restore and master this music track” thay cho prompt m�
 | Dark | 21 / 29 | +0,05513 [+0,00279, +0,11508] | +0,02312 | 3 |
 
 Khi bỏ riêng 1458848, clip về −0,01702. Khi bỏ riêng 1099317, 1107410 hoặc 1234846, dark lần lượt về +0,04235, +0,04987 hoặc +0,03637. Bright ở prompt chung là +0,00537. Phân tích chính giữ mọi nguồn. T4 là phép kiểm độ nhạy với prompt, chưa cung cấp kết quả nghe của người thật.
+
+## T6.2 và T9 · Ứng viên không đạt xác nhận độc lập
+
+**M0-PCM24 thấp hơn A0 0,19290 điểm PQ trên 420 clip từ 60 bản piano MAESTRO.** CI95 của hiệu M0 − A0 là [−0,23107, −0,15984]. Toàn bộ khoảng nằm dưới biên −0,05. Guard punch là +0,19929, cao hơn mức tối đa +0,05. Cả hai tiêu chí đều trượt. Mức tăng SSIM đạt yêu cầu, KL nằm trong giới hạn và FAD thấp hơn A0. [Quyết định](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) giữ M0 cho nghiên cứu, đóng C4.
+
+### Bốn hệ trên cùng mẫu
+
+| Hệ | PQ | PQ reverb | SSIM | KL×1000 | FAD | MSD reverb | Biên PQ / hard gate |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Đầu vào | 6,90296 | 6,63735 | 0,82743 | 2,07978 | 0,09035 | 0,43089 | Tham chiếu |
+| A0 | 7,52852 | 7,47745 | 0,73741 | 1,04740 | 0,20283 | 0,39456 | Mốc |
+| Base-CTF | 7,18237 | 6,96084 | 0,86586 | 1,12664 | 0,09540 | 0,41429 | Trượt / trượt KL và 4 guard |
+| M0-PCM24 | 7,33562 | 7,19953 | 0,86605 | 0,99614 | 0,08265 | 0,39628 | Trượt / trượt punch |
+
+[Toàn bộ điểm](../../artifacts/10_extension/v5/post_c3b/r05/independent_systems.csv) · [75 hiệu và CI95](../../artifacts/10_extension/v5/post_c3b/r05/independent_contrasts.csv) · [Từng guard](../../artifacts/10_extension/v5/post_c3b/r05/independent_guards.csv) · [Kết quả gốc](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json). Nhóm reverb có 174 clip thuộc 60 nguồn.
+
+| So sánh [CI95] | ΔPQ | ΔSSIM | ΔKL×1000 | ΔFAD |
+|---|---|---|---|---|
+| M0 − A0 | −0,19290 [−0,23107, −0,15984] | +0,12864 [+0,12002, +0,13781] | −0,05126 [−0,10762, +0,01650] | −0,12018 [−0,13521, −0,10116] |
+| M0 − Base-CTF | +0,15326 [+0,13061, +0,17876] | +0,00019 [−0,00249, +0,00283] | −0,13050 [−0,18859, −0,07592] | −0,01275 [−0,02131, −0,00538] |
+| Base-CTF − A0 | −0,34616 [−0,39528, −0,30112] | +0,12845 [+0,11878, +0,13858] | +0,07924 [−0,01111, +0,17930] | −0,10743 [−0,12809, −0,08280] |
+
+[Tiêu chí đăng ký](../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json) yêu cầu SSIM tăng ít nhất 0,12 theo điểm và cận dưới CI95 của hiệu lớn hơn 0. Cả hai điều kiện SSIM đều đạt. KL×1000 của M0 nằm dưới mức 1,05 lần A0, dù CI của hiệu KL vẫn chứa 0. FAD gộp thấp hơn A0. Việc M0 có PQ cao hơn Base-CTF không bù được chênh lệch với A0, mốc đã khóa trước khi chạy.
+
+### PQ theo nhóm
+
+| Phạm vi | Nguồn / clip | PQ A0 | PQ M0 | ΔPQ M0 − A0 [CI95] |
+|---|---:|---:|---:|---|
+| Có reverb | 60 / 174 | 7,47745 | 7,19953 | −0,27792 [−0,31916, −0,24325] |
+| Không reverb | 60 / 246 | 7,56465 | 7,43188 | −0,13277 [−0,17566, −0,09236] |
+| Một suy hao | 60 / 240 | 7,55317 | 7,41094 | −0,14224 [−0,18548, −0,10377] |
+| Hai suy hao | 60 / 120 | 7,51761 | 7,27755 | −0,24006 [−0,29229, −0,19339] |
+| Ba suy hao | 60 / 60 | 7,45174 | 7,15052 | −0,30122 [−0,36675, −0,24961] |
+
+Cận trên CI95 của ΔPQ đều dưới −0,05 ở từng nhóm. Mức giảm quan sát được lớn hơn ở nhóm có reverb và nhóm ba suy hao. Những nhóm này chồng lấn, nên bảng không tách được tác động riêng của từng loại suy hao. Trong nhóm reverb, ΔMSD là +0,00173 [−0,00261, +0,00579]. Quy tắc quyết định dùng toàn tập.
+
+### Guard và độ nhạy từng nguồn
+
+Có 14 guard đủ số clip để áp ngưỡng. M0 đạt 13 và trượt punch. Không có mẫu vocal, nên không thể đánh giá guard đó. Base-CTF trượt mic, punch, stereo và warm. Điểm guard là tổng chênh lệch lỗi với A0 chia tổng lỗi đầu vào. Đây là tỷ số, không bị giới hạn trong [−1, 1].
+
+| Guard của M0 | Nguồn / clip | Ước lượng [CI95] | Tỷ số median | Lần đảo khi bỏ một nguồn |
+|---|---:|---|---:|---:|
+| punch | 24 / 27 | +0,19929 [+0,09183, +0,33930] | +0,10110 | 0 |
+| mic | 30 / 43 | +0,04815 [−0,00594, +0,12747] | +0,05397 | 8 |
+| clip | 42 / 67 | −3,92549 [−69,32952, −1,10335] | −0,11380 | 0 |
+| bright | 20 / 22 | −0,01400 [−0,17448, +0,00553] | −0,06606 | 0 |
+
+- **Punch trượt ổn định.** Cận dưới CI95 +0,09183 vẫn cao hơn +0,05. Bỏ lần lượt 24 nguồn cho các giá trị từ +0,16734 tới +0,21599. Không nguồn đơn lẻ nào làm đổi kết luận.
+- **Mic sát ngưỡng.** Điểm chính +0,04815 đạt, nhưng 8 trong 30 lần bỏ nguồn làm đổi kết luận. Bỏ riêng `maestro_269b4d89b9f62805` đưa guard lên +0,07170.
+- **Clip có khoảng rất rộng.** Khi bỏ riêng `maestro_055df1003f5a6bb7`, guard từ −3,92549 về −11,62833. Mọi lần bỏ nguồn vẫn cho điểm dưới ngưỡng. Không quy độ lớn này cho một nguyên nhân cụ thể hoặc diễn giải thành phần trăm chất lượng. Giữ toàn bộ nguồn trong phân tích chính.
+
+### Giới hạn và tính toàn vẹn của lượt xác nhận
+
+Đây là một lượt trên 60 bản piano ngoài SonicMaster, mỗi bản bảy biến thể. Không có giọng hát. Phân bố suy hao và mức thay đổi RMS khác Val. Dùng [đáp ứng phòng Detmold](../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) vì không xác minh được danh sách OpenAIR gốc. [Kiểm kê](../../artifacts/10_extension/v5/post_c3b/r05/external/audit.json) có 22 đoạn clipping ẩn. Không dùng số này để điều chỉnh cách tạo suy hao hoặc lọc mẫu. Kết quả áp dụng cho tập piano và quy trình đã đo.
+
+Bốn cột dùng cùng mã đã kiểm SHA, cùng bản kê render, thứ tự ID và phiên bản phần mềm. Mỗi tệp điểm có SHA riêng. Trong mỗi lần lấy mẫu lại, các hệ dùng chung nguồn và mọi biến thể của nguồn đó. CI95 ghép cặp theo 60 nguồn, 10.000 lượt, seed 42. FAD được tính lại từ embedding gộp trước khi lấy hiệu. [Lượt gộp](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) mất 130,52 giây. Năm quyền xem tạm đã được [thu hồi và kiểm HTTP 403](ACCESS.jsonl). Không chạy lại xác nhận. Hai tập khóa vẫn đóng.

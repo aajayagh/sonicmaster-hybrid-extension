@@ -130,3 +130,6 @@
 - 05:10 VN. Đã nhập cột ứng viên T6.2, SHA khớp gói chấm đã gửi. Bốn biên nhận có cùng thứ tự, phiên bản, 32 tệp nguồn và một bản kê render. Đã gửi một CPU independent-reduce-r1 với bốn SHA đã đối chiếu. Không phát sinh thêm lượt suy luận.
 
 - 05:11 VN. Đã nhập summary2-r3. M0 với prompt chung so với A0 cùng prompt có cảnh báo PQ và số guard trượt. M0 dùng prompt chung so với M0 dùng prompt gốc không chạm ngưỡng cảnh báo, dù PQ giảm và KL tăng. Hai phép so khác mốc. Giữ nguyên mọi nguồn và không chỉnh mô hình. Đã kiểm 24 dòng điểm, 50 dòng hiệu ghép cặp và 45 guard.
+
+- 15/12, 05:17 VN. Một lượt độc lập T6.2 đã hoàn tất. Đã kiểm bốn cột cùng 420 ID, sáu nhóm, đủ 10.000 lượt ghép theo 60 nguồn, cùng bộ chấm. 14 guard đủ mẫu, vocal không quan sát được. M0 trượt punch +0,19929 [0,09183, 0,33930] và ΔPQ −0,19290 [−0,23107, −0,15984]. Không lần bỏ một nguồn nào cứu được punch. Giữ toàn bộ 60 nguồn. Không tinh chỉnh theo tập này.
+- [Kết luận T9](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) ghi hai điều kiện đầu đều trượt. Không có khóa C4, không mở dữ liệu chính thức. Năm quyền xem còn lại của nthkhanh đã thu hồi, kiểm đủ 5 lần HTTP 403. Tiếp tục T6.1, C5 và kiểm bài dài theo cấu hình cũ, không coi các phép đo sau là cách thay đổi kết luận độc lập.

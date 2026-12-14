@@ -1,6 +1,6 @@
-# Hybrid-V5 · bàn giao kết quả Val, cập nhật 15/12/2026
+# Hybrid-V5 · kết quả đến 15/12/2026
 
-**Đã chốt một ứng viên nghiên cứu. C4 đóng.** [M0-PCM24](CONFIG_CANDIDATE.md) dùng c4_v3_learned epoch 20, ghi đè γ=1 khi suy luận, F111, κ=0 và seed 20261201. SHA-256 checkpoint `452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50`. Luật A1 không chọn được cấu hình qua gate. EnvA0 cũng không có mức đạt nên giữ M0 để xác nhận theo phương án dự phòng.
+**Không chạy C4.** [M0-PCM24](CONFIG_CANDIDATE.md) là ứng viên nghiên cứu duy nhất. Cả Val và [tập xác nhận độc lập](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) đều trượt. Giữ checkpoint c4_v3_learned epoch 20, γ=1 khi suy luận, F111, κ=0 và seed 20261201. SHA-256 `452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50`.
 
 | Val 80 nguồn / 560 clip | PQ | SSIM | KL×1000 | FAD | Clip | Bright |
 |---|---:|---:|---:|---:|---:|---:|
@@ -10,16 +10,12 @@
 | EnvA0 κ=0,5 | 7,60080 | 0,79044 | 0,72761 | 0,07808 | +0,08203 | +0,03450 |
 | EnvA0 κ=1 | 7,59701 | 0,79024 | 0,76225 | 0,07837 | +0,07988 | +0,00684 |
 
-[Điểm và CI](REPORT_V37.md) · [So sánh M0–M7](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) · [Độ nhạy](../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv) · [Đường M1](../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png). ΔPQ M0-PCM24 so A0 là −0,04576 [−0,08143, −0,01634]. M0 qua biên PQ theo điểm, KL và SSIM nhưng hai guard vượt +0,05. Bỏ riêng 1458848 làm clip về −0,03189, bỏ 1466090 làm bright về +0,02410. Giữ mọi nguồn. Cả hai mức EnvA0 dương nằm ngoài miền PQ của M1.
+**Val phát triển.** [ΔPQ của M0-PCM24 so A0](../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv) là −0,04576 [−0,08143, −0,01634]. Đạt biên −0,05 theo điểm, qua SSIM và KL, nhưng clip và bright vượt +0,05. Khi [bỏ riêng từng nguồn](NO_C4_REPORT.md), 1458848 làm clip về −0,03189 và 1466090 làm bright về +0,02410. Giữ tất cả nguồn. EnvA0 vẫn trượt clip và nằm ngoài miền PQ của M1. [M2, M3 và codec](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) không qua sàng lọc.
 
-**Điểm yếu nằm ở nhóm reverb.** [ΔPQ của M0 so A0](../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv) là −0,11263 [−0,15374, −0,07997] trên 214 clip có reverb và −0,00441 [−0,05296, +0,03390] trên 346 clip còn lại. Hai mức EnvA0 cải thiện nhẹ PQ ở nhóm reverb nhưng làm giảm PQ ở nhóm còn lại.
+**Xác nhận độc lập.** Trên [60 bản piano MAESTRO, 420 clip](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json), PQ của M0 là 7,33562 so với 7,52852 của A0. ΔPQ −0,19290 [−0,23107, −0,15984]. SSIM tăng 0,12864 và FAD giảm 0,12018. [Punch](../../artifacts/10_extension/v5/post_c3b/r05/independent_guards.csv) +0,19929 [0,09183, 0,33930] vẫn trượt khi bỏ bất kỳ nguồn nào. Thiếu vocal và dùng RIR Detmold. Không ngoại suy sang mọi thể loại.
 
-**T5 đã xong. M3 chưa đủ điều kiện thay M0.** [Khi giữ V5 trên 404 clip](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json), M3 loại 95,88% tổng thiệt hại ở nhóm M0 thua A0. So với M2, mức giảm MR-STFT trung bình là −0,29% [−0,89%, +0,36%], dưới mức yêu cầu 5%. Bright còn +0,06355. [Thử bù sai khác codec](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) làm MR-STFT tăng 22,78% [18,67%, 27,60%] so A0. Giữ teacher gốc.
+**Kiểm tra bổ sung.** [Prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blind_contrasts.csv) cho ΔPQ −0,06198 so A0 cùng prompt, trượt clip và dark. [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) cho ΔPQ +0,22658 trên Rainfall và −0,20032 trên Scotch Morris. Hai bài chỉ có giá trị mô tả. [Còn thiếu ba bản phối](BLOCKED_FOR_BAO.md).
 
-**Prompt chung.** [M0 so với A0 khi cùng dùng prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blind_contrasts.csv) có ΔPQ −0,06198 [−0,09814, −0,03272], trượt clip và dark. Riêng việc đổi prompt cho M0 làm PQ giảm 0,01819.
+**Độ ổn định và phạm vi còn lại.** [Seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json) đã chấm đủ 560 clip. Seed 20261203 đang huấn luyện. Chưa đủ số đa seed, C5 hoặc bài dài. [Gói nghe](LISTENING_PACK.md) đã kiểm, chưa phát phiếu. Hai tập khóa vẫn đóng.
 
-**MedleyDB, 2 bài và 16 clip.** [Hiệu PQ của M0 so A0](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) là +0,22658 trên Rainfall và −0,20032 trên Scotch Morris. Hiệu gộp +0,01313 chỉ mang tính mô tả. Còn thiếu ba bản phối.
-
-**Việc còn lại.** [Seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã [chấm đủ 560 clip Val](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Seed 20261203 đã gửi. Chưa kết luận đa seed. Đã kiểm 470 đầu ra A0, đã đối chiếu [420 clip độc lập](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) và hoàn thành [một lượt suy luận duy nhất](../../artifacts/10_extension/v5/post_c3b/r05/independent/independent_manifest.json). Đang chấm bốn hệ, chưa có điểm độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Còn C5 và bài dài. Đã kiểm [gói nghe nội bộ](LISTENING_PACK.md) gồm 40 câu từ 40 nguồn Val, chưa phát. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
-
-[Không chạy C4](NO_C4_REPORT.md). Điều kiện Val đã trượt. Chưa mở hai tập khóa. [Mã và bằng chứng chọn](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) · [Kiểm tra từ Git](REPRODUCE.md) · [Tiến độ](STATE.md)
+[Báo cáo](REPORT_V37.md) · [Lý do đóng C4](NO_C4_REPORT.md) · [Kiểm tra từ Git](REPRODUCE.md) · [Tiến độ](STATE.md)

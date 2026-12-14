@@ -1,6 +1,6 @@
 # Hybrid-V5 · một ứng viên nghiên cứu, C4 đóng
 
-**Chọn M0-PCM24 để xác nhận, κ=0.** Luật C3b trên A1 trả null, cả ba cấu hình trượt guard. Không mức EnvA0 nào đạt đồng thời các điều kiện đã đăng ký. Áp dụng phương án dự phòng, giữ nguyên seed trước khi chấm tập độc lập. Đây là ứng viên nghiên cứu duy nhất, chưa đạt hard gate Val và không được chạy C4.
+**M0-PCM24, κ=0 là ứng viên nghiên cứu duy nhất. Xác nhận độc lập không đạt.** Luật C3b trên A1 trả null, cả ba cấu hình trượt guard. Không mức EnvA0 nào đạt đồng thời các điều kiện đã đăng ký. Áp dụng phương án dự phòng, giữ nguyên seed trước khi chấm tập độc lập. Ứng viên trượt cả hard gate Val và [tiêu chí độc lập](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json), nên không chạy C4.
 
 M0 là c4_v3_learned epoch 20, seed 20261201, ghi đè γ=1 khi suy luận, F111. Trích metadata không chạy mô hình trên Mac. Hai checkpoint Stage 2 và [biên nhận C3b](../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) cùng ghi p50 = 0.2557595819234848, p85 = 0.5646280527114867. Chunk 8 s, overlap 50%, Hann, chuẩn hóa cả bài, 44.100 Hz, căn S tối đa 512 mẫu, RMS theo S đã căn, kẹp [−1,1]. PCM16 gốc theo WAV rồi FLAC, A1 FLAC PCM24. κ=0, không áp EnvA0. Không dither. Giữ teacher nguyên bản PCM16.
 
@@ -39,3 +39,7 @@ Mã gốc 15dcbfc791a89f2fdec7f8cec17091adc91f9a40. [Quy tắc và hash](../../a
 | export0/receipt.json | `cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa` |
 
 [M3](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) không giảm loss đủ 5% và trượt bright. [C3d.6](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) làm MR-STFT tăng 22,78%, nên giữ nguyên đầu vào từ A0. T5 đã khép lại. Hai seed lặp lại chỉ đo độ ổn định. Giữ nguyên ứng viên này bất kể điểm blind, OOD và xác nhận độc lập.
+
+## Kết quả xác nhận ngày 15/12/2026
+
+[Trên 60 nguồn MAESTRO](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json), ΔPQ so A0 là −0,19290 và punch +0,19929. M0 vượt yêu cầu SSIM và đạt giới hạn KL. [C4 đóng](NO_C4_REPORT.md). Các lần lặp lại đo độ ổn định, không chọn lại seed. SHA của candidate.json giữ nguyên sau khi biết kết quả.

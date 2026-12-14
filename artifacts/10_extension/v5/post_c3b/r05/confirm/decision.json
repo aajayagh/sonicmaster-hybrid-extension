@@ -1,0 +1,190 @@
+{
+  "run_id": "r05",
+  "stage": "T6.2 independent confirmation and T9 readiness",
+  "outcome": "FAILED",
+  "official_evaluation_authorized": false,
+  "deployment": null,
+  "candidate_snapshot": {
+    "arm": "c4_v3_learned_gamma1",
+    "epoch": 20,
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "seed": 20261201,
+    "gamma_override": 1.0,
+    "F": "111",
+    "kappa": 0,
+    "export": "PCM_24"
+  },
+  "protocol": {
+    "hard_gate": {
+      "min_guard_n": 10,
+      "max_guard": 0.05,
+      "guard": "sum(eY-eS)/sum(eX)",
+      "max_KL_ratio": 1.05,
+      "min_SSIM_delta": 0.12
+    },
+    "min_pq_vs_A0": -0.05,
+    "min_ssim_delta_ci95_lower_exclusive": 0,
+    "stats": {
+      "unit": "source_id",
+      "paired": true,
+      "draws": 10000,
+      "seed": 42,
+      "confidence": 0.95,
+      "ci": "BCa, paired delete-group jackknife fallback for FAD",
+      "fad": "Pooled once per group. Pair the two FADs within every draw, no absolute percentile intervals.",
+      "sensitivity": "Ratio of sums per draw. Median of eY-eS divided by median of eX. Leave out each source, report flips and maximum absolute shift. Undefined values counted separately."
+    }
+  },
+  "attempts": 1,
+  "cohort": "MAESTRO piano, seven corruptions per recording. Detmold responses substituted for unrecovered OpenAIR selection.",
+  "sources": 60,
+  "clips": 420,
+  "A0": {
+    "pq": 7.5285218170710975,
+    "ssim": 0.7374098291610789,
+    "kl1000": 1.0474003109958998,
+    "fad_clap": 0.20283049496165276
+  },
+  "candidate": {
+    "pq": 7.335622912361508,
+    "ssim": 0.8660478928804128,
+    "kl1000": 0.9961382313728487,
+    "fad_clap": 0.08264870824062881
+  },
+  "candidate_minus_A0": {
+    "pq": {
+      "estimate": -0.19289890470958948,
+      "ci95": [
+        -0.23106688159479727,
+        -0.15984437562681036
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "ssim": {
+      "estimate": 0.12863806371933395,
+      "ci95": [
+        0.12002239869456008,
+        0.13781370760854772
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "kl1000": {
+      "estimate": -0.05126207962305107,
+      "ci95": [
+        -0.1076163823389381,
+        0.016501120214729166
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "fad_clap": {
+      "estimate": -0.12018178672102395,
+      "ci95": [
+        -0.1352074176991609,
+        -0.1011628180121661
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    }
+  },
+  "guard_counts": {
+    "eligible": 14,
+    "failed": [
+      "punch"
+    ],
+    "not_observed": [
+      "vocal"
+    ]
+  },
+  "failed_guard": {
+    "n": 27,
+    "sources": 24,
+    "eligible": true,
+    "guard": 0.19928640144618995,
+    "violated": true,
+    "ci95": [
+      0.09182598503281865,
+      0.3393034234189749
+    ],
+    "method": "paired source BCa",
+    "undefined": 0,
+    "median_delta_over_median_input": 0.10110134072156089,
+    "loo_undefined": 0,
+    "max_shift": 0.03194822891837204,
+    "flips": 0,
+    "attribute": "punch"
+  },
+  "guard_omission_range": [
+    0.1673381725278179,
+    0.21599077885487458
+  ],
+  "t9_order": [
+    "development gate A1 and group PQ",
+    "independent confirmation passes",
+    "notebook parity same hashes on independent data",
+    "zero-clip dry run, lock and push before evaluation"
+  ],
+  "t9_audit": {
+    "val": {
+      "guards": false,
+      "failed": {
+        "bright": 0.06282288563518044,
+        "clip": 0.08409246540528303
+      },
+      "pq": true,
+      "kl": true,
+      "ssim": true
+    },
+    "independent": {
+      "guards": false,
+      "failed": {
+        "punch": 0.19928640144618995
+      },
+      "pq": false,
+      "kl": true,
+      "ssim": true,
+      "ssim_ci_positive": true
+    },
+    "gates": [
+      false,
+      false,
+      null,
+      null
+    ],
+    "eligible_to_prepare_lock": false
+  },
+  "t9_not_attempted": [
+    "notebook_independent_parity",
+    "zero_clip_dry_run"
+  ],
+  "decision": "Both the development gate and the independent gate failed. Do not create a C4 selection lock or evaluate the official set. Continue stability and descriptive follow-ups with the same original seed. No tuning from independent outcomes.",
+  "evidence": {
+    "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+    "confirm_protocol.json": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1",
+    "c3b_A1_selection.json": "4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a",
+    "protocol_external.json": "dae883744ca8c66d2d957444e2397d68d146c1ebfbede0c6c6504dc181159d1f",
+    "protocol_ir_v2.json": "af416903212b02e579a9bf471cfaed43f82012b4b23cf726007f6a3b7458931a",
+    "external/corruptions.json": "05648c80acff8e023023553ffaf5c69c8a722e297c492c1b2fdd6c97f14a71b1",
+    "external/audit.json": "cc17d8a4346b31815d85f87e51d4379c9f96be62224a546e7a0dc3c84421f8df",
+    "teacher/receipt.json": "b157ffb48a4bd402907a883a269338723e4e3cbf5a0a9e248b164378013afd2e",
+    "independent_render_package.json": "4d7e8d885dd686e2a84a37c7d3023c5df1802cc1e900f55c08bbf9a2a1b07e75",
+    "independent/independent_manifest.json": "1094fd4435e51538a5068a76314bc29e4a4b2e93ca2b18984bb40ee2ee4faea4",
+    "independent/ind_column_0/receipt.json": "a394ffdf8e0307b719a32c519cba5bed0772400dbb7d7713f3f904e4822505d3",
+    "independent/ind_column_1/receipt.json": "755f5d01dc27ec5990196aa420898b667f927093cad9e18b776c27f195407575",
+    "independent/ind_column_2/receipt.json": "ce8d568fcde538f71a933722dd27465a0af57d821569d85c001d8e985b10f1d0",
+    "independent/ind_column_3/receipt.json": "dd55fb93611a031cd50397050b278dc5313c08c8202ab6de446193c01bc0f825",
+    "independent/result.json": "dfbbf847fc96b2ce610c49fd9156afb77b2a423391a8e740e2252c4b9745e0c8",
+    "independent_systems.csv": "eb6cba64f3f399a059eb3eddf9bb11e3aaccbc0569cb233e680382b4fa2704ef",
+    "independent_contrasts.csv": "0678173e8bbebda95c3088bd718001b2f5e63ba673464f5b08d81390e11520b9",
+    "independent_guards.csv": "c60c2d99d46dc6a7bc540d9fbca678d04f4c92d73039a62a8ffa08c3728d962e"
+  },
+  "access_checks": {
+    "sc203-v37-degrade-r2": 403,
+    "sc203-v37-teacher-r1": 403,
+    "sc203-v37-maestro-r1": 403,
+    "sc203-v37-assets-r1": 403,
+    "sc203-v5-c3d-public-wheels-v1": 403
+  }
+}

@@ -222,9 +222,22 @@ Trên [PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json), 
 
 [CI95 BCa theo nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json) dùng 10.000 lượt ghép, seed 42. Bảng đổi dấu từ mức giảm trong tệp và đảo thứ tự hai đầu khoảng. Mọi lần bỏ riêng một nguồn đều giữ nguyên chiều tăng loss trên toàn Val. Trước xuất, 462 đoạn của T và 403 đoạn của S có đỉnh tuyệt đối vượt 1. Không thể tách tác động của kẹp biên khỏi tương tác với bộ giải mã bằng phép thử này. [Quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json) giữ nguyên A0 vì tiêu chí giảm MR-STFT 5% không đạt. Chưa đo PQ hoặc FAD cho T.
 
-### Phạm vi xác nhận độc lập
+### Xác nhận độc lập trên MAESTRO
 
-Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. Chưa có kết quả chấm ứng viên trên tập này. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)
+Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)
+
+**Ứng viên không đạt tiêu chí xác nhận.** [Trên 60 nguồn và 420 clip](../../../artifacts/10_extension/v5/post_c3b/r05/independent_systems.csv), mức giảm PQ vượt biên 0,05. M0 cải thiện SSIM và FAD so với A0 nhưng không qua guard punch.
+
+| Hệ | PQ | SSIM | KL×1000 | FAD |
+|---|---:|---:|---:|---:|
+| Đầu vào | 6,90296 | 0,82743 | 2,07978 | 0,09035 |
+| A0 | 7,52852 | 0,73741 | 1,04740 | 0,20283 |
+| Base-CTF | 7,18237 | 0,86586 | 1,12664 | 0,09540 |
+| M0-PCM24 | 7,33562 | 0,86605 | 0,99614 | 0,08265 |
+
+[Hiệu M0 − A0 và CI95](../../../artifacts/10_extension/v5/post_c3b/r05/independent_contrasts.csv) là −0,19290 [−0,23107, −0,15984] cho PQ, +0,12864 [0,12002, 0,13781] cho SSIM và −0,12018 [−0,13521, −0,10116] cho FAD. ΔPQ là −0,27792 trên 174 clip có reverb và −0,13277 trên 246 clip còn lại. Mỗi lượt ghép cặp giữ nguyên các biến thể của từng nguồn và tính lại FAD từ embedding gộp.
+
+Trong [14 guard đủ mẫu](../../../artifacts/10_extension/v5/post_c3b/r05/independent_guards.csv), M0 chỉ trượt punch. Trên 27 clip của 24 nguồn, punch là +0,19929 [0,09183, 0,33930]. [Bỏ từng nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) không đưa punch xuống dưới 0,05. Các kết quả này và thất bại trước đó trên Val khiến [C4 tiếp tục đóng](../../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json). Nhóm giữ nguyên cấu hình cho các phép đo độ ổn định.
 
 ### Phân rã đóng góp trên PCM16
 
@@ -244,7 +257,7 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 
 ### Kết quả A1 và quyết định xác nhận
 
-**Giữ M0-PCM24 để xác nhận nghiên cứu. Chưa đủ điều kiện chạy C4.** Trên Val phát triển, cả ba cấu hình C3b đều trượt ít nhất một guard khi dùng PCM24. M0 có ΔPQ so A0 −0,04576 [−0,08143, −0,01634] và ΔSSIM +0,19097 [0,17747, 0,20438]. Mức giảm PQ trên riêng nhóm reverb là 0,11263 [0,07997, 0,15374]. [Bảng A1](../../../artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json) · [Hiệu ghép cặp](../../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv)
+**M0-PCM24 là ứng viên nghiên cứu duy nhất, chưa đủ điều kiện chạy C4.** Trên Val phát triển, cả ba cấu hình C3b đều trượt ít nhất một guard khi dùng PCM24. M0 có ΔPQ so A0 −0,04576 [−0,08143, −0,01634] và ΔSSIM +0,19097 [0,17747, 0,20438]. Mức giảm PQ trên riêng nhóm reverb là 0,11263 [0,07997, 0,15374]. [Bảng A1](../../../artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json) · [Hiệu ghép cặp](../../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv)
 
 | Hệ, 80 nguồn / 560 clip | PQ | SSIM | FAD | Clip | Bright |
 |---|---:|---:|---:|---:|---:|

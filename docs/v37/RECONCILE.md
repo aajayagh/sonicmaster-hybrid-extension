@@ -19,8 +19,8 @@
 | C3d.6 | DONE. Đã xác minh [8 ca thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) và 560 clip. [Tăng loss 22,78%](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json). |
 | C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Đã kiểm [chính sách M3 trên 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json). [PCM16](../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) và [PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) đã xong. Không đạt ngưỡng giảm loss. |
 | M | [M1, M2, M3 và EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
-| Xác nhận | Đã kiểm 470 bản A0. [Lượt suy luận độc lập duy nhất](../../artifacts/10_extension/v5/post_c3b/r05/independent/independent_manifest.json) đã xong và đã gửi đủ bốn lượt chấm CPU. Đã có [biên nhận chấm seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json), chưa có số đa seed hoặc điểm xác nhận độc lập. |
-| C4 | ĐÓNG. Không có quyết định qua gate. |
+| Xác nhận | [Độc lập T6.2](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) đã xong, trượt PQ và punch. [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) mô tả hai bài. Đã có điểm riêng seed 20261202, chưa đủ ba seed. |
+| C4 | [ĐÓNG](NO_C4_REPORT.md). Trượt điều kiện Val và điều kiện độc lập. Chưa thực hiện hai phép kiểm notebook. |
 
 ## Bảng đầu plan cuối
 
@@ -76,3 +76,9 @@ Trong danh sách kernel SC203 của nthkhanh, phiên Medley duy nhất tìm đư
 Đã đối chiếu [kết quả V37](../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) với [danh sách V36](../../artifacts/v36/medley/sample_manifest.json), hai biên nhận A0 của V36 và SHA của ứng viên. Đủ tám biến thể mỗi bài. [Bản phân tích từng bài](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) tái lập bảng gộp trong sai số 10⁻⁶. Không lấy số của các mô hình Pilot V36 làm số của ứng viên clean V37. Không đủ ba bản phối còn lại để báo kết quả năm bài.
 
 [Nhật ký](ACCESS.jsonl) ghi ba lần từ chối đọc riêng cho nguồn Medley sau thu hồi. Năm nguồn T6.2 vẫn giữ quyền đã cấp riêng trong thời gian xác nhận. Bản ghi điểm và embedding của lần đo duy nhất chỉ dùng để tổng hợp nội bộ. Git lưu kết quả gộp và mã băm.
+
+## Đóng T6.2 ngày 15/12, 05:17 VN
+
+Đã kiểm SHA của một lượt render, bốn cột đủ 420 ID và một lượt gộp. [Báo cáo gộp](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) khớp 60 nguồn và toàn bộ danh sách đầu ra. [Bảng quyết định](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) giữ SHA của từng biên nhận. Đã kiểm 24 dòng điểm, 75 dòng hiệu ghép và 30 dòng guard. Không có mẫu vocal ở cả hai hệ được kiểm guard.
+
+Sau khi đối chiếu, chủ tài nguyên thu hồi năm quyền VIEWER cho nthkhanh. Tài khoản đọc bị từ chối HTTP 403 ở cả năm nguồn. Tính cùng ba quyền Medley thu trước đó, đã đóng toàn bộ tám quyền xem tạm trên nthkhanh. [Biên nhận](ACCESS.jsonl). Quyền crop và repval cho hoangan269 thuộc T6.1 và còn cần cho tới khi mỗi phần tương ứng kết thúc.
