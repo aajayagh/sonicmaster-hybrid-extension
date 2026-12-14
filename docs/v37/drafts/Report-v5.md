@@ -182,4 +182,24 @@ Chưa có cấu hình được chọn cho C4. Val đã được dùng để phá
 | [C3d.4](../../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json) | Dịch gate làm giảm PQ, thay bằng trung bình giảm cả MR-STFT và PQ. | Chỉ kết luận cho gate đã can thiệp. |
 | [B6, Dev 40 nguồn/280 clip](../../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json) | ΔPQ v3 − Uniform +0,00393 [−0,00029, 0,00933]. v3 − CTF Local +0,35285 [0,29131, 0,43957]. | Chưa xác định ưu thế vị trí loss qua PQ. Cơ chế ghép có đánh đổi SSIM. |
 
+### Tái lập PCM16 trước khi đánh giá PCM24
+
+Trên 80 nguồn và 560 clip, cả bốn cấu hình đều tái lập đúng PQ từng clip. Sai lệch tuyệt đối lớn nhất trong 60 guard là 4,44 × 10⁻¹⁶. Kiểm tra này xác nhận đường suy luận và bộ chấm PCM16. Quyết định lựa chọn cần điểm PCM24 riêng. [Learned và M0](../../../artifacts/10_extension/v5/post_c3b/r05/parity0.json) · [Base-CTF và fixed](../../../artifacts/10_extension/v5/post_c3b/r05/parity1.json)
+
+### Dự báo rủi ro trên 5 fold theo nguồn
+
+Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar cho loss thấp hơn R0 khi cả hai giữ V5 trên 80% số đoạn. Chênh lệch chưa đạt ngưỡng cải thiện 5%. Cần kiểm lại trên clip dài trước khi kết luận về định tuyến.
+
+| Tín hiệu | AUROC | AUPRC | MR-STFT | Chênh lệch với R0 và CI95 |
+|---|---:|---:|---:|---|
+| R0, utility | 0,8224 | 0,4765 | 1,04592 | Mốc |
+| R1, đặc trưng radar | 0,9058 | 0,5770 | 1,03853 | −0,00739 [−0,01345, −0,00329] |
+| R2, chênh lệch P và S | 0,6687 | 0,2136 | 1,06833 | +0,02241 [0,01792, 0,02731] |
+
+[Phân loại](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) · [MR-STFT theo tỷ lệ giữ V5](../../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv)
+
+### Phạm vi xác nhận độc lập
+
+Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. Chưa có kết quả chấm ứng viên trên tập này. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)
+
 [Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Chưa có điểm đầy đủ được xác minh cho các phép thử này.

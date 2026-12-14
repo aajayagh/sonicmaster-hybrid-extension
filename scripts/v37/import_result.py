@@ -20,7 +20,7 @@ def main(name):
     slug='sc203-v37-'+name
     core=name.rsplit('-r',1)[0]
     patterns={
-        'm30':'(result|policy).json$','m31':'result.json$','m3fit':'linear.json$',
+        'm3route0':'policy.json$','m30':'result.json$','m31':'result.json$','m3fit':'linear.json$',
         'render0':r'parity0.json$|pcm16_0/pq.json$','render1':r'parity1.json$|pcm16_1/pq.json$',
         'export0':'panel0/receipt.json$','export1':'panel1/receipt.json$',
         'export2':r'panel2/(receipt|smoke|env_trace).json$','export3':'panel3/receipt.json$',
@@ -61,6 +61,17 @@ def main(name):
             dest=R/p.name
         else:
             if core.startswith('export') and p.name=='receipt.json':assert d['protocol']==sha(R/'protocol_A1.json')
+            if core=='m3route0':
+                assert d['ids']==load(R/'c3b/pq.json')['ids']
+                assert 0<=d['u_parity']<=1e-5 and 0<=d['waveform_max_abs']<=2e-6
+                assert d['fit_sha']==sha(R/'m3fit/linear.json') and d['protocol_sha']==sha(R/'protocol_M3.json')
+                for arm in ('R0','R1'):
+                    assert sum(d['keep'][arm+'_80'])==448
+                    assert sum(d['keep'][arm+'_matched'])==sum(d['keep']['M2'])
+            if core in ('m30','m31'):
+                assert d['policy_sha256']==sha(R/'m3route0/policy.json')
+                assert d['encoding']==('PCM16' if core=='m30' else 'PCM24')
+                assert (d['sources'],d['clips'],d['draws'],d['seed'])==(80,560,10000,42)
             if core=='teacher':assert len(d['rows'])==470
             if core=='independent':assert d['cohort']=='independent' and (d['sources'],d['clips'])==(60,420)
             if core=='risk':assert d.get('clips',2940)==2940

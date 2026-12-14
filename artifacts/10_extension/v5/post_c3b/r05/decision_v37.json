@@ -311,7 +311,16 @@
     "state": "IN_PROGRESS",
     "measured": "old C3b guard replay only",
     "preflight": "selfcheck.json",
-    "stage": "Learned and M0 pass all PCM16 technical tolerances, Base and fixed rendering"
+    "stage": "All four PCM16 references verified; both PCM24 jobs submitted.",
+    "parity": [
+      "parity0.json",
+      "parity1.json"
+    ],
+    "per_clip_pq_exact": true,
+    "jobs": [
+      "sc203-v37-export0-r1",
+      "sc203-v37-export1-r1"
+    ]
   },
   "EnvA0": {
     "state": "PACKAGED",
@@ -321,10 +330,20 @@
   "M1": "PACKAGED, pending A1",
   "M2": "PACKAGED, pending A1",
   "M3": {
-    "state": "IN_PROGRESS",
+    "state": "ROUTING_RECHECK",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
-    "task": "maitvng/sc203-v37-m30-r1"
+    "task": "maitvng/sc203-v37-m3route0-r1",
+    "previous": {
+      "job": "sc203-v37-m30-r1",
+      "stage": "utility parity before scoring",
+      "max_abs_delta": 0.00011277116007274435,
+      "tolerance": 1e-05
+    },
+    "next": [
+      "sc203-v37-m30-r2",
+      "sc203-v37-m31-r2"
+    ]
   },
   "M4": "pending incremental local evidence versus M3",
   "M5": "old r04 fixed sweep favors F111. Adaptive intervention requires incremental local evidence.",

@@ -219,6 +219,14 @@ The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/4e46d77/
 
 On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/6eed91e/artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json}{Pilot Dev, 280 clips from 40 sources}, the v3 minus Uniform PQ contrast was 0.00393 (95\% CI $[-0.00029,0.00933]$). Relative to Base-CTF with the same local loss, v3 improved PQ by 0.35285 (95\% CI $[0.29131,0.43957]$) and lowered SSIM by 0.01316. The latter comparison includes all fusion changes.
 
+\subsection*{PCM16 replication and prediction of harm}
+We recovered all per-clip PQ scores exactly for the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/parity0.json}{learned and override arms} and the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/parity1.json}{fixed and Base-CTF arms}. The largest absolute discrepancy across all 60 guard values was $4.44\times10^{-16}$. This verifies the PCM16 implementation.
+
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json}{2,940 five-second crops from 420 sources}, a classifier using radar features achieved AUROC 0.9058 and AUPRC 0.5770, compared with 0.8224 and 0.4765 for the utility baseline. At \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv}{80\% coverage}, the paired MR-STFT loss difference was $-0.00739$ (95\% CI $[-0.01345,-0.00329]$). The relative improvement was below the 5\% screen. Generalization to full validation clips remains under study.
+
+\subsection*{Limits of the independent cohort}
+We reserved \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/audit.json}{60 MAESTRO piano recordings with 420 corruptions}. No examples carried the vocal tag, compared with 39 in validation. The median \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/770f1b1/artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json}{RMS change} was $+0.40$ dB in this cohort and $-2.53$ dB in validation. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json}{Detmold room responses} because the original OpenAIR selection was unavailable.
+
 % V37 updates go here
 The registered A1, matched-PQ EnvA0, common-prompt, replication and independent confirmation experiments have no verified final selection yet. Official evaluation remains closed.
 

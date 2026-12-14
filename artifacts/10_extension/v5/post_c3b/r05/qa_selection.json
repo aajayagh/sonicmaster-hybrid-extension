@@ -1,0 +1,34 @@
+{
+  "scope": "synthetic control-flow checks only",
+  "tests": [
+    "pinned_selector",
+    "all_guards_fail",
+    "only_c4_gamma1_fixed",
+    "only_c4_v3_learned",
+    "only_c4_v3_learned_gamma1",
+    "fixed_inclusive_both_margins",
+    "fixed_pq_just_outside",
+    "fixed_fad_just_outside",
+    "gamma1_when_higher_pq_tied_fad",
+    "learned_when_quality_tradeoff",
+    "kl_outside",
+    "ssim_outside",
+    "guard_9_0.06",
+    "guard_10_0.05",
+    "guard_10_0.050001",
+    "non_dominated_ties",
+    "all_four_required",
+    "reject_one_failed_guard_even_if_flag_true",
+    "M3_matched_count_tie_order",
+    "M3_80pct_count"
+  ],
+  "count": 20,
+  "sha256": {
+    "v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+    "A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+    "summary.py": "c2d42f5f574f4af8da4e3d95ea67a8762b18fd9bc6e096622bcb3f92380ea794",
+    "m3route.py": "527a0aef008157800d7773796c06822a1a9e3694df5d2c6f69dfae8e64f7ff7c",
+    "export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b",
+    "paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536"
+  }
+}

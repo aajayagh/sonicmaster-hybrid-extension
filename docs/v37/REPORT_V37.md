@@ -97,3 +97,15 @@ Learned và M0 khớp PQ từng clip trên 80 nguồn/560 clip. [Sai lệch guar
 Mỗi hàng dùng 420 nguồn, 2.940 crop 5 giây. Mỗi fold giữ ngoài 84 nguồn. Ở coverage 0,8, 2.352 crop giữ V5. Tỷ lệ trường hợp MR-STFT của V5 xấu hơn A0 là 10,85%. Logistic cho dự báo nhị phân, ridge cho chênh lệch loss. Mọi chuẩn hóa chỉ dùng các fold fit. Khoảng tin cậy ghép theo nguồn tính trên hiệu loss của các quyết định đã chọn. [Điểm phân loại](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json) · [Risk–coverage](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk_coverage.csv) · [Biên nhận và thời gian](../../artifacts/10_extension/v5/post_c3b/r05/c3e/oof).
 
 Đã [đăng ký M3](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) sau sàng lọc crop, trước khi đo trên Val. Dùng 28 đặc trưng từ X và S đã căn, so cùng số quyết định giữ V5 với M2. Tách kết quả PCM16 và PCM24. Không chọn κ, seed hay đổi ứng viên theo phân tích này.
+
+### T2 · Hoàn tất kiểm PCM16
+
+Cả bốn cấu hình tái lập đúng PQ ở từng ID. [Base-CTF và fixed](../../artifacts/10_extension/v5/post_c3b/r05/parity1.json) có sai lệch guard tối đa tương ứng 5,55×10⁻¹⁷ và 4,44×10⁻¹⁶. Ghép với [cặp đầu](../../artifacts/10_extension/v5/post_c3b/r05/parity0.json) đủ 60 đối chiếu, mỗi cấu hình có 80 nguồn và 560 clip. Đây là đối soát kỹ thuật, không thay đổi điểm và CI ở T0. Đã chuyển sang A1 PCM24.
+
+### T5 · Trạng thái M3
+
+Lượt CPU m30-r1 dừng trước khi chấm vì sai lệch utility lớn nhất 0,00011277 vượt ngưỡng 0,00001. Phiên kế tiếp ghi đặc trưng tại LayerNorm và lấy utility của chính forward_track trên GPU. Hai phép so PCM16 và PCM24 sẽ dùng cùng tập quyết định nếu kiểm tra đạt. Chưa có kết luận M3 trên Val.
+
+### Kiểm thử quy tắc chọn trước khi có kết quả A1
+
+[20 kiểm thử trên Kaggle CPU](../../artifacts/10_extension/v5/post_c3b/r05/qa_selection.json) đều đạt. Đã thử ngưỡng số clip 9/10, ngưỡng guard bằng và vừa vượt 0,05, các tình huống chọn gamma, ranh giới PQ, FAD, KL, SSIM, xử lý hòa điểm Pareto và tỷ lệ giữ V5 ở M3. Một guard vượt dung sai kỹ thuật bị chặn kể cả khi cờ tổng báo đạt. Dữ liệu giả lập chỉ kiểm logic, không dùng để báo chất lượng mô hình.
