@@ -3,10 +3,10 @@ Worktree /Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension (codex
 DONE merge 15dcbfc, Bảo duyệt SHA learned và radar theo public_release.json. Đủ 4 checkpoint và split.
 DONE T0 điểm và r01, T1 C3d.4, T7 B6, T8. Thiếu một số bảng gốc r04, xem BLOCKED_FOR_BAO.
 T2 cả 4 arm khớp PCM16, 20 QA chọn đạt. export0-r1 và export1-r1 đã gửi. Chưa có điểm A1 gộp.
-T3 export2-r1 (EnvA0, smoke trước full) và export3-r1 (M2) đang chạy song song A1. mix0-r3 đã gửi tại hoangan269.
-T4 blindref0-r1 đã gửi, chỉ lấy receipt. Sau khi chọn κ dùng blind0-r3. Đã kiểm 10 ca chuyển gói.
+T3 export2-r1 đang chạy, M2 export3-r1 DONE, 156 ID trả A0. m2tail0-r1 đã gửi. mix0-r3 tại hoangan269.
+T4 blindref0-r1 đã kiểm biên nhận. Sau khi chọn κ dùng blind0-r3. Đã kiểm 10 ca chuyển gói.
 T5 C3e 5 fold DONE, 2940 ID, risk-r1 DONE. Hai quyền tạm đã thu hồi. R1 thắng R0 dưới 5%.
-T5 m30-r1 lỗi utility. m3route0-r1 đã gửi. Tiếp theo m30-r2, m31-r2. oracle0-r2 và codec0-r3 đã gửi.
+T5 m30-r1 lỗi utility. m3route0-r1 đã gửi. Tiếp theo m30-r2, m31-r2. O3 DONE, không đạt 5%. Chưa mở M4–M7. codec0-r3 đã gửi.
 T6.2 110 nguồn, 49 IR, 420 + 50 clip, sourcecheck và overlap đã kiểm. teacher-r1 đã gửi. Chưa chấm ứng viên.
 T6.1 hai gói seed learned đã tạo, tuyệt đối chưa gửi trước khi chọn. T9 đóng, T10 chưa hoàn tất.
 14:01 VN. pool-mount0-r1 DONE. Val560 private có 2 READER tạm. Thu hồi doanemily sau codec và hoangan269 sau M1, O3.

@@ -29,6 +29,7 @@ def main(name):
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'm2tail0':r'^m2_tail[.]json$',
         'pool-mount0':r'pool_ready[.]json$',
         'blindref0':r'blindref/receipt[.]json$',
         'm3route0':'policy.json$','m30':'result.json$','m31':'result.json$','m3fit':'linear.json$',
@@ -41,7 +42,8 @@ def main(name):
         'codec0':'(codec_parity.json|result.json|failed_parity.json|codec.csv)$','risk':'risk.json$|risk_coverage.csv$',
         'independent':'independent/result.json$','medley':'medley/result.json$','c5':'c5/result.json$',
         'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
-        'seedeval0':'seeds/result.json$','seed20261202':'receipt.json$','seed20261203':'receipt.json$'}
+        'seedeval0':r'^seeds_manifest[.]json$','seedeval1':r'^replicate_20261202/receipt[.]json$',
+        'seedeval2':r'^replicate_20261203/receipt[.]json$','seedeval3':r'^seeds/result[.]json$','seed20261202':'receipt.json$','seed20261203':'receipt.json$'}
     if core.startswith('independent-'):
         from .confirm_contract import PHASES,RESULTS,validate_result,run_name
         phase=core.removeprefix('independent-')
@@ -96,6 +98,9 @@ def main(name):
                 assert d['protocol']==sha(R/'protocol_A1.json') and (d['clips'],d['sources'])==(560,80)
                 assert d['parity']=={**load(R/'parity0.json')['arms'],**load(R/'parity1.json')['arms']}
                 assert d['versions']==load(R/'selfcheck.json')['versions']
+            if core=='m2tail0':
+                from .verify_diagnostics import verify_m2
+                verify_m2(R,d)
             if core=='m3route0':
                 assert d['ids']==load(R/'c3b/pq.json')['ids']
                 assert 0<=d['u_parity']<=1e-5 and 0<=d['waveform_max_abs']<=2e-6
@@ -129,6 +134,28 @@ def main(name):
                 assert d['arms']==['A0_blind'] and (d['sources'],d['clips'])==(80,560)
                 assert d['manifest']==load(Path('artifacts/v36/val/blind_dataset_receipt.json'))['manifest_sha256']
                 assert d['protocol']==sha(R/'protocol_envA0.json')
+            if core.startswith('seed2'):
+                from .seed_contract import validate_training
+                validate_training(d,int(core[4:]),load(R/'protocol_A1.json'),load(R.parents[1]/'clean_retrain/clean_splits.json'))
+            if core=='seedeval0':
+                assert d['candidate']==load(R/'candidate.json') and d['arms']==['20261202','20261203']
+                assert d['ids']==load(R/'c3b/pq.json')['ids'] and d['a1']==sha(R/'protocol_A1.json')
+                for seed in d['arms']:
+                    assert d['receipts'][seed]==load(R/f'seed{seed}/receipt.json')
+                    assert sorted(d['files'][seed])==d['ids']
+                    assert all(re.fullmatch('[a-f0-9]{64}',h) for h in d['files'][seed].values())
+            if core in ('seedeval1','seedeval2'):
+                assert d['render']==sha(R/'seedeval0/seeds_manifest.json') and d['candidate']==sha(R/'candidate.json')
+                assert d['arms']==[str(20261201+int(core[-1]))] and (d['sources'],d['clips'])==(80,560)
+                assert d['versions']==load(R/'export0/receipt.json')['versions']
+                assert set(d['scores'])=={'pq.json','spectral.json','embeddings.npz'}
+            if core=='seedeval3':
+                assert d['deployment_seed']==20261201 and d['systems']==['20261201','20261202','20261203']
+                assert d['inputs']['candidate']==sha(R/'candidate.json')
+                assert d['inputs']['scores']==[sha(R/f'seedeval{i}/receipt.json') for i in (1,2)]
+                assert d['inputs']['render']==sha(R/'seedeval0/seeds_manifest.json')
+                assert d['groups']['all']['sources']==80 and d['groups']['all']['clips']==560
+                assert d['groups']['all']['seed']==42 and d['groups']['all']['draws']==10000
             if core=='long':
                 protocol=load(R/'protocol_long.json')
                 assert d['candidate']==load(R/'candidate.json') and d['build']['candidate']==sha(R/'candidate.json')

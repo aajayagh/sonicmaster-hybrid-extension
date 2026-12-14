@@ -1,0 +1,42 @@
+"""Verify original training scope before accepting either stability replicate."""
+from hashlib import sha256
+import json
+import re
+
+from .roster import require
+
+SEEDS=(20261202,20261203)
+
+
+def validate_training(record,seed,protocol,split):
+    require(seed in SEEDS and record['job']==seed,'Unexpected replication seed')
+    release=protocol['release']
+    require(record['split_sha256']==release['split_sha256'],'Unexpected training split')
+    require(record['manifest_sha256']==release['crop_manifest_sha256'],'Training audio changed')
+    expected=next(info['sha256'] for info in release['checkpoints'] if info['arm']=='standalone_u')
+    require(record['radar']['checkpoint_sha256']==expected,'Radar changed')
+    require(record['radar']['u_deadzone_lo']==.2557595819234848 and
+            record['radar']['u_deadzone_hi']==.5646280527114867,'Different deadzone')
+    require(6<=record['epoch']<=20 and re.fullmatch('[a-f0-9]{64}',record['checkpoint_sha256']),'Invalid checkpoint')
+    require(set(record['trainers'])=={'stage2.py'},'Unexpected training stage')
+    require(record['train_seconds']>0,'Missing training time')
+    for part in ['train','val']:
+        ids=sorted(split[part+'_sources'])
+        digest=sha256(('\n'.join(ids)+'\n').encode()).hexdigest()
+        require(record['groups'][part+'_rows']==digest,'Replication source mismatch')
+
+
+def allow_replication(root,cache,slug):
+    from .confirm_contract import validate_lock
+    candidate=validate_lock(root)
+    require(candidate['arm'] in ('c4_v3_learned','c4_v3_learned_gamma1'),'Selected checkpoint is not learned')
+    protocol=json.loads((root/'confirm_protocol.json').read_bytes())
+    require(protocol['deployment_seed']==candidate['seed']==20261201 and protocol['replicate_seeds']==list(SEEDS),
+            'Unregistered seed list')
+    if slug.startswith('sc203-v37-seed2'):
+        require(slug in [f'sc203-v37-seed{i}-r1' for i in SEEDS],'Unknown training package')
+        prior=list((cache/'receipts').glob(slug.rsplit('-r',1)[0]+'-r*'))
+        require(not prior,'A replicate was already attempted')
+        packages=json.loads((root/'parallel_packages.json').read_bytes())
+        package=packages[slug.removeprefix('sc203-v37-')]
+        require(sha256((cache/'packages'/slug/'kernel.py').read_bytes()).hexdigest()==package['code_sha256'],'Training package changed')

@@ -127,3 +127,29 @@ Gói dự phòng khớp tệp Val gốc trên cả 80 nguồn và 560 clip. Có 
 ### T6 · Kiểm tra quy trình xác nhận
 
 Đường chuyển PCM24 và ghép bốn cột điểm vượt qua [9 kiểm thử trên CPU Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/confirmqa.json). Dùng dữ liệu tổng hợp để thử hai lần đọc gói 420 ID của hai hệ khác nhau, phát hiện sai số lượng và kiểm việc xử lý guard không có mẫu. Đã đối chiếu SHA của 7 tệp mã. Mã giữ nguyên cấu hình khi ghi kết quả C5 và MedleyDB. Đây là kiểm tra phần mềm, chưa có phép đo trên tập xác nhận, chưa có CI, kết luận theo biên PQ hoặc hard gate.
+
+### T3 · Đối chứng chuyển về A0
+
+M2 chuyển về A0 đúng 156 trong 560 clip. Tập ID trùng hoàn toàn với các trường hợp có trung bình utility hiệu dụng từ 0,5 trở lên. Chưa có kết luận về lợi ích hay hard gate từ số lần chuyển.
+
+| Phép đo | N nguồn/clip | Thời gian CPU của worker | PQ so mức −0,05 và hard gate |
+|---|---|---:|---|
+| [M2, PCM24](../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json) | 80/560 | 3.763,65 s | Cần bảng ghép, CI95 và guard |
+| [Mốc A0 prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) | 80/560 | 3.702,36 s | Mốc cho T4, không dùng chọn ứng viên |
+
+Hai worker đã hoàn tất và có cùng phiên bản bộ chấm. [Phân tích M2](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M2_tail.json) dùng MR-STFT để tách phần lợi ích giữ được và thiệt hại giảm đi. Đăng ký sau khi có biên nhận định tuyến, trước khi tính loss. Không thay threshold hoặc thử hệ số mới.
+
+### T5 · O3, lựa chọn cục bộ với bản sạch
+
+**O3 giảm MR-STFT 0,03782% so với O2, dưới ngưỡng 5%.** Khoảng tin cậy 95% cho mức giảm tương đối là [0,01290%, 0,10422%]. Đây là kết quả chẩn đoán trên 16 nguồn, 112 clip được chọn trước. Chỉ 6 clip có thay đổi được giữ sau khi đo lại toàn đoạn.
+
+| Đại lượng | O2 | O3 | O3 − O2 và CI95 theo nguồn |
+|---|---:|---:|---|
+| MR-STFT | 0,93719 | 0,93684 | −0,00035 [−0,00093, −0,00013] |
+| PQ | 7,54957 | 7,55114 | +0,00157 [−0,00163, +0,00940] |
+| SSIM | 0,80347 | 0,80333 | −0,00014 [−0,00086, +0,00057] |
+| FAD gộp | 0,13981 | 0,13971 | −0,00010 [−0,00116, +0,00070] |
+
+[Biên nhận và CI](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json) · [Từng ca trước và sau chọn](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/region.csv) · [Quyết định](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json). Một worker GPU mất 908,60 giây, gồm tính điểm. Mỗi lượt trong 10.000 lượt bootstrap giữ cặp theo nguồn, seed 42. Điểm ΔPQ và ΔFAD qua biên chẩn đoán −0,01 và +0,005. Biên PQ −0,05 so với A0 và hard gate trên Val 560 không áp dụng cho O3.
+
+O3 dùng bản sạch để thử các vùng một giây trên bốn dải với chuyển tiếp 50 ms. Đây là tìm kiếm xấp xỉ, chưa loại trừ mọi cách xử lý cục bộ. Kết hợp với [quét hệ số cũ](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength_summary.json) nghiêng về r=0, chưa có đủ căn cứ mở M4, M5 thích nghi, M6 hay M7. Phép so M1 cùng PQ và kiểm M3 toàn đoạn vẫn cần thiết.

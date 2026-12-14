@@ -227,6 +227,14 @@ On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/374ee82/a
 \subsection*{Limits of the independent cohort}
 We reserved \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/audit.json}{60 MAESTRO piano recordings with 420 corruptions}. No examples carried the vocal tag, compared with 39 in validation. The median \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/770f1b1/artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json}{RMS change} was $+0.40$ dB in this cohort and $-2.53$ dB in validation. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/585311b/artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json}{Detmold room responses} because the original OpenAIR selection was unavailable.
 
+\subsection*{Comparisons at matched perceptual quality}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/87c0d0f/artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json}{prespecified comparison} interpolates SSIM only within the PQ range spanned by the M1 Pareto frontier. We rebuild the frontier in each paired source bootstrap draw. A positive claim requires an in-range observed point, at least 9,500 valid draws out of 10,000, and a positive lower confidence bound for the matched SSIM difference.
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json}{fixed-threshold M2 control} routed 156 of 560 validation clips to A0 at a mean effective utility threshold of 0.5. Routing frequency alone cannot establish a quality improvement.
+
+\subsection*{Local routing diagnostic}
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json}{112 clips from 16 prespecified sources}, the clean-assisted O3 search reduced MR-STFT loss by 0.03782\% relative to O2 (95\% CI [0.01290\%, 0.10422\%]). The relative gain fell below the 5\% screen. Only \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/oracle0/region.csv}{six clips} retained the proposed local change. This diagnostic requires a clean target and cannot be deployed.
+
 % V37 updates go here
 The registered A1, matched-PQ EnvA0, common-prompt, replication and independent confirmation experiments have no verified final selection yet. Official evaluation remains closed.
 

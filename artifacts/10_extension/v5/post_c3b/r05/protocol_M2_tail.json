@@ -1,0 +1,14 @@
+{
+  "run_id": "r05",
+  "scope": "Post-C3b sections 2 and 5, descriptive M2 only. Registered after the M2 routing receipt, before computing loss. Never used to select a candidate.",
+  "a1": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+  "routing": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+  "m2_receipt": "1a1ab5712cf60ec453e75b989fac7a5bb3ddf66e42a232acd06e57ab62ca2dcf",
+  "render": "ca6a4ab2515820dd3c86ba2a14608a4a60a54b02c6cdd79a206a828c285694f2",
+  "cohort": "Val 80 sources, all 560 clips. No exclusion.",
+  "inference": "No model calls. Reuse the frozen M2 decision at u_eff mean >= 0.5 and M0 float. Decode the identical PCM24 export, verify the A0 round trip.",
+  "loss": "H=MR-STFT(Y,clean)-MR-STFT(A0,clean). Report the M2 minus M0 paired loss and relative reduction.",
+  "retention": "Retained share of total M0 benefit on clips with H0<0. Removed share of total harm when H0>0. Ties reported separately.",
+  "tail": "Linear P95 of signed H, CVaR90 as the mean of the largest ceil(n/10) signed H in each resample, following C3c.1.",
+  "uncertainty": "Source paired BCa 95%, 10000 draws, seed 42. Recompute ratios, P95 and CVaR in each draw and take paired differences."
+}

@@ -69,6 +69,11 @@ def build(stage,part,attempt):
         paths+=['scripts/v37/blindref.py']
         kernels+=['sc203-v37-summary1-r2','sc203-v37-blindref0-r1']
         extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
+    if stage=='m2tail':
+        assert part==0 and attempt==1 and OWNER==PRIMARY
+        paths+=['scripts/v37/export.py']
+        kernels+=['sc203-v37-render0-r1','sc203-v37-render1-r1','sc203-v37-export3-r1']
+        extra['m2tail.json']=(R/'protocol_M2_tail.json').read_bytes()
     if stage in ('m3','m3route'):
         paths.append('scripts/v37/export.py')
         kernels.append('sc203-v37-render0-r1')
@@ -86,11 +91,27 @@ def build(stage,part,attempt):
         extra['candidate.json']=(R/'candidate.json').read_bytes()
         kernels+=['sc203-v37-render0-r1','sc203-v37-render1-r1','sc203-v37-export0-r1','sc203-v37-export1-r1','sc203-v37-export2-r1']
     if stage=='seedeval':
-        paths+=['scripts/v37/export.py','scripts/v37/summary.py']
+        from .seed_contract import allow_replication
+        from .pool_contract import digest
+        assert part in range(4) and attempt==1 and OWNER==PRIMARY
+        allow_replication(R,CACHE,f'sc203-v37-seedeval{part}-r1')
+        paths+=['scripts/v37/export.py','scripts/v37/summary.py','scripts/v37/transfer.py']
         extra['candidate.json']=(R/'candidate.json').read_bytes()
         k=json.loads(extra['candidate.json'])['kappa']
-        kernels+=[f'sc203-v37-seed{s}-r1' for s in (20261202,20261203)]
-        kernels+=['sc203-v37-export2-r1' if k else 'sc203-v37-export0-r1']
+        pins={'candidate':digest(R/'candidate.json'),
+              'trained':{str(i):digest(R/f'seed{i}/receipt.json') for i in (20261202,20261203)},
+              'versions':json.loads((R/'export0/receipt.json').read_bytes())['versions']}
+        if part==0:
+            kernels+=[f'sc203-v37-seed{s}-r1' for s in (20261202,20261203)]
+        else:
+            pins['render']=digest(R/'seedeval0/seeds_manifest.json')
+            kernels.append('sc203-v37-seedeval0-r1')
+        if part==3:
+            pins['scores']=[digest(R/f'seedeval{i}/receipt.json') for i in (1,2)]
+            pins['baseline']=digest(R/('export2' if k else 'export0')/'receipt.json')
+            kernels+=['sc203-v37-seedeval1-r1','sc203-v37-seedeval2-r1']
+            kernels+=['sc203-v37-export2-r1' if k else 'sc203-v37-export0-r1']
+        extra['seed_lock.json']=json.dumps(pins,sort_keys=True).encode()
     if stage=='selfcheck':
         paths+=['scripts/v37/export.py','scripts/v37/summary.py']
         kernels.remove('sc203-v37-ref-r1')
@@ -101,6 +122,7 @@ def build(stage,part,attempt):
     short_name=stage.replace('_','-')
     slug=f'sc203-v37-{short_name}{part}-r{attempt}'
     gpu=stage in ('m3route','render','mix','blind','oracle','codec','seedeval')
+    if stage=='seedeval':gpu=part==0
     internet=stage in ('codec','listening_job')
     if OWNER==PRIMARY and attempt>=3 and stage in ('blind','summary','arm_score'):
         deps={'sc203-v37-summary1-r2':'sc203-v37-summary1-r3','sc203-v37-blind0-r2':'sc203-v37-blind0-r3',

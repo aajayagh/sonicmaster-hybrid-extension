@@ -84,3 +84,27 @@ def verify(root,core,files):
     require(len(files)==len(paths),'Duplicate output names')
     ids=load(root/'c3b/pq.json')['ids']
     {'oracle0':verify_oracle,'codec0':verify_codec}[core](root,paths,ids)
+
+
+def verify_m2(root,record):
+    pins=load(root/'protocol_M2_tail.json')
+    require(record['diagnostic_only'] and record['protocol']==sha(root/'protocol_M2_tail.json'),'M2 protocol drift')
+    require(pins['m2_receipt']==sha(root/'export3/receipt.json') and pins['render']==sha(root/'parity0.json'),
+            'Original M2 receipt or render changed')
+    rows=record['cases']
+    require([r['sample_id'] for r in rows]==load(root/'c3b/pq.json')['ids'],'Changed M2 roster')
+    require(all(r['source_id']==r['sample_id'].rsplit('_',1)[0] for r in rows),'Changed M2 grouping')
+    changed=load(root/'export3/receipt.json')['switched']
+    require([r['sample_id'] for r in rows if r['switched']]==changed,'Changed M2 decisions')
+    for row in rows:
+        require(all(math.isfinite(row[k]) and row[k]>=0 for k in ('M0','A0','M2')),'Invalid loss')
+        require(row['M2']==row['A0' if row['switched'] else 'M0'],'Different M2 arm')
+    s=record['summary']
+    require((s['sources'],s['clips'],s['draws'],s['seed'],s['tail_clips'])==(80,560,10000,42,56),'M2 resampling drift')
+    require(s['switched']==len(changed) and s['wins']+s['losses']+s['ties']==560,'Wrong M2 counts')
+    for metric in ('p95','cvar90','mrstft'):
+        for m in s[metric].values():
+            check_interval(m)
+    for k in ('relative_improvement','switch_fraction','m2_minus_m0','gain_retained','harm_removed'):
+        if s[k]['estimate'] is not None:
+            check_interval(s[k])

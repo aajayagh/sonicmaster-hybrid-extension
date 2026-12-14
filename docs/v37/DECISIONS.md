@@ -48,3 +48,9 @@
 
 - 14:01 VN. Đã kiểm 1.200 tệp qua Kaggle, manifest gốc và hash cả ba tệp scorer, phiên bản khớp CPU selfcheck. Chọn chạy M1 và O3 trên hoangan269. mix0-r3 và oracle0-r2 đều RUNNING theo API sau khi gửi. Không dùng lại gói mix0-r2 và oracle0-r1. Bốn phiên CPU chấm M1 dùng r2. Sau khi đưa về điểm và embedding phải dùng summary1-r3, blind0-r3, arm-score4-r3, summary2-r3 để đi đúng nguồn.
 - 14:01 VN. Cấp thêm READER tạm cho doanemily trên cùng gói Val giới hạn. Chỉ gửi codec0-r3 tại đây, không gửi lại ở tài khoản khác. Bản r3 kiểm đúng SHA từng đầu vào, đúng teacher và trọng số V36, không cần nạp bộ chấm PQ và checkpoint V5 để thử codec. Giữ nguyên 8 ca, tính đồng nhất, yêu cầu trùng PCM và điều kiện chạy đủ. Hai quyền phải thu hồi riêng sau mỗi nhánh.
+
+- 14:08 VN. Đối chiếu lại toàn bộ danh sách M2 từ telemetry M0. Đúng 156 quyết định trả về A0, không đổi threshold sau khi xem. Kiểm A0_blind bằng biên nhận và SHA, không tải bảng điểm để chọn ứng viên. Phiên bản khớp với bộ chấm CPU đã thử.
+- 14:10 VN. Dùng suất CPU trống chạy m2tail0-r1 theo §5 của plan. Giữ quyết định cố định, kiểm trường hợp trả về A0 vẫn đồng nhất sau giải mã. Tính lại mức giữ lợi ích, giảm thiệt hại, phân vị 95 và trung bình 10% cao nhất của H trong từng lượt bootstrap theo nguồn. Tách khỏi lựa chọn A1 và κ.
+- T6.1 chỉ sau chọn T5. Kiểm SHA gói gốc, split, radar, deadzone và epoch từng seed. Một lượt GPU xuất cả hai seed, hai CPU chấm hai bộ riêng, một CPU tổng hợp cùng seed gốc. Cả ba dùng chung phiên bản CPU, cùng ánh xạ 560 ID. Chưa gửi hai lượt train lặp lại.
+
+- 14:18 VN. Đã xác minh đủ 16 nguồn định trước và 112 ID O3, điều kiện nhận từng clip, giao thức và số lượt. Giảm tương đối 0,03782% với CI95 [0,01290%, 0,10422%] nhỏ hơn ngưỡng 5%. O3 không đủ tín hiệu cục bộ để mở M4–M5 thích nghi. M6 và M7 chưa có điều kiện tiền đề. Giữ M1 hằng, đánh giá M3 cấp clip, không tăng ngân sách train.

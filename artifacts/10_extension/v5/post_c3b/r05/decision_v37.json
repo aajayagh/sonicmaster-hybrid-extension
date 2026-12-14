@@ -170,10 +170,65 @@
     "job": "doanemily/sc203-v37-codec0-r3"
   },
   "O3": {
-    "state": "SUBMITTED",
+    "state": "DONE",
     "deployable": false,
     "design": "16 sources, see protocol_diagnostics.json",
-    "job": "hoangan269/sc203-v37-oracle0-r2"
+    "job": "hoangan269/sc203-v37-oracle0-r2",
+    "elapsed_seconds": 908.60137868,
+    "relative_improvement": {
+      "estimate": 0.0003782239921088504,
+      "ci95": [
+        0.00012896843544102731,
+        0.0010421959798960917
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "sources": 16,
+    "clips": 112,
+    "screen": false,
+    "changed_clips": 6,
+    "contrasts": {
+      "pq": {
+        "estimate": 0.001573541334697559,
+        "ci95": [
+          -0.001632031906007869,
+          0.009398927205955039
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "ssim": {
+        "estimate": -0.00013560436885373672,
+        "ci95": [
+          -0.0008633619742736324,
+          0.000573403147763571
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "mrstft": {
+        "estimate": -0.0003544682902949514,
+        "ci95": [
+          -0.0009267753161860932,
+          -0.0001250430941581726
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "fad_clap": {
+        "estimate": -0.00010340446547096871,
+        "ci95": [
+          -0.0011632251007070125,
+          0.0006968773974111514
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "result": "oracle0/result.json",
+    "result_sha256": "d06e0cd3830e562ecc074bb5aeb27308fc8b9d50249ca2f6140954ecbecb0b5c",
+    "reason": "Positive relative loss CI but the point and entire interval fall below the 5 percent screen. Clean-assisted diagnostic only."
   },
   "C3e": {
     "state": "OOF_COMPLETE",
@@ -345,8 +400,13 @@
     "score_transfer": "maitvng, private, no audio"
   },
   "M2": {
-    "state": "IN_PROGRESS",
-    "job": "sc203-v37-export3-r1"
+    "state": "SCORED_PENDING_PAIRED_REPORT",
+    "job": "sc203-v37-export3-r1",
+    "switched": 156,
+    "receipt": "export3/receipt.json",
+    "seconds": 3763.649949263,
+    "tail_job": "m2tail0-r1",
+    "tail_protocol": "protocol_M2_tail.json"
   },
   "M3": {
     "state": "ROUTING_RECHECK",
@@ -364,16 +424,59 @@
       "sc203-v37-m31-r2"
     ]
   },
-  "M4": "pending incremental local evidence versus M3",
-  "M5": "old r04 fixed sweep favors F111. Adaptive intervention requires incremental local evidence.",
-  "M6": "requires M5 signal and matched retraining",
-  "M7": "requires M6 signal with remaining tail harm",
+  "M4": {
+    "state": "NOT_OPEN",
+    "reason": "O3 failed the predeclared 5 percent threshold for incremental local benefit. R1 crop evidence is clip-level only.",
+    "additional_training": 0
+  },
+  "M5": {
+    "state": "ADAPTIVE_NOT_OPEN",
+    "fixed_diagnostic": "../r04/c3d/strength_summary.json",
+    "mrstft": {
+      "mean_by_r": {
+        "111": 1.0368796085140535,
+        "r0.25": 1.1193320816648857,
+        "r0.5": 1.2490759727145944,
+        "r0.75": 1.3338184324758393,
+        "r1": 1.3952070649181094
+      },
+      "strongest_fixed": "111",
+      "vs_endpoints": {
+        "mean": 0.000687561388424407,
+        "ci95": [
+          0.00028829525559092575,
+          0.0012482106639137068
+        ]
+      },
+      "vs_fixed": {
+        "mean": 0.005832541860641416,
+        "ci95": [
+          0.0014549376637900207,
+          0.012628359958343197
+        ]
+      },
+      "interior_clips": 44
+    },
+    "reason": "The existing fixed sweep favors r=0. O3 did not qualify for local routing. The required M1 matched-PQ comparison remains active."
+  },
+  "M6": {
+    "state": "NOT_OPEN",
+    "reason": "No qualifying M5 signal for a matched retraining experiment.",
+    "additional_training": 0
+  },
+  "M7": {
+    "state": "NOT_OPEN",
+    "reason": "M6 was not opened. No established residual tail harm after a qualifying M6 model.",
+    "additional_training": 0
+  },
   "blind": {
-    "state": "BASELINE_IN_PROGRESS",
+    "state": "REFERENCE_VERIFIED",
     "baseline": "blindref0-r1",
     "gpu": "blind0-r3",
     "cpu": "arm-score4-r3",
     "reduction": "summary2-r3",
-    "use_for_selection": false
+    "use_for_selection": false,
+    "receipt": "blindref0/receipt.json",
+    "seconds_reference": 3702.358490691
   }
 }

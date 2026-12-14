@@ -132,6 +132,9 @@ if __name__=='__main__':
                 (docs/(name+'.md')).read_text()
             inv,active=inventory(api)
             prevent_duplicate(slug,CACHE)
+            if slug.startswith('sc203-v37-seed'):
+                from .seed_contract import allow_replication
+                allow_replication(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,slug)
             if slug.startswith('sc203-v37-independent-'):
                 from .confirm_contract import check_stage
                 phase=slug.removeprefix('sc203-v37-independent-').rsplit('-r',1)[0]
