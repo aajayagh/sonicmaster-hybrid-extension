@@ -6,6 +6,7 @@ from .remote import CACHE,check
 from .package import pack
 from .inputs import template
 from .build_recovery import stats
+from .roster import registered, fingerprint, verify_teacher
 from scripts.extension.v5_c3_jobs import MODELS
 
 def pin(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -24,7 +25,17 @@ def main(stage,version):
         extras['result.json']=Path('artifacts/v36/parity/result.json').read_bytes()
         extras['input_hashes.json']=json.dumps({name:pin(R/'external'/name) for name in ('corruptions.json','c5.json')}).encode()
         return pack(slug,'scripts.v37.teacher',files,extras,kernels,datasets,gpu=True,internet=True)
-    if stage in ('independent','c5'):kernels+=['sc203-v37-degrade-r2','sc203-v37-teacher-r1']
+    files.append('scripts/v37/roster.py')
+    pins={}
+    if stage in ('independent','c5','medley'):
+        rows=registered(stage,R/'external',Path('artifacts/v36/medley/sample_manifest.json'))
+        pins['ordered_ids']=fingerprint(rows)
+    if stage in ('independent','c5'):
+        receipt=R/'teacher/receipt.json'
+        verify_teacher(json.loads(receipt.read_bytes()),R/'external',Path('artifacts/v36/parity/result.json'),
+                       Path('scripts/v37/teacher.py'),Path('scripts/v36/inference.py'))
+        pins.update(teacher=pin(receipt),maestro=pin(R/'external/maestro_manifest.json'))
+        kernels+=['sc203-v37-degrade-r2','sc203-v37-teacher-r1']
     if stage=='medley':
         kernels+=['sc203-v36-medley-stage-r1','sc203-v36-medley-cpu-s0-r1','sc203-v36-medley-cpu-s1-r1']
         files+=['artifacts/v36/medley/'+s+'.json' for s in ('sample_manifest','infer_s0','infer_s1')]
@@ -42,7 +53,7 @@ def main(stage,version):
     extras['env.json']=(R/'protocol_envA0.json').read_bytes()
     required=next(s for s in template('sc203-v5-c3d-r04-controls-1-v2').splitlines() if s.startswith('REQUIRED='))
     extras['wheels.json']=json.dumps(ast.literal_eval(required.split('=',1)[1])).encode()
-    extras['build.json']=json.dumps(dict(base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),stage=stage,
+    extras['build.json']=json.dumps(dict(base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),stage=stage,pinned_inputs=pins,
         files={k:pin(Path(k)) for k in files},protocol=pin(R/'confirm_protocol.json'),candidate=pin(R/'candidate.json'))).encode()
     pack(slug,'scripts.v37.'+('long' if stage=='long' else 'confirm'),files,extras,kernels,datasets,gpu=True,internet=stage=='long',args=[stage])
 if __name__=='__main__':main(sys.argv[1],sys.argv[2])

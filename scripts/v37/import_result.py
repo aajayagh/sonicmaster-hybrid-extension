@@ -4,6 +4,7 @@ import json,hashlib,sys,re,csv
 from .remote import OWNER,CACHE,check,authenticate,state
 from .pull import get
 from .build_val import R
+from .roster import verify_teacher, registered, fingerprint
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load(p):return json.loads(p.read_bytes())
@@ -96,7 +97,15 @@ def main(name):
                 assert d['arms']==['A0_blind'] and (d['sources'],d['clips'])==(80,560)
                 assert d['manifest']==load(Path('artifacts/v36/val/blind_dataset_receipt.json'))['manifest_sha256']
                 assert d['protocol']==sha(R/'protocol_envA0.json')
-            if core=='teacher':assert len(d['rows'])==470
+            if core=='teacher':
+                verify_teacher(d,R/'external',Path('artifacts/v36/parity/result.json'),Path('scripts/v37/teacher.py'),
+                               Path('scripts/v36/inference.py'))
+            if core in ('independent','medley','c5'):
+                expected=registered(core,R/'external',Path('artifacts/v36/medley/sample_manifest.json'))
+                assert d['cohort']==core and d['ordered_ids']==fingerprint(expected)
+                assert [x['id'] for x in d['diagnostics']]==[row['sample_id'] for row in expected]
+                assert d['candidate']==load(R/'candidate.json')
+                assert d['build']['protocol']==sha(R/'confirm_protocol.json')
             if core=='independent':assert d['cohort']=='independent' and (d['sources'],d['clips'])==(60,420)
             if core=='risk':assert d.get('clips',2940)==2940
             dest=R/('c3e' if core=='risk' else core)/p.name

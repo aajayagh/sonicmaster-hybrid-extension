@@ -115,3 +115,7 @@ Lượt CPU m30-r1 dừng trước khi chấm vì sai lệch utility lớn nhấ
 [10 ca kiểm tra trên tín hiệu tổng hợp](../../artifacts/10_extension/v5/post_c3b/r05/transferqa.json) đều đạt. Cùng một tín hiệu stereo dài 1.320.960 mẫu cho FLAC PCM24 trùng từng byte giữa đường lưu trước đây và đường chuyển mới. Đã kiểm hai bộ 560 ID, thứ tự, thiếu mẫu, trùng ID, NaN, sai hash và thay đổi tệp điểm. Chỉ so sánh chất lượng sau khi có đủ dữ liệu thực.
 
 M1 dùng một lượt GPU cho các mức r. Mỗi CPU nhận một mức và chấm trọn 560 clip. Bộ tổng hợp kiểm tra cùng nguồn, thứ tự và phiên bản, sau đó tính FAD gộp cho mỗi arm. Phần A0 với prompt chung chạy trước trên CPU, tách khỏi lựa chọn κ. [Gói và quan hệ đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/parallel_packages.json).
+
+### T6 và T10 · Kiểm tra danh sách trước suy luận
+
+Đã khắc phục lệch thứ tự giữa danh sách lúc sinh dữ liệu và danh sách bộ chấm yêu cầu. [Kiểm tra danh sách](../../artifacts/10_extension/v5/post_c3b/r05/roster_preflight.json) giữ nguyên mọi ID, nguồn và tệp đi kèm của 420 clip xác nhận, 50 clip C5 và 16 clip MedleyDB. [Kiểm thử biên nhận A0](../../scripts/v37/test_roster.py) phát hiện tệp sai nhóm, sai chiều dài, sai ID hoặc hash và cấu hình teacher sai. Đây là thử nghiệm phần mềm trên metadata. Cần kiểm biên nhận thật của A0 sau khi teacher-r1 hoàn tất. Chưa chấm ứng viên.

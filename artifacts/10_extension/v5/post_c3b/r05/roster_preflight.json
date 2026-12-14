@@ -1,0 +1,28 @@
+{
+  "scope": "Manifest and binding checks only. No audio, inference or scores.",
+  "checks": [
+    "sorted",
+    "reverse",
+    "sidecar_binding",
+    "missing",
+    "duplicate",
+    "source_mismatch"
+  ],
+  "cohorts": {
+    "independent": {
+      "rows": 420,
+      "sources": 60,
+      "ordered_id_sha256": "3b53993ad4e60a1085f5fe2eabeac6121c6e6368a743aeaae0cc5d78d8c26ecb"
+    },
+    "c5": {
+      "rows": 50,
+      "sources": 50,
+      "ordered_id_sha256": "58d81d0e2c7d175fe434d2505786ac520399b871c8c76bc0260bce0d301a194f"
+    },
+    "medley": {
+      "rows": 16,
+      "sources": 2,
+      "ordered_id_sha256": "c096490f0b1e31a8010e06fca1c3b3989b6c0e6eec2b96c449d7d7f2fbd3341d"
+    }
+  }
+}

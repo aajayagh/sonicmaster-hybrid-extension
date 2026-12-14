@@ -3,7 +3,7 @@ from pathlib import Path
 import math,json,hashlib
 from .remote import check
 from .build_val import R
-from scripts.extension.v5_c3_validation import OVERRIDE
+from .roster import require, fingerprint, registered
 
 def read(p):return json.loads(p.read_bytes())
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -42,11 +42,17 @@ def ready():
         assert data['cohort']=='independent' and data['candidate']==lock
         assert data['sources']>=60 and data['clips']==7*data['sources']
         assert data['build']['candidate']==digest(R/'candidate.json')
+        assert data['build']['protocol']==digest(R/'confirm_protocol.json')
+        approved=registered('independent',R/'external',None)
+        require(data['ordered_ids']==fingerprint(approved),'Confirmation roster changed')
+        require([r['id'] for r in data['diagnostics']]==[r['sample_id'] for r in approved], 'Confirmation IDs incomplete')
+        require(data['build']['pinned_inputs']['teacher']==digest(R/'teacher/receipt.json'), 'A0 receipt mismatch')
         independent=required(data,'candidate')
         independent['ssim_ci_positive']=data['groups']['all']['paired_contrasts']['candidate_minus_A0']['ssim']['ci95'][0]>0
         g2=all(independent[k] for k in ('guards','pq','kl','ssim','ssim_ci_positive'))
         assert data['passed']==g2
     evidence={}
+    notebook_hashes=set()
     for name in ('notebook_independent_parity','zero_clip_dry_run'):
         file=R/(name+'.json')
         if not file.exists():evidence[name]=None;continue
@@ -54,9 +60,12 @@ def ready():
         assert rec['candidate_sha256']==digest(R/'candidate.json')
         assert rec['official_clips']==0
         assert rec['code_sha256'] and rec['checkpoint_sha256']==lock['checkpoint_sha256']
+        require(len(rec['code_sha256'])==64 and all(c in '0123456789abcdef' for c in rec['code_sha256']), 'Invalid notebook hash')
+        notebook_hashes.add(rec['code_sha256'])
         if name=='notebook_independent_parity':
             assert confirmation.is_file() and rec['confirmation_sha256']==digest(confirmation)
         evidence[name]=rec['passed'] is True
+    require(len(notebook_hashes)<=1,'Parity and dry run used different notebook revisions')
     return {'val':dev,'independent':independent,'gates':[g1,g2,*evidence.values()],
         'eligible_to_prepare_lock':all(v is True for v in [g1,g2,*evidence.values()])}
 if __name__=='__main__':print(json.dumps(ready(),indent=2))

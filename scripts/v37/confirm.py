@@ -2,8 +2,7 @@
 from scripts.v37.worker import *
 from scripts.v37.export import envelope
 from scripts.v37.summary import groups,guard_table,hard
-from scripts.extension import v4_models as v4
-from scripts.v36 import summarize_scores as sc
+from scripts.v37.roster import ordered, fingerprint, require
 from threadpoolctl import threadpool_limits
 import torch
 
@@ -43,10 +42,13 @@ def independent(which):
     f=cohort if which=='independent' else cohort.with_name('c5.json')
     assert which in ('independent','c5')
     receipt=single('teacher/receipt.json')
+    pin=read(Path('build.json'))['pinned_inputs']
+    require(sha(receipt)==pin['teacher'], 'Teacher receipt drift')
     info=read(receipt)
     assert sha(f)==info['inputs'][f.name]
     index={r['sample_id']:r for r in info['rows']}
     manifest=single('maestro/manifest.json')
+    require(sha(manifest)==pin['maestro'], 'Independent clean manifest changed')
     clean={r['source_id']:r for r in read(manifest)['rows']}
     kind='inputs' if which=='independent' else 'c5'
     assert len(index)==470 and len(clean)==110
@@ -70,6 +72,23 @@ def main(which):
     assert which in ('independent','c5','medley')
     versions=install()
     lock=candidate()
+    build=read(Path('build.json'))
+    require(build['stage']==which and build['candidate']==sha(Path('candidate.json')), 'Candidate or stage changed')
+    require(all(sha(Path(path))==h for path,h in build['files'].items()), 'Unexpected evaluation code')
+    require(sha(Path('SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py'))==P['evaluator'], 'Evaluator drift')
+    current=ordered(which, medley() if which=='medley' else independent(which), key=lambda x:x[0])
+    identity=fingerprint([x[0] for x in current])
+    require(identity==build['pinned_inputs']['ordered_ids'], 'Cohort differs from preflight')
+    # Validate the complete binding before starting the single evaluation pass.
+    verified={}
+    for r,xp,cp,sp,hashes in current:
+        for path,expected in zip((xp,cp,sp),hashes,strict=True):
+            if path not in verified:
+                info=sf.info(path)
+                require(info.channels==2 and info.samplerate==44100 and info.frames>=N, 'Invalid audio extent')
+                verified[path]=sha(path)
+            require(verified[path]==expected, 'Preflight hash mismatch for '+r['sample_id'])
+    print('Verified full input cohort',which,len(current),flush=True)
     model,base,assets=models(lock)
     phase=[]
     if which=='c5':
@@ -83,13 +102,11 @@ def main(which):
         model._decode_blind_route=instrument.__get__(model)
     start=time.monotonic()
     rows=[];files={};diagnostics=[]
-    current=medley() if which=='medley' else independent(which)
     arms=['input','A0',BASE,'candidate']
     track=TMP/'reference'
     track.mkdir(parents=True,exist_ok=True)
     for r,xp,cp,sp,hashes in current:
         sid,src=r['sample_id'],r['source_id']
-        assert tuple(map(sha,(xp,cp,sp)))==hashes
         x,s=array(xp,N),array(sp,N)
         phase.clear()
         y,b,d=infer(model,base,x,s,lock['kappa'])
@@ -118,7 +135,7 @@ def main(which):
     np.savez_compressed(out/'embeddings.npz',ids=ids,**emb)
     from scripts.v37.summary import panel
     values=panel(out,ids,arms,True)
-    result=dict(cohort=which,candidate=lock,versions=versions,build=read(Path('build.json')),sources=count[0],
+    result=dict(cohort=which,candidate=lock,versions=versions,build=build,ordered_ids=identity,sources=count[0],
                 clips=count[1],diagnostics=diagnostics)
     if which=='independent':
         res=groups(rows,values,emb['clean'],[('candidate','A0'),('candidate',BASE),(BASE,'A0')])
