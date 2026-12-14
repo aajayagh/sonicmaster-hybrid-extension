@@ -1,0 +1,89 @@
+{
+  "action": "private_stage",
+  "owner": "maitvng",
+  "dataset": "sc203-v37-val560-r1",
+  "private": true,
+  "scope": "C3 Val 80x7, paired clean and A0",
+  "archive_sha256": "a77688c8340a1f54869347f9b9f5a54162a9ccba4b685884c540296e590cd7dd",
+  "manifest_sha256": "35f45e7b3731e8845410564f577ba03da0d6d251365225ce1520b021f916bbea",
+  "support_sha256": "f2b41e161fa22bc38e86a838380c556fcfae67b565566e227ef1a50bac024a18",
+  "reader": "hoangan269",
+  "jobs": {
+    "sc203-v37-pool-mount0-r1": {
+      "sha256": "37922d477199e8db9bf0ae707875dff2a88bd9f7242b6077fa99e69986507e4a",
+      "metadata_sha256": "526ef5e4bb753967e306c8be1d597dfc9db26f3cb3f1fba0a8bf9b827e229966",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1"
+      ]
+    },
+    "sc203-v37-mix0-r3": {
+      "sha256": "8e4ec2675acd6d6528d94cab80f35e8e6f937ee3fa362ffdc039cab9ae2abed1",
+      "metadata_sha256": "e0c211e181de534a9a47ecf61cd5bd534342500ce4937570834cef73b9848594",
+      "gpu": true,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1"
+      ]
+    },
+    "sc203-v37-oracle0-r2": {
+      "sha256": "9759c713dcaed9bec03be492cdf434ed418746d0bd15ae8ec51ef2671c1f29fc",
+      "metadata_sha256": "6d6fee96d0db8a0a65490a4ff44eec3dbd3b5bf034c02983912e12e42032292e",
+      "gpu": true,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1"
+      ]
+    },
+    "sc203-v37-codec0-r2": {
+      "sha256": "2beb34db9caa2bb338fb03dfe4c350b71b20ae3fe5457b0072659dd7c82a4628",
+      "metadata_sha256": "394fabb502beacc62cf5d2c17e2d6984b6dab62a0b916f2e267a108daed94327",
+      "gpu": true,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "aajayagh/sc203-frozen-assets-20261104",
+        "hoangan269/sc203-v37-pool-mount0-r1"
+      ]
+    },
+    "sc203-v37-arm-score0-r2": {
+      "sha256": "81ce7c90fdc97276a5b619ff841231690eed6e80595fef3c833f9c0f4b3b6572",
+      "metadata_sha256": "bb6b6eb9df71019bb6f2493d7fad160f4ec5247177dfbed8b3dc0d18f0896934",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1",
+        "hoangan269/sc203-v37-mix0-r3"
+      ]
+    },
+    "sc203-v37-arm-score1-r2": {
+      "sha256": "84ea4c079c3d4191c9dc7be98d553f505d2f313fa22def9821863d169c487357",
+      "metadata_sha256": "954ce8502b99fe36ca3d3c1fbbeb6ac0630c780dde0d05143da36865f8f4b96b",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1",
+        "hoangan269/sc203-v37-mix0-r3"
+      ]
+    },
+    "sc203-v37-arm-score2-r2": {
+      "sha256": "4ea4067c3234723d43e903432f0dba5d4c92f77a6ee5cbe0d398f1e8a8c26a29",
+      "metadata_sha256": "d1b2d4cb0122a8278a25de9b19a73e5055e925242de095803f5f2bb85c18666b",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1",
+        "hoangan269/sc203-v37-mix0-r3"
+      ]
+    },
+    "sc203-v37-arm-score3-r2": {
+      "sha256": "1752a48264d9c258aa2cede2d3116d0dd3d47f6df4a04246e2c420d4b3c25430",
+      "metadata_sha256": "9e2ed8bd49eed0d2f4425f5d44ff27095784e51cb729832b9b7970dd6855785e",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1",
+        "hoangan269/sc203-v37-mix0-r3"
+      ]
+    }
+  }
+}

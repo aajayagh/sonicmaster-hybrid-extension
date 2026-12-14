@@ -41,6 +41,7 @@ def sample(rows):
 
 def build(path,tag):
     import pyloudnorm as pyln
+    if not tag.isascii() or not tag.isalnum():raise ValueError('Invalid anonymous code')
     if not Path('/kaggle/working').is_dir():raise ValueError('Kaggle only')
     data=json.loads(path.read_bytes())
     assert data['cohort'] in ('independent','development') and data['frozen_candidate']
@@ -75,7 +76,7 @@ def build(path,tag):
                    source=row['source_id'],gain_db=gain,target_lufs=target,actual_lufs=measured))
         cards.append(card)
     rng.shuffle(cards)
-    (root/'index.html').write_text(Path('listener.html').read_text().replace('__CARDS__',json.dumps(cards)))
+    (root/'index.html').write_text(Path('listener.html').read_text().replace('__CARDS__',json.dumps(cards)).replace('__LISTENER__',json.dumps(tag)))
     private=root.parent/(tag+'-key.json')
     private.write_text(json.dumps(key,indent=2))
     print('Pack',len(cards),'items, separate key',flush=True)

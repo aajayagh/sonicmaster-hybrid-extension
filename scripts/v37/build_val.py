@@ -2,6 +2,8 @@
 from pathlib import Path
 import sys,subprocess,hashlib,json,ast
 from .package import pack
+from .remote import OWNER,PRIMARY,CACHE
+from .pool_contract import READER,CODEC_ONLY,CODEC_READER,mounts
 from .inputs import registered,receipt,template
 from .build_recovery import stats
 from scripts.extension.v5_c3_jobs import MODELS,SPLIT,VAL
@@ -44,7 +46,18 @@ def build(stage,part,attempt):
         if part==1:
             assert attempt>=2
             kernels+=['sc203-v37-export2-r1','sc203-v37-export3-r1']
-            kernels+=[f'sc203-v37-arm-score{i}-r1' for i in range(4)]
+            if attempt==2:
+                kernels+=[f'sc203-v37-arm-score{i}-r1' for i in range(4)]
+            else:
+                from .pool_scores import BASE as bridge, NAME, package
+                from .pool_contract import digest
+                meta=json.loads((bridge/'verified.json').read_bytes())
+                assert meta['phase']=='verified' and meta['manifest_sha256']==package()['manifest_sha256']
+                datasets=[NAME]
+                paths+=['scripts/v37/score_mount.py']
+                extra['m1_return.json']=json.dumps(dict(manifest_sha256=meta['manifest_sha256'],
+                    render=digest(R/'mix0/m1_manifest.json'),
+                    scores=[digest(R/f'arm-score{i}/receipt.json') for i in range(4)])).encode()
         elif part==2:
             assert attempt>=2
             kernels+=['sc203-v37-blindref0-r1','sc203-v37-arm-score4-r1','sc203-v37-summary1-r2']
@@ -85,10 +98,31 @@ def build(stage,part,attempt):
     if stage=='codec':
         paths.append('scripts/v36/dev_infer.py')
         datasets+=['aajayagh/sc203-frozen-assets-20261104']
+    short_name=stage.replace('_','-')
+    slug=f'sc203-v37-{short_name}{part}-r{attempt}'
+    gpu=stage in ('m3route','render','mix','blind','oracle','codec','seedeval')
+    internet=stage in ('codec','listening_job')
+    if OWNER==PRIMARY and attempt>=3 and stage in ('blind','summary','arm_score'):
+        deps={'sc203-v37-summary1-r2':'sc203-v37-summary1-r3','sc203-v37-blind0-r2':'sc203-v37-blind0-r3',
+              'sc203-v37-arm-score4-r1':'sc203-v37-arm-score4-r3'}
+        kernels=[deps.get(k,k) for k in kernels]
+    if OWNER!=PRIMARY:
+        assert OWNER==(CODEC_READER if slug==CODEC_ONLY else READER)
+        cfg=mounts(slug)
+        datasets=cfg['dataset_sources']
+        kernels=[k.split('/')[1] for k in cfg['kernel_sources']]
+        gpu,internet=cfg['enable_gpu'],cfg['enable_internet']
+        if stage=='pool_mount':
+            paths+=['scripts/v37/export.py','scripts/v37/assets.py','artifacts/10_extension/v5/clean_retrain/public_release.json']
+        else:
+            paths+=['scripts/v37/pool_mount.py']
+        stage_root=CACHE/'val560-transfer'
+        binding=json.loads((stage_root/'intent.json').read_bytes())
+        binding['support']=json.loads((stage_root/'support.json').read_bytes())
+        assert binding['support']['archive_sha256']==binding['support_sha256']
+        extra['pool.json']=json.dumps(binding,sort_keys=True).encode()
     files={p:Path(p).read_bytes() for p in paths}
     extra['build.json']=json.dumps(dict(stage=stage,part=part,commit_base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         registry=hashlib.sha256(reg).hexdigest(),files={str(k):hashlib.sha256(v).hexdigest() for k,v in {**files,**extra}.items()})).encode()
-    short_name=stage.replace('_','-')
-    return pack(f'sc203-v37-{short_name}{part}-r{attempt}','scripts.v37.'+stage,paths,extra,kernels,datasets,
-                gpu=stage in ('m3route','render','mix','blind','oracle','codec','seedeval'),internet=stage in ('codec','listening_job'),args=[str(part)])
+    return pack(slug,'scripts.v37.'+stage,paths,extra,kernels,datasets,gpu=gpu,internet=internet,args=[str(part)])
 if __name__=='__main__':build(sys.argv[1],int(sys.argv[2]),int(sys.argv[3]))

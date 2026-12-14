@@ -17,12 +17,16 @@ def validate_audio(payload):
             raise ValueError('Unexpected transfer audio format')
 
 
+def expected_count(stage):
+    return 420 if stage=='independent' else 560
+
+
 class AudioExport:
     """One archive per arm. Only the manifest can be imported into the repository."""
 
     def __init__(self, stage, arms, ids):
         self.stage, self.arms, self.ids = stage, list(arms), list(ids)
-        assert len(self.ids) == len(set(self.ids)) == 560
+        assert len(self.ids) == len(set(self.ids)) == expected_count(stage)
         self.hashes = {a:{} for a in arms}
         self.stack = ExitStack()
 
@@ -55,7 +59,7 @@ class AudioExport:
 
 
 def restore(stage, manifest, ids, arms):
-    assert manifest['ids']==ids and len(ids)==len(set(ids))==560
+    assert manifest['ids']==ids and len(ids)==len(set(ids))==expected_count(stage)
     assert manifest['protocol']==sha(Path('env.json')) and manifest['a1']==sha(Path('A1.json'))
     paths={sid:{} for sid in ids}
     for arm in arms:

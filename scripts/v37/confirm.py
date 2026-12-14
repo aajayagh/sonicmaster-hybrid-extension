@@ -1,7 +1,7 @@
 """One frozen method at a time. Only the independent and Medley source allowlists are supported."""
 from scripts.v37.worker import *
 from scripts.v37.export import envelope
-from scripts.v37.summary import groups,guard_table,hard
+from scripts.v37.paired import PooledFAD
 from scripts.v37.roster import ordered, fingerprint, require
 from threadpoolctl import threadpool_limits
 import torch
@@ -35,7 +35,12 @@ def infer(model,base,x,s,k):
     y,diag=model.forward_track(xt,st)
     b,_=base.forward_track(xt,st)
     output=envelope(y[0].T.contiguous().cpu().numpy(),aligned.T,k)
-    return output,rms(b,st)[0].T.contiguous().cpu().numpy(),diag
+    # Preserve the exact operation order used by render.py for the Base-CTF reference.
+    rs=torch.sqrt(st.square().mean()+1e-12)
+    rb=torch.sqrt(b.square().mean()+1e-12)
+    if rs>1e-6 and rb>1e-6:
+        b=b*rs/rb
+    return output,b[0].T.contiguous().cpu().numpy(),diag
 
 def independent(which):
     cohort=single('corruptions.json')
@@ -68,9 +73,8 @@ def medley():
         yield r,f.parent/'input'/(sid+'.wav'),f.parent/'clean'/(src+'.wav'),single('medley_infer/A0/'+sid+'.flac'),(
             r['sha256']['input'],r['sha256']['clean'],index[sid]['sha256'])
 
-def main(which):
+def preflight(which):
     assert which in ('independent','c5','medley')
-    versions=install()
     lock=candidate()
     build=read(Path('build.json'))
     require(build['stage']==which and build['candidate']==sha(Path('candidate.json')), 'Candidate or stage changed')
@@ -89,6 +93,13 @@ def main(which):
                 verified[path]=sha(path)
             require(verified[path]==expected, 'Preflight hash mismatch for '+r['sample_id'])
     print('Verified full input cohort',which,len(current),flush=True)
+    return lock,build,current,identity
+
+
+def main(which):
+    require(which in ('c5','medley'),'Independent evaluation has a single dedicated entry point')
+    versions=install()
+    lock,build,current,identity=preflight(which)
     model,base,assets=models(lock)
     phase=[]
     if which=='c5':
@@ -125,8 +136,10 @@ def main(which):
             diagnostics[-1].update(phasor_below_02=float(cancel/count),gate_zero=float(zero/n),gate_one=float(one/n),
                                    definition='decoder chunk cells, includes overlap and padding')
         if len(rows)%20==0:print(which,len(rows),flush=True)
-    count={'independent':(60,420),'c5':(50,50),'medley':(2,16)}[which]
+    count={'c5':(50,50),'medley':(2,16)}[which]
     assert (len(set(r['source_id'] for r in rows)),len(rows))==count and len(files)==len(rows)
+    if which=='c5':
+        require(all('phasor_below_02' in d for d in diagnostics),'Missing phase telemetry')
     out=OUT/which
     score(rows,track,files,arms,assets,out,False)
     items=listing(rows,track,files)
@@ -137,19 +150,11 @@ def main(which):
     values=panel(out,ids,arms,True)
     result=dict(cohort=which,candidate=lock,versions=versions,build=build,ordered_ids=identity,sources=count[0],
                 clips=count[1],diagnostics=diagnostics)
-    if which=='independent':
-        res=groups(rows,values,emb['clean'],[('candidate','A0'),('candidate',BASE),(BASE,'A0')])
-        guards=guard_table(rows,values,['candidate',BASE])
-        metrics=res['all']['paired_contrasts']['candidate_minus_A0']
-        ok=hard('candidate',res['all']['systems'],guards)
-        lower=metrics['ssim']['ci95'][0]
-        result.update(groups=res,guards=guards,hard=ok,delta_pq=metrics['pq']['estimate'],ssim_lower=lower,
-                      passed=bool(ok and metrics['pq']['estimate']>=-.05 and lower>0))
-    else:
-        from scripts.v37.paired import PooledFAD
-        for arm,v in values.items():
-            result[arm]={m:float(np.mean(v[m])) for m in ('pq','ssim','kl1000')}
-            result[arm]['fad_clap']=PooledFAD(emb['clean'],v['emb'])(np.ones(len(ids)))
+    result['systems']={}
+    for arm,v in values.items():
+        result['systems'][arm]={m:float(np.mean(v[m])) for m in ('pq','ssim','kl1000')}
+        result['systems'][arm]['fad_clap']=float(PooledFAD(emb['clean'],v['emb'])(np.ones(len(ids))))
+    assert result['candidate']==lock and set(result['systems'])==set(arms)
     save(out/'result.json',dict(**result,seconds=time.monotonic()-start))
 if __name__=='__main__':
     with threadpool_limits(1):main(sys.argv[1])

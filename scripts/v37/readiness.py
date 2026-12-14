@@ -2,6 +2,7 @@
 from pathlib import Path
 import math,json,hashlib
 from .remote import check
+from .confirm_contract import validate_lock, validate_result
 from .build_val import R
 from .roster import require, fingerprint, registered
 
@@ -24,7 +25,7 @@ def required(panel,a):
 
 def ready():
     check()
-    lock=read(R/'candidate.json')
+    lock=validate_lock(R)
     assert lock['seed']==20261201
     for f,sha in lock['inputs'].items():assert digest(R/f)==sha
     method=lock['arm']
@@ -39,6 +40,7 @@ def ready():
     confirmation=R/'independent/result.json'
     if confirmation.is_file():
         data=read(confirmation)
+        validate_result(R,'reduce',data)
         assert data['cohort']=='independent' and data['candidate']==lock
         assert data['sources']>=60 and data['clips']==7*data['sources']
         assert data['build']['candidate']==digest(R/'candidate.json')

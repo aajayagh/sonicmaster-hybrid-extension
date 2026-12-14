@@ -119,3 +119,11 @@ M1 dùng một lượt GPU cho các mức r. Mỗi CPU nhận một mức và ch
 ### T6 và T10 · Kiểm tra danh sách trước suy luận
 
 Đã khắc phục lệch thứ tự giữa danh sách lúc sinh dữ liệu và danh sách bộ chấm yêu cầu. [Kiểm tra danh sách](../../artifacts/10_extension/v5/post_c3b/r05/roster_preflight.json) giữ nguyên mọi ID, nguồn và tệp đi kèm của 420 clip xác nhận, 50 clip C5 và 16 clip MedleyDB. [Kiểm thử biên nhận A0](../../scripts/v37/test_roster.py) phát hiện tệp sai nhóm, sai chiều dài, sai ID hoặc hash và cấu hình teacher sai. Đây là thử nghiệm phần mềm trên metadata. Cần kiểm biên nhận thật của A0 sau khi teacher-r1 hoàn tất. Chưa chấm ứng viên.
+
+### T3 và T5 · Dữ liệu cho tài khoản dự phòng
+
+Gói dự phòng khớp tệp Val gốc trên cả 80 nguồn và 560 clip. Có 560 đầu vào, 560 bản A0 và 80 bản sạch. Đã đối chiếu SHA của từng tệp mà không giải mã trên Mac. Gói private chỉ cấp quyền đọc tạm. [Biên nhận quyền](ACCESS.jsonl) · [Danh sách mã và đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/val_pool_packages.json). Đã [xác minh lại trên Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/pool-mount0/pool_ready.json). Phiên bản bộ chấm khớp với CPU A1 ở bước tự kiểm. Chưa có điểm M1 mới.
+
+### T6 · Kiểm tra quy trình xác nhận
+
+Đường chuyển PCM24 và ghép bốn cột điểm vượt qua [9 kiểm thử trên CPU Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/confirmqa.json). Dùng dữ liệu tổng hợp để thử hai lần đọc gói 420 ID của hai hệ khác nhau, phát hiện sai số lượng và kiểm việc xử lý guard không có mẫu. Đã đối chiếu SHA của 7 tệp mã. Mã giữ nguyên cấu hình khi ghi kết quả C5 và MedleyDB. Đây là kiểm tra phần mềm, chưa có phép đo trên tập xác nhận, chưa có CI, kết luận theo biên PQ hoặc hard gate.

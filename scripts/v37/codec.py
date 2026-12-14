@@ -19,7 +19,15 @@ def main():
     from scripts.extension.branch_r import estimate_lag_samples
     start=time.monotonic()
     dev_infer.setup()
-    rows,ref,a0,assets,checks=verify()
+    if Path('pool.json').is_file() and read(Path('build.json')).get('stage')=='codec':
+        # The codec contrast uses only original X, clean, A0 and the independently pinned V36 teacher.
+        # No V5 model, learned weights, crop set or perceptual scorer enters this experiment.
+        from .pool_mount import validate_rows
+        assert sha(Path(c3.VAL)/'c3b_registered.json')==read(Path('build.json'))['registry']
+        rows=c3.validation_rows()
+        ref,a0=validate_rows(rows,read(Path('original_refs.json'))['files'])
+    else:
+        rows,ref,a0,_,_=verify()
     policy=read(Path('diagnostics.json'))['codec']
     ids=policy['ids']
     meta={r['sample_id']:r for r in rows}

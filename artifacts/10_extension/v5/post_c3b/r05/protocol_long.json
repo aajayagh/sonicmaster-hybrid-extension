@@ -1,0 +1,26 @@
+{
+  "run_id": "r05",
+  "scope": "T10.3 descriptive diagnostics only. No candidate choice or retuning.",
+  "manifest_sha256": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+  "long_sha256": {
+    "maestro_d599b868ece093b3": "568bfd227e6d8100f419bef70c08a7a557ef90963aa21251fb9fa793ac43df78",
+    "maestro_02c791950620fe65": "b94da5e513f7d716d5aedf595586390c572dfc6e0779e21f54804c5aae6fcbf6",
+    "maestro_ea17e3d9c6e512ee": "76d7aa4f043e196f805e63fa3ae2813a86fb056424c271b8e92fb26f89e1c4f6",
+    "maestro_2cd2ae8d9ce6c1d8": "10353b046f1901425dfc919883482eb82082d29272b43a834fd2b8abca8de69c",
+    "maestro_116cb3e9d5d0332f": "627deac163ca5f9e0407e65dca48689acecd368a4fca95e0cb24ec05b1709704",
+    "maestro_711f01dd59729108": "b75e9dde0614ce5704a50f9ba98f637c743ff5bb725e4893417a64b3dbcd412c",
+    "maestro_68bddbf762edce41": "3d23da46cfceb637d4e13de54061f41e187de5c51148c3e50786ff05e7e70b79",
+    "maestro_c69b796256e42fdb": "54540ad7739fd80b7e516de847ac311225ecbd946c8d4c6d1163b9c1da2071b5",
+    "maestro_5eca2f2791382475": "8622a36e9d8fe715cb0445580b717f2f5bdd34dc9e4fd54401d53aab5f412f57",
+    "maestro_4923eda546b24ba1": "dc97897c009b10c431dd42d455ca617c736582db3f482bcaf68c070c526d8fa3"
+  },
+  "input": "Full MAESTRO, third-order Butterworth low-pass at 4000 Hz, 44100 Hz stereo",
+  "teacher": "V36 blind, 30 s input, 20 s step, original start grid and actual decoded overlap. PCM16.",
+  "candidate": "Chosen original seed only, 8 s, 4 s step, Hann OLA, one final end-aligned segment if needed. Measure after PCM24 export.",
+  "boundaries": "Compare input, teacher and output at 4 s and 20 s. Include the last offset OLA start on 4 s grid. Require 1024 samples on each side.",
+  "controls": "Compare with positions +/- 250 ms around each boundary, using only positions with two valid windows.",
+  "energy": "Absolute dB difference of adjacent 1024-sample stereo mean powers. Add 1e-12 to both.",
+  "phase": "1 minus magnitude-product weighted phase cosine for adjacent 1024-point Hann FFTs in both channels. Omit undefined windows. Descriptive, includes natural musical transitions.",
+  "time": "Report whole-track wall time, RTF, allocated CUDA peak including resident networks, A0 and V5 with file I/O separately. Exclude diagnostic computation.",
+  "gate": "Store mean u_eff for each decoder chunk including overlap, no musical section labels inferred."
+}

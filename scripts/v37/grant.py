@@ -1,23 +1,36 @@
-"""Temporary, auditable READER grants for the three additional OOF folds only."""
+"""Temporary, auditable READER grants for the OOF folds and restricted Val pool."""
 from .remote import check,now,OWNER,PRIMARY,FOLD_READERS,CACHE,ROOT,authenticate
 import json,sys,hashlib
 from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetMetadataRequest,ApiUpdateDatasetMetadataRequest
 from kagglesdk.datasets.types.dataset_types import DatasetCollaborator,DatasetSettings
 from kagglesdk.users.types.users_enums import CollaboratorType
 
-def membership(user,action):
+def membership(user,action,scope="crop"):
     check()
     assert OWNER==PRIMARY and user in FOLD_READERS and action in ['grant','revoke','read']
     api=authenticate(PRIMARY)
     get=ApiGetDatasetMetadataRequest()
-    get.owner_slug,get.dataset_slug=PRIMARY,'sc203-v5-c3-clean-5s'
-    marker=CACHE/('grant-'+user+'.json')
+    if scope=='crop':
+        slug,identifier,suffix='sc203-v5-c3-clean-5s',14232926,user
+        purpose=dict(folds=FOLD_READERS[user])
+    elif scope=='val560':
+        from .pool_contract import CODEC_READER,READER,DATASET
+        assert user in (READER,CODEC_READER)
+        proof=json.loads((CACHE/'val560-transfer/verified.json').read_bytes())
+        assert proof['private'] is True and proof['phase']=='verified'
+        assert proof['owner']+'/'+proof['dataset']==DATASET
+        slug,identifier,suffix=proof['dataset'],proof['dataset_id'],'val560-'+user
+        purpose=dict(scope='Val 80x7 only',manifest_sha256=proof['manifest_sha256'])
+    else:
+        raise ValueError('Unknown grant')
+    get.owner_slug,get.dataset_slug=PRIMARY,slug
+    marker=CACHE/('grant-'+suffix+'.json')
     with api.build_kaggle_client() as client:
         svc=client.datasets.dataset_api_client
         def inspect():
             response=svc.get_dataset_metadata(get)
             m=response.info
-            assert not response.error_message and m.is_private and m.dataset_id==14232926
+            assert not response.error_message and m.is_private and m.dataset_id==identifier
             assert (m.owner_user,m.dataset_slug)==(get.owner_slug,get.dataset_slug)
             items=m.collaborators or []
             settings=DatasetSettings.from_dict(m.to_dict())
@@ -48,7 +61,7 @@ def membership(user,action):
         journal=ROOT/'docs/v37/ACCESS.jsonl'
         def record(phase):
             obj=dict(action=action,phase=phase,time=now(),reader=user,owner=PRIMARY,dataset=get.dataset_slug,
-              role='READER',private=True,metadata_sha256=h,folds=FOLD_READERS[user],
+              role='READER',private=True,metadata_sha256=h,**purpose,
               preexisting=user in before,expected_access=user in expected)
             with journal.open('a') as f:print(json.dumps(obj),file=f)
             return obj
@@ -59,7 +72,7 @@ def membership(user,action):
         assert after==expected and h==h2
         obj=record('verified')
         if action=='grant':marker.write_text(json.dumps(obj))
-        else:marker.rename(CACHE/('revoked-'+user+'.json'))
+        else:marker.rename(CACHE/('revoked-'+suffix+'.json'))
         print('VERIFIED',action,user,'private, unchanged settings')
 
-if __name__=='__main__':membership(sys.argv[1],sys.argv[2])
+if __name__=='__main__':membership(*sys.argv[1:])

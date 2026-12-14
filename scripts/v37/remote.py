@@ -98,10 +98,15 @@ if __name__=='__main__':
         folder=CACHE/'packages'/slug
         meta=json.loads((folder/'kernel-metadata.json').read_text())
         ref=OWNER+'/'+slug
-        if OWNER!=PRIMARY:
-            if OWNER=='hoangan269' and slug=='sc203-v37-transferqa-r1':
-                # This one synthetic CPU test has no mounts and no access to private data.
-                assert hashlib.sha256((folder/'kernel.py').read_bytes()).hexdigest()=='e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353'
+        from .pool_contract import JOBS,CODEC_ONLY,DATASET,check_assignment,prevent_duplicate
+        if slug in JOBS or slug==CODEC_ONLY:
+            check_assignment(slug,meta,OWNER,CACHE)
+        elif OWNER!=PRIMARY:
+            synthetic={'sc203-v37-transferqa-r1':'e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353',
+                       'sc203-v37-confirmqa-r1':'8b4f3b1c31a77587eef83d07ef8eabd485455819b04c1223857708f3ad0d1557'}
+            if OWNER=='hoangan269' and slug in synthetic:
+                # These synthetic CPU tests have no mounts or access to private data.
+                assert hashlib.sha256((folder/'kernel.py').read_bytes()).hexdigest()==synthetic[slug]
                 assert not any(meta.get(k) for k in ('dataset_sources','kernel_sources','model_sources',
                                                      'competition_sources','enable_gpu','enable_internet'))
             else:
@@ -117,7 +122,7 @@ if __name__=='__main__':
         assert meta['id']==ref and meta['is_private'] is True and meta['code_file']=='kernel.py'
         assert not meta['enable_tpu'] and not meta['competition_sources']
         assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) for n in meta['kernel_sources'])
-        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) or n in ('aajayagh/sc203-frozen-assets-20261104','maitvng/sc203-v5-c3-clean-5s') for n in meta['dataset_sources'])
+        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) or n in ('aajayagh/sc203-frozen-assets-20261104','maitvng/sc203-v5-c3-clean-5s',DATASET) for n in meta['dataset_sources'])
         gpu=meta['enable_gpu']
         assert type(gpu) is bool
         with (CACHE/'control.lock').open('a') as lock:
@@ -126,6 +131,12 @@ if __name__=='__main__':
             for name in ['WAKE_READS','STATE','NEXT_ACTIONS','DECISIONS','BLOCKED_FOR_BAO','LEASE','RECONCILE','CONFIG_CANDIDATE','REPORT_V37','HANDOFF_FOR_THAO_ANH_V37']:
                 (docs/(name+'.md')).read_text()
             inv,active=inventory(api)
+            prevent_duplicate(slug,CACHE)
+            if slug.startswith('sc203-v37-independent-'):
+                from .confirm_contract import check_stage
+                phase=slug.removeprefix('sc203-v37-independent-').rsplit('-r',1)[0]
+                check_stage(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,phase,slug)
+                assert OWNER==PRIMARY and gpu==(phase=='render') and not meta['enable_internet']
             rec=CACHE/'receipts'/slug
             rec.parent.mkdir(exist_ok=True)
             if rec.exists() or ref in inv:raise RuntimeError('Existing job, check receipts first')

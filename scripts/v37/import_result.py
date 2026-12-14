@@ -5,6 +5,8 @@ from .remote import OWNER,CACHE,check,authenticate,state
 from .pull import get
 from .build_val import R
 from .roster import verify_teacher, registered, fingerprint
+from .verify_panel import verify_export
+from .pool_contract import JOBS, READER, PREFLIGHT, CODEC_ONLY, CODEC_READER, validate_package
 
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def load(p):return json.loads(p.read_bytes())
@@ -17,10 +19,17 @@ def archive(p,dest):
 
 def main(name):
     check()
-    if OWNER!='maitvng':raise ValueError('Not the release owner')
     slug='sc203-v37-'+name
+    if slug in JOBS or slug==CODEC_ONLY:
+        if OWNER!=(CODEC_READER if slug==CODEC_ONLY else READER):raise ValueError('Use the assigned Val pool account')
+        validate_package(slug,load(CACHE/'packages'/slug/'kernel-metadata.json'),OWNER)
+        packages=load(R/('codec_pool_package.json' if slug==CODEC_ONLY else 'val_pool_packages.json'))
+        assert packages['jobs'][slug]['sha256']==sha(CACHE/'packages'/slug/'kernel.py')
+    elif OWNER!='maitvng':
+        raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'pool-mount0':r'pool_ready[.]json$',
         'blindref0':r'blindref/receipt[.]json$',
         'm3route0':'policy.json$','m30':'result.json$','m31':'result.json$','m3fit':'linear.json$',
         'render0':r'parity0.json$|pcm16_0/pq.json$','render1':r'parity1.json$|pcm16_1/pq.json$',
@@ -33,7 +42,14 @@ def main(name):
         'independent':'independent/result.json$','medley':'medley/result.json$','c5':'c5/result.json$',
         'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
         'seedeval0':'seeds/result.json$','seed20261202':'receipt.json$','seed20261203':'receipt.json$'}
-    pattern=patterns[core]
+    if core.startswith('independent-'):
+        from .confirm_contract import PHASES,RESULTS,validate_result,run_name
+        phase=core.removeprefix('independent-')
+        assert slug==run_name(phase)
+        relative=RESULTS[PHASES.index(phase)]
+        pattern='^'+re.escape(relative)+'$'
+    else:
+        pattern=patterns[core]
     api=authenticate(OWNER)
     receipt=load(CACHE/'receipts'/slug)
     assert receipt['ref']==OWNER+'/'+slug and sha(CACHE/'packages'/slug/'kernel.py')==receipt['job_sha']
@@ -42,9 +58,18 @@ def main(name):
     if st!='COMPLETE':return
     files=get(api,slug,pattern)
     assert files
+    if core.startswith('export'):
+        verify_export(R,core,files)
+    if core in ('oracle0','codec0'):
+        from .verify_diagnostics import verify
+        verify(R,core,files)
     for p in files:
         d=load(p) if p.suffix=='.json' else {}
-        if core.startswith('render'):
+        if core.startswith('independent-'):
+            assert len(files)==1
+            validate_result(R,phase,d)
+            dest=R/'independent'/('result.json' if phase=='reduce' else relative)
+        elif core.startswith('render'):
             if p.name=='pq.json':
                 old=load(R/'c3b/pq.json')
                 assert d['ids']==old['ids'] and all(len(v)==560 for v in d['scores'].values())
@@ -64,6 +89,13 @@ def main(name):
             dest=R/p.name
         else:
             if core.startswith('export') and p.name=='receipt.json':assert d['protocol']==sha(R/'protocol_A1.json')
+            if slug==PREFLIGHT:
+                assert d['pool']['manifest_sha256']==packages['manifest_sha256']
+                assert d['pool']['archive_sha256']==packages['archive_sha256']
+                assert d['pool']['support']['archive_sha256']==packages['support_sha256']
+                assert d['protocol']==sha(R/'protocol_A1.json') and (d['clips'],d['sources'])==(560,80)
+                assert d['parity']=={**load(R/'parity0.json')['arms'],**load(R/'parity1.json')['arms']}
+                assert d['versions']==load(R/'selfcheck.json')['versions']
             if core=='m3route0':
                 assert d['ids']==load(R/'c3b/pq.json')['ids']
                 assert 0<=d['u_parity']<=1e-5 and 0<=d['waveform_max_abs']<=2e-6
@@ -97,6 +129,17 @@ def main(name):
                 assert d['arms']==['A0_blind'] and (d['sources'],d['clips'])==(80,560)
                 assert d['manifest']==load(Path('artifacts/v36/val/blind_dataset_receipt.json'))['manifest_sha256']
                 assert d['protocol']==sha(R/'protocol_envA0.json')
+            if core=='long':
+                protocol=load(R/'protocol_long.json')
+                assert d['candidate']==load(R/'candidate.json') and d['build']['candidate']==sha(R/'candidate.json')
+                assert d['build']['pinned_inputs']['long_protocol']==sha(R/'protocol_long.json')
+                assert len(d['rows'])==10 and {r['id'] for r in d['rows']}==set(protocol['long_sha256'])
+                for row in d['rows']:
+                    assert row['u_chunks'] and all(0<=v<=1 for v in row['u_chunks'])
+                    assert row['rtf']>=row['v5_rtf']>0 and row['vram_bytes']>0
+                    for grid in ('4s','20s'):
+                        assert len({row[name+'_'+grid]['n'] for name in ('input','teacher','output')})==1
+                        assert row['output_'+grid]['n']>0
             if core=='teacher':
                 verify_teacher(d,R/'external',Path('artifacts/v36/parity/result.json'),Path('scripts/v37/teacher.py'),
                                Path('scripts/v36/inference.py'))
@@ -106,6 +149,13 @@ def main(name):
                 assert [x['id'] for x in d['diagnostics']]==[row['sample_id'] for row in expected]
                 assert d['candidate']==load(R/'candidate.json')
                 assert d['build']['protocol']==sha(R/'confirm_protocol.json')
+                assert d['build']['candidate']==sha(R/'candidate.json')
+                if core in ('c5','medley'):
+                    assert set(d['systems'])=={'input','A0','base_ctf','candidate'}
+                    assert (d['sources'],d['clips'])==((50,50) if core=='c5' else (2,16))
+                    if core=='c5':
+                        for row in d['diagnostics']:
+                            assert all(0<=row[k]<=1 for k in ('u_eff_mean','phasor_below_02','gate_zero','gate_one'))
             if core=='independent':assert d['cohort']=='independent' and (d['sources'],d['clips'])==(60,420)
             if core=='risk':assert d.get('clips',2940)==2940
             dest=R/('c3e' if core=='risk' else core)/p.name

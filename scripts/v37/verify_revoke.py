@@ -1,11 +1,21 @@
-"""Verify only the temporary SC203 crop readers' loss of dataset access."""
+"""Verify only the temporary SC203 private readers' loss of dataset access."""
 from .remote import check,OWNER,FOLD_READERS,PRIMARY,authenticate,ROOT,CACHE,now
-import json
-def main():
+import json,sys
+def main(scope="crop"):
     check()
-    assert OWNER in FOLD_READERS and (CACHE/f'revoked-{OWNER}.json').is_file()
+    assert OWNER in FOLD_READERS
     api=authenticate(OWNER)
-    ref=PRIMARY+'/sc203-v5-c3-clean-5s'
+    if scope=='crop':
+        ref=PRIMARY+'/sc203-v5-c3-clean-5s'
+        suffix=OWNER
+    elif scope=='val560':
+        from .pool_contract import CODEC_READER,READER,DATASET
+        assert OWNER in (READER,CODEC_READER)
+        ref,suffix=DATASET,'val560-'+OWNER
+    else:
+        raise ValueError('Unknown grant')
+    proof=json.loads((CACHE/f'revoked-{suffix}.json').read_bytes())
+    assert proof['owner']+'/'+proof['dataset']==ref and proof['action']=='revoke'
     try:
         info=api.dataset_list_files(ref,page_size=1)
     except Exception as e:
@@ -16,4 +26,4 @@ def main():
         print('REVOKED, read denied',OWNER,status)
         return
     raise RuntimeError('Read still possible, recheck privacy and role')
-if __name__=='__main__':main()
+if __name__=='__main__':main(*sys.argv[1:])

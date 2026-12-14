@@ -1,0 +1,23 @@
+{
+  "scope": "Synthetic fixtures only. No real cohort, label, checkpoint or score.",
+  "tests": [
+    "restore_420_base_ctf",
+    "restore_420_candidate",
+    "reject_independent_560",
+    "reject_blind_420",
+    "reject_m1_420",
+    "model_record_retained",
+    "four_columns_joined",
+    "absent_guard_ineligible",
+    "paired_reduction_on_synthetic_sources"
+  ],
+  "sha256": {
+    "independent.py": "9351aa4d47e0010a57a4f552e31cd8ade06090594415d9d6ad0093ab28cb2193",
+    "confirm.py": "ed9c3d9f55787940e4069c2f27a08521550dc96af056c6ffbba8f61cb3e68bbf",
+    "transfer.py": "24e75aeddd518ab90922e0e068a6f3217f7001a7ef65c3d90c3149a2a220265f",
+    "worker.py": "87675b0d13cda64893c032e56ae499a524f414c145da95a844eb37f2e6350f03",
+    "summary.py": "cff846320512ffa06ecee6222d0781d6d60f731c52b9d45b238ce58bbc9e3fcd",
+    "paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+    "confirmqa.py": "60a6914e153127be5611b4255205d229215117f9cb314780a0ffd55ce54f9bc6"
+  }
+}

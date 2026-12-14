@@ -10,12 +10,18 @@ from .roster import registered, fingerprint, verify_teacher
 from scripts.extension.v5_c3_jobs import MODELS
 
 def pin(path):return hashlib.sha256(path.read_bytes()).hexdigest()
-def main(stage,version):
+def main(stage,version,phase=None):
     check()
     assert stage in ('independent','c5','medley','teacher','long')
     slug='sc203-v37-'+stage+'-r'+version
-    if stage=='independent' and any((CACHE/'receipts').glob('sc203-v37-independent-*')):
-        raise RuntimeError('one-shot confirmation already attempted')
+    if stage=='independent':
+        from .confirm_contract import check_stage,run_name
+        assert version=='1'
+        phase=phase or 'render'
+        slug=run_name(phase)
+        check_stage(R,CACHE,phase,slug)
+    else:
+        assert phase is None
     files=['scripts/v36/inference.py','scripts/v36/dev_infer.py','scripts/v37/'+('teacher' if stage=='teacher' else 'long' if stage=='long' else 'confirm')+'.py']
     kernels=[];datasets=[]
     extras={}
@@ -36,6 +42,16 @@ def main(stage,version):
                        Path('scripts/v37/teacher.py'),Path('scripts/v36/inference.py'))
         pins.update(teacher=pin(receipt),maestro=pin(R/'external/maestro_manifest.json'))
         kernels+=['sc203-v37-degrade-r2','sc203-v37-teacher-r1']
+    if stage=='independent':
+        from .confirm_contract import RESULTS,run_name
+        files+=['scripts/v37/independent.py','scripts/v37/transfer.py']
+        if phase!='render':
+            kernels+=[run_name('render')]
+            pins['render']=pin(R/'independent'/RESULTS[0])
+            pins['cpu_versions']=json.loads((R/'export0/receipt.json').read_bytes())['versions']
+        if phase=='reduce':
+            kernels+=[run_name(f'column{i}') for i in range(4)]
+            pins['scores']=[pin(R/'independent'/f) for f in RESULTS[1:5]]
     if stage=='medley':
         kernels+=['sc203-v36-medley-stage-r1','sc203-v36-medley-cpu-s0-r1','sc203-v36-medley-cpu-s1-r1']
         files+=['artifacts/v36/medley/'+s+'.json' for s in ('sample_manifest','infer_s0','infer_s1')]
@@ -46,14 +62,21 @@ def main(stage,version):
     files+=['scripts/extension/'+s+'.py' for s in ('v5_c3_jobs','v5_b6_jobs','v5_c3_validation','v5_c3_release','a1_followup_score',
             'v4_rescore_dev','v4_rescore_perceptual','v4_clap','v4_runtime','eval_dev','v5_c3c_probe','v5_c3c_harm')]
     files+=['scripts/v37/'+s+'.py' for s in ('summary','paired','worker','export')]
-    if stage=='long':files.append('scripts/v37/confirm.py')
+    if stage=='long':
+        files.append('scripts/v37/confirm.py')
+        extras['protocol_long.json']=(R/'protocol_long.json').read_bytes()
+        pins['long_protocol']=pin(R/'protocol_long.json')
     extras.update(stats())
     extras['candidate.json']=(R/'candidate.json').read_bytes()
     extras['A1.json']=(R/'protocol_A1.json').read_bytes()
     extras['env.json']=(R/'protocol_envA0.json').read_bytes()
     required=next(s for s in template('sc203-v5-c3d-r04-controls-1-v2').splitlines() if s.startswith('REQUIRED='))
     extras['wheels.json']=json.dumps(ast.literal_eval(required.split('=',1)[1])).encode()
-    extras['build.json']=json.dumps(dict(base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),stage=stage,pinned_inputs=pins,
+    extras['build.json']=json.dumps(dict(base=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),stage=stage,phase=phase,pinned_inputs=pins,
         files={k:pin(Path(k)) for k in files},protocol=pin(R/'confirm_protocol.json'),candidate=pin(R/'candidate.json'))).encode()
-    pack(slug,'scripts.v37.'+('long' if stage=='long' else 'confirm'),files,extras,kernels,datasets,gpu=True,internet=stage=='long',args=[stage])
-if __name__=='__main__':main(sys.argv[1],sys.argv[2])
+    if stage=='independent':
+        if phase!='render':
+            assert json.loads(extras['build.json'])['files']==json.loads((R/'independent'/RESULTS[0]).read_bytes())['build']['files']
+        return pack(slug,'scripts.v37.independent',files,extras,kernels,datasets,gpu=phase=='render',args=[phase])
+    return pack(slug,'scripts.v37.'+('long' if stage=='long' else 'confirm'),files,extras,kernels,datasets,gpu=True,internet=stage=='long',args=[stage])
+if __name__=='__main__':main(*sys.argv[1:])

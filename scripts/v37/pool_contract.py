@@ -1,0 +1,73 @@
+"""An explicit lease allowlist. The extra account can read only the scoped Val replica."""
+from pathlib import Path
+import hashlib
+import json
+
+READER='hoangan269'
+CODEC_READER='doanemily'
+CODEC_ONLY='sc203-v37-codec0-r3'
+DATASET='maitvng/sc203-v37-val560-r1'
+ASSETS='aajayagh/sc203-frozen-assets-20261104'
+PREFLIGHT='sc203-v37-pool-mount0-r1'
+MIX='sc203-v37-mix0-r3'
+ORACLE='sc203-v37-oracle0-r2'
+CODEC='sc203-v37-codec0-r2'
+SCORES=[f'sc203-v37-arm-score{i}-r2' for i in range(4)]
+JOBS={PREFLIGHT,MIX,ORACLE,CODEC,*SCORES}
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def mounts(slug):
+    if slug==CODEC_ONLY:
+        return dict(kernel_sources=[],dataset_sources=[DATASET,ASSETS],enable_gpu=True,enable_internet=True)
+    if slug not in JOBS:
+        raise ValueError('Unregistered Val pool job')
+    data=[DATASET]+([ASSETS] if slug==CODEC else [])
+    kernels=[] if slug==PREFLIGHT else [READER+'/'+PREFLIGHT]
+    if slug in SCORES:
+        kernels.append(READER+'/'+MIX)
+    return dict(kernel_sources=kernels,dataset_sources=data,enable_gpu=slug in (MIX,ORACLE,CODEC),
+                enable_internet=slug in (PREFLIGHT,CODEC))
+
+
+def validate_package(slug,meta,owner):
+    if owner!=(CODEC_READER if slug==CODEC_ONLY else READER) or meta['id']!=owner+'/'+slug:
+        raise ValueError('Unexpected Val pool owner')
+    for name,v in mounts(slug).items():
+        if meta[name]!=v:
+            raise ValueError('Unexpected Val pool setting '+name)
+    if not meta['is_private'] or any(meta.get(k) for k in ('enable_tpu','competition_sources','model_sources')):
+        raise ValueError('Unexpected Val pool resources')
+
+
+def check_assignment(slug,meta,owner,cache):
+    validate_package(slug,meta,owner)
+    marker=json.loads((cache/('grant-val560-'+owner+'.json')).read_bytes())
+    assert marker['action']=='grant' and marker['phase']=='verified' and marker['role']=='READER'
+    assert marker['reader']==owner and marker['owner']+'/'+marker['dataset']==DATASET
+    root=Path('artifacts/10_extension/v5/post_c3b/r05')
+    lock=json.loads((root/('codec_pool_package.json' if slug==CODEC_ONLY else 'val_pool_packages.json')).read_bytes())
+    folder=cache/'packages'/slug
+    assert lock['jobs'][slug]['sha256']==digest(folder/'kernel.py')
+    assert lock['jobs'][slug]['metadata_sha256']==digest(folder/'kernel-metadata.json')
+    if slug not in (PREFLIGHT,CODEC_ONLY):
+        rec=json.loads((root/'pool-mount0/pool_ready.json').read_bytes())
+        assert rec['pool']['manifest_sha256']==lock['manifest_sha256']
+    if slug in SCORES:
+        assert (root/'mix0/m1_manifest.json').is_file()
+
+
+def prevent_duplicate(slug,cache):
+    name=slug.rsplit('-r',1)[0]
+    if name not in {s.rsplit('-r',1)[0] for s in JOBS}:
+        return
+    for rec in (cache/'receipts').glob(name+'-r*'):
+        data=json.loads(rec.read_bytes())
+        owner=data['ref'].split('/')[0]
+        inv=cache/('inventory.json' if owner=='maitvng' else 'inventory-'+owner+'.json')
+        status=json.loads(inv.read_bytes()).get(data['ref'],[None,'UNKNOWN'])[1]
+        if status not in ('ERROR','CANCELLED','CANCELED','CANCEL_ACKNOWLEDGED'):
+            raise RuntimeError('Existing assignment for '+name+' on '+owner)

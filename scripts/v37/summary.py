@@ -118,7 +118,11 @@ def main(stage):
     elif stage==1:
         for folder,arms in [('panel2',['k05','k1']),('panel3',['M2'])]:
             vals.update(panel(single(folder+'/receipt.json').parent,ids,arms))
-        mix_receipts=[single(f'mixscore{i}/receipt.json') for i in range(4)]
+        if Path('m1_return.json').is_file():
+            from .score_mount import restore
+            mix_receipts=restore(single('m1_score_files.json'),read(Path('m1_return.json')),TMP/'score-return')
+        else:
+            mix_receipts=[single(f'mixscore{i}/receipt.json') for i in range(4)]
         mix_meta=[read(p) for p in mix_receipts]
         assert len({d['manifest'] for d in mix_meta})==1
         assert all(d['protocol']==sha(Path('env.json')) and d['a1']==sha(Path('A1.json')) for d in mix_meta)

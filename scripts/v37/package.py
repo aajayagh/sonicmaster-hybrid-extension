@@ -31,7 +31,7 @@ runpy.run_module({entry!r},run_name='__main__')
     dest.mkdir(parents=True,exist_ok=True)
     meta=dict(id=OWNER+'/'+slug,title=slug,code_file='kernel.py',language='python',kernel_type='script',
               is_private=True,enable_gpu=gpu,enable_tpu=False,enable_internet=internet,
-              dataset_sources=[n if n=='aajayagh/sc203-frozen-assets-20261104' else OWNER+'/'+n for n in datasets],kernel_sources=[OWNER+'/'+n for n in kernels],competition_sources=[])
+              dataset_sources=[n if n in ('aajayagh/sc203-frozen-assets-20261104','maitvng/sc203-v37-val560-r1') else OWNER+'/'+n for n in datasets],kernel_sources=[OWNER+'/'+n for n in kernels],competition_sources=[])
     for k,v in [('kernel.py',code),('kernel-metadata.json',json.dumps(meta,indent=2))]:
         p=dest/k
         if p.exists() and p.read_text()!=v:raise FileExistsError('New version required')

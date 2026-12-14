@@ -3,39 +3,98 @@
 <title>SC203 · Phiếu nghe</title>
 <style>
 body{max-width:50rem;margin:2rem auto;padding:0 1rem;background:#fafaf8;color:#172532;font:17px/1.5 system-ui}h1{font-size:1.55rem}section{display:grid;grid-template-columns:2rem minmax(14rem,1fr) 6rem 6rem;gap:.5rem;align-items:center;padding:.7rem 0;border-top:1px solid #d1dadd}audio{width:100%}button,select,textarea{font:inherit;padding:.5rem;border:1px solid #7991a0;border-radius:.35rem}button{background:#125a65;color:white;cursor:pointer}button:disabled{background:#697781;cursor:auto}textarea{width:96%;margin:.6rem auto}footer{display:flex;gap:.5rem;flex-wrap:wrap}small{color:#485865}@media(max-width:620px){section{grid-template-columns:2rem 1fr 1fr}audio{grid-column:span 2}select:first-of-type{grid-column:2}}
+audio{min-width:0}section details{grid-column:2/-1;font-size:.9rem}
+details label{display:grid;grid-template-columns:8rem 1fr;align-items:center;margin:.4rem 0}
+input{min-width:0;padding:.4rem;border:1px solid #7991a0;border-radius:.35rem;font:inherit}
+summary{cursor:pointer;color:#125a65}#status{font-size:.9rem}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e68527}
 </style>
 <h1 id="head">Phiếu nghe SC203</h1>
 <p>Nghe bản tham chiếu R rồi so sánh các bản A–E. Giữ nguyên âm lượng trong một câu. Thang điểm từ 1 (rất kém) đến 7 (rất tốt).</p>
 <p><strong>Chất lượng</strong> xét độ sạch, tự nhiên, tiếng nền và méo. <strong>Độ sát R</strong> xét màu âm, không gian stereo và nhạc tính.</p>
-<main id="panel"></main><label for="notes">Ghi chú nếu có về âm cao, méo, nền và chỗ chuyển đoạn</label>
-<textarea id="notes" rows="2"></textarea><footer><button id="prev">Câu trước</button><button id="next">Câu sau</button><button id="save">Xuất phiếu</button></footer>
-<p><small>Phiếu được lưu trên thiết bị khi bạn chọn Xuất phiếu. Trang này không gửi dữ liệu đi.</small></p>
+<main id="panel"></main><label for="notes">Ghi chú chung cho câu này (không ghi tên hoặc thông tin cá nhân)</label>
+<textarea id="notes" rows="2"></textarea><footer><button id="prev">Câu trước</button><button id="next">Câu sau</button><button id="save">Xuất phiếu CSV</button><button id="backup">Lưu bản JSON</button></footer>
+<p id="status" role="status"></p>
+<p><small>Trang chỉ hoạt động cục bộ. Bạn có thể để trống mục chưa nghe. Xuất phiếu trước khi đóng trang, nhất là khi dùng cửa sổ riêng tư.</small></p>
 <script>
-const cards=__CARDS__, answers={}, panel=document.querySelector('#panel'), notes=document.querySelector('#notes');
+const cards=__CARDS__, code=__LISTENER__;
+const panel=document.querySelector('#panel'), notes=document.querySelector('#notes');
+const labels='ABCDE', key='sc203.'+code+'.'+cards[0], answers={};
+const fields=[['treble','Âm cao'],['distortion','Méo tiếng'],['noise','Tiếng nền'],['transitions','Chuyển đoạn']];
 let i=0;
+try {
+ const last=JSON.parse(localStorage.getItem(key));
+ if(last && last.cards.join('|')===cards.join('|')) {
+  Object.assign(answers,last.answers);
+  if(Number.isInteger(last.index) && last.index>=0 && last.index<cards.length)i=last.index;
+ }
+} catch {}
+function snapshot(){return JSON.stringify({listener_code:code,cards,answers,index:i},null,2)}
+function update(){
+ const count=cards.filter(id=>[...labels].every(l=>answers[id]?.[l+'_quality']&&answers[id]?.[l+'_fidelity'])).length;
+ let message='Đã chấm đủ hai mục cho '+count+' / '+cards.length+' câu.';
+ try{localStorage.setItem(key,snapshot()); message+=' Đã lưu tạm trên thiết bị.'}
+ catch{message+=' Trình duyệt không lưu tạm được. Hãy xuất phiếu trước khi đóng.'}
+ document.querySelector('#status').textContent=message;
+}
 function show(){
+ for(const player of panel.querySelectorAll('audio'))player.pause();
  panel.replaceChildren();
  const id=cards[i], a=answers[id]??={};
  document.querySelector('#head').textContent='SC203 · Câu '+(i+1)+' / '+cards.length;
- notes.value=a.notes||''; notes.oninput=()=>a.notes=notes.value;
- for(const label of 'RABCDE'){
+ notes.value=a.notes||''; notes.oninput=()=>{a.notes=notes.value;update()};
+ for(const label of 'R'+labels){
   const row=document.createElement('section'), audio=document.createElement('audio');
   row.append(label);audio.controls=true;audio.preload='none';audio.src=id+'-'+label+'.wav';
-  audio.onplay=()=>document.querySelectorAll('audio').forEach(other=>{if(other!==audio)other.pause()});
+  audio.setAttribute('aria-label',label==='R'?'Bản tham chiếu':'Bản '+label);
+  audio.onplay=()=>panel.querySelectorAll('audio').forEach(other=>{if(other!==audio)other.pause()});
   row.append(audio);
-  if(label!=='R')for(const [key,name] of [['quality','Chất lượng'],['fidelity','Độ sát R']]){
-   const s=document.createElement('select'), field=label+'_'+key;
-   s.setAttribute('aria-label',label+' '+name);s.add(new Option(name,''));
-   for(let v=1;v<=7;v++)s.add(new Option(v,v));
-   s.value=a[field]||'';s.onchange=()=>a[field]=s.value?Number(s.value):null;row.append(s)
+  if(label!=='R'){
+   for(const [k,name] of [['quality','Chất lượng'],['fidelity','Độ sát R']]){
+    const s=document.createElement('select'), field=label+'_'+k;
+    s.setAttribute('aria-label',label+' '+name);s.add(new Option(name,''));
+    for(let v=1;v<=7;v++)s.add(new Option(v,v));
+    s.value=a[field]||'';s.onchange=()=>{a[field]=s.value?Number(s.value):null;update()};row.append(s);
+   }
+   const details=document.createElement('details'), summary=document.createElement('summary');
+   summary.textContent='Nhận xét riêng cho '+label+' (nếu có)';details.append(summary);
+   for(const [k,name] of fields){
+    const item=document.createElement('label'), t=document.createElement('input'), field=label+'_'+k;
+    t.value=a[field]||'';t.oninput=()=>{a[field]=t.value;update()};
+    item.append(name,t);details.append(item);
+   }
+   row.append(details);
   }
-  panel.append(row)
+  panel.append(row);
  }
- document.querySelector('#prev').disabled=!i;document.querySelector('#next').disabled=i===cards.length-1
+ document.querySelector('#prev').disabled=!i;
+ document.querySelector('#next').disabled=i===cards.length-1;
+ update();
 }
-document.querySelector('#prev').onclick=()=>{i--;show()};
-document.querySelector('#next').onclick=()=>{i++;show()};
-document.querySelector('#save').onclick=()=>{
- let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cards,answers},null,2)],{type:'application/json'}));a.download='sc203-phieu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
-};show()
+function quote(value){
+ const text=String(value??'');
+ const safe=/^\s*[=+@-]/.test(text)?"'"+text:text;
+ return '"'+safe.replaceAll('"','""')+'"';
+}
+function ballot(){
+ const header='listener_code,card_id,variant,quality_1_7,fidelity_1_7,treble,distortion,noise,transitions,notes';
+ const lines=[header];
+ for(const id of cards){
+  const item=answers[id]||{};
+  for(const label of labels){
+   const values=['quality','fidelity',...fields.map(x=>x[0])].map(k=>item[label+'_'+k]);
+   lines.push([code,id,label,...values,item.notes].map(quote).join(','));
+  }
+ }
+ return '\ufeff'+lines.join('\r\n')+'\r\n';
+}
+function download(data,type,suffix){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type}));a.download='sc203-'+code+'.'+suffix;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+document.querySelector('#prev').onclick=()=>{if(i>0){i--;show()}};
+document.querySelector('#next').onclick=()=>{if(i+1<cards.length){i++;show()}};
+document.querySelector('#save').onclick=()=>download(ballot(),'text/csv;charset=utf-8','csv');
+document.querySelector('#backup').onclick=()=>download(snapshot(),'application/json','json');
+show();
 </script></html>

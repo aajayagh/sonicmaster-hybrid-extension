@@ -37,42 +37,90 @@ def teacher_long(teacher,x):
     assert np.all(h>0)
     return (a/h).clip(-1,1)
 def boundary(w,period):
+    width=1024
+    offset=44100//4
     delta=np.max(np.abs(np.diff(w,axis=0)),axis=1)
-    joins=np.arange(period*44100,len(w)-1024,period*44100)
-    return dict(n=len(joins),max_center=float(delta[joins-1].max()),typical_p99=float(np.quantile(delta,.99)),
-        peak_10ms=float(max(delta[i-441:i+441].max() for i in joins)))
+    joins=list(range(period*44100,len(w)-width+1,period*44100))
+    if period==4 and len(w)%(period*44100):
+        joins=sorted(set(joins+[len(w)-period*44100]))
+    win=np.hanning(width)[:,None]
+    def measures(j):
+        left,right=w[j-width:j],w[j:j+width]
+        energy=abs(10*np.log10((np.mean(left**2)+1e-12)/(np.mean(right**2)+1e-12)))
+        a,b=(np.fft.rfft(v*win,axis=0) for v in (left,right))
+        cross=a*b.conj()
+        norm=abs(cross).sum()
+        return float(energy),float(1-cross.real.sum()/norm) if norm>0 else None
+    center=[measures(j) for j in joins]
+    nearby=[measures(j+t) for j in joins for t in (-offset,offset) if width<=j+t<=len(w)-width]
+    def describe(rows):
+        out={}
+        for idx,key in enumerate(('abs_energy_db','phase_distance')):
+            values=[r[idx] for r in rows if r[idx] is not None]
+            out[key]=dict(n=len(values),undefined=len(rows)-len(values),
+                          median=float(np.median(values)) if values else None,
+                          p95=float(np.quantile(values,.95)) if values else None)
+        return out
+    return dict(n=len(joins),max_center=float(delta[np.asarray(joins)-1].max()),typical_p99=float(np.quantile(delta,.99)),
+        peak_10ms=float(max(delta[i-441:i+441].max() for i in joins)),at_join=describe(center),nearby=describe(nearby))
+
+
+def with_gate_trace(net,xt,st):
+    forward=net.forward_normalized
+    chunks=[]
+    def record(*args,**kwargs):
+        y,d=forward(*args,**kwargs)
+        chunks.append(d['u_eff_mean'].detach())
+        return y,d
+    net.forward_normalized=record
+    try:
+        z,diag=net.forward_track(xt,st)
+    finally:
+        net.forward_normalized=forward
+    values=torch.stack(chunks).cpu().tolist()
+    assert values and all(0<=v<=1 for v in values)
+    return z,diag,values
+
 def main():
     dev_infer.setup()
     lock=candidate()
     model,base,assets=models(lock)
     teacher=inference.load_teacher()
     source=single('maestro/manifest.json')
+    protocol=read(Path('protocol_long.json'))
+    build=read(Path('build.json'))
+    assert build['pinned_inputs']['long_protocol']==sha(Path('protocol_long.json'))
+    assert sha(source)==protocol['manifest_sha256'] and build['candidate']==sha(Path('candidate.json'))
     records=[]
     for row in read(source)['rows']:
         if 'long_sha256' not in row:continue
         f=source.parent/(row['source_id']+'_full.flac')
-        assert sha(f)==row['long_sha256']
+        assert sha(f)==row['long_sha256']==protocol['long_sha256'][row['source_id']]
         audio=array(f)
         x=sosfilt(butter(3,4000,fs=44100,output='sos'),audio,axis=0).astype('float32')
         torch.cuda.reset_peak_memory_stats()
         start=stamp()
         s=teacher_long(teacher,x)
         lap=stamp()
-        tmp=OUT/(row['source_id']+'_A0.flac')
+        tmp=TMP/(row['source_id']+'_A0.flac')
         write_audio(tmp,s)
         s=array(tmp)
         aligned=align_teacher_to_input(x.T.copy(),s.T.copy(),max_lag=512).copy()
         xt,st=(torch.from_numpy(v)[None].cuda() for v in [x.T.copy(),aligned])
         with torch.inference_mode():
-            z,diag=model.forward_track(xt,st)
+            z,diag,chunks=with_gate_trace(model,xt,st)
             y=envelope(z[0].T.cpu().numpy(),aligned.T,lock['kappa'])
+        output=TMP/(row['source_id']+'_candidate.flac')
+        sf.write(output,np.clip(y,-1,1),44100,format='FLAC',subtype='PCM_24')
+        y=array(output)
         stop=stamp()
         assert y.shape==x.shape and np.isfinite(y).all()
         n=len(x)/44100
         records.append(dict(id=row['source_id'],duration=n,seconds=stop-start,a0_seconds=lap-start,v5_including_io=stop-lap,
-            rtf=(stop-start)/n,v5_rtf=(stop-lap)/n,vram_bytes=torch.cuda.max_memory_allocated(),u_eff=diag['u_eff_mean'],
-            input_4s=boundary(x,4),output_4s=boundary(y,4),teacher_20s=boundary(s,20),output_20s=boundary(y,20)))
+            rtf=(stop-start)/n,v5_rtf=(stop-lap)/n,vram_bytes=torch.cuda.max_memory_allocated(),u_eff=diag['u_eff_mean'],u_chunks=chunks,sha256=sha(output),
+            input_4s=boundary(x,4),teacher_4s=boundary(s,4),input_20s=boundary(x,20),output_4s=boundary(y,4),teacher_20s=boundary(s,20),output_20s=boundary(y,20)))
+        del z,xt,st
         print('Full songs',len(records),flush=True)
-    assert len(records)==10
+    assert len(records)==10 and {r['id'] for r in records}==set(protocol['long_sha256'])
     save(OUT/'result.json',dict(rows=records,candidate=lock,build=read(Path('build.json'))))
 if __name__=='__main__':main()

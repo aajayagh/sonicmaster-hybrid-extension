@@ -22,6 +22,13 @@ def save(p,d):
     tmp.write_text(json.dumps(d,indent=2,allow_nan=False)+'\n')
     tmp.replace(p)
 def single(pattern,slug=None):
+    if Path('pool.json').is_file():
+        from .pool_mount import mount
+        _,support=mount()
+        scoped=[p for p in support.rglob(pattern) if not slug or slug in p.parts]
+        if scoped:
+            hit,=scoped
+            return hit
     hits=[p for p in IN.rglob(pattern) if not slug or slug in p.parts]
     if len(hits)!=1:raise ValueError((pattern,slug,len(hits)))
     return hits[0]
@@ -34,9 +41,11 @@ def install():
     torch.set_num_threads(3)
     return {k:meta.version(k) for k in ['torch','numpy','audiobox-aesthetics','laion-clap','librosa','soundfile','scikit-image']}
 def verify():
-    receipt=single('c3b_references.json')
-    assert read(receipt)==read(Path('original_refs.json'))
-    ref=receipt.parent
+    pooled=Path('pool.json').is_file()
+    if not pooled:
+        receipt=single('c3b_references.json')
+        assert read(receipt)==read(Path('original_refs.json'))
+        ref=receipt.parent
     ck=single('verified.json')
     assert read(ck)==P['release']
     checks={}
@@ -48,12 +57,20 @@ def verify():
     for name,digest in P['scorers'].items():
         if sha(assets/name)!=digest:raise ValueError('scorer '+name)
     assert sha(Path('SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py'))==P['evaluator']
-    a0,=[p for p in IN.rglob('a0_manifest.csv') if sha(p)==P['a0_manifest']]
+    if not pooled:
+        a0,=[p for p in IN.rglob('a0_manifest.csv') if sha(p)==P['a0_manifest']]
     assert sha(Path(c3.VAL)/'c3b_registered.json')==read(Path('build.json'))['registry']
     # Rebuild rows in C3b order; the labels stay in the scorer.
     rows=c3.validation_rows()
     assert len(rows)==len(set(r['sample_id'] for r in rows))==560
     assert len(set(r['source_id'] for r in rows))==80
+    if pooled:
+        from .pool_mount import validate_rows
+        verified=read(single('pool_ready.json'))
+        assert verified['pool']==read(Path('pool.json')) and verified['protocol']==sha(Path('A1.json'))
+        assert verified['clips']==560 and verified['sources']==80
+        ref,teacher=validate_rows(rows,read(Path('original_refs.json'))['files'])
+        return rows,ref,teacher,assets,checks
     files=read(receipt)['files']
     for name,digest in files.items():
         if sha(ref/name)!=digest:raise ValueError('reference '+name)
