@@ -84,6 +84,29 @@ def extract(data, study, proof):
     return scores, effects, guards
 
 
+def stability(data, proof):
+    """Copy the three matched runs and Kaggle's sample SD. CI by source stays in contrasts."""
+    seeds = data['systems']
+    require(seeds == ['20261201', '20261202', '20261203'] and data['deployment_seed'] == 20261201,
+            'Changed seed order or original run')
+    rows = []
+    for name, group in data['groups'].items():
+        fields = [*METRICS, 'reverb_msd'] if name == 'reverb' else list(METRICS)
+        stats = data['by_group'][name]
+        require(set(stats) == set(fields), 'Incomplete seed summary')
+        for metric in fields:
+            samples = {f'seed_{s}': group['systems'][s][metric] for s in seeds}
+            mean, sd = stats[metric]['mean'], stats[metric]['sd']
+            require(all(math.isfinite(v) for v in (*samples.values(), mean, sd)) and sd >= 0,
+                    'Invalid seed measurement')
+            require(min(samples.values()) - 1e-12 <= mean <= max(samples.values()) + 1e-12,
+                    'Mean outside the range of the three seeds')
+            rows.append({'group': name, 'sources': group['sources'], 'clips': group['clips'], 'metric': metric,
+                         'A0': group['systems']['A0'][metric], **samples, 'mean_three_seeds': mean,
+                         'sample_sd_three_seeds': sd, 'report_sha256': proof})
+    return rows
+
+
 def diagnostics(data, study, proof):
     """Long results use recordings as units. The C5 groups each have one clip per recording."""
     if study == 'c5':
@@ -145,7 +168,11 @@ def main(study):
         verify_blind(R, data)
     else:
         verify_replicas(R, data)
-    for suffix, rows in zip(('systems', 'contrasts', 'guards'), extract(data, study, sha(path)), strict=True):
+    proof = sha(path)
+    tables = dict(zip(('systems', 'contrasts', 'guards'), extract(data, study, proof), strict=True))
+    if study == 'seeds':
+        tables['stability'] = stability(data, proof)
+    for suffix, rows in tables.items():
         save_csv(study + '_' + suffix + '.csv', rows)
 
 

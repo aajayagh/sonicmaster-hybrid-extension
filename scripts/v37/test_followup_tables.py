@@ -3,7 +3,13 @@ import unittest
 from copy import deepcopy
 
 from .build_val import R
-from .followup_tables import ARM_NAMES, diagnostics, extract, independent_roster
+from .followup_tables import (
+    ARM_NAMES,
+    diagnostics,
+    extract,
+    independent_roster,
+    stability,
+)
 from .roster import registered
 from .verify_panel import OVERRIDE, load
 
@@ -56,6 +62,28 @@ class ReviewTables(unittest.TestCase):
         self.assertEqual(output['quantile'], 'p95')
         self.assertIsNone(difference['estimate'])
         self.assertIsNone(difference['valid_draws'])
+
+    def test_seed_stability_retains_original_order_and_reported_sd(self):
+        seeds = ['20261201', '20261202', '20261203']
+        data = {'deployment_seed': 20261201, 'systems': seeds, 'groups': {}, 'by_group': {}}
+        for label, n, m in [('all', 80, 560), ('reverb', 79, 214)]:
+            keys = ['pq', 'ssim', 'kl1000', 'fad_clap']
+            if label == 'reverb':
+                keys.append('reverb_msd')
+            arms = {arm: dict.fromkeys(keys, value)
+                    for arm, value in zip(['A0', *seeds], [.9, .4, .2, .3], strict=True)}
+            data['groups'][label] = {'sources': n, 'clips': m, 'systems': arms}
+            data['by_group'][label] = {k: {'mean': .3, 'sd': .1} for k in keys}
+        rows = stability(data, 'fixture')
+        self.assertEqual(len(rows), 9)
+        self.assertEqual([rows[0]['seed_' + s] for s in seeds], [.4, .2, .3])
+        self.assertEqual([rows[0][k] for k in ('A0', 'mean_three_seeds', 'sample_sd_three_seeds')], [.9, .3, .1])
+        self.assertEqual((rows[-1]['metric'], rows[-1]['sources'], rows[-1]['clips']), ('reverb_msd', 79, 214))
+        with self.assertRaisesRegex(ValueError, 'seed order'):
+            stability({**data, 'systems': seeds[::-1]}, 'fixture')
+        data['by_group']['all']['pq']['mean'] = .5
+        with self.assertRaisesRegex(ValueError, 'outside'):
+            stability(data, 'fixture')
 
     def test_roster_drift(self):
         rows = registered('independent', R/'external', None)

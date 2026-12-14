@@ -143,3 +143,5 @@
 - 05:55 VN. Rà lại [phân tách T10](RECONCILE.md) theo SHA và nhóm. Đã bổ sung bảng C3c.3, đóng góp Shapley C3d và bốn mức M1 vào hai bản sao. Giữ riêng X3 WAV của r04 và A1 FLAC của r05. Ghi rõ không thể nội suy tại hai mức PQ của EnvA0. Đã kiểm đường dẫn tới số liệu trong hai bản thảo.
 
 - 06:15 VN. Sau xác nhận COMPLETE của Kaggle, đã đối chiếu [lượt xuất 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) với bản kê 20261202, cùng thứ tự 560 ID và cùng phiên bản thư viện. Đã gửi seedeval2-r2 đúng một lần trên CPU tại hoangan269. Các tệp Python của hai gói chấm giống nhau. Chưa thu quyền repval khi lượt chấm còn cần dữ liệu.
+
+- 06:56 VN. Trong lúc chấm lượt lặp cuối, chuẩn bị bảng độ ổn định cho từng nhóm Val. Chép trung bình và độ lệch chuẩn mẫu do Kaggle tính ở by_group, đối chiếu thứ tự ba seed. Tách biến thiên giữa lần huấn luyện và CI95 của từng hiệu theo nguồn. Đây là thay đổi cách trình bày trước khi có kết quả, giữ nguyên tiêu chí, mẫu và mô hình.

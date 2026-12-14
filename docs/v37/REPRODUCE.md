@@ -119,6 +119,8 @@ Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian 
 
 [Tiện ích xuất bảng](../../scripts/v37/followup_tables.py) đọc trực tiếp JSON sau khi đã kiểm biên nhận. Các bảng `systems`, `contrasts` và `guards` mang tiền tố của từng nghiên cứu, kèm SHA của báo cáo gốc. Cột `jackknife_center` chỉ có giá trị khi khoảng FAD dùng tâm jackknife hiệu chỉnh. Cột `teacher` cho biết mốc dùng để tính từng guard, kể cả mốc A0 với prompt chung. Ô trống khi không có quan sát không mang nghĩa là đạt. Chẳng hạn, bộ piano độc lập không có clip mang nhãn vocal.
 
+Với T6.1, lệnh `python -m scripts.v37.followup_tables seeds` chỉ đọc kết quả đã gộp và kiểm chứng. Bảng `seeds_stability.csv` đặt A0, ba lượt V5, trung bình và độ lệch chuẩn mẫu trên cùng một hàng cho từng chỉ số và nhóm. Cột trung bình và độ lệch chuẩn chỉ dùng ba lượt V5, theo đúng thứ tự seed 20261201, 20261202, 20261203. Đơn vị ở đây là lần huấn luyện. Bảng `seeds_contrasts.csv` dùng đơn vị nguồn nhạc để báo CI95 của từng hiệu trên cùng các bản thu. Không dùng độ lệch chuẩn của ba lần chạy để suy ra khoảng tin cậy theo nguồn. Không cộng số clip qua các lần lặp.
+
 ## Kiểm tra bổ sung trên máy điều phối SC203
 
 Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Hai điều kiện đầu đã trượt và hai phép kiểm notebook chưa thực hiện. Không mở C4. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.
