@@ -18,12 +18,16 @@ REPS=['20261202','20261203']
 def render(lock,pins,rows,ref,a0,checks,versions):
     models={}
     history={}
+    bundle=single('replication_files.json')
+    assert sha(bundle)==pins['replication_manifest']
+    binding=read(bundle)
+    assert binding['candidate']==pins['candidate'] and set(binding['seeds'])==set(REPS)
     for seed in REPS:
-        tag='sc203-v37-seed'+seed+'-r1'
-        src=single('receipt.json',tag)
-        assert sha(src)==pins['trained'][seed]
+        src=bundle.parent/f'rep_{seed}.json'
+        assert sha(src)==pins['trained'][seed]==binding['seeds'][seed]['receipt']
         record=read(src)
-        f=single('best.pt',tag)
+        f=bundle.parent/f'rep_{seed}.bin'
+        assert binding['seeds'][seed]['checkpoint']==record['checkpoint_sha256']
         assert record['job']==int(seed) and sha(f)==record['checkpoint_sha256']
         assert record['split_sha256']==P['release']['split_sha256'] and 6<=record['epoch']<=20
         assert record['radar']['checkpoint_sha256']==sha(checks['standalone_u'])

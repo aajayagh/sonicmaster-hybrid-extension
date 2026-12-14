@@ -216,4 +216,22 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 
 Đối chứng M2 chuyển 156 trong 560 clip về A0 theo ngưỡng utility trung bình 0,5. Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json), M2 giữ 96,37% tổng lợi ích ở nhóm M0 thắng và loại 54,41% tổng thiệt hại ở nhóm M0 thua. MR-STFT trung bình vẫn tăng 0,00956 [0,00474, 0,01329] so M0. Cải thiện ở các ca xấu chưa đủ bù chi phí trên toàn tập. [Biên nhận từng quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json)
 
-[Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Chưa có điểm đầy đủ được xác minh cho các phép thử này.
+[Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Kết quả trên Val ở dưới. Chưa có kết quả blind ghép cặp, đa seed hoặc xác nhận độc lập.
+
+### Kết quả A1 và quyết định xác nhận
+
+**Giữ M0-PCM24 để xác nhận nghiên cứu. Chưa đủ điều kiện chạy C4.** Trên Val phát triển, cả ba cấu hình C3b đều trượt ít nhất một guard khi dùng PCM24. M0 có ΔPQ so A0 −0,04576 [−0,08143, −0,01634] và ΔSSIM +0,19097 [0,17747, 0,20438]. Mức giảm PQ trên riêng nhóm reverb là 0,11263 [0,07997, 0,15374]. [Bảng A1](../../../artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json) · [Hiệu ghép cặp](../../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv)
+
+| Hệ, 80 nguồn / 560 clip | PQ | SSIM | FAD | Clip | Bright |
+|---|---:|---:|---:|---:|---:|
+| A0 phát hành | 7,64685 | 0,59811 | 0,13276 | Mốc | Mốc |
+| M0 PCM16 | 7,60109 | 0,78908 | 0,07913 | +0,33071 | +0,06282 |
+| M0 PCM24 | 7,60109 | 0,78908 | 0,07887 | +0,08409 | +0,06282 |
+| EnvA0 κ=0,5 | 7,60080 | 0,79044 | 0,07808 | +0,08203 | +0,03450 |
+| EnvA0 κ=1 | 7,59701 | 0,79024 | 0,07837 | +0,07988 | +0,00684 |
+
+[Bảng điểm](../../../artifacts/10_extension/v5/post_c3b/r05/val_systems.csv) · [Guard và độ nhạy](../../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv). Cả hai mức EnvA0 dương đưa bright xuống dưới 0,05 nhưng clip vẫn vượt. Cả hai nằm ngoài khoảng PQ của M1, chỉ 3.755 và 151 trong 10.000 lượt có thể nội suy theo thứ tự κ tăng dần. Không kết luận EnvA0 tốt hơn M1 tại cùng PQ. [Kết quả EnvA0 và M1](../../../artifacts/10_extension/v5/post_c3b/r05/env_result.json)
+
+![Đường M1 và các điểm EnvA0](../../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png)
+
+Theo [quy tắc dự phòng](../CONFIG_CANDIDATE.md), dùng γ=1 ở suy luận, F111, κ=0 và seed 20261201. Phân tích bỏ từng nguồn chỉ đánh giá độ nhạy. [Báo cáo không mở C4](../NO_C4_REPORT.md) giữ đầy đủ mọi nguồn ở điểm chính.

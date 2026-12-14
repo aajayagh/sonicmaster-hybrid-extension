@@ -1,8 +1,8 @@
 {
   "run_id": "r05",
-  "stage": "IN_PROGRESS",
+  "stage": "RESEARCH_CANDIDATE_SELECTED_DIAGNOSTICS_ACTIVE",
   "deployment": null,
-  "C4": "CLOSED",
+  "C4": "CLOSED_VAL_FAILED",
   "source": "../r04/c3d/decision.json",
   "thresholds": {
     "min_relative_mrstft_improvement": 0.05,
@@ -365,8 +365,8 @@
     "next": "M3 full length check, below 5 percent promotion threshold"
   },
   "A1": {
-    "state": "REDUCING",
-    "measured": "PCM16 parity and four PCM24 arm score packets validated, awaiting paired reduction",
+    "state": "DONE",
+    "measured": "Full PCM16 and PCM24 panels, paired by 80 sources",
     "preflight": "selfcheck.json",
     "stage": "summary0-r1",
     "parity": [
@@ -381,19 +381,139 @@
     "receipts": {
       "export0/receipt.json": "cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa",
       "export1/receipt.json": "465eb99a4f638ea983ca80ec86fec366e754f1774bc28e191e143fe661ebf524"
-    }
+    },
+    "selection": {
+      "selected": null,
+      "gates": {
+        "c4_gamma1_fixed": {
+          "guards": false,
+          "kl": true,
+          "ssim": true
+        },
+        "c4_v3_learned": {
+          "guards": false,
+          "kl": true,
+          "ssim": true
+        },
+        "c4_v3_learned_gamma1": {
+          "guards": false,
+          "kl": true,
+          "ssim": true
+        }
+      },
+      "group_pq": {
+        "base_ctf": false,
+        "c4_gamma1_fixed": false,
+        "c4_v3_learned": false,
+        "c4_v3_learned_gamma1": true
+      }
+    },
+    "evidence": "c3b_A1_selection.json"
   },
   "EnvA0": {
-    "state": "REDUCING",
+    "state": "DONE",
     "job": "sc203-v37-export2-r1",
-    "gate": "24 smoke records with exact bypass identity, 1120 matched full-track records. No selected kappa yet.",
+    "gate": "Exact k=0 smoke. Neither other kappa passed the clip guard or had a valid observed matched-PQ point.",
     "receipt": "export2/receipt.json",
     "seconds": 5679.436510144,
-    "summary": "summary1-r3"
+    "summary": "summary1-r3",
+    "decision": {
+      "kappa": 0,
+      "arm": "c4_v3_learned_gamma1",
+      "passes": false,
+      "pq_margin_met": true,
+      "matched_better": false
+    },
+    "matched": {
+      "c4_v3_learned_gamma1": {
+        "delta_ssim": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "valid": 10000,
+        "undefined": 0,
+        "better": false
+      },
+      "k05": {
+        "delta_ssim": null,
+        "ci95": [
+          0.0012404605991493012,
+          0.005134274725936237
+        ],
+        "valid": 3755,
+        "undefined": 6245,
+        "better": false
+      },
+      "k1": {
+        "delta_ssim": null,
+        "ci95": [
+          0.0008476462164347109,
+          0.008077180583213328
+        ],
+        "valid": 151,
+        "undefined": 9849,
+        "better": false
+      }
+    },
+    "evidence": "env_result.json"
   },
-  "M0": "PCM16 baseline only. No selection from C3b.",
+  "M0": {
+    "state": "RESEARCH_FALLBACK_ONLY",
+    "scores": {
+      "pq": 7.601089114802225,
+      "ssim": 0.789078685199272,
+      "kl1000": 0.7547887422333588,
+      "fad_clap": 0.07886791194221936
+    },
+    "differences": {
+      "pq": {
+        "estimate": -0.04576333761215157,
+        "ci95": [
+          -0.08143381169698208,
+          -0.016340127042266065
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "ssim": {
+        "estimate": 0.19096543412333478,
+        "ci95": [
+          0.1774665998016479,
+          0.20437533641445427
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "kl1000": {
+        "estimate": -0.08889330630544079,
+        "ci95": [
+          -0.11585136006723747,
+          -0.06218361373654888
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "fad_clap": {
+        "estimate": -0.053889761785920184,
+        "ci95": [
+          -0.050681391521532046,
+          -0.028042530014344102
+        ],
+        "valid_draws": 10000,
+        "method": "paired delete-group jackknife t",
+        "jackknife_estimate": -0.039361960767938076,
+        "bca_ci95": [
+          -0.055303893474205834,
+          -0.04425140384087412
+        ],
+        "groups": 20
+      }
+    },
+    "gate": false
+  },
   "M1": {
-    "state": "REDUCING",
+    "state": "SCORED_TAIL_ACTIVE",
     "account": "hoangan269",
     "preflight": "pool-mount0/pool_ready.json",
     "gpu": "mix0-r3",
@@ -432,10 +552,12 @@
       4282.92164883
     ],
     "score_transfer_manifest": "17d4ffb1ac54c6bd457fa36e872495e6b539d91b7497a5a34f5447ca61db6afa",
-    "tail_job": "m1tail0-r1"
+    "tail_job": "m1tail0-r1",
+    "evidence": "env_result.json",
+    "matched_better": false
   },
   "M2": {
-    "state": "LOSS_DONE_PENDING_PAIRED_REPORT",
+    "state": "DONE",
     "job": "sc203-v37-export3-r1",
     "switched": 156,
     "receipt": "export3/receipt.json",
@@ -590,7 +712,48 @@
     "tail_seconds": 2041.463245359,
     "tail_result": "m2tail0/m2_tail.json",
     "passes_primary_threshold": false,
-    "reason": "MR-STFT increases despite reduced loss in the upper decile."
+    "reason": "MR-STFT increases despite reduced loss in the upper decile.",
+    "paired": {
+      "pq": {
+        "estimate": 0.013337020363126229,
+        "ci95": [
+          0.007890305436618276,
+          0.019902128259554824
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "ssim": {
+        "estimate": -0.007007660713817643,
+        "ci95": [
+          -0.009257419682030324,
+          -0.005322499625325429
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "kl1000": {
+        "estimate": 0.006666637610968418,
+        "ci95": [
+          -0.0006782976065536917,
+          0.01349878563516816
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "fad_clap": {
+        "estimate": -0.0024661489961024102,
+        "ci95": [
+          -0.0039993853939553,
+          -0.0009050295068133127
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "failed_guards": [
+      "bright"
+    ]
   },
   "M3": {
     "state": "GPU_POLICY_QUEUED",
@@ -660,13 +823,30 @@
     "additional_training": 0
   },
   "blind": {
-    "state": "REFERENCE_VERIFIED",
+    "state": "RENDER_SUBMITTED",
     "baseline": "blindref0-r1",
     "gpu": "blind0-r3",
     "cpu": "arm-score4-r3",
     "reduction": "summary2-r3",
     "use_for_selection": false,
     "receipt": "blindref0/receipt.json",
-    "seconds_reference": 3702.358490691
+    "seconds_reference": 3702.358490691,
+    "kappa": 0
+  },
+  "candidate": {
+    "scope": "one fixed research candidate for T6 only",
+    "sha256": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+    "arm": "c4_v3_learned_gamma1",
+    "kappa": 0,
+    "gamma_override": 1,
+    "seed": 20261201,
+    "export": "PCM_24",
+    "gate": false,
+    "violations": [
+      "bright",
+      "clip"
+    ],
+    "evidence": "candidate.json",
+    "reason": "A1 returned null and no kappa was eligible. Use the registered M0 fallback without claiming improvement."
   }
 }

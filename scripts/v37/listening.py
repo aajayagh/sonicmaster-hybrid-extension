@@ -79,7 +79,15 @@ def build(path,tag):
     (root/'index.html').write_text(Path('listener.html').read_text().replace('__CARDS__',json.dumps(cards)).replace('__LISTENER__',json.dumps(tag)))
     private=root.parent/(tag+'-key.json')
     private.write_text(json.dumps(key,indent=2))
+    assert len(key)==6*len(cards) and len(set(cards))==len(cards)
+    assert len(list(root.glob('*.wav')))==len(key)
+    assert len({r['source'] for r in key})==len(cards)
+    assert private.parent!=root
     print('Pack',len(cards),'items, separate key',flush=True)
+    return dict(cards=len(cards),files=len(key),unique_sources=len(cards),key_separate=True,
+        max_abs_loudness_gap=float(max(abs(r['target_lufs']-r['actual_lufs']) for r in key)),
+        strata=dict(Counter(r['group'] for r in key if r['token']=='R')),
+        sampling=dict(Counter(r['mode'] for r in key if r['token']=='R')))
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser()

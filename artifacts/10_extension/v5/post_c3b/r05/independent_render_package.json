@@ -1,0 +1,13 @@
+{
+  "stage": "prepared, not submitted at audit",
+  "sha256": "e874847c8afd292757d068da5508ca2f428267e6e3b9598b9579747f06720fd9",
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "metadata_sha256": "826c8e54a5a87f379ae5b55461e0e2a20f12c66019c2885cad84c595347b1248",
+  "inputs": [
+    "maitvng/sc203-v37-degrade-r2",
+    "maitvng/sc203-v37-teacher-r1",
+    "maitvng/sc203-v37-maestro-r1",
+    "maitvng/sc203-v37-assets-r1",
+    "maitvng/sc203-v5-c3d-public-wheels-v1"
+  ]
+}

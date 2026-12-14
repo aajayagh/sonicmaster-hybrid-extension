@@ -126,7 +126,11 @@ def build(stage,part,attempt):
               'trained':{str(i):digest(R/f'seed{i}/receipt.json') for i in (20261202,20261203)},
               'versions':json.loads((R/'export0/receipt.json').read_bytes())['versions']}
         if part==0:
-            kernels+=[f'sc203-v37-seed{s}-r1' for s in (20261202,20261203)]
+            from .seed_return import BASE as transfer,NAME as stage_name,package as validate_return
+            proof=json.loads((transfer/'verified.json').read_bytes())
+            assert proof['phase']=='verified' and proof['manifest_sha256']==validate_return()['manifest_sha256']
+            datasets.append(stage_name)
+            pins['replication_manifest']=proof['manifest_sha256']
         else:
             pins['render']=digest(R/'seedeval0/seeds_manifest.json')
             kernels.append('sc203-v37-seedeval0-r1')

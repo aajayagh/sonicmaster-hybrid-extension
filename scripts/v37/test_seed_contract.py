@@ -52,5 +52,31 @@ class SeedMetadata(unittest.TestCase):
                     allow_replication(R,cache,'sc203-v37-seed20261202-r1')
 
 
+    def test_pooled_seed_scope(self):
+        from .seed_contract import pooled_training
+        from .pool_contract import READER,PREFLIGHT
+        with TemporaryDirectory(dir=CACHE) as tmp:
+            root=Path(tmp)
+            marker=root/('grant-seed-'+READER+'.json')
+            lease=dict(owner='maitvng',reader=READER,action='grant',phase='verified',role='READER',
+                       private=True,dataset='sc203-v5-c3-clean-5s',seeds=list(SEEDS))
+            marker.write_text(json.dumps(lease))
+            for seed in SEEDS:
+                slug=f'sc203-v37-seed{seed}-r1'
+                src=json.loads((CACHE/'packages'/slug/'kernel-metadata.json').read_bytes())
+                dest=pooled_training(slug,READER,root,src,R)
+                self.assertEqual(dest['kernel_sources'],[READER+'/'+PREFLIGHT])
+                self.assertEqual(dest['dataset_sources'],src['dataset_sources'])
+                for key,v in [('enable_internet',True),('is_private',False),('dataset_sources',[]),
+                              ('kernel_sources',['wrong']),('model_sources',['unregistered'])]:
+                    with self.subTest(key=key),self.assertRaises(ValueError):
+                        pooled_training(slug,READER,root,{**src,key:v},R)
+                with self.assertRaises(ValueError):
+                    pooled_training(slug,'aajayagh',root,src,R)
+            marker.write_text(json.dumps({**lease,'action':'revoke'}))
+            with self.assertRaises(ValueError):
+                pooled_training(slug,READER,root,src,R)
+
+
 if __name__=='__main__':
     unittest.main()

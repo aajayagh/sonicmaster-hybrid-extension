@@ -1,6 +1,6 @@
 # Hybrid-V5 sau C3b · V37
 
-**Chưa có cấu hình đạt điều kiện mở C4.** Val là tập phát triển. Điểm PCM16 lấy nguyên từ C3b. CI mới chạy bằng Kaggle trên các file đã chấm, ghép theo nguồn, 10.000 lượt, seed 42. FAD tính trên embedding gộp rồi lấy hiệu từng lượt.
+**Giữ [M0-PCM24](CONFIG_CANDIDATE.md) để xác nhận nghiên cứu. [C4 đóng](NO_C4_REPORT.md) vì clip và bright trượt trên Val.** Val là tập phát triển. Điểm PCM16 lấy nguyên từ C3b. CI mới chạy bằng Kaggle trên các file đã chấm, ghép theo nguồn, 10.000 lượt, seed 42. FAD tính trên embedding gộp rồi lấy hiệu từng lượt.
 
 ## T0 · Val 80 nguồn, 560 clip
 
@@ -190,3 +190,72 @@ Mốc là F000, xem [quy ước dấu](../../scripts/extension/v5_c3d_score.py#L
 Các [kết quả A1 cặp đầu](../../artifacts/10_extension/v5/post_c3b/r05/export0/receipt.json) và [cặp sau](../../artifacts/10_extension/v5/post_c3b/r05/export1/receipt.json) đã có đủ biên nhận. [24 phép thử EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/export2/smoke.json) trên 8 ID đều đạt, sai số đồng nhất κ=0 bằng 0. Đã kiểm [1.120 dòng của hai mức khác 0](../../artifacts/10_extension/v5/post_c3b/r05/export2/env_trace.json). Cả bốn mức [M1](../../artifacts/10_extension/v5/post_c3b/r05/mix0/m1_manifest.json) đã chấm từng bộ 560 clip và dùng cùng bộ chấm CPU với A1. Đang gộp từng phép so theo nguồn, chưa có quyết định κ.
 
 Đã có [loss nền PCM16 cho M3](../../artifacts/10_extension/v5/post_c3b/r05/m3base0/m0_pcm16_loss.json). GPU phải xác nhận định tuyến trước khi so sánh M3. Đã kiểm [470 bản A0](../../artifacts/10_extension/v5/post_c3b/r05/teacher/receipt.json) trên 420 clip độc lập và 50 mẫu C5. Chưa chấm ứng viên trên các tập này.
+
+## T2 · A1 không chọn được cấu hình qua hard gate
+
+**Cả ba hệ C3b đều đạt SSIM và KL nhưng trượt ít nhất một guard.** Chỉ M0 còn trong biên PQ −0,05 theo ước lượng điểm. Cột 16 là điểm PCM16 cũ ghép lại, 24 là kết quả PCM24 mới. A0 giữ bản phát hành PCM16. Mỗi hàng dùng 80 nguồn và 560 clip. Nhóm Reverb có 79 nguồn và 214 clip.
+
+| Hệ | PQ | ΔPQ với A0 [CI95] | PQ Reverb | SSIM | KL×1000 | FAD | MSD Reverb | Biên PQ | Guard trượt |
+|---|---:|---|---:|---:|---:|---:|---:|---|---|
+| A0 | 7,64685 | Mốc | 7,46807 | 0,59811 | 0,84368 | 0,13276 | 0,37730 | Mốc | Mốc |
+| Base-CTF 16 | 7,19768 | −0,44917 [−0,52316, −0,37947] | 6,47083 | 0,81972 | 0,88567 | 0,13213 | 0,39249 | Trượt | bright, clip, stereo |
+| Base-CTF 24 | 7,19768 | −0,44918 [−0,52316, −0,37947] | 6,47082 | 0,81972 | 0,88564 | 0,13184 | 0,39249 | Trượt | bright, clip, stereo |
+| Fixed 16 | 7,59148 | −0,05537 [−0,09245, −0,02508] | 7,34695 | 0,78875 | 0,76853 | 0,07950 | 0,37734 | Trượt | clip |
+| Fixed 24 | 7,59149 | −0,05536 [−0,09242, −0,02505] | 7,34696 | 0,78875 | 0,76851 | 0,07930 | 0,37734 | Trượt | clip |
+| Learned 16 | 7,55945 | −0,08740 [−0,12441, −0,05529] | 7,24980 | 0,80700 | 0,76759 | 0,09392 | 0,37255 | Trượt | bright, clip |
+| Learned 24 | 7,55945 | −0,08740 [−0,12443, −0,05530] | 7,24980 | 0,80700 | 0,76757 | 0,09372 | 0,37254 | Trượt | bright, clip |
+| M0 16 | 7,60109 | −0,04576 [−0,08143, −0,01633] | 7,35544 | 0,78908 | 0,75480 | 0,07913 | 0,37857 | Đạt | bright, clip |
+| M0 24 | 7,60109 | −0,04576 [−0,08143, −0,01634] | 7,35545 | 0,78908 | 0,75479 | 0,07887 | 0,37857 | Đạt | bright, clip |
+
+[Quyết định và CI A1](../../artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json) · [Bảng điểm theo nhóm](../../artifacts/10_extension/v5/post_c3b/r05/val_systems.csv) · [Hiệu và CI95](../../artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv) · [15 guard từng hệ](../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv). Bootstrap ghép theo nguồn, 10.000 lượt, seed 42. Base-CTF là mốc đối chứng.
+
+M0 giảm guard clip từ +0,33071 ở PCM16 xuống +0,08409 ở PCM24 nhưng vẫn vượt 0,05. Bright giữ ở +0,06282. Điểm clip PCM24 mới khác phép thử X3 cũ (+0,08305). Hai phép đo đều trượt. X3 cũ đi qua WAV của phép dò trên float, A1 ghi FLAC từ lần render tái lập. Chưa tách riêng nguyên nhân chênh lệch. Đổi cách xuất không cải thiện PQ rõ ràng, ΔPQ mới so cũ −0,00000063 [−0,00000785, +0,00000498].
+
+| Guard M0-PCM24 | N nguồn / clip | Điểm [CI95] | Tỷ số median | Dịch tối đa | Số lần đổi kết luận |
+|---|---|---|---:|---:|---:|
+| Clip | 63 / 96 | +0,08409 [−0,04607, 0,09920] | −0,00183 | 0,11598 | 1 |
+| Bright | 28 / 30 | +0,06282 [−0,01358, 0,18331] | +0,01183 | 0,03872 | 3 |
+
+[Báo cáo ngoại lai](NO_C4_REPORT.md) ghi cả nguồn 1458848, 1466090, 1806770 và 751372. Không bỏ nguồn ở điểm chính. FAD gộp của M0 so A0 giảm 0,05389. Theo W2, CI jackknife 20 nhóm là [−0,05068, −0,02804] quanh tâm hiệu chỉnh −0,03936. CI BCa ở đuôi [−0,05530, −0,04425] được giữ trong biên nhận.
+
+**Reverb còn là điểm yếu.** Trên 214 clip, M0 so A0 có ΔPQ −0,11263 [−0,15374, −0,07997], ΔSSIM +0,04536 [0,03807, 0,05330], ΔFAD +0,01894 [0,00614, 0,03013] và ΔMSD +0,00128 [−0,00044, 0,00340]. Luật chọn vẫn áp dụng trên toàn Val.
+
+## T3 · EnvA0 sửa bright nhưng không vượt qua clip
+
+**Không κ nào đạt điều kiện. Quy tắc dự phòng giữ κ=0.** Cùng 80 nguồn/560 clip, các mức κ dương đều có PQ trong 0,01 so với M0. Tuy nhiên clip còn +0,08203 ở κ=0,5 và +0,07988 ở κ=1. M2 trượt bright. M1 với r=1 qua các guard nhưng SSIM chỉ 0,59784, không đạt mức tăng 0,12 so A0. Các mức M1 còn lại đều trượt clip. Mức r=0,5 và 0,75 còn trượt punch.
+
+| Hệ | PQ | ΔPQ với A0 [CI95] | PQ Reverb | SSIM | KL×1000 | FAD | MSD Reverb | Biên PQ | Guard trượt |
+|---|---:|---|---:|---:|---:|---:|---:|---|---|
+| M0 | 7,60109 | −0,04576 [−0,08143, −0,01634] | 7,35545 | 0,78908 | 0,75479 | 0,07887 | 0,37857 | Đạt | bright, clip |
+| κ=0,5 | 7,60080 | −0,04606 [−0,08211, −0,01664] | 7,36046 | 0,79044 | 0,72761 | 0,07808 | 0,37687 | Đạt | clip |
+| κ=1 | 7,59701 | −0,04984 [−0,08659, −0,01982] | 7,36249 | 0,79024 | 0,76225 | 0,07837 | 0,37614 | Đạt | clip |
+| M2 | 7,61443 | −0,03243 [−0,06631, −0,00541] | 7,38173 | 0,78207 | 0,76146 | 0,07640 | 0,37821 | Đạt | bright |
+| r=0,25 | 7,61487 | −0,03198 [−0,06057, −0,00936] | 7,38711 | 0,77253 | 0,72770 | 0,09201 | 0,37699 | Đạt | clip |
+| r=0,5 | 7,62415 | −0,02270 [−0,03801, −0,01022] | 7,42464 | 0,70972 | 0,75821 | 0,12474 | 0,37654 | Đạt | clip, punch |
+| r=0,75 | 7,64361 | −0,00324 [−0,00846, 0,00152] | 7,45571 | 0,64597 | 0,78217 | 0,14080 | 0,37637 | Đạt | clip, punch |
+| r=1 | 7,64758 | +0,00073 [−0,00118, 0,00305] | 7,46982 | 0,59784 | 0,84320 | 0,13274 | 0,37761 | Đạt | Không |
+
+[Biên nhận T3 và CI95](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) · [Phân tích độ nhạy từng guard](../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv). Khi bỏ riêng nguồn 1458848, clip của κ=0,5 và κ=1 lần lượt về −0,02831 và −0,02507. Đây là kiểm tra độ nhạy, giữ nguyên nguồn để ra quyết định.
+
+| Hệ | Bright | Dark | Airy | Mud | Boom | Warm | Xband | Clarity |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| M0 | +0,06282 | −0,00958 | +0,00780 | +0,01629 | +0,00624 | −0,01252 | +0,01389 | −0,05511 |
+| κ=0,5 | +0,03450 | −0,00442 | +0,01263 | +0,01106 | +0,00359 | −0,00798 | +0,00508 | −0,07013 |
+| κ=1 | +0,00684 | −0,00006 | −0,00431 | +0,00583 | +0,00303 | −0,00039 | +0,00111 | +0,00052 |
+| M2 | +0,05694 | −0,00920 | −0,03034 | +0,01596 | +0,00657 | −0,01065 | +0,01509 | −0,06290 |
+| r=0,25 | +0,01362 | −0,00331 | −0,03791 | +0,01218 | −0,00150 | −0,01188 | +0,00616 | −0,05238 |
+| r=0,5 | +0,00607 | +0,00177 | −0,03185 | +0,00930 | −0,00846 | −0,00964 | +0,00197 | −0,06285 |
+| r=0,75 | −0,01719 | +0,00068 | −0,02160 | +0,00349 | −0,00343 | −0,00515 | +0,00012 | −0,04142 |
+| r=1 | +0,00000 | +0,00000 | −0,00007 | −0,00000 | −0,00001 | −0,00000 | +0,00000 | −0,00001 |
+
+### Đối chiếu M1 tại cùng mức PQ
+
+Cả hai điểm EnvA0 nằm bên trái mức PQ thấp nhất của M1. Chỉ 3.755/10.000 lượt với κ=0,5 và 151/10.000 lượt với κ=1 nội suy được, dưới mức 9.500. Không có ước lượng điểm tại cùng PQ. Không ngoại suy, không lấy CI của tập con nội suy được để kết luận EnvA0 tốt hơn.
+
+![Đường M1 và hai điểm EnvA0 ngoài miền nội suy](../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png)
+
+[Biểu đồ gốc](../../artifacts/10_extension/v5/post_c3b/r05/pareto.png) có nhãn gần M0 chồng nhau. Hình trên vẽ lại từ cùng tệp điểm, tách riêng vùng gần M0, không tính lại điểm.
+
+## T5 và T9 · Chốt một ứng viên nghiên cứu
+
+[Ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) là M0-PCM24, c4_v3_learned epoch 20, ghi đè γ=1, F111, κ=0 và seed 20261201. Quyết định dựa trên đầu ra T2 và T3 đã đăng ký. [C4 đóng](NO_C4_REPORT.md). M3, codec, hai seed kiểm độ ổn định, blind và tập độc lập vẫn được theo dõi riêng. Không dùng chúng để chọn lại seed hoặc tinh chỉnh κ.

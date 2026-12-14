@@ -36,7 +36,7 @@ def main():
             entry.update(paths={key:str(v) for key,v in path.items()},sha256={key:sha(v) for key,v in path.items()})
     packet=Path('packet.json')
     save(packet,dict(cohort='development',frozen_candidate=chosen,rows=entries))
-    build(packet,'SC203P01')
+    audit=build(packet,'SC203P01')
     save(OUT/'receipt.json',dict(cohort='development',selected=len(selected),candidate=chosen,
-         submitted_ballots=0,build=read(Path('build.json')),no_external_distribution=True))
+         submitted_ballots=0,audit=audit,build=read(Path('build.json')),no_external_distribution=True))
 if __name__=='__main__':main()

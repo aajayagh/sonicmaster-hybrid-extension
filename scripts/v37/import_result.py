@@ -25,6 +25,10 @@ def main(name):
         validate_package(slug,load(CACHE/'packages'/slug/'kernel-metadata.json'),OWNER)
         packages=load(R/package_file(slug))
         assert packages['jobs'][slug]['sha256']==sha(CACHE/'packages'/slug/'kernel.py')
+    elif OWNER==READER and name in ('seed20261202-r1','seed20261203-r1'):
+        manifest=load(CACHE/'packages'/OWNER/slug/'kernel-metadata.json')
+        assert manifest['id']==OWNER+'/'+slug and manifest['kernel_sources']==[OWNER+'/sc203-v37-pool-mount0-r1']
+        assert sha(CACHE/'packages'/OWNER/slug/'kernel.py')==sha(CACHE/'packages'/slug/'kernel.py')
     elif OWNER!='maitvng':
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
@@ -32,6 +36,7 @@ def main(name):
         'm3base0':r'^m0_pcm16_loss[.]json$',
         'm1tail0':r'^m1_tail[.]json$',
         'm2tail0':r'^m2_tail[.]json$',
+        'plot':r'^pareto_detail[.](json|png)$',
         'pool-mount0':r'pool_ready[.]json$',
         'blindref0':r'blindref/receipt[.]json$',
         'm3route0':'policy.json$','m30':'result.json$','m31':'result.json$','m3fit':'linear.json$',
@@ -45,7 +50,7 @@ def main(name):
         'independent':'independent/result.json$','medley':'medley/result.json$','c5':'c5/result.json$',
         'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
         'seedeval0':r'^seeds_manifest[.]json$','seedeval1':r'^replicate_20261202/receipt[.]json$',
-        'seedeval2':r'^replicate_20261203/receipt[.]json$','seedeval3':r'^seeds/result[.]json$','seed20261202':'receipt.json$','seed20261203':'receipt.json$'}
+        'seedeval2':r'^replicate_20261203/receipt[.]json$','seedeval3':r'^seeds/result[.]json$','seed20261202':r'^receipt[.]json$','seed20261203':r'^receipt[.]json$'}
     if core.startswith('independent-'):
         from .confirm_contract import PHASES,RESULTS,validate_result,run_name
         phase=core.removeprefix('independent-')
@@ -62,6 +67,12 @@ def main(name):
     if st!='COMPLETE':return
     files=get(api,slug,pattern)
     assert files
+    if core=='plot':
+        sources={f.suffix:f for f in files}
+        assert set(sources)=={'.json','.png'} and len(files)==2
+        proof=load(sources['.json'])
+        assert proof['source']==sha(R/'env_result.json') and proof['png']==sha(sources['.png'])
+        assert proof['code']==sha(Path('scripts/v37/val_plot.py'))
     if core.startswith('export'):
         verify_export(R,core,files)
     if core in ('oracle0','codec0'):
@@ -174,6 +185,13 @@ def main(name):
                 assert d['inputs']['render']==sha(R/'seedeval0/seeds_manifest.json')
                 assert d['groups']['all']['sources']==80 and d['groups']['all']['clips']==560
                 assert d['groups']['all']['seed']==42 and d['groups']['all']['draws']==10000
+            if core=='listening-job0':
+                audit=d['audit']
+                assert d['no_external_distribution'] and d['submitted_ballots']==0 and d['cohort']=='development'
+                assert d['candidate']==load(R/'candidate.json') and audit['key_separate']
+                assert 35<=d['selected']==audit['cards']==audit['unique_sources']<=40
+                assert audit['files']==6*d['selected'] and 0<=audit['max_abs_loudness_gap']<.1
+                assert sum(audit['strata'].values())==sum(audit['sampling'].values())==d['selected']
             if core=='long':
                 protocol=load(R/'protocol_long.json')
                 assert d['candidate']==load(R/'candidate.json') and d['build']['candidate']==sha(R/'candidate.json')

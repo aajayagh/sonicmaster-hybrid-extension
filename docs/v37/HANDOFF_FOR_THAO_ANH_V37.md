@@ -1,16 +1,17 @@
-# Bàn giao Hybrid-V5 · đang thực hiện
+# Hybrid-V5 · bàn giao kết quả Val ngày 14/12/2026
 
-**C4 vẫn đóng.** [Cấu hình M0 và SHA](CONFIG_CANDIDATE.md) là mốc tham chiếu, chưa khóa ứng viên. [Bảng điểm và khoảng tin cậy](REPORT_V37.md) dùng Val như tập phát triển.
+**Đã chốt một ứng viên nghiên cứu. C4 đóng.** [M0-PCM24](CONFIG_CANDIDATE.md) dùng c4_v3_learned epoch 20, ghi đè γ=1 khi suy luận, F111, κ=0 và seed 20261201. SHA-256 checkpoint `452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50`. Luật A1 không chọn được cấu hình qua gate. EnvA0 cũng không có mức đạt nên giữ M0 để xác nhận theo phương án dự phòng.
 
-| Mốc | Đã xác minh | Việc còn lại |
-|---|---|---|
-| PCM16 | M0 − A0 PQ −0,04576 [−0,08143, −0,01633]. Clip và bright trượt. Cả bốn cấu hình khớp PQ từng clip và đủ 60 guard khi tái lập. | [Cặp đầu](../../artifacts/10_extension/v5/post_c3b/r05/parity0.json) và [cặp sau](../../artifacts/10_extension/v5/post_c3b/r05/parity1.json) đủ để mở A1. |
-| A1 và EnvA0 | Đã kiểm cả bốn bộ A1, 8 ca EnvA0 và 1.120 dòng hai mức κ. [20 kiểm thử quy tắc](../../artifacts/10_extension/v5/post_c3b/r05/qa_selection.json) đạt. | Cần bảng điểm, độ nhạy, kết quả chọn và so M1 cùng PQ. |
-| Đối chứng | [M2](../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json) chuyển 156/560 clip về A0. [A0 prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) đã đủ 560 clip. | M2 [làm tăng MR-STFT](../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json) 0,00956 [0,00474, 0,01329] nhưng giảm thiệt hại ở đuôi. Đang so M1 cùng PQ. |
-| C3d.4, B6, C3e | Đã kiểm đối chứng và 2.940 ID ngoài fold. R1 giảm loss so R0 khi giữ V5 ở 80% đoạn, dưới mức sàng lọc 5%. | M3 phải qua đối chiếu utility trước chấm trên clip dài. |
-| [O3](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json) | Giảm MR-STFT 0,03782% [0,01290%, 0,10422%] so với O2 trên 16 nguồn/112 clip. | Không đạt 5%. Chưa mở M4–M7. |
-| Xác nhận | 60 bản MAESTRO, 420 biến thể. 50 ca C5 riêng. Đã kiểm [470 bản A0](../../artifacts/10_extension/v5/post_c3b/r05/teacher/receipt.json). [Kiểm phần mềm](../../artifacts/10_extension/v5/post_c3b/r05/confirmqa.json) đã qua. Chưa chấm ứng viên. | Chốt một ứng viên, hai seed bổ sung, chấm độc lập, OOD, bài dài và gói nghe. |
+| Val 80 nguồn / 560 clip | PQ | SSIM | KL×1000 | FAD | Clip | Bright |
+|---|---:|---:|---:|---:|---:|---:|
+| A0 gốc | 7,64685 | 0,59811 | 0,84368 | 0,13276 | Mốc | Mốc |
+| M0 PCM16 | 7,60109 | 0,78908 | 0,75480 | 0,07913 | +0,33071 | +0,06282 |
+| M0 PCM24 | 7,60109 | 0,78908 | 0,75479 | 0,07887 | +0,08409 | +0,06282 |
+| EnvA0 κ=0,5 | 7,60080 | 0,79044 | 0,72761 | 0,07808 | +0,08203 | +0,03450 |
+| EnvA0 κ=1 | 7,59701 | 0,79024 | 0,76225 | 0,07837 | +0,07988 | +0,00684 |
 
-MAESTRO chỉ có piano và dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Đã nhận [đủ sáu bảng r04](RECONCILE.md). Còn thiếu ba bản MedleyDB đầy đủ. Xem [việc cần hỗ trợ](BLOCKED_FOR_BAO.md). Chưa có phiếu nghe và chưa mở Official Test.
+[Điểm và CI](REPORT_V37.md) · [Độ nhạy](../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv) · [Đường M1](../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png). ΔPQ M0-PCM24 so A0 là −0,04576 [−0,08143, −0,01634]. M0 qua biên PQ theo điểm, KL và SSIM nhưng hai guard vượt +0,05. Bỏ riêng 1458848 làm clip về −0,03189, bỏ 1466090 làm bright về +0,02410. Giữ mọi nguồn. Cả hai mức EnvA0 dương nằm ngoài miền PQ của M1.
 
-Đã thu hồi quyền tạm của bộ crop C3e. Gói Val có hai quyền đọc riêng cho các phép đối chứng. Cần kiểm thu hồi từng quyền sau khi xong. [Nhật ký truy cập](ACCESS.jsonl)
+**Việc còn lại.** Hai seed lặp lại đã gửi. Đã kiểm 470 đầu ra A0, chưa đánh giá ứng viên trên 420 clip độc lập. MAESTRO chỉ có piano, dùng RIR Detmold thay cho danh sách OpenAIR chưa xác minh được. Tiếp tục blind, M3, codec, MedleyDB 16 clip, C5, bài dài và chuẩn bị nghe. Thiếu ba bản MedleyDB đầy đủ. Chưa có phiếu nghe thật. [Sáu bảng r04](RECONCILE.md) đã đủ.
+
+[Không chạy C4](NO_C4_REPORT.md). Điều kiện Val đã trượt. Chưa mở hai tập khóa. [Mã và bằng chứng chọn](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) · [Tiến độ](STATE.md)

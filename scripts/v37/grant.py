@@ -1,4 +1,4 @@
-"""Temporary, auditable READER grants for the OOF folds and restricted Val pool."""
+"""Temporary, auditable READER grants for the OOF folds, registered replicates and Val."""
 from .remote import check,now,OWNER,PRIMARY,FOLD_READERS,CACHE,ROOT,authenticate
 import json,sys,hashlib
 from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetMetadataRequest,ApiUpdateDatasetMetadataRequest
@@ -13,6 +13,16 @@ def membership(user,action,scope="crop"):
     if scope=='crop':
         slug,identifier,suffix='sc203-v5-c3-clean-5s',14232926,user
         purpose=dict(folds=FOLD_READERS[user])
+    elif scope=='seed':
+        from .pool_contract import READER
+        from .seed_contract import SEEDS,allow_replication
+        assert user==READER
+        slug,identifier,suffix='sc203-v5-c3-clean-5s',14232926,'seed-'+user
+        if action=='grant':
+            for seed in SEEDS:
+                allow_replication(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,f'sc203-v37-seed{seed}-r1')
+            assert not (CACHE/('revoked-'+suffix+'.json')).exists()
+        purpose=dict(scope='T6.1 fixed learned schedule',seeds=SEEDS)
     elif scope=='val560':
         from .pool_contract import CODEC_READER,READER,DATASET
         assert user in (READER,CODEC_READER)

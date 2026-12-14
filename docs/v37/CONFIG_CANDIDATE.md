@@ -1,6 +1,8 @@
-# Cấu hình đối chiếu M0 · chưa khóa
+# Hybrid-V5 · một ứng viên nghiên cứu, C4 đóng
 
-C3b chọn null. M0 là c4_v3_learned epoch 20, seed 20261201, ghi đè γ=1 khi suy luận, F111. Trích metadata không chạy mô hình trên Mac. Hai checkpoint Stage 2 và [biên nhận C3b](../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) cùng ghi p50 = 0.2557595819234848, p85 = 0.5646280527114867. Chunk 8 s, overlap 50%, Hann, chuẩn hóa cả bài, 44.100 Hz, căn S tối đa 512 mẫu, RMS theo S đã căn, kẹp [−1,1]. PCM16 gốc theo WAV rồi FLAC, A1 FLAC PCM24. κ=0 ở mốc, chưa chọn κ cuối.
+**Chọn M0-PCM24 để xác nhận, κ=0.** Luật C3b trên A1 trả null, cả ba cấu hình trượt guard. Không mức EnvA0 nào đạt đồng thời các điều kiện đã đăng ký. Áp dụng phương án dự phòng, giữ nguyên seed trước khi chấm tập độc lập. Đây là ứng viên nghiên cứu duy nhất, chưa đạt hard gate Val và không được chạy C4.
+
+M0 là c4_v3_learned epoch 20, seed 20261201, ghi đè γ=1 khi suy luận, F111. Trích metadata không chạy mô hình trên Mac. Hai checkpoint Stage 2 và [biên nhận C3b](../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) cùng ghi p50 = 0.2557595819234848, p85 = 0.5646280527114867. Chunk 8 s, overlap 50%, Hann, chuẩn hóa cả bài, 44.100 Hz, căn S tối đa 512 mẫu, RMS theo S đã căn, kẹp [−1,1]. PCM16 gốc theo WAV rồi FLAC, A1 FLAC PCM24. κ=0, không áp EnvA0. Không dither. Giữ teacher nguyên bản PCM16.
 
 Mã gốc 15dcbfc791a89f2fdec7f8cec17091adc91f9a40. [Quy tắc và hash](../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json). SHA-256 đã kiểm lại với bản phát hành và receipt, Bảo xác nhận thay hai SHA trong prompt ngày 14/12.
 
@@ -18,3 +20,22 @@ Mã gốc 15dcbfc791a89f2fdec7f8cec17091adc91f9a40. [Quy tắc và hash](../../a
 | audiobox_checkpoint.pt | `a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32` |
 | 630k-audioset-best.pt | `8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037` |
 | roberta_config.json | `ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9` |
+
+
+## Bằng chứng chốt ngày 14/12/2026
+
+[Xác định ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) tại commit mã `e7cb596f3cc5dc812f8ace53fe2c7f2bd855a135`. [Bảng A1](../../artifacts/10_extension/v5/post_c3b/r05/c3b_A1_selection.json) và [so khớp M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) cùng xác nhận M0 đạt PQ theo điểm, KL, SSIM, trượt clip +0,08409 và bright +0,06282. Ngưỡng của mỗi guard là +0,05. Không có tệp khóa C4. [Lý do dừng trước C4](NO_C4_REPORT.md).
+
+| Biên nhận | SHA-256 |
+|---|---|
+| candidate.json | `f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40` |
+| protocol_A1.json | `b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7` |
+| protocol_envA0.json | `9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12` |
+| confirm_protocol.json | `35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1` |
+| c3b_A1_selection.json | `4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a` |
+| env_result.json | `eb04a3a1d04944ae86cd7afe2950944631b2fa9365cae990812493bdbb4b8eb1` |
+| teacher/receipt.json | `b157ffb48a4bd402907a883a269338723e4e3cbf5a0a9e248b164378013afd2e` |
+| parity0.json | `ca6a4ab2515820dd3c86ba2a14608a4a60a54b02c6cdd79a206a828c285694f2` |
+| export0/receipt.json | `cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa` |
+
+M3 và codec tiếp tục là chẩn đoán. Hai seed lặp lại chỉ đo độ ổn định. Giữ nguyên ứng viên này bất kể điểm blind, OOD và xác nhận độc lập.

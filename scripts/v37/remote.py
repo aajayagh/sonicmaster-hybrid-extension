@@ -104,7 +104,10 @@ if __name__=='__main__':
         elif OWNER!=PRIMARY:
             synthetic={'sc203-v37-transferqa-r1':'e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353',
                        'sc203-v37-confirmqa-r1':'8b4f3b1c31a77587eef83d07ef8eabd485455819b04c1223857708f3ad0d1557'}
-            if OWNER=='hoangan269' and slug in synthetic:
+            if slug.startswith('sc203-v37-seed2'):
+                from .seed_contract import pooled_training
+                meta=pooled_training(slug,OWNER,CACHE,meta,ROOT/'artifacts/10_extension/v5/post_c3b/r05')
+            elif OWNER=='hoangan269' and slug in synthetic:
                 # These synthetic CPU tests have no mounts or access to private data.
                 assert hashlib.sha256((folder/'kernel.py').read_bytes()).hexdigest()==synthetic[slug]
                 assert not any(meta.get(k) for k in ('dataset_sources','kernel_sources','model_sources',

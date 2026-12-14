@@ -40,3 +40,20 @@ def allow_replication(root,cache,slug):
         packages=json.loads((root/'parallel_packages.json').read_bytes())
         package=packages[slug.removeprefix('sc203-v37-')]
         require(sha256((cache/'packages'/slug/'kernel.py').read_bytes()).hexdigest()==package['code_sha256'],'Training package changed')
+
+
+def pooled_training(slug,owner,cache,meta,root):
+    """Only the two frozen Stage 2 scripts can use this private crop lease."""
+    from .pool_contract import READER,PREFLIGHT
+    require(owner==READER and slug in {f'sc203-v37-seed{s}-r1' for s in SEEDS},'Wrong seed destination')
+    grant=json.loads((cache/('grant-seed-'+owner+'.json')).read_bytes())
+    require(grant['owner']=='maitvng' and grant['reader']==owner and grant['action']=='grant' and
+            grant['phase']=='verified' and grant['role']=='READER' and grant['private'] and
+            grant['dataset']=='sc203-v5-c3-clean-5s' and grant['seeds']==list(SEEDS),'Seed lease not verified')
+    require(meta['id']=='maitvng/'+slug and meta['kernel_sources']==['maitvng/sc203-v37-assets-r1'] and
+            meta['dataset_sources']==['maitvng/sc203-v5-c3-clean-5s'] and meta['is_private'] and meta['enable_gpu']
+            and not any(meta.get(k) for k in ['enable_internet','enable_tpu','model_sources','competition_sources']),
+            'Unexpected seed job inputs')
+    proof=json.loads((root/'pool-mount0/pool_ready.json').read_bytes())
+    require(proof['protocol']==sha256((root/'protocol_A1.json').read_bytes()).hexdigest(),'Different release')
+    return {**meta,'id':owner+'/'+slug,'kernel_sources':[owner+'/'+PREFLIGHT]}
