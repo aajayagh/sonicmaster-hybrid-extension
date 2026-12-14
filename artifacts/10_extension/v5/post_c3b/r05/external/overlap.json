@@ -1,0 +1,671 @@
+{
+  "sources": 110,
+  "crops": 500,
+  "full_validation": 80,
+  "feature": "36 bands, log magnitude increments, 78 frames ~3.9 s, search MAESTRO every 2200 samples; C3 crop center and full Val grid every 88000 samples",
+  "warning": "Screen only. Does not cover portions of 420 source tracks outside the 5s crop, alternate versions, pitch changes or time scaling.",
+  "flags": [],
+  "max_similarity": 0.4857051372528076,
+  "matches": [
+    {
+      "source": "maestro_d599b868ece093b3",
+      "nearest": "2058351",
+      "correlation": 0.22575654089450836,
+      "offset": 554400
+    },
+    {
+      "source": "maestro_02c791950620fe65",
+      "nearest": "1458848",
+      "correlation": 0.3725193738937378,
+      "offset": 156200
+    },
+    {
+      "source": "maestro_ea17e3d9c6e512ee",
+      "nearest": "1149548",
+      "correlation": 0.2306784689426422,
+      "offset": 1093400
+    },
+    {
+      "source": "maestro_2cd2ae8d9ce6c1d8",
+      "nearest": "2184723",
+      "correlation": 0.2365221530199051,
+      "offset": 459800
+    },
+    {
+      "source": "maestro_116cb3e9d5d0332f",
+      "nearest": "2058351",
+      "correlation": 0.3020740747451782,
+      "offset": 156200
+    },
+    {
+      "source": "maestro_711f01dd59729108",
+      "nearest": "2058351",
+      "correlation": 0.4348282217979431,
+      "offset": 85800
+    },
+    {
+      "source": "maestro_68bddbf762edce41",
+      "nearest": "1658798",
+      "correlation": 0.37783968448638916,
+      "offset": 473000
+    },
+    {
+      "source": "maestro_c69b796256e42fdb",
+      "nearest": "2058351",
+      "correlation": 0.3520888090133667,
+      "offset": 884400
+    },
+    {
+      "source": "maestro_5eca2f2791382475",
+      "nearest": "1868762",
+      "correlation": 0.3179609477519989,
+      "offset": 448800
+    },
+    {
+      "source": "maestro_4923eda546b24ba1",
+      "nearest": "2155132",
+      "correlation": 0.2929539978504181,
+      "offset": 1007600
+    },
+    {
+      "source": "maestro_9e94bba17a457421",
+      "nearest": "2058351",
+      "correlation": 0.2902287244796753,
+      "offset": 22000
+    },
+    {
+      "source": "maestro_b7291bd67306ca18",
+      "nearest": "1874444",
+      "correlation": 0.30392763018608093,
+      "offset": 1108800
+    },
+    {
+      "source": "maestro_5335ed616d16b1b0",
+      "nearest": "1149548",
+      "correlation": 0.364586740732193,
+      "offset": 24200
+    },
+    {
+      "source": "maestro_7b2859823095414b",
+      "nearest": "2032652",
+      "correlation": 0.41155508160591125,
+      "offset": 1018600
+    },
+    {
+      "source": "maestro_e93319facaa2f40c",
+      "nearest": "1609509",
+      "correlation": 0.29643750190734863,
+      "offset": 191400
+    },
+    {
+      "source": "maestro_c7ccfd238ce5e99f",
+      "nearest": "1149548",
+      "correlation": 0.2760716676712036,
+      "offset": 1086800
+    },
+    {
+      "source": "maestro_0327d5e475cbd7a3",
+      "nearest": "1874444",
+      "correlation": 0.3304716646671295,
+      "offset": 930600
+    },
+    {
+      "source": "maestro_2ab8a381a3e69615",
+      "nearest": "1874444",
+      "correlation": 0.38918349146842957,
+      "offset": 118800
+    },
+    {
+      "source": "maestro_8aa01ec61b5ce548",
+      "nearest": "1486312",
+      "correlation": 0.21468761563301086,
+      "offset": 490600
+    },
+    {
+      "source": "maestro_6a3e2d5ce654974f",
+      "nearest": "1745750",
+      "correlation": 0.4223392605781555,
+      "offset": 378400
+    },
+    {
+      "source": "maestro_6b45d00912969e0b",
+      "nearest": "2058351",
+      "correlation": 0.3372858166694641,
+      "offset": 24200
+    },
+    {
+      "source": "maestro_54e999153dcec547",
+      "nearest": "1534598",
+      "correlation": 0.3016338646411896,
+      "offset": 1062600
+    },
+    {
+      "source": "maestro_f2409f8b5b429c99",
+      "nearest": "1307331",
+      "correlation": 0.42218300700187683,
+      "offset": 699600
+    },
+    {
+      "source": "maestro_637db8b52f8f47bc",
+      "nearest": "2148797",
+      "correlation": 0.36188986897468567,
+      "offset": 864600
+    },
+    {
+      "source": "maestro_a9d8b38141387c99",
+      "nearest": "1329630",
+      "correlation": 0.22415277361869812,
+      "offset": 605000
+    },
+    {
+      "source": "maestro_f3048ab904fe9b00",
+      "nearest": "2058351",
+      "correlation": 0.39755409955978394,
+      "offset": 1067000
+    },
+    {
+      "source": "maestro_02ee88451aeabd44",
+      "nearest": "670693",
+      "correlation": 0.21252520382404327,
+      "offset": 352000
+    },
+    {
+      "source": "maestro_7f05df66cd5c9fc5",
+      "nearest": "670693",
+      "correlation": 0.2146618664264679,
+      "offset": 954800
+    },
+    {
+      "source": "maestro_0a27b6e0f48c7733",
+      "nearest": "1911823",
+      "correlation": 0.25990837812423706,
+      "offset": 255200
+    },
+    {
+      "source": "maestro_c37d3b12645a71a3",
+      "nearest": "1911823",
+      "correlation": 0.33796054124832153,
+      "offset": 701800
+    },
+    {
+      "source": "maestro_7578f960e8fefa3d",
+      "nearest": "1911823",
+      "correlation": 0.4378390908241272,
+      "offset": 319000
+    },
+    {
+      "source": "maestro_c604d58112fe943a",
+      "nearest": "1808180",
+      "correlation": 0.2222873419523239,
+      "offset": 1058200
+    },
+    {
+      "source": "maestro_ed17a69b90bfac6f",
+      "nearest": "2058351",
+      "correlation": 0.33195045590400696,
+      "offset": 334400
+    },
+    {
+      "source": "maestro_1438061a47b0f123",
+      "nearest": "1911823",
+      "correlation": 0.2633099853992462,
+      "offset": 17600
+    },
+    {
+      "source": "maestro_eb2745d5068b1322",
+      "nearest": "2007348",
+      "correlation": 0.45443281531333923,
+      "offset": 1108800
+    },
+    {
+      "source": "maestro_92483bc83590b627",
+      "nearest": "2155132",
+      "correlation": 0.4017031788825989,
+      "offset": 312400
+    },
+    {
+      "source": "maestro_b66da3d85a2c3c35",
+      "nearest": "261271",
+      "correlation": 0.26512226462364197,
+      "offset": 611600
+    },
+    {
+      "source": "maestro_09095207c7f539f3",
+      "nearest": "2239968",
+      "correlation": 0.21861591935157776,
+      "offset": 770000
+    },
+    {
+      "source": "maestro_0c8f804b920c5d6d",
+      "nearest": "2032652",
+      "correlation": 0.4101153314113617,
+      "offset": 1034000
+    },
+    {
+      "source": "maestro_5392301a53a5ab2e",
+      "nearest": "2123349",
+      "correlation": 0.41413918137550354,
+      "offset": 1126400
+    },
+    {
+      "source": "maestro_055df1003f5a6bb7",
+      "nearest": "2058351",
+      "correlation": 0.4705115258693695,
+      "offset": 431200
+    },
+    {
+      "source": "maestro_269b4d89b9f62805",
+      "nearest": "2123349",
+      "correlation": 0.22075892984867096,
+      "offset": 345400
+    },
+    {
+      "source": "maestro_709786fc94e6ce58",
+      "nearest": "1911823",
+      "correlation": 0.21828390657901764,
+      "offset": 44000
+    },
+    {
+      "source": "maestro_e3f79992426ff965",
+      "nearest": "1799761",
+      "correlation": 0.2739996612071991,
+      "offset": 327800
+    },
+    {
+      "source": "maestro_368df0310654b5ab",
+      "nearest": "1149548",
+      "correlation": 0.37238365411758423,
+      "offset": 684200
+    },
+    {
+      "source": "maestro_4987f6914b123a22",
+      "nearest": "670693",
+      "correlation": 0.20127350091934204,
+      "offset": 409200
+    },
+    {
+      "source": "maestro_698a9b65d50909fd",
+      "nearest": "1052157",
+      "correlation": 0.3630525469779968,
+      "offset": 468600
+    },
+    {
+      "source": "maestro_7bcb6a059d7b5274",
+      "nearest": "1988772",
+      "correlation": 0.45688894391059875,
+      "offset": 805200
+    },
+    {
+      "source": "maestro_0a5cbba7d897e1b4",
+      "nearest": "670693",
+      "correlation": 0.25903719663619995,
+      "offset": 1060400
+    },
+    {
+      "source": "maestro_6f8c222e03a4c885",
+      "nearest": "1307331",
+      "correlation": 0.30675292015075684,
+      "offset": 517000
+    },
+    {
+      "source": "maestro_ed64981176630f36",
+      "nearest": "1458848",
+      "correlation": 0.363638311624527,
+      "offset": 624800
+    },
+    {
+      "source": "maestro_f858631c3224cf66",
+      "nearest": "1163231",
+      "correlation": 0.3691455125808716,
+      "offset": 774400
+    },
+    {
+      "source": "maestro_449882cdc0e4f745",
+      "nearest": "1726363",
+      "correlation": 0.26542794704437256,
+      "offset": 831600
+    },
+    {
+      "source": "maestro_eae4f3a3492099e8",
+      "nearest": "2058351",
+      "correlation": 0.4857051372528076,
+      "offset": 118800
+    },
+    {
+      "source": "maestro_27f7bab9484c4d80",
+      "nearest": "1099317",
+      "correlation": 0.32673150300979614,
+      "offset": 0
+    },
+    {
+      "source": "maestro_3f546258030480c6",
+      "nearest": "670693",
+      "correlation": 0.32233455777168274,
+      "offset": 921800
+    },
+    {
+      "source": "maestro_1c20362781f469d1",
+      "nearest": "2238974",
+      "correlation": 0.3362768888473511,
+      "offset": 622600
+    },
+    {
+      "source": "maestro_2a93390b1201a402",
+      "nearest": "1215578",
+      "correlation": 0.37505826354026794,
+      "offset": 684200
+    },
+    {
+      "source": "maestro_e449d3e0271da4e9",
+      "nearest": "1381985",
+      "correlation": 0.34965330362319946,
+      "offset": 195800
+    },
+    {
+      "source": "maestro_4298790e01c48428",
+      "nearest": "1911823",
+      "correlation": 0.4360826313495636,
+      "offset": 202400
+    },
+    {
+      "source": "maestro_31ff02d9085f016b",
+      "nearest": "1041500",
+      "correlation": 0.3344598412513733,
+      "offset": 1108800
+    },
+    {
+      "source": "maestro_f2fdd0b1d71e6021",
+      "nearest": "1799761",
+      "correlation": 0.23399123549461365,
+      "offset": 440000
+    },
+    {
+      "source": "maestro_f52bf91161366418",
+      "nearest": "670693",
+      "correlation": 0.4299459159374237,
+      "offset": 607200
+    },
+    {
+      "source": "maestro_4b583592c9b3d187",
+      "nearest": "2155132",
+      "correlation": 0.20368066430091858,
+      "offset": 957000
+    },
+    {
+      "source": "maestro_d4a37af4027f4fa4",
+      "nearest": "1106310",
+      "correlation": 0.22960194945335388,
+      "offset": 677600
+    },
+    {
+      "source": "maestro_bf305a9a41dfe2e1",
+      "nearest": "670693",
+      "correlation": 0.36101704835891724,
+      "offset": 334400
+    },
+    {
+      "source": "maestro_e5b808a7bce4562e",
+      "nearest": "2032652",
+      "correlation": 0.3102942705154419,
+      "offset": 169400
+    },
+    {
+      "source": "maestro_76374c958e6dec3e",
+      "nearest": "1874444",
+      "correlation": 0.299124151468277,
+      "offset": 1130800
+    },
+    {
+      "source": "maestro_4f441cf7fbaf884f",
+      "nearest": "1894567",
+      "correlation": 0.27306216955184937,
+      "offset": 1075800
+    },
+    {
+      "source": "maestro_745599c04c0bd256",
+      "nearest": "2058351",
+      "correlation": 0.48000264167785645,
+      "offset": 572000
+    },
+    {
+      "source": "maestro_8ebaeb523ab6acac",
+      "nearest": "1942904",
+      "correlation": 0.24147142469882965,
+      "offset": 961400
+    },
+    {
+      "source": "maestro_0110146e26689d24",
+      "nearest": "1731166",
+      "correlation": 0.371419221162796,
+      "offset": 189200
+    },
+    {
+      "source": "maestro_f79162608ad18e9b",
+      "nearest": "1330253",
+      "correlation": 0.32471707463264465,
+      "offset": 1038400
+    },
+    {
+      "source": "maestro_50a7a8850a9397ce",
+      "nearest": "2238974",
+      "correlation": 0.22863462567329407,
+      "offset": 26400
+    },
+    {
+      "source": "maestro_77a0033d8a85b359",
+      "nearest": "1868762",
+      "correlation": 0.37344083189964294,
+      "offset": 653400
+    },
+    {
+      "source": "maestro_c7001cf5d9dbd4f2",
+      "nearest": "2007348",
+      "correlation": 0.22488227486610413,
+      "offset": 943800
+    },
+    {
+      "source": "maestro_01ef00c71c436407",
+      "nearest": "1928000",
+      "correlation": 0.18562749028205872,
+      "offset": 910800
+    },
+    {
+      "source": "maestro_cf44e91cca306d59",
+      "nearest": "2007348",
+      "correlation": 0.43162956833839417,
+      "offset": 1029600
+    },
+    {
+      "source": "maestro_abcd456f769f5770",
+      "nearest": "1149548",
+      "correlation": 0.3128871023654938,
+      "offset": 283800
+    },
+    {
+      "source": "maestro_0f4992c93bcddf91",
+      "nearest": "1731166",
+      "correlation": 0.4400016665458679,
+      "offset": 257400
+    },
+    {
+      "source": "maestro_d38d41a7870c228e",
+      "nearest": "1894567",
+      "correlation": 0.38294583559036255,
+      "offset": 1003200
+    },
+    {
+      "source": "maestro_b05297a8f2e39535",
+      "nearest": "2058351",
+      "correlation": 0.34877896308898926,
+      "offset": 915200
+    },
+    {
+      "source": "maestro_600fa24502cee45c",
+      "nearest": "2007348",
+      "correlation": 0.31978896260261536,
+      "offset": 895400
+    },
+    {
+      "source": "maestro_88089381c91055ce",
+      "nearest": "1215578",
+      "correlation": 0.37905535101890564,
+      "offset": 6600
+    },
+    {
+      "source": "maestro_089b4a213759ee43",
+      "nearest": "2007348",
+      "correlation": 0.4346897602081299,
+      "offset": 704000
+    },
+    {
+      "source": "maestro_3e5a41362b2b9b1a",
+      "nearest": "1643101",
+      "correlation": 0.29498720169067383,
+      "offset": 1115400
+    },
+    {
+      "source": "maestro_1912a948b5d8e3f7",
+      "nearest": "2155132",
+      "correlation": 0.3058956265449524,
+      "offset": 167200
+    },
+    {
+      "source": "maestro_526584eceac5e73a",
+      "nearest": "1548794",
+      "correlation": 0.31010663509368896,
+      "offset": 1047200
+    },
+    {
+      "source": "maestro_a7664f59a70007be",
+      "nearest": "1058798",
+      "correlation": 0.3604067862033844,
+      "offset": 897600
+    },
+    {
+      "source": "maestro_0c4649bcdc08d3fe",
+      "nearest": "1215578",
+      "correlation": 0.24959811568260193,
+      "offset": 312400
+    },
+    {
+      "source": "maestro_2cc37f213c21a349",
+      "nearest": "1672557",
+      "correlation": 0.25109484791755676,
+      "offset": 968000
+    },
+    {
+      "source": "maestro_af10c9ac0a405a14",
+      "nearest": "10674",
+      "correlation": 0.28577321767807007,
+      "offset": 433400
+    },
+    {
+      "source": "maestro_86220745d4d27cbf",
+      "nearest": "1437569",
+      "correlation": 0.28522932529449463,
+      "offset": 701800
+    },
+    {
+      "source": "maestro_8e8ec73fbd25c758",
+      "nearest": "1658798",
+      "correlation": 0.35748574137687683,
+      "offset": 666600
+    },
+    {
+      "source": "maestro_d2f2a2970bd75533",
+      "nearest": "1987830",
+      "correlation": 0.2256130427122116,
+      "offset": 495000
+    },
+    {
+      "source": "maestro_775821ac3f53d6b8",
+      "nearest": "2007348",
+      "correlation": 0.36517536640167236,
+      "offset": 156200
+    },
+    {
+      "source": "maestro_afc58b6824a93cb2",
+      "nearest": "1377356",
+      "correlation": 0.32536786794662476,
+      "offset": 611600
+    },
+    {
+      "source": "maestro_2362a8dda79e5521",
+      "nearest": "1772092",
+      "correlation": 0.2942683696746826,
+      "offset": 0
+    },
+    {
+      "source": "maestro_60aeaa5eff4a65ae",
+      "nearest": "2007348",
+      "correlation": 0.34755805134773254,
+      "offset": 154000
+    },
+    {
+      "source": "maestro_51075ae0a299259a",
+      "nearest": "2007348",
+      "correlation": 0.2228226512670517,
+      "offset": 1122000
+    },
+    {
+      "source": "maestro_79568024e2d39106",
+      "nearest": "1728864",
+      "correlation": 0.272584468126297,
+      "offset": 635800
+    },
+    {
+      "source": "maestro_4bbde0c1fd7f7880",
+      "nearest": "1894567",
+      "correlation": 0.30148831009864807,
+      "offset": 541200
+    },
+    {
+      "source": "maestro_f39c83cfb891f5e5",
+      "nearest": "1987830",
+      "correlation": 0.253933846950531,
+      "offset": 446600
+    },
+    {
+      "source": "maestro_27eac186db0290dc",
+      "nearest": "670693",
+      "correlation": 0.32419732213020325,
+      "offset": 226600
+    },
+    {
+      "source": "maestro_9bfaa49e2ad2462a",
+      "nearest": "2058351",
+      "correlation": 0.2577717900276184,
+      "offset": 761200
+    },
+    {
+      "source": "maestro_19eb5919cbaabfaa",
+      "nearest": "1486312",
+      "correlation": 0.4164888858795166,
+      "offset": 1064800
+    },
+    {
+      "source": "maestro_cb2e64a01a2faeda",
+      "nearest": "2238974",
+      "correlation": 0.43964898586273193,
+      "offset": 646800
+    },
+    {
+      "source": "maestro_6ad36f8c146bcdf4",
+      "nearest": "1874444",
+      "correlation": 0.3726685047149658,
+      "offset": 4400
+    },
+    {
+      "source": "maestro_4832ff94faec11f8",
+      "nearest": "2155132",
+      "correlation": 0.39611950516700745,
+      "offset": 807400
+    },
+    {
+      "source": "maestro_160a73633a8d11ee",
+      "nearest": "1868762",
+      "correlation": 0.3735073208808899,
+      "offset": 1124200
+    }
+  ]
+}

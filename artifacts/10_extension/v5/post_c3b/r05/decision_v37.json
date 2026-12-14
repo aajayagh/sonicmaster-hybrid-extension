@@ -178,12 +178,44 @@
     "purpose": "diagnostic on 5 s OOF training crops",
     "folds_submitted": 5,
     "receipts": "../../../../../docs/v37/LEASE.md",
-    "eligible_for_deployment": false
+    "eligible_for_deployment": false,
+    "verified": {
+      "fold_0": {
+        "clips": 588,
+        "epoch": 19,
+        "output_sha256": "533aebec2425a9582ea99ae9e8e9ba2cefe6fac5f6108ed0efefb85471af2897",
+        "checkpoint_sha256": "bb91eeb8589f3f2ed8a8ee0dcf9f5f8df3b82f93632487503c8ba65cca95abea",
+        "seconds": 5051.091008922001
+      },
+      "fold_2": {
+        "clips": 588,
+        "epoch": 20,
+        "output_sha256": "582503b379de0b4eeb7d8871cccfb58cd404c1e1c9ac5a0145f3430c38caf857",
+        "checkpoint_sha256": "66c1b55a11ccc360f3f33110580a731c28fa4809eb16512845fb6c46e04ae073",
+        "seconds": 5045.26190531
+      },
+      "fold_3": {
+        "clips": 588,
+        "epoch": 19,
+        "output_sha256": "7e80e21e95083b8776f011e19017e61a81fba6f8bef931062f24d19f39ef2ab7",
+        "checkpoint_sha256": "1991c1785751fb956ea5a89699c0a243bc6e4b893a8f88b0f82a89ada465b595",
+        "seconds": 5023.93811933
+      },
+      "fold_4": {
+        "clips": 588,
+        "epoch": 20,
+        "output_sha256": "84768a32dd551b6d7bf9578d1aab576d3fe3c0cf2dc8b22b93e3d8b9f8814b50",
+        "checkpoint_sha256": "964e631495a3e7b7f3767c835f3cec83188b0e7c93082675c8cb57e29b77107e",
+        "seconds": 5046.000408534
+      }
+    },
+    "temporary_readers": "revoked, verified 403 for both on 14 Dec"
   },
   "A1": {
     "state": "IN_PROGRESS",
     "measured": "old C3b guard replay only",
-    "preflight": "selfcheck.json"
+    "preflight": "selfcheck.json",
+    "stage": "640 files reverified. First pair rendering, second pair not started."
   },
   "EnvA0": {
     "state": "PACKAGED",

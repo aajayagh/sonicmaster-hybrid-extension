@@ -1,0 +1,166 @@
+{
+  "confirm": 420,
+  "val": 560,
+  "source_counts": [
+    60,
+    80
+  ],
+  "exact_pcm_matches": 0,
+  "max_same_window_correlation": 0.43284641617215536,
+  "same_window_above_095": 0,
+  "caution": "Approximate aligned clip similarity cannot rule out shifted overlap. No test recordings or locked metadata used.",
+  "severity": {
+    "delta_rms_db": {
+      "val": [
+        -14.091792488098141,
+        -2.528249502182007,
+        7.029687261581421
+      ],
+      "confirm": [
+        -7.998819017410278,
+        0.40052084624767303,
+        15.039827632904057
+      ]
+    },
+    "error_db_relative_to_clean": {
+      "val": [
+        -8.987009906768797,
+        -0.40765196084976196,
+        5.514022541046143
+      ],
+      "confirm": [
+        -8.697970199584962,
+        0.8142924308776855,
+        14.06727123260498
+      ]
+    },
+    "near_full_scale": {
+      "val": [
+        0.0,
+        0.0,
+        0.051244104308390055
+      ],
+      "confirm": [
+        0.0,
+        0.0,
+        0.014009863945578247
+      ]
+    }
+  },
+  "tags": {
+    "airy": {
+      "n_val": 27,
+      "n_confirm": 21,
+      "val_rate": 0.048214285714285716,
+      "confirm_rate": 0.05
+    },
+    "big": {
+      "n_val": 34,
+      "n_confirm": 28,
+      "val_rate": 0.060714285714285714,
+      "confirm_rate": 0.06666666666666667
+    },
+    "boom": {
+      "n_val": 12,
+      "n_confirm": 11,
+      "val_rate": 0.02142857142857143,
+      "confirm_rate": 0.02619047619047619
+    },
+    "bright": {
+      "n_val": 30,
+      "n_confirm": 22,
+      "val_rate": 0.05357142857142857,
+      "confirm_rate": 0.05238095238095238
+    },
+    "clarity": {
+      "n_val": 26,
+      "n_confirm": 19,
+      "val_rate": 0.04642857142857143,
+      "confirm_rate": 0.04523809523809524
+    },
+    "clip": {
+      "n_val": 96,
+      "n_confirm": 67,
+      "val_rate": 0.17142857142857143,
+      "confirm_rate": 0.1595238095238095
+    },
+    "comp": {
+      "n_val": 89,
+      "n_confirm": 78,
+      "val_rate": 0.15892857142857142,
+      "confirm_rate": 0.18571428571428572
+    },
+    "dark": {
+      "n_val": 29,
+      "n_confirm": 27,
+      "val_rate": 0.05178571428571429,
+      "confirm_rate": 0.06428571428571428
+    },
+    "mic": {
+      "n_val": 43,
+      "n_confirm": 43,
+      "val_rate": 0.07678571428571429,
+      "confirm_rate": 0.10238095238095238
+    },
+    "mix": {
+      "n_val": 70,
+      "n_confirm": 58,
+      "val_rate": 0.125,
+      "confirm_rate": 0.1380952380952381
+    },
+    "mud": {
+      "n_val": 28,
+      "n_confirm": 24,
+      "val_rate": 0.05,
+      "confirm_rate": 0.05714285714285714
+    },
+    "punch": {
+      "n_val": 40,
+      "n_confirm": 27,
+      "val_rate": 0.07142857142857142,
+      "confirm_rate": 0.06428571428571428
+    },
+    "real": {
+      "n_val": 86,
+      "n_confirm": 63,
+      "val_rate": 0.15357142857142858,
+      "confirm_rate": 0.15
+    },
+    "small": {
+      "n_val": 24,
+      "n_confirm": 25,
+      "val_rate": 0.04285714285714286,
+      "confirm_rate": 0.05952380952380952
+    },
+    "stereo": {
+      "n_val": 81,
+      "n_confirm": 30,
+      "val_rate": 0.14464285714285716,
+      "confirm_rate": 0.07142857142857142
+    },
+    "vocal": {
+      "n_val": 39,
+      "n_confirm": 0,
+      "val_rate": 0.06964285714285715,
+      "confirm_rate": 0.0
+    },
+    "volume": {
+      "n_val": 25,
+      "n_confirm": 32,
+      "val_rate": 0.044642857142857144,
+      "confirm_rate": 0.0761904761904762
+    },
+    "warm": {
+      "n_val": 35,
+      "n_confirm": 28,
+      "val_rate": 0.0625,
+      "confirm_rate": 0.06666666666666667
+    },
+    "xband": {
+      "n_val": 66,
+      "n_confirm": 57,
+      "val_rate": 0.11785714285714285,
+      "confirm_rate": 0.1357142857142857
+    }
+  }
+}

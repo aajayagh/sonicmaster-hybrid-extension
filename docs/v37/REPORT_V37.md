@@ -71,3 +71,11 @@ Mỗi hàng có 80 nguồn/560 clip, hiệu so F111. Hai shard v2 đã chạy tr
 Đã sinh đủ 420 clip trên 60 bản độc lập và 50 trường hợp C5 riêng. Không trùng ID nguồn. Chuỗi suy hao gồm 240 Single, 120 Double và 60 Triple. Dữ liệu là piano, do đó không có nhãn vocal trong khi Val có 39. Có 30 trường hợp stereo trên 420 clip, Val có 81 trên 560. Có 22 clip bị clipping ẩn trong tập độc lập. [Phân bố](../../artifacts/10_extension/v5/post_c3b/r05/external/audit.json) · [Tham số từng clip](../../artifacts/10_extension/v5/post_c3b/r05/external/corruptions.json) · [C5](../../artifacts/10_extension/v5/post_c3b/r05/external/c5.json). Nhóm chưa chấm ứng viên. Các chỉ số chất lượng và hard gate chưa có kết luận.
 
 Ở bước tạo dữ liệu, Kaggle dừng phiên đầu do thay đổi API mô phỏng phòng. Phiên thứ hai dùng phép chuyển đổi của mã pyroomacoustics cũ, giữ nguyên seed và roster. Không có lần đánh giá xác nhận nào trước hoặc trong hai bước này.
+
+### T6.2 · Chênh lệch với Val
+
+Không trùng PCM chính xác giữa 60 đoạn độc lập và 80 đoạn Val. Tương quan lớn nhất của đặc trưng năng lượng theo thời gian khi đối chiếu cùng vị trí là 0,433. Phép kiểm này không phát hiện hết đoạn bị dịch thời gian. Mức biến đổi RMS trung vị trên 560 clip Val là −2,53 dB, trên 420 clip MAESTRO là +0,40 dB. Phân vị 90 của tỷ lệ công suất lỗi so với clean là 5,51 và 14,07 dB tương ứng. Không hiệu chỉnh các nguồn hay thay ngưỡng theo khác biệt này. [Đối chiếu mô tả về phân bố](../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json).
+
+**Kiểm thêm khi cho phép lệch mốc audio.** Dò 110 đoạn MAESTRO theo độ dịch thời gian với 500 crop C3 và lưới lấy mẫu trên 80 đoạn Val đủ độ dài. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json) có tương quan lớn nhất 0,486, không chạm mức cảnh báo 0,80. Phạm vi không bao gồm phần ngoài crop của 420 nguồn train, bản phối khác, thay tốc độ hoặc chuyển giọng. Không mở Official Test.
+
+**C3e, kiểm kê giữa lượt.** Đã kiểm bốn fold 0, 2, 3, 4. Mỗi fold đủ 84 nguồn và 588 dòng duy nhất, loss và feature hữu hạn. [Biên nhận từng fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/oof). Chưa xét thắng thua. Cả hai tài khoản phụ nhận HTTP 403 sau khi thu hồi quyền tạm, xem [biên nhận truy cập](ACCESS.jsonl).
