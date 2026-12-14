@@ -23,6 +23,17 @@ def membership(user,action,scope="crop"):
                 allow_replication(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,f'sc203-v37-seed{seed}-r1')
             assert not (CACHE/('revoked-'+suffix+'.json')).exists()
         purpose=dict(scope='T6.1 fixed learned schedule',seeds=SEEDS)
+    elif scope=='repval':
+        from .pool_contract import READER,DATASET
+        assert user==READER
+        proof=json.loads((CACHE/'val560-transfer/verified.json').read_bytes())
+        assert proof['private'] and proof['phase']=='verified' and proof['owner']+'/'+proof['dataset']==DATASET
+        slug,identifier,suffix=proof['dataset'],proof['dataset_id'],'repval-'+user
+        if action=='grant':
+            assert (CACHE/('revoked-val560-'+user+'.json')).is_file() and not (CACHE/('revoked-'+suffix+'.json')).exists()
+            from .seed_contract import allow_replication
+            allow_replication(ROOT/'artifacts/10_extension/v5/post_c3b/r05',CACHE,'sc203-v37-seedeval11-r2')
+        purpose=dict(scope='T6.1 Val scoring only',manifest_sha256=proof['manifest_sha256'])
     elif scope=='val560':
         from .pool_contract import CODEC_READER,READER,DATASET
         assert user in (READER,CODEC_READER)

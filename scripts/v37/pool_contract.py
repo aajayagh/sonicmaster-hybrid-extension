@@ -15,10 +15,12 @@ CODEC='sc203-v37-codec0-r2'
 SCORES=[f'sc203-v37-arm-score{i}-r2' for i in range(4)]
 JOBS={PREFLIGHT,MIX,ORACLE,CODEC,*SCORES}
 TAIL='sc203-v37-m1tail0-r1'
-ALL_JOBS=JOBS|{CODEC_ONLY,TAIL}
+VAL_REPS={f'sc203-v37-seedeval{i}-r2':i for i in (1,2,11,12)}
+ALL_JOBS=JOBS|{CODEC_ONLY,TAIL}|set(VAL_REPS)
 
 
 def package_file(slug):
+    if slug in VAL_REPS:return f'seed_evaluation_{VAL_REPS[slug]}_package.json'
     return {CODEC_ONLY:'codec_pool_package.json',TAIL:'m1_tail_package.json'}.get(slug,'val_pool_packages.json')
 
 
@@ -27,6 +29,11 @@ def digest(path):
 
 
 def mounts(slug):
+    if slug in VAL_REPS:
+        i=VAL_REPS[slug]
+        parent=f'sc203-v37-seed{20261201+i-10}-r1' if i>10 else f'sc203-v37-seedeval{i+10}-r2'
+        return dict(kernel_sources=[READER+'/'+PREFLIGHT,READER+'/'+parent],dataset_sources=[DATASET],
+                    enable_gpu=i>10,enable_internet=False)
     if slug==CODEC_ONLY:
         return dict(kernel_sources=[],dataset_sources=[DATASET,ASSETS],enable_gpu=True,enable_internet=True)
     if slug not in ALL_JOBS:
@@ -51,7 +58,8 @@ def validate_package(slug,meta,owner):
 
 def check_assignment(slug,meta,owner,cache):
     validate_package(slug,meta,owner)
-    marker=json.loads((cache/('grant-val560-'+owner+'.json')).read_bytes())
+    scope='repval' if slug in VAL_REPS else 'val560'
+    marker=json.loads((cache/('grant-'+scope+'-'+owner+'.json')).read_bytes())
     assert marker['action']=='grant' and marker['phase']=='verified' and marker['role']=='READER'
     assert marker['reader']==owner and marker['owner']+'/'+marker['dataset']==DATASET
     root=Path('artifacts/10_extension/v5/post_c3b/r05')
@@ -62,6 +70,12 @@ def check_assignment(slug,meta,owner,cache):
     if slug not in (PREFLIGHT,CODEC_ONLY):
         rec=json.loads((root/'pool-mount0/pool_ready.json').read_bytes())
         assert rec['pool']['manifest_sha256']==lock['manifest_sha256']
+    if slug in VAL_REPS:
+        i=VAL_REPS[slug]
+        assert marker['scope']=='T6.1 Val scoring only'
+        assert lock['candidate']==digest(root/'candidate.json') and lock['protocol']==digest(root/'protocol_seed_execution.json')
+        assert lock['trained']==digest(root/f'seed{20261201+i%10}/receipt.json')
+        if i<10:assert lock['render']==digest(root/f'seedeval{i+10}/seeds_manifest.json')
     if slug in SCORES or slug==TAIL:
         assert (root/'mix0/m1_manifest.json').is_file()
     if slug==TAIL:

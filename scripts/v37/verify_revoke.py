@@ -12,6 +12,10 @@ def main(scope="crop"):
         from .pool_contract import READER
         assert OWNER==READER
         ref,suffix=PRIMARY+'/sc203-v5-c3-clean-5s','seed-'+OWNER
+    elif scope=='repval':
+        from .pool_contract import READER,DATASET
+        assert OWNER==READER
+        ref,suffix=DATASET,'repval-'+OWNER
     elif scope=='val560':
         from .pool_contract import CODEC_READER,READER,DATASET
         assert OWNER in (READER,CODEC_READER)

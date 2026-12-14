@@ -78,5 +78,62 @@ class SeedMetadata(unittest.TestCase):
                 pooled_training(slug,READER,root,src,R)
 
 
+    def test_individual_render_and_score_resources(self):
+        from .pool_contract import READER, DATASET, PREFLIGHT, mounts, validate_package
+        for i,seed in enumerate(SEEDS,1):
+            render=f'sc203-v37-seedeval{10+i}-r2'
+            score=f'sc203-v37-seedeval{i}-r2'
+            for job,gpu,parent in [(render,True,f'sc203-v37-seed{seed}-r1'),(score,False,render)]:
+                actual=mounts(job)
+                self.assertEqual(actual,dict(enable_gpu=gpu,enable_internet=False,dataset_sources=[DATASET],
+                                              kernel_sources=[READER+'/'+PREFLIGHT,READER+'/'+parent]))
+                meta=dict(id=READER+'/'+job,is_private=True,**actual)
+                validate_package(job,meta,READER)
+                for extra in [{'enable_gpu':not gpu},{'kernel_sources':['wrong']},{'enable_internet':True},
+                              {'dataset_sources':['maitvng/sc203-v5-c3-clean-5s']}]:
+                    with self.assertRaises(ValueError):
+                        validate_package(job,{**meta,**extra},READER)
+        with self.assertRaises(ValueError):
+            mounts('sc203-v37-seedeval13-r2')
+
+    def test_replication_order_and_deduplication(self):
+        from .pool_contract import READER
+        with TemporaryDirectory(dir=CACHE) as tmp:
+            cache=Path(tmp)
+            receipts=cache/'receipts'
+            receipts.mkdir()
+            slug='sc203-v37-seedeval11-r2'
+            training='sc203-v37-seed20261202-r1'
+            (receipts/training).write_text(json.dumps(dict(ref=READER+'/'+training,stage='submitted')))
+            allow_replication(R,cache,slug)
+            with self.assertRaises(ValueError):
+                allow_replication(R,cache,'sc203-v37-seedeval0-r1')
+            with self.assertRaises(FileNotFoundError):
+                allow_replication(R,cache,'sc203-v37-seedeval12-r2')
+            (receipts/slug).touch()
+            with self.assertRaises(ValueError):
+                allow_replication(R,cache,slug)
+
+    def test_return_is_measurements_only(self):
+        from . import seed_return as transport
+        with TemporaryDirectory(dir=CACHE) as tmp:
+            root=Path(tmp)
+            expected=dict(candidate='fixture',execution='fixture',seeds={})
+            for seed in SEEDS:
+                scores={}
+                for name in ['receipt.json','spectral.json','pq.json','embeddings.npz']:
+                    file=root/(str(seed)+'_'+name.replace('.','_')+'.bin')
+                    file.write_bytes(('fixture-'+name).encode())
+                    scores[name]=sha256(file.read_bytes()).hexdigest()
+                expected['seeds'][str(seed)]=scores
+            (root/'dataset-metadata.json').write_text(json.dumps(dict(id=transport.TARGET)))
+            (root/transport.INDEX).write_text(json.dumps(expected))
+            with patch.object(transport,'FOLDER',root),patch.object(transport,'expected',return_value=expected):
+                self.assertTrue(transport.package()['private'])
+                (root/'extra.pt').touch()
+                with self.assertRaises(AssertionError):
+                    transport.package()
+
+
 if __name__=='__main__':
     unittest.main()

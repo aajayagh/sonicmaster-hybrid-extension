@@ -48,20 +48,21 @@ def verify_owner():
         print(json.dumps(record),file=stream)
 
 
-def verify_reader():
+def verify_reader(scope='val560'):
     check()
     assert OWNER in (READER,CODEC_READER)
-    grant=json.loads((CACHE/('grant-val560-'+OWNER+'.json')).read_bytes())
+    assert scope in ('repval','val560') and (scope!='repval' or OWNER==READER)
+    grant=json.loads((CACHE/('grant-'+scope+'-'+OWNER+'.json')).read_bytes())
     assert grant['expected_access'] and not grant['preexisting']
     assert grant['owner']+'/'+grant['dataset']==DATASET
     listing=authenticate(OWNER).dataset_list_files(DATASET,page_size=100)
     assert any(item.name=='pool_val560.json' and item.total_bytes==(PACKAGE/item.name).stat().st_size
                for item in listing.files)
-    rec=dict(action='reader_check',time=now(),account=OWNER,ref=DATASET,can_list=True)
+    rec=dict(action='reader_check',time=now(),account=OWNER,ref=DATASET,can_list=True,scope=scope)
     with JOURNAL.open('a') as stream:
         print(json.dumps(rec),file=stream)
     print('Scoped reader verified')
 
 
 if __name__=='__main__':
-    {'owner':verify_owner,'reader':verify_reader}[sys.argv[1]]()
+    {'owner':verify_owner,'reader':verify_reader,'repval':lambda:verify_reader('repval')}[sys.argv[1]]()

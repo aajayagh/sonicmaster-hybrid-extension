@@ -117,28 +117,29 @@ def build(stage,part,attempt):
     if stage=='seedeval':
         from .seed_contract import allow_replication
         from .pool_contract import digest
-        assert part in range(4) and attempt==1 and OWNER==PRIMARY
-        allow_replication(R,CACHE,f'sc203-v37-seedeval{part}-r1')
+        assert part in (1,2,3,11,12) and attempt==2
+        assert OWNER==(PRIMARY if part==3 else READER)
+        allow_replication(R,CACHE,f'sc203-v37-seedeval{part}-r2')
         paths+=['scripts/v37/export.py','scripts/v37/summary.py','scripts/v37/transfer.py']
         extra['candidate.json']=(R/'candidate.json').read_bytes()
-        k=json.loads(extra['candidate.json'])['kappa']
-        pins={'candidate':digest(R/'candidate.json'),
-              'trained':{str(i):digest(R/f'seed{i}/receipt.json') for i in (20261202,20261203)},
-              'versions':json.loads((R/'export0/receipt.json').read_bytes())['versions']}
-        if part==0:
+        policy=json.loads((R/'protocol_seed_execution.json').read_bytes())
+        assert policy['candidate']==digest(R/'candidate.json') and policy['baseline']==digest(R/'export0/receipt.json')
+        seeds=(20261202,20261203) if part==3 else (20261201+part%10,)
+        pins={'candidate':policy['candidate'],'execution':digest(R/'protocol_seed_execution.json'),
+              'trained':{str(i):digest(R/f'seed{i}/receipt.json') for i in seeds},
+              'versions':policy['versions']}
+        if part<10:
+            pins['renders']={str(s):digest(R/f'seedeval{10+(s-20261201)}/seeds_manifest.json') for s in seeds}
+        if part==3:
             from .seed_return import BASE as transfer,NAME as stage_name,package as validate_return
             proof=json.loads((transfer/'verified.json').read_bytes())
             assert proof['phase']=='verified' and proof['manifest_sha256']==validate_return()['manifest_sha256']
-            datasets.append(stage_name)
             pins['replication_manifest']=proof['manifest_sha256']
-        else:
-            pins['render']=digest(R/'seedeval0/seeds_manifest.json')
-            kernels.append('sc203-v37-seedeval0-r1')
-        if part==3:
             pins['scores']=[digest(R/f'seedeval{i}/receipt.json') for i in (1,2)]
-            pins['baseline']=digest(R/('export2' if k else 'export0')/'receipt.json')
-            kernels+=['sc203-v37-seedeval1-r1','sc203-v37-seedeval2-r1']
-            kernels+=['sc203-v37-export2-r1' if k else 'sc203-v37-export0-r1']
+            pins['baseline']=policy['baseline']
+            kernels.append('sc203-v37-export0-r1')
+            datasets.append(stage_name)
+            extra['training_history.json']=json.dumps({str(i):json.loads((R/f'seed{i}/receipt.json').read_bytes()) for i in seeds}).encode()
         extra['seed_lock.json']=json.dumps(pins,sort_keys=True).encode()
     if stage=='selfcheck':
         paths+=['scripts/v37/export.py','scripts/v37/summary.py']
@@ -150,7 +151,7 @@ def build(stage,part,attempt):
     short_name=stage.replace('_','-')
     slug=f'sc203-v37-{short_name}{part}-r{attempt}'
     gpu=stage in ('m3route','render','mix','blind','oracle','codec','seedeval')
-    if stage=='seedeval':gpu=part==0
+    if stage=='seedeval':gpu=part in (11,12)
     internet=stage in ('codec','listening_job')
     if OWNER==PRIMARY and attempt>=3 and stage in ('blind','summary','arm_score'):
         deps={'sc203-v37-summary1-r2':'sc203-v37-summary1-r3','sc203-v37-blind0-r2':'sc203-v37-blind0-r3',

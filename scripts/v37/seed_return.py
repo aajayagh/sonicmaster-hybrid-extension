@@ -1,4 +1,4 @@
-"""Private transport of only two pinned training outputs to the Val scoring owner."""
+"""Return two sets of private score files only. No weights, waveforms or raw archives."""
 import contextlib
 import io
 import json
@@ -11,9 +11,9 @@ from .stage_val_pool import JOURNAL
 from .seed_contract import SEEDS, validate_training
 from .confirm_contract import validate_lock
 
-NAME='sc203-v37-stability-r1'
+NAME='sc203-v37-stability-r2'
 TARGET=PRIMARY+'/'+NAME
-BASE=CACHE/'replication-transfer'
+BASE=CACHE/'replication-scores'
 FOLDER=BASE/NAME
 INDEX='replication_files.json'
 
@@ -29,16 +29,21 @@ def expected():
     protocol=read(R/'protocol_A1.json')
     split=read(R.parents[1]/'clean_retrain/clean_splits.json')
     files={}
-    for seed in SEEDS:
-        slug=f'sc203-v37-seed{seed}-r1'
+    for i,seed in enumerate(SEEDS,1):
+        slug=f'sc203-v37-seedeval{i}-r2'
         job=read(CACHE/'receipts'/slug)
         assert job['ref']==READER+'/'+slug and job['stage']=='submitted'
         assert digest(CACHE/'packages'/slug/'kernel.py')==job['job_sha']
-        p=R/f'seed{seed}/receipt.json'
+        validate_training(read(R/f'seed{seed}/receipt.json'),seed,protocol,split)
+        p=R/f'seedeval{i}/receipt.json'
         d=read(p)
-        validate_training(d,seed,protocol,split)
-        files[str(seed)]=dict(receipt=digest(p),checkpoint=d['checkpoint_sha256'])
-    return dict(candidate=digest(R/'candidate.json'),seeds=files)
+        assert d['arms']==[str(seed)] and (d['clips'],d['sources'])==(560,80)
+        assert d['versions']==read(R/'export0/receipt.json')['versions']
+        assert d['candidate']==digest(R/'candidate.json') and d['execution']==digest(R/'protocol_seed_execution.json')
+        assert d['render']==digest(R/f'seedeval{10+i}/seeds_manifest.json')
+        assert set(d['scores'])=={'pq.json','spectral.json','embeddings.npz'}
+        files[str(seed)]={**d['scores'],'receipt.json':digest(p)}
+    return dict(candidate=digest(R/'candidate.json'),execution=digest(R/'protocol_seed_execution.json'),seeds=files)
 
 
 def store_once(p,payload):
@@ -56,20 +61,20 @@ def retrieve():
     binding=expected()
     api=authenticate(READER)
     FOLDER.mkdir(mode=0o700,parents=True,exist_ok=True)
-    for seed in SEEDS:
-        slug=f'sc203-v37-seed{seed}-r1'
+    for i,seed in enumerate(SEEDS,1):
+        slug=f'sc203-v37-seedeval{i}-r2'
         assert state(api,READER+'/'+slug)=='COMPLETE'
-        src,=get(api,slug,r'^out/c4_v3_learned/best[.]pt$')
-        assert src.stat().st_size<25_000_000
-        assert digest(src)==binding['seeds'][str(seed)]['checkpoint']
-        # Only transport bytes here. The model loader runs on Kaggle.
-        store_once(FOLDER/f'rep_{seed}.bin',src.read_bytes())
-        store_once(FOLDER/f'rep_{seed}.json',(R/f'seed{seed}/receipt.json').read_bytes())
-    meta=dict(id=TARGET,title='SC203 V37 Stability R1',licenses=[{'name':'other'}],
-              description='Private SC203 Stage 2 replication checkpoints and training receipts for fixed Val assessment only.')
+        outputs=get(api,slug,rf'^replicate_{seed}/(receipt[.]json|pq[.]json|spectral[.]json|embeddings[.]npz)$')
+        expected_files=binding['seeds'][str(seed)]
+        assert len(outputs)==4 and {p.name for p in outputs}==set(expected_files)
+        for src in outputs:
+            assert digest(src)==expected_files[src.name]
+            store_once(FOLDER/(str(seed)+'_'+src.name.replace('.','_')+'.bin'),src.read_bytes())
+    meta=dict(id=TARGET,title='SC203 V37 Stability R2',licenses=[{'name':'other'}],
+              description='Private SC203 paired Val score receipts, spectral measurements, PQ and embeddings only.')
     for filename,data in [(INDEX,binding),('dataset-metadata.json',meta)]:
         store_once(FOLDER/filename,json.dumps(data,indent=2).encode())
-    print('Verified both checkpoint payloads for private transfer',digest(FOLDER/INDEX))
+    print('Verified 8 private measurement files',digest(FOLDER/INDEX))
 
 
 def package():
@@ -78,14 +83,14 @@ def package():
     assert read(FOLDER/INDEX)==data and read(FOLDER/'dataset-metadata.json')['id']==TARGET
     names={INDEX,'dataset-metadata.json'}
     for seed,elems in data['seeds'].items():
-        for suffix,field in [('bin','checkpoint'),('json','receipt')]:
-            name=f'rep_{seed}.{suffix}'
+        for key,expected_digest in elems.items():
+            name=seed+'_'+key.replace('.','_')+'.bin'
             names.add(name)
             path=FOLDER/name
-            assert not path.is_symlink() and digest(path)==elems[field]
+            assert not path.is_symlink() and digest(path)==expected_digest
     assert names=={p.name for p in FOLDER.iterdir()}
     return dict(action='private_stage',owner=PRIMARY,dataset=NAME,private=True,
-                scope='Two registered Stage 2 replicates only',manifest_sha256=digest(FOLDER/INDEX))
+                scope='Val metrics and embeddings only, no weights or audio',manifest_sha256=digest(FOLDER/INDEX))
 
 
 def upload():

@@ -33,6 +33,19 @@ def allow_replication(root,cache,slug):
     protocol=json.loads((root/'confirm_protocol.json').read_bytes())
     require(protocol['deployment_seed']==candidate['seed']==20261201 and protocol['replicate_seeds']==list(SEEDS),
             'Unregistered seed list')
+    if slug.startswith('sc203-v37-seedeval'):
+        from .pool_contract import VAL_REPS, READER
+        require(slug in VAL_REPS or slug=='sc203-v37-seedeval3-r2','Retired or unknown seedeval route')
+        require(not (cache/'receipts/sc203-v37-seedeval0-r1').exists(),'Other render attempt already exists')
+        stage=VAL_REPS.get(slug,3)
+        for seed in SEEDS if stage==3 else [20261201+stage%10]:
+            t=json.loads((cache/'receipts'/f'sc203-v37-seed{seed}-r1').read_bytes())
+            require(t['ref']==f'{READER}/sc203-v37-seed{seed}-r1' and t['stage']=='submitted','Training assignment drift')
+            d=json.loads((root/f'seed{seed}/receipt.json').read_bytes())
+            validate_training(d,seed,json.loads((root/'protocol_A1.json').read_bytes()),
+                json.loads((root.parents[1]/'clean_retrain/clean_splits.json').read_bytes()))
+        require(not list((cache/'receipts').glob(slug.rsplit('-r',1)[0]+'-r*')),'Evaluation stage already attempted')
+        return
     if slug.startswith('sc203-v37-seed2'):
         require(slug in [f'sc203-v37-seed{i}-r1' for i in SEEDS],'Unknown training package')
         prior=list((cache/'receipts').glob(slug.rsplit('-r',1)[0]+'-r*'))

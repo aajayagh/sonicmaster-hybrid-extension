@@ -287,3 +287,9 @@ Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ 
 [Tài khoản dự phòng](../../artifacts/10_extension/v5/post_c3b/r05/external_route.json) đã đọc được đúng năm nguồn riêng tư. [Kiểm tra CPU](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) đối chiếu đúng SHA, thời lượng, số kênh, ánh xạ 420 clip từ 60 nguồn, checkpoint và phiên bản bộ chấm. Không có clip nào được suy luận hoặc chấm điểm trong phép kiểm này.
 
 Đã gửi một lượt suy luận duy nhất, giữ nguyên SHA của [gói đã đóng](../../artifacts/10_extension/v5/post_c3b/r05/independent_render_package.json). Chưa có kết quả xác nhận độc lập. Việc chuyển tài khoản không thay đổi cấu hình hay quyết định đóng C4.
+
+### T6.1 · Kiểm chứng lần huấn luyện lặp đầu tiên
+
+**Seed 20261202 đã huấn luyện xong và chọn epoch 19 theo lịch v3.** [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) khớp radar, deadzone, danh sách 420 nguồn train và 80 nguồn Val, gồm 2.940 và 560 crop. Thời gian huấn luyện trên Kaggle là 6.915,44 giây. SHA-256 checkpoint là `6ddbd15089ec776f78544bf2519c24e92344d54954e79c5c27a72d24f5d474da`.
+
+[Đánh giá Val trọn đoạn](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_11_package.json) của seed này đã được gửi song song khi seed 20261203 còn xếp hàng. Đây là kết quả kiểm quy trình huấn luyện. Chưa đủ điểm ghép cặp, CI, kiểm biên PQ và hard gate của hai lượt lặp để kết luận về độ ổn định. Giữ seed gốc 20261201.
