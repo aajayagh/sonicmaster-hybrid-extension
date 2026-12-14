@@ -141,3 +141,5 @@
 - 05:47 VN. [Kiểm thử CPU](../../artifacts/10_extension/v5/post_c3b/r05/longqa.json) đạt đủ bảy ca với số liệu giả lập. Lần đối soát đầu không xác định được trạng thái ba kernel cũ nên bộ điều phối chưa gửi. API xác nhận cả ba COMPLETE, không có biên nhận gửi mới. Sau khi kiểm lại toàn bộ tài khoản, đã gửi đúng một longqa-r1. Không gắn dữ liệu và không dùng GPU.
 
 - 05:55 VN. Rà lại [phân tách T10](RECONCILE.md) theo SHA và nhóm. Đã bổ sung bảng C3c.3, đóng góp Shapley C3d và bốn mức M1 vào hai bản sao. Giữ riêng X3 WAV của r04 và A1 FLAC của r05. Ghi rõ không thể nội suy tại hai mức PQ của EnvA0. Đã kiểm đường dẫn tới số liệu trong hai bản thảo.
+
+- 06:15 VN. Sau xác nhận COMPLETE của Kaggle, đã đối chiếu [lượt xuất 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) với bản kê 20261202, cùng thứ tự 560 ID và cùng phiên bản thư viện. Đã gửi seedeval2-r2 đúng một lần trên CPU tại hoangan269. Các tệp Python của hai gói chấm giống nhau. Chưa thu quyền repval khi lượt chấm còn cần dữ liệu.

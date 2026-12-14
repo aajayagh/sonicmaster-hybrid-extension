@@ -619,3 +619,7 @@ SHA-256 của checkpoint thứ hai là `f143ef55fb5b34f8a4212e34e3efa95925a839d6
 ### T10.4 · Bổ sung các bảng đối chứng vào bản thảo
 
 **Cả hai bản sao đã có bảng xuất X1–X4, phân rã C3d và bốn mức M1 cạnh EnvA0.** [Bản tiếng Việt](drafts/Report-v5.md) và [bản TeX](drafts/SC203_Week05_Music_Restoration.tex) lấy trực tiếp các ước lượng và CI đã có từ r04 và r05. Mốc X1 sau cân RMS cho bright 0,06357. Từ X2 sau kẹp biên đến X4, chỉ số này xấp xỉ 0,06282. [Bảng gốc](../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json). Tất cả các điểm này vượt ngưỡng 0,05. Chưa thêm kết quả đa seed, C5 hoặc bài dài khi chưa có số đầy đủ.
+
+### T6.1 · Đủ đầu ra PCM24 cho cả hai lần lặp
+
+**Lượt lặp cuối đã xuất đủ 560 clip trên 80 nguồn Val.** [Bản kê 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) có đủ SHA từng đầu ra, thời gian 1.232,58 giây và đỉnh cấp phát 757.650.432 byte trên GPU. [Lượt chấm CPU](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_2_package.json) dùng đúng bản kê này. Chưa có CI95, kết luận về biên PQ −0,05 hoặc hard gate cho các seed lặp trước khi tổng hợp cả ba.

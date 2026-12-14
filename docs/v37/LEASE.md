@@ -141,3 +141,5 @@
 - 2026-12-15T05:38:02+07:00 hoangan269/sc203-v37-seedeval12-r2 · GPU · API còn 23.45379 giờ GPU, dùng 6.54621, giữ 0.00000. 0 phiên (0 GPU, 0 CPU). SHA-256 db527456cd579aefec3f6c57dca54faa5a977abee19f27e9a7aca49fcdf10f6d.
 
 - 2026-12-15T05:46:55+07:00 maitvng/sc203-v37-longqa-r1 · CPU · API còn 7.38769 giờ GPU, dùng 22.61231, giữ 0.00000. 0 phiên (0 GPU, 0 CPU). SHA-256 b24dd53355d647e8362a13d2514700c97a90d6ad2466103ec8c335b8496db273.
+
+- 2026-12-15T06:15:52+07:00 hoangan269/sc203-v37-seedeval2-r2 · CPU · API còn 23.05807 giờ GPU, dùng 6.94193, giữ 0.00000. 0 phiên (0 GPU, 0 CPU). SHA-256 aca5e565263439ba383ee9cd005e995bee48dfe39159e03f7dbe1a5de08939b2.

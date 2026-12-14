@@ -1,0 +1,20 @@
+{
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "protocol": "24ad83e4d1701ffe3340c866a0d75ec82f4d2f7910c53ee9073d36109fb9b225",
+  "trained": "3088d825ee18196429de8db8889874c6135ded65b1b5c0b4e7a8e45d8fc4d7bb",
+  "seed": 20261203,
+  "manifest_sha256": "35f45e7b3731e8845410564f577ba03da0d6d251365225ce1520b021f916bbea",
+  "jobs": {
+    "sc203-v37-seedeval2-r2": {
+      "sha256": "aca5e565263439ba383ee9cd005e995bee48dfe39159e03f7dbe1a5de08939b2",
+      "metadata_sha256": "490c6608098af8f306c86c96724a2c139d75aafc4b3ed3bc09c42b426f8e31fa",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-val560-r1",
+        "hoangan269/sc203-v37-pool-mount0-r1",
+        "hoangan269/sc203-v37-seedeval12-r2"
+      ]
+    }
+  },
+  "render": "1ad05e68511578707169b3e9f591b5420178b77c84d5eb395821c300708602a0"
+}
