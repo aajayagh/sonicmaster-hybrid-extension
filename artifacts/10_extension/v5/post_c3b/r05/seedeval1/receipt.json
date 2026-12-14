@@ -1,0 +1,25 @@
+{
+  "arms": [
+    "20261202"
+  ],
+  "clips": 560,
+  "sources": 80,
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "seconds": 3642.419980731,
+  "render": "9cdb0655f9fb31f16327996856d2f46c74043f0878c87ca4ba99778ad7ebd3b5",
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "execution": "24ad83e4d1701ffe3340c866a0d75ec82f4d2f7910c53ee9073d36109fb9b225",
+  "scores": {
+    "pq.json": "943f06a79079febd2a4d096adce63b43b4c525a26fb5ba7f733cfe81b50b378a",
+    "spectral.json": "df897e19c02d7d9fd4dacbe984b97eff88846c5610b731f0f9f156ddeaca8da8",
+    "embeddings.npz": "bb0adaa10ae9288e3657794032ca3dcdff224d46ccd1b19794651a040b06ebe1"
+  }
+}

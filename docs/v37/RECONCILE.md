@@ -17,9 +17,9 @@
 | C3d.4 | DONE. Cả hai v2 COMPLETE, đủ 560, [tổng hợp](../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json). |
 | C3d.5 | Đã kiểm [2.800 dòng](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength.csv), năm mức trên đủ 560 ID. |
 | C3d.6 | Đã gửi codec0-r3. Cần kết quả smoke từ GPU trước khi diễn giải. |
-| C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Chưa có M3 toàn bài. |
+| C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Đã kiểm [chính sách M3 trên 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json). Chưa có bảng hiệu ghép cặp. |
 | M | M1, M2 và EnvA0 đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
-| Xác nhận | Đã kiểm 470 bản A0. Lượt suy luận độc lập duy nhất đã gửi. Đã có biên nhận huấn luyện seed 20261202, chưa có điểm xác nhận. |
+| Xác nhận | Đã kiểm 470 bản A0. Lượt suy luận độc lập duy nhất đã gửi. Đã có [biên nhận chấm seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json), chưa có số đa seed hoặc điểm xác nhận độc lập. |
 | C4 | ĐÓNG. Không có quyết định qua gate. |
 
 ## Bảng đầu plan cuối

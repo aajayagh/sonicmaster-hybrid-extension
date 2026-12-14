@@ -1,0 +1,13 @@
+{
+  "run_id": "r05",
+  "purpose": "T10.3 reporting only, before packaging the ten full tracks. No new inference arm, source choice, filter, alignment, grid, or threshold.",
+  "protocol": "d0940d0cbef5b04571d9d9767e7bf884617435141ec274cfc5096249f7e0836e",
+  "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+  "sample_rate": 44100,
+  "max_lag_samples": 512,
+  "time": "Synchronize CUDA at the start, after teacher inference, after the PCM16 bridge, before PCM24 export and after readback. Retain original total, A0 and V5 including both I/O times. Also report separate durations for PCM16 I/O, V5 alignment and inference, and PCM24 I/O. No warmup exclusion. Loading, input degradation and subsequent diagnostic summaries are outside the interval.",
+  "memory": "Peak CUDA allocated bytes during the timed pass with A0 and the chosen V5 resident. Release the unused Base-CTF before measurement. Record device and resident bytes. Do not use reserved bytes as peak allocation.",
+  "lag": "After timing, use the existing estimate_lag_samples function with a +/-512-sample search on the same filtered input against A0 and V5 readback. Positive lags mean delayed output. Report boundary hits. This diagnostic is separate from wall time and does not measure streaming latency.",
+  "boundary_qa": "6bb8de08e8c76155d5bf18a11cfbad902062f69c95f3ba4b77c25ad38a07b6dc",
+  "qa_worker": "0482c41dcdf55f0d1fbee8465ff878b4c386d97cf74db8e9120e6cc664b01af9"
+}

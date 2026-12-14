@@ -164,3 +164,60 @@ class TestM3Report(unittest.TestCase):
                 del group['paired_contrasts'][key]
                 with self.subTest(label=label), self.assertRaisesRegex(ValueError, 'Missing M3 contrast'):
                     verify_m3(R, changed)
+
+
+class TestLongTiming(unittest.TestCase):
+    def fixture(self):
+        rows = []
+        for track in load(R/'external/maestro_manifest.json')['rows']:
+            if 'long_frames' not in track:
+                continue
+            n = track['long_frames']
+            duration = n / 44100
+            starts = list(range(0, n + 1, 4 * 44100))
+            if starts[-1] != n:
+                starts.append(n)
+            row = {
+                'id': track['source_id'], 'frames': n, 'duration': duration, 'u_chunks': [.5] * len(starts),
+                'a0_seconds': 10., 'pcm16_io_seconds': 1., 'v5_compute_seconds': 4., 'pcm24_io_seconds': 1.,
+                'seconds': 16., 'v5_including_io': 6., 'rtf': 16. / duration, 'v5_rtf': 6. / duration,
+                'resident_bytes': 20, 'vram_bytes': 50,
+                'lag': {'A0': {'samples': -512, 'at_limit': True}, 'candidate': {'samples': 0, 'at_limit': False}},
+            }
+            for sec in (4, 20):
+                step = sec * 44100
+                joins = set(range(step, n - 1024 + 1, step))
+                if sec == 4:
+                    joins.add(n - step)
+                for arm in ('input', 'teacher', 'output'):
+                    row[f'{arm}_{sec}s'] = {
+                        'n': len(joins),
+                        'at_join': {'abs_energy_db': {'n': len(joins), 'undefined': 0},
+                                    'phase_distance': {'n': len(joins) - 1, 'undefined': 1}},
+                    }
+            rows.append(row)
+        return {'device': 'fixture', 'torch_version': 'fixture', 'rows': rows,
+                'build': {'stage': 'long', 'pinned_inputs': {'long_timing': sha(R/'protocol_long_timing.json')}}}
+
+    def test_timing_and_windows(self):
+        from .verify_followup import verify_long
+        data = self.fixture()
+        verify_long(R, data)
+        for field, value in [('frames', 0), ('vram_bytes', 19), ('seconds', 20.), ('v5_compute_seconds', -1.),
+                             ('v5_rtf', float('nan')), ('u_chunks', []), ('lag', {})]:
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                wrong = deepcopy(data)
+                wrong['rows'][0][field] = value
+                verify_long(R, wrong)
+        wrong = deepcopy(data)
+        wrong['rows'][0]['lag']['A0']['at_limit'] = False
+        with self.assertRaisesRegex(ValueError, 'lag'):
+            verify_long(R, wrong)
+        wrong = deepcopy(data)
+        wrong['rows'][0]['output_4s']['at_join']['phase_distance']['undefined'] = 0
+        with self.assertRaisesRegex(ValueError, 'boundary'):
+            verify_long(R, wrong)
+        wrong = deepcopy(data)
+        wrong['rows'][0]['input_20s']['n'] -= 1
+        with self.assertRaisesRegex(ValueError, 'boundary'):
+            verify_long(R, wrong)

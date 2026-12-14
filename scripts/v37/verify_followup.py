@@ -1,4 +1,4 @@
-"""Cross-check reported Val summaries before archiving. No score estimation or selection."""
+"""Cross-check reported measurements before archiving. No score estimation or selection."""
 from math import isclose, isfinite
 
 from .confirm_contract import validate_lock
@@ -142,3 +142,50 @@ def verify_m3(root, data):
             effect = row['relative_improvement']
             require(effect['valid_draws'] + effect['undefined_draws'] == counts['draws'],
                     'Unaccounted M3 bootstrap draws')
+
+
+def verify_long(root, data):
+    """Check timing and frame-count metadata without recomputing any audio measurements."""
+    timing = load(root/'protocol_long_timing.json')
+    protocol = load(root/'protocol_long.json')
+    build = data['build']
+    require(build['stage'] == 'long' and build['pinned_inputs']['long_timing'] ==
+            sha(root/'protocol_long_timing.json'), 'Unexpected timing protocol')
+    require(timing['protocol'] == sha(root/'protocol_long.json') and
+            timing['candidate'] == sha(root/'candidate.json'), 'Long-track evidence changed')
+    manifest = root/'external/maestro_manifest.json'
+    require(sha(manifest) == protocol['manifest_sha256'], 'Changed long-track roster')
+    expected = {row['source_id']: row['long_frames'] for row in load(manifest)['rows'] if 'long_sha256' in row}
+    require(len(expected) == len(data['rows']) == 10 and
+            set(expected) == set(protocol['long_sha256']) == {r['id'] for r in data['rows']},
+            'Unexpected full-track sources')
+    require(data['device'] and data['torch_version'], 'Missing execution environment')
+    sr = timing['sample_rate']
+    limit = timing['max_lag_samples']
+    for row in data['rows']:
+        frames = expected[row['id']]
+        require(row['frames'] == frames and isclose(row['duration'], frames / sr), 'Unexpected duration')
+        seconds = [row[k] for k in ('a0_seconds', 'pcm16_io_seconds', 'v5_compute_seconds', 'pcm24_io_seconds')]
+        require(all(isfinite(v) and v > 0 for v in seconds), 'Invalid stage duration')
+        require(isclose(sum(seconds), row['seconds']) and isclose(sum(seconds[1:]), row['v5_including_io']),
+                'Stage durations do not cover wall time')
+        require(isclose(row['rtf'] * row['duration'], row['seconds']) and
+                isclose(row['v5_rtf'] * row['duration'], row['v5_including_io']), 'Incorrect RTF')
+        require(0 < row['resident_bytes'] <= row['vram_bytes'], 'Peak below resident allocation')
+        require(set(row['lag']) == {'A0', 'candidate'}, 'Missing lag observation')
+        for rec in row['lag'].values():
+            lag = rec['samples']
+            require(type(lag) is int and abs(lag) <= limit and rec['at_limit'] is (abs(lag) == limit),
+                    'Invalid lag or missing search-limit flag')
+        hop = 4 * sr
+        require(len(row['u_chunks']) == 1 + (frames + hop - 1) // hop, 'Unexpected chunk count')
+        for period in (4, 20):
+            step = period * sr
+            count = (frames - 1024) // step + int(period == 4 and frames % step != 0)
+            for arm in ('input', 'teacher', 'output'):
+                grid = row[f'{arm}_{period}s']
+                require(grid['n'] == count, 'Missing boundary')
+                for metric in ('abs_energy_db', 'phase_distance'):
+                    record = grid['at_join'][metric]
+                    require(record['n'] >= 0 and record['undefined'] >= 0 and
+                            record['n'] + record['undefined'] == count, 'Unaccounted boundary observations')

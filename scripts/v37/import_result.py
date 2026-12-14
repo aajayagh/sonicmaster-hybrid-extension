@@ -228,6 +228,8 @@ def main(name):
                 assert audit['files']==6*d['selected'] and 0<=audit['max_abs_loudness_gap']<.1
                 assert sum(audit['strata'].values())==sum(audit['sampling'].values())==d['selected']
             if core=='long':
+                from .verify_followup import verify_long
+                verify_long(R,d)
                 protocol=load(R/'protocol_long.json')
                 assert d['candidate']==load(R/'candidate.json') and d['build']['candidate']==sha(R/'candidate.json')
                 assert d['build']['pinned_inputs']['long_protocol']==sha(R/'protocol_long.json')

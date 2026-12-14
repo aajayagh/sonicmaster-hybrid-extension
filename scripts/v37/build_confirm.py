@@ -73,6 +73,13 @@ def main(stage,version,phase=None):
         files.append('scripts/v37/confirm.py')
         extras['protocol_long.json']=(R/'protocol_long.json').read_bytes()
         pins['long_protocol']=pin(R/'protocol_long.json')
+        cfg=R/'protocol_long_timing.json'
+        timing=json.loads(cfg.read_bytes())
+        assert timing['protocol']==pins['long_protocol'] and timing['candidate']==pin(R/'candidate.json')
+        assert timing['boundary_qa']==pin(R/'followupqa.json')
+        assert timing['qa_worker']==json.loads((R/'followupqa.json').read_bytes())['files']['scripts/v37/long.py']
+        extras[cfg.name]=cfg.read_bytes()
+        pins['long_timing']=pin(cfg)
     extras.update(stats())
     extras['candidate.json']=(R/'candidate.json').read_bytes()
     extras['A1.json']=(R/'protocol_A1.json').read_bytes()

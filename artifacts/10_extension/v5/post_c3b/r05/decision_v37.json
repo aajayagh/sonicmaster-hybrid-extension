@@ -1149,7 +1149,7 @@
     ]
   },
   "M3": {
-    "state": "GPU_POLICY_RUNNING",
+    "state": "PCM16_SUBMITTED",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
     "reporting_supplement": "protocol_M3_report.json",
@@ -1161,7 +1161,6 @@
       "tolerance": 1e-05
     },
     "next": [
-      "sc203-v37-m30-r3",
       "sc203-v37-m31-r3"
     ],
     "offline_loss_inputs": [
@@ -1169,7 +1168,26 @@
       "m2tail0-r1"
     ],
     "base": "m3base0/m0_pcm16_loss.json",
-    "base_seconds": 957.8227568259999
+    "base_seconds": 957.8227568259999,
+    "policy": {
+      "receipt": "m3route0/policy.json",
+      "sha256": "edd2a131ecc6bdee66fb507aaccf648b332e78ac8e98e74b44925b4a1c97f121",
+      "sources": 80,
+      "clips": 560,
+      "seconds": 1338.863271521,
+      "utility_max_abs": 0.0,
+      "waveform_max_abs": 0.0,
+      "kept": {
+        "M2": 404,
+        "R0_80": 448,
+        "R0_matched": 404,
+        "R0_train": 441,
+        "R1_80": 448,
+        "R1_matched": 404,
+        "R1_train": 434
+      }
+    },
+    "pcm16_job": "sc203-v37-m30-r3"
   },
   "M4": {
     "state": "NOT_OPEN",

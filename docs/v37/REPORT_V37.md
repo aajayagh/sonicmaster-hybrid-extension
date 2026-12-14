@@ -341,3 +341,19 @@ Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ 
 **Cả 11 phép kiểm trên dữ liệu tổng hợp đều đạt.** [Biên nhận CPU Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/followupqa.json) khớp SHA của 28 tệp. Đã kiểm cách tính lại tỷ số từ các tổng, hiệu FAD khi hai quyết định trùng nhau, giữ quyết định M3 trên nhóm reverb, bốn nhóm báo cáo C5 và hai lưới nối ở 4 giây và 20 giây. Khi hai cửa sổ đều im lặng, phép kiểm đếm riêng các trường hợp không xác định được độ lệch pha.
 
 [Kiểm thử](../../scripts/v37/followupqa.py) không dùng bản ghi thật hoặc chạy mô hình. Chưa đánh giá chất lượng M3, C5 hay bài dài qua bước này.
+
+### T10.3 · Phân biệt thời gian xử lý và độ lệch tín hiệu
+
+**Đã chuẩn bị phép đo trên 10 bản MAESTRO dài. Chưa có kết quả thực nghiệm.** [Giao thức bài dài](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) giữ lưới nối 4 giây của V5 và 20 giây của A0. [Phụ lục đo thời gian](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json) ghi riêng thời gian A0, chuyển qua PCM16, căn chỉnh và suy luận V5, sau đó xuất và đọc lại PCM24. RTF toàn bài là tổng thời gian này chia cho thời lượng tín hiệu. Đỉnh bộ nhớ CUDA tính khi chỉ có A0 và ứng viên cùng được nạp.
+
+Sau khi dừng đồng hồ, đo độ lệch của từng đầu ra so với đầu vào trong phạm vi ±512 mẫu. Giá trị dương nghĩa là đầu ra trễ hơn. Khi kết quả chạm biên tìm kiếm, không thể khẳng định độ lệch thực nằm trong cửa sổ đó. Phép đo trên cả bài không cho biết thời gian người dùng phải đợi để nghe âm đầu tiên khi phát trực tiếp.
+
+### T6.1 · Hoàn tất chấm riêng lần lặp thứ nhất
+
+**Seed 20261202 đã chấm đủ 560 clip từ 80 nguồn.** [Biên nhận CPU](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json) ghi 3.642,42 giây, khớp [lượt render](../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và phiên bản bộ chấm A1. Biên nhận chứa mã băm của PQ, điểm phổ và embedding. Các tệp điểm vẫn ở tài khoản chạy riêng. Chưa gộp với 20261201 và 20261203 nên chưa báo độ lệch chuẩn, CI, biên PQ hay hard gate của các seed lặp.
+
+### T5 · M3 đạt kiểm tra kỹ thuật trên GPU
+
+**Trên 80 nguồn và 560 clip, sai lệch tuyệt đối lớn nhất của utility và waveform đều bằng 0.** [Lượt ghi đặc trưng GPU](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json) mất 1.338,86 giây, khắc phục chênh lệch của lượt CPU trước. Trong phép so chính, R1 và M2 cùng giữ V5 ở 404 clip. Đối chứng R0 cũng giữ 404 clip. Số lượng giống nhau không hàm ý cùng ID. Ở mức giữ 80%, R0 và R1 đều giữ 448 clip. Khi dùng ngưỡng đã học, R0 giữ 441 clip và R1 giữ 434 clip.
+
+[Luật so sánh](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) cố định các quyết định trên cả PCM16 và PCM24. Đã gửi bộ tổng hợp PCM16. Cần điểm ghép cặp và CI95 để kết luận về loss, biên PQ và hard gate.

@@ -35,7 +35,22 @@ def verify(data):
     expected.update('c5_source_groups_' + k for k in ('all', 'real', 'clip', 'bright'))
     expected.update(['boundary_4s', 'boundary_20s', 'reverb_fixed_decisions'])
     require(data['synthetic_only'] is True and sorted(data['tests']) == sorted(expected), 'QA cases changed')
-    require(data['files'] == contents()[2], 'QA package drift')
+    # The timing code was added after the boundary tests. Check the original payload
+    # against its receipt, and keep every function used in those tests byte-identical.
+    from .confirm_contract import digest
+    from .confirm_dispatch import unbundle
+    source = CACHE/'packages'/SLUG/'kernel.py'
+    receipt = load(CACHE/'receipts'/SLUG)
+    require(digest(source) == receipt['job_sha'], 'QA submission changed')
+    files = unbundle(source)
+    require(json.loads(files.pop('qa_files.json')) == data['files'], 'QA manifest differs')
+    require(data['files'] == {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}, 'QA package drift')
+    current = contents()[2]
+    name = 'scripts/v37/long.py'
+    require(Path(name).read_bytes().split(b'def main():')[0] == files[name].split(b'def main():')[0],
+            'Long-track boundary logic changed')
+    changed = {k for k in current.keys() | files.keys() if current.get(k) != data['files'].get(k)}
+    require(changed <= {name}, 'QA dependencies changed')
 
 
 def main():

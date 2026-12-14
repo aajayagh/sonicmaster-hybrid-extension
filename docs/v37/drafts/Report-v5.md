@@ -257,7 +257,7 @@ Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1t
 
 [Phép kiểm prompt chung](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) dùng câu “Restore and master this music track”. Nhóm so M0 với A0 khi cả hai dùng cùng prompt, rồi so M0 dùng prompt chung với M0 dùng prompt gốc. Cảnh báo khi ΔPQ ≤ −0,05 và cận trên CI95 dưới 0, khi ΔSSIM ≤ −0,02 hoặc khi số guard trượt tăng. [Mốc A0](../../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) đã đủ 560 clip. Chưa có hai kết quả ghép cặp.
 
-Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19 và xuất [560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
+Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19, [xuất](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và [chấm 560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
 
 ### Chuẩn bị đánh giá nghe
 
