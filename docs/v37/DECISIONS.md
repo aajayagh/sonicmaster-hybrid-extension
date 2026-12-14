@@ -126,3 +126,7 @@
 - 04:20 VN. Đã nhập 560 ID và SHA của M0 khi teacher dùng prompt chung. κ=0 nên không sinh thêm EnvA0. Khớp biên nhận A0, giao thức và parity. Đã gửi arm-score4-r3 một lần trên CPU. Cần biên nhận CPU trước khi gửi summary2-r3. Không lấy log 560/560 thay cho trạng thái COMPLETE.
 
 - 15/12, 05:07 VN. Đã xác minh ba cột input, A0 và Base-CTF của T6.2. Các gói chấm có cùng mã và cùng danh sách 420 ID. Arm-score4-r3 đã hoàn thành 560 clip prompt chung, khớp bản kê và bộ chấm A0. Gửi summary2-r3 duy nhất theo gói r3 đã chuẩn bị. Giữ riêng các phép so T4 và T6.2. Bảng rà soát chỉ trích điểm từ JSON của Kaggle, ghi rõ guard thiếu mẫu, mốc teacher và tâm jackknife khi có.
+
+- 05:10 VN. Đã nhập cột ứng viên T6.2, SHA khớp gói chấm đã gửi. Bốn biên nhận có cùng thứ tự, phiên bản, 32 tệp nguồn và một bản kê render. Đã gửi một CPU independent-reduce-r1 với bốn SHA đã đối chiếu. Không phát sinh thêm lượt suy luận.
+
+- 05:11 VN. Đã nhập summary2-r3. M0 với prompt chung so với A0 cùng prompt có cảnh báo PQ và số guard trượt. M0 dùng prompt chung so với M0 dùng prompt gốc không chạm ngưỡng cảnh báo, dù PQ giảm và KL tăng. Hai phép so khác mốc. Giữ nguyên mọi nguồn và không chỉnh mô hình. Đã kiểm 24 dòng điểm, 50 dòng hiệu ghép cặp và 45 guard.

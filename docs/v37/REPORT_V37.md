@@ -499,3 +499,44 @@ Khi bỏ riêng từng nguồn, mức tăng loss trên toàn Val nằm trong kho
 ### T4 · Chấm xong M0 với prompt chung
 
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r05/arm-score4/receipt.json) xác nhận đủ 560 clip của 80 nguồn và các tệp PQ, điểm phổ, embedding. Thời gian chấm CPU là 2.633,58 giây. Phiên bản phần mềm trùng với lượt chấm A0 dùng cùng prompt. Đã gửi bộ tổng hợp và chưa diễn giải điểm hoặc cảnh báo từ biên nhận kỹ thuật.
+
+### T6.2 · Đã kiểm đủ bốn cột của tập độc lập
+
+Các lượt chấm [đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/independent/ind_column_0/receipt.json), [A0](../../artifacts/10_extension/v5/post_c3b/r05/independent/ind_column_1/receipt.json), [Base-CTF](../../artifacts/10_extension/v5/post_c3b/r05/independent/ind_column_2/receipt.json) và [M0-PCM24](../../artifacts/10_extension/v5/post_c3b/r05/independent/ind_column_3/receipt.json) đều có 420 clip trên 60 nguồn. Đã kiểm liên kết tới cùng bản kê và phiên bản phần mềm trước khi gửi bộ tổng hợp. Các biên nhận riêng chưa cho biết kết quả qua từng ngưỡng.
+
+## T4 · Kết quả prompt chung
+
+**Khi cả hai hệ dùng prompt chung, M0 thấp hơn A0 0,06198 điểm PQ và trượt hai guard.** Cả hai điều kiện đều kích hoạt cảnh báo đã đăng ký. Nếu chỉ đổi prompt cho M0, mức giảm PQ nhỏ hơn, 0,01819. Đây là hai câu hỏi khác nhau. Không dùng kết quả này để đổi cấu hình.
+
+Teacher nhận câu “Restore and master this music track” thay cho prompt mô tả suy hao. V5 chỉ nhận tín hiệu âm thanh. [Bản kê M0](../../artifacts/10_extension/v5/post_c3b/r05/blind0/blind_manifest.json) dùng cùng checkpoint, γ=1, F111, κ=0, đầu ra PCM24. A0 giữ PCM16. Cả hai phép so dùng Val 80 nguồn và 560 clip, bootstrap ghép 10.000 lượt theo nguồn, seed 42.
+
+| Hệ và prompt | PQ | SSIM | KL×1000 | FAD | PQ reverb | Biên PQ −0,05 và hard gate so A0 cùng prompt |
+|---|---:|---:|---:|---:|---:|---|
+| A0 gốc | 7,64685 | 0,59811 | 0,84368 | 0,13276 | 7,46807 | Mốc |
+| M0 gốc | 7,60109 | 0,78908 | 0,75479 | 0,07887 | 7,35545 | Đạt theo điểm, trượt bright và clip |
+| A0 chung | 7,64488 | 0,59582 | 1,10509 | 0,13244 | 7,42945 | Mốc |
+| M0 chung | 7,58290 | 0,78841 | 1,06288 | 0,08187 | 7,30560 | Trượt biên PQ, clip và dark |
+
+[Bảng điểm](../../artifacts/10_extension/v5/post_c3b/r05/blind_systems.csv) · [Hiệu ghép cặp](../../artifacts/10_extension/v5/post_c3b/r05/blind_contrasts.csv) · [Guard và mốc teacher](../../artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv) · [Kết quả gốc](../../artifacts/10_extension/v5/post_c3b/r05/blind_result.json).
+
+| Đại lượng [CI95] | M0 chung − A0 chung | M0 chung − M0 gốc |
+|---|---|---|
+| ΔPQ | −0,06198 [−0,09814, −0,03272] | −0,01819 [−0,02859, −0,00889] |
+| ΔSSIM | +0,19259 [+0,17895, +0,20602] | −0,00067 [−0,00272, +0,00107] |
+| ΔKL×1000 | −0,04221 [−0,07480, −0,01003] | +0,30809 [+0,25541, +0,36667] |
+| ΔFAD | −0,05057 [−0,04789, −0,02494]¹ | +0,00300 [+0,00042, +0,00432] |
+| ΔPQ reverb, 79 nguồn / 214 clip | −0,12385 [−0,16855, −0,08966] | −0,04984 [−0,07307, −0,03016] |
+| ΔPQ ngoài reverb, 80 nguồn / 346 clip | −0,02371 [−0,07004, +0,01348] | +0,00139 [−0,00677, +0,01017] |
+
+¹ Hiệu FAD gộp là −0,05057. CI theo W2 dùng jackknife chia nhóm, tâm hiệu chỉnh −0,03642. Điểm gộp có thể nằm ngoài khoảng quanh tâm hiệu chỉnh. FAD được tính lại trên embedding gộp ở mỗi lượt.
+
+[Quy tắc cảnh báo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) xét ΔPQ ≤ −0,05 với cận trên CI âm, ΔSSIM ≤ −0,02 hoặc số guard trượt tăng. M0 chung so A0 chung kích hoạt cảnh báo PQ và số guard. A0 chung là mốc của chính nó nên có 0 vi phạm theo định nghĩa. M0 chung so M0 gốc không kích hoạt cảnh báo nào, dù PQ giảm và KL tăng. Cả hai phiên bản M0 đều trượt hai guard, nhưng dark thay cho bright. Mỗi bộ guard đều dùng A0 với prompt tương ứng.
+
+### Nguồn ảnh hưởng mạnh
+
+| Guard M0 chung | Nguồn / clip | Điểm [CI95] | Tỷ số median | Lần đổi kết luận khi bỏ từng nguồn |
+|---|---:|---|---:|---:|
+| Clip | 63 / 96 | +0,25697 [−0,02364, +0,29294] | −0,00159 | 1 |
+| Dark | 21 / 29 | +0,05513 [+0,00279, +0,11508] | +0,02312 | 3 |
+
+Khi bỏ riêng 1458848, clip về −0,01702. Khi bỏ riêng 1099317, 1107410 hoặc 1234846, dark lần lượt về +0,04235, +0,04987 hoặc +0,03637. Bright ở prompt chung là +0,00537. Phân tích chính giữ mọi nguồn. T4 là phép kiểm độ nhạy với prompt, chưa cung cấp kết quả nghe của người thật.

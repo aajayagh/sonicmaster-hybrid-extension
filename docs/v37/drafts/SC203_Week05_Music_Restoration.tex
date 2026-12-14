@@ -333,7 +333,23 @@ Pooled & 8.00762 & 7.97074 & 8.02075 & $+0.01313$ \\
 M0 had higher SSIM and lower FAD than A0 on both songs. Base-CTF scored better than M0 on both reference metrics. After reviewing the pooled scores, we \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json}{specified a source-level summary} before retrieving the individual clip scores. With two sources there are only three distinct bootstrap weight patterns. The paired 95\% interval for the PQ difference, $[-0.20032,0.22658]$, is descriptive. The other three mixes were unavailable. We excluded this sample from model selection and independent confirmation.
 
 \subsection*{Common prompt and replication}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json}{common-prompt comparison} uses \emph{Restore and master this music track}. We compare M0 with A0 under that prompt and with M0 under the original prompt. A warning requires a PQ change of at most $-0.05$ with a negative upper confidence bound, an SSIM change of at most $-0.02$, or an increase in failed guards. Both comparisons are pending.
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json}{common-prompt comparison} uses \emph{Restore and master this music track}. We compare M0 with A0 under that prompt and with M0 under the original prompt. A warning requires a PQ change of at most $-0.05$ with a negative upper confidence bound, an SSIM change of at most $-0.02$, or an increase in failed guards.
+\par\noindent\begin{minipage}{\linewidth}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Comparison & $\Delta$PQ [95\% CI] & $\Delta$SSIM [95\% CI] \\
+\midrule
+M0 vs.\ A0, common & $-0.06198\ [-0.09814,-0.03272]$ & $+0.19259\ [0.17895,0.20602]$ \\
+M0, common vs.\ original & $-0.01819\ [-0.02859,-0.00889]$ & $-0.00067\ [-0.00272,0.00107]$ \\
+\bottomrule
+\end{tabular}
+
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_contrasts.csv}{Paired differences on 560 validation clips from 80 sources.}
+\end{center}
+\end{minipage}\par
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_result.json}{first comparison} triggered warnings for PQ and guard count. Each guard uses A0 with the corresponding prompt as its reference. M0 failed \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv}{clipping and darkness} with the common prompt, and clipping and brightness with the original prompt. Changing the prompt for M0 alone crossed none of the warning thresholds. We kept the configuration fixed.
 
 We retain \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{seed 20261201} and use 20261202 and 20261203 to measure training variability. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json}{first repeat selected epoch 19}. The first repeat has \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json}{560 validation outputs from 80 sources}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json}{first scoring pass is complete}. The three-seed mean and sample standard deviation require the second repeat.
 

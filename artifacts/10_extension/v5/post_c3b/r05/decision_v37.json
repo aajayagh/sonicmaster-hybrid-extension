@@ -2180,7 +2180,7 @@
     "additional_training": 0
   },
   "blind": {
-    "state": "REDUCTION_SUBMITTED",
+    "state": "DONE_WARNINGS",
     "baseline": "blindref0-r1",
     "gpu": "blind0-r3",
     "cpu": "arm-score4-r3",
@@ -2197,7 +2197,117 @@
     "peak_vram_bytes": 757650432,
     "score_receipt": "arm-score4/receipt.json",
     "score_receipt_sha256": "c9649a323b19726d24a559e70c9b0658b95ce0ba76813972ad2d720ef5fb2d06",
-    "seconds_cpu": 2633.5769245700003
+    "seconds_cpu": 2633.5769245700003,
+    "outcome": "blind_result.json",
+    "sha256": "2e56da3e508adb74899f2b064e9c95c585ee590ded2a64eeed20ae4554225125",
+    "warnings": {
+      "M0_blind_minus_A0_blind": {
+        "pq": true,
+        "ssim": false,
+        "guards": true
+      },
+      "M0_blind_minus_c4_v3_learned_gamma1": {
+        "pq": false,
+        "ssim": false,
+        "guards": false
+      }
+    },
+    "contrasts": {
+      "M0_blind_minus_A0_blind": {
+        "pq": {
+          "estimate": -0.061978514705385734,
+          "ci95": [
+            -0.09813953842389009,
+            -0.032716261538177645
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": 0.19258535113708175,
+          "ci95": [
+            0.17894822858107562,
+            0.2060196605900207
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": -0.04221364956720208,
+          "ci95": [
+            -0.07480473143430143,
+            -0.010027661624409268
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": -0.0505714472516333,
+          "ci95": [
+            -0.047892816566709295,
+            -0.02494424610662417
+          ],
+          "valid_draws": 10000,
+          "method": "paired delete-group jackknife t",
+          "jackknife_estimate": -0.03641853133666673,
+          "bca_ci95": [
+            -0.052232536112061884,
+            -0.04033685088318648
+          ],
+          "groups": 20
+        }
+      },
+      "M0_blind_minus_c4_v3_learned_gamma1": {
+        "pq": {
+          "estimate": -0.01818837693759434,
+          "ci95": [
+            -0.028593248068344488,
+            -0.008886958615988358
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "ssim": {
+          "estimate": -0.0006715330521274154,
+          "ci95": [
+            -0.002717186418255149,
+            0.0010680008803061675
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "kl1000": {
+          "estimate": 0.3080897815315049,
+          "ci95": [
+            0.2554071444176467,
+            0.36667342522831836
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "fad_clap": {
+          "estimate": 0.0029992127494178067,
+          "ci95": [
+            0.00041692658052019374,
+            0.004324202835764991
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      }
+    },
+    "failed_guards": {
+      "A0_blind": [],
+      "M0_blind": [
+        "clip",
+        "dark"
+      ],
+      "c4_v3_learned_gamma1": [
+        "bright",
+        "clip"
+      ]
+    },
+    "interpretation": "PQ warning and more failed guards vs common-prompt A0. Changing the M0 prompt alone does not cross the warning thresholds. No tuning or reselection."
   },
   "candidate": {
     "scope": "one fixed research candidate for T6 only",
