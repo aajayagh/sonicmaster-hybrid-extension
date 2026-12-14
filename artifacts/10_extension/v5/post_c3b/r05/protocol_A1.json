@@ -1,0 +1,121 @@
+{
+  "run_id": "r05",
+  "role": "development on previously examined C3 validation",
+  "sources": 80,
+  "clips": 560,
+  "code_base": "15dcbfc791a89f2fdec7f8cec17091adc91f9a40",
+  "release": {
+    "scope": "V5 C3 clean retrain",
+    "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+    "crop_manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+    "checkpoints": [
+      {
+        "arm": "base_ctf",
+        "path": "base/out/v5_base_ctf/best.pt",
+        "bytes": 7881441,
+        "sha256": "0698936e374a96d8881319fb2693758b2a0477066c749fdabed68f649c7d655c"
+      },
+      {
+        "arm": "c4_gamma1_fixed",
+        "path": "fixed/out/c4_gamma1_fixed/best.pt",
+        "bytes": 8255077,
+        "sha256": "b56b527b823b4db07dda431c91200589a29d7c55f26a21a3ac45cede9871c230"
+      },
+      {
+        "arm": "c4_v3_learned",
+        "path": "learned/out/c4_v3_learned/best.pt",
+        "bytes": 8255456,
+        "sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+        "m0_infer_gamma_override": 1.0
+      },
+      {
+        "arm": "standalone_u",
+        "path": "radar/out/v5_stage1_u/standalone_u.pt",
+        "bytes": 374425,
+        "sha256": "91c7a769e27d51ff12e65715f0ee163c641369796c7956d4fd4eefa611a6ce09"
+      }
+    ]
+  },
+  "seed_original": 20261201,
+  "val_manifest": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "a0_manifest": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+  "scores": {
+    "pq.json": "9f79b1117f23a667ca7fd320e82742d349a6492c927d43354631da43e7c80b21",
+    "spectral.json": "3ee324c8a60f0bd586a27c85ace7feab9ca20108a90ea70069953f58c63c4f16",
+    "summary.json": "bbb4d3405a3c3cec5fa60f94225743a2767fb2adb7cafc76613144843f660f17"
+  },
+  "scorers": {
+    "audiobox_checkpoint.pt": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32",
+    "630k-audioset-best.pt": "8053c9775516af2f4902e1e8281e356cc1bf7a85e8b761908170767b77c3f037",
+    "roberta_config.json": "ef0185e2aae6e06c5f105a285006952c340e20c7dbf43c86ec82601b13fc45e9"
+  },
+  "evaluator": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+  "audio": {
+    "sr": 44100,
+    "frames": 1320960,
+    "channels": 2,
+    "chunk_seconds": 8,
+    "overlap": 0.5,
+    "window": "Hann",
+    "align_max_samples": 512,
+    "norm": "compute_track_norm; RMS to aligned A0 as in C3b, clamp [-1,1], FLAC PCM_24, no dither",
+    "unchanged": [
+      "clean",
+      "input",
+      "A0 original PCM16"
+    ]
+  },
+  "stats": {
+    "unit": "source_id",
+    "paired": true,
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "ci": "BCa, paired delete-group jackknife fallback for FAD",
+    "fad": "Pooled once per group. Pair the two FADs within every draw, no absolute percentile intervals.",
+    "sensitivity": "Ratio of sums per draw. Median of eY-eS divided by median of eX. Leave out each source, report flips and maximum absolute shift. Undefined values counted separately."
+  },
+  "metrics": [
+    "PQ",
+    "SSIM",
+    "KLx1000",
+    "pooled FAD-CLAP",
+    "Reverb MSD",
+    "15 guards"
+  ],
+  "groups": [
+    "all",
+    "reverb",
+    "non_reverb",
+    "single",
+    "double",
+    "triple"
+  ],
+  "hard_gate": {
+    "min_guard_n": 10,
+    "max_guard": 0.05,
+    "guard": "sum(eY-eS)/sum(eX)",
+    "max_KL_ratio": 1.05,
+    "min_SSIM_delta": 0.12
+  },
+  "group_PQ_margin_vs_A0": -0.05,
+  "never_train_on": [
+    "PQ",
+    "degradation labels"
+  ],
+  "why": "r04 C3c.3 X3 versus X4, strong quantization sensitivity on quiet frames",
+  "arms": [
+    "base_ctf",
+    "c4_gamma1_fixed",
+    "c4_v3_learned",
+    "c4_v3_learned_gamma1"
+  ],
+  "parity_first": {
+    "reference": "score-r1 C3b via WAV16 to FLAC16 round-trip",
+    "max_abs_guard": 1e-06,
+    "max_abs_mean_pq": 0.01,
+    "rule": "All arms must pass before PCM24. Retain float32 waveform until gate verified."
+  },
+  "selection": "Call v5_c3_validation.select_candidate exactly on unrounded PCM24 results. Base is reference only. No C4 lock.",
+  "selection_script_sha256": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a"
+}

@@ -1,0 +1,39 @@
+{
+  "run_id": "r05",
+  "status": "preregistered, no outcome yet",
+  "attempts": 1,
+  "selection": "one candidate from A1 and EnvA0 rules; never switch seed based on results",
+  "deployment_seed": 20261201,
+  "replicate_seeds": [
+    20261202,
+    20261203
+  ],
+  "train": "V3 original schedule, fixed C3 radar and split, select from epoch 6 using original validation formula",
+  "independent": "At least 60 unique licensed non-SonicMaster recordings, seven new corruptions each, screened for source and audio overlap before use; report differences vs Val. No Pilot, Dev, Val, Locked Confirm or Official Test.",
+  "fallback": "Fresh degradations on training sources are biased diagnostics only. They cannot establish independent confirmation.",
+  "hard_gate": {
+    "min_guard_n": 10,
+    "max_guard": 0.05,
+    "guard": "sum(eY-eS)/sum(eX)",
+    "max_KL_ratio": 1.05,
+    "min_SSIM_delta": 0.12
+  },
+  "min_pq_vs_A0": -0.05,
+  "min_ssim_delta_ci95_lower_exclusive": 0,
+  "stats": {
+    "unit": "source_id",
+    "paired": true,
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "ci": "BCa, paired delete-group jackknife fallback for FAD",
+    "fad": "Pooled once per group. Pair the two FADs within every draw, no absolute percentile intervals.",
+    "sensitivity": "Ratio of sums per draw. Median of eY-eS divided by median of eX. Leave out each source, report flips and maximum absolute shift. Undefined values counted separately."
+  },
+  "open_C4_only_if": [
+    "development gate A1 and group PQ",
+    "independent confirmation passes",
+    "notebook parity same hashes on independent data",
+    "zero-clip dry run, lock and push before evaluation"
+  ]
+}

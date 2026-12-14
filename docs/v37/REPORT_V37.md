@@ -1,0 +1,55 @@
+# Hybrid-V5 sau C3b · V37
+
+**Chưa có cấu hình đạt điều kiện mở C4.** Val là tập phát triển. Điểm PCM16 lấy nguyên từ C3b. CI mới chạy bằng Kaggle trên các file đã chấm, ghép theo nguồn, 10.000 lượt, seed 42. FAD tính trên embedding gộp rồi lấy hiệu từng lượt.
+
+## T0 · Val 80 nguồn, 560 clip
+
+M0 đạt biên PQ theo ước lượng điểm nhưng trượt hai guard. Khoảng tin cậy ΔPQ còn chứa mức giảm vượt 0,05.
+
+| Hệ | PQ | SSIM | KL×1000 | FAD | Biên PQ −0,05 | Hard gate |
+|---|---:|---:|---:|---:|---|---|
+| A0 | 7,64685 | 0,59811 | 0,84368 | 0,13276 | Mốc | Mốc |
+| Base-CTF | 7,19768 | 0,81972 | 0,88567 | 0,13213 | Trượt | Mốc |
+| Fixed | 7,59148 | 0,78875 | 0,76853 | 0,07950 | Trượt | Trượt clip |
+| Learned | 7,55945 | 0,80700 | 0,76759 | 0,09392 | Trượt | Trượt clip, bright |
+| M0 | 7,60109 | 0,78908 | 0,75480 | 0,07913 | Đạt | Trượt clip, bright |
+| M0 − A0 | −0,04576 | +0,19096 | −0,08888 | −0,05362 | Đạt theo điểm | Trượt |
+| CI95 | [−0,08143, −0,01633] | [0,17747, 0,20437] | [−0,11584, −0,06217] | [−0,05043, −0,02775] | Chưa chắc theo CI | — |
+
+[C3b gốc](../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) · [Tính lại trên Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/baseline.json). CI FAD của W2 dùng jackknife 20 nhóm khi BCa ở đuôi, tâm hiệu chỉnh −0,03909 khác hiệu điểm gộp. BCa của hiệu FAD là [−0,05495, −0,04404]. Không diễn giải CI jackknife như khoảng đối xứng quanh điểm gộp.
+
+Đã tái lập đủ [45 guard](../../artifacts/10_extension/v5/post_c3b/r05/r01_replay/harm_by_tag.csv). Clip có 63 nguồn/96 clip, +0,33071 [−0,07509, 0,37109]. Bright có 28 nguồn/30 clip, +0,06282 [−0,02916, 0,16435]. Khi [bỏ từng nguồn](../../artifacts/10_extension/v5/post_c3b/r05/r01_replay/leave_source_out.csv), bỏ 1458848 đưa clip về −0,03186, bỏ 1466090 đưa bright về +0,02410. Giữ cả hai ở điểm chính.
+
+## T1 · C3d.4
+
+Dịch thời gian làm giảm PQ nhẹ và tăng MR-STFT ở cả ba seed. Thay cue từ A0 làm giảm chất lượng nhiều hơn. Lấy trung bình bản đồ giảm MR-STFT nhưng cũng giảm PQ. Có tín hiệu về vị trí và thông tin ở gate này, chưa thể suy ra vai trò toàn Transformer hoặc coi cue bị thay là cùng phân bố.
+
+| Thay đổi so F111 | ΔMR-STFT [CI95] | ΔPQ [CI95] | Guard trượt | Biên PQ so A0 / gate |
+|---|---|---|---|---|
+| Trung bình | −0,00286 [−0,00424, −0,00150] | −0,00915 [−0,01545, −0,00299] | clip, bright | Không chọn / trượt |
+| Dịch 42 | +0,00425 [0,00233, 0,00736] | −0,01300 [−0,02022, −0,00602] | clip, bright | Không chọn / trượt |
+| Dịch 43 | +0,00450 [0,00237, 0,00799] | −0,01043 [−0,01700, −0,00432] | clip, bright | Không chọn / trượt |
+| Dịch 44 | +0,00429 [0,00223, 0,00757] | −0,01321 [−0,02061, −0,00595] | clip, bright | Không chọn / trượt |
+| Cue bằng 0 | +0,16247 [0,13996, 0,18552] | −0,28195 [−0,33414, −0,23037] | clip, mud, boom, airy | Không chọn / trượt |
+| Hoán vị 42 | +0,10404 [0,08505, 0,12432] | −0,23455 [−0,28145, −0,18862] | clip | Không chọn / trượt |
+| Hoán vị 43 | +0,09893 [0,07906, 0,12012] | −0,26476 [−0,31282, −0,21890] | clip, bright | Không chọn / trượt |
+| Hoán vị 44 | +0,10622 [0,08787, 0,12583] | −0,23725 [−0,28601, −0,19031] | clip, bright | Không chọn / trượt |
+
+Mỗi hàng có 80 nguồn/560 clip, hiệu so F111. Hai shard v2 đã chạy trước, tổng hợp mới bằng hàm aggregate gốc. [Kiểm tra](../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/validation.json) hữu hạn, max sai lệch identity và overlap-add 4,77×10⁻⁷, ΔSSIM mốc 0. [Đủ bảng và CI](../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json).
+
+## T7 · B6
+
+Ưu thế PQ của vị trí trọng số cục bộ so Uniform chưa rõ. So với CTF cùng loss, cơ chế ghép v3 tăng PQ nhưng giảm SSIM. Không tách riêng tác động pha.
+
+| So sánh | N nguồn/clip | ΔPQ [CI95] | ΔSSIM [CI95] | ΔFAD [CI95] | Biên −0,05 và gate Val |
+|---|---|---|---|---|---|
+| v3 − Uniform | 40/280 | +0,00393 [−0,00029, 0,00933] | −0,00098 [−0,00169, −0,00038] | −0,00085 [−0,00273, 0,00014] | Không áp dụng Dev |
+| v3 − CTF Local | 40/280 | +0,35285 [0,29131, 0,43957] | −0,01316 [−0,01996, −0,00546] | −0,05286 [−0,06571, −0,03083] | Không áp dụng Dev |
+| Reverb v3 − Uniform | 38/106 | +0,00640 [−0,00201, 0,01830] | −0,00019 [−0,00082, 0,00052] | −0,00289 [−0,00547, −0,00111] | Không áp dụng Dev |
+| Reverb v3 − CTF Local | 38/106 | +0,70896 [0,57235, 0,88905] | −0,02521 [−0,03405, −0,01210] | −0,12007 [−0,15747, −0,07001] | Không áp dụng Dev |
+
+[Điểm score-r2](../../artifacts/10_extension/v5/post_c3b/r05/b6/summary.json), [CI tính lại, KL và guard](../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json). Uniform trượt boom, bright, stereo. CTF Local trượt bright, stereo, vocal. v3 không trượt guard đủ mẫu. [Mã loss](../../scripts/extension/v5_core.py#L108) lấy đúng trung bình từng clip sau khi kẹp. Không có log từng trọng số khi train để đo sai số số học từng batch. Hai Stage 2 đều đã COMPLETE ngày 11/12, không train lại.
+
+## T8 · Cơ sở chọn phép thử
+
+Đã đọc và ghi sáu mục trong learn/v37_01…06. Mã sinh suy hao có công khai, vẫn cần đủ thư viện IR và kiểm độ độc lập. Phần chấm nghe chưa có người tham gia. Không có kết quả chính thức mới.

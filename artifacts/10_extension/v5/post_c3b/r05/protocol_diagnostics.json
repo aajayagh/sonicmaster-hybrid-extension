@@ -1,0 +1,81 @@
+{
+  "run_id": "r05",
+  "stats": {
+    "unit": "source_id",
+    "paired": true,
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "ci": "BCa, paired delete-group jackknife fallback for FAD",
+    "fad": "Pooled once per group. Pair the two FADs within every draw, no absolute percentile intervals.",
+    "sensitivity": "Ratio of sums per draw. Median of eY-eS divided by median of eX. Leave out each source, report flips and maximum absolute shift. Undefined values counted separately."
+  },
+  "scope": "diagnostic only",
+  "screen": {
+    "min_relative_mrstft_improvement": 0.05,
+    "ci_lower_exclusive": 0,
+    "min_pq_delta": -0.01,
+    "max_fad_delta": 0.005,
+    "requires_independent_confirmation": true
+  },
+  "codec": {
+    "ids": [
+      "1458848_deg7",
+      "1466090_deg4",
+      "1329630_deg7",
+      "751372_deg7",
+      "1894567_deg7",
+      "261406_deg6",
+      "1027377_deg6",
+      "1806770_deg3"
+    ],
+    "baseline": "A0 GT released WAV16 PCM payload hash",
+    "identity_tol": 2e-06,
+    "formula": "N codec roundtrip, S_float before export, T=X+(S_float-N). Retain only if byte parity for all eight."
+  },
+  "o3": {
+    "sources": "first 16 validation source IDs sorted as strings; retain 7 variants",
+    "bands": 4,
+    "seconds": 1,
+    "transition_ms": 50,
+    "criterion": "start O2, local complex STFT absolute error then one whole-track MR-STFT acceptance pass, ties keep start, never deploy"
+  },
+  "c3e": {
+    "split_seed": 42,
+    "folds": 5,
+    "held_out": 84,
+    "fit": 336,
+    "inner_validation": 48,
+    "crop_seconds": 5,
+    "actions": [
+      "A0",
+      "111"
+    ],
+    "target": "MR-STFT(Y,C)-MR-STFT(S,C)",
+    "epsilon": 0,
+    "primary_coverage": 0.8,
+    "coverages": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1
+    ],
+    "features": [
+      "R0",
+      "R1",
+      "R2"
+    ],
+    "models": [
+      "logistic",
+      "ridge"
+    ],
+    "standardize_train_only": true,
+    "escalate": "Only when a new feature beats R0 on out-of-source loss at primary coverage and preserves benefit group. No deployment from this screen."
+  }
+}
