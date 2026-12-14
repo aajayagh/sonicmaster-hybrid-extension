@@ -1,0 +1,9 @@
+scripts/extension/v5_*.py text eol=lf
+scripts/extension/v5_c3c_probe.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/extension/v5_c3d_controls_run.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/extension/v5_c3d_perceptual.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/extension/v5_c3d_score.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/extension/v5_core.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/v36/*.py text eol=lf
+artifacts/10_extension/v5/clean_retrain/*.json text eol=lf
+artifacts/10_extension/v5/clean_retrain/**/*.pt binary

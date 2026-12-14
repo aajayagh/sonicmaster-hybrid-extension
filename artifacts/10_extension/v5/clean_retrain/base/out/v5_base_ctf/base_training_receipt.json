@@ -1,0 +1,8 @@
+{
+  "arm": "base",
+  "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "crop_manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "checkpoint_sha256": "0698936e374a96d8881319fb2693758b2a0477066c749fdabed68f649c7d655c",
+  "train_clips": 2940,
+  "validation_clips": 560
+}

@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-13",
+  "screen": "oracle_screen.json",
+  "clips": 560,
+  "sources": 80,
+  "primary_metric": "MR-STFT L/R + Mid/Side",
+  "minimum_relative_improvement": 0.05,
+  "o1_vs_m0": {
+    "relative_improvement": 0.006972219074557806,
+    "source_bootstrap_ci95": [0.0022663552914410716, 0.01442456332428159],
+    "passes_primary_threshold": false
+  },
+  "o2_vs_o1": {
+    "relative_improvement": 0.004753885023100479,
+    "source_bootstrap_ci95": [0.002952452639862521, 0.007066389034057651],
+    "passes_primary_threshold": false
+  },
+  "observations": {
+    "clip_guard_m0": 0.3307146147025005,
+    "clip_guard_o2": -0.06039569963743064,
+    "bright_guard_o2": 0.0628244525224309,
+    "best_fixed_intervention": "111",
+    "oracle_intervention_improvement_vs_best_fixed": 0.005832541860641416
+  },
+  "next": {
+    "C3d.4": "Outstanding gate controls",
+    "C3d.6": "Conditional codec experiment, pending evidence and parity",
+    "O3": "Conditional on evidence for a local decision",
+    "C3e": "Primary threshold not reached by the tested O1/O2 actions",
+    "C4": "Locked"
+  }
+}

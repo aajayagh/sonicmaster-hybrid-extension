@@ -13,8 +13,6 @@ import py_compile
 import time
 from pathlib import Path
 
-from kaggle.api.kaggle_api_extended import KaggleApi
-
 ROOT = Path(__file__).resolve().parents[2]
 REVERB_MISS_VAL_IDS = (
     "1150733_deg7", "1191136_deg5", "1194093_deg7", "1287790_deg7",
@@ -29,6 +27,8 @@ REVERB_MISS_VAL_IDS = (
 def get_api(line_idx: int = 0) -> tuple[KaggleApi, str]:
     lines = [l.strip() for l in Path("C:/Users/ADMIN/.kaggle/access_token.txt").read_text().splitlines() if l.strip()]
     os.environ["KAGGLE_API_TOKEN"] = lines[line_idx]
+    from kaggle.api.kaggle_api_extended import KaggleApi
+
     api = KaggleApi()
     api.authenticate()
     return api, str(api.config_values["username"])
@@ -106,8 +106,10 @@ torch.manual_seed(SEED)
 torch.cuda.manual_seed_all(SEED)
 
 DATA_WAIT_ROOT = Path("/kaggle/input")
-DATA_DIR = None
+DATA_DIR = Path(os.environ["SC203_PILOT_DIR"]) if "SC203_PILOT_DIR" in os.environ else None
 for _ in range(60):
+    if DATA_DIR is not None:
+        break
     found = list(DATA_WAIT_ROOT.rglob("pilot_meta.json"))
     if found:
         DATA_DIR = found[0].parent
@@ -324,6 +326,29 @@ def train_head(make_head_fn, name: str, tv_weight: float):
 local_head, local_state, local_hist, local_ep, local_params = train_head(
     lambda: StandaloneBlindUtilityNet(in_dim=28), "v5_stage1_standalone_u", float({args.lambda_tv})
 )
+if os.environ.get("SC203_CLEAN_RADAR") == "1":
+    import hashlib
+
+    if nan_count or not np.isfinite([row["val_wbce"] for row in local_hist]).all():
+        raise RuntimeError("Nonfinite Stage 1 training")
+    with torch.no_grad():
+        scores = torch.sigmoid(local_head(va_cache["feats"].to(device))).mean(dim=(1, 2)).cpu().numpy()
+    lo, hi = map(float, np.quantile(scores, [0.50, 0.85]))
+    if not 0 <= lo < hi <= 1:
+        raise ValueError("Invalid clean validation deadzone")
+    out = Path("/kaggle/working/out/v5_stage1_u")
+    out.mkdir(parents=True, exist_ok=True)
+    checkpoint = out / "standalone_u.pt"
+    torch.save(dict(state_dict=local_state, epoch=local_ep, params=local_params, in_dim=28), checkpoint)
+    (out / "clean_radar.json").write_text(json.dumps(dict(
+        u_deadzone_lo=lo, u_deadzone_hi=hi, validation_clips=len(scores),
+        calibration="p50/p85 over clip means of unthresholded radar probabilities",
+        checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        n_train=len(train_rows), n_val=len(val_rows), best_ep=local_ep, history=local_hist,
+    ), indent=2, allow_nan=False))
+    print(f"Clean radar complete: p50={{lo:.6f}} p85={{hi:.6f}}", flush=True)
+    raise SystemExit(0)
+
 global_head, global_state, global_hist, global_ep, global_params = train_head(
     lambda: GlobalClipPhaseHead(in_dim=28), "v5_stage1_global_u", 0.0
 )
