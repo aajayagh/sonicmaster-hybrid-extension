@@ -1,5 +1,42 @@
 # Đọc và kiểm lại V37
 
+**V37 giữ [M0-PCM24](CONFIG_CANDIDATE.md) làm ứng viên nghiên cứu. [C4 đóng](NO_C4_REPORT.md).** [Bảng so sánh phương pháp](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) tách kết quả đo trên Val, phép kiểm độ nhạy và các nhánh chưa mở.
+
+## Kiểm tra bằng bản sao Git
+
+Từ thư mục gốc nhánh `codex/v5-plan`, dùng Python 3.11 trở lên. Đoạn lệnh này chỉ cần thư viện chuẩn. Nó đọc các biên nhận đã công bố trong nhánh, không cần đăng nhập Kaggle, không đọc âm thanh hay trọng số và không tạo tệp.
+
+```sh
+python3 -B -S - <<'PYTHON'
+from pathlib import Path
+from scripts.v37.confirm_contract import digest, read, validate_lock
+from scripts.v37.roster import fingerprint, registered, require
+
+r = Path("artifacts/10_extension/v5/post_c3b/r05")
+c = validate_lock(r)
+decision = read(r / "decision_v37.json")
+require(digest(r / "candidate.json") == decision["candidate"]["sha256"], "Candidate changed")
+require(decision["deployment"] is None and c["C4_authorized"] is False, "Unexpected scope")
+a1 = read(r / "c3b_A1_selection.json")
+guard = a1["guards"][c["arm"]]
+require(a1["decision"]["selected"] is None and c["gate"] is False, "Unexpected Val decision")
+require(sorted(guard["violations"]) == sorted(c["violations"]) == ["bright", "clip"], "Guard mismatch")
+print(c["arm"], c["seed"], c["gamma_override"], c["F"], c["kappa"], c["export"])
+for tag in c["violations"]:
+    row = guard["attributes"][tag]
+    print(tag, row["guard"], row["ci95"])
+medley = Path("artifacts/v36/medley/sample_manifest.json")
+for name, expected in read(r / "roster_preflight.json")["cohorts"].items():
+    rows = registered(name, r / "external", medley)
+    require(fingerprint(rows) == expected["ordered_id_sha256"], name)
+    print(name, len({v["source_id"] for v in rows}), len(rows))
+PYTHON
+```
+
+Kết quả cần khớp [ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) và [ba danh sách](../../artifacts/10_extension/v5/post_c3b/r05/roster_preflight.json). Tập độc lập có 60 nguồn và 420 clip, C5 có 50 nguồn và 50 clip, MedleyDB có 2 nguồn và 16 clip. Phép kiểm đối chiếu SHA và danh sách. Điểm và CI in ra đã được tính trên Kaggle.
+
+Khi tải nhánh về Windows, giữ nguyên byte của các tệp JSON để kiểm SHA. Chuyển đổi tự động LF sang CRLF có thể làm đổi SHA dù nội dung đọc được trông giống nhau.
+
 ## Bằng chứng
 
 - [Đối soát](RECONCILE.md) phân biệt số của nhóm và phân tích mới. [Báo cáo](REPORT_V37.md) dùng dấu hiệu arm trước trừ arm sau. [Cấu hình](CONFIG_CANDIDATE.md) ghi mã nguồn và SHA.
@@ -23,10 +60,21 @@ Máy điều phối chỉ kiểm hash, biên nhận, trạng thái, đóng gói 
 
 Khi review, xem trạng thái job trước và không chạy lại kernel đã xong. Các gói đã tạo nhưng chưa gửi chỉ là mã đã chuẩn bị. Không có công cụ nào trong V37 tự mở C4. Bốn điều kiện cần được kiểm tra và ghi khóa riêng nếu đủ bằng chứng.
 
-## Các gói tách render và chấm
+## Phiên bản đã dùng và thứ tự kiểm
 
-Bản r2 của M1 ghi từng FLAC PCM24 và SHA trong bản kê riêng tư. Bốn lượt chấm được chia theo r, mỗi lượt phải có cùng 560 ID. Bản blind dùng lại A0 đã phát hành PCM16 qua blindref0-r1. Khi đã biết κ, blind0-r2 ghi M0 và chỉ ghi thêm EnvA0 nếu κ lớn hơn 0. Không chấm lại A0. Khi nhận kết quả, đối chiếu hash của bản kê, giao thức, phiên bản scorer, các ID cùng tệp điểm. Các tệp âm thanh ở Kaggle. [Kiểm tra tín hiệu tổng hợp](../../artifacts/10_extension/v5/post_c3b/r05/transferqa.json) · [Danh sách gói](../../artifacts/10_extension/v5/post_c3b/r05/parallel_packages.json).
+Các tên r1, r2, r3 là phiên bản của từng gói Kaggle trong cùng giao thức r05. [Lịch sử gửi](LEASE.md) ghi phiên thực tế. [Các bước đang chờ](NEXT_ACTIONS.md) tách gói chuẩn bị sẵn khỏi gói đã gửi.
 
-Chi phí phải đọc từ biên nhận thực tế. Gói chuẩn bị trước không có nghĩa đã tiêu GPU. Biên nhận thời gian của mỗi nhánh có thể chồng lấn và không được cộng để suy ra thời gian chờ của người dùng. Không dùng sản phẩm của M3, blind hoặc O3 làm dữ liệu đầu vào cho quyết định A1 hoặc EnvA0.
+| Phần | Dấu vết cần đối chiếu |
+|---|---|
+| M1 | GPU `mix0-r3` ghi [manifest](../../artifacts/10_extension/v5/post_c3b/r05/mix0/m1_manifest.json). Bốn CPU `arm-score0-r2` đến `arm-score3-r2` chấm riêng từng mức r. `summary1-r3` dùng các tệp điểm và embedding đã kiểm để [ghép theo nguồn](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
+| Prompt chung | [A0 gốc của phép so này](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) là PCM16. [Gói r3](../../artifacts/10_extension/v5/post_c3b/r05/blind_packages_r3.json) theo thứ tự `blind0-r3`, `arm-score4-r3`, `summary2-r3`. Vì κ=0, chỉ M0 được render thêm. |
+| M3 | [Chính sách](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) dùng một lượt ghi đặc trưng `m3route0-r1`. Hai [báo cáo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3_report.json) PCM16 và PCM24 dùng cùng quyết định khi đã qua parity. |
+| Đa seed | [Lộ trình r2](../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json) giữ seed gốc 20261201. Với mỗi seed lặp, đối chiếu biên nhận huấn luyện, manifest 560 clip và SHA tệp điểm. Chỉ chuyển điểm và embedding để gộp cùng seed gốc. |
+| Xác nhận độc lập | [Kiểm đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) không chấm clip nào. [Gói render duy nhất](../../artifacts/10_extension/v5/post_c3b/r05/independent_render_package.json) cung cấp Base-CTF và ứng viên. Bốn CPU chấm input, A0, Base-CTF và ứng viên, mỗi cột đủ 420 clip. Kiểm hash mã và biên nhận trước khi gộp. |
+| Dữ liệu ngoài | [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley_route.json), [C5](../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) và [bài dài](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) có phạm vi riêng. Không cộng các nguồn này vào mẫu xác nhận. |
 
-Kiểm tra thứ tự ID và biên nhận bằng `python -m scripts.v37.roster` và `python -m unittest -v scripts.v37.test_roster`. Các lệnh này chỉ đọc metadata, không nạp mô hình. Kết quả kiểm trước không thay thế kiểm SHA và số mẫu của từng file trên Kaggle. Khi có điểm, `scripts.v37.select` kiểm lại điều kiện A1, EnvA0, SHA tệp điểm M1 và CI so cùng PQ trước khi ghi ứng viên nghiên cứu. Phép kiểm T9 trong `scripts.v37.readiness` không tạo file khóa hay đánh giá tập chính thức.
+Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian thực thi ở biên nhận kết quả và mốc gửi ở LEASE. Không suy ra thời gian chờ bằng cách cộng các lượt chạy.
+
+## Kiểm tra bổ sung trên máy điều phối SC203
+
+Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Điều kiện đầu đã trượt nên không mở C4 kể cả khi các điều kiện sau đạt. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.

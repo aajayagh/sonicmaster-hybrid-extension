@@ -60,3 +60,7 @@
 ## Đánh giá seed ngày 15/12, 00:45 VN
 
 Đã đối chiếu [560 đầu ra PCM24 của 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) theo đúng thứ tự Val và 80 nguồn. Khớp SHA biên nhận huấn luyện, ứng viên gốc và giao thức. [Phiên CPU chấm điểm](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_1_package.json) được ràng buộc với manifest này. Hai quyền tạm của hoangan269 vẫn cần cho lượt huấn luyện 20261203 và chấm Val. Chưa chuyển điểm, âm thanh hay trọng số giữa hai tài khoản cho hai seed.
+
+## Kiểm bổ sung MedleyDB ngày 15/12
+
+Trong danh sách kernel SC203 của nthkhanh, phiên Medley duy nhất tìm được là medley-r1 của chính V37. Tìm theo SC203 trong dataset do tài khoản này sở hữu không trả thêm nguồn nào. Kiểm tên tệp mới trong thư mục dự án kể từ khi gửi Medley không thấy ba bản phối đầy đủ. [Danh sách còn thiếu](BLOCKED_FOR_BAO.md) giữ nguyên. Chỉ báo mô tả trên 16 đoạn thuộc hai bài khi có kết quả.

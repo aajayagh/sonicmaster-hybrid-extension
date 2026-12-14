@@ -308,6 +308,12 @@ Mẫu gồm 12 ca chọn từ nhóm ứng viên thắng A0 theo SSIM, 6 ca từ 
 
 Đối chiếu trên 560 ID cho thấy r=0 khớp từng byte với F111. Ở r=1, độ lệch mẫu cực đại so với F000 là 5,96 × 10⁻⁷ và so với A0 đã căn là 7,75 × 10⁻⁷. So với A0 chưa căn, cực đại là 1,99997. Sai lệch theo mẫu phụ thuộc căn thời gian. Giữ riêng A0 phát hành khi so chất lượng.
 
+### T3 · Độ nhạy của M1 và M2 theo nguồn
+
+**Guard clip của M1 nhạy với nguồn 1458848, còn punch vẫn trượt ở hai mức r sau mọi lần bỏ một nguồn.** Trên 96 đoạn có clipping từ 63 nguồn, chỉ khi bỏ riêng 1458848 thì guard clip mới đổi từ trượt sang đạt ở cả ba mức r=0,25, 0,5 và 0,75. Đối với punch trên 36 nguồn và 40 clip, r=0,5 đạt giá trị +0,13399 [0,07460, 0,20030] và r=0,75 là +0,17630 [0,11988, 0,23789]. Cả hai còn trượt điều kiện tăng SSIM ít nhất 0,12. M2 đạt clip nhưng trượt bright trên 28 nguồn và 30 clip. Các hệ này đều đạt biên PQ −0,05 theo điểm trên toàn Val.
+
+[So sánh các phương pháp và độ nhạy](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) · [Biên nhận gốc](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). Giữ mọi nguồn ở điểm chính. Đây là cách đọc chi tiết kết quả đã có, không phát sinh lượt suy luận.
+
 ### T6.2 · Xác minh môi trường trước khi chạy độc lập
 
 [Tài khoản dự phòng](../../artifacts/10_extension/v5/post_c3b/r05/external_route.json) đã đọc được đúng năm nguồn riêng tư. [Kiểm tra CPU](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) đối chiếu đúng SHA, thời lượng, số kênh, ánh xạ 420 clip từ 60 nguồn, checkpoint và phiên bản bộ chấm. Không có clip nào được suy luận hoặc chấm điểm trong phép kiểm này.

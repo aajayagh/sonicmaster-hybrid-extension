@@ -1149,7 +1149,7 @@
     ]
   },
   "M3": {
-    "state": "GPU_POLICY_QUEUED",
+    "state": "GPU_POLICY_RUNNING",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
     "reporting_supplement": "protocol_M3_report.json",
