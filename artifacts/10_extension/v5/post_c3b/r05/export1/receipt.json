@@ -1,0 +1,153 @@
+{
+  "parity": {
+    "c4_v3_learned_gamma1": {
+      "guard_delta": {
+        "airy": 0.0,
+        "boom": 0.0,
+        "bright": -2.7755575615628914e-17,
+        "clarity": 2.0816681711721685e-17,
+        "clip": -5.551115123125783e-17,
+        "comp": -1.3877787807814457e-17,
+        "dark": -5.204170427930421e-18,
+        "mic": 0.0,
+        "mud": 3.469446951953614e-18,
+        "punch": 0.0,
+        "stereo": 2.0816681711721685e-17,
+        "vocal": 1.214306433183765e-17,
+        "volume": 1.1058862159352145e-17,
+        "warm": -1.214306433183765e-17,
+        "xband": -1.0408340855860843e-17
+      },
+      "mean_pq_delta": 0.0,
+      "passed": true
+    },
+    "c4_v3_learned": {
+      "guard_delta": {
+        "airy": 1.734723475976807e-17,
+        "boom": -1.3877787807814457e-17,
+        "bright": 0.0,
+        "clarity": -1.3877787807814457e-17,
+        "clip": 0.0,
+        "comp": 1.3877787807814457e-17,
+        "dark": -6.938893903907228e-18,
+        "mic": -1.0408340855860843e-17,
+        "mud": -3.469446951953614e-18,
+        "punch": 4.163336342344337e-17,
+        "stereo": -1.0408340855860843e-17,
+        "vocal": 1.0842021724855044e-17,
+        "volume": 2.883977778811442e-17,
+        "warm": 0.0,
+        "xband": -1.734723475976807e-17
+      },
+      "mean_pq_delta": 0.0,
+      "passed": true
+    },
+    "base_ctf": {
+      "guard_delta": {
+        "airy": -5.551115123125783e-17,
+        "boom": 1.734723475976807e-18,
+        "bright": -1.3877787807814457e-17,
+        "clarity": -1.0408340855860843e-17,
+        "clip": -2.7755575615628914e-17,
+        "comp": -6.938893903907228e-18,
+        "dark": -3.469446951953614e-18,
+        "mic": -8.673617379884035e-18,
+        "mud": -6.938893903907228e-18,
+        "punch": 0.0,
+        "stereo": 2.7755575615628914e-17,
+        "vocal": -1.3877787807814457e-17,
+        "volume": 6.7220534694101275e-18,
+        "warm": -1.734723475976807e-18,
+        "xband": 3.469446951953614e-18
+      },
+      "mean_pq_delta": 0.0,
+      "passed": true
+    },
+    "c4_gamma1_fixed": {
+      "guard_delta": {
+        "airy": 0.0,
+        "boom": -8.673617379884035e-19,
+        "bright": -3.8163916471489756e-17,
+        "clarity": 0.0,
+        "clip": 4.440892098500626e-16,
+        "comp": -1.3877787807814457e-17,
+        "dark": -1.0842021724855044e-17,
+        "mic": -5.204170427930421e-18,
+        "mud": 5.204170427930421e-18,
+        "punch": -5.551115123125783e-17,
+        "stereo": 0.0,
+        "vocal": -9.540979117872439e-18,
+        "volume": 1.8214596497756474e-17,
+        "warm": -1.3877787807814457e-17,
+        "xband": 0.0
+      },
+      "mean_pq_delta": 0.0,
+      "passed": true
+    }
+  },
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "build": {
+    "stage": "export",
+    "part": 1,
+    "commit_base": "6eed91ee3899dbb1f2599a128f3d1cb0ffc21c74",
+    "registry": "8a5416e7fe0b5fdeebcc584d8fa3b906cdd2a1ea1aa31ec4d697d5a070ef65ab",
+    "files": {
+      "artifacts/10_extension/v5/clean_retrain/clean_splits.json": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+      "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530",
+      "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+      "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+      "scripts/extension/v4_losses.py": "8abd46ff95f51360faefe5e7a3479faa0a1a1fb53cce3171e93802e0c1762007",
+      "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+      "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+      "scripts/neural_codec_bypass/fallback_attributes.py": "96339bf227f302b5f11787f813a194ea6d505592f7c314abda4ceb5d5c8cdf1b",
+      "SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+      "scripts/extension/v5_c3_jobs.py": "43ec1b63e403703af44dd39eace313ab9c55259e431f306c055e131a21571b1c",
+      "scripts/extension/v5_b6_jobs.py": "f7c21171368c8d22e8e724e8fe8695ea136586cbb4cd7fb543b7e7f9a19330d4",
+      "scripts/extension/v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+      "scripts/extension/v5_c3_release.py": "5838f8aa884701b89f3d87203fe71f0558d1bd85676be0ee4432b285e3489a2c",
+      "scripts/extension/a1_followup_score.py": "810ab1e6e08a4d9a455310c0c5d2619e2e4fb032a8ded0c78d0a5bf7cd5ca484",
+      "scripts/extension/v4_rescore_dev.py": "5c89feb9372fba289ad85de10145db86b691360d8f209570059d9371081fbe65",
+      "scripts/extension/v4_rescore_perceptual.py": "edfda243e9ee673826bee2c9a4208f04e676958de4487451e90912bd734c5da6",
+      "scripts/extension/v4_clap.py": "9bb5cb3ab6e57b497e7294c2be092f12bc08f7d2d582d32d51f69cc131977480",
+      "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+      "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+      "scripts/extension/v5_c3c_probe.py": "07487e2ca98db302aa55e2dcdb1dde3d4b891aba7b5aacf3d1b50a7a1c7c15b7",
+      "scripts/extension/v5_c3c_harm.py": "35a07fab826e3390e0ac85af019b5790cdeae27506296c3001ff764e12cf9c70",
+      "scripts/extension/v5_c3d_score.py": "5a97cc1f1d7f5909d0d1545a3c79c780154de2dca3b5eb539714bec33525edf3",
+      "scripts/extension/v5_c3d_guard_effects.py": "6fb33e6f6526ccfcc0d5aef5756d83a52daca0ead1ce6b6152e9decf7469c242",
+      "scripts/extension/v5_c3e_worker.py": "3e32184d3a958c2d5cc6e9123933faafc1764db004048305e70b58b923567d73",
+      "scripts/v36/inference.py": "899d3bb73e50ad479711d96f08141f73623f4bb707629b2c5a27140c78d58bb5",
+      "scripts/v36/scorer_assets.py": "60bb00f1cf6786f24cd47af2ac6272233f97196c32f26585caf4b5da7de159a8",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/v37/worker.py": "8d6020645e2a258e96a1519ba089aca4f250b1636a729ae944cf49f9b0e01c5c",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "scripts/v37/export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b",
+      "artifacts/v36/val/c3b_registered.json": "8a5416e7fe0b5fdeebcc584d8fa3b906cdd2a1ea1aa31ec4d697d5a070ef65ab",
+      "original_refs.json": "34e5c86850f698507d0ba0c1aa89c0e51bcc34457735279932ca6e32234e7809",
+      "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+      "A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "env.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "diagnostics.json": "f3cf9cf8ee6b0d415d01b5161976569cfd230a4cf0697ea285fe7d1bfdec03bd",
+      "wheels.json": "6a71e291eb772cc3c9105e836ac1fcaebdd53896ec8f09008198127ef15923c4"
+    }
+  },
+  "protocol": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+  "arms": [
+    "base_ctf",
+    "c4_gamma1_fixed"
+  ],
+  "seconds": 8217.675379409,
+  "scores": {
+    "pq.json": "54ac68174564571c3dfc4d00b05d4c0a96feba13018c5c048de326f87117b421",
+    "embeddings.npz": "f1b35df5ae727457f0a49889987391c81496aaa35950d6e45d9909b57c87e6ec",
+    "spectral.json": "ff43ac741a19220066c0f162dcac178abd7ef6172190d6a0734386589ef9b4db"
+  }
+}

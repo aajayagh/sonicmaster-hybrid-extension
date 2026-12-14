@@ -77,6 +77,11 @@ def build(stage,part,attempt):
         extra['tail_cases.json']=(R/'m2tail0/m2_tail.json').read_bytes()
         extra['tail_inputs.json']=json.dumps(dict(baseline=digest(R/'m2tail0/m2_tail.json'),
                                                   manifest=digest(R/'mix0/m1_manifest.json'))).encode()
+    if stage=='m3base':
+        assert OWNER==PRIMARY and part==0 and attempt==1
+        paths+=['scripts/v37/export.py']
+        kernels+=['sc203-v37-render0-r1','sc203-v37-render1-r1']
+        extra['protocol_M3.json']=(R/'protocol_M3.json').read_bytes()
     if stage=='m2tail':
         assert part==0 and attempt==1 and OWNER==PRIMARY
         paths+=['scripts/v37/export.py']
@@ -90,9 +95,20 @@ def build(stage,part,attempt):
         if stage=='m3route':
             kernels.append('sc203-v37-m3fit-r1')
         else:
-            paths.append('scripts/v37/summary.py')
-            kernels.append('sc203-v37-m3route0-r1')
-            if part==1:kernels+=['sc203-v37-render1-r1','sc203-v37-export0-r1']
+            from .pool_contract import digest
+            assert attempt==3 and part in (0,1) and OWNER==PRIMARY
+            paths+=['scripts/v37/summary.py','scripts/v37/m2tail.py']
+            datasets=[]
+            kernels=['sc203-v5-c3-score-r1','sc203-v37-m3route0-r1','sc203-v37-m2tail0-r1']
+            inputs={'m2_tail.json':digest(R/'m2tail0/m2_tail.json'),'policy.json':digest(R/'m3route0/policy.json')}
+            if part==0:
+                kernels+=['sc203-v37-m3base0-r1']
+                inputs['m0_pcm16_loss.json']=digest(R/'m3base0/m0_pcm16_loss.json')
+            else:
+                assert (R/'m30/result.json').is_file() and (R/'c3b_A1_selection.json').is_file()
+                kernels+=['sc203-v37-export0-r1']
+                inputs['panel0/receipt.json']=digest(R/'export0/receipt.json')
+            extra['m3_measurements.json']=json.dumps(inputs).encode()
     if stage=='listening_job':
         paths+=['scripts/v37/listening.py','scripts/v37/export.py']
         extra['listener.html']=Path('scripts/v37/listener.html').read_bytes()

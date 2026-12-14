@@ -9,17 +9,17 @@
 | C3b | DONE. Kaggle sc203-v5-c3-score-r1 COMPLETE. [Bản sao summary](../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json), spectral, pq. |
 | Thăm dò | Đã ghi 54 phép đo trong plan. Thiếu edge_cases.json riêng. |
 | C3c.1 | DONE. Thiếu r01 gốc, [tái lập](../../artifacts/10_extension/v5/post_c3b/r05/r01_replay/protocol.json) từ 45 guard đã kiểm. |
-| C3c.2 | Đã chạy theo §7. Kaggle c3c-r04-a-v1 và b-v1 có telemetry 7 shard. Thiếu parity gộp. |
-| C3c.3 | [Hai guard gộp](../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json) có trong Git. Thiếu export.csv toàn bộ. |
-| C3d.1 | Plan xác nhận đủ. local100, last280, recover-local v1 có các file từng phần. Thiếu protocol gộp. |
-| C3d.2 | Có factorial_fad.json trong r04. effects.csv, interaction_ci.json chỉ thấy trên từng phần. |
-| C3d.3 | DONE O1/O2. oracle_screen.json, decision.json trong r04. O3 riêng trong T5. |
+| C3c.2 | Đã nhận [parity toàn Val](../../artifacts/10_extension/v5/post_c3b/r04/c3c/parity.json) từ main a4f6e72. |
+| C3c.3 | Đã kiểm [4.480 dòng](../../artifacts/10_extension/v5/post_c3b/r04/c3c/export.csv), tám cách xuất trên cùng 560 ID. |
+| C3d.1 | [Giao thức gộp](../../artifacts/10_extension/v5/post_c3b/r04/c3d/protocol.json) khớp checkpoint và danh sách đã đăng ký. |
+| C3d.2 | Đã nhận [effects.csv](../../artifacts/10_extension/v5/post_c3b/r04/c3d/effects.csv) và [CI tương tác](../../artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json). Xem đối soát bên dưới. |
+| C3d.3 | O1/O2 từ r04. [O3 đã đo trên 16 nguồn](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json), không đạt 5%. |
 | C3d.4 | DONE. Cả hai v2 COMPLETE, đủ 560, [tổng hợp](../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json). |
-| C3d.5 | Có strength_summary.json trong Git, thiếu strength.csv toàn bộ. |
-| C3d.6 | Chưa chạy, cần parity A0 float. |
-| C3e | Không có bằng chứng đã chạy. Chẩn đoán r05 theo yêu cầu mới. |
-| M | Có M0 và quét MR-STFT. Chưa có so khớp PQ. |
-| Xác nhận | Đã đăng ký, chưa chấm. |
+| C3d.5 | Đã kiểm [2.800 dòng](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength.csv), năm mức trên đủ 560 ID. |
+| C3d.6 | Đã gửi codec0-r3. Cần kết quả smoke từ GPU trước khi diễn giải. |
+| C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Chưa có M3 toàn bài. |
+| M | Đã kiểm biên nhận M1, M2 và EnvA0. Đang tổng hợp so sánh cùng PQ. |
+| Xác nhận | Đã kiểm 470 bản A0 gồm dữ liệu độc lập và C5. Chưa chạy ứng viên. |
 | C4 | ĐÓNG. Không có quyết định qua gate. |
 
 ## Bảng đầu plan cuối
@@ -43,3 +43,8 @@
 ## Kiểm tra lại ngày 14/12, 09:45 VN
 
 Đã phục hồi [640 file tham chiếu](../../artifacts/10_extension/v5/post_c3b/r05/reference_receipt.json) qua sc203-v37-ref-r1, khớp cả danh sách SHA ban đầu. [External](../../artifacts/10_extension/v5/post_c3b/r05/external) có đủ 420 trường hợp độc lập và 50 mẫu C5. V37 đã cấp **READER tạm thời** cho hai tài khoản của pool để chạy các fold chẩn đoán. Biên nhận [ACCESS](ACCESS.jsonl) ghi từng thay đổi và [LEASE](LEASE.md) ghi từng phiên. Chưa chấm ứng viên và không dùng kết quả ngoài cho chọn cấu hình.
+
+
+## Bổ sung lúc 22:05 VN ngày 14/12
+
+Đã gộp a4f6e72 vào codex/v5-plan ở 1d67874, chỉ thêm sáu tệp r04 của Thảo Anh. Các cặp ID và nguồn khớp Val 560. Bảng hiệu ứng gồm 3.014 hàng, trong đó MR-STFT PCM16, MR-STFT float, SSIM, KL và PQ có đủ 560 clip mỗi phép, MSD có 214 clip reverb trên 79 nguồn. Bảng parity ghi sai số overlap-add tối đa 4,77 × 10⁻⁷. Trường original_max_abs của r04 để trống. Kết quả tái lập PCM16 mới ở r05 được kiểm riêng. Hai quyền tạm với bộ crop đã thu hồi. Hai quyền Val560 khác còn phục vụ codec và thống kê M1, xem [nhật ký](ACCESS.jsonl).

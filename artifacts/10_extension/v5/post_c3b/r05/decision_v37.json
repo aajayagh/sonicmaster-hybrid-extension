@@ -365,10 +365,10 @@
     "next": "M3 full length check, below 5 percent promotion threshold"
   },
   "A1": {
-    "state": "IN_PROGRESS",
-    "measured": "old C3b guard replay only",
+    "state": "REDUCING",
+    "measured": "PCM16 parity and four PCM24 arm score packets validated, awaiting paired reduction",
     "preflight": "selfcheck.json",
-    "stage": "All four PCM16 references verified; both PCM24 jobs submitted.",
+    "stage": "summary0-r1",
     "parity": [
       "parity0.json",
       "parity1.json"
@@ -377,16 +377,23 @@
     "jobs": [
       "sc203-v37-export0-r1",
       "sc203-v37-export1-r1"
-    ]
+    ],
+    "receipts": {
+      "export0/receipt.json": "cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa",
+      "export1/receipt.json": "465eb99a4f638ea983ca80ec86fec366e754f1774bc28e191e143fe661ebf524"
+    }
   },
   "EnvA0": {
-    "state": "IN_PROGRESS",
+    "state": "REDUCING",
     "job": "sc203-v37-export2-r1",
-    "gate": "A1 technical parity passed. Verify smoke before interpreting full results."
+    "gate": "24 smoke records with exact bypass identity, 1120 matched full-track records. No selected kappa yet.",
+    "receipt": "export2/receipt.json",
+    "seconds": 5679.436510144,
+    "summary": "summary1-r3"
   },
   "M0": "PCM16 baseline only. No selection from C3b.",
   "M1": {
-    "state": "RENDER_SUBMITTED",
+    "state": "REDUCING",
     "account": "hoangan269",
     "preflight": "pool-mount0/pool_ready.json",
     "gpu": "mix0-r3",
@@ -397,19 +404,196 @@
       "arm-score3-r2"
     ],
     "reduction": "summary1-r3",
-    "score_transfer": "maitvng, private, no audio"
+    "score_transfer": "maitvng, private, no audio",
+    "manifest": "mix0/m1_manifest.json",
+    "manifest_sha256": "4d04cb7f14d3dddf90bd902fcd7c3fa203db88aae70af059e4fd2092897e12be",
+    "seconds": 2148.114640244,
+    "peak_vram_bytes": 804623872,
+    "r0_equals_F111_fp32": true,
+    "sources": 80,
+    "clips": 560,
+    "arms": [
+      "r0.25",
+      "r0.5",
+      "r0.75",
+      "r1"
+    ],
+    "tail_protocol": "protocol_M1_tail.json",
+    "score_receipts": {
+      "arm-score0/receipt.json": "ca6c7c9864d0761bcaf085267755d27e4928ee67a4d1da284140b500bfe6f739",
+      "arm-score1/receipt.json": "bbd5709797c795bc4615ef7de9c812936a9930c64e6f4ba2d92a3b1a2255ba8b",
+      "arm-score2/receipt.json": "060a9a06f479d355a00a26f06a3e74bf9c09dfa6d15f5b08e01690bec0a69b88",
+      "arm-score3/receipt.json": "ff9dcd7cf23471f8b167d6cf91214d99968607a464d190a8d25b77dc01ac26d9"
+    },
+    "score_seconds": [
+      3784.337804475,
+      4262.050815806,
+      4255.019249365,
+      4282.92164883
+    ],
+    "score_transfer_manifest": "17d4ffb1ac54c6bd457fa36e872495e6b539d91b7497a5a34f5447ca61db6afa",
+    "tail_job": "m1tail0-r1"
   },
   "M2": {
-    "state": "SCORED_PENDING_PAIRED_REPORT",
+    "state": "LOSS_DONE_PENDING_PAIRED_REPORT",
     "job": "sc203-v37-export3-r1",
     "switched": 156,
     "receipt": "export3/receipt.json",
     "seconds": 3763.649949263,
     "tail_job": "m2tail0-r1",
-    "tail_protocol": "protocol_M2_tail.json"
+    "tail_protocol": "protocol_M2_tail.json",
+    "loss": {
+      "sources": 80,
+      "clips": 560,
+      "tail_clips": 56,
+      "draws": 10000,
+      "seed": 42,
+      "switched": 156,
+      "switch_fraction": {
+        "estimate": 0.2785714285714286,
+        "ci95": [
+          0.2375,
+          0.32142857142857145
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "wins": 515,
+      "losses": 45,
+      "ties": 0,
+      "gain_retained": {
+        "estimate": 0.9637244682028908,
+        "ci95": [
+          0.9533118905221759,
+          0.9720262254345169
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "harm_removed": {
+        "estimate": 0.5440962594427359,
+        "ci95": [
+          0.3641068324398314,
+          0.9084417225617518
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "undefined_draws": 0
+      },
+      "mrstft": {
+        "A0": {
+          "estimate": 1.374774603439229,
+          "ci95": [
+            1.3291880372928844,
+            1.4245367313325263
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "M0": {
+          "estimate": 1.0245688126289418,
+          "ci95": [
+            0.9779351404123318,
+            1.078961709887797
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "M2": {
+          "estimate": 1.034124971154545,
+          "ci95": [
+            0.9869575855411121,
+            1.0873242003823291
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      },
+      "m2_minus_m0": {
+        "estimate": 0.009556158525603159,
+        "ci95": [
+          0.004735156499691527,
+          0.013292767214080974
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "relative_improvement": {
+        "estimate": -0.009327005085273843,
+        "ci95": [
+          -0.013046299129578678,
+          -0.004501596384504236
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "p95": {
+        "M0": {
+          "estimate": 0.0082606673240661,
+          "ci95": [
+            0.0007040500640869141,
+            0.0591120198556381
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "M2": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "delta": {
+          "estimate": -0.0082606673240661,
+          "ci95": [
+            -0.05911201985563806,
+            -0.0007040500640869141
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      },
+      "cvar90": {
+        "M0": {
+          "estimate": 0.061782029058252065,
+          "ci95": [
+            0.022290754179812747,
+            0.18640613546863016
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "M2": {
+          "estimate": 0.028259336948394775,
+          "ci95": [
+            0.003319627472332546,
+            0.11732878216675349
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        },
+        "delta": {
+          "estimate": -0.03352269210985729,
+          "ci95": [
+            -0.07894674521114776,
+            -0.01585904078147774
+          ],
+          "valid_draws": 10000,
+          "method": "paired source BCa"
+        }
+      }
+    },
+    "tail_seconds": 2041.463245359,
+    "tail_result": "m2tail0/m2_tail.json",
+    "passes_primary_threshold": false,
+    "reason": "MR-STFT increases despite reduced loss in the upper decile."
   },
   "M3": {
-    "state": "ROUTING_RECHECK",
+    "state": "GPU_POLICY_QUEUED",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
     "protocol": "protocol_M3.json",
     "task": "maitvng/sc203-v37-m3route0-r1",
@@ -420,9 +604,15 @@
       "tolerance": 1e-05
     },
     "next": [
-      "sc203-v37-m30-r2",
-      "sc203-v37-m31-r2"
-    ]
+      "sc203-v37-m30-r3",
+      "sc203-v37-m31-r3"
+    ],
+    "offline_loss_inputs": [
+      "m3base0-r1",
+      "m2tail0-r1"
+    ],
+    "base": "m3base0/m0_pcm16_loss.json",
+    "base_seconds": 957.8227568259999
   },
   "M4": {
     "state": "NOT_OPEN",

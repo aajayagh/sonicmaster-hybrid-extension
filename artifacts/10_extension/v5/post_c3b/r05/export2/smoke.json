@@ -1,0 +1,242 @@
+[
+  {
+    "sample_id": "1458848_deg7",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0063422918319702,
+    "peak_after": 1.0,
+    "identity": 0.0,
+    "seconds_elapsed": 0.7923657710000498
+  },
+  {
+    "sample_id": "1458848_deg7",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0076947212219238,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.4244580899999164
+  },
+  {
+    "sample_id": "1458848_deg7",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0129987001419067,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.7964859149999484
+  },
+  {
+    "sample_id": "1466090_deg4",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.2957005500793457,
+    "peak_after": 1.0,
+    "identity": 0.0,
+    "seconds_elapsed": 0.7398106999999072
+  },
+  {
+    "sample_id": "1466090_deg4",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.2442585229873657,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.10578492500008
+  },
+  {
+    "sample_id": "1466090_deg4",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.2066950798034668,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.4477699700000812
+  },
+  {
+    "sample_id": "1329630_deg7",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0417200326919556,
+    "peak_after": 0.9999998807907104,
+    "identity": 0.0,
+    "seconds_elapsed": 0.7045785099999193
+  },
+  {
+    "sample_id": "1329630_deg7",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0627866983413696,
+    "peak_after": 0.9999998807907104,
+    "identity": null,
+    "seconds_elapsed": 1.0503493539999909
+  },
+  {
+    "sample_id": "1329630_deg7",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0789448022842407,
+    "peak_after": 0.9999998807907104,
+    "identity": null,
+    "seconds_elapsed": 1.4069751489998907
+  },
+  {
+    "sample_id": "751372_deg7",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 3.1666853427886963,
+    "peak_after": 1.0,
+    "identity": 0.0,
+    "seconds_elapsed": 0.8830358620000425
+  },
+  {
+    "sample_id": "751372_deg7",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 3.084286689758301,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.22125330699987
+  },
+  {
+    "sample_id": "751372_deg7",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 3.1787829399108887,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.581079870999929
+  },
+  {
+    "sample_id": "1894567_deg7",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.006528615951538,
+    "peak_after": 0.9999998807907104,
+    "identity": 0.0,
+    "seconds_elapsed": 0.8105301210000562
+  },
+  {
+    "sample_id": "1894567_deg7",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0128270387649536,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.1612637260000156
+  },
+  {
+    "sample_id": "1894567_deg7",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0260398387908936,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.5150288209999871
+  },
+  {
+    "sample_id": "261406_deg6",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.047469139099121,
+    "peak_after": 1.0,
+    "identity": 0.0,
+    "seconds_elapsed": 0.6980999089998932
+  },
+  {
+    "sample_id": "261406_deg6",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.0360910892486572,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.0591529139999238
+  },
+  {
+    "sample_id": "261406_deg6",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 1.031463623046875,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.4096223189999364
+  },
+  {
+    "sample_id": "1027377_deg6",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 0.9678686857223511,
+    "peak_after": 0.9678686857223511,
+    "identity": 0.0,
+    "seconds_elapsed": 0.6817527489999975
+  },
+  {
+    "sample_id": "1027377_deg6",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 0.9598628878593445,
+    "peak_after": 0.9598629474639893,
+    "identity": null,
+    "seconds_elapsed": 1.0237643640000442
+  },
+  {
+    "sample_id": "1027377_deg6",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 0.9518477320671082,
+    "peak_after": 0.9518477916717529,
+    "identity": null,
+    "seconds_elapsed": 1.3852450790000148
+  },
+  {
+    "sample_id": "1806770_deg3",
+    "k": 0,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 5.243605613708496,
+    "peak_after": 1.0,
+    "identity": 0.0,
+    "seconds_elapsed": 0.7556683400000566
+  },
+  {
+    "sample_id": "1806770_deg3",
+    "k": 0.5,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 5.264825820922852,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.1362300050000158
+  },
+  {
+    "sample_id": "1806770_deg3",
+    "k": 1,
+    "frames": 1320960,
+    "finite": true,
+    "peak_before": 5.292029857635498,
+    "peak_after": 1.0,
+    "identity": null,
+    "seconds_elapsed": 1.4714599100000214
+  }
+]

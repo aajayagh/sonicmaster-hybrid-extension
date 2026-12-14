@@ -120,6 +120,11 @@ def verify_m1(root,record):
     s=record['summary']
     require((s['sources'],s['clips'],s['draws'],s['seed'],s['tail_clips'])==(80,560,10000,42,56),'M1 resampling drift')
     require(list(s['arms'])==pins['arms'],'Wrong M1 variants')
+    checks=load(root/'mix0/m1_manifest.json')['checks']
+    require(set(s['endpoint_max_abs'])=={'ola','r0_vs_F111','r1_vs_F000','r1_vs_S','r1_vs_A0'},'Missing M1 endpoint')
+    for key,rec in s['endpoint_max_abs'].items():
+        require(rec['maximum']==checks[rec['largest_id']][key],'Endpoint receipt disagrees')
+        require(0<=rec['median']<=rec['p95']<=rec['maximum'],'Invalid endpoint order')
     for row,original in zip(record['cases'],prior['cases'],strict=True):
         require(all(row[k]==original[k] for k in ('source_id','sample_id','M0','A0')),'Different M0 case')
         require(all(math.isfinite(row[k]) and row[k]>=0 for k in pins['arms']),'Invalid M1 loss')

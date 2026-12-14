@@ -80,6 +80,13 @@ def main():
                 if (i+1)%80==0:
                     print('M1 loss',arm,i+1,flush=True)
     report=summarize(cases,m['arms'])
+    report['endpoint_max_abs']={}
+    for key in ('ola','r0_vs_F111','r1_vs_F000','r1_vs_S','r1_vs_A0'):
+        measurements=np.asarray([m['checks'][sid][key] for sid in ids])
+        assert np.isfinite(measurements).all() and np.all(measurements>=0)
+        report['endpoint_max_abs'][key]=dict(maximum=float(measurements.max()),
+            median=float(np.median(measurements)),p95=float(np.quantile(measurements,.95)),
+            largest_id=ids[int(measurements.argmax())])
     save(OUT/'m1_tail.json',dict(summary=report,cases=cases,inputs=lock,protocol=sha(Path('m1tail.json')),
         torch_version=str(torch.__version__),seconds=time.monotonic()-start,diagnostic_only=True))
 

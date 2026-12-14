@@ -153,3 +153,40 @@ Hai worker đã hoàn tất và có cùng phiên bản bộ chấm. [Phân tích
 [Biên nhận và CI](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json) · [Từng ca trước và sau chọn](../../artifacts/10_extension/v5/post_c3b/r05/oracle0/region.csv) · [Quyết định](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json). Một worker GPU mất 908,60 giây, gồm tính điểm. Mỗi lượt trong 10.000 lượt bootstrap giữ cặp theo nguồn, seed 42. Điểm ΔPQ và ΔFAD qua biên chẩn đoán −0,01 và +0,005. Biên PQ −0,05 so với A0 và hard gate trên Val 560 không áp dụng cho O3.
 
 O3 dùng bản sạch để thử các vùng một giây trên bốn dải với chuyển tiếp 50 ms. Đây là tìm kiếm xấp xỉ, chưa loại trừ mọi cách xử lý cục bộ. Kết hợp với [quét hệ số cũ](../../artifacts/10_extension/v5/post_c3b/r04/c3d/strength_summary.json) nghiêng về r=0, chưa có đủ căn cứ mở M4, M5 thích nghi, M6 hay M7. Phép so M1 cùng PQ và kiểm M3 toàn đoạn vẫn cần thiết.
+
+### T3 · Xuất xong M1
+
+Mốc r=0 khớp SHA float32 của M0 ở 560/560 ID. [Biên nhận M1](../../artifacts/10_extension/v5/post_c3b/r05/mix0/m1_manifest.json) có 80 nguồn, bốn mức r và 2.240 SHA đầu ra PCM24. Worker GPU mất 2.148,11 giây, đỉnh bộ nhớ được cấp 804.623.872 byte. Bốn lượt chấm CPU đã bắt đầu. Đây là đối soát kỹ thuật. Chưa có CI cùng PQ, kết luận hard gate hay quyết định κ.
+
+### T0 · Đã nhận đủ bảng gộp r04
+
+Sáu tệp từ [main a4f6e72](https://github.com/aajayagh/sonicmaster-hybrid-extension/commit/a4f6e72d9ebdcc483bf0267c90c8872c4be5f2c7) khớp 560 ID và 80 nguồn. Đây là số lịch sử. Trong [phân rã Shapley của r04](../../artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json), phần biên độ giảm MR-STFT nhiều nhất. Phần pha giảm MR-STFT nhưng làm tăng loss −PQ, tức giảm PQ. Không chọn lại cấu hình theo các phân tích này.
+
+| Thành phần | Đóng góp MR-STFT [CI95] | Đóng góp vào −PQ [CI95] |
+|---|---|---|
+| Biên độ | −0,24535 [−0,26915, −0,21950] | −0,00183 [−0,01979, +0,01555] |
+| Pha | −0,11387 [−0,12231, −0,10557] | +0,04823 [+0,02989, +0,06848] |
+| Residual | −0,00097 [−0,00362, +0,00259] | +0,00007 [−0,00011, +0,00031] |
+
+Mốc là F000, xem [quy ước dấu](../../scripts/extension/v5_c3d_score.py#L292). Biên −0,05 PQ so A0 và hard gate áp cho đầu ra hoàn chỉnh. [Kiểm đủ tệp](RECONCILE.md).
+
+### T3 · M2 đánh đổi loss trung bình để giảm thiệt hại ở phần đuôi
+
+**M2 làm MR-STFT trung bình tăng 0,00956 [0,00474, 0,01329] so với M0.** Mức tăng tương đối 0,93% ngược hướng với yêu cầu giảm ít nhất 5%. Trên 515 clip M0 tốt hơn A0, M2 giữ 96,37% tổng lợi ích. Trên 45 clip còn lại, M2 loại được 54,41% tổng thiệt hại. Giữ toàn bộ nguồn và tất cả ngoại lai.
+
+| Đại lượng mới | Ước lượng | CI95 ghép theo nguồn |
+|---|---:|---:|
+| Tỷ lệ trả về A0 | 27,86% | [23,75%, 32,14%] |
+| Lợi ích giữ được | 96,37% | [95,33%, 97,20%] |
+| Thiệt hại loại được | 54,41% | [36,41%, 90,84%] |
+| Giảm tương đối MR-STFT | −0,93% | [−1,30%, −0,45%] |
+| ΔP95 của H | −0,00826 | [−0,05911, −0,00070] |
+| Δtrung bình 10% H cao nhất | −0,03352 | [−0,07895, −0,01586] |
+
+[Phép đo M2 và từng clip](../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json) dùng 80 nguồn, 560 clip, 10.000 lượt ghép, seed 42. H là chênh lệch MR-STFT so với A0. Trung bình 56 giá trị H lớn nhất giảm từ 0,06178 xuống 0,02826. Thời gian CPU của bước này là 2.041,46 giây. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M2_tail.json). Chờ bảng PQ và hard gate gộp, không thay M0 bằng M2.
+
+### T2, T3, T5 và T6 · Đối soát trước tổng hợp
+
+Các [kết quả A1 cặp đầu](../../artifacts/10_extension/v5/post_c3b/r05/export0/receipt.json) và [cặp sau](../../artifacts/10_extension/v5/post_c3b/r05/export1/receipt.json) đã có đủ biên nhận. [24 phép thử EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/export2/smoke.json) trên 8 ID đều đạt, sai số đồng nhất κ=0 bằng 0. Đã kiểm [1.120 dòng của hai mức khác 0](../../artifacts/10_extension/v5/post_c3b/r05/export2/env_trace.json). Cả bốn mức [M1](../../artifacts/10_extension/v5/post_c3b/r05/mix0/m1_manifest.json) đã chấm từng bộ 560 clip và dùng cùng bộ chấm CPU với A1. Đang gộp từng phép so theo nguồn, chưa có quyết định κ.
+
+Đã có [loss nền PCM16 cho M3](../../artifacts/10_extension/v5/post_c3b/r05/m3base0/m0_pcm16_loss.json). GPU phải xác nhận định tuyến trước khi so sánh M3. Đã kiểm [470 bản A0](../../artifacts/10_extension/v5/post_c3b/r05/teacher/receipt.json) trên 420 clip độc lập và 50 mẫu C5. Chưa chấm ứng viên trên các tập này.

@@ -8,7 +8,7 @@ def progress(api,slug):
     q.user_name=OWNER
     q.wait_for_logs_url_seconds=2
     found=[]
-    regex=r'M1 loss r[0-9.]+ [0-9]+|M2 loss [0-9]+|Seed render [0-9]+|Verified 1200 Val files and all score dependencies|Verified (?:audiobox_checkpoint.pt|630k-audioset-best.pt|roberta_config.json)|Independent render [0-9]+|ind_column_[0-3] spectral [0-9/]+|(?:EnvA0|M1|Blind|M3 features|O3|Full songs|codec) [0-9]+|Teacher (?:inputs|c5) [0-9]+ [0-9]+|M3 capture [0-9]+/560|C3b CLAP: [a-zA-Z0-9_.]+|Validation references: [0-9/]+ Parquet files, [0-9/]+ FLACs|Precompute \w+: [\d/]+|[a-zA-Z0-9_]+ Ep [0-9/]+|Render [01] [0-9]+ of 560|OOF [0-9/]+|PQ [a-zA-Z0-9_.]+ [0-9/]+|\w+ spectral [0-9/]+|[A-Za-z]+Error\b|Clean radar complete|Verified all C3 hashes|[0-9]+ files|[0-9]+/[0-9]+|[0-9]+\.parquet|[0-9]+s elapsed'
+    regex=r'PCM16 loss [0-9]+|M1 loss r[0-9.]+ [0-9]+|M2 loss [0-9]+|Seed render [0-9]+|Verified 1200 Val files and all score dependencies|Verified (?:audiobox_checkpoint.pt|630k-audioset-best.pt|roberta_config.json)|Independent render [0-9]+|ind_column_[0-3] spectral [0-9/]+|(?:EnvA0|M1|Blind|M3 features|O3|Full songs|codec) [0-9]+|Teacher (?:inputs|c5) [0-9]+ [0-9]+|M3 capture [0-9]+/560|C3b CLAP: [a-zA-Z0-9_.]+|Validation references: [0-9/]+ Parquet files, [0-9/]+ FLACs|Precompute \w+: [\d/]+|[a-zA-Z0-9_]+ Ep [0-9/]+|Render [01] [0-9]+ of 560|OOF [0-9/]+|PQ [a-zA-Z0-9_.]+ [0-9/]+|\w+ spectral [0-9/]+|[A-Za-z]+Error\b|Clean radar complete|Verified all C3 hashes|[0-9]+ files|[0-9]+/[0-9]+|[0-9]+\.parquet|[0-9]+s elapsed'
     def get():
         try:
             with api.build_kaggle_client() as client:

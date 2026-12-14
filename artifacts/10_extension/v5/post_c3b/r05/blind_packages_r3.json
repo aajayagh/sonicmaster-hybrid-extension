@@ -1,0 +1,49 @@
+{
+  "scope": "Prepared only. Do not submit before verifying the development decision.",
+  "jobs": {
+    "blind0-r3": {
+      "code_sha256": "39a690b51c3d7e6aadf76ed3f2d5a4ca3950d541b8efe4f5cf9e7ee60d9d527c",
+      "metadata_sha256": "8dae24b72663ec32e071d4fd8956381c9626e3bb484a2eb2ec9752c06d758fa8",
+      "gpu": true,
+      "inputs": [
+        "maitvng/sc203-v37-assets-r1",
+        "maitvng/sc203-v37-ref-r1",
+        "maitvng/sc203-v5-c3d-public-wheels-v1",
+        "maitvng/sc203-v5-c3-score-r1",
+        "maitvng/sc203-v37-render0-r1",
+        "maitvng/sc203-v37-render1-r1",
+        "maitvng/sc203-v37-summary1-r3",
+        "maitvng/sc203-v37-blindref0-r1",
+        "maitvng/sc203-v36-val-a0-gt",
+        "maitvng/sc203-v36-val-a0-blind"
+      ]
+    },
+    "arm-score4-r3": {
+      "code_sha256": "79b79ee8ec5812088990f79f20b6f00772cfba2b9c5cfe34e89d21fbe4a66cf6",
+      "metadata_sha256": "70c3295a43d0e5cc7fc7ea5130c657656a6325aa131af78df87092b09d7aa9a3",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v37-assets-r1",
+        "maitvng/sc203-v37-ref-r1",
+        "maitvng/sc203-v5-c3d-public-wheels-v1",
+        "maitvng/sc203-v37-blind0-r3",
+        "maitvng/sc203-v36-val-a0-gt"
+      ]
+    },
+    "summary2-r3": {
+      "code_sha256": "1890d3c7a9262d25cda8f5086ec0782f3e99b9e3a0b1c304955c0fb5ee0aac8f",
+      "metadata_sha256": "55d0556dc885ddbaf871859a91daa9540f7cff1a2b58e6f5d1bf095c3dd13c93",
+      "gpu": false,
+      "inputs": [
+        "maitvng/sc203-v5-c3-score-r1",
+        "maitvng/sc203-v37-render0-r1",
+        "maitvng/sc203-v37-render1-r1",
+        "maitvng/sc203-v37-export0-r1",
+        "maitvng/sc203-v37-export1-r1",
+        "maitvng/sc203-v37-blindref0-r1",
+        "maitvng/sc203-v37-arm-score4-r3",
+        "maitvng/sc203-v37-summary1-r3"
+      ]
+    }
+  }
+}

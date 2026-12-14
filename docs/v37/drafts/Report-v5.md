@@ -202,6 +202,10 @@ Trên 2.940 đoạn 5 giây từ 420 nguồn, R1 dùng 28 đặc trưng radar ch
 
 Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có trường hợp vocal, trong khi Val có 39. Trung vị biến đổi mức RMS là +0,40 dB trên tập mới và −2,53 dB trên Val. Đáp ứng phòng thực lấy từ Detmold do không xác minh được danh sách OpenAIR gốc. Các khác biệt này giới hạn khả năng khái quát sang nhạc có giọng hát. Chưa có kết quả chấm ứng viên trên tập này. [Phân bố suy hao](../../../artifacts/10_extension/v5/post_c3b/r05/external/source_stats.json) · [Nguồn IR](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) · [Kiểm tra trùng đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/external/overlap.json)
 
+### Phân rã đóng góp trên PCM16
+
+[Bảng gốc r04](../../../artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json) cho thấy đóng góp Shapley của phần pha làm giảm loss MR-STFT 0,11387 [0,10557, 0,12231] nhưng tăng loss −PQ 0,04823 [0,02989, 0,06848]. Thành phần residual có CI chứa 0 trên cả hai thước đo. Đây là phân rã của tám cách ghép trên tập phát triển, không dùng để đổi quy tắc chọn.
+
 ### Thử chọn cục bộ bằng bản sạch
 
 Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json), O3 giảm MR-STFT 0,03782% so với O2 [0,01290%, 0,10422%]. Chỉ [6 clip](../../../artifacts/10_extension/v5/post_c3b/r05/oracle0/region.csv) được giữ thay đổi. Lợi ích của cách tìm kiếm này chưa đạt ngưỡng sàng lọc 5%. Chênh lệch PQ và FAD đều có CI chứa 0. Không dùng bản sạch khi suy luận ứng viên.
@@ -210,6 +214,6 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 
 Để kiểm tra chuyển đường bao phổ, nhóm so sánh EnvA0 với M1 tăng mức dùng A0 bằng hệ số hằng. Nội suy SSIM chỉ trong khoảng PQ được đường Pareto của M1 bao phủ. Ở mỗi lượt lấy mẫu lại theo nguồn, nhóm dựng lại đường Pareto. Chỉ ghi nhận EnvA0 tốt hơn khi điểm quan sát nằm trong miền so sánh, có ít nhất 9.500 trong 10.000 lượt hợp lệ và cận dưới CI95 của hiệu SSIM lớn hơn 0. [Tiêu chí và tham số](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json)
 
-Đối chứng M2 chuyển 156 trong 560 clip về A0 theo ngưỡng utility trung bình 0,5. Con số này mô tả tần suất chuyển. Cần xem tác động lên chất lượng ở bảng ghép theo nguồn. [Biên nhận từng quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json)
+Đối chứng M2 chuyển 156 trong 560 clip về A0 theo ngưỡng utility trung bình 0,5. Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json), M2 giữ 96,37% tổng lợi ích ở nhóm M0 thắng và loại 54,41% tổng thiệt hại ở nhóm M0 thua. MR-STFT trung bình vẫn tăng 0,00956 [0,00474, 0,01329] so M0. Cải thiện ở các ca xấu chưa đủ bù chi phí trên toàn tập. [Biên nhận từng quyết định](../../../artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json)
 
 [Đăng ký A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [EnvA0, M1 và blind](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json), [đa seed và xác nhận độc lập](../../../artifacts/10_extension/v5/post_c3b/r05/confirm_protocol.json). Chưa có điểm đầy đủ được xác minh cho các phép thử này.

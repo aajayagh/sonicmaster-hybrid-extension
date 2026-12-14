@@ -29,6 +29,7 @@ def main(name):
         raise ValueError('Unexpected account')
     core=name.rsplit('-r',1)[0]
     patterns={
+        'm3base0':r'^m0_pcm16_loss[.]json$',
         'm1tail0':r'^m1_tail[.]json$',
         'm2tail0':r'^m2_tail[.]json$',
         'pool-mount0':r'pool_ready[.]json$',
@@ -105,15 +106,28 @@ def main(name):
             if core=='m2tail0':
                 from .verify_diagnostics import verify_m2
                 verify_m2(R,d)
+            if core=='m3base0':
+                import math
+                assert (d['clips'],d['sources'],d['encoding'])==(560,80,'PCM16')
+                assert d['parity']==sha(R/'parity0.json')
+                assert d['build']['files']['protocol_M3.json']==sha(R/'protocol_M3.json')
+                assert [r['sample_id'] for r in d['cases']]==load(R/'c3b/pq.json')['ids']
+                assert all(r['source_id']==r['sample_id'].rsplit('_',1)[0] and
+                           math.isfinite(r['M0']) and r['M0']>=0 for r in d['cases'])
             if core=='m3route0':
                 assert d['ids']==load(R/'c3b/pq.json')['ids']
                 assert 0<=d['u_parity']<=1e-5 and 0<=d['waveform_max_abs']<=2e-6
                 assert d['fit_sha']==sha(R/'m3fit/linear.json') and d['protocol_sha']==sha(R/'protocol_M3.json')
+                assert [sid for sid,keep in zip(d['ids'],d['keep']['M2'],strict=True) if not keep]==load(R/'export3/receipt.json')['switched']
                 for arm in ('R0','R1'):
                     assert sum(d['keep'][arm+'_80'])==448
                     assert sum(d['keep'][arm+'_matched'])==sum(d['keep']['M2'])
             if core in ('m30','m31'):
                 assert d['policy_sha256']==sha(R/'m3route0/policy.json')
+                if name.endswith('-r3'):
+                    assert d['inputs']['m2_tail.json']==sha(R/'m2tail0/m2_tail.json')
+                    if core=='m30':assert d['inputs']['m0_pcm16_loss.json']==sha(R/'m3base0/m0_pcm16_loss.json')
+                    else:assert d['inputs']['panel0/receipt.json']==sha(R/'export0/receipt.json')
                 assert d['encoding']==('PCM16' if core=='m30' else 'PCM24')
                 assert (d['sources'],d['clips'],d['draws'],d['seed'])==(80,560,10000,42)
             if core in ('mix0','blind0'):

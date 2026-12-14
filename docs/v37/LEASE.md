@@ -77,3 +77,19 @@
 - 2026-12-14T14:01:38+07:00 hoangan269/sc203-v37-oracle0-r2 · GPU · API còn 28.59289 giờ GPU, dùng 1.40711, giữ 0.00000. 1 phiên (1 GPU, 0 CPU). SHA-256 9759c713dcaed9bec03be492cdf434ed418746d0bd15ae8ec51ef2671c1f29fc.
 
 - 2026-12-14T14:10:30+07:00 maitvng/sc203-v37-m2tail0-r1 · CPU · API còn 9.01869 giờ GPU, dùng 20.98131, giữ 0.00000. 5 phiên (2 GPU, 3 CPU). SHA-256 e4d66f3ff0aced17f42e66aaff40ff723f0b19b1c7d857ada34b1a99a8d9e890.
+
+- 2026-12-14T14:37:33+07:00 maitvng/sc203-v37-m3base0-r1 · CPU · API còn 9.01869 giờ GPU, dùng 20.98131, giữ 0.00000. 6 phiên (2 GPU, 4 CPU). SHA-256 f905e5f6266e57fb75105323d7a13e7b99cda6163bffd7d3fc48ffcd0faa321f.
+
+- 2026-12-14T14:39:29+07:00 hoangan269/sc203-v37-arm-score0-r2 · CPU · API còn 27.72901 giờ GPU, dùng 2.27099, giữ 0.00000. 0 phiên (0 GPU, 0 CPU). SHA-256 81ce7c90fdc97276a5b619ff841231690eed6e80595fef3c833f9c0f4b3b6572.
+
+- 2026-12-14T14:39:42+07:00 hoangan269/sc203-v37-arm-score1-r2 · CPU · API còn 27.72901 giờ GPU, dùng 2.27099, giữ 0.00000. 1 phiên (0 GPU, 1 CPU). SHA-256 84ea4c079c3d4191c9dc7be98d553f505d2f313fa22def9821863d169c487357.
+
+- 2026-12-14T14:39:52+07:00 hoangan269/sc203-v37-arm-score2-r2 · CPU · API còn 27.72901 giờ GPU, dùng 2.27099, giữ 0.00000. 2 phiên (0 GPU, 2 CPU). SHA-256 4ea4067c3234723d43e903432f0dba5d4c92f77a6ee5cbe0d398f1e8a8c26a29.
+
+- 2026-12-14T14:40:03+07:00 hoangan269/sc203-v37-arm-score3-r2 · CPU · API còn 27.72901 giờ GPU, dùng 2.27099, giữ 0.00000. 3 phiên (0 GPU, 3 CPU). SHA-256 1752a48264d9c258aa2cede2d3116d0dd3d47f6df4a04246e2c420d4b3c25430.
+
+- 2026-12-14T22:01:47+07:00 maitvng/sc203-v37-summary0-r1 · CPU · API còn 8.16592 giờ GPU, dùng 21.83408, giữ 0.00000. 1 phiên (1 GPU, 0 CPU). SHA-256 7453b6b16acb345f6cafeb1f570f81706e5d516f4a8fb6bdbcafae1a1cbc91ab.
+
+- 2026-12-14T22:02:03+07:00 hoangan269/sc203-v37-m1tail0-r1 · CPU · API còn 27.72901 giờ GPU, dùng 2.27099, giữ 0.00000. 0 phiên (0 GPU, 0 CPU). SHA-256 f1cb4d0f1ee4d48036cb5dddf5133cd547016718886845bf34500afbc0d29362.
+
+- 2026-12-14T22:04:03+07:00 maitvng/sc203-v37-summary1-r3 · CPU · API còn 8.16592 giờ GPU, dùng 21.83408, giữ 0.00000. 2 phiên (1 GPU, 1 CPU). SHA-256 2eaf74a124a8691252a73b93c088727a997d15c6ec9cd10fba0aa3a286ab6803.

@@ -57,3 +57,12 @@
 
 - 14:20 VN. Đối soát thêm hai tài khoản phụ, không thấy kernel hoặc dataset SC203 MedleyDB trong cả hai. Vẫn chỉ có 16 đoạn từ hai bản phối ở tài khoản chính.
 - 14:22 VN. Đăng ký [phân tích phần đuôi M1](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M1_tail.json) theo §5 trên chính bốn đầu ra M1. Dùng suất CPU thứ năm trên hoangan269 sau các phép chấm chính, không sinh thêm waveform. Mốc A0 và M0 lấy nguyên loss từ lượt M2 đã đóng băng. Phân tích này chỉ mô tả thiệt hại, không đổi quy tắc so sánh tại cùng PQ.
+
+- 14:37 VN. Dùng CPU chính còn trống cho m3base0-r1, chỉ tính loss PCM16 của M0 gốc từ float đã kiểm bằng SHA. Tái sử dụng loss A0 và M0 PCM24 từ m2tail0-r1. Không đưa loss vào bước xác định chính sách. Hai bộ tổng hợp m30-r3, m31-r3 thay gói r2 chưa gửi. Khóa hash, thứ tự ID, phiên bản torch, đúng 156 quyết định M2. Giữ ngưỡng utility và waveform của m3route0-r1. Không đánh giá M3 trước khi có chính sách.
+- 14:40 VN. Đã nhận toàn bộ 560 ID × 4 mức r của M1. F111 khớp SHA float32 với bản gốc ở cả 560 ID. Bốn job CPU đã vào RUNNING. Tính độ lệch endpoint từ biên nhận từng ID trên CPU của phần đuôi. Không coi r=1 là A0 trước khi đối chiếu.
+
+- 22:01 VN. Đối soát lại sau gián đoạn. origin/main đã lên a4f6e72d9ebdcc483bf0267c90c8872c4be5f2c7 lúc 14:44 VN. Đã đọc diff, chỉ có sáu bảng r04 còn thiếu. Không đổi checkpoint, quy tắc hay mã tính điểm. Giữ nguyên toàn bộ bảng gốc của Thảo Anh và tách khỏi kết quả r05.
+
+- 22:02 VN. Đã gộp origin/main vào nhánh nghiên cứu bằng 1d67874. Kiểm SHA đăng ký, learned, Base-CTF và ID của bộ r04 đều khớp. Không có thay đổi thuật toán. Đã gỡ mục nhờ Thảo Anh gửi bảng r04.
+- 22:04 VN. Sau gián đoạn, các lượt chấm đã xong nhưng chưa có biên nhận gửi bộ tổng hợp. Đã nhập đủ A1, M1, EnvA0, M2, m3base và 470 bản A0 của teacher. Kiểm 16 tệp điểm M1 và chuyển riêng về maitvng, private dataset 14384838. Đã gửi summary0-r1 và summary1-r3 song song vì cả hai chỉ đọc các phép đo đóng băng. Đọc quyết định theo thứ tự T2 rồi T3. Đã gửi m1tail0-r1. Không gửi trùng hai job GPU đang xếp hàng.
+- M2 giảm thiệt hại ở nhóm M0 thua nhưng MR-STFT trung bình tăng với CI95 dương. Không đạt 5%. Đã chuẩn bị 3 gói T4 phiên r3, kiểm nguồn summary1-r3 và chưa gửi khi chưa có quyết định κ.
