@@ -1,0 +1,24 @@
+{
+  "job": 20261203,
+  "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "manifest_sha256": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "checkpoint_sha256": "f143ef55fb5b34f8a4212e34e3efa95925a839d660310862c2031760c8fc7f6b",
+  "radar": {
+    "checkpoint_sha256": "91c7a769e27d51ff12e65715f0ee163c641369796c7956d4fd4eefa611a6ce09",
+    "n_train": 2940,
+    "n_val": 560,
+    "validation_clips": 560,
+    "u_deadzone_lo": 0.2557595819234848,
+    "u_deadzone_hi": 0.5646280527114867
+  },
+  "epoch": 20,
+  "trainers": {
+    "stage2.py": "d4c79ca71620450dc4673d3c28ae0c63a222741119a653c684b707f2484ba69c"
+  },
+  "groups": {
+    "train_rows": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+    "val_rows": "5c2aec068c3c45aeab3f8ac264bfbe15cb5cdd947fab66c5a387150514d55f7a"
+  },
+  "train_seconds": 7023.46953982,
+  "seconds": 7023.469798579
+}

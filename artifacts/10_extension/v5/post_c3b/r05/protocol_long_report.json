@@ -1,0 +1,38 @@
+{
+  "run_id": "r05",
+  "scope": "T10.3 descriptive reporting only. Same ten complete performances, one timed pass. No selection or eligibility decision.",
+  "inputs": {
+    "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+    "protocol_long.json": "d0940d0cbef5b04571d9d9767e7bf884617435141ec274cfc5096249f7e0836e",
+    "protocol_long_timing.json": "93b462a4818707551f46896de3e989f83000619bbb9e8d6ba4602f3e1147b97a",
+    "external/maestro_manifest.json": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11"
+  },
+  "sources": 10,
+  "unit": "source_id",
+  "draws": 10000,
+  "seed": 42,
+  "ci": "Paired source BCa 95%, descriptive, no multiplicity correction.",
+  "grids": [
+    "4s",
+    "20s"
+  ],
+  "signals": [
+    "input",
+    "teacher",
+    "output"
+  ],
+  "metrics": [
+    "abs_energy_db",
+    "phase_distance"
+  ],
+  "summaries": [
+    "median",
+    "p95"
+  ],
+  "within": "For each recording, signal, grid, metric and summary, subtract the nearby-window summary from the join summary. Nearby windows are the registered +/-250 ms controls.",
+  "between": "Average each within-track contrast with equal weight per recording. Also report the paired difference in these contrasts, output minus teacher, retaining both signals from the same recording in every draw.",
+  "undefined": "Keep counts of undefined phase windows. If any recording lacks a join or control summary for a signal, that aggregate and any contrasts requiring it are unestimable. Never drop a recording.",
+  "timing": "Report end-to-end and V5 including I/O as total elapsed seconds divided by total audio duration, recomputed within each bootstrap draw. Keep seconds, allocated memory and lag per recording. Lag uses the central ten seconds, with the existing low-energy fallback.",
+  "utility": "Equal-weight mean of per-recording u_eff and mean of per-recording interdecile ranges of chunk utility, including overlap and padding. No section labels.",
+  "limits": "No audibility judgment. Both grids can include natural transients. The ten recordings belong to the existing MAESTRO set. These are descriptive diagnostics only."
+}

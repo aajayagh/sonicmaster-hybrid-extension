@@ -596,3 +596,26 @@ Có 14 guard đủ số clip để áp ngưỡng. M0 đạt 13 và trượt punc
 Đây là một lượt trên 60 bản piano ngoài SonicMaster, mỗi bản bảy biến thể. Không có giọng hát. Phân bố suy hao và mức thay đổi RMS khác Val. Dùng [đáp ứng phòng Detmold](../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) vì không xác minh được danh sách OpenAIR gốc. [Kiểm kê](../../artifacts/10_extension/v5/post_c3b/r05/external/audit.json) có 22 đoạn clipping ẩn. Không dùng số này để điều chỉnh cách tạo suy hao hoặc lọc mẫu. Kết quả áp dụng cho tập piano và quy trình đã đo.
 
 Bốn cột dùng cùng mã đã kiểm SHA, cùng bản kê render, thứ tự ID và phiên bản phần mềm. Mỗi tệp điểm có SHA riêng. Trong mỗi lần lấy mẫu lại, các hệ dùng chung nguồn và mọi biến thể của nguồn đó. CI95 ghép cặp theo 60 nguồn, 10.000 lượt, seed 42. FAD được tính lại từ embedding gộp trước khi lấy hiệu. [Lượt gộp](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) mất 130,52 giây. Năm quyền xem tạm đã được [thu hồi và kiểm HTTP 403](ACCESS.jsonl). Không chạy lại xác nhận. Hai tập khóa vẫn đóng.
+
+### T6.1 · Hoàn tất hai lần huấn luyện lặp
+
+**Cả hai lần lặp dùng cùng lịch v3, cùng radar và cùng cách chia nguồn.** Mỗi lượt dùng 2.940 crop của 420 nguồn train và 560 crop của 80 nguồn Val. Hai script huấn luyện chỉ khác giá trị seed. Thời gian lấy từ biên nhận mới trên Kaggle.
+
+| Seed | Epoch được chọn | Thời gian train (giây) | Đánh giá Val trọn đoạn | Biên PQ −0,05 và hard gate |
+|---|---:|---:|---|---|
+| [20261202](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) | 19 | 6.915,44 | [Đã chấm 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json) | Chưa tổng hợp |
+| [20261203](../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) | 20 | 7.023,47 | [Đã gửi xuất PCM24](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_12_package.json) | Chưa tổng hợp |
+
+SHA-256 của checkpoint thứ hai là `f143ef55fb5b34f8a4212e34e3efa95925a839d660310862c2031760c8fc7f6b`. Epoch và thời gian là số ghi nhận cho từng lượt, không có CI theo nguồn. Chưa đủ điểm để báo CI95 ghép cặp và độ lệch chuẩn mẫu giữa ba seed. Theo [giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), giữ seed 20261201.
+
+### T10.3 · Kiểm tra cách ghép theo bài
+
+**Bảy phép kiểm của bộ tổng hợp đã đạt trên dữ liệu giả lập.** [Biên nhận Kaggle](../../artifacts/10_extension/v5/post_c3b/r05/longqa.json) xác nhận hai tỷ số thời gian xử lý trên thời lượng, độ trải của utility giữa các đoạn, dấu của hiệu ghép, bất biến với thứ tự bản thu, xử lý pha không xác định và từ chối ID trùng. Không có số đo trên bài thật trong phép thử này.
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json) dùng 10 bản thu làm đơn vị thống kê. Trên lưới 4 giây và 20 giây, lấy trung vị và phân vị 95 tại điểm nối trừ cùng đại lượng ở các vị trí cách đó 250 ms. So hiệu này giữa V5 và A0 trong cùng bản rồi tính trung bình theo bài. Mỗi lượt bootstrap lấy lại các bản thu theo cặp và tính lại RTF từ tổng số giây. Chỗ thiếu thông tin pha được ghi riêng. Nếu một bản không đủ thông tin thì không kết luận cho phép so liên quan trên cả tập.
+
+[Hàm đo độ lệch](../../scripts/extension/branch_r.py) dùng cửa sổ 10 giây ở giữa bản và có xử lý riêng khi năng lượng quá thấp. Không thể suy ra độ trễ khi phát trực tiếp hoặc kết luận người nghe có nhận thấy mối nối từ các con số này.
+
+### T10.4 · Bổ sung các bảng đối chứng vào bản thảo
+
+**Cả hai bản sao đã có bảng xuất X1–X4, phân rã C3d và bốn mức M1 cạnh EnvA0.** [Bản tiếng Việt](drafts/Report-v5.md) và [bản TeX](drafts/SC203_Week05_Music_Restoration.tex) lấy trực tiếp các ước lượng và CI đã có từ r04 và r05. Mốc X1 sau cân RMS cho bright 0,06357. Từ X2 sau kẹp biên đến X4, chỉ số này xấp xỉ 0,06282. [Bảng gốc](../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json). Tất cả các điểm này vượt ngưỡng 0,05. Chưa thêm kết quả đa seed, C5 hoặc bài dài khi chưa có số đầy đủ.

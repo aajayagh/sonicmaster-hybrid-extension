@@ -70,7 +70,12 @@ def main(stage,version,phase=None):
         assert all(pin(R/k)==v for k,v in json.loads(extras[cfg.name])['inputs'].items())
 
     if stage=='long':
-        files.append('scripts/v37/confirm.py')
+        from .build_longqa import PROTOCOL, verify as verify_longqa
+        qa = R/'longqa.json'
+        verify_longqa(R, json.loads(qa.read_bytes()))
+        files.extend(['scripts/v37/confirm.py', 'scripts/v37/long_report.py'])
+        extras[PROTOCOL] = (R/PROTOCOL).read_bytes()
+        pins.update(long_report=pin(R/PROTOCOL), long_qa=pin(qa))
         extras['protocol_long.json']=(R/'protocol_long.json').read_bytes()
         pins['long_protocol']=pin(R/'protocol_long.json')
         cfg=R/'protocol_long_timing.json'
@@ -95,5 +100,7 @@ def main(stage,version,phase=None):
     if stage=='c5':
         return pack(slug,'scripts.v37.c5_report',files,extras,kernels,datasets,gpu=True)
 
-    return pack(slug,'scripts.v37.'+('long' if stage=='long' else 'confirm'),files,extras,kernels,datasets,gpu=True,internet=stage=='long',args=[stage])
+    if stage=='long':
+        return pack(slug,'scripts.v37.long_report',files,extras,kernels,datasets,gpu=True,internet=True)
+    return pack(slug,'scripts.v37.confirm',files,extras,kernels,datasets,gpu=True,args=[stage])
 if __name__=='__main__':main(*sys.argv[1:])

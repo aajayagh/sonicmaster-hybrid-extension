@@ -133,3 +133,11 @@
 
 - 15/12, 05:17 VN. Một lượt độc lập T6.2 đã hoàn tất. Đã kiểm bốn cột cùng 420 ID, sáu nhóm, đủ 10.000 lượt ghép theo 60 nguồn, cùng bộ chấm. 14 guard đủ mẫu, vocal không quan sát được. M0 trượt punch +0,19929 [0,09183, 0,33930] và ΔPQ −0,19290 [−0,23107, −0,15984]. Không lần bỏ một nguồn nào cứu được punch. Giữ toàn bộ 60 nguồn. Không tinh chỉnh theo tập này.
 - [Kết luận T9](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) ghi hai điều kiện đầu đều trượt. Không có khóa C4, không mở dữ liệu chính thức. Năm quyền xem còn lại của nthkhanh đã thu hồi, kiểm đủ 5 lần HTTP 403. Tiếp tục T6.1, C5 và kiểm bài dài theo cấu hình cũ, không coi các phép đo sau là cách thay đổi kết luận độc lập.
+
+- 15/12, 05:37 VN. [Seed 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) chọn epoch 20. Hai gói huấn luyện có cùng 15 tệp và khác đúng dòng SEED ở stage2.py. Đã đối chiếu SHA của script thực thi với cả hai biên nhận. Đã thu hồi quyền đọc crop của hoangan269 và xác minh HTTP 403. Giữ quyền đọc Val riêng đến khi đủ điểm.
+- 05:38 VN. Đã gửi một lượt [render PCM24](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_12_package.json) của seed 20261203. Giữ 20261201 cho mọi đánh giá khác, bất kể điểm của hai lần lặp.
+
+- 05:43 VN. Trước khi đo bài dài, ghi [quy tắc gộp theo bản thu](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json). Dùng hiệu giữa điểm nối và các cửa sổ cách 250 ms trong cùng bản, rồi so hiệu này giữa V5 và A0. Lấy mẫu theo bài để tránh tính hàng trăm cửa sổ của cùng một bản như hàng trăm quan sát độc lập. Giữ nguyên toàn bộ lượt đo thời gian và mã tạo tín hiệu.
+- 05:47 VN. [Kiểm thử CPU](../../artifacts/10_extension/v5/post_c3b/r05/longqa.json) đạt đủ bảy ca với số liệu giả lập. Lần đối soát đầu không xác định được trạng thái ba kernel cũ nên bộ điều phối chưa gửi. API xác nhận cả ba COMPLETE, không có biên nhận gửi mới. Sau khi kiểm lại toàn bộ tài khoản, đã gửi đúng một longqa-r1. Không gắn dữ liệu và không dùng GPU.
+
+- 05:55 VN. Rà lại [phân tách T10](RECONCILE.md) theo SHA và nhóm. Đã bổ sung bảng C3c.3, đóng góp Shapley C3d và bốn mức M1 vào hai bản sao. Giữ riêng X3 WAV của r04 và A1 FLAC của r05. Ghi rõ không thể nội suy tại hai mức PQ của EnvA0. Đã kiểm đường dẫn tới số liệu trong hai bản thảo.

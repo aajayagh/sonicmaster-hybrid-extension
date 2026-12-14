@@ -82,3 +82,15 @@ Trong danh sách kernel SC203 của nthkhanh, phiên Medley duy nhất tìm đư
 Đã kiểm SHA của một lượt render, bốn cột đủ 420 ID và một lượt gộp. [Báo cáo gộp](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) khớp 60 nguồn và toàn bộ danh sách đầu ra. [Bảng quyết định](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) giữ SHA của từng biên nhận. Đã kiểm 24 dòng điểm, 75 dòng hiệu ghép và 30 dòng guard. Không có mẫu vocal ở cả hai hệ được kiểm guard.
 
 Sau khi đối chiếu, chủ tài nguyên thu hồi năm quyền VIEWER cho nthkhanh. Tài khoản đọc bị từ chối HTTP 403 ở cả năm nguồn. Tính cùng ba quyền Medley thu trước đó, đã đóng toàn bộ tám quyền xem tạm trên nthkhanh. [Biên nhận](ACCESS.jsonl). Quyền crop và repval cho hoangan269 thuộc T6.1 và còn cần cho tới khi mỗi phần tương ứng kết thúc.
+
+## T6.1 ngày 15/12, 05:38 VN
+
+[Biên nhận 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) và [biên nhận 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) khớp danh sách train và Val, manifest crop, radar và hai ngưỡng deadzone. Đã kiểm SHA của từng gói với [bản kê](../../artifacts/10_extension/v5/post_c3b/r05/parallel_packages.json) và của từng stage2.py với biên nhận. Dòng 2321 gán seed là khác biệt duy nhất giữa 16 tệp của hai gói. Không có lượt huấn luyện radar mới.
+
+[Quyền crop đã đóng](ACCESS.jsonl) lúc 05:37 VN, yêu cầu đọc của hoangan269 trả HTTP 403. [Gói đánh giá thứ hai](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_12_package.json) gắn đúng biên nhận train, Val và nguồn phụ trợ đã kiểm. Biên nhận gửi GPU khớp SHA trong [LEASE](LEASE.md). Quyền repval phục vụ lượt xuất và chấm còn lại.
+
+## Kiểm chéo T10.1 và T10.3 trước khi đo
+
+[Danh sách MAESTRO](../../artifacts/10_extension/v5/post_c3b/r05/external/maestro_manifest.json) có 110 cặp tác giả và tác phẩm phân biệt, 110 SHA bản thu khác nhau và 110 SHA đoạn sạch khác nhau. Cả 10 bản dài thuộc 60 bản xác nhận. C5 dùng 50 bản khác. Kiểm đủ 470 SHA đầu vào suy hao phân biệt giữa [T6.2](../../artifacts/10_extension/v5/post_c3b/r05/external/corruptions.json) và [C5](../../artifacts/10_extension/v5/post_c3b/r05/external/c5.json). Không cộng 10 bản dài vào số nguồn độc lập.
+
+[Biên nhận đáp ứng phòng](../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) khớp SHA của gói sinh suy hao. Có 29 đường dẫn gốc khác nhau và 29 SHA Detmold phân biệt, trong đó 12 dùng cho T6.2 và 17 dành cho C5. Cách chia này tách đáp ứng phòng, cả hai nhóm vẫn cùng thư viện Detmold. Đã đối chiếu bốn SHA mã nguồn SonicMaster và [mã V37](../../scripts/v37/degrade.py) với gói đã gửi. C5 nhân 7 trước khi kẹp sau chuẩn hóa đỉnh, lọc high shelf −18 dB ở 6 kHz. Đối chiếu với [công thức gốc](../../learn/v37_04_sonicmaster_degradation.md), hệ số clipping gốc là 2, 3 hoặc 5 và mức giảm dải cao gốc là 6 đến 15 dB.

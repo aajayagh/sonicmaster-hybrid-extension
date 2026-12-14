@@ -8,7 +8,9 @@ from .remote import check
 from .roster import registered, require
 from .select import checked_failures
 from .val_tables import METRICS, bounds, save_csv
+from .verify_c5 import verify_c5
 from .verify_followup import verify_blind, verify_replicas
+from .verify_long_report import verify_pair
 from .verify_panel import OVERRIDE, load, sha
 
 REPORTS = {'independent': 'independent/result.json', 'blind': 'blind_result.json', 'seeds': 'seedeval3/result.json'}
@@ -82,8 +84,57 @@ def extract(data, study, proof):
     return scores, effects, guards
 
 
+def diagnostics(data, study, proof):
+    """Long results use recordings as units. The C5 groups each have one clip per recording."""
+    if study == 'c5':
+        systems, effects, _ = extract({'groups': data['groups'], 'guards': {}}, study, proof)
+        distributions = []
+        for name, group in data['groups'].items():
+            for metric, row in group['diagnostics'].items():
+                stat = row['mean']
+                p10, p50, p90 = row['p10_p50_p90']
+                distributions.append({'group': name, 'sources': group['sources'], 'clips': group['clips'],
+                                      'metric': metric, 'mean': stat['estimate'], **bounds(stat),
+                                      'valid_draws': stat['valid_draws'], 'p10': p10, 'p50': p50, 'p90': p90,
+                                      'report_sha256': proof})
+        return {'systems': systems, 'contrasts': effects, 'diagnostics': distributions}
+    require(study == 'long', 'Unknown diagnostic study')
+    recordings = []
+    for r in data['rows']:
+        record = {k: r[k] for k in ('id', 'frames', 'duration', 'seconds', 'rtf', 'a0_seconds',
+                                    'pcm16_io_seconds', 'v5_compute_seconds', 'pcm24_io_seconds',
+                                    'v5_including_io', 'v5_rtf', 'resident_bytes', 'vram_bytes', 'u_eff')}
+        for name, lag in r['lag'].items():
+            record[name + '_lag_samples'] = lag['samples']
+            record[name + '_at_limit'] = lag['at_limit']
+        recordings.append({**record, 'result_sha256': data['paired']['result']})
+    comparisons = []
+    for key, results in data['paired']['seams'].items():
+        grid, metric, summary = key.split('/')
+        for signal, result in results.items():
+            entry = {'grid': grid, 'metric': metric, 'quantile': summary, 'signal': signal,
+                     'sources': data['paired']['sources'], 'report_sha256': proof}
+            if result is None:
+                entry.update(estimate=None, low95=None, high95=None, method='not estimable', valid_draws=None)
+            else:
+                entry.update(estimate=result['estimate'], **bounds(result), valid_draws=result['valid_draws'])
+            comparisons.append(entry)
+    return {'timing': recordings, 'seams': comparisons}
+
+
 def main(study):
     check()
+    if study in ('c5', 'long'):
+        source, paired = (R/study/k for k in ('result.json', 'paired.json'))
+        if study == 'c5':
+            verify_c5(R, [source, paired])
+            report = load(paired)
+        else:
+            verify_pair(R, [source, paired])
+            report = {'rows': load(source)['rows'], 'paired': load(paired)}
+        for suffix, rows in diagnostics(report, study, sha(paired)).items():
+            save_csv(study + '_' + suffix + '.csv', rows)
+        return
     path = R/REPORTS[study]
     data = load(path)
     if study == 'independent':

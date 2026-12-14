@@ -39,6 +39,7 @@ def main(name):
         'oodreport':r'^medley_descriptive[.]json$',
         'codec-report':r'^codec_paired[.]json$',
         'followupqa':r'^followupqa[.]json$',
+        'longqa':r'^longqa[.]json$',
         'cohortcheck':r'^cohortcheck[.]json$',
         'm3base0':r'^m0_pcm16_loss[.]json$',
         'm1tail0':r'^m1_tail[.]json$',
@@ -55,7 +56,7 @@ def main(name):
         **{f'arm-score{i}': (f'mixscore{i}/receipt.json$' if i<4 else 'blindscore/receipt.json$') for i in range(5)},'oracle0':'oracle/(result.json|region.csv)$',
         'codec0':'(codec_parity.json|result.json|failed_parity.json|codec.csv)$','risk':'risk.json$|risk_coverage.csv$',
         'independent':'independent/result.json$','medley':'medley/result.json$','c5':r'^c5/(result|paired)[.]json$',
-        'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
+        'teacher':'teacher/receipt.json$','long':r'^(result|paired)[.]json$','listening-job0':'receipt.json$',
         'seedeval11':r'^seeds_manifest[.]json$','seedeval12':r'^seeds_manifest[.]json$','seedeval1':r'^replicate_20261202/receipt[.]json$',
         'seedeval2':r'^replicate_20261203/receipt[.]json$','seedeval3':r'^seeds/result[.]json$','seed20261202':r'^receipt[.]json$','seed20261203':r'^receipt[.]json$'}
     if core.startswith('independent-'):
@@ -85,6 +86,10 @@ def main(name):
     if core in ('oracle0','codec0'):
         from .verify_diagnostics import verify
         verify(R,core,files)
+    if core=='long':
+        from .verify_long_report import verify_pair
+        verify_pair(R,files)
+        files=sorted(files,key=lambda p:p.name!='result.json')
     if core=='c5':
         from .verify_c5 import verify_c5
         verify_c5(R,files)
@@ -101,13 +106,18 @@ def main(name):
             assert slug==SLUG and len(files)==1
             verify_report(R,d)
             dest=R/'codec0'/p.name
+        elif core=='longqa':
+            from .build_longqa import SLUG, verify as verify_longqa
+            assert slug==SLUG and len(files)==1
+            verify_longqa(R,d)
+            dest=R/p.name
         elif core=='followupqa':
             from .build_followupqa import SLUG, verify as verify_qa
             assert slug==SLUG and len(files)==1
             verify_qa(d)
             dest=R/p.name
-        elif core=='c5' and p.name=='paired.json':
-            dest=R/'c5'/p.name
+        elif core in ('c5','long') and p.name=='paired.json':
+            dest=R/core/p.name
         elif core=='cohortcheck':
             from .confirm_dispatch import verify_audit,AUDIT_FILE
             assert OWNER==CONFIRM_READER and len(files)==1

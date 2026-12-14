@@ -1,0 +1,19 @@
+{
+  "synthetic_only": true,
+  "tests": [
+    "rtf",
+    "v5_rtf",
+    "u_p90_minus_p10",
+    "paired_seams",
+    "order",
+    "undefined_phase",
+    "duplicate_rejected"
+  ],
+  "files": {
+    "protocol_long_report.json": "e314d2ba72ba1ef5c0481501a8c0509e6e71ba2ddcdb8b18242490688778fbc8",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "scripts/v37/long_report.py": "390a82da6357dcbc4207d73ca046c8d91ba2041653993b5df8a778f76559c26b",
+    "scripts/v37/longqa.py": "55fd68e69444260ad13428181b822fee9c7418ab3091709b0f6676434e3c38d1"
+  }
+}

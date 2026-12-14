@@ -11,6 +11,7 @@ python3 -B -S - <<'PYTHON'
 from pathlib import Path
 from scripts.v37.confirm_contract import digest, read, validate_lock
 from scripts.v37.roster import fingerprint, registered, require
+from scripts.v37.seed_contract import SEEDS, validate_training
 
 r = Path("artifacts/10_extension/v5/post_c3b/r05")
 c = validate_lock(r)
@@ -38,10 +39,33 @@ for name, expected in read(r / "roster_preflight.json")["cohorts"].items():
     rows = registered(name, r / "external", medley)
     require(fingerprint(rows) == expected["ordered_id_sha256"], name)
     print(name, len({v["source_id"] for v in rows}), len(rows))
+split = read(r.parents[1] / "clean_retrain/clean_splits.json")
+for part, seed in enumerate(SEEDS, start=11):
+    path = r / f"seed{seed}/receipt.json"
+    record = read(path)
+    validate_training(record, seed, read(r / "protocol_A1.json"), split)
+    route = read(r / f"seed_evaluation_{part}_package.json")
+    require(route["trained"] == digest(path) and route["candidate"] == digest(r / "candidate.json"), "Seed link")
+    print(seed, record["epoch"], record["checkpoint_sha256"])
+tracks = read(r / "external/maestro_manifest.json")["rows"]
+require(len(tracks) == len({v["member_sha256"] for v in tracks}) == 110, "Duplicate performance")
+require(len({v["clip_sha256"] for v in tracks}) == 110, "Duplicate clean clip")
+long = {v["source_id"]: v["long_sha256"] for v in tracks if "long_sha256" in v}
+require(len(long) == 10 and long == read(r / "protocol_long.json")["long_sha256"], "Long cohort changed")
+require(set(long) <= {v["source_id"] for v in tracks if v["role"] == "confirm"}, "Wrong long cohort")
+irs = read(r / "external/ir_receipt.json")["files"]
+room = [v for v in irs if v["path"].startswith(("real/", "c5/"))]
+require(len(room) == len({v["sha256"] for v in room}) == len({v["original"] for v in room}) == 29, "IR overlap")
+require({v["path"] for v in room if v["path"].startswith("c5/")} ==
+        {f"c5/ir{i:02d}.wav" for i in range(12, 29)}, "C5 IR list")
+for protocol in ("protocol_C5_report.json", "protocol_long_report.json"):
+    for name, expected in read(r / protocol)["inputs"].items():
+        require(digest(r / name) == expected, name)
+print("T10", len(long), len(room))
 PYTHON
 ```
 
-Kết quả cần khớp [ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) và [ba danh sách](../../artifacts/10_extension/v5/post_c3b/r05/roster_preflight.json). Tập độc lập có 60 nguồn và 420 clip, C5 có 50 nguồn và 50 clip, MedleyDB có 2 nguồn và 16 clip. Phép kiểm đối chiếu SHA và danh sách. Điểm và CI in ra đã được tính trên Kaggle.
+Kết quả cần khớp [ứng viên](../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) và [ba danh sách](../../artifacts/10_extension/v5/post_c3b/r05/roster_preflight.json). Tập độc lập có 60 nguồn và 420 clip, C5 có 50 nguồn và 50 clip, MedleyDB có 2 nguồn và 16 clip. Hai lượt huấn luyện lặp chọn epoch 19 và 20. Tệp biên nhận ghi SHA của checkpoint riêng tư. Phép kiểm trên Git xác minh liên kết giữa các biên nhận. Mã trên Kaggle mới đọc và kiểm trọng số. Mười bài đầy đủ thuộc nhóm xác nhận. Hai nhóm dùng 12 và 17 đáp ứng phòng Detmold khác nhau. Điểm và CI in ra đã được tính trên Kaggle.
 
 Khi tải nhánh về Windows, giữ nguyên byte của các tệp JSON để kiểm SHA. Chuyển đổi tự động LF sang CRLF có thể làm đổi SHA dù nội dung đọc được trông giống nhau.
 
@@ -98,3 +122,7 @@ Tổng thời gian của từng worker có thể chồng lấn. Xem thời gian 
 ## Kiểm tra bổ sung trên máy điều phối SC203
 
 Trong môi trường Python của dự án, `python -m scripts.v37.verify_local` kiểm các hash và biên nhận trong bộ nhớ đệm riêng. `python -m scripts.v37.readiness` đọc bốn điều kiện T9. Giá trị `null` nghĩa là chưa có bằng chứng. Hai điều kiện đầu đã trượt và hai phép kiểm notebook chưa thực hiện. Không mở C4. Tệp ứng viên đã được ghi một lần. Dùng `validate_lock` ở trên khi đối chiếu, không gọi lại `select.choose()`.
+
+### Thời gian và đường nối
+
+[Phụ lục bài dài](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json) và [kiểm thử CPU](../../artifacts/10_extension/v5/post_c3b/r05/longqa.json) khóa cách đọc kết quả. [Mã đo](../../scripts/v37/long.py) lưu dữ liệu từng bản ở `long/result.json`. [Mã gộp](../../scripts/v37/long_report.py) chạy sau khi dừng đồng hồ, ghi `long/paired.json` kèm SHA của tệp đầu. Mỗi khóa `lưới/đại lượng/phân vị` trong `seams` chứa kết quả tại điểm nối trừ vùng đối chiếu của từng tín hiệu. `output_minus_teacher` là hiệu V5 trừ A0 của hai mức chênh đó. Giá trị dương nghĩa là độ gián đoạn tăng tương đối so với A0. Cần đối chiếu cả tín hiệu vào vì nhạc có thể tự đổi biên độ hoặc pha tại đúng vị trí nối.

@@ -7,6 +7,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{setspace}
 \setstretch{1.15}
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\parindent}{1.2em}
 \setlength{\parskip}{0.3em}
 
@@ -213,7 +215,36 @@ M0 & 7.6011 & 0.7891 & 0.7548 & 0.0791 \\
 
 The paired M0 minus A0 PQ difference was $-0.04576$ (95\% CI $[-0.08143,-0.01633]$). The point estimate met the $-0.05$ margin but the interval included larger losses. We resampled sources jointly across systems in \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/6eed91e/artifacts/10_extension/v5/post_c3b/r05/baseline.json}{10,000 draws}. All sources were retained.
 
-In the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/4e46d77/artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json}{C3c.3 export diagnostic}, the normalized clipping excess was 0.08373 after RMS matching, 0.08305 at 24 bits and 0.33070 at 16 bits. Brightness remained near 0.06282. Both 24-bit estimates exceeded the 0.05 threshold.
+The clipping guard fell substantially when we increased export precision. Both PCM24 guard estimates still exceeded the 0.05 threshold.
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}\toprule
+C3c.3 & Clipping [95\% CI] & Brightness [95\% CI] \\ \midrule
+X1, RMS matched & $0.08373 [-0.07811, 0.09686]$ & $0.06357 [-0.02634, 0.16540]$ \\
+X2, clamped & $0.08409 [-0.07429, 0.09697]$ & $0.06282 [-0.02656, 0.16375]$ \\
+X3, PCM24 & $0.08305 [-0.07429, 0.09582]$ & $0.06282 [-0.02656, 0.16375]$ \\
+X4, PCM16 & $0.33070 [-0.07426, 0.37114]$ & $0.06282 [-0.02656, 0.16375]$ \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/a4f6e72d9ebdcc483bf0267c90c8872c4be5f2c7/artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json}{Export study. Clipping covers 96 clips from 63 sources and brightness covers 30 clips from 28 sources.}
+\end{minipage}\par
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/val_guards.csv}{A1 FLAC reproduction} gave a clipping guard of 0.08409. The earlier X3 diagnostic used a separate WAV export. We cannot attribute the small difference to a single processing step.
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}\toprule
+C3d & MR-STFT [95\% CI] & Negative PQ [95\% CI] \\ \midrule
+Magnitude & $-0.24535 [-0.26915, -0.21950]$ & $-0.00183 [-0.01979, 0.01555]$ \\
+Phase & $-0.11387 [-0.12231, -0.10557]$ & $0.04823 [0.02989, 0.06848]$ \\
+Residual & $-0.00097 [-0.00362, 0.00259]$ & $0.00007 [-0.00011, 0.00031]$ \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/a4f6e72d9ebdcc483bf0267c90c8872c4be5f2c7/artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json}{Shapley contributions relative to F000 on 560 PCM16 clips from 80 sources.}
+\end{minipage}\par
+
+Magnitude accounted for the largest reduction in spectral loss. Phase also reduced spectral loss while lowering the predicted PQ score. The intervals for the residual include zero for both measures.
 
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/4e46d77/artifacts/10_extension/v5/post_c3b/r04/c3d/decision.json}{O1 and O2 oracles} reduced MR-STFT loss by 0.70\% and an additional 0.48\%, respectively. Both fell below the 5\% screening threshold. In the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/6eed91e/artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json}{gate controls}, time averaging reduced MR-STFT loss and reduced PQ. Temporal shifts yielded small PQ losses. These observations concern the tested routing interventions.
 
@@ -289,8 +320,6 @@ The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/87c0d0f/
 
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/export3/receipt.json}{fixed-threshold M2 control} routed 156 of 560 validation clips to A0 at a mean effective utility threshold of 0.5. On the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/m2tail0/m2_tail.json}{80-source paired comparison}, M2 preserved 96.37\% of total MR-STFT gains on clips where M0 beat A0 and removed 54.41\% of total excess loss on the remaining clips. Mean loss increased by 0.00956 (95\% CI [0.00474, 0.01329]) relative to M0.
 
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/a4f6e72/artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json}{PCM16 factorial decomposition} assigns the phase component a Shapley contribution of $-0.11387$ to MR-STFT loss (95\% CI $[-0.12231,-0.10557]$) and $+0.04823$ to negative PQ (95\% CI $[0.02989,0.06848]$). The residual intervals include zero for both measures.
-
 \subsection*{Local routing diagnostic}
 On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/oracle0/result.json}{112 clips from 16 prespecified sources}, the clean-assisted O3 search reduced MR-STFT loss by 0.03782\% relative to O2 (95\% CI [0.01290\%, 0.10422\%]). The relative gain fell below the 5\% screen. Only \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/oracle0/region.csv}{six clips} retained the proposed local change. This diagnostic requires a clean target and cannot be deployed.
 
@@ -310,10 +339,15 @@ M0, 24-bit & 7.60109 & 0.78908 & 0.08409 & 0.06282 \\
 EnvA0, $\kappa=0.5$ & 7.60080 & 0.79044 & 0.08203 & 0.03450 \\
 EnvA0, $\kappa=1$ & 7.59701 & 0.79024 & 0.07988 & 0.00684 \\
 \hline
+M1, $r=0.25$ & $7.61487$ & $0.77253$ & $1.39123$ & $0.01362$ \\
+M1, $r=0.5$ & $7.62415$ & $0.70972$ & $1.00623$ & $0.00607$ \\
+M1, $r=0.75$ & $7.64361$ & $0.64597$ & $0.32543$ & $-0.01719$ \\
+M1, $r=1$ & $7.64758$ & $0.59784$ & $0.00000$ & $0.00000$ \\
+\hline
 \end{tabular}
 \end{center}
 
-\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/env_result.json}{Validation measurements across 80 sources and 560 clips} show that both positive strengths reduced the brightness guard below 0.05, while clipping remained above it. Both points fell outside the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png}{M1 frontier's PQ range}. Only 3,755 and 151 of 10,000 paired draws, respectively, admitted interpolation. We cannot establish a matched-PQ advantage. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{registered fallback} retains M0 with 24-bit FLAC, $\gamma=1$ at inference and $\kappa=0$ for research confirmation. Both the development and independent criteria failed. Official evaluation remains closed.
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/env_result.json}{Validation measurements across 80 sources and 560 clips} show that both positive EnvA0 strengths reduced the brightness guard below 0.05, while clipping remained above it. Both points fell outside the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png}{M1 frontier's PQ range}. Only 3,755 and 151 of 10,000 paired draws, respectively, admitted interpolation. We cannot establish a matched-PQ advantage. M0 at 24 bits is the $r=0$ reference. M1 also failed the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/val_guards.csv}{punch guard} at $r=0.5$ and $0.75$. At $r=1$ all guards passed, but SSIM fell short of the required gain over A0. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{registered fallback} retains M0 with 24-bit FLAC, $\gamma=1$ at inference and $\kappa=0$ for research confirmation. Both the development and independent criteria failed. Official evaluation remains closed.
 
 \subsection*{Perceptual quality by reverberation status}
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/val_contrasts.csv}{paired PQ difference between M0 and A0} was $-0.11263$ (95\% CI $[-0.15374,-0.07997]$) on 214 reverberant clips from 79 sources and $-0.00441$ (95\% CI $[-0.05296,0.03390]$) on 346 other clips from 80 sources. The table isolates the change from M0 after spectral envelope transfer.
@@ -372,7 +406,12 @@ M0, common vs.\ original & $-0.01819\ [-0.02859,-0.00889]$ & $-0.00067\ [-0.0027
 \end{minipage}\par
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_result.json}{first comparison} triggered warnings for PQ and guard count. Each guard uses A0 with the corresponding prompt as its reference. M0 failed \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv}{clipping and darkness} with the common prompt, and clipping and brightness with the original prompt. Changing the prompt for M0 alone crossed none of the warning thresholds. We kept the configuration fixed.
 
-We retain \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{seed 20261201} and use 20261202 and 20261203 to measure training variability. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json}{first repeat selected epoch 19}. The first repeat has \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json}{560 validation outputs from 80 sources}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json}{first scoring pass is complete}. The three-seed mean and sample standard deviation require the second repeat.
+We retain \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{seed 20261201} and use 20261202 and 20261203 to measure training variability. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json}{first repeat selected epoch 19}. The first repeat has \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json}{560 validation outputs from 80 sources}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json}{first scoring pass is complete}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json}{second repeat selected epoch 20}. Its validation scores are still needed to report the mean and sample standard deviation across seeds.
+
+\subsection*{Additional evaluation protocols}
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json}{C5 uses 50 separate MAESTRO performances}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_external.json}{three conditions} cover 17 additional Detmold room responses, 17 peak-normalized inputs scaled by seven before clipping, and 16 high-shelf cuts of 18 dB at 6 kHz. Each condition uses different performances, limiting comparisons across conditions.
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long.json}{ten full-length recordings} come from the confirmation cohort. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json}{boundary analysis} pairs joins with nearby windows within each recording. We compute the real-time factor from total processing time and total audio duration. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json}{signal offset} is measured separately. Both studies are pending.
 
 \section{Conclusion and Future Work}
 \subsection*{Mechanism and scope}
@@ -396,7 +435,6 @@ V5 & 2,045,567 & 0.694 & 0.0676 & 2.023 \\
 A0+V5 & 1,021,145,409 & 7.604 & 0.2565 & 7.682 \\
 \bottomrule\end{tabular}\end{center}
 
-\clearpage
 \begin{thebibliography}{9}
     \bibitem{sonicmaster2026} J. Melechovsky et al., ``SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering,'' \textit{ICML 2026}, \url{https://arxiv.org/abs/2508.03448}.
     \bibitem{tongyi2026} Y. Liu et al. (Tongyi AI Lab), ``A Hybrid Discriminative and Generative System for Universal Speech Enhancement,'' \textit{ICASSP 2026 URGENT Challenge}, \url{https://arxiv.org/abs/2601.19113}.

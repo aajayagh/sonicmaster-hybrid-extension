@@ -163,7 +163,7 @@ Các đối chứng B3, B4 và B5 dùng Pilot/Dev. Kết quả train sạch và 
 
 ## 6. C3b và các đối chứng bổ sung
 
-Vòng V37 dùng Val để phát triển phương pháp. Nhóm giữ [M0-PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) làm ứng viên nghiên cứu và [đóng C4](../NO_C4_REPORT.md) vì hai guard trượt. Các kết quả Locked Confirm phía trên thuộc v3 trước C3b. V37 không mở lại tập đó. [Điểm C3b](../../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) trên 80 nguồn và 560 clip dùng A0 PCM16 đã phát hành.
+Vòng V37 dùng Val để phát triển phương pháp. Nhóm giữ [M0-PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) làm ứng viên nghiên cứu và [đóng C4](../NO_C4_REPORT.md) vì Val trượt clip và bright, còn tập độc lập trượt PQ và punch. Các kết quả Locked Confirm phía trên thuộc v3 trước C3b. V37 không mở lại tập đó. [Điểm C3b](../../../artifacts/10_extension/v5/post_c3b/r05/c3b/summary.json) trên 80 nguồn và 560 clip dùng A0 PCM16 đã phát hành.
 
 | Cấu hình | PQ | SSIM | KL×1000 | FAD | Kiểm tra trượt |
 |---|---:|---:|---:|---:|---|
@@ -177,7 +177,7 @@ Vòng V37 dùng Val để phát triển phương pháp. Nhóm giữ [M0-PCM24](.
 
 | Phép thử | Quan sát | Kết luận giới hạn |
 |---|---|---|
-| [C3c.3](../../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json) | Clip sau RMS +0,08373, PCM24 +0,08305, PCM16 +0,33070. Bright xấp xỉ +0,06282. | Hai guard PCM24 của mốc vẫn trượt. |
+| [C3c.3](../../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json) | Độ sâu bit ảnh hưởng mạnh đến chỉ số clip. | Hai guard của PCM24 vẫn vượt 0,05. |
 | [C3d.3](../../../artifacts/10_extension/v5/post_c3b/r04/c3d/decision.json) | O1 giảm 0,70%, O2 thêm 0,48% MR-STFT | Cả hai dưới ngưỡng sàng lọc 5%. |
 | [C3d.4](../../../artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json) | Dịch gate làm giảm PQ, thay bằng trung bình giảm cả MR-STFT và PQ. | Chỉ kết luận cho gate đã can thiệp. |
 | [B6, Dev 40 nguồn/280 clip](../../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json) | ΔPQ v3 − Uniform +0,00393 [−0,00029, 0,00933]. v3 − CTF Local +0,35285 [0,29131, 0,43957]. | Chưa xác định ưu thế vị trí loss qua PQ. Cơ chế ghép có đánh đổi SSIM. |
@@ -239,9 +239,26 @@ Tập xác nhận có 60 bản piano MAESTRO với 420 biến thể. Không có 
 
 Trong [14 guard đủ mẫu](../../../artifacts/10_extension/v5/post_c3b/r05/independent_guards.csv), M0 chỉ trượt punch. Trên 27 clip của 24 nguồn, punch là +0,19929 [0,09183, 0,33930]. [Bỏ từng nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json) không đưa punch xuống dưới 0,05. Các kết quả này và thất bại trước đó trên Val khiến [C4 tiếp tục đóng](../../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json). Nhóm giữ nguyên cấu hình cho các phép đo độ ổn định.
 
+### Tác động của cách xuất lên hai guard
+
+| C3c.3 | Clip [CI95] | Bright [CI95] |
+|---|---:|---:|
+| X1, sau cân RMS | 0,08373 [−0,07811, 0,09686] | 0,06357 [−0,02634, 0,16540] |
+| X2, sau kẹp biên | 0,08409 [−0,07429, 0,09697] | 0,06282 [−0,02656, 0,16375] |
+| X3, PCM24 | 0,08305 [−0,07429, 0,09582] | 0,06282 [−0,02656, 0,16375] |
+| X4, PCM16 | 0,33070 [−0,07426, 0,37114] | 0,06282 [−0,02656, 0,16375] |
+
+[Phép thử r04](../../../artifacts/10_extension/v5/post_c3b/r04/c3c/export_guards.json) gồm 96 clip từ 63 nguồn ở guard clip và 30 clip từ 28 nguồn ở bright. Mốc X3 đi qua WAV. [Lần tái lập A1](../../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv) ghi FLAC PCM24 và cho clip +0,08409. Chưa tách riêng nguyên nhân chênh lệch nhỏ giữa hai lượt. Cả hai đều vượt ngưỡng 0,05.
+
 ### Phân rã đóng góp trên PCM16
 
-[Bảng gốc r04](../../../artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json) cho thấy đóng góp Shapley của phần pha làm giảm loss MR-STFT 0,11387 [0,10557, 0,12231] nhưng tăng loss −PQ 0,04823 [0,02989, 0,06848]. Thành phần residual có CI chứa 0 trên cả hai thước đo. Đây là phân rã của tám cách ghép trên tập phát triển, không dùng để đổi quy tắc chọn.
+[Phân rã Shapley trên 80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r04/c3d/interaction_ci.json) dùng F000 làm mốc. Biên độ đóng góp nhiều nhất vào mức giảm MR-STFT. Pha cũng giảm MR-STFT nhưng làm tăng −PQ, tức PQ giảm. CI của residual chứa 0 ở cả hai thước đo. Nhóm giữ nguyên cách chọn đã đăng ký.
+
+| Thành phần | MR-STFT [CI95] | −PQ [CI95] |
+|---|---:|---:|
+| Biên độ | −0,24535 [−0,26915, −0,21950] | −0,00183 [−0,01979, 0,01555] |
+| Pha | −0,11387 [−0,12231, −0,10557] | 0,04823 [0,02989, 0,06848] |
+| Residual | −0,00097 [−0,00362, 0,00259] | 0,00007 [−0,00011, 0,00031] |
 
 ### Thử chọn cục bộ bằng bản sạch
 
@@ -266,8 +283,14 @@ Trên [16 nguồn, 112 clip](../../../artifacts/10_extension/v5/post_c3b/r05/ora
 | M0 PCM24 | 7,60109 | 0,78908 | 0,07887 | +0,08409 | +0,06282 |
 | EnvA0 κ=0,5 | 7,60080 | 0,79044 | 0,07808 | +0,08203 | +0,03450 |
 | EnvA0 κ=1 | 7,59701 | 0,79024 | 0,07837 | +0,07988 | +0,00684 |
+| M1 r=0,25 | 7,61487 | 0,77253 | 0,09201 | 1,39123 | 0,01362 |
+| M1 r=0,5 | 7,62415 | 0,70972 | 0,12474 | 1,00623 | 0,00607 |
+| M1 r=0,75 | 7,64361 | 0,64597 | 0,14080 | 0,32543 | −0,01719 |
+| M1 r=1 | 7,64758 | 0,59784 | 0,13274 | 0,00000 | 0,00000 |
 
 [Bảng điểm](../../../artifacts/10_extension/v5/post_c3b/r05/val_systems.csv) · [Guard và độ nhạy](../../../artifacts/10_extension/v5/post_c3b/r05/val_guards.csv). Cả hai mức EnvA0 dương đưa bright xuống dưới 0,05 nhưng clip vẫn vượt. Cả hai nằm ngoài khoảng PQ của M1, chỉ 3.755 và 151 trong 10.000 lượt có thể nội suy theo thứ tự κ tăng dần. Không kết luận EnvA0 tốt hơn M1 tại cùng PQ. [Kết quả EnvA0 và M1](../../../artifacts/10_extension/v5/post_c3b/r05/env_result.json)
+
+M0 PCM24 là mốc r=0 của M1. [Bảng so từng mức](../../../artifacts/10_extension/v5/post_c3b/r05/env_result.json) cho thấy tăng r đưa PQ gần A0 hơn nhưng làm giảm SSIM. Tại r=0,5 và 0,75, punch cũng vượt ngưỡng. Tại r=1, các guard đều đạt, song SSIM không tăng đủ 0,12 so với A0.
 
 ![Đường M1 và các điểm EnvA0](../../../artifacts/10_extension/v5/post_c3b/r05/plot/pareto_detail.png)
 
@@ -299,7 +322,7 @@ Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1t
 
 Mỗi bộ [guard](../../../artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv) dùng A0 với prompt tương ứng làm mốc. A0 so với chính nó không có vi phạm. M0 với prompt chung trượt clip (+0,25697) và dark (+0,05513). M0 với prompt gốc trượt clip và bright. Số vi phạm giữa hai phiên bản M0 bằng nhau. [Nhóm reverb](../../../artifacts/10_extension/v5/post_c3b/r05/blind_result.json) có ΔPQ M0 chung − A0 chung −0,12385 trên 214 clip, nhóm còn lại −0,02371 trên 346 clip. Không tinh chỉnh mô hình theo phép đo này.
 
-Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19, [xuất](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và [chấm 560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
+Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19, [xuất](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và [chấm 560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). [Lượt 20261203](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) chọn epoch 20, đã gửi [xuất PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_12_package.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
 
 ### MedleyDB Sample
 
@@ -312,6 +335,12 @@ Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/prot
 | [Gộp hai nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/medley/result.json) | 16 | 7,86711 | 8,00762 | 7,97074 | 8,02075 | +0,01313 |
 
 [Trên cả hai bài](../../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json), M0 có SSIM cao hơn và FAD thấp hơn A0, nhưng kém Base-CTF về cả hai chỉ số. [Khoảng mô tả 95%](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json) của ΔPQ so A0 là [−0,20032, +0,22658]. Dù lấy lại mẫu 10.000 lần, hai nguồn chỉ có ba cách phân bổ trọng số. Ba bản phối còn thiếu. Nhóm không dùng mẫu này để chọn cấu hình hay kết luận về khả năng tổng quát hóa.
+
+### C5 và bài dài
+
+[C5](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) có 50 bản piano khác tập xác nhận. Nhóm dùng [17 đáp ứng phòng Detmold riêng](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) cho 17 bản. Với 17 bản khác, nhóm [chuẩn hóa đỉnh, nhân 7 rồi kẹp biên](../../../scripts/v37/degrade.py). Với 16 bản còn lại, nhóm giảm 18 dB bằng bộ lọc high shelf ở 6 kHz. Mỗi bản chỉ có một loại suy hao. Các nhóm dùng các bản nhạc khác nhau nên không thể quy toàn bộ chênh lệch giữa nhóm cho loại suy hao.
+
+[Kiểm tra bài dài](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) dùng 10 bản đầy đủ thuộc 60 nguồn xác nhận. Khi đo [độ gián đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json), mỗi bản có trọng số bằng nhau. RTF dùng tổng thời gian xử lý chia cho tổng thời lượng nhạc. [Độ lệch tín hiệu](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json) được đo sau khi dừng đồng hồ. Hai phần này chưa có số đo trên bản thu thật.
 
 ### Chuẩn bị đánh giá nghe
 

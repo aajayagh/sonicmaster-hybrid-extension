@@ -3,7 +3,7 @@ import unittest
 from copy import deepcopy
 
 from .build_val import R
-from .followup_tables import ARM_NAMES, extract, independent_roster
+from .followup_tables import ARM_NAMES, diagnostics, extract, independent_roster
 from .roster import registered
 from .verify_panel import OVERRIDE, load
 
@@ -33,6 +33,29 @@ class ReviewTables(unittest.TestCase):
         empty['violated'] = False
         with self.assertRaises(ValueError):
             extract(data, 'blind', 'test')
+
+    def test_c5_quantiles_are_separate_from_the_mean_interval(self):
+        effect = {'estimate': .2, 'ci95': [.1, .4], 'method': 'paired source BCa', 'valid_draws': 10000}
+        group = {'sources': 17, 'clips': 17, 'seed': 42, 'draws': 10000,
+                 'systems': {}, 'paired_contrasts': {},
+                 'diagnostics': {'gate_one': {'mean': effect, 'p10_p50_p90': [.01, .15, .5]}}}
+        tables = diagnostics({'groups': {'real': group}}, 'c5', 'test')
+        row, = tables['diagnostics']
+        self.assertEqual([row[k] for k in ('mean', 'low95', 'high95', 'p10', 'p50', 'p90')],
+                         [.2, .1, .4, .01, .15, .5])
+        self.assertEqual(row['report_sha256'], 'test')
+
+    def test_unavailable_seam_differs_from_zero(self):
+        zero = {'estimate': 0., 'ci95': None, 'method': 'paired source BCa', 'valid_draws': 10000}
+        signals = {'teacher': None, 'output': zero, 'output_minus_teacher': None}
+        paired = {'sources': 10, 'seams': {'20s/phase_distance/p95': signals}}
+        tables = diagnostics({'rows': [], 'paired': paired}, 'long', 'test')
+        teacher, output, difference = tables['seams']
+        self.assertIsNone(teacher['estimate'])
+        self.assertEqual(output['estimate'], 0.)
+        self.assertEqual(output['quantile'], 'p95')
+        self.assertIsNone(difference['estimate'])
+        self.assertIsNone(difference['valid_draws'])
 
     def test_roster_drift(self):
         rows = registered('independent', R/'external', None)
