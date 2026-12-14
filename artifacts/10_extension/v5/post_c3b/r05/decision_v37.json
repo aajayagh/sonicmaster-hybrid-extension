@@ -323,12 +323,26 @@
     ]
   },
   "EnvA0": {
-    "state": "PACKAGED",
-    "gate": "A1 parity + smoke"
+    "state": "IN_PROGRESS",
+    "job": "sc203-v37-export2-r1",
+    "gate": "A1 technical parity passed. Verify smoke before interpreting full results."
   },
   "M0": "PCM16 baseline only. No selection from C3b.",
-  "M1": "PACKAGED, pending A1",
-  "M2": "PACKAGED, pending A1",
+  "M1": {
+    "state": "PACKAGED",
+    "gpu": "mix0-r2",
+    "cpu": [
+      "arm-score0-r1",
+      "arm-score1-r1",
+      "arm-score2-r1",
+      "arm-score3-r1"
+    ],
+    "reduction": "summary1-r2"
+  },
+  "M2": {
+    "state": "IN_PROGRESS",
+    "job": "sc203-v37-export3-r1"
+  },
   "M3": {
     "state": "ROUTING_RECHECK",
     "scope": "Diagnostic. Coefficients fit to completed training OOF only, before Val routing.",
@@ -348,5 +362,13 @@
   "M4": "pending incremental local evidence versus M3",
   "M5": "old r04 fixed sweep favors F111. Adaptive intervention requires incremental local evidence.",
   "M6": "requires M5 signal and matched retraining",
-  "M7": "requires M6 signal with remaining tail harm"
+  "M7": "requires M6 signal with remaining tail harm",
+  "blind": {
+    "state": "BASELINE_IN_PROGRESS",
+    "baseline": "blindref0-r1",
+    "gpu": "blind0-r2",
+    "cpu": "arm-score4-r1",
+    "reduction": "summary2-r2",
+    "use_for_selection": false
+  }
 }

@@ -116,8 +116,18 @@ def main(stage):
         report['decision']=dict(selected=selected,gates=gate,group_pq={a:scores[a]['pq']>=scores['A0']['pq']-.05 for a in refarms[1:]})
         filename='c3b_A1_selection.json'
     elif stage==1:
-        for folder,arms in [('panel2',['k05','k1']),('panel3',['M2']),('mix',['r0.25','r0.5','r0.75','r1'])]:
+        for folder,arms in [('panel2',['k05','k1']),('panel3',['M2'])]:
             vals.update(panel(single(folder+'/receipt.json').parent,ids,arms))
+        mix_receipts=[single(f'mixscore{i}/receipt.json') for i in range(4)]
+        mix_meta=[read(p) for p in mix_receipts]
+        assert len({d['manifest'] for d in mix_meta})==1
+        assert all(d['protocol']==sha(Path('env.json')) and d['a1']==sha(Path('A1.json')) for d in mix_meta)
+        assert all(d['versions']==read(single('panel0/receipt.json'))['versions'] for d in mix_meta)
+        for p,r in zip(mix_receipts,ENV['M1']['r'][1:],strict=True):
+            vals.update(panel(p.parent,ids,[f'r{r:g}']))
+        report['mix_manifest']=mix_meta[0]['manifest']
+        report['mix_receipts']=[sha(p) for p in mix_receipts]
+        report['env_protocol']=sha(Path('env.json'))
         targets=[M0,'k05','k1','M2','r0.25','r0.5','r0.75','r1']
         report['groups']=groups(rows,{a:vals[a] for a in ['A0',*targets]},clean,[(a,b) for a in targets for b in ('A0',M0) if a!=b])
         scores=report['groups']['all']['systems']
@@ -130,9 +140,18 @@ def main(stage):
             matched_better=report['matched'][a]['better'])
         filename='env_result.json'
     elif stage==2:
-        folder=single('blind/receipt.json').parent
-        arms=read(folder/'receipt.json')['arms']
-        vals.update(panel(folder,ids,arms))
+        baseline=single('blindref/receipt.json')
+        measured=single('blindscore/receipt.json')
+        m=read(measured)
+        k=read(single('env_result.json'))['decision']['kappa']
+        assert m['baseline']==sha(baseline) and m['kappa']==k
+        assert m['versions']==read(baseline)['versions']
+        assert m['protocol']==read(baseline)['protocol']==sha(Path('env.json'))
+        arms=['A0_blind','M0_blind']+(['EnvA0_blind'] if k>0 else [])
+        vals.update(panel(baseline.parent,ids,arms[:1]))
+        vals.update(panel(measured.parent,ids,arms[1:]))
+        report['blind_receipts']=[sha(baseline),sha(measured)]
+        report['env_protocol']=m['protocol']
         comparisons=[('M0_blind','A0_blind'),('M0_blind',M0)]
         if 'EnvA0_blind' in arms:comparisons.append(('EnvA0_blind','A0_blind'))
         report['groups']=groups(rows,{k:vals[k] for k in [M0,'A0',*arms]},clean,comparisons)

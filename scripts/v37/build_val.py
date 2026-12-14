@@ -28,13 +28,33 @@ def build(stage,part,attempt):
         kernels+=['sc203-v37-render0-r1','sc203-v37-render1-r1']
     if stage in ('summary','env','mix','blind','oracle'):
         paths+=['scripts/v37/export.py']
+    if stage in ('mix','blind'):
+        assert part==0 and attempt>=2
+        paths+=['scripts/v37/transfer.py']
+    if stage=='arm_score':
+        assert part in range(5)
+        paths+=['scripts/v37/transfer.py']
+        kernels.remove('sc203-v5-c3-score-r1')
+        kernels+=['sc203-v37-mix0-r2' if part<4 else 'sc203-v37-blind0-r2']
     if stage=='summary':
-        kernels+=['sc203-v37-export0-r1','sc203-v37-export1-r1']
-        if part>=1:kernels+=['sc203-v37-export2-r1','sc203-v37-export3-r1','sc203-v37-mix0-r1']
-        if part>=2:kernels+=['sc203-v37-blind0-r1']
+        # The reducer only needs measurements and registration receipts.
+        datasets=[]
+        kernels=['sc203-v5-c3-score-r1','sc203-v37-render0-r1','sc203-v37-render1-r1',
+                 'sc203-v37-export0-r1','sc203-v37-export1-r1']
+        if part==1:
+            assert attempt>=2
+            kernels+=['sc203-v37-export2-r1','sc203-v37-export3-r1']
+            kernels+=[f'sc203-v37-arm-score{i}-r1' for i in range(4)]
+        elif part==2:
+            assert attempt>=2
+            kernels+=['sc203-v37-blindref0-r1','sc203-v37-arm-score4-r1','sc203-v37-summary1-r2']
+    if stage=='blindref':
+        datasets.append('sc203-v36-val-a0-blind')
+        extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
     if stage=='blind':
         datasets+=['sc203-v36-val-a0-blind']
-        kernels+=['sc203-v37-summary1-r1']
+        paths+=['scripts/v37/blindref.py']
+        kernels+=['sc203-v37-summary1-r2','sc203-v37-blindref0-r1']
         extra['blind_lock.json']=Path('artifacts/v36/val/blind_dataset_receipt.json').read_bytes()
     if stage in ('m3','m3route'):
         paths.append('scripts/v37/export.py')

@@ -109,3 +109,9 @@ Lượt CPU m30-r1 dừng trước khi chấm vì sai lệch utility lớn nhấ
 ### Kiểm thử quy tắc chọn trước khi có kết quả A1
 
 [20 kiểm thử trên Kaggle CPU](../../artifacts/10_extension/v5/post_c3b/r05/qa_selection.json) đều đạt. Đã thử ngưỡng số clip 9/10, ngưỡng guard bằng và vừa vượt 0,05, các tình huống chọn gamma, ranh giới PQ, FAD, KL, SSIM, xử lý hòa điểm Pareto và tỷ lệ giữ V5 ở M3. Một guard vượt dung sai kỹ thuật bị chặn kể cả khi cờ tổng báo đạt. Dữ liệu giả lập chỉ kiểm logic, không dùng để báo chất lượng mô hình.
+
+### T3 và T4 · Kiểm tra chuyển audio
+
+[10 ca kiểm tra trên tín hiệu tổng hợp](../../artifacts/10_extension/v5/post_c3b/r05/transferqa.json) đều đạt. Cùng một tín hiệu stereo dài 1.320.960 mẫu cho FLAC PCM24 trùng từng byte giữa đường lưu trước đây và đường chuyển mới. Đã kiểm hai bộ 560 ID, thứ tự, thiếu mẫu, trùng ID, NaN, sai hash và thay đổi tệp điểm. Chỉ so sánh chất lượng sau khi có đủ dữ liệu thực.
+
+M1 dùng một lượt GPU cho các mức r. Mỗi CPU nhận một mức và chấm trọn 560 clip. Bộ tổng hợp kiểm tra cùng nguồn, thứ tự và phiên bản, sau đó tính FAD gộp cho mỗi arm. Phần A0 với prompt chung chạy trước trên CPU, tách khỏi lựa chọn κ. [Gói và quan hệ đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/parallel_packages.json).

@@ -20,12 +20,14 @@ def main(name):
     slug='sc203-v37-'+name
     core=name.rsplit('-r',1)[0]
     patterns={
+        'blindref0':r'blindref/receipt[.]json$',
         'm3route0':'policy.json$','m30':'result.json$','m31':'result.json$','m3fit':'linear.json$',
         'render0':r'parity0.json$|pcm16_0/pq.json$','render1':r'parity1.json$|pcm16_1/pq.json$',
         'export0':'panel0/receipt.json$','export1':'panel1/receipt.json$',
         'export2':r'panel2/(receipt|smoke|env_trace).json$','export3':'panel3/receipt.json$',
         'summary0':'c3b_A1_selection.json$','summary1':'env_result.json$|pareto.png$','summary2':'blind_result.json$',
-        'mix0':'mix/receipt.json$','blind0':'blind/receipt.json$','oracle0':'oracle/(result.json|region.csv)$',
+        'mix0':'m1_manifest.json$','blind0':'blind_manifest.json$',
+        **{f'arm-score{i}': (f'mixscore{i}/receipt.json$' if i<4 else 'blindscore/receipt.json$') for i in range(5)},'oracle0':'oracle/(result.json|region.csv)$',
         'codec0':'(codec_parity.json|result.json|failed_parity.json|codec.csv)$','risk':'risk.json$|risk_coverage.csv$',
         'independent':'independent/result.json$','medley':'medley/result.json$','c5':'c5/result.json$',
         'teacher':'teacher/receipt.json$','long':'result.json$','listening-job0':'receipt.json$',
@@ -72,6 +74,28 @@ def main(name):
                 assert d['policy_sha256']==sha(R/'m3route0/policy.json')
                 assert d['encoding']==('PCM16' if core=='m30' else 'PCM24')
                 assert (d['sources'],d['clips'],d['draws'],d['seed'])==(80,560,10000,42)
+            if core in ('mix0','blind0'):
+                assert d['ids']==load(R/'c3b/pq.json')['ids'] and len(d['ids'])==560
+                assert d['protocol']==sha(R/'protocol_envA0.json') and d['a1']==sha(R/'protocol_A1.json')
+                assert all(sorted(v)==d['ids'] and all(re.fullmatch('[0-9a-f]{64}',h) for h in v.values()) for v in d['files'].values())
+                assert set(d['files'])==set(d['arms'])
+                if core=='mix0':
+                    assert d['arms']==['r0.25','r0.5','r0.75','r1'] and sorted(d['checks'])==d['ids']
+                    assert all(v['ola']<=2e-6 and v['r0_vs_F111']<=2e-6 for v in d['checks'].values())
+                else:
+                    assert d['baseline']==sha(R/'blindref0/receipt.json')
+                    assert d['kappa']==load(R/'env_result.json')['decision']['kappa']
+                    assert d['arms']==['M0_blind']+(['EnvA0_blind'] if d['kappa']>0 else [])
+            if core.startswith('arm-score'):
+                idx=int(core[-1])
+                src=R/('mix0/m1_manifest.json' if idx<4 else 'blind0/blind_manifest.json')
+                assert d['manifest']==sha(src) and d['protocol']==sha(R/'protocol_envA0.json')
+                assert d['arms']==([load(src)['arms'][idx]] if idx<4 else load(src)['arms'])
+                assert d['a1']==sha(R/'protocol_A1.json') and (d['sources'],d['clips'])==(80,560)
+            if core=='blindref0':
+                assert d['arms']==['A0_blind'] and (d['sources'],d['clips'])==(80,560)
+                assert d['manifest']==load(Path('artifacts/v36/val/blind_dataset_receipt.json'))['manifest_sha256']
+                assert d['protocol']==sha(R/'protocol_envA0.json')
             if core=='teacher':assert len(d['rows'])==470
             if core=='independent':assert d['cohort']=='independent' and (d['sources'],d['clips'])==(60,420)
             if core=='risk':assert d.get('clips',2940)==2940

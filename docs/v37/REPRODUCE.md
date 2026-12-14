@@ -22,3 +22,9 @@ Máy điều phối chỉ kiểm hash, biên nhận, trạng thái, đóng gói 
 | Chẩn đoán | oracle, codec, long, listening_job | Giữ kết quả riêng. Không dùng oracle làm cấu hình suy luận |
 
 Khi review, xem trạng thái job trước và không chạy lại kernel đã xong. Các gói đã tạo nhưng chưa gửi chỉ là mã đã chuẩn bị. Không có công cụ nào trong V37 tự mở C4. Bốn điều kiện cần được kiểm tra và ghi khóa riêng nếu đủ bằng chứng.
+
+## Các gói tách render và chấm
+
+Bản r2 của M1 ghi từng FLAC PCM24 và SHA trong bản kê riêng tư. Bốn lượt chấm được chia theo r, mỗi lượt phải có cùng 560 ID. Bản blind dùng lại A0 đã phát hành PCM16 qua blindref0-r1. Khi đã biết κ, blind0-r2 ghi M0 và chỉ ghi thêm EnvA0 nếu κ lớn hơn 0. Không chấm lại A0. Khi nhận kết quả, đối chiếu hash của bản kê, giao thức, phiên bản scorer, các ID cùng tệp điểm. Các tệp âm thanh ở Kaggle. [Kiểm tra tín hiệu tổng hợp](../../artifacts/10_extension/v5/post_c3b/r05/transferqa.json) · [Danh sách gói](../../artifacts/10_extension/v5/post_c3b/r05/parallel_packages.json).
+
+Chi phí phải đọc từ biên nhận thực tế. Gói chuẩn bị trước không có nghĩa đã tiêu GPU. Biên nhận thời gian của mỗi nhánh có thể chồng lấn và không được cộng để suy ra thời gian chờ của người dùng. Không dùng sản phẩm của M3, blind hoặc O3 làm dữ liệu đầu vào cho quyết định A1 hoặc EnvA0.

@@ -99,10 +99,16 @@ if __name__=='__main__':
         meta=json.loads((folder/'kernel-metadata.json').read_text())
         ref=OWNER+'/'+slug
         if OWNER!=PRIMARY:
-            assert slug in {f'sc203-v37-fold{i}-r1' for i in FOLD_READERS[OWNER]}
-            assert meta['dataset_sources']==['maitvng/sc203-v5-c3-clean-5s'] and not meta['enable_internet']
-            assert not meta['kernel_sources'] and meta['enable_gpu'] is True
-            assert (CACHE/('grant-'+OWNER+'.json')).exists()
+            if OWNER=='hoangan269' and slug=='sc203-v37-transferqa-r1':
+                # This one synthetic CPU test has no mounts and no access to private data.
+                assert hashlib.sha256((folder/'kernel.py').read_bytes()).hexdigest()=='e925a093efafaa2fdb2152a75ffa5ac3722ddbeed6fcbb94dfe79ed3639ed353'
+                assert not any(meta.get(k) for k in ('dataset_sources','kernel_sources','model_sources',
+                                                     'competition_sources','enable_gpu','enable_internet'))
+            else:
+                assert slug in {f'sc203-v37-fold{i}-r1' for i in FOLD_READERS[OWNER]}
+                assert meta['dataset_sources']==['maitvng/sc203-v5-c3-clean-5s'] and not meta['enable_internet']
+                assert not meta['kernel_sources'] and meta['enable_gpu'] is True
+                assert (CACHE/('grant-'+OWNER+'.json')).exists()
             folder=CACHE/'packages'/OWNER/slug
             folder.mkdir(parents=True,exist_ok=True)
             meta['id']=ref

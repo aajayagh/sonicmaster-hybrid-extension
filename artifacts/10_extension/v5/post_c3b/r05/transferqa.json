@@ -1,0 +1,21 @@
+{
+  "scope": "synthetic tests only",
+  "code": {
+    "transfer.py": "8ec2260b5fc9b1c527040ebfd905794427064a51d0eaa0277e6703f531152814",
+    "worker.py": "8d6020645e2a258e96a1519ba089aca4f250b1636a729ae944cf49f9b0e01c5c",
+    "summary.py": "22f7c096733b7ec130c820450b7dad77200fa901cede347dc8e329070796fef2",
+    "transferqa.py": "b17cbd08def09f97a12038ed0ca442713a42c7d3d11141feb129348ed9d6795e"
+  },
+  "passed": [
+    "byte_identical_flac_1320960_frames",
+    "reject_duplicate",
+    "reject_short",
+    "reject_nan",
+    "complete_560_id_manifest",
+    "two_arm_round_trip",
+    "reject_reordered_ids",
+    "reject_checksum_change",
+    "ordered_metric_panel",
+    "reject_changed_metric"
+  ]
+}
