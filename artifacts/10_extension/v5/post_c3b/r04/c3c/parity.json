@@ -1,0 +1,62 @@
+{
+  "clips": 560,
+  "sources": 80,
+  "ola_max_abs": 4.76837158203125e-07,
+  "original_max_abs": null,
+  "edge_guard_deltas": {
+    "1458848_deg7": 7.217749953269958e-08,
+    "1466090_deg4": 2.2351741790771484e-08
+  },
+  "seconds_per_clip": 8.5625,
+  "peak_mib": 784.0234375,
+  "export_groups": {
+    "X0": {
+      "mean_clip_error": 9.938113347113405e-06,
+      "mean_bright_error": 0.0075004343680726985,
+      "quiet_delta_flatness": 2.9419084143680885e-05,
+      "active_delta_flatness": -1.6719047401418122e-06
+    },
+    "X1": {
+      "mean_clip_error": 1.0274132282071187e-05,
+      "mean_bright_error": 0.00750043474836275,
+      "quiet_delta_flatness": 0.0,
+      "active_delta_flatness": 0.0
+    },
+    "X2": {
+      "mean_clip_error": 1.029599448750375e-05,
+      "mean_bright_error": 0.0074896753532812,
+      "quiet_delta_flatness": 0.0,
+      "active_delta_flatness": 2.623732390619656e-06
+    },
+    "X3": {
+      "mean_clip_error": 1.0233242460689628e-05,
+      "mean_bright_error": 0.007489675116570046,
+      "quiet_delta_flatness": 6.024293487830483e-06,
+      "active_delta_flatness": 2.6237412041498036e-06
+    },
+    "X4": {
+      "mean_clip_error": 2.5126480685706435e-05,
+      "mean_bright_error": 0.00748967407659317,
+      "quiet_delta_flatness": 0.003377655840642979,
+      "active_delta_flatness": 2.6198638949186494e-06
+    },
+    "X5_seed_42": {
+      "mean_clip_error": 2.4955218196546234e-05,
+      "mean_bright_error": 0.007489675097167492,
+      "quiet_delta_flatness": 0.003361210815535115,
+      "active_delta_flatness": 2.624446233998867e-06
+    },
+    "X5_seed_43": {
+      "mean_clip_error": 2.518095706433455e-05,
+      "mean_bright_error": 0.007489673063779871,
+      "quiet_delta_flatness": 0.003382885484382453,
+      "active_delta_flatness": 2.622264541992054e-06
+    },
+    "X5_seed_44": {
+      "mean_clip_error": 2.4906438123688945e-05,
+      "mean_bright_error": 0.007489674495688329,
+      "quiet_delta_flatness": 0.003356527809626697,
+      "active_delta_flatness": 2.625314519608174e-06
+    }
+  }
+}
