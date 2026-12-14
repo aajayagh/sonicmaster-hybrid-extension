@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC203 · Phiếu nghe</title>
+<style>
+body{max-width:50rem;margin:2rem auto;padding:0 1rem;background:#fafaf8;color:#172532;font:17px/1.5 system-ui}h1{font-size:1.55rem}section{display:grid;grid-template-columns:2rem minmax(14rem,1fr) 6rem 6rem;gap:.5rem;align-items:center;padding:.7rem 0;border-top:1px solid #d1dadd}audio{width:100%}button,select,textarea{font:inherit;padding:.5rem;border:1px solid #7991a0;border-radius:.35rem}button{background:#125a65;color:white;cursor:pointer}button:disabled{background:#697781;cursor:auto}textarea{width:96%;margin:.6rem auto}footer{display:flex;gap:.5rem;flex-wrap:wrap}small{color:#485865}@media(max-width:620px){section{grid-template-columns:2rem 1fr 1fr}audio{grid-column:span 2}select:first-of-type{grid-column:2}}
+</style>
+<h1 id="head">Phiếu nghe SC203</h1>
+<p>Nghe bản tham chiếu R rồi so sánh các bản A–E. Giữ nguyên âm lượng trong một câu. Thang điểm từ 1 (rất kém) đến 7 (rất tốt).</p>
+<p><strong>Chất lượng</strong> xét độ sạch, tự nhiên, tiếng nền và méo. <strong>Độ sát R</strong> xét màu âm, không gian stereo và nhạc tính.</p>
+<main id="panel"></main><label for="notes">Ghi chú nếu có về âm cao, méo, nền và chỗ chuyển đoạn</label>
+<textarea id="notes" rows="2"></textarea><footer><button id="prev">Câu trước</button><button id="next">Câu sau</button><button id="save">Xuất phiếu</button></footer>
+<p><small>Phiếu được lưu trên thiết bị khi bạn chọn Xuất phiếu. Trang này không gửi dữ liệu đi.</small></p>
+<script>
+const cards=__CARDS__, answers={}, panel=document.querySelector('#panel'), notes=document.querySelector('#notes');
+let i=0;
+function show(){
+ panel.replaceChildren();
+ const id=cards[i], a=answers[id]??={};
+ document.querySelector('#head').textContent='SC203 · Câu '+(i+1)+' / '+cards.length;
+ notes.value=a.notes||''; notes.oninput=()=>a.notes=notes.value;
+ for(const label of 'RABCDE'){
+  const row=document.createElement('section'), audio=document.createElement('audio');
+  row.append(label);audio.controls=true;audio.preload='none';audio.src=id+'-'+label+'.wav';
+  audio.onplay=()=>document.querySelectorAll('audio').forEach(other=>{if(other!==audio)other.pause()});
+  row.append(audio);
+  if(label!=='R')for(const [key,name] of [['quality','Chất lượng'],['fidelity','Độ sát R']]){
+   const s=document.createElement('select'), field=label+'_'+key;
+   s.setAttribute('aria-label',label+' '+name);s.add(new Option(name,''));
+   for(let v=1;v<=7;v++)s.add(new Option(v,v));
+   s.value=a[field]||'';s.onchange=()=>a[field]=s.value?Number(s.value):null;row.append(s)
+  }
+  panel.append(row)
+ }
+ document.querySelector('#prev').disabled=!i;document.querySelector('#next').disabled=i===cards.length-1
+}
+document.querySelector('#prev').onclick=()=>{i--;show()};
+document.querySelector('#next').onclick=()=>{i++;show()};
+document.querySelector('#save').onclick=()=>{
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({cards,answers},null,2)],{type:'application/json'}));a.download='sc203-phieu.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};show()
+</script></html>

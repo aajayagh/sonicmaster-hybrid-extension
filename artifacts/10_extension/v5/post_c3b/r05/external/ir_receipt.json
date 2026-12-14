@@ -1,0 +1,309 @@
+{
+  "protocol": {
+    "run": "r05",
+    "use": "private research on independent performances",
+    "mic": "All 20 POLIPHONE IRs_devices numpy files, lexicographic order. Davide Salvi et al., doi:10.5281/zenodo.13903412, CC BY 4.0.",
+    "real": "11 DummyHead SetA plus first hash-ordered DummyHead SetC for 12 independent validation IRs. Detmold, doi:10.5281/zenodo.4116247, CC BY 4.0.",
+    "selection": "SetA first then SetC. Within each sort by SHA256(42|member_name). First 12 distinct finite stereo IRs to confirmation, next 17 to C5.",
+    "difference": "Same real-RIR convolution as the public SonicMaster code, substitute measured Detmold responses because the exact 12 selected OpenAIR files were not recovered. Report the domain shift.",
+    "generator": "AMAAI-Lab/SonicMaster@ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final_chunks.py, seed 28, PYTHONHASHSEED=42. Override path literals, sort glob results, fail on missing IDs. All other parameters unchanged.",
+    "version": 2,
+    "reason": "SetA only has 11 DummyHead files, r1 failed before data generation."
+  },
+  "files": [
+    {
+      "path": "mic/IR_huawei_nova_9.npy",
+      "sha256": "11ce969f3b8144f2338bd9973c019c35ec23c083ccbe587d61554f350462b166",
+      "original": "POLIPHONE/IRs_devices/IR_huawei_nova_9.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_huawei_nova_9_se.npy",
+      "sha256": "2938fb681d8230cf8d0fb9d1b797c321da3acb777d14f1e57f6a5a63132db9d7",
+      "original": "POLIPHONE/IRs_devices/IR_huawei_nova_9_se.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_huawei_p30.npy",
+      "sha256": "0bd9b9b915c2a8ee3163841227a2e4243f79c1b832491ae8ef9584cff75ac08d",
+      "original": "POLIPHONE/IRs_devices/IR_huawei_p30.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_iphone_12_mini.npy",
+      "sha256": "47005e0840666b094bd3aa586998e7d058b6e916db22c331965d178e692f175e",
+      "original": "POLIPHONE/IRs_devices/IR_iphone_12_mini.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_iphone_13.npy",
+      "sha256": "7636aeed03b45be197881f8f2a64ba8f511770a4669b5f57e0592e7443abddfc",
+      "original": "POLIPHONE/IRs_devices/IR_iphone_13.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_iphone_xs_max.npy",
+      "sha256": "24df217d578a0ce8271910fd9323d910135ca2c290f076a36e78158d0a71a9bc",
+      "original": "POLIPHONE/IRs_devices/IR_iphone_xs_max.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_moto_edge_20.npy",
+      "sha256": "f5bc168fb5d5d7faf81b5a1df4c89154dcd552324689a5f2914fdf6e00f23848",
+      "original": "POLIPHONE/IRs_devices/IR_moto_edge_20.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_moto_edge_30.npy",
+      "sha256": "7b43e3f431b2e43a73c60604b9afab6425172b3487e4abc3d287afed3d5e2234",
+      "original": "POLIPHONE/IRs_devices/IR_moto_edge_30.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_moto_g9_power.npy",
+      "sha256": "5ab10ec08292085c620627dd9875b1e291b8873a35685ee7536c6b50ed8ca790",
+      "original": "POLIPHONE/IRs_devices/IR_moto_g9_power.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_oneplus_nord.npy",
+      "sha256": "73064c43bfbf7597b1bab678855dd1198008c328de4f9211e0ae29d3cc6397ee",
+      "original": "POLIPHONE/IRs_devices/IR_oneplus_nord.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_poco_m4_pro.npy",
+      "sha256": "46e75f6955a193c0e78c599f00f8d80a463f1b91fef8ed03031cc9e1794d3f9a",
+      "original": "POLIPHONE/IRs_devices/IR_poco_m4_pro.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_poco_x4_pro.npy",
+      "sha256": "f23467cc333a2d2f0fd5a81886cb53dce1930b1cd33a0af6f2dbdd84445137c6",
+      "original": "POLIPHONE/IRs_devices/IR_poco_x4_pro.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_realme_gt.npy",
+      "sha256": "997b2eae71dc569c117d077155f6c5ad7835f3c9088dfa915c56e29bda0384fb",
+      "original": "POLIPHONE/IRs_devices/IR_realme_gt.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_redmagic.npy",
+      "sha256": "9dec472d0555ea0fe37bc7d7d31fcee46eb05a020c041a53b35986d9f8ee8485",
+      "original": "POLIPHONE/IRs_devices/IR_redmagic.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_redmi_note_11.npy",
+      "sha256": "71bffc34bb4a96d6b48578349ffb88ff097269ec72e8598d9063a53ff1e059e8",
+      "original": "POLIPHONE/IRs_devices/IR_redmi_note_11.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_rog_phone_3.npy",
+      "sha256": "4efb6863fd4b5ae21ccb1e6c7d6b319c423c03c34ddf9f2ef838f5a0cf1dd2a3",
+      "original": "POLIPHONE/IRs_devices/IR_rog_phone_3.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_rog_phone_5.npy",
+      "sha256": "d75b5995e773d3d5d895aa2934a128e5a437c2a8778bd587c4765d45636aa2e3",
+      "original": "POLIPHONE/IRs_devices/IR_rog_phone_5.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_xiaomi_12.npy",
+      "sha256": "c1588f8af4059b347c9680d06c4755f9b0d4f741b0c0325e1f2ba850cc24b16f",
+      "original": "POLIPHONE/IRs_devices/IR_xiaomi_12.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_xiaomi_12_pro.npy",
+      "sha256": "3bbca708c088f95191cb1bbae9dc7d8ed2f2c0f46ebd44dcb535f1d8669fe1d7",
+      "original": "POLIPHONE/IRs_devices/IR_xiaomi_12_pro.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "mic/IR_xiaomi_12_x.npy",
+      "sha256": "8c62780d72bcd46f192b5320b093155814b384aa4f86addb5f1dfd5037bd07fd",
+      "original": "POLIPHONE/IRs_devices/IR_xiaomi_12_x.npy",
+      "zenodo": 13903412
+    },
+    {
+      "path": "real/ir00.wav",
+      "sha256": "f1d803a2230d6db4f28436514ca8e97209042f30c30dfe059f1df0c56b55a35e",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R2.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir01.wav",
+      "sha256": "c246b11a7218e8f86e9da4059d9d52e30383319b035a75fefa43ebe7c22f453d",
+      "original": "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R3.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir02.wav",
+      "sha256": "8454da8fe99fc6f9a4c351b06e2753e6ac4036006fbd70222b83c155a6b1f65b",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R4.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir03.wav",
+      "sha256": "16c9451d95475640ceb1b7d1c48951b6e5195108cd17fff5e2f9251dcf8fd0d8",
+      "original": "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R6.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir04.wav",
+      "sha256": "bfcee77d61ae8b154820d70e5972cd116ed93cdb3331c28a637b99acf4280b11",
+      "original": "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R2.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir05.wav",
+      "sha256": "f4161f63dad1ad8c34f04993ffa33a708ee928a1757f6e7e473115c664f6c1aa",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R5.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir06.wav",
+      "sha256": "c4dd2df988e8ed587efd60bcd6b5f8dfa6e6ac58d382de86f4e1bb27ae667346",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R3.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir07.wav",
+      "sha256": "77cac202206fd15c316f04ab2b8ec68b26145cc1c1b4df9feab1d759b648b910",
+      "original": "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R4.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir08.wav",
+      "sha256": "dd3b209652ec07abfe0ae6eb897f7caeeb6286c74f0034999d6c353989f65f79",
+      "original": "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R5.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir09.wav",
+      "sha256": "df105758dc39756331a37abf9b1b2f6b702f14055b25641659ec324f9641c4be",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R1.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir10.wav",
+      "sha256": "76cc76ac03c51be3e49b38dfff1afc587b7e6442f8fd510cb303a46d6b91d7eb",
+      "original": "SetA_SingleSources/Data/SommerTheater/DummyHead/C1S1R6.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "real/ir11.wav",
+      "sha256": "f3a11b4d4d21944de0cefa72bb3b6d18ed9658a8c0caf77dc7dc2427aff01844",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S3R541.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir12.wav",
+      "sha256": "e6c4bef1bf1bff64e7725e222f28387ac30458f7519169a69b505cb367bb999e",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S2R361.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir13.wav",
+      "sha256": "df480ba9e740a6fb6955f09f074ac0a415219fe1d3af59accbf3f9d7be75191c",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S1R535.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir14.wav",
+      "sha256": "bc1e15ade6e3d6e633fbdd9d01ffd2a4846dbfe8df19f39dd2ad94d49523c67f",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S5R551.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir15.wav",
+      "sha256": "1282c23b6bd317d1869b18acfd4e895c35b13bb43249a6ebd2090dea2a047aaf",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S7R62.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir16.wav",
+      "sha256": "04265a40d5bdb9c4be724b51fed279dad648e24134012e6194b89d8d69a12118",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S1R377.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir17.wav",
+      "sha256": "292f211eeda923c12a1e43aae608f753d0230047896e9acb67dfe7c912d4d753",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S6R290.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir18.wav",
+      "sha256": "6a38a0e39481b4895637bc687246519676597a5537157592a264b2c1c8e2518c",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S7R211.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir19.wav",
+      "sha256": "9fcb80c5a98943aba9dd02dd9bcf9d04950fa953443c686045ccdc1e4c34f724",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S8R211.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir20.wav",
+      "sha256": "ef1c3a70542acd5782cc53b74271849d473f110e8d553b0d067dd3475aea9a04",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S2R389.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir21.wav",
+      "sha256": "11911940e901b3e35a939bf45487c63e7a2f8ae1e0db688f90c653dd02e37d73",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S4R454.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir22.wav",
+      "sha256": "0c42c9b2fc6a5289d6099735f8b877701574af25370d72d9685c66579dfed85f",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S1R211.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir23.wav",
+      "sha256": "4d8a3762752a914aba1e3191383695fab95222de83627457aadf2bf69a9084f6",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S5R470.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir24.wav",
+      "sha256": "5f63a4a760633fc5ced5180dc5d5e03fc323da56e61abb656ed7373cec6f2ec0",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S7R372.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir25.wav",
+      "sha256": "4d17ed00dca1e1dca44f77cea4ba7297950d05209995b0a3ade8be1cca58ae92",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S1R121.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir26.wav",
+      "sha256": "5d2348658e863108b9e57fb1c0517cb1603d64ecacccb4147f785cf8ec31e1a6",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S2R67.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir27.wav",
+      "sha256": "0aecb38ecb83e51f6892046816acf93f7285d50bd8efcb055fafecafb54e482d",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S3R163.wav",
+      "zenodo": 4116247
+    },
+    {
+      "path": "c5/ir28.wav",
+      "sha256": "db252e2fb1d5b6397fd6cd0b2f985d3ddc1fe1db1a7b62e173a30d07e5e400df",
+      "original": "SetC_DenseKH_LSOrchestra/Data/DummyHead/S6R383.wav",
+      "zenodo": 4116247
+    }
+  ]
+}

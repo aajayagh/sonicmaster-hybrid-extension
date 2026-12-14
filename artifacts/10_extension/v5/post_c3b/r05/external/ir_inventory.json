@@ -1,0 +1,75 @@
+{
+  "POLIPHONE.zip": {
+    "record": 13903412,
+    "md5": "49e576d241c57c0e4bcd6e6bf8fc0760",
+    "bytes": 25385529879,
+    "license": "CC BY 4.0",
+    "count": 42367,
+    "extensions": {
+      "": 406,
+      ".npy": 20,
+      ".wav": 41941
+    },
+    "examples": [
+      "POLIPHONE/IRs_devices/IR_moto_edge_20.npy",
+      "POLIPHONE/IRs_devices/IR_moto_g9_power.npy",
+      "POLIPHONE/IRs_devices/IR_xiaomi_12.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_nova_9.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_p30.npy",
+      "POLIPHONE/IRs_devices/IR_poco_m4_pro.npy",
+      "POLIPHONE/IRs_devices/IR_poco_x4_pro.npy",
+      "POLIPHONE/IRs_devices/IR_realme_gt.npy",
+      "POLIPHONE/IRs_devices/IR_redmagic.npy",
+      "POLIPHONE/IRs_devices/IR_xiaomi_12_pro.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_nova_9_se.npy",
+      "POLIPHONE/IRs_devices/IR_iphone_12_mini.npy"
+    ],
+    "impulse": [
+      "POLIPHONE/IRs_devices/",
+      "POLIPHONE/IRs_devices/IR_moto_edge_20.npy",
+      "POLIPHONE/IRs_devices/IR_moto_g9_power.npy",
+      "POLIPHONE/IRs_devices/IR_xiaomi_12.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_nova_9.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_p30.npy",
+      "POLIPHONE/IRs_devices/IR_poco_m4_pro.npy",
+      "POLIPHONE/IRs_devices/IR_poco_x4_pro.npy",
+      "POLIPHONE/IRs_devices/IR_realme_gt.npy",
+      "POLIPHONE/IRs_devices/IR_redmagic.npy",
+      "POLIPHONE/IRs_devices/IR_xiaomi_12_pro.npy",
+      "POLIPHONE/IRs_devices/IR_huawei_nova_9_se.npy"
+    ]
+  },
+  "DetmoldSRIR_v01.zip": {
+    "record": 4116247,
+    "md5": "dce94799dbab211b72f537395b3b4e47",
+    "bytes": 985710535,
+    "license": "CC BY 4.0",
+    "count": 1126,
+    "extensions": {
+      "": 42,
+      ".jpg": 67,
+      ".stl": 2,
+      ".png": 24,
+      ".wav": 937,
+      ".txt": 4,
+      ".pdf": 37,
+      ".eps": 12,
+      ".xlsx": 1
+    },
+    "examples": [
+      "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R2.wav",
+      "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R3.wav",
+      "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R4.wav",
+      "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R5.wav",
+      "SetA_SingleSources/Data/Brahmssaal/DummyHead/C1S1R6.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R1.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R2.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R3.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R4.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R5.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/C1S1R6.wav",
+      "SetA_SingleSources/Data/Brahmssaal/OpenArray/StandOnStage/C2S1R1.wav"
+    ],
+    "impulse": []
+  }
+}

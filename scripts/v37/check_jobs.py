@@ -1,11 +1,12 @@
 """One API read of SC203 receipts. Print only progress and sanitized failure lines."""
-import re,sys
+import re,sys,json
 from .remote import check, CACHE, authenticate, OWNER, output_pages, state
 check()
 api=authenticate(OWNER)
 for r in sorted((CACHE/'receipts').iterdir()):
     if sys.argv[1:] and not any(w in r.name for w in sys.argv[1:]):continue
-    ref=OWNER+'/'+r.name
+    ref=json.loads(r.read_text())['ref']
+    if not ref.startswith(OWNER+'/'):continue
     try:
         status=state(api,ref)
         print(r.name,status,flush=True)

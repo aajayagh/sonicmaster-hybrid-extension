@@ -1,0 +1,182 @@
+{
+  "sc203-v37-assets-r1": {
+    "private": true,
+    "sha256": "7e69fecbc978f70b6c2be9e14b9e7ebd5c1fc43c8eb617cdb55fc516da3080f0",
+    "source_count": 4,
+    "submitted": true
+  },
+  "sc203-v37-b6-r1": {
+    "private": true,
+    "sha256": "61a14e4c851ea5f270ad002fa128aef75cf0d4382e09eb84a5bb4e7f3323919c",
+    "source_count": 9,
+    "submitted": true
+  },
+  "sc203-v37-baseline-r1": {
+    "private": true,
+    "sha256": "b9df0f8a5f3b2d6db52920ce1c8c7c87b73ee4732baaa54b26e84faebf7b2b0e",
+    "source_count": 13,
+    "submitted": true
+  },
+  "sc203-v37-blind0-r1": {
+    "private": true,
+    "sha256": "fa4399b0695b1e7eaa38ed9e8f0b56097c138b48954775d959b869d348603a22",
+    "source_count": 40,
+    "submitted": false
+  },
+  "sc203-v37-codec0-r1": {
+    "private": true,
+    "sha256": "e1ce0178b5f01c11190da6c7dca79a6e518af37420038404e30c63f1cf3e1cc7",
+    "source_count": 39,
+    "submitted": false
+  },
+  "sc203-v37-controls-r1": {
+    "private": true,
+    "sha256": "6e1a1e074e371abd4a65a1c4d70e93b71c5f12fb371ca4ca0a8cb0223a4086e3",
+    "source_count": 13,
+    "submitted": true
+  },
+  "sc203-v37-degrade-r1": {
+    "private": true,
+    "sha256": "435f4d62c1ad65b4e4456f7491dfa2b54c640b17810dd42661b558aa6ee0fce6",
+    "source_count": 11,
+    "submitted": true
+  },
+  "sc203-v37-degrade-r2": {
+    "private": true,
+    "sha256": "e7133d79bae4d5dbeec89cbdfcb900ea3a3db082172d757d56c1118430d09922",
+    "source_count": 11,
+    "submitted": true
+  },
+  "sc203-v37-export0-r1": {
+    "private": true,
+    "sha256": "808a8b038404101f72dbc5c1426304d679596da029e8ac800a515971b19fa443",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-export1-r1": {
+    "private": true,
+    "sha256": "c5723cc3377a2d9cf4f506eb700c390b5644b88a008516aaf13c7aa603117c5e",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-export2-r1": {
+    "private": true,
+    "sha256": "185b10575914a5cd083a3a914d0d6013c931a7fa65eef9af7e3824d19693e72a",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-export3-r1": {
+    "private": true,
+    "sha256": "95eed69d963d38b13826b22575e97310a48655c2d81e2bea9b76a855b5397da2",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-fold0-r1": {
+    "private": true,
+    "sha256": "e7a5a8cb29a0ce2b8b349addc4f5c2127697713412383eb25350c7888d8424a0",
+    "source_count": 17,
+    "submitted": true
+  },
+  "sc203-v37-fold1-r1": {
+    "private": true,
+    "sha256": "6ba62a581bc06c11ec434d555a00ce55f956fb43b19ccdfa199da47b6b2d37df",
+    "source_count": 17,
+    "submitted": true
+  },
+  "sc203-v37-fold2-r1": {
+    "private": true,
+    "sha256": "79ec5dd58c2d199d61273d730ebbd19bc14958a8ebebe47695c1e2acea423700",
+    "source_count": 17,
+    "submitted": true
+  },
+  "sc203-v37-fold3-r1": {
+    "private": true,
+    "sha256": "10bd1bd9a89abdf211f242f6ae283f41575f088a48ca3b4827ad1d528b65629e",
+    "source_count": 17,
+    "submitted": true
+  },
+  "sc203-v37-fold4-r1": {
+    "private": true,
+    "sha256": "0fa40e3ee3b2f01640861417367008c3678e7ba2a68afa7b988ab876f16bd065",
+    "source_count": 17,
+    "submitted": true
+  },
+  "sc203-v37-ir-r1": {
+    "private": true,
+    "sha256": "13364519f983efe3601cc8779272fcf33486784ef78b2f9fd4db477d22918af2",
+    "source_count": 3,
+    "submitted": true
+  },
+  "sc203-v37-irstage-r1": {
+    "private": true,
+    "sha256": "c7ca2dc6f96160f46373876584e1b70e65f89340c76c800be49929ba39a0f2bf",
+    "source_count": 5,
+    "submitted": true
+  },
+  "sc203-v37-irstage-r2": {
+    "private": true,
+    "sha256": "bfcc780cc1376d5fc0eebbcfd59e9eb0406afe059ef42c55fb2b080584784c88",
+    "source_count": 5,
+    "submitted": true
+  },
+  "sc203-v37-maestro-r1": {
+    "private": true,
+    "sha256": "05c06c2235ae7a5a41e389466ee9dd21c0c33526c16c0e281a3206c67b1b0ee3",
+    "source_count": 3,
+    "submitted": true
+  },
+  "sc203-v37-mix0-r1": {
+    "private": true,
+    "sha256": "406cc570aa993f715815582621c3d7da394fd12634fef4898de5e80e45e08e3f",
+    "source_count": 39,
+    "submitted": false
+  },
+  "sc203-v37-oracle0-r1": {
+    "private": true,
+    "sha256": "7ed47027981d3043915d3fe32ed79f3223d1c06b5fe740f3ca381559df7d9927",
+    "source_count": 39,
+    "submitted": false
+  },
+  "sc203-v37-ref-r1": {
+    "private": true,
+    "sha256": "321123aaef02b50c919431928e1ce438b528410d38db5c83c1e61b72d078627f",
+    "source_count": 11,
+    "submitted": true
+  },
+  "sc203-v37-render0-r1": {
+    "private": true,
+    "sha256": "8843f95366a8d350d42ffbf7e4422bd01bc774c7450188ad34f8816dbbf4c6f6",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-render1-r1": {
+    "private": true,
+    "sha256": "11917bdd7b98dfeb3d18944b0010758ed7e0f52b5990233637b8a9d701a406ce",
+    "source_count": 38,
+    "submitted": false
+  },
+  "sc203-v37-selfcheck0-r1": {
+    "private": true,
+    "sha256": "a1a64dcc639adadbc5f975b5186b64357fca5d92faa66e416e0e0d2d6abe8ad0",
+    "source_count": 40,
+    "submitted": true
+  },
+  "sc203-v37-summary0-r1": {
+    "private": true,
+    "sha256": "7453b6b16acb345f6cafeb1f570f81706e5d516f4a8fb6bdbcafae1a1cbc91ab",
+    "source_count": 39,
+    "submitted": false
+  },
+  "sc203-v37-summary1-r1": {
+    "private": true,
+    "sha256": "6f62e8283d52c95f01e6df5b10bd4aaf4b01174e54ac720653e000931f94c6f1",
+    "source_count": 39,
+    "submitted": false
+  },
+  "sc203-v37-summary2-r1": {
+    "private": true,
+    "sha256": "dd16d23604da6efde2bbe3421334385072e9234c990d21f90ce56c1ca06edff5",
+    "source_count": 39,
+    "submitted": false
+  }
+}

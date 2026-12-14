@@ -286,3 +286,5 @@ Sao chép một dòng sau mỗi lần chạy. Nếu dừng, ghi rõ điều ki�
 | 14/12/2026 | C3d.4 / r04 | Hai shard v2, tổng hợp V37 | 80 / 560 | Identity 4,77e−7, dịch bản đồ làm PQ giảm nhẹ | [Đối chứng](artifacts/10_extension/v5/post_c3b/r04/c3d_controls/control_summary.json) | Chỉ kết luận trên gate |
 | 14/12/2026 | B6 / r05 | Uniform r1, CTF Local r1, score-r2 | 40 / 280 | v3 − Uniform PQ +0,00393, v3 − CTF Local +0,35285 | [B6](artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json) | Đã dùng kết quả có sẵn |
 | 14/12/2026 | T8 / r05 | Sáu ghi chép, đăng ký giao thức trước chạy | — | Chưa chấm mới A1 | [Giao thức](artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json) | PCM16 phải khớp trước PCM24 |
+| 14/12/2026 | A1 / r05 kiểm tra mã | CPU, score-r1 | 80 / 560 | Khớp 60 guard từ điểm PCM16 cũ | [Biên nhận](artifacts/10_extension/v5/post_c3b/r05/selfcheck.json) | Còn kiểm parity sau render |
+| 14/12/2026 | T6.2 / r05 chuẩn bị | MAESTRO, POLIPHONE và Detmold | 60 + 50 nguồn tách biệt | Đã có 110 SHA clip khác nhau, 10 bài dài | [Nguồn](artifacts/10_extension/v5/post_c3b/r05/external/maestro_manifest.json) | Chưa chấm xác nhận |

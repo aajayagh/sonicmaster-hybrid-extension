@@ -1,0 +1,10 @@
+{
+  "run": "r05",
+  "use": "private research on independent performances",
+  "mic": "All 20 POLIPHONE IRs_devices numpy files, lexicographic order. Davide Salvi et al., doi:10.5281/zenodo.13903412, CC BY 4.0.",
+  "real": "12 stereo, finite, nonzero DummyHead measurements from Detmold SetA_SingleSources. Sebastian V. Amengual Gari et al., doi:10.5281/zenodo.4116247, CC BY 4.0.",
+  "selection": "Order distinct waveforms by SHA256(42|member_name). First 12 for independent evaluation, next 17 for C5. Never reuse a waveform between cohorts.",
+  "difference": "Same real-RIR convolution as the public SonicMaster code, substitute measured Detmold responses because the exact 12 selected OpenAIR files were not recovered. Report the domain shift.",
+  "generator": "AMAAI-Lab/SonicMaster@ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final_chunks.py, seed 28, PYTHONHASHSEED=42. Override path literals, sort glob results, fail on missing IDs. All other parameters unchanged.",
+  "version": 1
+}

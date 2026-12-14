@@ -1,0 +1,65 @@
+"""Temporary, auditable READER grants for the three additional OOF folds only."""
+from .remote import check,now,OWNER,PRIMARY,FOLD_READERS,CACHE,ROOT,authenticate
+import json,sys,hashlib
+from kagglesdk.datasets.types.dataset_api_service import ApiGetDatasetMetadataRequest,ApiUpdateDatasetMetadataRequest
+from kagglesdk.datasets.types.dataset_types import DatasetCollaborator,DatasetSettings
+from kagglesdk.users.types.users_enums import CollaboratorType
+
+def membership(user,action):
+    check()
+    assert OWNER==PRIMARY and user in FOLD_READERS and action in ['grant','revoke','read']
+    api=authenticate(PRIMARY)
+    get=ApiGetDatasetMetadataRequest()
+    get.owner_slug,get.dataset_slug=PRIMARY,'sc203-v5-c3-clean-5s'
+    marker=CACHE/('grant-'+user+'.json')
+    with api.build_kaggle_client() as client:
+        svc=client.datasets.dataset_api_client
+        def inspect():
+            response=svc.get_dataset_metadata(get)
+            m=response.info
+            assert not response.error_message and m.is_private and m.dataset_id==14232926
+            assert (m.owner_user,m.dataset_slug)==(get.owner_slug,get.dataset_slug)
+            items=m.collaborators or []
+            settings=DatasetSettings.from_dict(m.to_dict())
+            settings.is_private=True
+            snapshot=settings.to_dict()
+            snapshot.pop('collaborators',None)
+            return settings,items,{c.username:str(c.role) for c in items},hashlib.sha256(json.dumps(snapshot,sort_keys=True).encode()).hexdigest()
+        config,readers,before,h=inspect()
+        if action=='read':
+            print('private',user,before.get(user,'none'))
+            return
+        if action=='grant':
+            assert user not in before and not marker.exists()
+            item=DatasetCollaborator()
+            item.username=user
+            item.role=CollaboratorType.READER
+            config.collaborators=[*readers,item]
+            expected={**before,user:str(item.role)}
+        else:
+            assert marker.is_file() and json.loads(marker.read_text())['action']=='grant'
+            assert before.get(user)==str(CollaboratorType.READER)
+            config.collaborators=[c for c in readers if c.username!=user]
+            expected={k:v for k,v in before.items() if k!=user}
+        update=ApiUpdateDatasetMetadataRequest()
+        update.owner_slug,update.dataset_slug,update.settings=PRIMARY,get.dataset_slug,config
+        assert config.is_private
+        check()
+        journal=ROOT/'docs/v37/ACCESS.jsonl'
+        def record(phase):
+            obj=dict(action=action,phase=phase,time=now(),reader=user,owner=PRIMARY,dataset=get.dataset_slug,
+              role='READER',private=True,metadata_sha256=h,folds=FOLD_READERS[user],
+              preexisting=user in before,expected_access=user in expected)
+            with journal.open('a') as f:print(json.dumps(obj),file=f)
+            return obj
+        record('intent')
+        reply=svc.update_dataset_metadata(update)
+        if reply.errors:raise RuntimeError('Reader change rejected')
+        _,_,after,h2=inspect()
+        assert after==expected and h==h2
+        obj=record('verified')
+        if action=='grant':marker.write_text(json.dumps(obj))
+        else:marker.rename(CACHE/('revoked-'+user+'.json'))
+        print('VERIFIED',action,user,'private, unchanged settings')
+
+if __name__=='__main__':membership(sys.argv[1],sys.argv[2])

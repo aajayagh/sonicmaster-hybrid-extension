@@ -53,3 +53,15 @@ Mỗi hàng có 80 nguồn/560 clip, hiệu so F111. Hai shard v2 đã chạy tr
 ## T8 · Cơ sở chọn phép thử
 
 Đã đọc và ghi sáu mục trong learn/v37_01…06. Mã sinh suy hao có công khai, vẫn cần đủ thư viện IR và kiểm độ độc lập. Phần chấm nghe chưa có người tham gia. Không có kết quả chính thức mới.
+
+## T2 · Kiểm tra trước khi render
+
+[Worker CPU](../../artifacts/10_extension/v5/post_c3b/r05/selfcheck.json) khớp cả 60 guard gốc gồm Base-CTF và ba cấu hình C3b. Quy tắc chọn vẫn trả null. Tín hiệu tổng hợp cho sai số đồng nhất EnvA0 5,96×10⁻⁸ và sai số trung bình trọng số Uniform 1,79×10⁻⁷. Đây là kiểm tra mã. Parity của waveform thực và PQ mới vẫn phải chạy riêng. [Biên nhận đóng gói](../../artifacts/10_extension/v5/post_c3b/r05/build_audit_0907.json).
+
+## T5 · Sàng lọc theo plan
+
+[Quyết định đang cập nhật](../../artifacts/10_extension/v5/post_c3b/r05/decision_v37.json). O1 giảm 0,697% [0,227%, 1,442%], O2 giảm thêm 0,475% [0,295%, 0,707%] trên 80 nguồn/560 clip. Đây là số r04 cũ. Chưa đạt 5%. Đã gửi năm fold chẩn đoán C3e. Không dùng kết quả chưa tổng hợp để chọn ứng viên.
+
+## T6.2 và T10 · Nguồn ngoài
+
+Đã chuẩn bị [110 bản MAESTRO khác nhau](../../artifacts/10_extension/v5/post_c3b/r05/external/maestro_manifest.json) gồm 60 nguồn xác nhận, 10 bản dài trong đó và 50 nguồn dành riêng cho C5. Đây là piano độc tấu. Không ngoại suy ra toàn bộ nhạc có giọng hát. [Biên nhận IR](../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) gồm 20 POLIPHONE, 12 phản hồi phòng Detmold dùng cho xác nhận và 17 phản hồi khác cho C5. Không phục hồi được danh sách OpenAIR gốc. Chưa chấm ứng viên. Không có kết quả người nghe. [Hướng dẫn nghe](LISTENING_PACK.md) và hai bản sao tại drafts.

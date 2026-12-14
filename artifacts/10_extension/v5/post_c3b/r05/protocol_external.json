@@ -1,0 +1,16 @@
+{
+  "run": "r05",
+  "purpose": "Research evaluation only. No public audio. No candidate scoring until the configuration has been selected.",
+  "confirmation": "confirm_protocol.json",
+  "corpus": "Hawthorne et al., MAESTRO v3.0.0 by Google LLC, CC BY-NC-SA 4.0",
+  "source": "https://storage.googleapis.com/magentadata/datasets/maestro/v3.0.0/maestro-v3.0.0",
+  "metadata_sha256": "cb88a64a12971a995dd41852aa3a33879501cf70d01b9a6feb637f4ad8d8ddff",
+  "archive_bytes": 108445099632,
+  "generation": "1606468421951352",
+  "etag": "41941abdcd786c8066d532002e3b79b9",
+  "sampling": "Only MAESTRO train, 90 to 480 seconds. Sort by SHA256(42|audio_filename), select first performance per unique composer and title pair. Stereo, finite, non-silent center 30s. First 60 for confirmation, first 10 of these also full length. Next 50 disjoint for C5. Reject duplicate audio, verify CRC32 of complete member and content IDs. No clipping-based filtering.",
+  "resampling": "Stereo 44100 Hz via scipy.signal.resample_poly. Write clean PCM16 once after resampling. No normalization in sampling.",
+  "corruptions": "7 per track in original order 4 single, 2 double, 1 triple. Release ab32b2d456e461b6bbc188d666caf2eabefa2f31. Instrumental only. No inference or score-based changes to the roster.",
+  "audit": "Source and audio overlap check before scoring. If different IR inventory is needed, disclose explicitly. No lower gate and no repeat confirmation.",
+  "C5": "50 independent performances assigned in order by index mod 3 to measured unseen Detmold SRIR, peak 7 clipping and high-shelf -18 dB at 6 kHz. No selection."
+}

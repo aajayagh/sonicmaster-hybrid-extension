@@ -1,0 +1,138 @@
+"""One frozen method at a time. Only the independent and Medley source allowlists are supported."""
+from scripts.v37.worker import *
+from scripts.v37.export import envelope
+from scripts.v37.summary import groups,guard_table,hard
+from scripts.extension import v4_models as v4
+from scripts.v36 import summarize_scores as sc
+from threadpoolctl import threadpool_limits
+import torch
+
+def candidate():
+    lock=read(Path('candidate.json'))
+    assert lock['seed']==20261201 and lock['kappa'] in (0,.5,1) and lock['arm'] in c3.CANDIDATES
+    assert lock['kappa']==0 or lock['arm']==M0
+    return lock
+
+def models(lock):
+    receipt=single('verified.json')
+    assert read(receipt)==P['release']
+    paths={}
+    for m in P['release']['checkpoints']:
+        f=receipt.parent/m['path']
+        assert sha(f)==m['sha256']
+        paths[m['arm']]=f
+    arm=lock['arm']
+    ckpt=paths[c3.LEARNED if arm==M0 else arm]
+    assert sha(ckpt)==lock['checkpoint_sha256']
+    assets=single('v36_scorers.json').parent
+    for name,digest in P['scorers'].items():assert sha(assets/name)==digest
+    return load_model(ckpt,arm),load_model(paths[BASE],BASE),assets
+
+@torch.inference_mode()
+def infer(model,base,x,s,k):
+    xt=torch.from_numpy(x.T.copy())[None].cuda()
+    aligned=align_teacher_to_input(x.T.copy(),s.T.copy(),max_lag=512).copy()
+    st=torch.from_numpy(aligned)[None].cuda()
+    y,diag=model.forward_track(xt,st)
+    b,_=base.forward_track(xt,st)
+    output=envelope(y[0].T.contiguous().cpu().numpy(),aligned.T,k)
+    return output,rms(b,st)[0].T.contiguous().cpu().numpy(),diag
+
+def independent(which):
+    cohort=single('corruptions.json')
+    f=cohort if which=='independent' else cohort.with_name('c5.json')
+    assert which in ('independent','c5')
+    receipt=single('teacher/receipt.json')
+    info=read(receipt)
+    assert sha(f)==info['inputs'][f.name]
+    index={r['sample_id']:r for r in info['rows']}
+    manifest=single('maestro/manifest.json')
+    clean={r['source_id']:r for r in read(manifest)['rows']}
+    kind='inputs' if which=='independent' else 'c5'
+    assert len(index)==470 and len(clean)==110
+    for r in read(f)['rows']:
+        sid,src=r['sample_id'],r['source_id']
+        assert src in clean and clean[src]['role']==('confirm' if which=='independent' else 'C5')
+        assert r['input_sha256']==index[sid]['input_sha256'] and kind==index[sid]['kind']
+        yield r,f.parent/kind/(sid+'.flac'),manifest.parent/(src+'.flac'),receipt.parent/(sid+'.flac'),(
+                r['input_sha256'],clean[src]['clip_sha256'],index[sid]['sha256'])
+
+def medley():
+    f=single('medley/manifest.json')
+    assert sha(f)==sha(Path('artifacts/v36/medley/sample_manifest.json'))
+    index={r['sample_id']:r['arms']['A0'] for s in (0,1) for r in read(Path(f'artifacts/v36/medley/infer_s{s}.json'))['rows']}
+    for r in read(f):
+        sid,src=r['sample_id'],r['source_id']
+        yield r,f.parent/'input'/(sid+'.wav'),f.parent/'clean'/(src+'.wav'),single('medley_infer/A0/'+sid+'.flac'),(
+            r['sha256']['input'],r['sha256']['clean'],index[sid]['sha256'])
+
+def main(which):
+    assert which in ('independent','c5','medley')
+    versions=install()
+    lock=candidate()
+    model,base,assets=models(lock)
+    phase=[]
+    if which=='c5':
+        from scripts.extension import v5_c3c_probe as probe
+        def audit(scope):
+            amp=scope['u_mix'].abs()
+            u=scope['u_eff']
+            phase.append((int((amp<.2).sum()),amp.numel(),int((u==0).sum()),int((u==1).sum()),u.numel()))
+        probe.gather=audit
+        _,instrument=probe.instrument()
+        model._decode_blind_route=instrument.__get__(model)
+    start=time.monotonic()
+    rows=[];files={};diagnostics=[]
+    current=medley() if which=='medley' else independent(which)
+    arms=['input','A0',BASE,'candidate']
+    track=TMP/'reference'
+    track.mkdir(parents=True,exist_ok=True)
+    for r,xp,cp,sp,hashes in current:
+        sid,src=r['sample_id'],r['source_id']
+        assert tuple(map(sha,(xp,cp,sp)))==hashes
+        x,s=array(xp,N),array(sp,N)
+        phase.clear()
+        y,b,d=infer(model,base,x,s,lock['kappa'])
+        rec={'input':xp,'A0':sp,BASE:TMP/BASE/(sid+'.flac'),'candidate':TMP/'candidate'/(sid+'.flac')}
+        wave24(rec[BASE],b)
+        wave24(rec['candidate'],y)
+        (track/(sid+'_input.flac')).symlink_to(xp)
+        c=track/(src+'_clean.flac')
+        if not c.exists():c.symlink_to(cp)
+        else:assert c.resolve()==cp.resolve()
+        rows.append(dict(sample_id=sid,source_id=src,frames=N,degradations=r['degradations']))
+        files[sid]=rec
+        diagnostics.append(dict(id=sid,u_eff_mean=d['u_eff_mean'],sha256=sha(rec['candidate'])))
+        if phase:
+            cancel,count,zero,one,n=np.sum(phase,axis=0)
+            diagnostics[-1].update(phasor_below_02=float(cancel/count),gate_zero=float(zero/n),gate_one=float(one/n),
+                                   definition='decoder chunk cells, includes overlap and padding')
+        if len(rows)%20==0:print(which,len(rows),flush=True)
+    count={'independent':(60,420),'c5':(50,50),'medley':(2,16)}[which]
+    assert (len(set(r['source_id'] for r in rows)),len(rows))==count and len(files)==len(rows)
+    out=OUT/which
+    score(rows,track,files,arms,assets,out,False)
+    items=listing(rows,track,files)
+    emb=c3.embed(items,assets,arms,include_clean=True)
+    ids=[r['sample_id'] for r in rows]
+    np.savez_compressed(out/'embeddings.npz',ids=ids,**emb)
+    from scripts.v37.summary import panel
+    values=panel(out,ids,arms,True)
+    result=dict(cohort=which,candidate=lock,versions=versions,build=read(Path('build.json')),sources=count[0],
+                clips=count[1],diagnostics=diagnostics)
+    if which=='independent':
+        res=groups(rows,values,emb['clean'],[('candidate','A0'),('candidate',BASE),(BASE,'A0')])
+        guards=guard_table(rows,values,['candidate',BASE])
+        metrics=res['all']['paired_contrasts']['candidate_minus_A0']
+        ok=hard('candidate',res['all']['systems'],guards)
+        lower=metrics['ssim']['ci95'][0]
+        result.update(groups=res,guards=guards,hard=ok,delta_pq=metrics['pq']['estimate'],ssim_lower=lower,
+                      passed=bool(ok and metrics['pq']['estimate']>=-.05 and lower>0))
+    else:
+        from scripts.v37.paired import PooledFAD
+        for arm,v in values.items():
+            result[arm]={m:float(np.mean(v[m])) for m in ('pq','ssim','kl1000')}
+            result[arm]['fad_clap']=PooledFAD(emb['clean'],v['emb'])(np.ones(len(ids)))
+    save(out/'result.json',dict(**result,seconds=time.monotonic()-start))
+if __name__=='__main__':
+    with threadpool_limits(1):main(sys.argv[1])

@@ -7,7 +7,10 @@ from zoneinfo import ZoneInfo
 
 BASE = Path.home() / 'Documents/ChatGPT/sc203-hybrid-v36'
 CACHE = BASE / '.git/v37'
-OWNER = 'maitvng'
+PRIMARY='maitvng'
+FOLD_READERS={'doanemily':(2,3),'hoangan269':(4,)}
+OWNER=os.getenv('V37_ACCOUNT',PRIMARY)
+if OWNER not in [PRIMARY,*FOLD_READERS]:raise ValueError('account outside the V37 lease plan')
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(BASE.parent / 'sc203/.worktrees/research-v5-panel/scripts/v24'))
 from kaggle_access import authenticate,quota,output_pages
@@ -41,9 +44,9 @@ def listing(api):
 def inventory(api):
     check()
     found=listing(api)
-    prev=CACHE/'inventory.json'
+    prev=CACHE/('inventory.json' if OWNER==PRIMARY else 'inventory-'+OWNER+'.json')
     old=json.loads(prev.read_text()) if prev.exists() else {k:[v['version'],v['status']] for k,v in
-        json.loads((CACHE.parent/'v36-terminal-maitvng.json').read_text()).items()}
+        json.loads((CACHE.parent/f'v36-terminal-{OWNER}.json').read_text()).items()}
     final={'COMPLETE','ERROR','CANCELLED','CANCELED','CANCEL_ACKNOWLEDGED'}
     def fetch(ref):
         previous=old.get(ref,[])
@@ -78,13 +81,16 @@ def search(api,inv):
 if __name__=='__main__':
     check()
     api=authenticate(OWNER)
-    if sys.argv[1]=='status':
+    if sys.argv[1]=='inventory':inventory(api)
+    elif sys.argv[1]=='status':
+        assert OWNER==PRIMARY
         import runpy
         from scripts.extension import v5_c3_release
         v5_c3_release.authenticated_client=lambda:api
         sys.argv=['v5_c3d_status']
         runpy.run_module('scripts.extension.v5_c3d_status',run_name='__main__')
     elif sys.argv[1]=='search':
+        assert OWNER==PRIMARY
         search(api,inventory(api)[0])
     elif sys.argv[1]=='submit':
         slug=sys.argv[2]
@@ -92,9 +98,20 @@ if __name__=='__main__':
         folder=CACHE/'packages'/slug
         meta=json.loads((folder/'kernel-metadata.json').read_text())
         ref=OWNER+'/'+slug
+        if OWNER!=PRIMARY:
+            assert slug in {f'sc203-v37-fold{i}-r1' for i in FOLD_READERS[OWNER]}
+            assert meta['dataset_sources']==['maitvng/sc203-v5-c3-clean-5s'] and not meta['enable_internet']
+            assert not meta['kernel_sources'] and meta['enable_gpu'] is True
+            assert (CACHE/('grant-'+OWNER+'.json')).exists()
+            folder=CACHE/'packages'/OWNER/slug
+            folder.mkdir(parents=True,exist_ok=True)
+            meta['id']=ref
+            (folder/'kernel-metadata.json').write_text(json.dumps(meta,indent=2))
+            shutil.copyfile(CACHE/'packages'/slug/'kernel.py',folder/'kernel.py')
         assert meta['id']==ref and meta['is_private'] is True and meta['code_file']=='kernel.py'
         assert not meta['enable_tpu'] and not meta['competition_sources']
-        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) for n in meta['dataset_sources']+meta['kernel_sources'])
+        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) for n in meta['kernel_sources'])
+        assert all(re.fullmatch(OWNER+r'/sc203-[a-z0-9-]+',n) or n in ('aajayagh/sc203-frozen-assets-20261104','maitvng/sc203-v5-c3-clean-5s') for n in meta['dataset_sources'])
         gpu=meta['enable_gpu']
         assert type(gpu) is bool
         with (CACHE/'control.lock').open('a') as lock:
@@ -113,6 +130,7 @@ if __name__=='__main__':
                     raise RuntimeError('Unresolved active session')
                 count[json.loads(r.read_text())['gpu']]+=1
             for path in rec.parent.iterdir():
+                if not json.loads(path.read_text())['ref'].startswith(OWNER+'/'):continue
                 if OWNER+'/'+path.name not in inv:
                     raise RuntimeError('Prior intent absent from listing, reconcile before submit')
             q=quota(api)

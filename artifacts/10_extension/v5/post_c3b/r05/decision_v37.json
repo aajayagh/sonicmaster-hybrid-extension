@@ -1,0 +1,200 @@
+{
+  "run_id": "r05",
+  "stage": "IN_PROGRESS",
+  "deployment": null,
+  "C4": "CLOSED",
+  "source": "../r04/c3d/decision.json",
+  "thresholds": {
+    "min_relative_mrstft_improvement": 0.05,
+    "ci_lower_exclusive": 0,
+    "min_pq_delta": -0.01,
+    "max_fad_delta": 0.005,
+    "requires_independent_confirmation": true
+  },
+  "O1": {
+    "relative_improvement": 0.006972219074557806,
+    "source_bootstrap_ci95": [
+      0.0022663552914410716,
+      0.01442456332428159
+    ],
+    "passes_primary_threshold": false
+  },
+  "O2": {
+    "relative_improvement": 0.004753885023100479,
+    "source_bootstrap_ci95": [
+      0.002952452639862521,
+      0.007066389034057651
+    ],
+    "passes_primary_threshold": false
+  },
+  "C3d.4": {
+    "state": "DONE",
+    "clips": 560,
+    "sources": 80,
+    "identity_error": 4.76837158203125e-07,
+    "cost": "Reused both original v2 shards. V37 CPU aggregation only.",
+    "contrasts": {
+      "zero": {
+        "delta_mrstft": {
+          "mean_delta": 0.16247110784585986,
+          "ci95": [
+            0.1399610984498369,
+            0.1855243910097384
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.2819487903799329,
+          "ci95": [
+            -0.33414196927632606,
+            -0.23036542536956922
+          ]
+        }
+      },
+      "average": {
+        "delta_mrstft": {
+          "mean_delta": -0.002864083754164832,
+          "ci95": [
+            -0.004240821812834058,
+            -0.0015006879331277967
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.00914907455444336,
+          "ci95": [
+            -0.015447049609252386,
+            -0.0029937367566994274
+          ]
+        }
+      },
+      "shift42": {
+        "delta_mrstft": {
+          "mean_delta": 0.004244738178593772,
+          "ci95": [
+            0.002327099862907614,
+            0.007357430748109306
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.012997123173304967,
+          "ci95": [
+            -0.02022382086941174,
+            -0.006016942858695985
+          ]
+        }
+      },
+      "shift43": {
+        "delta_mrstft": {
+          "mean_delta": 0.004501865032528128,
+          "ci95": [
+            0.0023694033036008475,
+            0.007987650851719081
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.010432319130216326,
+          "ci95": [
+            -0.01699529788323811,
+            -0.00432047154222216
+          ]
+        }
+      },
+      "shift44": {
+        "delta_mrstft": {
+          "mean_delta": 0.004285412760717529,
+          "ci95": [
+            0.002232570441971932,
+            0.007565408693626518
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.013206927265439714,
+          "ci95": [
+            -0.02060759980763708,
+            -0.005950150106634415
+          ]
+        }
+      },
+      "shuffle42": {
+        "delta_mrstft": {
+          "mean_delta": 0.10403850640037231,
+          "ci95": [
+            0.0850500931271485,
+            0.12431949310137758
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.234552982875279,
+          "ci95": [
+            -0.281448743215629,
+            -0.18861851449523656
+          ]
+        }
+      },
+      "shuffle43": {
+        "delta_mrstft": {
+          "mean_delta": 0.09893238406096186,
+          "ci95": [
+            0.07906073960675193,
+            0.12012162975833884
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.2647559144667217,
+          "ci95": [
+            -0.3128146770809378,
+            -0.2188957338567291
+          ]
+        }
+      },
+      "shuffle44": {
+        "delta_mrstft": {
+          "mean_delta": 0.10622089510517461,
+          "ci95": [
+            0.08787269389057266,
+            0.125825957111083
+          ]
+        },
+        "delta_pq": {
+          "mean_delta": -0.2372447818517685,
+          "ci95": [
+            -0.2860113474726677,
+            -0.1903084394867931
+          ]
+        }
+      }
+    }
+  },
+  "C3d.6": {
+    "state": "PACKAGED",
+    "gate": "8/8 identity and release parity before full measurement"
+  },
+  "O3": {
+    "state": "PACKAGED",
+    "deployable": false,
+    "design": "16 sources, see protocol_diagnostics.json"
+  },
+  "C3e": {
+    "state": "IN_PROGRESS",
+    "purpose": "diagnostic on 5 s OOF training crops",
+    "folds_submitted": 5,
+    "receipts": "../../../../../docs/v37/LEASE.md",
+    "eligible_for_deployment": false
+  },
+  "A1": {
+    "state": "IN_PROGRESS",
+    "measured": "old C3b guard replay only",
+    "preflight": "selfcheck.json"
+  },
+  "EnvA0": {
+    "state": "PACKAGED",
+    "gate": "A1 parity + smoke"
+  },
+  "M0": "PCM16 baseline only. No selection from C3b.",
+  "M1": "PACKAGED, pending A1",
+  "M2": "PACKAGED, pending A1",
+  "M3": "pending held-out signal versus R0 at matched coverage",
+  "M4": "pending incremental local evidence versus M3",
+  "M5": "old r04 fixed sweep favors F111. Adaptive intervention requires incremental local evidence.",
+  "M6": "requires M5 signal and matched retraining",
+  "M7": "requires M6 signal with remaining tail harm"
+}

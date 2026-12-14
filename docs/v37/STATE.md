@@ -1,9 +1,11 @@
 # V37 · 14/12/2026 VN
 Worktree /Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension (codex/v5-plan)
-DONE merge 15dcbfc, kiểm SHA 4 file và split. Không mở Locked Confirm hay Official Test.
-DONE T0 điểm và r01, T1 đối chứng, T7 B6, T8 ghi chép. Thiếu một số bảng lịch sử r04.
-IN PROGRESS T2 khôi phục ref-r1 và assets-r1. API trước mọi submit.
-Đã duyệt bằng tin nhắn 14/12, dùng SHA public_release.json cho learned và radar.
-NOT STARTED T3–T6, T9–T10. C4 đóng.
+DONE merge 15dcbfc, kiểm SHA 4 file và split. Bảo duyệt cả hai SHA sửa theo public_release.json qua chat.
+DONE T0 điểm và r01, T1 đối chứng, T7 B6, T8 ghi chép. Thiếu một số bảng lịch sử r04. Đã push 6eed91e.
+T2 IN PROGRESS ref-r1 đang chạy. assets-r1 COMPLETE. Chưa submit render. Ưu tiên ngay khi ref và slot sẵn sàng.
+T5 C3e đã submit 5 fold (0,1 maitvng; 2,3 doanemily; 4 hoangan269). Cần theo dõi và thu hồi 2 READER.
+T6 IN PROGRESS 110 nguồn + 49 IR sẵn sàng. Kiểm degrade-r2 và manifest. Chưa chấm ứng viên.
+T3,T4 đã soạn worker. T9 đóng, không mở Official Test hay Locked Confirm. T10 tra Medley 2 bài, thiếu 3 bài.
+Đọc LEASE.md, ACCESS.jsonl, NEXT_ACTIONS.md và API. Giới hạn 3 commit mỗi giờ. Đối soát git log trước commit kế.
 AUTOMATION_ID=a5b3f9cd-51ed-4035-8bd7-e233f6488e7b (heartbeat 15 phút)
 END_REASON=ACTIVE_WORK
