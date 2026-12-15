@@ -1,0 +1,593 @@
+{
+  "cohort": "c5",
+  "candidate": {
+    "scope": "research candidate for independent validation only",
+    "arm": "c4_v3_learned_gamma1",
+    "seed": 20261201,
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "epoch": 20,
+    "inference_config": {
+      "hop": 512,
+      "gate_bias_init": -3.5,
+      "u_deadzone_lo": 0.2557595819234848,
+      "u_deadzone_hi": 0.5646280527114867,
+      "gamma_init_hi": 1.2657,
+      "use_iter_gamma": false,
+      "fixed_gamma_one": false,
+      "chunk_sec": 8.0,
+      "ctf_local_comp": false
+    },
+    "gamma_override": 1.0,
+    "kappa": 0,
+    "F": "111",
+    "export": "PCM_24",
+    "gate": false,
+    "delta_pq": -0.04576333761215157,
+    "pq_ok": true,
+    "violations": [
+      "bright",
+      "clip"
+    ],
+    "arm_score": {
+      "pq": 7.601089114802225,
+      "ssim": 0.789078685199272,
+      "kl1000": 0.7547887422333588,
+      "fad_clap": 0.07886791194221936
+    },
+    "A1_selection": null,
+    "env_result": {
+      "kappa": 0,
+      "arm": "c4_v3_learned_gamma1",
+      "passes": false,
+      "pq_margin_met": true,
+      "matched_better": false
+    },
+    "claim_better": false,
+    "C4_authorized": false,
+    "selection_code_base": "e7cb596f3cc5dc812f8ace53fe2c7f2bd855a135",
+    "inputs": {
+      "c3b_A1_selection.json": "4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a",
+      "env_result.json": "eb04a3a1d04944ae86cd7afe2950944631b2fa9365cae990812493bdbb4b8eb1",
+      "protocol_A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "protocol_envA0.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "confirm_protocol.json": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1"
+    }
+  },
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "build": {
+    "base": "b40e2692cda62ca34a4d03d34e37c41db9685b19",
+    "stage": "c5",
+    "phase": null,
+    "pinned_inputs": {
+      "ordered_ids": "58d81d0e2c7d175fe434d2505786ac520399b871c8c76bc0260bce0d301a194f",
+      "teacher": "b157ffb48a4bd402907a883a269338723e4e3cbf5a0a9e248b164378013afd2e",
+      "maestro": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+      "c5_report": "3712811718aaf099105723e83e55aa242feb0e61e7680a954776f94471af35c7"
+    },
+    "files": {
+      "scripts/v36/inference.py": "899d3bb73e50ad479711d96f08141f73623f4bb707629b2c5a27140c78d58bb5",
+      "scripts/v36/dev_infer.py": "cf008fa08456018af63a34e731ab5827e3d60bfe17032216e71403fbe8fe25e7",
+      "scripts/v37/confirm.py": "ed9c3d9f55787940e4069c2f27a08521550dc96af056c6ffbba8f61cb3e68bbf",
+      "scripts/v37/roster.py": "55d6b404aa648233e4c2391fb0ca496f5ddc292bfc6d3fcfa9f35239a851e9e1",
+      "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530",
+      "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+      "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+      "scripts/extension/v4_losses.py": "8abd46ff95f51360faefe5e7a3479faa0a1a1fb53cce3171e93802e0c1762007",
+      "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+      "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+      "scripts/neural_codec_bypass/fallback_attributes.py": "96339bf227f302b5f11787f813a194ea6d505592f7c314abda4ceb5d5c8cdf1b",
+      "SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+      "scripts/v36/scorer_assets.py": "60bb00f1cf6786f24cd47af2ac6272233f97196c32f26585caf4b5da7de159a8",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/extension/v5_c3_jobs.py": "43ec1b63e403703af44dd39eace313ab9c55259e431f306c055e131a21571b1c",
+      "scripts/extension/v5_b6_jobs.py": "f7c21171368c8d22e8e724e8fe8695ea136586cbb4cd7fb543b7e7f9a19330d4",
+      "scripts/extension/v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+      "scripts/extension/v5_c3_release.py": "5838f8aa884701b89f3d87203fe71f0558d1bd85676be0ee4432b285e3489a2c",
+      "scripts/extension/a1_followup_score.py": "810ab1e6e08a4d9a455310c0c5d2619e2e4fb032a8ded0c78d0a5bf7cd5ca484",
+      "scripts/extension/v4_rescore_dev.py": "5c89feb9372fba289ad85de10145db86b691360d8f209570059d9371081fbe65",
+      "scripts/extension/v4_rescore_perceptual.py": "edfda243e9ee673826bee2c9a4208f04e676958de4487451e90912bd734c5da6",
+      "scripts/extension/v4_clap.py": "9bb5cb3ab6e57b497e7294c2be092f12bc08f7d2d582d32d51f69cc131977480",
+      "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+      "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+      "scripts/extension/v5_c3c_probe.py": "07487e2ca98db302aa55e2dcdb1dde3d4b891aba7b5aacf3d1b50a7a1c7c15b7",
+      "scripts/extension/v5_c3c_harm.py": "35a07fab826e3390e0ac85af019b5790cdeae27506296c3001ff764e12cf9c70",
+      "scripts/v37/summary.py": "cff846320512ffa06ecee6222d0781d6d60f731c52b9d45b238ce58bbc9e3fcd",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "scripts/v37/worker.py": "87675b0d13cda64893c032e56ae499a524f414c145da95a844eb37f2e6350f03",
+      "scripts/v37/export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b",
+      "scripts/v37/c5_report.py": "501959510b9e6c9ef8ab62c9965164b3d96d4a579c7be7c7e8db6b91c3a9e794"
+    },
+    "protocol": "35ea21faaed814e90c0da4d757bbc4c232aa9a7a96dac9d562821eeafd400ef1",
+    "candidate": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40"
+  },
+  "ordered_ids": "58d81d0e2c7d175fe434d2505786ac520399b871c8c76bc0260bce0d301a194f",
+  "sources": 50,
+  "clips": 50,
+  "diagnostics": [
+    {
+      "id": "maestro_0110146e26689d24",
+      "u_eff_mean": 0.17444864412148794,
+      "sha256": "ea1c14f8a7ae6e0e45d5061b82ca8d703946d64ff0dd6faae54c7001da5240c6",
+      "phasor_below_02": 0.008899886100310278,
+      "gate_zero": 0.5876034719767488,
+      "gate_one": 0.0019075448725501749,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_01ef00c71c436407",
+      "u_eff_mean": 0.74201543463601,
+      "sha256": "47846f4424976e62554ba0b39093ae77a07d572aaa38872dd93fe7878f9b0c21",
+      "phasor_below_02": 0.010919602529358627,
+      "gate_zero": 0.07106099524763364,
+      "gate_one": 0.37296665488394015,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_089b4a213759ee43",
+      "u_eff_mean": 0.40756286846266854,
+      "sha256": "3fcff98a0c082d79b08f275bb2fac4c368700b6e04d8bb2c84760fc6953057b6",
+      "phasor_below_02": 0.006277601036879934,
+      "gate_zero": 0.384880719531833,
+      "gate_one": 0.12802560779230981,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_0c4649bcdc08d3fe",
+      "u_eff_mean": 0.147874945257273,
+      "sha256": "f00bb6abc9a52cda29baf5e38630b3678745c085b3294988618e2c2fa287b6eb",
+      "phasor_below_02": 0.008357330819685009,
+      "gate_zero": 0.6089399473704882,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_0f4992c93bcddf91",
+      "u_eff_mean": 0.5643236570888095,
+      "sha256": "c305b2afc5ae59214a715e3799a540d309e858f60e4a0ffa8988d325193d74ca",
+      "phasor_below_02": 0.019486980087192175,
+      "gate_zero": 0.07540882133459016,
+      "gate_one": 0.08111747378343348,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_160a73633a8d11ee",
+      "u_eff_mean": 0.06656104926433828,
+      "sha256": "9d99469a9ac4443c1cc6a2b64ec60d0e23f637c9a924f6e014ba1381d5566fc5",
+      "phasor_below_02": 0.003566238560936334,
+      "gate_zero": 0.6751271356191823,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_1912a948b5d8e3f7",
+      "u_eff_mean": 0.136355839876665,
+      "sha256": "768dad6acf76326297012d85e63d4a7bfd37bffc4efb1df1b96db81f01eb4c34",
+      "phasor_below_02": 0.007642276422764228,
+      "gate_zero": 0.6413815639605671,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_19eb5919cbaabfaa",
+      "u_eff_mean": 0.32908311982949573,
+      "sha256": "fe763e2fb94333b261c4f1b7e58504b9dd9ab4a4d2a300f2417770c40f8bca7a",
+      "phasor_below_02": 0.009855936530379797,
+      "gate_zero": 0.3853031695534347,
+      "gate_one": 0.07519861749342131,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_2362a8dda79e5521",
+      "u_eff_mean": 0.8793691264258491,
+      "sha256": "24d9d4e5effdd8895e8a4bc5aaa37d88c0d3806c245914b0a1a7601232f2856b",
+      "phasor_below_02": 0.002824162444522996,
+      "gate_zero": 0.011071521149994108,
+      "gate_one": 0.4540148462354189,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_27eac186db0290dc",
+      "u_eff_mean": 0.7099701133039262,
+      "sha256": "408d61cebcdf2ab81128dca42bcf4d5155a00a265b42c6c6b75df5f574f8ab23",
+      "phasor_below_02": 0.013452260319704647,
+      "gate_zero": 0.05430862888339028,
+      "gate_one": 0.3251740308707435,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_2cc37f213c21a349",
+      "u_eff_mean": 0.43096990717781913,
+      "sha256": "917245335aca7164fdcc8e37049a0c1bb16937849d80284fd4e4b14f1d7a4cd2",
+      "phasor_below_02": 0.010095754290876242,
+      "gate_zero": 0.2603303876517026,
+      "gate_one": 0.16679407721613448,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_31ff02d9085f016b",
+      "u_eff_mean": 0.5621517101923624,
+      "sha256": "79d82c1f1f1d4fe9af45868911d232ff0afaf182c7175d009cfe69475c56a2d1",
+      "phasor_below_02": 0.010192136993833707,
+      "gate_zero": 0.1623097286045324,
+      "gate_one": 0.28622850634303443,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_3e5a41362b2b9b1a",
+      "u_eff_mean": 0.7283339699109396,
+      "sha256": "cbd8ba6059dbbfb56213195ec7bc83c22e83e23822688d3400a30d1ab42db3ae",
+      "phasor_below_02": 0.011582027414477043,
+      "gate_zero": 0.04915580692038805,
+      "gate_one": 0.2020154746475001,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_4832ff94faec11f8",
+      "u_eff_mean": 0.5041436817910936,
+      "sha256": "f7b44bc79b9d153fe5d77ab683ea3377ea716767cf70cba33e28c70e1b161c7a",
+      "phasor_below_02": 0.008289855072463768,
+      "gate_zero": 0.262751659400652,
+      "gate_one": 0.2558793448804053,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_4b583592c9b3d187",
+      "u_eff_mean": 0.827982227007548,
+      "sha256": "1fe0f19acfe8acf647bb39411c574c435a8dcef234ce9e43d67c87e750b8a8a5",
+      "phasor_below_02": 0.011050312242252858,
+      "gate_zero": 0.0,
+      "gate_one": 0.36715400023565453,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_4bbde0c1fd7f7880",
+      "u_eff_mean": 0.13190484874778324,
+      "sha256": "c0a7ca11aea3e3ac12719c7a77107bd22ee24f7c4833996594a129aa8f5d6c9e",
+      "phasor_below_02": 0.006596048859039315,
+      "gate_zero": 0.588166057892463,
+      "gate_one": 0.002934684419307961,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_4f441cf7fbaf884f",
+      "u_eff_mean": 0.278453904721472,
+      "sha256": "9c04f3a6305ee9938834e9b76e761d294580fa7001bff459633837ba563c534d",
+      "phasor_below_02": 0.010966969089980756,
+      "gate_zero": 0.5607573936608932,
+      "gate_one": 0.04849566002906406,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_50a7a8850a9397ce",
+      "u_eff_mean": 0.36980702314111924,
+      "sha256": "26a46e13bec1d32493dc01f5cc067b3aec2547f2750e7f1fe4d771b3cf245e60",
+      "phasor_below_02": 0.02668654019873532,
+      "gate_zero": 0.16577479282039198,
+      "gate_one": 0.01375609756097561,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_51075ae0a299259a",
+      "u_eff_mean": 0.27877824670738643,
+      "sha256": "e46bb0c2e6982ee21aed2b55666bb9db3364037818bf332b92334ef28be9a02f",
+      "phasor_below_02": 0.013617689800086407,
+      "gate_zero": 0.4292827461607949,
+      "gate_one": 0.004626055535917678,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_526584eceac5e73a",
+      "u_eff_mean": 0.3960254192352295,
+      "sha256": "4937a59ca05536d2114bcea3bc16d44e766beaca9d024abbca3adcf809d34c50",
+      "phasor_below_02": 0.005195789639055811,
+      "gate_zero": 0.39844059542044696,
+      "gate_one": 0.13088692510113506,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_600fa24502cee45c",
+      "u_eff_mean": 0.29423336850272286,
+      "sha256": "c27a1535d53d11f03f6132f6be7bacac02b19e67ae158b4060a7b5966b5fe4d7",
+      "phasor_below_02": 0.00986646243274027,
+      "gate_zero": 0.418512077294686,
+      "gate_one": 0.05176371705746043,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_60aeaa5eff4a65ae",
+      "u_eff_mean": 0.20283928761879602,
+      "sha256": "48200af2c70690a2fdbe6195cc2f7359a6b0f8f7896fceea455f0967875ec360",
+      "phasor_below_02": 0.00982836495031617,
+      "gate_zero": 0.5267775813990024,
+      "gate_one": 0.011898040139821688,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_6ad36f8c146bcdf4",
+      "u_eff_mean": 0.12851677421066496,
+      "sha256": "71975495e8b95f85302ba0611714ba89b5d4a9832f1a450b68472c45915723e1",
+      "phasor_below_02": 0.010408232198264011,
+      "gate_zero": 0.5701420996818664,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_745599c04c0bd256",
+      "u_eff_mean": 0.5382025374306573,
+      "sha256": "f43bfd6f639cf78244986122a371b72d24be40d764dbe2d97a07ae286593aea7",
+      "phasor_below_02": 0.006975609756097561,
+      "gate_zero": 0.2998125760967755,
+      "gate_one": 0.3243726483641648,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_76374c958e6dec3e",
+      "u_eff_mean": 0.3853001296520233,
+      "sha256": "3bf6ad03b0b2c6843856dac159edc32698933b88e49cff4bee27514f9d3ba08f",
+      "phasor_below_02": 0.01468088449000432,
+      "gate_zero": 0.27619857821766625,
+      "gate_one": 0.05017524841915086,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_775821ac3f53d6b8",
+      "u_eff_mean": 0.17278886172506544,
+      "sha256": "e83daf5ff02de74d85eef80ca99de359cfc379c6f6f0c6a49fefce15f57ae91c",
+      "phasor_below_02": 0.017713051333411885,
+      "gate_zero": 0.5586567691763874,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_77a0033d8a85b359",
+      "u_eff_mean": 0.27979206045468646,
+      "sha256": "2f055a422c73e759fd3044203c198afe5f3e62dcffb067aa1cd0957771a218b6",
+      "phasor_below_02": 0.015063587447468678,
+      "gate_zero": 0.5200248222772083,
+      "gate_one": 0.03091174737834335,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_79568024e2d39106",
+      "u_eff_mean": 0.5615244507789612,
+      "sha256": "257c3ba3befcbfbb1fd9e198020135a9fbc93658c0ac1d12876244a4911fbe9f",
+      "phasor_below_02": 0.021072385216605788,
+      "gate_zero": 0.101885864655748,
+      "gate_one": 0.17466431012136208,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_86220745d4d27cbf",
+      "u_eff_mean": 0.4371895260281033,
+      "sha256": "e077e17944fbe40f5621aba39162b49b776a432d9f2c56609fcf68173bc012be",
+      "phasor_below_02": 0.006059620596205962,
+      "gate_zero": 0.44404665959703077,
+      "gate_one": 0.24189136326145871,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_88089381c91055ce",
+      "u_eff_mean": 0.2678750662340058,
+      "sha256": "a73d1edff4b65715dbf1b09975fa4597b3bfd30aecc5b8d9bc054defb992f79f",
+      "phasor_below_02": 0.0074227249518872,
+      "gate_zero": 0.5345838733749656,
+      "gate_one": 0.0299958367699619,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_8e8ec73fbd25c758",
+      "u_eff_mean": 0.5944489704238044,
+      "sha256": "acb66ee300ef6d3e27830419788ffba2fd1335a7a41dbe672d4fdf0e5721b1e6",
+      "phasor_below_02": 0.004176112485762539,
+      "gate_zero": 0.10253752798397549,
+      "gate_one": 0.4006829268292683,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_8ebaeb523ab6acac",
+      "u_eff_mean": 0.31134699119461906,
+      "sha256": "4d2d213a3d49d8fb604ffe33f2763001d81f00e7b8ef4479c84c466c36bc4147",
+      "phasor_below_02": 0.02934205255096029,
+      "gate_zero": 0.2842380110757629,
+      "gate_one": 0.002835395310474844,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_9bfaa49e2ad2462a",
+      "u_eff_mean": 0.10508935815758175,
+      "sha256": "bd1aa2d1eecf2671988825709ddb5731923938b9f2c243df93dabdd96af01669",
+      "phasor_below_02": 0.005250540041632301,
+      "gate_zero": 0.58437531911551,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_a7664f59a70007be",
+      "u_eff_mean": 0.609671394030253,
+      "sha256": "07a3abcb5c7575741e266c264836164fb964120b6b38d1909d81cbe4fe68bdb4",
+      "phasor_below_02": 0.02832182553709595,
+      "gate_zero": 0.05977675660814579,
+      "gate_one": 0.13653509288716076,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_abcd456f769f5770",
+      "u_eff_mean": 0.5008797877364688,
+      "sha256": "7e5bd393c261de56979240817237c60efc5528fc2571f498ea9e66585aae79e8",
+      "phasor_below_02": 0.00479462707670555,
+      "gate_zero": 0.33913656180040064,
+      "gate_one": 0.331032402497938,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_af10c9ac0a405a14",
+      "u_eff_mean": 0.5760471986399757,
+      "sha256": "5fe25a1e72e73883ce77bca90a4f33fea983dac05749f3e68a64b3fd7458e2f7",
+      "phasor_below_02": 0.025706217352028594,
+      "gate_zero": 0.07729264365107419,
+      "gate_one": 0.037344173441734414,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_afc58b6824a93cb2",
+      "u_eff_mean": 0.5682182013988495,
+      "sha256": "7f6cf967d6a51fc8854f25b1a53ec165e1f63c5e7e2681d92c590905a8e7a69f",
+      "phasor_below_02": 0.00956388201563175,
+      "gate_zero": 0.10709178743961352,
+      "gate_one": 0.33989741172774046,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_b05297a8f2e39535",
+      "u_eff_mean": 0.2980742346909311,
+      "sha256": "5d38dba353d932ac13a7e330d7b194ad5b0cd058f1b0c157faf0e4ab32ecaeec",
+      "phasor_below_02": 0.007835591689250226,
+      "gate_zero": 0.4088859039315031,
+      "gate_one": 0.04225945563803464,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_bf305a9a41dfe2e1",
+      "u_eff_mean": 0.13629087060689926,
+      "sha256": "26dcb79fba12e80ae07eee0138406ec9401d50450e9d67d5fec87a6a6351169e",
+      "phasor_below_02": 0.006278150897451004,
+      "gate_zero": 0.5680505871725384,
+      "gate_one": 0.006896508385373709,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_c7001cf5d9dbd4f2",
+      "u_eff_mean": 0.5831387970182631,
+      "sha256": "095bc34135f73782ee432fc532be4bdb48c35d4b2e1bf9bad3a47d4143410092",
+      "phasor_below_02": 0.023297592396213818,
+      "gate_zero": 0.03205671419033031,
+      "gate_one": 0.11302886767998115,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_cb2e64a01a2faeda",
+      "u_eff_mean": 0.56172443429629,
+      "sha256": "dab59ea61a3b91a68122b1a8567c595c651d4713962987a4fb66ff410e91d08b",
+      "phasor_below_02": 0.01753953104748439,
+      "gate_zero": 0.1375188720003142,
+      "gate_one": 0.09653509288716075,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_cf44e91cca306d59",
+      "u_eff_mean": 0.052450137212872505,
+      "sha256": "a07e33835ee17f4ca05a107cd5d8ea0cfa83de3e904ede725272e2e22ecca0ed",
+      "phasor_below_02": 0.0014341149208593536,
+      "gate_zero": 0.7558342563135776,
+      "gate_one": 0.0,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_d2f2a2970bd75533",
+      "u_eff_mean": 0.4028811769353019,
+      "sha256": "8f40c89be979406b6a54f8a003c38861b43191788e190654b0ba1e1bfcb7c33e",
+      "phasor_below_02": 0.015018891638191744,
+      "gate_zero": 0.2640832646007619,
+      "gate_one": 0.075096657633243,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_d38d41a7870c228e",
+      "u_eff_mean": 0.4691908723778195,
+      "sha256": "9aaf66d763b0e98410a76c4f257c862867d9268c5dd350881405f0895d577711",
+      "phasor_below_02": 0.002254506892895016,
+      "gate_zero": 0.39810549467813516,
+      "gate_one": 0.3221080083264601,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_d4a37af4027f4fa4",
+      "u_eff_mean": 0.4984368350770738,
+      "sha256": "6308933e4ed312042024a60be5561118f99604b8a441ed4b13c970a01958a2f1",
+      "phasor_below_02": 0.01978547582577275,
+      "gate_zero": 0.1229073484937748,
+      "gate_one": 0.05493735517065316,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_e5b808a7bce4562e",
+      "u_eff_mean": 0.41588199966483647,
+      "sha256": "2f318f9987390af350f5d282962b85288a61b61017a1a8ef8ef11ffbeee0ded8",
+      "phasor_below_02": 0.018367306861474413,
+      "gate_zero": 0.18964361179843683,
+      "gate_one": 0.07555319901025097,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_f2fdd0b1d71e6021",
+      "u_eff_mean": 0.14436065964400768,
+      "sha256": "458ce91745a1a035b52936d51938b2f3ccdb02e7d7c3b5af9577465532c89119",
+      "phasor_below_02": 0.007897176073210008,
+      "gate_zero": 0.5361850673579199,
+      "gate_one": 0.00944361965358784,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_f39c83cfb891f5e5",
+      "u_eff_mean": 0.8939569460021125,
+      "sha256": "c0b6f919dfcb8c275a0534ad9aa8749141fc9b64e4ccfdc2ef7f160afd1001d6",
+      "phasor_below_02": 0.005401044735085032,
+      "gate_zero": 0.0017532697066101096,
+      "gate_one": 0.5710765484466439,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_f52bf91161366418",
+      "u_eff_mean": 0.24282549156083,
+      "sha256": "64fa4459e6107277b3ad2b995e28d1447380b0909aa6a406b907d73cfc07684b",
+      "phasor_below_02": 0.011577471426888182,
+      "gate_zero": 0.5618516161973214,
+      "gate_one": 0.02553175444797926,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    },
+    {
+      "id": "maestro_f79162608ad18e9b",
+      "u_eff_mean": 0.397681744562255,
+      "sha256": "fd93bf299cadfb00241f701987e1846363943348a679fbc226f337ea840c3812",
+      "phasor_below_02": 0.008719453281489337,
+      "gate_zero": 0.3662640116256235,
+      "gate_one": 0.12443061937865756,
+      "definition": "decoder chunk cells, includes overlap and padding"
+    }
+  ],
+  "systems": {
+    "input": {
+      "pq": 6.496582698822022,
+      "ssim": 0.7618139099571725,
+      "kl1000": 1.064723819581559,
+      "fad_clap": 0.1403102553685195
+    },
+    "A0": {
+      "pq": 7.458605556488037,
+      "ssim": 0.7235958233189714,
+      "kl1000": 1.0294208829873241,
+      "fad_clap": 0.23101701057170038
+    },
+    "base_ctf": {
+      "pq": 6.893805856704712,
+      "ssim": 0.8206401817258852,
+      "kl1000": 1.4876574208028615,
+      "fad_clap": 0.15934465196013137
+    },
+    "candidate": {
+      "pq": 7.1957373046875,
+      "ssim": 0.8254964805356557,
+      "kl1000": 1.1430222864146344,
+      "fad_clap": 0.141059402894193
+    }
+  },
+  "seconds": 350.89469734500005
+}

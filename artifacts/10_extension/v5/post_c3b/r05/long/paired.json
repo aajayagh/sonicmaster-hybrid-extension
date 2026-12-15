@@ -1,0 +1,363 @@
+{
+  "ids": [
+    "maestro_d599b868ece093b3",
+    "maestro_02c791950620fe65",
+    "maestro_ea17e3d9c6e512ee",
+    "maestro_2cd2ae8d9ce6c1d8",
+    "maestro_116cb3e9d5d0332f",
+    "maestro_711f01dd59729108",
+    "maestro_68bddbf762edce41",
+    "maestro_c69b796256e42fdb",
+    "maestro_5eca2f2791382475",
+    "maestro_4923eda546b24ba1"
+  ],
+  "sources": 10,
+  "draws": 10000,
+  "seed": 42,
+  "measures": {
+    "rtf": {
+      "estimate": 0.3891151117630156,
+      "ci95": [
+        0.3829839218993844,
+        0.39864525334464057
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "v5_rtf": {
+      "estimate": 0.0707070337568111,
+      "ci95": [
+        0.06967916984139601,
+        0.07341738777715172
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "u_eff": {
+      "estimate": 0.03461732294072147,
+      "ci95": [
+        0.019076666813499045,
+        0.057839181178905866
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    },
+    "u_p90_minus_p10": {
+      "estimate": 0.09206458205822855,
+      "ci95": [
+        0.0562317982164651,
+        0.13097927634062415
+      ],
+      "valid_draws": 10000,
+      "method": "paired source BCa"
+    }
+  },
+  "seams": {
+    "4s/abs_energy_db/median": {
+      "input": {
+        "estimate": 0.009330525994300842,
+        "ci95": [
+          -0.08051100863833677,
+          0.07743775312648343
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": -0.07781370729207993,
+        "ci95": [
+          -0.18211739177051045,
+          0.0010908260941505433
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": -0.01192173659801483,
+        "ci95": [
+          -0.0896286084645091,
+          0.05055794259706934
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.06589197069406509,
+        "ci95": [
+          -0.0010043840067548706,
+          0.16860897084884946
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "4s/abs_energy_db/p95": {
+      "input": {
+        "estimate": 0.769734150171279,
+        "ci95": [
+          0.1422427481812421,
+          1.8492432091276942
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": 0.47678965866565576,
+        "ci95": [
+          -0.17095139316948113,
+          1.4864149281017194
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": 0.7181816303730008,
+        "ci95": [
+          -0.07389906884731062,
+          1.5877711191042931
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.24139197170734503,
+        "ci95": [
+          -0.03558951196793644,
+          0.5416592332532331
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "4s/phase_distance/median": {
+      "input": {
+        "estimate": 0.002234894290136491,
+        "ci95": [
+          -0.03113225542480208,
+          0.052382270762738894
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": -0.010713923115543611,
+        "ci95": [
+          -0.0500381650853173,
+          0.023740200640900207
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": 0.010225136352441877,
+        "ci95": [
+          -0.02411861375330487,
+          0.06045458626783861
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.020939059467985487,
+        "ci95": [
+          -9.320212211404444e-05,
+          0.05472796045404343
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "4s/phase_distance/p95": {
+      "input": {
+        "estimate": -0.010890062490313056,
+        "ci95": [
+          -0.07478314305237407,
+          0.03577100364824429
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": 0.004453334838433509,
+        "ci95": [
+          -0.0569860960374074,
+          0.05396696635895918
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": -0.000541697792618634,
+        "ci95": [
+          -0.06815689482577506,
+          0.05349951240112777
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": -0.004995032631052143,
+        "ci95": [
+          -0.027468410589762814,
+          0.026583832641133575
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "20s/abs_energy_db/median": {
+      "input": {
+        "estimate": -0.09184814542531967,
+        "ci95": [
+          -0.25030328092047865,
+          0.10574248631316761
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": -0.07282186895608903,
+        "ci95": [
+          -0.21286074817180634,
+          0.04186030911740267
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": -0.09301768690347671,
+        "ci95": [
+          -0.26376848900328187,
+          0.09127699723879441
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": -0.020195817947387694,
+        "ci95": [
+          -0.14161173668490368,
+          0.0855023509407743
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "20s/abs_energy_db/p95": {
+      "input": {
+        "estimate": 0.6085647866129873,
+        "ci95": [
+          -0.40253194833102224,
+          1.5742488352624955
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": 0.4828913879394525,
+        "ci95": [
+          -0.39643831061056894,
+          1.5297539874911301
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": 0.8218717688322066,
+        "ci95": [
+          -0.18872714225102333,
+          1.7790825634576213
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.3389803808927541,
+        "ci95": [
+          -0.06435160572686112,
+          0.8348873222469708
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "20s/phase_distance/median": {
+      "input": {
+        "estimate": -0.029304316427033582,
+        "ci95": [
+          -0.0656621967235781,
+          0.008349455708360947
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": -0.03396769585723107,
+        "ci95": [
+          -0.07728687655280427,
+          0.013744615352496246
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": -0.013425983470134139,
+        "ci95": [
+          -0.06434007740146891,
+          0.03895970842136853
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.020541712387096935,
+        "ci95": [
+          -0.04505845586524512,
+          0.10477892658406071
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    },
+    "20s/phase_distance/p95": {
+      "input": {
+        "estimate": -0.16603099057617698,
+        "ci95": [
+          -0.32150684034765226,
+          -0.06917872353778244
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "teacher": {
+        "estimate": -0.19459575120345024,
+        "ci95": [
+          -0.2677378755397,
+          -0.08635615730198491
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output": {
+        "estimate": -0.1438117273309411,
+        "ci95": [
+          -0.3057108539919063,
+          -0.04137650022070211
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      },
+      "output_minus_teacher": {
+        "estimate": 0.05078402387250913,
+        "ci95": [
+          -0.05802158500280445,
+          0.14971446220582657
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa"
+      }
+    }
+  },
+  "protocol": "e314d2ba72ba1ef5c0481501a8c0509e6e71ba2ddcdb8b18242490688778fbc8",
+  "result": "210fcf7d616ed83f78aba95d1e6a0a2333359f756335cf3ea0fc81a1fc4d59bf"
+}

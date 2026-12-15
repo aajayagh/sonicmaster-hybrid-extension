@@ -13,8 +13,8 @@ T6.2 đã thu hồi 5 VIEWER và kiểm đủ 5 HTTP 403. Không chạy lại, k
 T6.3 DONE trên 2 bài/16 clip, ΔPQ hai bài trái dấu. Đã thu 3 quyền Medley, xác minh 403. T10.2 còn thiếu 3 bài.
 T6.1 train xong 20261202 (epoch 19) và 20261203 (epoch 20). Đã thu hồi crop seed, kiểm HTTP 403. Không huấn luyện lại.
 T6.1 DONE. Ba seed, 80 nguồn / 560 clip mỗi lượt. PQ 7,59914 ± 0,00172 (SD mẫu). Giữ 20261201.
-T6.4, T10.5 DONE, 40 câu / 240 WAV, chưa thu phiếu. T10.4 đã có đa seed. c5-r1 và long-r1 RUNNING trên maitvng từ 07:28 VN.
+T6.4, T10.5 gói 40 câu / 240 WAV chưa phân phối. T10.1 C5 đủ 50 bản, T10.3 đủ 10 bài dài. T10.4 đã cập nhật hai bản sao.
 Đã đóng 14 quyền đọc tạm. Hoangan269 bị từ chối HTTP 403 sau khi thu quyền Val cuối lúc 07:18 VN.
-Đọc NEXT_ACTIONS và API trước thao tác. Đã chốt duy nhất M0-PCM24 γ=1 κ=0 cho T6, candidate.json. Trượt Val và MAESTRO, NO_C4_REPORT.md. Không khóa C4.
-AUTOMATION_ID=a5b3f9cd-51ed-4035-8bd7-e233f6488e7b (heartbeat 15 phút)
-END_REASON=ACTIVE_WORK
+Đã chốt ứng viên nghiên cứu M0-PCM24, γ=1, F111, κ=0, seed 20261201. Không khóa C4. Xem HANDOFF_FOR_THAO_ANH_V37.md và REPORT_V37.md.
+AUTOMATION_ID=a5b3f9cd-51ed-4035-8bd7-e233f6488e7b (kết thúc theo dõi V37 sau khi đồng bộ)
+END_REASON=ALL_DONE_REPORT_WRITTEN

@@ -82,11 +82,11 @@ Meanwhile, the frozen Stage-1 utility map is smoothly upsampled to the full time
 \begin{equation}
     u_{\mathrm{eff}}(t, f) = \operatorname{clip}\!\left(\frac{u_{\mathrm{loc}}(t, f) - 0.25}{0.57 - 0.25},\; 0.0,\; 1.0\right).
 \end{equation}
-The lower and upper thresholds ($0.25$ and $0.57$) correspond to the $50\text{th}$ and $85\text{th}$ percentiles of raw radar scores measured on unlabeled validation audio. Values below $0.25$ are zeroed out to completely shield clean and linearly degraded passages from generative phase drift.
+The Pilot thresholds approximate the 50th and 85th percentiles of the radar scores. For the clean validation study, we used the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{stored thresholds} of $0.255760$ and $0.564628$ (rounded here) and set $\gamma=1$ at inference for M0.
 
-To eliminate destructive cancellation when blending the predictive output and the generative output, fusion is split into three separate paths controlled by $u_{\mathrm{eff}}(t, f)$:
+To limit cancellation, the model combines the predictive and generative outputs through three paths controlled by $u_{\mathrm{eff}}(t, f)$:
 \begin{enumerate}
-    \item \textbf{Amplitude Mixing:} Because spectral magnitudes are strictly non-negative, blending them never cancels energy. The mixing ratio rises from a small learned base gate up to a learned per-band ceiling $\gamma(f) \in (0, 0.90)$ across the $24$ auditory bands, with coefficients of 0.191 and 0.205 in the highest two bands in the frozen checkpoint.
+    \item \textbf{Amplitude Mixing:} Because spectral magnitudes are strictly non-negative, blending them never cancels energy. The mixing ratio rises from a small learned base gate up to a learned per-band ceiling $\gamma(f) \in (0, 0.90)$ across the $24$ auditory bands, with coefficients of 0.191 and 0.205 in the two highest bands of the Pilot checkpoint.
     \item \textbf{Unit-Phase Rotation:} Normalized phase direction vectors from both branches are blended according to $u_{\mathrm{eff}}$ and re-normalized back onto the unit circle, rotating the phase smoothly without shrinking signal loudness.
     \item \textbf{Residual Suppression:} The predictive branch's additive fine residual is multiplied by $(1 - u_{\mathrm{eff}})$ so that it refines clean regions at full strength but turns off cleanly wherever the generative teacher takes over.
 \end{enumerate}
@@ -276,8 +276,8 @@ On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-
 \subsection*{Codec control}
 Let $X$ denote the degraded input, $N$ the output of an encode--decode pass without restoration, and $S$ the floating-point teacher output. We computed $T=X+(S-N)$ before clipping and compared $T$ and $S$ after identical PCM16 export. The teacher matched the released PCM samples on the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json}{eight initial cases} and on \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec.csv}{all 560 validation clips}.
 
-\begin{center}
-\small
+\par\noindent\begin{minipage}{\linewidth}
+\centering\small
 \begin{tabular}{lrrrr}
 \toprule
 Group & Sources & Clips & Loss $S$ & Loss $T$ \\
@@ -288,7 +288,7 @@ Teacher improves on input & 79 & 292 & 1.39355 & 2.09012 \\
 \end{tabular}
 
 \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json}{MR-STFT loss after PCM16 export.}
-\end{center}
+\end{minipage}\par
 Relative to $S$, $T$ increased loss by 22.78\% (95\% CI [18.67\%, 27.60\%]) overall and by 49.99\% [42.96\%, 57.78\%] where the teacher improved on the input. We used \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_codec_report.json}{10,000 paired source draws} and BCa intervals. Loss increased in every analysis omitting a single source. Before clipping, absolute peaks exceeded one on 462 clips for $T$ and 403 for $S$. The test cannot separate clipping effects from decoder interactions. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/decision_v37.json}{prespecified loss screen} failed, so we retained the original teacher. We did not measure perceptual quality or FAD for $T$.
 
 \subsection*{Independent confirmation on piano recordings}
@@ -437,12 +437,49 @@ Seed & $\Delta$PQ vs.\ A0 [95\% CI] & Clip & Without 1458848 \\ \midrule
 
 Each interval resamples sources jointly across systems. The sample SD describes variation across training runs. In every run, omitting source 1458848 was the only single-source omission that brought clipping within bounds. We kept all sources in the main analysis. All three PQ intervals include losses exceeding the margin.
 
-\subsection*{Additional evaluation protocols}
+\subsection*{C5 results under additional degradations}
 \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json}{C5 uses 50 separate MAESTRO performances}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_external.json}{three conditions} cover 17 additional Detmold room responses, 17 peak-normalized inputs scaled by seven before clipping, and 16 high-shelf cuts of 18 dB at 6 kHz. Each condition uses different performances, limiting comparisons across conditions.
 
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long.json}{ten full-length recordings} come from the confirmation cohort. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json}{boundary analysis} pairs joins with nearby windows within each recording. We compute the real-time factor from total processing time and total audio duration. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json}{signal offset} is measured separately. Both studies are pending.
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+System & PQ & SSIM & KL $\times 1000$ & FAD \\ \midrule
+Input & 6.49658 & 0.76181 & 1.06472 & 0.14031 \\
+A0 & 7.45861 & 0.72360 & 1.02942 & 0.23102 \\
+Base-CTF & 6.89381 & 0.82064 & 1.48766 & 0.15934 \\
+M0 & 7.19574 & 0.82550 & 1.14302 & 0.14106 \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/c5_systems.csv}{C5 measurements on 50 performances, one case per recording.}
+\end{minipage}\par
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/c5_contrasts.csv}{paired M0 minus A0 differences} were $-0.26287$ for PQ (95\% CI $[-0.33967,-0.18856]$), $+0.10190$ for SSIM and $-0.08996$ for pooled FAD. The clipping group had the largest estimated PQ drop, $-0.45257$ across 17 cases. Relative to Base-CTF, M0 gained $0.30193$ PQ. We used 10,000 paired source draws for these descriptive comparisons.
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/c5_diagnostics.csv}{recording-level averages} of $u_{\mathrm{eff}}$ had 10th, 50th and 90th percentiles of 0.1359, 0.4003 and 0.7118. The mean fraction of decoder cells with phase-mixture magnitude below 0.2 was 0.01154 (95\% CI $[0.00977,0.01351]$), including overlapping and padded regions.
+
+\subsection*{Full-length recordings}
+
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long.json}{ten full-length recordings} come from the confirmation cohort. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json}{boundary analysis} pairs joins with nearby windows within each recording. We compute the real-time factor from total processing time and total audio duration. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json}{signal offset} is measured separately. Each input was low-pass filtered at 4 kHz. The teacher received the common prompt.
+
+On a Tesla T4, the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/long/paired.json}{end-to-end real-time factor} was 0.3891 (95\% CI $[0.3830,0.3986]$), including file I/O. The V5 stage including I/O took 0.0707 seconds per second of audio. Peak \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/long_timing.csv}{allocated GPU memory} reached 8,211,667,456 bytes. Estimated M0 offsets ranged from $-3$ to $-1$ samples. They do not measure streaming latency.
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrr}\toprule
+Grid & Measure & P50 [95\% CI] & P95 [95\% CI] \\ \midrule
+4s & Energy (dB) & $+0.06589 [-0.00100, 0.16861]$ & $+0.24139 [-0.03559, 0.54166]$ \\
+4s & Phase distance & $+0.02094 [-0.00009, 0.05473]$ & $-0.00500 [-0.02747, 0.02658]$ \\
+20s & Energy (dB) & $-0.02020 [-0.14161, 0.08550]$ & $+0.33898 [-0.06435, 0.83489]$ \\
+20s & Phase distance & $+0.02054 [-0.04506, 0.10478]$ & $+0.05078 [-0.05802, 0.14971]$ \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/long_seams.csv}{Join minus nearby windows, M0 compared with A0 across ten full recordings.}
+\end{minipage}\par
+
+At each grid, we subtracted the corresponding quantile at nearby windows from the quantile at joins, then compared M0 with A0 within each recording. All eight intervals included zero. This small descriptive study cannot establish equivalent performance or inaudible joins.
 
 \section{Conclusion and Future Work}
+We retained \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/candidate.json}{M0 with PCM24 export} for research. Clipping and brightness exceeded the limits in \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seeds_guards.csv}{all three validation runs}. The independent piano study also failed the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json}{PQ and punch criteria}. Official evaluation remains closed. Further development requires a fresh confirmation sample.
 \subsection*{Mechanism and scope}
 Both direct fusion and v3 were trained with reconstruction losses. A matched quality-supervision intervention would be required to attribute gate behavior to the absence of a PQ loss. On the 214 reverberant Pilot Val clips in B1, radar correlations with the benefit of routing after rendering were 0.569 for modulation and 0.404 for log-magnitude. Cell-level modulation correlation was 0.284. The teacher-heavy action won on log-magnitude on 27.6\% of these clips.
 
@@ -455,7 +492,7 @@ The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5
 
 In the earlier study, on the 117 volume-tagged Confirm clips, RMS matching changes the normalized volume difference relative to A0 from $+0.07425$ to $-0.00113$ (threshold $+0.05$). The pooled FAD contrast (v3 minus A0) on all 1,960 clips is $-0.03525$. The bias-corrected delete-group jackknife estimate is $-0.02637$ with a 95\% interval of $[-0.03116,-0.02158]$ from 20 source groups.
 
-\subsection*{Inference cost on Tesla T4}
+\subsection*{Earlier Pilot inference cost on Tesla T4}
 We measured three fixed Dev clips of 29.95 seconds each after one warmup, at batch size one. RTF divides processing time by audio duration. Peak allocated GPU memory is measured separately for each resident system. Standalone V5 receives a stored A0 signal.
 \begin{center}\begin{tabular}{lrrrr}\toprule
 System & Parameters & Peak (GiB) & RTF & Seconds/clip \\ \midrule
@@ -464,7 +501,12 @@ V5 & 2,045,567 & 0.694 & 0.0676 & 2.023 \\
 A0+V5 & 1,021,145,409 & 7.604 & 0.2565 & 7.682 \\
 \bottomrule\end{tabular}\end{center}
 
+\begingroup
+\small
+\setstretch{1.0}
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
     \bibitem{sonicmaster2026} J. Melechovsky et al., ``SonicMaster: Towards Controllable All-in-One Music Restoration and Mastering,'' \textit{ICML 2026}, \url{https://arxiv.org/abs/2508.03448}.
     \bibitem{tongyi2026} Y. Liu et al. (Tongyi AI Lab), ``A Hybrid Discriminative and Generative System for Universal Speech Enhancement,'' \textit{ICASSP 2026 URGENT Challenge}, \url{https://arxiv.org/abs/2601.19113}.
     \bibitem{mpsenet2025} Y.-X. Lu et al., ``MP-SENet: A Speech Enhancement Model with Parallel Denoising of Magnitude and Phase Spectra,'' \textit{Neural Networks}, 2025, \url{https://arxiv.org/abs/2308.08926}.
@@ -472,5 +514,6 @@ A0+V5 & 1,021,145,409 & 7.604 & 0.2565 & 7.682 \\
     \bibitem{modspec2015} J. M. Kates and K. H. Arehart, ``Comparing the Information Conveyed by Envelope Modulation for Speech Intelligibility, Speech Quality, and Music Quality,'' \textit{J. Acoust. Soc. Am.}, 138, 2470--2482 (2015). \url{https://doi.org/10.1121/1.4931899}.
     \bibitem{pesqetarian2024} D. de Oliveira et al., ``The PESQetarian: On the Relevance of Goodhart's Law for Speech Enhancement,'' \textit{Interspeech 2024}.
 \end{thebibliography}
+\endgroup
 
 \end{document}

@@ -32,7 +32,7 @@
 | P0 W1–W5 | DONE phần có dữ liệu. plan_followup, docs/v5_plan/REPORT.md, docs/v36/REPORT_V36.md và artifacts/v36/medley. Ba bản đầy đủ còn thiếu. |
 | P1.1–P1.4 B3, B4, B5, W4 | DONE. plan_followup/b3,b4,b5 và artifacts/v36/blind_prompt. |
 | P1.5 B6 | DONE trên Kaggle dù bảng cũ ghi chưa chạy. Hai Stage 2 r1, score-r2 và [tính lại CI](../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json). |
-| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình qua gate. C4 đóng. Đã gửi C5 và bài dài. [Gói nghe Val](LISTENING_PACK.md) đã kiểm, chưa thu phiếu. |
+| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình qua gate. C4 đóng. [C5](../../artifacts/10_extension/v5/post_c3b/r05/c5/paired.json) và [bài dài](../../artifacts/10_extension/v5/post_c3b/r05/long/paired.json) đã hoàn thành. [Gói nghe Val](LISTENING_PACK.md) đã kiểm, chưa thu phiếu. |
 
 ## Đĩa và Git từ 10/12
 
@@ -108,3 +108,17 @@ Quyền đọc Val cuối đã đóng. Danh sách quyền tạm không còn mụ
 ## T6.1 · Báo cáo ba seed
 
 Kết quả [seedeval3-r2](../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json) có SHA-256 \`230ce726e82f774c9bddbfb42760a09cd9d05202d4642423e3822965dc45fd83\`. Khớp đầu vào gốc A1 và hai lần lặp. Đã kiểm 30 dòng điểm, 125 dòng hiệu ghép, 45 dòng guard và 25 dòng trung bình cùng độ lệch chuẩn mẫu. Không gộp số nguồn qua các lần lặp.
+
+## T10.1 · C5
+
+Đã xác minh một bộ 50 ID, cùng 50 nguồn và đầu ra. SHA-256 của [kết quả](../../artifacts/10_extension/v5/post_c3b/r05/c5/result.json) là \`c292e60382bb4b483e57f68ccdef4b3abc7fb39c433719b46fa3fba4e5290221\`, của [bảng ghép](../../artifacts/10_extension/v5/post_c3b/r05/c5/paired.json) là \`6f8a986b7316577cc04454007b8aa86395820231ad0572f4796a542089309300\`. Bản dựng khớp từng tệp trong gói đã gửi, giữ nguyên ứng viên. Ba bảng CSV có 16 dòng điểm, 48 hiệu và 16 dòng chẩn đoán. Không phát sinh quyền xem tạm mới.
+
+## T10.3 · Mười bản đầy đủ
+
+Tệp [từng bản](../../artifacts/10_extension/v5/post_c3b/r05/long/result.json) có SHA-256 \`210fcf7d616ed83f78aba95d1e6a0a2333359f756335cf3ea0fc81a1fc4d59bf\`, [tổng hợp](../../artifacts/10_extension/v5/post_c3b/r05/long/paired.json) có SHA-256 \`4b79290d78189cd2a8b709af995120d64cfd7156b5c34a2896a10476ffa4c090\`. Đủ 10 ID đăng ký, thời lượng, số cửa sổ, thời gian từng bước, hai phép đo tương quan và 32 hàng chẩn đoán mối nối. Đã đối chiếu mã gói, SHA ứng viên, giao thức và biên nhận kiểm thử.
+
+## Rà soát cuối
+
+Ngày 15/12, soát tên tệp mới trong phạm vi SC203 từ 04:02 tới 07:33 VN, không tìm thấy tệp nhạc hoặc gói lưu trữ khớp tên ba bản MedleyDB còn thiếu. Đã kiểm hai bài hiện có, giữ nguyên giới hạn của mẫu. Không nhận thêm tài liệu từ Antigravity. Sáu ghi chép T8 đã có nguồn và nêu giới hạn.
+
+[Nhật ký truy cập](ACCESS.jsonl) ghi 14 lượt cấp quyền tạm, 14 lượt thu hồi và đủ bằng chứng bên đọc không còn quyền. Các bảng tổng hợp không chứa âm thanh, checkpoint riêng, phiếu người nghe hoặc khóa giải mã. Không phát hành ra ngoài hay mở PR.

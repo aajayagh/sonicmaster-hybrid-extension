@@ -153,3 +153,11 @@
 - 15/12, 07:28 VN. Đã kiểm [báo cáo gộp](../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json) của ba seed. Cả ba seed đều trượt clip và bright. Seed 20261202 còn trượt airy. Giữ nguyên M0-PCM24 với 20261201. T6 hoàn tất trên dữ liệu hợp lệ hiện có. Không thay đổi lựa chọn hoặc hai điều kiện đã trượt ở T9.
 
 - 07:28 VN. Đã đối chiếu trạng thái của năm nguồn gắn ngoài, kiểm hai gói và lịch sử gửi. Sau khi khép T6, gửi long-r1 và c5-r1 qua cùng bộ điều phối, mỗi lượt một GPU của maitvng. C5 dùng 50 bản riêng, bài dài dùng lại 10 bản từ nhóm 60 nguồn đã xác nhận. Không gộp các nhóm. Bổ sung chỉ báo tiến độ theo nhóm và theo số clip vào bộ đọc log, vẫn dùng trạng thái API để xác nhận kết thúc.
+
+- 07:43 VN. C5 hoàn thành trên 50 nguồn riêng. M0 giảm PQ 0,26287 so A0, dù SSIM cao hơn và FAD thấp hơn. Mức giảm PQ lớn nhất ở nhóm clipping. Chỉ báo mô tả theo giao thức đã đăng ký. Không tinh chỉnh theo kết quả hoặc thay đổi điều kiện T9.
+
+- 07:51 VN. Đã kiểm cả 10 bản dài. RTF hai bước kèm đọc ghi là 0,3891, phần V5 kèm đọc ghi là 0,0707. Mọi CI95 cho hiệu ghép về mối nối đều chứa 0. Mẫu nhỏ, chưa xác nhận tương đương hay mức nghe thấy. Hai phiên GPU cuối hoàn tất, không chạy lại.
+
+- 07:52 VN. Trong bản sao bài viết, tách hai ngưỡng của Pilot khỏi ngưỡng thật của checkpoint clean (0.255760 và 0.564628, làm tròn). Số dùng khi chạy lấy từ checkpoint. Không sửa tệp gốc của tác giả hoặc thay đổi mã suy luận.
+
+- 07:53 VN. Đã khép T0–T10 trong phạm vi cho phép. Ba bản phối MedleyDB còn thiếu nằm trong BLOCKED_FOR_BAO. [C4 vẫn đóng](NO_C4_REPORT.md). Không mở Official Test hoặc Locked Confirm. Bàn giao qua nhánh nghiên cứu và bản sao tài liệu, không gửi trực tiếp cho người khác. Kết thúc theo dõi sau khi kiểm tra và đồng bộ nhánh.

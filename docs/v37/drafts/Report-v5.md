@@ -75,7 +75,7 @@ Thay vì đọc trạng thái ẩn `h` của mạng chính $P$ hay học phân l
 2. **Luồng dưới (Vùng chết Deadzone hiệu chỉnh không nhãn):**
    Đầu ra Radar `u_wb` được làm mượt lên lưới STFT thành `u_loc`, rồi đi qua vùng chết:
    $$u_{\mathrm{eff}}(t, f) = \operatorname{clip}\!\left(\frac{u_{\mathrm{loc}}(t, f) - 0.25}{0.57 - 0.25},\; 0.0,\; 1.0\right)$$
-   Hai ngưỡng `[0.25, 0.57]` khớp đúng phân vị `[p50 = 0.2404, p85 = 0.5656]` đo hoàn toàn không nhãn trên `Pilot Val`: dưới `0.25` bị ép về `0.0` tuyệt đối trên các ô có điểm trong khoảng này, trên `0.57` mở tối đa `1.0`.
+   Công thức này mô tả bản Pilot với hai ngưỡng gần các phân vị đo trên Pilot Val. Với [checkpoint clean dùng cho V37](../../../artifacts/10_extension/v5/post_c3b/r05/candidate.json), hai ngưỡng là 0,255760 và 0,564628 khi làm tròn đến sáu chữ số thập phân. M0 dùng đúng giá trị lưu trong checkpoint và đặt γ=1 khi suy luận.
 3. **Định tuyến Tách 3 Ngả (`Decoupled Routing`) & Trần Biên Độ `γ(f)`:**
 
    ![Định tuyến tách 3 ngả](../../../docs/v5_book/figures/fig08_decoupled_routing.svg)
@@ -357,11 +357,50 @@ Mỗi bộ [guard](../../../artifacts/10_extension/v5/post_c3b/r05/blind_guards.
 
 [Trên cả hai bài](../../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json), M0 có SSIM cao hơn và FAD thấp hơn A0, nhưng kém Base-CTF về cả hai chỉ số. [Khoảng mô tả 95%](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_medley_report.json) của ΔPQ so A0 là [−0,20032, +0,22658]. Dù lấy lại mẫu 10.000 lần, hai nguồn chỉ có ba cách phân bổ trọng số. Ba bản phối còn thiếu. Nhóm không dùng mẫu này để chọn cấu hình hay kết luận về khả năng tổng quát hóa.
 
-### C5 và bài dài
+### C5 trên 50 bản piano riêng
 
 [C5](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) có 50 bản piano khác tập xác nhận. Nhóm dùng [17 đáp ứng phòng Detmold riêng](../../../artifacts/10_extension/v5/post_c3b/r05/external/ir_receipt.json) cho 17 bản. Với 17 bản khác, nhóm [chuẩn hóa đỉnh, nhân 7 rồi kẹp biên](../../../scripts/v37/degrade.py). Với 16 bản còn lại, nhóm giảm 18 dB bằng bộ lọc high shelf ở 6 kHz. Mỗi bản chỉ có một loại suy hao. Các nhóm dùng các bản nhạc khác nhau nên không thể quy toàn bộ chênh lệch giữa nhóm cho loại suy hao.
 
-[Kiểm tra bài dài](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) dùng 10 bản đầy đủ thuộc 60 nguồn xác nhận. Khi đo [độ gián đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json), mỗi bản có trọng số bằng nhau. RTF dùng tổng thời gian xử lý chia cho tổng thời lượng nhạc. [Độ lệch tín hiệu](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json) được đo sau khi dừng đồng hồ. Hai phần này chưa có số đo trên bản thu thật.
+| 50 nguồn, 50 clip | PQ | SSIM | KL×1000 | FAD |
+| --- | ---: | ---: | ---: | ---: |
+| Đầu vào | 6,49658 | 0,76181 | 1,06472 | 0,14031 |
+| A0 | 7,45861 | 0,72360 | 1,02942 | 0,23102 |
+| Base-CTF | 6,89381 | 0,82064 | 1,48766 | 0,15934 |
+| M0 | 7,19574 | 0,82550 | 1,14302 | 0,14106 |
+
+[Bảng điểm theo hệ và nhóm](../../../artifacts/10_extension/v5/post_c3b/r05/c5_systems.csv). M0 tăng SSIM và giảm FAD so A0, nhưng PQ thấp hơn A0. So với Base-CTF, M0 tăng PQ +0,30193 [0,20466, 0,43613].
+
+| M0 − A0 | Nguồn/clip | ΔPQ [CI95] | ΔSSIM [CI95] | ΔFAD [CI95] |
+| --- | ---: | ---: | ---: | ---: |
+| Tất cả | 50 | −0,26287 [−0,33967, −0,18856] | +0,10190 [0,08496, 0,12114] | −0,08996 [−0,12093, −0,05221] |
+| Đáp ứng phòng | 17 | −0,22307 [−0,32841, −0,11951] | +0,06511 [0,05305, 0,07810] | −0,12388 [−0,15988, −0,06996] |
+| Clipping | 17 | −0,45257 [−0,58730, −0,37549] | +0,06295 [0,04518, 0,09008] | +0,03167 [−0,02785, 0,09716] |
+| EQ dải cao | 16 | −0,10359 [−0,22600, 0,01978] | +0,18238 [0,16887, 0,20004] | −0,16686 [−0,19573, −0,13970] |
+
+[Hiệu và CI95](../../../artifacts/10_extension/v5/post_c3b/r05/c5_contrasts.csv). Cả ba nhóm có ước lượng điểm ΔPQ âm. Khoảng tin cậy ở nhóm EQ dải cao còn chứa 0. Đánh giá này không thay đổi quyết định C4.
+
+[Trên M0](../../../artifacts/10_extension/v5/post_c3b/r05/c5_diagnostics.csv), u_eff trung bình là 0,4059 [0,3477, 0,4670]. Các phân vị 10, 50 và 90 giữa các bản là 0,1359, 0,4003 và 0,7118. Tỷ lệ ô có độ lớn vector trộn pha dưới 0,2 là 0,01154 [0,00977, 0,01351]. Mỗi bản có cùng trọng số, bao gồm cả phần đệm và vùng chồng lấn.
+
+### Kiểm tra bài dài
+
+[Kiểm tra bài dài](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) dùng 10 bản đầy đủ thuộc 60 nguồn xác nhận. Khi đo [độ gián đoạn](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json), mỗi bản có trọng số bằng nhau. RTF dùng tổng thời gian xử lý chia cho tổng thời lượng nhạc. [Độ lệch tín hiệu](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_timing.json) được đo sau khi dừng đồng hồ. Mỗi bài qua bộ lọc thông thấp 4 kHz, A0 dùng prompt chung.
+
+**Trên 10 bản piano đầy đủ, A0 và M0 mất trung bình 0,3891 giây xử lý cho một giây nhạc trên Tesla T4.** RTF của cả quy trình là 0,3891 [0,3830, 0,3986]. Riêng phần V5 kèm đọc và ghi là 0,0707 [0,0697, 0,0734]. Tính lại tỷ số tổng thời gian trên tổng thời lượng trong từng lượt lấy mẫu theo bài. Con số này mô tả xử lý cả bài, không cho biết độ trễ phát trực tiếp.
+
+[Đo từng bài](../../../artifacts/10_extension/v5/post_c3b/r05/long_timing.csv). Thời gian trên gồm đọc ghi, không tính lúc nạp mô hình và phân tích sau xuất. Đỉnh cấp phát CUDA cao nhất là 8.211.667.456 byte. M0 lệch từ −3 đến −1 mẫu so với đầu vào và không chạm biên tìm kiếm. [Trung bình u_eff theo bài](../../../artifacts/10_extension/v5/post_c3b/r05/long/paired.json) là 0,03462 [0,01908, 0,05784].
+
+| Lưới | Chỉ số | Phân vị | Đầu vào | A0 | M0 | M0 − A0 [CI95] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4s | Năng lượng (dB) | P50 | +0,00933 | −0,07781 | −0,01192 | +0,06589 [−0,00100, 0,16861] |
+| 4s | Năng lượng (dB) | P95 | +0,76973 | +0,47679 | +0,71818 | +0,24139 [−0,03559, 0,54166] |
+| 4s | Khoảng cách pha | P50 | +0,00223 | −0,01071 | +0,01023 | +0,02094 [−0,00009, 0,05473] |
+| 4s | Khoảng cách pha | P95 | −0,01089 | +0,00445 | −0,00054 | −0,00500 [−0,02747, 0,02658] |
+| 20s | Năng lượng (dB) | P50 | −0,09185 | −0,07282 | −0,09302 | −0,02020 [−0,14161, 0,08550] |
+| 20s | Năng lượng (dB) | P95 | +0,60856 | +0,48289 | +0,82187 | +0,33898 [−0,06435, 0,83489] |
+| 20s | Khoảng cách pha | P50 | −0,02930 | −0,03397 | −0,01343 | +0,02054 [−0,04506, 0,10478] |
+| 20s | Khoảng cách pha | P95 | −0,16603 | −0,19460 | −0,14381 | +0,05078 [−0,05802, 0,14971] |
+
+[Hiệu theo từng bản](../../../artifacts/10_extension/v5/post_c3b/r05/long_seams.csv). Mỗi cột tín hiệu dùng phân vị ở mối nối trừ cùng phân vị tại các cửa sổ cách 250 ms, sau đó lấy trung bình theo bài. Cả tám CI95 của hiệu M0 trừ A0 chứa 0. Chưa thể kết luận tương đương hoặc không có lỗi nghe được.
 
 ### Chuẩn bị đánh giá nghe
 

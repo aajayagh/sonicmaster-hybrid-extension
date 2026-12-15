@@ -94,14 +94,14 @@ Khi review, xem trạng thái job trước và không chạy lại kernel đã x
 
 ## Phiên bản đã dùng và thứ tự kiểm
 
-Các tên r1, r2, r3 là phiên bản của từng gói Kaggle trong cùng giao thức r05. [Lịch sử gửi](LEASE.md) ghi phiên thực tế. [Các bước đang chờ](NEXT_ACTIONS.md) tách gói chuẩn bị sẵn khỏi gói đã gửi.
+Các tên r1, r2, r3 là phiên bản của từng gói Kaggle trong cùng giao thức r05. [Lịch sử gửi](LEASE.md) ghi phiên thực tế. [Trạng thái bàn giao](NEXT_ACTIONS.md) liệt kê các phần đã kết thúc và giới hạn còn lại. Gói có trên đĩa chưa chắc đã được gửi.
 
 | Phần | Dấu vết cần đối chiếu |
 |---|---|
 | M1 | GPU `mix0-r3` ghi [manifest](../../artifacts/10_extension/v5/post_c3b/r05/mix0/m1_manifest.json). Bốn CPU `arm-score0-r2` đến `arm-score3-r2` chấm riêng từng mức r. `summary1-r3` dùng các tệp điểm và embedding đã kiểm để [ghép theo nguồn](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
 | Prompt chung | [A0 gốc của phép so này](../../artifacts/10_extension/v5/post_c3b/r05/blindref0/receipt.json) là PCM16. [Gói r3](../../artifacts/10_extension/v5/post_c3b/r05/blind_packages_r3.json) theo thứ tự `blind0-r3`, `arm-score4-r3`, `summary2-r3`. Vì κ=0, chỉ M0 được render thêm. |
 | M3 | [Chính sách](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3.json) dùng một lượt ghi đặc trưng `m3route0-r1`. Hai [báo cáo](../../artifacts/10_extension/v5/post_c3b/r05/protocol_M3_report.json) PCM16 và PCM24 dùng cùng quyết định khi đã qua parity. |
-| Đa seed | [Lộ trình r2](../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json) giữ seed gốc 20261201. Với mỗi seed lặp, đối chiếu biên nhận huấn luyện, manifest 560 clip và SHA tệp điểm. Chỉ chuyển điểm và embedding để gộp cùng seed gốc. |
+| Đa seed | [Lộ trình r2](../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json) giữ seed gốc 20261201. Với mỗi seed lặp, đối chiếu biên nhận huấn luyện, manifest 560 clip và SHA tệp điểm. Chỉ chuyển điểm, embedding và biên nhận để gộp cùng seed gốc. [Bảng độ ổn định](../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv) giữ SD mẫu riêng. |
 | Xác nhận độc lập | [Kiểm đầu vào](../../artifacts/10_extension/v5/post_c3b/r05/cohortcheck0/cohortcheck.json) không chấm clip nào. [Gói render duy nhất](../../artifacts/10_extension/v5/post_c3b/r05/independent_render_package.json) cung cấp Base-CTF và ứng viên. Bốn CPU chấm input, A0, Base-CTF và ứng viên, mỗi cột đủ 420 clip. Kiểm hash mã và biên nhận trước khi gộp. |
 | Dữ liệu ngoài | [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley_route.json), [C5](../../artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json) và [bài dài](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long.json) có phạm vi riêng. Không cộng các nguồn này vào mẫu xác nhận. |
 
@@ -128,3 +128,51 @@ Trong môi trường Python của dự án, `python -m scripts.v37.verify_local`
 ### Thời gian và đường nối
 
 [Phụ lục bài dài](../../artifacts/10_extension/v5/post_c3b/r05/protocol_long_report.json) và [kiểm thử CPU](../../artifacts/10_extension/v5/post_c3b/r05/longqa.json) khóa cách đọc kết quả. [Mã đo](../../scripts/v37/long.py) lưu dữ liệu từng bản ở `long/result.json`. [Mã gộp](../../scripts/v37/long_report.py) chạy sau khi dừng đồng hồ, ghi `long/paired.json` kèm SHA của tệp đầu. Mỗi khóa `lưới/đại lượng/phân vị` trong `seams` chứa kết quả tại điểm nối trừ vùng đối chiếu của từng tín hiệu. `output_minus_teacher` là hiệu V5 trừ A0 của hai mức chênh đó. Giá trị dương nghĩa là độ gián đoạn tăng tương đối so với A0. Cần đối chiếu cả tín hiệu vào vì nhạc có thể tự đổi biên độ hoặc pha tại đúng vị trí nối.
+
+## Đối chiếu ba seed, C5 và bài dài từ bản Git
+
+Đoạn sau dùng thư viện chuẩn, chạy từ gốc nhánh và không cần Kaggle. Nó đối chiếu mã băm các biên nhận, số dòng và liên kết tới JSON nguồn của chín bảng. Các ước lượng đã được tính trong các phiên Kaggle. Đoạn kiểm không huấn luyện, suy luận hoặc tính lại CI.
+
+```sh
+python3 -B -S - <<'PYTHON'
+from pathlib import Path
+import csv
+from scripts.v37.confirm_contract import digest, read, validate_lock
+from scripts.v37.roster import require
+
+r = Path("artifacts/10_extension/v5/post_c3b/r05")
+candidate = validate_lock(r)
+seeds = read(r / "seedeval3/result.json")
+pins = seeds["inputs"]
+require(pins["candidate"] == digest(r / "candidate.json"), "Candidate changed")
+require(pins["execution"] == digest(r / "protocol_seed_execution.json"), "Seed protocol changed")
+require(pins["baseline"] == digest(r / "export0/receipt.json"), "A1 baseline changed")
+require(seeds["systems"] == ["20261201", "20261202", "20261203"], "Unexpected repeats")
+require(seeds["deployment_seed"] == candidate["seed"] == 20261201, "Seed changed")
+for i, seed in enumerate(seeds["systems"][1:], 1):
+    render = r / f"seedeval{10+i}/seeds_manifest.json"
+    score = r / f"seedeval{i}/receipt.json"
+    require(pins["trained"][seed] == digest(r / f"seed{seed}/receipt.json"), "Training receipt changed")
+    require(pins["renders"][seed] == digest(render) == read(score)["render"], "Render link changed")
+    require(pins["scores"][i-1] == digest(score), "CPU measurements changed")
+    require(read(render)["ids"] == read(r / "c3b/pq.json")["ids"], "Order differs from C3b")
+for seed in seeds["systems"]:
+    print(seed, seeds["groups"]["all"]["systems"][seed]["pq"], seeds["guards"][seed]["violations"])
+for name, protocol in [("c5", "protocol_C5_report.json"), ("long", "protocol_long_report.json")]:
+    result = r / name / "result.json"
+    paired = read(r / name / "paired.json")
+    require(read(result)["candidate"] == candidate, name)
+    require(digest(result) == paired["result"] and digest(r / protocol) == paired["protocol"], name)
+    print(name, paired["result"])
+tables = {"seeds": ("seedeval3/result.json", {"systems": 30, "contrasts": 125, "guards": 45, "stability": 25}),
+          "c5": ("c5/paired.json", {"systems": 16, "contrasts": 48, "diagnostics": 16}),
+          "long": ("long/paired.json", {"seams": 32, "timing": 10})}
+for study, (filename, expected) in tables.items():
+    for stem, count in expected.items():
+        with (r / f"{study}_{stem}.csv").open(encoding="utf-8", newline="") as f:
+            rows = list(csv.DictReader(f))
+        key, ref = ("result_sha256", "long/result.json") if stem == "timing" else ("report_sha256", filename)
+        require(len(rows) == count and all(x[key] == digest(r / ref) for x in rows), (study, stem))
+print("Verified nine tables and their source hashes.")
+PYTHON
+```
