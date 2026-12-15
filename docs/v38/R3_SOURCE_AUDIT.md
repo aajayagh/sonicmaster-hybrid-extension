@@ -73,7 +73,7 @@ Không dùng gt_a0_manifest làm âm thanh tham chiếu sạch. Đây là đầu
 | Trùng ba giây giữa | 0 | 0 | 80 | 0,0000 [0,0000 … 0,0000] |
 | Im lặng | 0 | 0 | 0 | 0,0000 [0,0000 … 0,0000] |
 
-Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phản biện](SELF_REVIEW_SCREEN01.md) ghi các giới hạn. Đây là phép đo kỹ thuật, không thay bất kỳ ước lượng phục hồi nào. [Giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json)
+Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phản biện](SELF_REVIEW_SCREEN01.md) ghi các giới hạn. Đây là phép đo kỹ thuật, không thay bất kỳ ước lượng phục hồi nào. [Giao thức](../../artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../../artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen01/receipt.json)
 
 ## Screen02 · Kiểm chéo trên 120 truy vấn phát triển khác
 
@@ -93,4 +93,4 @@ Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phả
 
 Không có cờ khác mã trong thí nghiệm. Công cụ này không thay kiểm giấy phép, đầy đủ đoạn đối chiếu hay xác minh tính độc lập của cả bản thu. Dừng khảo sát lưới.
 
-[Đăng ký](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/receipt.json)
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json)

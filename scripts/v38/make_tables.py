@@ -403,7 +403,7 @@ def main():
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])
     directory=DOC/'generated'
     if not opt.check:
-        from scripts.v37.remote import check
+        from .paper_env import check
         check()
         directory.mkdir(parents=True,exist_ok=True)
     for name,value in files.items():

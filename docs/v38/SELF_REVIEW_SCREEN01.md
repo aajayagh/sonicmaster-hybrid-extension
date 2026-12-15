@@ -2,7 +2,7 @@
 
 **Đạt mục tiêu kỹ thuật đã khóa nhưng không đủ để loại trừ trùng bản ghi.** Phản biện lại sau thu, tách khỏi quyết định R12. Giao thức tại 7934d6a, sớm hơn thời điểm gửi 2026-12-15T15:40:21+07:00. Kiểm 27 hàng, 80 nguồn truy vấn mỗi phép, đúng 500 ID tra cứu và 499 mã khác trên mỗi truy vấn. Toàn bộ là crop của phần phát triển. Không có bản ngoài.
 
-[Giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json)
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../../artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen01/receipt.json)
 
 | Biến đổi | Tâm 78 | Lưới 78 | Hợp thêm 40 | Δ tỷ lệ lưới so tâm [KTC 95%] |
 |---|---:|---:|---:|---:|

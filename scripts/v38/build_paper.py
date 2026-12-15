@@ -12,7 +12,7 @@ import sys
 import zipfile
 
 from .make_tables import DOC, ROOT
-from scripts.v37.remote import BASE, check
+from .paper_env import PAPER, check
 
 
 def run(where,env,*cmd):
@@ -42,19 +42,20 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r10','r11'],required=True)
     p.add_argument('--tag',required=True)
-    p.add_argument('--tex',type=Path,default=BASE/'.git/v38/paper/tex')
+    p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
     check()
     assert re.fullmatch('[a-zA-Z0-9-]+',args.tag)
     tex=args.tex.resolve()
-    tmp=BASE/'.git/v38/paper'/args.tag
-    assert not tmp.exists()
+    tmp=PAPER/args.tag
+    if tmp.exists() or tmp.is_symlink():
+        raise FileExistsError('Select a fresh build tag')
     deps={'ieeeconf.cls':'sps-pin-ieeeconf.cls','IEEEtran.cls':'ctan-ieeetran','comment.sty':'comment-sty','IEEEtran.bst':'ctan-bst'}
     with (DOC.parent/'source_checks.csv').open() as f:
         registry={r['id']:r['sha256'] for r in csv.DictReader(f)}
     for name,key in deps.items():
         assert hashlib.sha256((tex/name).read_bytes()).hexdigest()==registry[key], name
-    subprocess.run([sys.executable,'-B','-m','scripts.v38.make_tables','--through',args.through,'--check'],
+    subprocess.run([sys.executable,'-B','-S','-m','scripts.v38.make_tables','--through',args.through,'--check'],
                    cwd=ROOT,check=True)
     tmp.mkdir(mode=0o700)
     for f in ('main.tex','references.bib','supplement.tex'):

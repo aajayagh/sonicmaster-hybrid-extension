@@ -132,3 +132,4 @@ dfnet-pdf,https://arxiv.org/pdf/2110.05588,384053ce02cc2e71a46cbcc6c34cfcad8ee1d
 dcomplex,https://arxiv.org/abs/2008.00264,58f6f9fba7dd6766ca3876180012014e4c6054adff433cbeea6dd37600329d71,43254,2026-12-15
 bs-music,https://arxiv.org/abs/2209.15174,2f5cc98405b836aaba06b3a2d1e5b10b144fa1eb8d17ab4864a1f9bfd745e490,40561,2026-12-15
 mp-music,https://arxiv.org/pdf/2610.16416,cff5bb5fe04983a509464e8db81e95de219d7a6a36d9a54cb4b342601ae9294c,1351630,2026-12-15
+sonic-scorer-src,https://raw.githubusercontent.com/AMAAI-Lab/SonicMaster/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py,c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456,20639,2026-12-15

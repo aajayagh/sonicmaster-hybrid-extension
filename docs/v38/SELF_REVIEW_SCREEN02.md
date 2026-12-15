@@ -4,7 +4,7 @@
 
 Đọc lại mã gói và JSON sau khi thu. Soát riêng từng hàng bảng, quyết định, SHA gói, biên nhận và các tập mã truy vấn, không đọc tín hiệu hoặc tải dữ liệu mới. Có 120 ID từ phần dùng để huấn luyện trong 420 nguồn phát triển. Không trùng 80 ID truy vấn của screen01, nhưng cả 120 đều từng nằm trong ngân hàng tham chiếu 500 ID. Không coi đây là xác nhận ngoài mẫu của V5.
 
-[Đăng ký](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/receipt.json)
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json)
 
 | Phép thử | Grid78 | Hợp 40 | Lưới dày ở giữa | Lưới dày nhiều vị trí | Chênh tỷ lệ với Grid78 [KTC 95%] |
 |---|---:|---:|---:|---:|---:|

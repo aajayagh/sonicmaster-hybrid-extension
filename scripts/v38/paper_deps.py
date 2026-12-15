@@ -7,9 +7,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import urlopen
 
-from scripts.v37.remote import BASE, ROOT, check
+from .paper_env import PAPER, ROOT, check
 
-CACHE = BASE/'.git/v38/paper/tex'
+CACHE = PAPER/'tex'
 ARCHIVE = 'https://mirrors.ctan.org/systems/texlive/tlnet/archive/helvetic.tar.xz'
 FONT_SHA = '155b23ee6096e32fe7a481500a75269027042abebc3955e7966327c1d1f41db4'
 FONTS = {'phvr7t.tfm','phvr7t.vf','phvr8r.tfm','uhvr8a.pfb'}

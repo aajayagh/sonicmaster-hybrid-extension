@@ -168,10 +168,10 @@
 
 ## Đã thu screen01
 
-Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, không quyền mới. Đã kiểm bản riêng v1, SHA và biên nhận [screen01](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Giữ cả hai phép thử ngoài điều kiện chính có tỷ lệ trúng thấp.
+Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, không quyền mới. Đã kiểm bản riêng v1, SHA và biên nhận [screen01](../../artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Giữ cả hai phép thử ngoài điều kiện chính có tỷ lệ trúng thấp.
 
 - 2026-12-15T16:13:59+07:00 maitvng/sc203-v38-screen02-r1 · CPU · 4 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.07049 giờ GPU. SHA-256 e5d17c00af9dc0847b642cae104748b25d15947a4194518fc7b40e07a5f3bcac.
 
 ## Đã thu screen02
 
-[Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/receipt.json) · 1 phiên CPU riêng tư tại chủ gốc, 482,4213 giây trong worker. 0 GPU, không cấp quyền hoặc đưa dữ liệu ra ngoài. Đã kiểm đủ 36 hàng trong bảng. Không gửi lại.
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json) · 1 phiên CPU riêng tư tại chủ gốc, 482,4213 giây trong worker. 0 GPU, không cấp quyền hoặc đưa dữ liệu ra ngoài. Đã kiểm đủ 36 hàng trong bảng. Không gửi lại.

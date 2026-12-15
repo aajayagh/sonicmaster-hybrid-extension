@@ -9,28 +9,33 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở m�
 Ở thư mục gốc của bản checkout đầy đủ có lịch sử Git, chạy bằng Python 3.11 trở lên. Bộ sinh định dạng lại giá trị đã có. Không chạy mô hình, đo tín hiệu hay ước lượng lại thống kê ở máy điều phối.
 
 ```sh
-python3 -B -m scripts.v38.make_tables --through r11 --check
+python3 -B -S -m scripts.v38.evidence_links
+python3 -B -S -m scripts.v38.make_tables --through r11 --check
 ```
 
-Bỏ cờ cuối để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
+Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Bỏ cờ --check của lệnh thứ hai để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
 
 ## Dựng bản nội bộ
 
-Dùng worktree điều phối SC203, môi trường v36-runtime có sẵn thư viện Kaggle, Git, TeX Live 2026 với pdflatex và bibtex, Poppler. Từ thư mục gốc, dùng một tên bản dựng chưa sử dụng. Không đưa thư mục làm việc vào phụ lục.
+Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, Git, TeX Live 2026 với pdflatex và bibtex, cùng Poppler. Không cần Kaggle, tài khoản, Python bên thứ ba hoặc dữ liệu nội bộ để kiểm bảng và dựng bản thảo. Lệnh paper_deps cần mạng khi chưa có tệp phụ thuộc. Dùng tên bản dựng chưa tồn tại. Không đưa thư mục làm việc vào phụ lục.
 
 ```sh
-P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
-"$P" -B -m scripts.v38.paper_deps
-"$P" -B -m scripts.v38.build_paper --through r11 --tag verify-udmgq-01
+python3 -B -S -m scripts.v38.paper_deps
+python3 -B -S -m scripts.v38.build_paper --through r11 --tag verify-udmgqw-01
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
 Bản dựng nằm ngoài Git trong .git/v38/paper của clone điều phối, theo tên --tag. Dùng check-w5 và check-w6 ở hai thư mục trên cùng máy. PDF chính 6 trang, SHA-256 2de83ec12dc4ccbaf84ab442a2435051cec60f146b6b3434f3b22639daed90cf. Phụ lục 3 trang, SHA-256 5fdd67530c858cc5d55867e9df8a01b3b09b1850cf3fb495a4ec3f42b2cc7cbf. ZIP 109911 byte, SHA-256 deb9c5cb439df3ada96bb55835d17d7dc7172f8c59dfe30a31c100316c00d045. Hai lần dựng trùng byte. ZIP chứa phụ lục và năm bảng U, D, M, Q, W. Biểu đồ U, D, M, Q và các bảng G, W trong bài sinh từ Git, xem [bản đồ](paper/SOURCE_MAP.md). Bản cũ đến R10 ở b025615. Không phát hành hoặc nộp.
 
+Đã kiểm riêng với Python -S để loại các gói site-packages, sau đó tải lại class, style và phông vào thư mục TeX trống. Các tệp PDF và ZIP qua R11 ở hai lượt verified-w-stdlib1 và verified-w-clean1 trùng từng byte với check-w6. Cùng máy và TeX Live, chưa phải kiểm tái lập ở hệ điều hành khác. Mã chấm điểm dùng khi đo có trong [nguồn công khai theo commit](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py). Hash trùng worker V37 và giao thức R12. Không cần tải bộ chấm để dựng bản thảo.
+
 ## Kiểm kết quả riêng trên máy điều phối
 
+Các thao tác sau cần môi trường Kaggle và biên nhận riêng của SC203.
+
 ```sh
+P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
 "$P" -B -m scripts.v38.audit
 "$P" -B -m scripts.v38.audit07
 "$P" -B -m scripts.v38.audit08
@@ -75,6 +80,6 @@ Từ [đăng ký](../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) t�
 
 ## Kiểm lặp bản thu nội bộ screen01
 
-Đối chiếu [giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/protocol.json) và [sổ chạy](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Lệnh `"$P" -B -m scripts.v38.screen_audit` kiểm lại các tệp gốc và mã đã đóng gói trên máy điều phối. Mã screen_worker chỉ chạy trên Kaggle CPU. Không tái gửi phiên. [Bảng công khai](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/summary.csv) không có tên bản thu, vân tay hoặc đường dẫn media.
+Đối chiếu [giao thức](../../artifacts/10_extension/v5/post_c3b/screen01/protocol.json) và [sổ chạy](../../artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Lệnh `"$P" -B -m scripts.v38.screen_audit` kiểm lại các tệp gốc và mã đã đóng gói trên máy điều phối. Mã screen_worker chỉ chạy trên Kaggle CPU. Không tái gửi phiên. [Bảng công khai](../../artifacts/10_extension/v5/post_c3b/screen01/summary.csv) không có tên bản thu, vân tay hoặc đường dẫn media.
 
-Screen02 giữ các hàm đặc trưng và lấy mẫu lại đã băm của screen01. [Giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/protocol.json) và [bảng số liệu](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/summary.csv). `"$P" -B -m scripts.v38.screen02_audit` kiểm 36 hàng, giá trị lồng nhau, hợp đồng về ID, SHA và biên nhận. Không tái chạy tác vụ trên Kaggle.
+Screen02 giữ các hàm đặc trưng và lấy mẫu lại đã băm của screen01. [Giao thức](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) và [bảng số liệu](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv). `"$P" -B -m scripts.v38.screen02_audit` kiểm 36 hàng, giá trị lồng nhau, hợp đồng về ID, SHA và biên nhận. Không tái chạy tác vụ trên Kaggle.
