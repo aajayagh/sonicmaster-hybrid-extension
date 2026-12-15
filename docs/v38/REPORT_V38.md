@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Sáu luật ở r06 qua các ngưỡng điểm trên Val nhưng chưa chứng minh được lợi thế tại cùng PQ.
+Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong hai vòng phát triển, cả mười ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -49,3 +49,22 @@ t50k5 có hiệu dương nếu chỉ so M1, nhưng so với biên đầy đủ, 
 Trên lưới 3 × 3, PQ trung bình theo ngưỡng từ thấp đến cao là 7,62435, 7,61246, 7,60790. SSIM tương ứng là 0,77689, 0,78263, 0,78635. Theo κ từ 0 đến 1, SSIM biên là 0,78138, 0,78241, 0,78207. Đây là thống kê mô tả, không suy ra độ quan trọng ngoài lưới. Chi tiết mọi ô và phần tương tác ở trường importance. Đã ghi 1 vòng V38, 6 ứng viên và 2 đối chứng mới, thêm 9 mốc có trước. Không cộng các tổ hợp bootstrap thành biến thể.
 
 [Chín phiên Kaggle](../../artifacts/10_extension/v5/post_c3b/r06/receipts.json) gồm tám phần lấy mẫu và một bộ gộp. Tổng thời gian bên trong worker là 337,17 giây, dùng 0 giờ GPU. Không cộng thời gian chờ, khởi tạo hay tải tệp. Không diễn giải số này thành thời gian chạy nối tiếp hoặc CPU core-hour. Đã thu đủ ba quyền tạm và kiểm HTTP 403. SHA-256 kết quả ff9e9f596ed2c1f1a796020e8195f5c47df770e0459d9f5987c6e75ccd6f3047.
+
+## R07 · Kiểm thêm tín hiệu cấu trúc
+
+**Cả bốn luật qua các ngưỡng điểm trên Val nhưng không luật nào hơn đối chứng đầy đủ tại cùng PQ.** Chưa có ứng viên xác nhận. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r07/protocol.json) được đẩy tại 802c331 trước phiên đầu. Xem [biên nhận](../../artifacts/10_extension/v5/post_c3b/r07/receipts.json), [kết quả](../../artifacts/10_extension/v5/post_c3b/r07/result.json), [53 hệ](../../artifacts/10_extension/v5/post_c3b/r07/policies.csv) và [phản biện](SELF_REVIEW_R07.md).
+
+Trên cùng 80 nguồn Val, 560 clip, tính mới D = max(0, SSIM(X,M0) − SSIM(X,A0)) và P = D(1−u). Với pZk5, giữ EnvA0 κ=0,5 khi P ≥ Z/1000, ngược lại dùng A0 nguyên gốc. Không có nhãn hoặc bản sạch trong luật. Chỉ định tuyến không cần nhãn, A0 dùng prompt gốc. Đánh giá lại từ phép đo và embedding cũ của đầu ra đã chọn. Mỗi lượt bootstrap lấy nguyên nguồn, 10.000 lượt seed 42, hiệu FAD tính từ embedding gộp. Cùng luật thống kê r06, cận quyết định ở phân vị 0,025/4. Giữ là tỷ lệ không trả về A0. KTC so khớp là phân vị trên miền có giao.
+
+| Luật | Giữ | ΔPQ so A0 [KTC95] | ΔSSIM so M1 [KTC95] | Lượt M1 | ΔSSIM so đầy đủ [KTC95] | Lượt đầy đủ | Cận điều chỉnh |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| p25k5 | 0.7946 | −0,040683 [−0,076006, −0,011656] | +0,005315 [+0,001178, +0,018239] | 9965 | −0,000159 [−0,001080, +0,000417] | 10000 | −0,001256 |
+| p50k5 | 0.7446 | −0,036824 [−0,071955, −0,008513] | +0,007485 [+0,001596, +0,050698] | 9943 | −0,000531 [−0,002136, −0,000032] | 10000 | −0,002514 |
+| p100k5 | 0.6643 | −0,028512 [−0,063555, −0,001552] | +0,021487 [−0,000471, +0,110740] | 9782 | −0,003121 [−0,007041, −0,001212] | 10000 | −0,008534 |
+| p200k5 | 0.5357 | −0,008424 [−0,037979, +0,015050] | +0,089229 [+0,023928, +0,150642] | 7563 | −0,011850 [−0,018749, −0,003555] | 10000 | −0,020702 |
+
+Không có lần bỏ nguồn nào làm bốn ứng viên trượt gate tuyệt đối. Tất cả bốn cận điều chỉnh âm, cả bốn hiệu điểm so biên đầy đủ âm. Ở ba ngưỡng đầu, t40k5 và t75k5 tạo thành cặp bao. Hai luật đơn đều qua ngưỡng khi bỏ từng nguồn. Riêng p25k5 đổi dấu hiệu so biên một lần. Đã ghi chẩn đoán và vẫn giữ đủ 80 nguồn. Tại p200k5, M1 không đủ lượt bao để xét. Không dùng ước lượng trên miền giao hẹp làm bằng chứng đạt.
+
+Khi tăng ngưỡng từ 25 đến 200, SSIM trung bình theo hai mức κ giảm từ 0,787736 xuống 0,757799, PQ tăng từ 7,606615 lên 7,639479. Trung bình theo ngưỡng, SSIM đi từ 0,776842 lên 0,777717 khi đổi κ từ 0 sang 0,5. Bốn biến thể bỏ hiệu chỉnh trượt bright. Bốn đối chứng D đơn với hiệu chỉnh vẫn qua gate điểm. Xem lưới và tương tác tại importance. Không suy ra quan hệ nhân quả.
+
+R07 có 36 biến thể mới gồm bốn ứng viên, 24 mốc utility và tám ablation. Tái sử dụng 17 hệ cũ. Cộng dồn hai vòng V38 có 44 cấu hình mới, gồm 10 ứng viên và 34 đối chứng. Có chín mốc lịch sử ngoài số mới. Không đếm mỗi seed bootstrap như một cấu hình. Chưa dùng dữ liệu xác nhận mới, không huấn luyện lại. Tổng thời gian trong worker r07 là 1.516,56 giây. Đã thu hồi ba quyền READER và xác minh 403 từng tài khoản.

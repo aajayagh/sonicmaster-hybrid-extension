@@ -11,3 +11,7 @@
 - R6 đánh giá riêng trước kết luận, ứng viên và phiên bản giấy. Đối chiếu tối thiểu năm bài gần đây cùng venue, dùng form thật, ghi điểm yếu và xử lý. Chỉ kết luận đủ sức khi dự đoán từ weak accept, đủ sản phẩm và không còn lỗi nghiêm trọng. Không cam kết được nhận.
 - R7 theo dõi ba bản nhạc còn thiếu và gói nghe nội bộ. Không tạo phản hồi giả, không phát gói. Không có Antigravity theo chỉ đạo mới.
 - Cứ hai giờ so lại bằng chứng mới, thời gian còn lại và câu hỏi paper. Mỗi giờ tối đa ba commit. Mỗi thay đổi có ý nghĩa cần được đẩy trong 60 phút.
+
+## Sau R07
+
+Đổi giả thuyết sang dấu hiệu điều biến, không quét thêm D. Giữ các đối chứng utility dày nhất. Nếu không có lợi thế theo giao thức, dừng họ quyết định một chiều này. Khi đó ưu tiên kiểm tra giới hạn của lựa chọn theo clip trước khi đầu tư thêm GPU. Tách kết quả phát triển khỏi việc xác nhận tính tổng quát của phép so. Việc hoàn tất bản dựng không thay điều kiện dừng R6.
