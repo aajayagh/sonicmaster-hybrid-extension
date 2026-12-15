@@ -119,3 +119,11 @@ conferencekit,https://www.overleaf.com/latex/templates/ieee-signal-processing-so
 texlive-siunitx.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/siunitx.tar.xz,6c4262d2c3f6c60f125fb7a56a1ad78ed5d2e9d3be7539ff8a97507b7d29172a,71204,2026-12-15
 texlive-cleveref.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/cleveref.tar.xz,2d52e8f485c20dd4352dda55d14abf94666e845adeb5f630f73d3c67692d22a1,28488,2026-12-15
 texlive-courier.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/courier.tar.xz,eaecb5bcd119e6409ac549fdffbe73a6bf7087daef43085104a1ba03787ec989,481072,2026-12-15
+hpss-tudublin,https://arrow.tudublin.ie/argcon/67/,ed2a30cbbdf809ce4e27b791d3b73846cfd93009b99d0a2331d66ee3ac512b75,31027,2026-12-15
+fmp-hpss,https://www.audiolabs-erlangen.de/resources/MIR/FMP/C8/C8S1_HPS.html,045be6d0d87aeb22bca046bbc0ed525e58eb5e9ea8e28dcdd330b72533322438,23735841,2026-12-15
+hpss-ismir2014,https://archives.ismir.net/ismir2014/paper/000127.pdf,a75bb68604ec055ed8f652aa044ae5cd45767ad7e63a96f6d858319f04daa0d7,2307161,2026-12-15
+hpss-softmask,https://librosa.org/doc/0.11.0/generated/librosa.decompose.hpss.html,5eefa862de38753f7bc8be6cc8e429306637834a7a84c5cbd61d7f4219261804,28786,2026-12-15
+hpss-fmpbib,https://www.audiolabs-erlangen.de/resources/MIR/FMP/data/bibtex/FMP_bibtex_Fitzgerald10_HarmPercSep_DAFX.txt,c8fd76d4f49a7559c070991632f662c70c648f9825d787767aa9a2ad96dbd6a8,344,2026-12-15
+iut-berger,https://api.crossref.org/works/10.1214/ss/1032280304,99bc0ad735f974c6148933be186f7302d7b78e227890d3c09e182122c336c956,3326,2026-12-15
+iut-oa,https://api.openalex.org/works?search=Bioequivalence%20Trials%20Intersection%20Union%20Tests%20Equivalence%20Confidence%20Sets%20Berger&per_page=4,19d6e94c5d81727749b829c196d441b5d1957f44ae282ce2738a6a13e3e9665a,76796,2026-12-15
+moment-inequality,https://arxiv.org/abs/1312.7614,3af45848411eb46e98aa9d5b2655aa8c362674b4f184f3d5437e47529f7a68f1,43586,2026-12-15

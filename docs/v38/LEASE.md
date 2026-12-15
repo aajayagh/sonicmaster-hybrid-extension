@@ -129,3 +129,29 @@
 - 2026-12-15T13:40:08+07:00 maitvng/sc203-v38-r11-broad-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 e1c6285a54f8e60e5fa06122a663bdda84048b798d32b9053d3c5707e0bb0bc9.
 
 - 2026-12-15T13:40:36+07:00 maitvng/sc203-v38-r11-symmetric-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 1990a366db2a09a5079936518f07312214c35ce560a175b66cc73ad3b284bd75.
+
+## Đối soát bốn hồ sơ dự phòng
+
+[Biên nhận rút gọn](pool_recheck.csv). Danh sách và quota từ API ngày 15/12 trong khoảng 14:53–14:54 VN. Kiểm lại mọi phiên chưa rõ và mọi dòng thay đổi. Chỉ dùng lại kết quả đã kết thúc của các phiên cũ khi định danh, phiên bản và mốc cuối vẫn khớp. Các hồ sơ gianghuongtruong, hngnguynqucc, vyonle không có phiên hoạt động tại lúc kiểm, mỗi hồ sơ báo 30 giờ GPU khả dụng. Riêng khanhvyk còn hai 404. Chưa gửi phiên hoặc cấp quyền qua bốn hồ sơ này. Không sửa phân công R11. Kiểm mới lại trạng thái và quota trước khi phân công bất kỳ công việc mới nào.
+
+- 2026-12-15T14:59:25+07:00 hoangan269/sc203-v38-r11-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 1aebf3ee2876da93045ec5171ca1193decbf1a070271e965035ecb7319821d11.
+
+- 2026-12-15T14:59:39+07:00 doanemily/sc203-v38-r11-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 d0576b287cb1dda1444b0228aaff29a6d2da078fb4964e26b144ce8d6bfaf997.
+
+- 2026-12-15T14:59:50+07:00 nthkhanh/sc203-v38-r11-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 f927c1ae4990c2ad38cefe71c54967e656272eb3c365b0ea0eb1a6343af5d808.
+
+- 2026-12-15T15:00:05+07:00 hoangan269/sc203-v38-r11-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 e239e81afb35304a254486486d9f5bc958b901944b9350e1943a90371dcca6dc.
+
+- 2026-12-15T15:00:19+07:00 doanemily/sc203-v38-r11-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 995bfb566e86ec851ef924b992e42690faceeb589c432d319bb3250fa2c4519d.
+
+- 2026-12-15T15:00:34+07:00 nthkhanh/sc203-v38-r11-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 68f6955b5dff655759afb4c9ca19af26c6b05336cbdf82633531f9249265fa2d.
+
+- 2026-12-15T15:00:50+07:00 doanemily/sc203-v38-r11-part0-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 d8d8bced7604d66ad5b8eccdf67983c3be0167ae0c40915f7a1aba92f5fdcc68.
+
+- 2026-12-15T15:01:04+07:00 nthkhanh/sc203-v38-r11-part4-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 fc1f7f17b1d35087e81876bcb321ff16682b5d8f466ef4a3d57f2dde644f2d08.
+
+- 2026-12-15T15:04:34+07:00 maitvng/sc203-v38-r11-summary-r1 · CPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 4.01280 giờ GPU. SHA-256 da629c3b3e6c9493a64716adaa786a4e79bacd76de26c89b1a75f4a5233e3830.
+
+## Đã khép R11
+
+[12 biên nhận](../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) · Ba phiên tạo sóng và một bộ gộp trên chủ gốc. Tám phần FAD trên ba hồ sơ đúng đăng ký. Tổng 13978,826740 giây đồng hồ trong worker, không GPU. Không tính xếp hàng, khởi động máy hay tải gói. [Bằng chứng cấp và đóng quyền](ACCESS.jsonl) có đủ ba lần xác nhận 403. Không còn quyền cần thu ở R11.

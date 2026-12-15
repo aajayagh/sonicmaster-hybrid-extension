@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong năm vòng phát triển đã kiểm qua R10, cả 18 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
+Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong sáu vòng phát triển đã kiểm qua R11, cả 22 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -127,3 +127,22 @@ R10 có 26 cột mới so với r08. Ba cột phát lại đúng M3 cũ nên ch�
 ## Giới hạn của cách tách nguồn
 
 Hai phần train và Val không có mã bản thu chung. [Đối chiếu hai lần](R3_SOURCE_AUDIT.md) xác minh tên ghi công cho 416/420 nguồn train và 78/80 nguồn Val. Có 15 nguồn Val mang tên ghi công cũng gặp ở train. Nhiều nghệ sĩ có thể dùng trùng tên, một nghệ sĩ có thể dùng nhiều tên. Chỉ 62 nguồn có mã nghệ sĩ. Chưa có cơ sở suy rộng sang nghệ sĩ mới. KTC theo nguồn có thể bỏ qua phụ thuộc giữa nhiều bản của cùng người. Giữ nguyên mọi quan sát, không diễn giải các tên như kết quả chấm theo nghệ sĩ.
+
+## R11 · Giảm năng lượng ngắn hạn theo dải
+
+**Đóng hướng này sau khi kiểm đủ ba dạng sóng và mọi đối chứng.** Trên đầu ra M0 float đã hiệu chỉnh phổ với κ=0,5, so công suất ngắn hạn của 24 dải với teacher đã căn thời gian. Nhánh w chỉ giảm tối đa 6 dB trước khi khớp lại RMS. Hai đối chứng cho tăng và giảm hoặc dùng chung một dải. Mỗi nhánh tạo đủ 560 bản PCM24. Cùng luật u dưới ngưỡng thì giữ, còn lại dùng A0 nguyên bản. Tất cả phép đo là Val phát triển.
+
+| Luật | Tỷ lệ giữ | ΔPQ so A0 [KTC] | ΔSSIM so M1 [KTC] | Lượt M1 | ΔSSIM so đầy đủ [KTC] | Cận điều chỉnh |
+|---|---:|---:|---:|---:|---:|---:|
+| w40k5 | 0,675000 | −0,024887 [−0,057982 … 0,000578] | 0,037433 [0,003556 … 0,124712] | 9666 | −0,001357 [−0,004118 … −0,000962] | −0,005109 |
+| w50k5 | 0,721429 | −0,035043 [−0,068963 … −0,007792] | 0,006483 [−0,000451 … 0,058588] | 9932 | −0,002930 [−0,005222 … −0,001955] | −0,006090 |
+| w65k5 | 0,782143 | −0,039629 [−0,074717 … −0,011446] | 0,004702 [−0,000149 … 0,024524] | 9956 | −0,001708 [−0,003204 … −0,000994] | −0,003609 |
+| w75k5 | 0,832143 | −0,042874 [−0,077952 … −0,014713] | 0,002648 [−0,000387 … 0,010318] | 9484 | −0,001270 [−0,002392 … −0,000717] | −0,002648 |
+
+Mọi so đầy đủ dùng 110 đối chứng, 80 nguồn, 560 đoạn và có 10.000/10.000 lượt cùng miền. Các KTC trên biên chỉ tính trong miền, bootstrap ghép theo nguồn seed 42, mức 95%. Cận quyết định ở phân vị 0,025/4 sau khi gán −2 cho lượt thiếu. Hiệu SSIM so đầy đủ âm ở mọi lượt bỏ từng nguồn. Cả bốn vẫn đạt toàn bộ ngưỡng điểm khi bỏ từng nguồn, nhưng cận dưới ΔPQ so A0 trong cả bốn KTC thấp hơn −0,05.
+
+Giữ cùng ngưỡng, phương án một dải và phương án chỉ chỉnh phổ tĩnh đều cao hơn w ở cả PQ và SSIM. Phương án đối xứng thấp hơn w về SSIM. Ba đầu ra dùng cho mọi đoạn đều trượt clip. Trung bình SSIM trên các ngưỡng lần lượt là 0,784432, 0,784476, 0,783673, 0,784018 cho tĩnh, một dải, đối xứng và chỉ giảm. [Bảng ảnh hưởng và tương tác](../../artifacts/10_extension/v5/post_c3b/r11/review_tables.md) lưu đủ ô, biên, guard và lượt đảo. Bảng FAD ghi riêng tâm hiệu chỉnh jackknife và khoảng BCa gốc cho mọi trường hợp cần thay thế.
+
+Vòng này thêm 15 biến thể, gồm 4 ứng viên và 11 đối chứng. V38 qua 6 vòng đã xét 104 biến thể khác nhau gồm 22 ứng viên, 80 đối chứng và 2 luật chẩn đoán. R11 dùng 13978,826740 giây đồng hồ cộng dồn trong 12 worker CPU, không GPU. Không có ứng viên xác nhận. Bản thảo ở mốc trước vẫn ghi tới R10 cho đến khi kết quả này được commit.
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) · [Đo lường](../../artifacts/10_extension/v5/post_c3b/r11/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r11/review_tables.md) · [Khoảng FAD](../../artifacts/10_extension/v5/post_c3b/r11/fad_intervals.csv) · [Phản biện](SELF_REVIEW_R11.md)

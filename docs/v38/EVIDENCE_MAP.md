@@ -144,3 +144,16 @@ Năm fold train 420 nguồn, 2.940 crop và bộ Val 80 nguồn, 560 clip đã c
 | Tên nghệ sĩ có xuất hiện ở cả hai nhóm không? | Train sạch 420 nguồn, Val sạch 80 nguồn, 3.500 hàng metadata từ phần validation chính thức | Có tên cho 416 và 78 bản. Có 15 chuỗi chung, ứng với 15 bản Val. Chỉ 51 và 11 bản có ID nghệ sĩ. Chưa kết luận khác nghệ sĩ | Kiểm kê tất định, không có KTC hiệu quả. Không đọc điểm mới hoặc loại mẫu. Các bản này đều thuộc nguồn phát triển cũ | [Lượt đầu](credit_audit.json), [bổ sung](catalog_recheck.json), [giới hạn](R3_SOURCE_AUDIT.md) |
 
 [Kiểm trích đoạn](reference_inventory.json) · Trên 420 + 80 nguồn phát triển, cả 500 mã FLAC và 500 mã PCM đã đăng ký đều khác nhau. Đây là kiểm danh tính byte của đoạn sạch có sẵn, không có KTC. Chưa thể loại trừ bản sao bị chuyển mã, thay tốc độ hoặc trùng một phần bài. Không có xác nhận mới.
+
+## R11 · Giảm công suất theo dải có tốt hơn ở cùng PQ không?
+
+Tập phát triển được dùng lại, 80 nguồn và 560 đoạn. Cả 4/4 qua ngưỡng điểm. Không có điểm nào hơn biên đầy đủ, với 10.000 lượt hỗ trợ cho mỗi điểm. KTC 95% ghép theo nguồn, giữ nguyên mọi nguồn. Không có tập mới.
+
+| Luật | Tỷ lệ giữ | ΔPQ so A0 [KTC] | ΔSSIM so M1 [KTC] | Lượt M1 | ΔSSIM so đầy đủ [KTC] | Cận điều chỉnh |
+|---|---:|---:|---:|---:|---:|---:|
+| w40k5 | 0,675000 | −0,024887 [−0,057982 … 0,000578] | 0,037433 [0,003556 … 0,124712] | 9666 | −0,001357 [−0,004118 … −0,000962] | −0,005109 |
+| w50k5 | 0,721429 | −0,035043 [−0,068963 … −0,007792] | 0,006483 [−0,000451 … 0,058588] | 9932 | −0,002930 [−0,005222 … −0,001955] | −0,006090 |
+| w65k5 | 0,782143 | −0,039629 [−0,074717 … −0,011446] | 0,004702 [−0,000149 … 0,024524] | 9956 | −0,001708 [−0,003204 … −0,000994] | −0,003609 |
+| w75k5 | 0,832143 | −0,042874 [−0,077952 … −0,014713] | 0,002648 [−0,000387 … 0,010318] | 9484 | −0,001270 [−0,002392 … −0,000717] | −0,002648 |
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) · [Đo lường](../../artifacts/10_extension/v5/post_c3b/r11/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r11/review_tables.md) · [Khoảng FAD](../../artifacts/10_extension/v5/post_c3b/r11/fad_intervals.csv) · [Phản biện](SELF_REVIEW_R11.md)

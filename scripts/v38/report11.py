@@ -1,4 +1,6 @@
 """Turn the audited R11 record into a readable appendix without estimating new scores."""
+import csv
+import io
 import math
 from .audit import hold
 from .audit11 import check_result
@@ -103,9 +105,28 @@ def create(data, spec, rec):
     return '\n'.join(lines)+'\n'
 
 
+def fad_intervals(data):
+    """Both the empirical difference and the actual center used for each interval."""
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator='\n')
+    writer.writerow(['contrast','difference','bca_low','bca_high','method','interval_center',
+                     'reported_low','reported_high','delete_groups','paired_draws'])
+    for name, pair in data['paired_contrasts'].items():
+        f = pair['fad_clap']
+        assert f['valid_draws']==data['draws']
+        used = f['method']=='paired delete-group jackknife t'
+        assert used or f['method']=='paired source BCa'
+        original = f['bca_ci95'] if used else f['ci95']
+        center = f['jackknife_estimate'] if used else f['estimate']
+        writer.writerow([name, f['estimate'], *(original or ('','')), f['method'], center,
+                         *(f['ci95'] or ('','')), f.get('groups',''), f['valid_draws']])
+    return out.getvalue()
+
+
 if __name__=='__main__':
     check()
     assert digest(RUN/'protocol.json')==PROOF
     text = create(read(RUN/'result.json'),read(RUN/'protocol.json'),read(RUN/'receipts.json'))
     hold(RUN/'review_tables.md',text.encode())
-    print('Checked tables',digest(RUN/'review_tables.md'))
+    hold(RUN/'fad_intervals.csv',fad_intervals(read(RUN/'result.json')).encode())
+    print('Checked tables',digest(RUN/'review_tables.md'),digest(RUN/'fad_intervals.csv'))

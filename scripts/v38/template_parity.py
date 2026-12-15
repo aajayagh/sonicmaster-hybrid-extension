@@ -3,7 +3,6 @@ import argparse
 import csv
 import difflib
 import hashlib
-import json
 import os
 import re
 import subprocess
