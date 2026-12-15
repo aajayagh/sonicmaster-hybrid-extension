@@ -144,7 +144,7 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 
 ### Kiểm phụ thuộc nếu cần xác nhận
 
-Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số đã có. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.
+Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16, r17 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số cũ và ba mạng dự báo khi đã gồm R16. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.
 
 ### Đối chiếu biên nhận GPU trước số liệu cuối
 
@@ -158,3 +158,17 @@ Trên máy điều phối với bộ đệm gốc, dùng các lệnh sau để k
 ### Kiểm mã quyết định với số đoạn thay đổi
 
 [Biên nhận kiểm](../../artifacts/10_extension/v5/post_c3b/screen03/receipt.json) dùng [bản sửa](../../artifacts/10_extension/v5/post_c3b/screen03/repair.json) và giữ riêng [lỗi ban đầu](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json). Khi có bộ đệm tại máy điều phối, đối chiếu bằng `"$P" -B -m unittest scripts.v38.test_screen03` và `"$P" -B -m scripts.v38.screen03_audit`. Không gửi lại. Trong chỉ mục, cột thời gian CPU bỏ trống ở lỗi kiểm đầu vào do không có bộ đếm trả về. Seed 42 của screen03 chỉ dùng tạo ma trận kiểm thử và hoán vị, không phải seed bootstrap.
+
+## Kiểm các phụ thuộc của R17 và đường utility
+
+Lệnh kiểm cấu trúc tại máy điều phối dùng bộ đệm riêng đã ghim. Không bắt đầu phiên Kaggle mới để chạy các lệnh này.
+
+~~~sh
+"$P" -B -m unittest scripts.v38.test_r17_contract scripts.v38.test_screen04
+"$P" -B -S -m scripts.v38.control_roster r17 --verify-cache
+~~~
+
+- [R17](../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) dùng ba tín hiệu đã hoàn nguyên theo [biên nhận R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) và tín hiệu gốc. [Ghép thành phần](../../scripts/v38/method17.py) và [đo sai lệch không gian](../../scripts/v38/spatial17.py) được gọi ở hai thời điểm khác nhau trong [mã kết xuất](../../scripts/v38/render17.py). [Bộ gộp](../../scripts/v38/summary17.py) cần cả kết quả R16 đã xác minh. Chỉ sau khi đủ biên nhận có thể dùng scripts.v38.audit17 và scripts.v38.report17 với bộ đệm gốc.
+- [screen04](../../artifacts/10_extension/v5/post_c3b/screen04/protocol.json) là kiểm tra kỹ thuật. [Cách trích](../../scripts/v38/activations04.py) chỉ tạo đặc trưng từ X và S. Sau khi thu bằng [bộ điều phối](../../scripts/v38/screen04_dispatch.py), dùng scripts.v38.screen04_audit để kiểm đủ lô, gói nguồn, quota và tiêu chí sai lệch. Không tính là ứng viên mới.
+
+- [screen05](../../artifacts/10_extension/v5/post_c3b/screen05/protocol.json) chỉ kiểm [phép so bổ sung](FIXED_SLOPE_CHECK.md) trên mảng dựng. Kiểm khóa cấu trúc bằng `"$P" -B -m unittest scripts.v38.test_fixed_slope`. Tính toán chỉ ở phiên Kaggle, sau đó đối chiếu bằng [mã kiểm](../../scripts/v38/screen05_audit.py). Không cộng số ca kiểm vào số hệ đã thử.

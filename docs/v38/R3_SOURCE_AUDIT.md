@@ -126,3 +126,9 @@ Trong nhóm large, 28 cặp có cùng chuỗi SHA-1 do bên phát hành công b�
 [Đối chiếu tên](fma_credit_check.json) có hai chuỗi tên nghệ sĩ chung ứng với 13 mã large và năm mã có tên bài chung. Không trùng đồng thời cả hai tên. Năm chuỗi tên nghệ sĩ trong nhóm large ứng với nhiều mã nghệ sĩ. Tên được giải mã HTML, chuẩn hóa NFC, chữ hoa thường và khoảng trắng. Chưa phân giải nghệ danh hoặc các bản phối. Sáu nguồn phát triển còn thiếu tên nghệ sĩ. Một bản mã hóa khác cũng có thể làm thay đổi checksum. Không được gọi các mã còn lại là độc lập hoặc đã có quyền sử dụng.
 
 Kết luận chỉ có giá trị đối với các thư mục small, medium và large. Chưa kiểm full, tính đúng của giấy phép từng bản hoặc đường truyền từ Kaggle. [Tự phản biện](SELF_REVIEW_FMA_DIRECTORY.md).
+
+## Bổ sung đối chiếu sáu mã thiếu tên, 16/12
+
+[Biên nhận](catalog_revisit.json) và [mã kiểm](../../scripts/v38/catalog_revisit.py) đối chiếu thêm 11 tệp JSONL theo ngày trong [JamendoMaxCaps](https://huggingface.co/datasets/amaai-lab/JamendoMaxCaps/tree/13090d785d071dcd617636deaa4a9775936ac995) và 39 trang tìm kiếm theo tên bài của [Openverse](https://api.openverse.org/v1/schema/). Tra nguồn Jamendo với tùy chọn filter_dead=false để giữ cả liên kết hỏng. Trong 723 lượt kết quả, không có URL trỏ đúng sáu mã thiếu tên, cũng không có cặp tên đã chuẩn hóa và thời lượng khớp. Hai truy vấn chạm 240 kết quả. Các tệp theo ngày có phạm vi hạn chế và dãy ngày của nguồn dừng ở đầu 2024. Không suy ra các bản thu vắng mặt trong toàn bộ các kho.
+
+Giữ 416 tên đã kiểm trên 420 bản học và 78 trên 80 bản đánh giá. Không sửa tệp đối chiếu ban đầu hay chọn nguồn cho R3. Chỉ dùng thông tin danh mục, không kiểm nhạc hoặc giấy phép bản ghi ở bước này. Trên máy điều phối có bản lưu, kiểm lại bằng `"$P" -B -m scripts.v38.catalog_revisit`. Mã so cả 50 dấu kiểm tệp với biên nhận gộp, không truy vấn lại kết quả tìm kiếm có thể thay đổi theo thời gian.

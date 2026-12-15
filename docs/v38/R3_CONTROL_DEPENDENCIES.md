@@ -1,6 +1,6 @@
 # Các đối chứng cần dựng mới nếu có ứng viên R3
 
-**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
+**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
 
 ## Đếm đầu ra và chính sách
 
@@ -11,12 +11,13 @@ Một chính sách có thể chọn giữa hai tệp đã dựng từ cùng ngu�
 | [R15](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) với g40k5, g50k5, g65k5 hoặc g75k5 | 154 | 155 | 20 | 136 |
 | R15 với g100k5 | 154 | 155 | 20 | 135 |
 | [R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) với n100k5 hoặc h100k5 | 162 | 163 | 24 | 139 |
+| [R17](../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) với b100k5 hoặc e100k5 | 167 | 168 | 29 | 139 |
 
-Ở hàng đầu cần dùng dạng sóng g100k5 khi bộ chọn giữ đầu ra đã chỉnh. Chính sách luôn áp dụng g100k5 không thuộc tập đối chứng trong hàng đó. Không chấm riêng một ứng viên thứ hai. Ở hàng cuối, n100k5 và h100k5 dùng mạng của R16. Các tiền tố n và h ở R08 là luật điều biến với ngưỡng khác. Kiểm theo mã đầy đủ và vòng đăng ký. Không phân loại chỉ theo ký tự đầu.
+Ở hàng đầu cần dùng dạng sóng g100k5 khi bộ chọn giữ đầu ra đã chỉnh. Chính sách luôn áp dụng g100k5 không thuộc tập đối chứng trong hàng đó. Không chấm riêng một ứng viên thứ hai. Ở R16, n100k5 và h100k5 dùng cùng mạng dự báo với hai đầu vào. R17 giữ cả hai đầu ra này làm đối chứng. Nếu cần xác nhận, chỉ một trong b100k5 và e100k5 được xét. Bốn lượt dự đoán thô để ghép tổng và hiệu được dùng chung với R15. Các tiền tố n và h ở R08 là luật điều biến với ngưỡng khác. Kiểm theo mã đầy đủ và vòng đăng ký. Không phân loại chỉ theo ký tự đầu.
 
 ## Tham số có thể giữ và dữ liệu phải thay
 
-- Cả ba bộ ước lượng cũ đã đối chiếu với tệp lưu riêng. SHA-256 tuyến tính M3 là 015ca41f876987214df5466bfd2e05752fcc3967891f5025c831aad2fcbc30dd theo [R10](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json). SHA-256 mô hình Q là b20a9ca27ad3b4ad6200ae57f3b6eedb765626b25731f0e36d4f39aba4185dd8 theo [biên nhận fit](../../artifacts/10_extension/v5/post_c3b/r10/receipts.json). Bộ chỉnh paired SHA-256 016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214 khớp [R13](../../artifacts/10_extension/v5/post_c3b/r13/training.json). Mọi mô hình mới cần có SHA riêng trước khi khóa phép xác nhận. Không đưa tệp hệ số, trọng số hay khóa vào Git.
+- Đã đối chiếu sáu bộ tham số với tệp lưu riêng. SHA-256 tuyến tính M3 là 015ca41f876987214df5466bfd2e05752fcc3967891f5025c831aad2fcbc30dd theo [R10](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json). SHA-256 mô hình Q là b20a9ca27ad3b4ad6200ae57f3b6eedb765626b25731f0e36d4f39aba4185dd8 theo [biên nhận fit](../../artifacts/10_extension/v5/post_c3b/r10/receipts.json). Bộ chỉnh paired SHA-256 016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214 khớp [R13](../../artifacts/10_extension/v5/post_c3b/r13/training.json). Ba tệp NPZ của R16 đã kiểm với [biên nhận huấn luyện](../../artifacts/10_extension/v5/post_c3b/r16/training.json), gồm fitboth, fitx và fits. Xác nhận mới phải tính lại các đặc trưng của chính dữ liệu mới. Không đưa tệp hệ số, trọng số hay khóa vào Git.
 - Tính lại utility, độ tương đồng với đầu vào, độ biến thiên điều biến và các đặc trưng M3 chỉ từ tín hiệu mới. Dùng hệ số chuẩn hóa, hệ số tuyến tính, cây và ngưỡng đã học. [Mã Q](../../scripts/v38/method10.py) nhận giá trị đặc trưng, không sử dụng quyết định cũ. [Bản M3 gốc](../../scripts/v37/m3route.py) có kích thước cố định cho Val, không thể dùng trực tiếp cho mẫu có cỡ khác.
 - Hai đối chứng R1_matched_k0 và R1_matched_k5 dùng thứ hạng rủi ro theo lô với số vị trí bằng số đoạn có utility dưới 0,5. Đây là quy tắc phụ thuộc lô. Phải khóa thứ tự định danh, xử lý hòa và thời điểm cố định quyết định trước khi chấm. Nếu mục tiêu là chính sách đã triển khai trên đoàn hệ, giữ mặt nạ mới cố định sau suy luận rồi mới lấy mẫu lại theo nguồn như trong R10. Không mô tả đây là quy tắc độc lập từng đoạn. Không lấy thứ hạng đã quan sát trên Val hoặc chọn ngưỡng từ điểm của đoàn hệ mới.
 - Chạy lại bộ chấm đã khóa trên từng dạng sóng mới, tự ghép đúng hàng sau khi đã cố định quyết định. FAD dùng cả tập embedding đúng theo từng lượt. Không trộn điểm FAD tuyến tính hoặc lấy trung bình FAD theo clip.
@@ -30,3 +31,6 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 [Hàm với số đoạn bất kỳ](../../scripts/v38/frozen_routes.py) và [phạm vi dự kiến kiểm](SELF_REVIEW_SCREEN03_DESIGN.md) tách khóa phá hòa khỏi thứ tự đọc tệp. Ứng dụng thực tế cần tạo khóa trước khi xem tín hiệu, tính quyết định một lần trên đầy đủ lô đã đăng ký rồi ghép chính sách. Không mang thứ tự mẫu cũ sang tập mới. Quy tắc theo lô cần báo riêng khi diễn giải kết quả cho từng bản nhạc.
 
 Đã [kiểm mã với chín cỡ lô](SELF_REVIEW_SCREEN03.md). Không thấy thay đổi quyết định ngoài dự kiến. Vẫn thiếu xác minh trích xuất đủ 30 đặc trưng M3 từ tín hiệu thật cho tuyến mới. Các trường hợp kiểm thử không thay cho xác nhận.
+
+
+[Kiểm trích đặc trưng](SELF_REVIEW_SCREEN04_DESIGN.md) tách mạng utility của V5 khỏi bộ giải mã, sử dụng tín hiệu phát triển. Dù đạt, phép kiểm này cũng không thay bước tạo mọi đầu vào trên nguồn mới hoặc xác nhận R3.

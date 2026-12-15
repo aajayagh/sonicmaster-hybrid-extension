@@ -88,3 +88,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Chỉnh mức theo phân vị ở ô thời gian và tần số
 
 [Tiền lệ](../../learn/v38_19_quantile.md) và [phản biện R16](SELF_REVIEW_R16_DESIGN.md). R13 chỉ dùng mức điều chỉnh tuyến tính theo dải, chưa tách trường hợp cần sửa ở từng vùng khỏi vùng có dự báo bất định. Dùng hai tín hiệu để dự báo trực tiếp ba phân vị mức sạch cục bộ từ các nguồn train. So với mạng một tín hiệu, phép sửa trung vị, độ rộng trung bình theo thời gian và toàn bộ hệ R15. Ước tính 1–6 giờ GPU và 6–18 giờ CPU theo tổng thời gian worker. Có thể dịch phân phối từ crop tới bài dài, làm hỏng nền yếu hoặc độ rộng chỉ đóng vai trò giảm can thiệp. Đóng hướng nếu cả hai ứng viên không vượt cận. Không diễn giải độ rộng thành xác suất bao phủ hoặc ưu thế nghe.
+
+### Lỗi không gian có thể bị che khuất khi đánh giá mono
+
+[Đối chiếu R15](SELF_REVIEW_R15.md) cho thấy cùng điểm PQ và cận SSIM dương vẫn chưa loại trừ vi phạm thuộc tính stereo. [Tài liệu về tổng, hiệu và hướng trái phải](../../learn/v38_20_spatial.md) cho thấy không thể tách vấn đề này chỉ bằng tỷ số RMS. [Thiết kế R17](SELF_REVIEW_R17_DESIGN.md) kiểm theo từng thành phần, giữ nguyên toàn bộ phép so cũ, thêm phép đo mô tả quan hệ pha và phân bố năng lượng giữa hai kênh. Chi phí ước 7–19 giờ CPU cộng dồn. Nếu chỉ sửa được stereo mà không vượt mốc SSIM ở cùng PQ thì không chọn. Không có kết quả trong ghi chú thiết kế này.

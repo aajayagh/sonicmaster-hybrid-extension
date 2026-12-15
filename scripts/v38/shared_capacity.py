@@ -8,6 +8,9 @@ def concurrent_cpu(api, ref, other):
     check()
     if other=='r16':
         from . import round16 as m
+        allowed=(*m.RENDERS,'summary')
+    elif other=='r17':
+        from . import round17 as m
         allowed=m.RENDERS
     elif other=='r15':
         from . import round15 as m
@@ -33,3 +36,17 @@ def concurrent_cpu(api, ref, other):
     bound=verify_remote(api,ref,pin['sha'],cpu=True)
     assert bound==dict(ref=ref,version=1,sha256=pin['sha'],private=True,gpu=False,internet=False)
     return key
+
+
+def activation_gpu(api,ref):
+    from . import screen04_dispatch as m
+    check()
+    assert ref==m.REF and m.OWNER==PRIMARY
+    ticket=read(m.TICKET)
+    ack=read(m.ACK)
+    assert all(ack[k]==v for k,v in ticket.items()) and ticket['gpu']
+    assert ticket['ref']==ref and ticket['owner']==PRIMARY
+    pin=m.audit()
+    assert ticket['job_sha']==pin['kernel'] and pin['binding']['protocol']==m.PROOF
+    remote=verify_remote(api,ref,pin['kernel'],cpu=False)
+    assert remote==dict(ref=ref,version=1,sha256=pin['kernel'],private=True,gpu=True,internet=False)

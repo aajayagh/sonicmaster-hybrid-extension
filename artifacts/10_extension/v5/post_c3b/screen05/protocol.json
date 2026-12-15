@@ -1,0 +1,45 @@
+{
+  "id": "screen05",
+  "stage": "linear_parity",
+  "registered_vn": "2026-12-16T00:58:03+07:00",
+  "base_revision": "a3d049cfc69b2f4324d2a1517b7bf281be344cba",
+  "seed": 42,
+  "draws": 10000,
+  "sizes": [
+    9,
+    40,
+    83
+  ],
+  "cases": [
+    "positive",
+    "negative",
+    "outside",
+    "switch",
+    "flat"
+  ],
+  "split": "2e15045d516e9fc24ee4c37b7891d3f806154bdda940fd14a8e7616c4b32506e",
+  "clean_manifest": "490c5d8e583bff3486daba973c403419fe59432e9213e780ec8539a9c23de725",
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v38/fixed_slope.py": "30b704aba8b027a6a3894a9a145e794e5ccfa9a22807c6f2af7aa7087717d29d",
+    "scripts/v38/screen05_worker.py": "490c5d8e583bff3486daba973c403419fe59432e9213e780ec8539a9c23de725",
+    "scripts/v38/reference_match.py": "c85674681ccadce66039906e0e87221de477e3e8b37ada8ef63311364afcd972",
+    "scripts/v38/worker07.py": "094dac3e9501fc5d7fd253b99ebd93de6e68be5f9e3edf59e5c9997a72281c64"
+  },
+  "question": "Does the optional fixed linear check handle support, a changed optimal chord and invalid input bindings as designed?",
+  "scope": "Only mathematical fixtures. No signal, listener, model prediction, development value or cohort. Not an R2 round or confirmation. No conclusions about coverage or restoration quality.",
+  "procedure": "Use one locked artificial slope of -1/2. Seven rows per artificial group. Shared historical resampling and BCa code. Check the weak dual inequality against every eligible chord on the point, 10000 draws and omissions. Tolerance 1e-12. Endpoints must return no slope. Check that C enters the optimum in switch. Check all sizes including group-delete behavior when divisible by 20.",
+  "pass_rule": "Require corroborated only on positive and switch, inconclusive on negative, outside and flat. Reject changed roster, seed, cohort order, source grouping, prior digest and paired weight digest. Any failure is technical only. Never tune decisions or touch a candidate.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen05-r1",
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "kernel_sources": [],
+    "dataset_sources": [],
+    "platform": "One private offline CPU worker. Check fresh quota, live jobs and lease. No mounts, grants, or repeated execution."
+  }
+}

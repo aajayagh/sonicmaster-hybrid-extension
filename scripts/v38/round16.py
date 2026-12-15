@@ -429,6 +429,16 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
+                if ref==PRIMARY+'/sc203-v38-screen04-r1':
+                    from .shared_capacity import activation_gpu
+                    activation_gpu(api,ref)
+                    gpu+=1
+                    continue
+                if key=='summary' and ref.startswith(owner+'/sc203-v38-r17-'):
+                    from .shared_capacity import concurrent_cpu
+                    concurrent_cpu(api,ref,'r17')
+                    cpu+=1
+                    continue
                 if ref.startswith(owner+'/sc203-v38-r15-'):
                     from .shared_capacity import concurrent_cpu
                     concurrent_cpu(api,ref,'r15')

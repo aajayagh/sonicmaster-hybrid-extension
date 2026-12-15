@@ -57,7 +57,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L','r17':'C'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -103,15 +103,20 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
-    elif run in ('r15','r16'):
+    elif run in ('r15','r16','r17'):
         from .eligibility import evaluate
         reasons,proposal=evaluate(run,spec,result)
-        predecessor='r13' if run=='r15' else 'r15'
+        predecessor={'r15':'r13','r16':'r15','r17':'r16'}[run]
         prior=committed(predecessor,'result')
         assert set(prior['systems'])==set(spec['frozen_controls'])==set(result['technical']['drifts'])
         assert spec['inputs']['r13_result']==SOURCES['r13','result'][2]
         assert spec['compute']['jobs']==[j['proof']['role'] for j in jobs]
-        assert proof['protocol']==result['protocol'] and 0<proof['gpu_seconds']<spec['compute']['gpu_hours_max']*3600
+        assert proof['protocol']==result['protocol']
+        if run=='r17':
+            assert proof['gpu_seconds']==spec['compute']['gpu_hours_max']==0
+            assert not any(v['remote']['gpu'] for v in jobs)
+        else:
+            assert 0<proof['gpu_seconds']<spec['compute']['gpu_hours_max']*3600
         counts=spec['counting']
         assert len(spec['renders'])==counts['new_audio_renders']
         assert len(names)+len(spec['ablation'])==counts['new_variants']
@@ -119,7 +124,7 @@ def section(run, macros):
         assert all(result['gates'][k]==v for k,v in prior['gates'].items())
         assert all(result['leave_source_out'][k]==v for k,v in prior['leave_source_out'].items())
         assert len(reasons)==len(names) and proposal==result['decision']['proposed']
-        last='Y' if run=='r15' else 'V'
+        last={'r15':'Y','r16':'V','r17':'L'}[run]
         assert counts['previous_registered']==macros[last+'Registered']
         assert counts['registered_through_'+run]==counts['previous_registered']+counts['new_variants']
         for kind,value in dict(Registered=counts['registered_through_'+run],
@@ -167,7 +172,7 @@ def section(run, macros):
                     pair=result['paired_contrasts']['g100k5_minus_'+arm][metric]
                     macros['VD'+tag+code]=fmt(pair['estimate'],6)
                     macros['VD'+tag+code+'CI']=interval_item(pair,'ci95',6)
-        else:
+        elif run=='r16':
             assert jobs[-1]['source']['r15_result']==SOURCES['r15','result'][2]
             assert jobs[-1]['source']['r15_receipts']==SOURCES['r15','receipts'][2]
             assert proof['networks']==result['technical']['networks']
@@ -175,6 +180,17 @@ def section(run, macros):
             assert all(j['proof']['payload']==proof['networks'][j['proof']['role']] for j in jobs[:3])
             macros.update(LParams=f"{train['parameters']:,}",LEpochs=train['epochs'],LSeed=train['seed'],
                           LBatch=train['batch'],LRate=train['lr'],LQuantiles=', '.join(map(str,train['quantiles'])))
+        else:
+            assert jobs[-1]['source']['r16_result']==SOURCES['r16','result'][2]
+            assert jobs[-1]['source']['r16_receipts']==SOURCES['r16','receipts'][2]
+            assert spec['inputs']['r15_extraction']==SOURCES['r15','extraction'][2]
+            assert spec['inputs']['view_manifest']==result['technical']['views_sha']==proof['views_sha']
+            assert spec['inputs']['residual']==result['technical']['model_sha']
+            assert len(jobs)==14 and len(jobs[:5])==counts['new_audio_renders']
+            assert all(j['proof']['views_sha']==proof['views_sha'] for j in jobs[:5])
+            stereo=result['spatial']['stereo']
+            assert (stereo['sources'],stereo['clips'])==(macros['VTagSources'],macros['VTagged'])
+            macros.update(CTimed=jobs[0]['proof']['timed_clips'],CViews=len(spec['views'])+1)
     elif run=='r13':
         training=committed('r13','training')
         assert training['protocol']==result['protocol'] and training['protocol_commit']==proof['protocol_commit']
@@ -363,7 +379,7 @@ def section(run, macros):
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
-    if run in ('r15','r16'):
+    if run in ('r15','r16','r17'):
         def fixed(pair):
             a,b=pair
             row=result['paired_contrasts'][a+'_minus_'+b]
@@ -410,6 +426,45 @@ def section(run, macros):
                     yield fmt(result['guards'][arm][k]['guard'],5)
                 yield interval_item(result['guards'][arm]['stereo'],'ci95',5)
             extra['r15_absolute.tex']=table(projection,['paired','neg','lr','neglr','anchor','g100k5'])
+        elif run=='r17':
+            pairs=[(a,b) for a in names for b in ['k05','paired','neg','g100k5','n100k5','h100k5',
+                                                    *spec['renders']] if a!=b]
+            def diagnostic_row(item):
+                key,caption=item
+                yield caption
+                for group in ('all','stereo'):
+                    v=result['spatial'][group]['summaries'][key]
+                    assert v['valid_draws']==spec['stats']['draws']
+                    assert v['omissions']==result['spatial'][group]['sources']
+                    yield fmt(v['estimate'],6)
+                    yield interval_item(v,'ci95',6)
+                    yield fmt(v['omit_min'],6)
+                    yield fmt(v['omit_max'],6)
+            probes=[('mid_loss','Mid loss'),('side_loss','Side loss'),('excess_loss','Side minus mid'),
+                    ('raw_p','Raw P bias'),('raw_f','Raw F bias'),('raw_f_minus_p','Raw F minus P')]
+            probes += [(a+'_'+suffix,a+' '+label) for a in spec['renders'] for suffix,label in
+                       [('signed','bias'),('cov_vs_A0','cov. gap')]]
+            extra['r17_spatial.tex']=table(diagnostic_row,probes)
+            def components(key):
+                title,block=key
+                yield title
+                for field in ('pq','ssim','kl1000','fad_clap'):
+                    span='paired_percentile_ci95' if field=='fad_clap' else 'ci95'
+                    yield fmt(block[field]['estimate'],6)
+                    yield interval_item(block[field],span,6)
+            rows=[(a+' vs. '+b,result['paired_contrasts'][a+'_minus_'+b])
+                  for a,b in spec['importance']['effects'].values()]
+            extra['r17_components.tex']=table(components,rows+[('Interaction',result['interaction'])])
+            def times(j):
+                p=j['proof']
+                assert p['timed_clips']==macros['CTimed']
+                yield p['role']
+                for field in ('cross','postprocess'):
+                    yield fmt(p['timing'][field],2)
+                yield fmt(p['scoring_seconds'],2)
+                yield fmt(p['diagnostic_seconds'],2)
+                yield fmt(p['elapsed'],2)
+            extra['r17_costs.tex']=table(times,jobs[:5])
         else:
             pairs=[(a,b) for a in names for b in ['k05','paired','g100k5',*spec['renders']] if a!=b]
         extra[run+'_controls.tex']=('\\midrule\n'.join(
@@ -495,7 +550,7 @@ def section(run, macros):
         q=result['matched'].get(arm,{}).get('simple',{})
         mix=q.get('mixture') or {}
         keep=result['coverage'].get(arm)
-        if run in ('r15','r16') and arm in spec['renders']:
+        if run in ('r15','r16','r17') and arm in spec['renders']:
             assert keep is None
             keep=1.0
         table_out.writerow([arm,'candidate' if arm in names else 'control',x['pq'],x['ssim'],x['kl1000'],
@@ -742,7 +797,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -774,13 +829,17 @@ def generate(runs):
     if 'r16' in runs:
         log+=['','L denotes predicted clean levels. Training settings and identities use L protocol and '
               'receipts. L result supplies the matched contrasts, local width comparison and sensitivity.']
+    if 'r17' in runs:
+        log+=['','C denotes the crossed mid and side interventions. C result supplies the control contrasts, '
+              'interaction and spatial diagnostics. C receipts supply component and full worker times. '
+              'C uses the frozen V views and retains the entire L panel.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

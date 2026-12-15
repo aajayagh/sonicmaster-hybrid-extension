@@ -25,3 +25,11 @@ Under the null that at least one required inequality fails, pick one true compon
 The check concerns expected PQ and SSIM of signal-independent randomization. It establishes no result about the FAD of a mixture, a realized assignment, listener preference or the engineering criteria. Preserve and report the original verdict even when the secondary check disagrees.
 
 [References and applicability](../../learn/v38_15_dual.md)
+
+## Implementation and use
+
+The [Kaggle helper](../../scripts/v38/fixed_slope.py) separates development from confirmation. It can prepare a plan only for the existing primary proposal after a technical pass, the point criteria and an adjusted matched pass. It preserves the archived endpoint pair, sorts the pair by PQ and records the slope with a lossless hexadecimal representation. An endpoint tie or lack of strict bracketing leaves the secondary analysis unavailable. No alternative pair is substituted.
+
+An independent protocol would pin the complete plan, the source sequence, the ordered clip keys and the development result hash before generating data. The reducer would take exactly the primary score vectors in point, bootstrap, individual omission and group omission order. It checks the hash of the paired multiplicities and requires the complete ordered control list. It reports both signed support checks and every control contrast with the nominal paired recording BCa interval, omission extrema and counts. A missing interval, incomplete support for the primary comparison or a constant bootstrap distribution prevents a positive secondary conclusion. An inapplicable secondary check does not affect the primary verdict.
+
+The [metadata tests](../../scripts/v38/test_fixed_slope.py) cover changed control order, missing and duplicate controls, invalid endpoints, malformed slopes and altered evidence. No slope has been selected. No cohort has been formed. A [separate private protocol](../../artifacts/10_extension/v5/post_c3b/screen05/protocol.json) tests the numerical path on constructed arrays before any proposed use. These functions have no role in R16 or R17 selection.

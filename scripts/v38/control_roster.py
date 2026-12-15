@@ -18,19 +18,36 @@ def bindings():
                 paired=committed('r13','training')['fit_sha256'])
 
 
-def verify_cache():
+def frozen_weights(last):
+    weights=bindings()
+    if last in ('r16','r17'):
+        spec=committed('r16','protocol')
+        training=committed('r16','training')
+        require(training['protocol']==SOURCES['r16','protocol'][2] and
+                training['protocol_commit']==SOURCES['r16','protocol'][1],'training registration')
+        learned={row['proof']['role']:row['proof']['payload'] for row in training['jobs']}
+        require(learned==training['networks'] and set(learned)==set(spec['predictors'].values()),
+                'quantile networks')
+        require(len(set(learned.values()))==len(learned)==3,'network collision')
+        weights.update(learned)
+    return weights
+
+
+def verify_cache(last='r15'):
     from .paper_env import PAPER
     root=PAPER.parent
     paths={'m3':root.parent/'v37/pull/sc203-v37-m3fit-r1/linear.json',
            'q':root/'r10/collected/fit/models.json','paired':root/'r13/collected/fit/residual.json'}
-    for name,h in bindings().items():
+    for role in ('fitboth','fitx','fits'):
+        paths[role]=root/'r16/collected'/role/'network.npz'
+    for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
-    require(last in ('r15','r16'),'unsupported roster')
-    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16') if n<=last}
+    require(last in ('r15','r16','r17'),'unsupported roster')
+    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17') if n<=last}
     direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
     routes={}
     def rule(arm,role,kept):
@@ -55,7 +72,7 @@ def registry(last):
         role='cohort_rank' if arm.startswith('R1_matched_') else 'train_threshold'
         require(arm.endswith(('k5','k0')),'unknown risk version')
         rule(arm,role,'k05' if arm.endswith('k5') else 'M0')
-    for r in ('r11','r13','r15','r16'):
+    for r in ('r11','r13','r15','r16','r17'):
         if r not in registers:
             continue
         spec=registers[r]
@@ -87,14 +104,14 @@ def dependencies(last):
         plans[proposal]=dict(comparators=len(controls),evaluated_policies=len(arms),
                              direct_outputs=sorted(required),intermediate_only=sorted(required-arms),
                              routed=len(arms&set(routes)))
-    return dict(stage='design_only',protocol=SOURCES[last,'protocol'][2],models=bindings(),plans=plans)
+    return dict(stage='design_only',protocol=SOURCES[last,'protocol'][2],models=frozen_weights(last),plans=plans)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16'))
+    p.add_argument('run',choices=('r15','r16','r17'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:
-        verify_cache()
+        verify_cache(args.run)
     print(json.dumps(dependencies(args.run),indent=2))

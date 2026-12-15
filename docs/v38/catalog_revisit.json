@@ -1,0 +1,33 @@
+{
+  "previous": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+  "manifest": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "missing": 6,
+  "maxcaps": {
+    "revision": "13090d785d071dcd617636deaa4a9775936ac995",
+    "dated_files": {
+      "2017-06-22": 1081,
+      "2017-06-27": 1179,
+      "2017-07-02": 1118,
+      "2017-07-07": 1129,
+      "2019-02-02": 1101,
+      "2019-03-04": 1137,
+      "2019-03-09": 1141,
+      "2019-03-14": 1190,
+      "2019-03-19": 1176,
+      "2019-05-03": 1072,
+      "2022-04-07": 1120
+    },
+    "matched_ids": 0
+  },
+  "openverse": {
+    "query": "source=jamendo, quoted title only, filter_dead=false, page_size=20",
+    "pages": 39,
+    "returned_entries": 723,
+    "queries_at_240": 2,
+    "normalized_title_and_duration": 0,
+    "matched_landing_ids": 0
+  },
+  "files": 50,
+  "receipt_sha256": "07e0ffd5ecb3d148a85e26d2d228c9d176983b3f8644aeaa757e05bfa0dc642f",
+  "scope": "Metadata replay only. No new verified attribution. No source selected, generated or scored."
+}

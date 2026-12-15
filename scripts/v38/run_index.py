@@ -77,6 +77,10 @@ def entries(through=None):
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
+        if name=='screen04':
+            kind='activation_parity'
+        if name=='screen05':
+            kind='linear_parity'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -166,6 +170,18 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen05':
+            check(result['stage']==kind and result['constructed_only'] and result['passed'] and
+                  not result['performance_scored'] and result['proposed'] is None and
+                  rec['proof']['meta']==cfg['clean_manifest'] and rec['remote']['ref']==cfg['compute']['ref']
+                  and not rec['remote']['gpu'] and not rec['proof']['gpu'],'linear check scope')
+        if name=='screen04':
+            check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
+                  and rec['proof']['meta']==cfg['clean_manifest'] and rec['remote']['ref']==cfg['compute']['ref']
+                  and rec['remote']['gpu'] and rec['proof']['gpu'],'activation replay scope')
+            check(rec['gpu_seconds']==rec['proof']['elapsed']<=3600*cfg['compute']['gpu_hours_max']
+                  and rec['gpu_free']>=cfg['compute']['minimum_quota'],'activation replay budget')
+            check(rec['prior']==cfg['screen03_result']==record(BASE+'/screen03/result.json')[2],'prior check')
         if name=='r14':
             check(rec['source']['build']==rec['proof']['build'] and rec['proof']['revision']==reg,
                   'Diagnostic binding')
@@ -174,7 +190,7 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15','r16')
+        mixed=name in ('r13','r15','r16','screen04')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
         if name in ('r15','r16'):
             stage='training' if name=='r16' else 'extraction'
@@ -183,6 +199,19 @@ def entries(through=None):
             check(early_sha==rec[stage] and early['protocol_commit']==reg and
                   early['protocol']==registration and early['jobs']==systems[:prefix] and
                   early['gpu_seconds']==rec['gpu_seconds'],name+' preliminary receipt mismatch')
+        if name=='r17':
+            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'] and len(systems)==14,
+                  'R17 worker assignment')
+            check(not any(s['remote']['gpu'] for s in systems) and rec['gpu_seconds']==0,'R17 CPU only')
+            check(rec['cpu_worker_wall_seconds']==sum(s['proof']['elapsed'] for s in systems)
+                  and rec['cpu_worker_wall_seconds']<cfg['compute']['cpu_hours_max']*3600,'R17 CPU budget')
+            check(systems[-1]['source']['r16_result']==record(BASE+'/r16/result.json')[2] and
+                  systems[-1]['source']['r16_receipts']==record(BASE+'/r16/receipts.json')[2],'R17 frozen panel')
+            check(result['technical']['model_sha']==cfg['inputs']['residual'] and
+                  result['technical']['views_sha']==cfg['inputs']['view_manifest'],'R17 frozen sources')
+            check(cfg['inputs']['r15_extraction']==record(BASE+'/r15/extraction.json')[2] and
+                  all(s['proof']['views_sha']==cfg['inputs']['view_manifest'] for s in systems[:5]),
+                  'R17 reuses registered views')
         if name=='r16':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R16 allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,'R16 devices')
@@ -220,7 +249,10 @@ def entries(through=None):
         seconds=sum(j['proof']['elapsed'] for j in systems if not j.get('remote',j)['gpu'])
         check(math.isclose(seconds,rec.get('cpu_worker_wall_seconds',rec.get('worker_seconds',seconds)),
                            rel_tol=1e-10),name+' time mismatch')
-        check(0<seconds<3600*cfg['compute']['cpu_hours_max'],name+' time cap')
+        if name=='screen04':
+            check(seconds==0 and cfg['compute']['cpu_hours_max']==0,'no CPU worker')
+        else:
+            check(0<seconds<3600*cfg['compute']['cpu_hours_max'],name+' time cap')
         for j in systems:
             p=j['proof']
             remote=j.get('remote',j)
@@ -234,7 +266,7 @@ def entries(through=None):
             if quantile_fit:
                 check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
                       'R16 training assignment')
-            on_gpu=quantile_fit or is_fold or (name=='r15' and p['role']=='views')
+            on_gpu=name=='screen04' or quantile_fit or is_fold or (name=='r15' and p['role']=='views')
             check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')
             if is_fold:
                 row=cfg['train']['jobs'][p['index']]

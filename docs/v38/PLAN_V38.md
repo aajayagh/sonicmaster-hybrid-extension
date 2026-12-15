@@ -63,3 +63,10 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 ## Kiểm bản qua R15
 
 [Đánh giá riêng](SELF_REVIEW_V_DRAFT.md) còn reject. Tách giả thuyết về tính nhất quán không gian khỏi giả thuyết cải thiện chỉ số mono. Nếu R16 đạt cả hai, ưu tiên kiểm ứng viên đã đăng ký cho R3. Nếu chưa đạt, chuẩn bị sẵn thiết kế can thiệp tính tổng và hiệu, đối chứng cùng số lượt suy luận, sai số có dấu cùng nguồn và đánh giá chi phí riêng. Chỉ chuyển sang R3 sau kiểm độc lập về lựa chọn, quyền và nguồn.
+
+## Tách kênh và kiểm đường trích xuất
+
+- R17 kiểm [hai cách ghép](SELF_REVIEW_R17_DESIGN.md) với hai ô lịch sử và ba đối chứng mới. Được kết xuất trong chỗ trống của chủ gốc, chỉ gộp khi R16 có biên nhận đầy đủ trong Git. Ưu tiên kiểm R16 và xác nhận nếu đủ điều kiện. Không dùng kết quả giữa chừng hoặc chọn lại sau xác nhận.
+- [screen04](SELF_REVIEW_SCREEN04_DESIGN.md) sử dụng riêng phần utility để kiểm trên 560 cặp. Chưa xác nhận được ma trận kích hoạt gốc. Đăng ký giới hạn thời gian, kiểm đủ quota và chỗ trước khi dùng GPU. Không trừ chỗ CPU cho phiên này.
+- Chưa có phương pháp được đề cử. Trong khi thu kết quả, rà soát nguồn và điều kiện xác nhận, kiểm cấu trúc gói và tính tái lập. Nếu chưa đạt, tìm cách thay đổi đầu ra dựa trên thông tin thật còn thiếu, không quét mức pha trộn theo điểm Val.
+- [screen05](SELF_REVIEW_SCREEN05_DESIGN.md) kiểm phép so tuyến tính bổ sung trên mảng dựng trước khi cân nhắc cho R3. Không dùng để thay cổng chính.
