@@ -40,7 +40,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r10','r11'],required=True)
+    p.add_argument('--through',choices=['r10','r11','r12'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
@@ -83,10 +83,14 @@ def main():
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
     allowed={name+'_policies.csv' for name in 'UDMQ'}|{'supplement.pdf'}
-    if args.through=='r11':
+    if args.through in ('r11','r12'):
         allowed.add('W_policies.csv')
         assert 'r11_matched' in (tmp/'main.tex').read_text()
         assert 'r11_controls' in (tmp/'supplement.tex').read_text()
+    if args.through=='r12':
+        allowed.add('J_policies.csv')
+        assert 'r12_matched' in (tmp/'main.tex').read_text() or 'r12_matched' in (tmp/'supplement.tex').read_text()
+        assert 'r12_controls' in (tmp/'supplement.tex').read_text()
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

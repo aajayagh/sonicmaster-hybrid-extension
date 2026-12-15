@@ -1,0 +1,82 @@
+{
+  "metadata": {
+    "zip_metadata_sha256": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+    "subsets": {
+      "small": {
+        "roster": 8000,
+        "artist_id_conflicts": 0,
+        "unique_tracks": 601,
+        "distinct_artist_ids": 126,
+        "by_url": {
+          "https://creativecommons.org/licenses/by/4.0/": 547,
+          "https://creativecommons.org/publicdomain/zero/1.0/": 54
+        }
+      },
+      "medium": {
+        "roster": 25000,
+        "artist_id_conflicts": 0,
+        "unique_tracks": 1224,
+        "distinct_artist_ids": 183,
+        "by_url": {
+          "https://creativecommons.org/licenses/by/4.0/": 1117,
+          "https://creativecommons.org/publicdomain/zero/1.0/": 107
+        }
+      },
+      "large": {
+        "roster": 106574,
+        "artist_id_conflicts": 0,
+        "unique_tracks": 6005,
+        "distinct_artist_ids": 908,
+        "by_url": {
+          "https://creativecommons.org/licenses/by/4.0/": 4991,
+          "https://creativecommons.org/publicdomain/zero/1.0/": 1014
+        }
+      }
+    },
+    "raw_missing_in_processed": 67
+  },
+  "base_url": "https://os.unil.cloud.switch.ch/fma/",
+  "head_only": [
+    {
+      "name": "fma_small.zip",
+      "at": "2026-12-15T16:50:52+07:00",
+      "http": 200,
+      "bytes_read": 0,
+      "length": "7679594875",
+      "accept_ranges": "bytes",
+      "etag": "\"0c99b6eda4ec8d7f62f635c4f65d7c9f-1465\"",
+      "last_modified": "Tue, 09 May 2017 13:17:50 GMT"
+    },
+    {
+      "name": "fma_medium.zip",
+      "at": "2026-12-15T16:50:53+07:00",
+      "http": 200,
+      "bytes_read": 0,
+      "length": "23825005356",
+      "accept_ranges": "bytes",
+      "etag": "\"5f09d48481a7c6d4c8035156c5bc5b2e-4545\"",
+      "last_modified": "Tue, 09 May 2017 13:17:49 GMT"
+    },
+    {
+      "name": "fma_large.zip",
+      "at": "2026-12-15T16:50:54+07:00",
+      "http": 200,
+      "bytes_read": 0,
+      "length": "100306112191",
+      "accept_ranges": "bytes",
+      "etag": "\"150d434dec77ecfcfa78aea547235a0f-9566\"",
+      "last_modified": "Tue, 09 May 2017 13:17:48 GMT"
+    },
+    {
+      "name": "fma_full.zip",
+      "at": "2026-12-15T16:50:55+07:00",
+      "http": 200,
+      "bytes_read": 0,
+      "length": "943642698636",
+      "accept_ranges": "bytes",
+      "etag": "\"c757fa5ec96c9b6125ac0ce7c1008d8e-10000\"",
+      "last_modified": "Tue, 09 May 2017 13:17:48 GMT"
+    }
+  ],
+  "scope": "Catalog labels and historical HTTP HEAD only. No archive member, recording, rights or cohort verified."
+}

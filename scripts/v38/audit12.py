@@ -52,6 +52,10 @@ def receipts(rev):
             if key=='summary':
                 require(pin['source']['scores']=={k:mapping[k] for k in RENDERS},'scoring record drift')
                 require(pin['source']['parts']==[mapping[f'part{i}'] for i in range(8)], 'input drift')
+                require(pin['source']['mass']=={k:digest(collected(k)/'mass.json') for k in RENDERS},
+                        'displacement receipt drift')
+                require(pin['source']['reduction']==read(LOCAL/'stage-verified.json')['manifest'],
+                        'reduction manifest drift')
                 require(proof['payload']==digest(collected(key)/'result.json'), 'reducer payload')
             else:
                 i=plan['index']
@@ -66,6 +70,13 @@ def receipts(rev):
                 'scope')
         require(all(v['resource']==WAVES and v['protocol']==PROOF and v['role']=='READER' and v['private'] for v in events), 'privilege')
         require(events[-1]['http'] in (403,404) and not events[-1]['can_read'], 'live reader')
+        require(all(v['manifest']==read(LOCAL/'waves-verified.json')['manifest'] for v in events),
+                'grants bound to different input')
+        require(all(v==read(LOCAL/'access'/(owner+'-'+v['action']+'.json')) for v in events),
+                'private and published permission receipts differ')
+        assigned=[card for card in cards if card['remote']['ref'].split('/')[0]==owner]
+        require(len(assigned)==2 and all(events[2]['time']<=card['time']<=card['ack']<=events[3]['time']
+                                         for card in assigned), 'reader assignment or lease time')
     elapsed=sum(card['proof']['elapsed'] for card in cards)
     require(0 < elapsed < LIMIT, 'time budget')
     return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,cpu_worker_wall_seconds=elapsed,gpu_seconds=0,

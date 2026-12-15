@@ -111,3 +111,9 @@
 
 - 2026-12-15T16:36:53+07:00 · Rà soát tái lập phát hiện 31 liên kết đến screen01 và screen02 đã ghép nhầm đường dẫn tuyệt đối vào đường dẫn tương đối. Chuyển sang đường dẫn trong Git. Liên kết cũ trong learn/v38_12_temporal.md chỉ hoạt động với symlink riêng. Đã kiểm bản công khai tại ab32b2d, trùng SHA bộ chấm ghim trong V37 và R12. Không đổi mã đo hoặc số liệu.
 - Tách dựng bài khỏi mã cấp quyền Kaggle. Hai lượt dựng Python -S trong đó một lượt dùng bộ đệm TeX mới trùng từng byte với hai PDF và ZIP qua R11. Kiểm dữ liệu Git bằng scripts.v38.evidence_links. Bản trước sửa báo đủ 32 liên kết hỏng, kiểm cả trường hợp đường dẫn tuyệt đối và đi ra ngoài kho. Kết quả này chỉ xác nhận liên kết và tái lập cục bộ.
+
+- 2026-12-15T16:55:49+07:00 · Khép [kiểm danh mục FMA](R3_SOURCE_AUDIT.md). Trên 6.072 ID mang một trong hai nhãn thô CC BY 4.0 và CC0 1.0, 67 không có trong danh mục phát hành. Giữ số ban đầu và số đã đối chiếu tách biệt. Không chọn nguồn, tải nhạc hoặc cấp quyền. API trước đó xác nhận joint và uncertain đã hoàn tất. Cả hai proof đã kiểm đúng 560 ID. Chưa nhận đủ điều kiện cho phần FAD.
+
+- 2026-12-15T16:58:29+07:00 · Đã kiểm mã và thời điểm đăng ký so với LEASE và biên nhận đã commit cho 60 phiên hoàn tất. Hai lượt từ chối R08 được đối chiếu riêng, không cộng vào số phiên hoặc chi phí. Đã giữ trống thời điểm API không được lưu ở R06. Bổ sung kiểm liên kết file mass của bốn worker với bộ gộp R12 và phạm vi quyền thực tế. Không đổi mô hình, phép đo, cỡ mẫu hoặc ngưỡng đã đăng ký.
+
+- 2026-12-15T17:09:20+07:00 · Truy vấn lại goal do Bảo kích hoạt. API trả blocked với updatedAt 2026-12-15T16:30:16+07:00. Không có lệnh đổi trạng thái goal do tác vụ này gửi. Không suy đoán nguyên nhân. Công cụ cập nhật goal không hỗ trợ resume. Đã đối chiếu lịch 15 phút ACTIVE, đúng ID và prompt gốc, giữ nguyên. Đã có proof cho joint và uncertain. Lần kiểm 17:08 VN còn hai phiên thực sự RUNNING qua API, chưa có quyền tạm R12. Tiếp tục công việc.

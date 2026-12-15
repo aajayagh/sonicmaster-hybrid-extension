@@ -56,7 +56,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -102,6 +102,39 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
+    elif run=='r12':
+        counts=spec['counting']
+        assert spec['inputs']['r11_result']==SOURCES['r11','result'][2]
+        assert counts['prior_distinct_new']==macros['WHistory']
+        assert counts['new_candidates']==len(names) and counts['new_controls']==len(spec['ablation'])
+        assert counts['distinct_this_round']==len(result['systems'])
+        assert (macros['Sources'],macros['Clips'])==(result['sources'],result['clips'])
+        assert set(result['technical']['drifts'])==set(spec['frozen_controls'])
+        assert result['decision']['status']=='review_required'
+        assert len(jobs)==len(spec['renders'])+len(spec['compute']['parts'])+1
+        render_proofs={j['proof']['role']:j['proof'] for j in jobs[:len(spec['renders'])]}
+        assert set(render_proofs)==set(spec['renders'])
+        assert all(q['clips']==result['clips'] and q['sources']==result['sources'] for q in render_proofs.values())
+        assert sum(q['clips'] for q in render_proofs.values())==counts['new_audio_clips']
+        assert jobs[-1]['source']['mass']=={k:v['mass'] for k,v in render_proofs.items()}
+        diag=result['technical']['mask_diagnostics']
+        assert set(diag)==set(render_proofs)
+        peak=max(max(v['within_max'],v['between_max']) for v in diag.values())
+        assert 0<=peak<=1e-6
+        transform=spec['transform']
+        assert ', '.join(map(str,spec['cutoffs']))==macros['WCuts']
+        assert all(result['coverage'][a]==result['coverage']['t'+a[1:]] for a in names)
+        assert all(result['paired_contrasts'][a+'_minus_'+k+a[1:]][metric]['valid_draws']==result['draws']
+                   for a in names for k in ('t','v','x','o','z') for metric in ('pq','ssim','kl1000','fad_clap'))
+        macros.update(JVariants=counts['new_variants'],JHistory=counts['total_distinct_new_v38'],
+                      JTotalCandidates=macros['WTotalCandidates']+len(names),
+                      JTotalRenders=counts['new_audio_clips'],JTotalRounds=counts['v38_rounds'],
+                      JWindow=re.search(r'median of width (\d+)',transform).group(1),
+                      JMargin=re.search(r'amplitude margin (\d+)',transform).group(1),
+                      JStrength='0'+re.search(r'joint mask m=(\.\d+)',transform).group(1),
+                      JMassMax=f'{peak:.3g}',JMethods=len(spec['renders']))
+        macros['AllAbsolute']=sum(macros[x+'Absolute'] for x in 'UDMQWJ')
+        macros['AllSelected']=sum(macros[x+'Selected'] for x in 'UDMQWJ')
     elif run=='r11':
         counts=spec['counting']
         assert counts['prior_distinct_new']==macros['History']
@@ -209,13 +242,34 @@ def section(run, macros):
         return '\n'.join(' & '.join(fun(key))+LINE for key in order)+'\n'
     def detail(arm):
         yield arm.replace('_',r'\_')
-        yield fmt(result['coverage'].get(arm,1.) if run=='r11' and arm in spec['renders'] else result['coverage'][arm])
+        yield fmt(1. if arm in spec.get('renders',[]) else result['coverage'][arm])
         yield fmt(result['paired_contrasts'][arm+'_minus_A0']['pq']['estimate'])
         yield interval_item(result['paired_contrasts'][arm+'_minus_A0']['pq'],'ci95',4)
         yield fmt(result['systems'][arm]['ssim'])
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
+    if run=='r12':
+        def ablation(pair):
+            name,control=pair
+            ref=control+name[1:]
+            yield name
+            yield ref
+            contrasts=result['paired_contrasts'][name+'_minus_'+ref]
+            for metric in ('pq','ssim'):
+                value=contrasts[metric]
+                yield fmt(value['estimate'],5)
+                yield interval_item(value,'ci95',5)
+        extra['r12_controls.tex']=table(ablation,[(a,b) for a in names for b in 'tvxoz'])
+        def fad_summary(name):
+            item=result['paired_contrasts'][name+'_minus_A0']['fad_clap']
+            yield name
+            yield fmt(item['estimate'],5)
+            yield interval_item(item,'paired_percentile_ci95',5)
+            yield fmt(item.get('jackknife_estimate',item['estimate']),5)
+            yield interval_item(item,'ci95',5)
+            yield 'Jackknife' if 'jackknife_estimate' in item else 'BCa'
+        extra['r12_fad.tex']=table(fad_summary,names)
     if run=='r11':
         def comparisons(arm):
             yield arm
@@ -379,7 +433,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
               'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
@@ -391,13 +445,17 @@ def generate(runs):
         log+=['','W denotes the temporal waveform experiment. The matched table uses W matched estimates. '
               'The paired control table reads W paired contrasts at the identical utility decision. '
               'The plot remains limited to the routing experiments U, D, M and Q.']
+    if 'r12' in runs:
+        log+=['','J denotes matched spectral displacement. Its point and matched columns, '
+              'same-cutoff ablations and paired FAD intervals read J result. '
+              'The displacement check also binds the J reducer to the four export receipts.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

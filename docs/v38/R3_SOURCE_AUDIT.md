@@ -94,3 +94,17 @@ Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phả
 Không có cờ khác mã trong thí nghiệm. Công cụ này không thay kiểm giấy phép, đầy đủ đoạn đối chiếu hay xác minh tính độc lập của cả bản thu. Dừng khảo sát lưới.
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json)
+
+## Khả năng lấy nguồn FMA trước bước chọn
+
+**Danh mục phát hành chứa ít hơn 67 ID so với số nhãn thô đã kiểm cho CC BY 4.0 và CC0 1.0.** Khi đối chiếu bảng raw_tracks với tracks, còn 6.005 ID trên 908 mã nghệ sĩ trong bản large. Hai bảng khớp mã nghệ sĩ tại tất cả các ID dùng để đếm. Áp dụng quy tắc chứa tập con theo [mã tạo tệp của tác giả](https://github.com/mdeff/fma/blob/master/creation.py). Các hàng lồng nhau, không cộng gộp.
+
+| Phạm vi | Số mã trong bảng phát hành | CC BY 4.0 | CC0 1.0 | Tổng ID có nhãn | Mã nghệ sĩ khác nhau |
+|---|---:|---:|---:|---:|---:|
+| small | 8000 | 547 | 54 | 601 | 126 |
+| medium | 25000 | 1117 | 107 | 1224 | 183 |
+| large | 106574 | 4991 | 1014 | 6005 | 908 |
+
+[Biên nhận](fma_availability.json) · [Mã đối chiếu](../../scripts/v38/fma_availability.py) · [Bảng gốc](fma_catalog.json). Kiểm HTTP HEAD ngày 15/12/2026 tại bốn địa chỉ trong README của nhóm FMA cho phản hồi 200 và tiêu đề chấp nhận vùng byte. Không nhận byte nội dung nào từ các tệp âm thanh. Tiêu đề HTTP chưa chứng minh truy xuất được từ Kaggle, tính toàn vẹn của bất kỳ tệp MP3 nào, giấy phép của bản thu cụ thể hay chất lượng stereo.
+
+Chưa chọn ID, chưa tạo cohort. Trong trường hợp có ứng viên, khóa phiên bản, điều kiện đủ mẫu, quyền từng bài và cách thay thế trước khi sinh. Số nghệ sĩ ở đây chỉ là giới hạn trên của số ID có thể dùng khi lấy tối đa một bài trên mỗi mã. Chưa khử bí danh hoặc giao với các nguồn cũ. Không đưa số này vào số mẫu xác nhận của paper.

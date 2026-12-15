@@ -1,0 +1,141 @@
+"""Build a compact Git-only index of completed V38 workers. No model or metric code."""
+import argparse
+import csv
+from datetime import datetime
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+import re
+import subprocess
+
+ROOT=Path(__file__).resolve().parents[2]
+BASE='artifacts/10_extension/v5/post_c3b'
+OUT=ROOT/'docs/v38/run_index.csv'
+
+
+def git(*args):
+    return subprocess.check_output(['git','-C',str(ROOT),*args])
+
+
+def check(value,message):
+    if not value:
+        raise ValueError(message)
+
+
+def record(path):
+    rev=git('log','-1','--format=%H','--',path).decode().strip()
+    check(re.fullmatch('[0-9a-f]{40}',rev),'Uncommitted file '+path)
+    data=git('show',rev+':'+path)
+    check(data==git('show','HEAD:'+path),'Source changed '+path)
+    return json.loads(data),rev,hashlib.sha256(data).hexdigest()
+
+
+def entries(through=None):
+    lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
+    paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
+    roots=sorted({p.rsplit('/',1)[0] for p in paths
+                  if re.fullmatch(BASE+r'/(?:r0[6-9]|r[1-9]\d+|screen\d+)/result\.json',p)})
+    if through:
+        check(re.fullmatch(r'r[0-9]{2,}',through) and BASE+'/'+through in roots,'Missing completed round')
+        roots=[r for r in roots if r.split('/')[-1].startswith('screen') or
+               int(r.split('/')[-1][1:])<=int(through[1:])]
+    seen=set()
+    for root in roots:
+        name=root.split('/')[-1]
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name=='r09' else 'restoration')
+        screen=kind=='detector'
+        recname='receipt.json' if screen else 'receipts.json'
+        cfg,reg,registration=record(root+'/protocol.json')
+        rec,proofrev,proofsha=record(root+'/'+recname)
+        result,revision,sha=record(root+'/result.json')
+        check(rec['protocol_commit']==reg and result['protocol']==registration,name+' registration')
+        check(cfg.get('id',cfg.get('run_id'))==name,name+' identifier')
+        registered=datetime.fromisoformat(git('log','-1','--format=%cI',reg).decode().strip())
+        check(datetime.fromisoformat(cfg['registered_vn'])<=registered,name+' registration date')
+        systems=rec.get('jobs',[rec])
+        # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
+        refs={row.get('remote',row)['ref'] for row in systems}
+        denied=set()
+        for allocation in rec.get('allocations',[]):
+            for refused in allocation.get('rejections',[]):
+                check(refused['http']==429 and refused['ref']==allocation['original_ref'],
+                      'Unsupported reservation outcome')
+                denied.add(refused['ref'])
+        listed={m.group(1) for line in lease
+                if (m:=re.match(r'^- [\dT:+-]+ ([\w-]+/sc203-v38-'+name+r'-[\w-]+) · ',line))}
+        check(not refs&denied and listed==refs|denied,name+' lease coverage')
+        check(systems and rec.get('gpu_seconds',0)==0,name+' unexpected GPU use')
+        final=systems[-1]['proof']
+        check(final.get('payload',final.get('result_sha256'))==sha,name+' result digest')
+        seconds=sum(j['proof']['elapsed'] for j in systems)
+        check(math.isclose(seconds,rec.get('cpu_worker_wall_seconds',rec.get('worker_seconds',seconds)),
+                           rel_tol=1e-10),name+' time mismatch')
+        check(0<seconds<3600*cfg['compute']['cpu_hours_max'],name+' time cap')
+        for j in systems:
+            p=j['proof']
+            remote=j.get('remote',j)
+            ref=remote['ref']
+            owner,slug=ref.split('/')
+            kernel=remote.get('sha256',remote.get('kernel'))
+            check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
+            seen.add(ref)
+            check(remote['gpu'] is False and owner!='aajayagh','Unexpected account or accelerator')
+            if 'remote' in j:
+                check(remote['private'] and remote['version']==1 and not remote['internet'],ref+' isolation')
+            check(p['protocol']==registration and p['elapsed']>0,ref+' proof')
+            when=j.get('time',j.get('lease'))
+            ack=j.get('ack',j.get('acknowledged',''))
+            check(registered<=datetime.fromisoformat(when),ref+' launch before registration')
+            if ack:
+                check(datetime.fromisoformat(when)<=datetime.fromisoformat(ack),ref+' inverted times')
+            matches=[line for line in lease if ref+' · ' in line and when in line and kernel in line]
+            check(len(matches)==1,ref+' lease mismatch')
+            model=cfg.get('model',{})
+            yield dict(run_id=name,scope=kind,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
+                       cpu_worker_seconds=p['elapsed'],gpu_seconds=0,
+                       protocol_path=root+'/protocol.json',protocol_commit=reg,protocol_sha256=registration,
+                       kernel_sha256=kernel,package_build_sha256=p['build'],
+                       split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
+                       roster_sha256=cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'],
+                       baseline_checkpoint_sha256=model.get('checkpoint_sha256',''),
+                       baseline_seed=model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
+                       weights_sha256=p.get('weights',''),receipt_path=root+'/'+recname,
+                       receipt_commit=proofrev,receipt_sha256=proofsha,result_commit=revision,result_sha256=sha)
+
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--check',action='store_true')
+    parser.add_argument('--through',help='Last committed restoration round to include, e.g. r11')
+    args=parser.parse_args()
+    rows=sorted(entries(args.through),key=lambda x:(x['lease_vn'],x['slug']))
+    check(bool(rows),'No receipt found')
+    stream=io.StringIO()
+    out=csv.DictWriter(stream,fieldnames=rows[0].keys(),lineterminator='\n')
+    out.writeheader()
+    out.writerows(rows)
+    expected=stream.getvalue().encode()
+    if args.check:
+        check(OUT.read_bytes()==expected,'Stale run index')
+    else:
+        from .paper_env import check as guard
+        guard()
+        check(not OUT.is_symlink(),'Symlink')
+        if OUT.exists():
+            prior=OUT.read_bytes()
+            # Only append rows to an existing verified export. Never replace divergent data.
+            old=list(csv.DictReader(io.StringIO(prior.decode())))
+            check(bool(old) and expected.startswith(prior),'Existing index must be an exact prefix')
+            if prior!=expected:
+                with OUT.open('ab') as f:
+                    f.write(expected[len(prior):])
+        else:
+            with OUT.open('xb') as f:
+                f.write(expected)
+    print(len(rows),'verified workers, grouped by',sorted({r['run_id'] for r in rows}))
+
+
+if __name__=='__main__':
+    main()

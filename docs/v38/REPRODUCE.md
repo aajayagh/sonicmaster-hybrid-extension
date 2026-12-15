@@ -10,10 +10,11 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở m�
 
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
+python3 -B -S -m unittest scripts.v38.test_evidence
 python3 -B -S -m scripts.v38.make_tables --through r11 --check
 ```
 
-Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Bỏ cờ --check của lệnh thứ hai để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
+Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Bốn kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh thứ hai để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
 
 ## Dựng bản nội bộ
 
@@ -29,6 +30,10 @@ Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và
 Bản dựng nằm ngoài Git trong .git/v38/paper của clone điều phối, theo tên --tag. Dùng check-w5 và check-w6 ở hai thư mục trên cùng máy. PDF chính 6 trang, SHA-256 2de83ec12dc4ccbaf84ab442a2435051cec60f146b6b3434f3b22639daed90cf. Phụ lục 3 trang, SHA-256 5fdd67530c858cc5d55867e9df8a01b3b09b1850cf3fb495a4ec3f42b2cc7cbf. ZIP 109911 byte, SHA-256 deb9c5cb439df3ada96bb55835d17d7dc7172f8c59dfe30a31c100316c00d045. Hai lần dựng trùng byte. ZIP chứa phụ lục và năm bảng U, D, M, Q, W. Biểu đồ U, D, M, Q và các bảng G, W trong bài sinh từ Git, xem [bản đồ](paper/SOURCE_MAP.md). Bản cũ đến R10 ở b025615. Không phát hành hoặc nộp.
 
 Đã kiểm riêng với Python -S để loại các gói site-packages, sau đó tải lại class, style và phông vào thư mục TeX trống. Các tệp PDF và ZIP qua R11 ở hai lượt verified-w-stdlib1 và verified-w-clean1 trùng từng byte với check-w6. Cùng máy và TeX Live, chưa phải kiểm tái lập ở hệ điều hành khác. Mã chấm điểm dùng khi đo có trong [nguồn công khai theo commit](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py). Hash trùng worker V37 và giao thức R12. Không cần tải bộ chấm để dựng bản thảo.
+
+## Chỉ mục phiên hoàn tất
+
+[Danh sách 60 phiên qua R11 và hai phép kiểm công cụ](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r11 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -83,3 +88,5 @@ Từ [đăng ký](../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) t�
 Đối chiếu [giao thức](../../artifacts/10_extension/v5/post_c3b/screen01/protocol.json) và [sổ chạy](../../artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Lệnh `"$P" -B -m scripts.v38.screen_audit` kiểm lại các tệp gốc và mã đã đóng gói trên máy điều phối. Mã screen_worker chỉ chạy trên Kaggle CPU. Không tái gửi phiên. [Bảng công khai](../../artifacts/10_extension/v5/post_c3b/screen01/summary.csv) không có tên bản thu, vân tay hoặc đường dẫn media.
 
 Screen02 giữ các hàm đặc trưng và lấy mẫu lại đã băm của screen01. [Giao thức](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) và [bảng số liệu](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv). `"$P" -B -m scripts.v38.screen02_audit` kiểm 36 hàng, giá trị lồng nhau, hợp đồng về ID, SHA và biên nhận. Không tái chạy tác vụ trên Kaggle.
+
+Bổ sung phép kiểm `"$P" -B -m scripts.v38.fma_availability` trên bản fma_metadata.zip đã băm. Chỉ đọc hai bảng metadata để đối chiếu mã, nhãn giấy phép, nhóm phát hành và số mã nghệ sĩ. Đối chiếu tệp [biên nhận](fma_availability.json). Dữ liệu HEAD ghi nhận thời điểm cụ thể, không gửi lại khi kiểm và không bảo đảm truy xuất audio.
