@@ -323,3 +323,10 @@
 - 2026-12-16T06:02:13+07:00 · [Danh mục FMA full](R3_SOURCE_AUDIT.md) có cùng dãy ID với large. Không thể mặc định mọi tệp đều dài hơn. Kiểm lại ngoại tuyến, 10 ca kiểm FMA qua. Không đọc nội dung MP3, không chọn cohort.
 
 - 2026-12-16T06:03:25+07:00 · Đã kiểm input20 đủ 560 đoạn. Sau kiểm kê 266 phiên trên chủ gốc, gửi frame21, API xác nhận hai T và ba P đang chạy. Kiểm lại mục tiêu và đúng một lịch 15 phút giữ nguyên nội dung §12.
+
+- 2026-12-16T06:08:41+07:00 · Đã xác minh đầu nhánh 33013c1 trên origin. Ba lần dựng H trùng byte và [biên nhận phụ thuộc](paper/build_inputs_r18.json) kiểm lại được từ lần dựng độc lập thứ ba. Sổ 165 phiên qua screen12 đã kiểm tiền tố. Danh sách đối chứng R23 đã khớp 188 hệ và toàn bộ SHA bộ dự báo. R23 chưa chạy.
+- [Kiểm FMA full](SELF_REVIEW_FMA_FULL.md) nâng số mã có cờ từ 82 lên 212 khi thêm giao với mã băm bản đầy đủ, kể cả mã có điều khoản khác. Phạm vi 350 mã thuộc 29 nghệ sĩ theo quy tắc metadata giữ nguyên. Không có truy cập mục nhạc hoặc dữ liệu khóa.
+
+- 2026-12-16T06:10:30+07:00 · Đã đối chiếu lại bộ đệm của 188 đối chứng và tạo trước năm gói kết xuất R23 theo đăng ký 33013c1, không gửi bất kỳ gói nào. Đã kiểm thêm cặp đầu vào stereo-h-iso-03 và 05, tái kiểm metadata FMA và sổ 165 phiên. Mục tiêu còn hoạt động và đúng một lịch theo §12.
+
+- 2026-12-16T06:13:42+07:00 · [Đối chiếu đính chính](SELF_REVIEW_FMA_FULL.md) cho thấy 9/10 mã của OpenMIC trong danh sách nghi vấn ID3 của FMA. Không gộp các loại cờ khác nhau, không xác định khung nhạc từ bitrate. Vẫn chưa có ứng viên đủ điều kiện R3.

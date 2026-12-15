@@ -50,7 +50,7 @@ def summarize(records):
     return table
 
 
-def audit():
+def metadata_fields():
     check()
     v=read(voice.OUT)
     c=read(credits.OUT)
@@ -98,6 +98,11 @@ def audit():
                 require(isinstance(all_genres,list) and all(type(z) is int for z in all_genres))
                 records[k]=(artist,artist_name,title,url,(flag,code in all_genres,lang,lyric))
     require(records.keys()==raw.keys()==scope.keys()&labels.keys())
+    return records,names,songs,c,v
+
+
+def audit():
+    records,names,songs,c,v=metadata_fields()
     report={}
     for rank,name in enumerate(voice.catalog.SIZES):
         pairs,proof=voice.catalog.load(name,rank,False)

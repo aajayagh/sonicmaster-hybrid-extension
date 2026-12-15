@@ -1,0 +1,68 @@
+{
+  "stage": "catalog_cross_check",
+  "full_list": "c53f83981dec2d42d207c9ab7b2e8b5a1911cb52bb87cc4bf918909fd128abd0",
+  "short_list": "6abbd35bf39dd61738e8b5e64c3e3ffd7ea5dd0e49b4e416ff428443f89aba63",
+  "original_credits": "9d6cb635bdf5923d37ba60ace711bdfc3456ca0aa7b49f424e9b5ab1472b11f2",
+  "joint_fields": "6aceb6f0ddc83e07ccc38888005bc14ac839bf514ca887a5a143d4fb399438aa",
+  "metadata": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+  "scope_ids": 6005,
+  "previous_flags": 82,
+  "combined_flags": 212,
+  "full_conflicts": {
+    "other_artist_id": 4,
+    "other_credit": 4,
+    "other_title": 126,
+    "other_license_field": 130,
+    "other_id_outside_scope": 130,
+    "missing_metadata": 0
+  },
+  "cross_length_conflicts": {
+    "other_artist_id": 1,
+    "other_credit": 1,
+    "other_title": 1,
+    "other_license_field": 1,
+    "other_id_outside_scope": 1,
+    "missing_metadata": 0
+  },
+  "full_flagged_ids": 194,
+  "cross_length_ids": 1,
+  "largest_full_group_in_scope": 90,
+  "same_full_unique_crop": 130,
+  "metadata_case_before": {
+    "tracks": 350,
+    "artist_ids": 29,
+    "name_keys": 29,
+    "by_license": {
+      "https://creativecommons.org/licenses/by/4.0/": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "https://creativecommons.org/publicdomain/zero/1.0/": {
+        "tracks": 0,
+        "artist_ids": 0,
+        "name_keys": 0
+      }
+    }
+  },
+  "metadata_case_after": {
+    "tracks": 350,
+    "artist_ids": 29,
+    "name_keys": 29,
+    "by_license": {
+      "https://creativecommons.org/licenses/by/4.0/": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "https://creativecommons.org/publicdomain/zero/1.0/": {
+        "tracks": 0,
+        "artist_ids": 0,
+        "name_keys": 0
+      }
+    }
+  },
+  "cohort_selected": false,
+  "media_read": false,
+  "adjudicated": false
+}

@@ -195,3 +195,6 @@ flat-libsrc23,https://raw.githubusercontent.com/librosa/librosa/0.11.0/librosa/f
 flat-escort23,https://arxiv.org/abs/1706.04599,bdcce0f6ecb8a7dc3b75015b42c9c0d29979db535a772e315ddd4daefc02961a,42115,2026-12-16
 flat-escort23-pdf,https://arxiv.org/pdf/1706.04599,cb654a65acb785ed4387d6c2db1301d065075dddc2d363676836a2f2a14bc50d,1349691,2026-12-16
 flat-cr23,"https://api.crossref.org/works?query.title=spectral%20flatness%20measure%20audio%20tonality&select=title,DOI,published,abstract&rows=8",15ec9e0cd8b005a7f16bb5bbe46e4d1a5a5e8ac3d9c17abc80ed4809f2b719e2,4779,2026-12-16
+fma-issue27-h,https://api.github.com/repos/mdeff/fma/issues/27,807437ae82c10dbcf07389a62204c0ad2cd17cb60cf9481e07321bd0cfd19575,3195,2026-12-16
+fma-issue27-comments-h,https://api.github.com/repos/mdeff/fma/issues/27/comments?per_page=100,397bc8d99c2335dc77460966cfeb191036bac08f95c3d683f9c6212acbcd04dd,1885,2026-12-16
+fma-id3-flags-h,https://github.com/mdeff/fma/files/2207308/bad-fma-id3tags.txt,3487898f986a45d95fd394ad49affa48dfdbca0f158f91e81f7ced87be3568b8,4686,2026-12-16

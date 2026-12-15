@@ -170,3 +170,7 @@ Kiểm lại bằng [mã đọc metadata](../../scripts/v38/fma_voice_fields.py)
 Đã kiểm hai phản hồi 206 cho 98 byte cuối của ZIP64 và 8.628.867 byte thư mục trung tâm với cùng ETag đã lưu. Không tải các mục nhạc hay đọc khung MP3. Bản full và large có cùng 106.574 mã, bao gồm cả 6.005 mã đã lọc bằng trường giấy phép. Trong đó 445 mã khớp cả kích thước và CRC giữa hai bản. Cùng đường dẫn ID chưa đủ để khẳng định bản full có thêm âm thanh hoặc chứa trọn cửa sổ cần dùng. Toàn kho có 1.532 mục có cặp kích thước và CRC xuất hiện nhiều lần. Đây là số mục, chưa phải số cặp bản sao được xác nhận.
 
 Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu cửa sổ OpenMIC trong tương lai. Chưa khớp mốc thời gian, xác minh nội dung giọng hát, quyền từng bản hoặc độc lập với lịch sử. Không chọn bài hoặc kết luận có tập R3. Đã đối chiếu lại ngoại tuyến không đổi kết quả và biên nhận ba kho trích đoạn trước.
+
+## Xung đột giữa các độ dài
+
+[Bảng mã băm bản full và đối chiếu ghi công](SELF_REVIEW_FMA_FULL.md) cho thấy chỉ dùng SHA-1 đoạn cắt sẽ bỏ sót 130 mã có giá trị lặp trong bản full ở phạm vi 6.005 mã đang xét. Gộp các cờ cũ và mới được 212 mã. Các cờ không phải kết luận về nội dung, quyền sử dụng hoặc tính độc lập. Chưa mở nhạc, chưa xác định cohort.

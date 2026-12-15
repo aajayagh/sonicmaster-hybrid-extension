@@ -39,6 +39,8 @@ Ba lần dựng stereo-h-iso-03, stereo-h-iso-04 và stereo-h-iso-05 dùng HOME 
 | supplement.pdf | 13 trang | 300ff7b7835321cb923aebe90c910481b7d3221199c105fa6c8b711904216c34 |
 | supplement.zip | 308317 byte, PDF phụ lục và mười CSV | 076091e40fb97f3306d94c49f707f2c5204a90463642768f6bca80fb31ff0dd2 |
 
+Đã đối chiếu [biên nhận đầu vào H](paper/build_inputs_r18.json) từ mã nguồn bài tại 33013c1. Sau khi dựng hai bản trong môi trường tách biệt như trên, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-h-01 verify-h-02 --check-record r18`. Có 65 đầu vào tác giả, tám tệp đã ghim, 106 phụ thuộc hệ thống và ba tệp trung gian. Sự khớp này chỉ áp dụng cho cùng bộ TeX và môi trường.
+
 ### Bản lịch sử qua R17 với chẩn đoán R19
 
 Các lệnh và mã băm riêng của bản C trong tài liệu này áp dụng cho Git ba1a3b6, trước khi có bản H.
@@ -304,3 +306,9 @@ Các trình báo cáo R18, R20 và R21 dùng [đối chiếu thành phần](../.
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r23/protocol.json) ghim mã liên quan, đầu vào R16 và [screen12](SELF_REVIEW_SCREEN12.md). Kiểm hợp đồng tại máy điều phối bằng `"$P" -B -m unittest scripts.v38.test_r23_contract`. Dùng `python3 -B -S -m scripts.v38.control_roster r23` để xác minh phạm vi. [Bộ điều phối](../../scripts/v38/round23.py) không gửi trước khi T và P đều không có đề cử sau tổng hợp. [Bộ gộp](../../scripts/v38/summary23.py) cần 184 hệ P trên đúng Val, không mở dữ liệu ngoài. Chưa có kết quả và không được tính vào số đã thực hiện.
 
 Dùng `"$P" -B -m scripts.v38.fma_full_directory` với thư mục ZIP64 và metadata đã lưu để kiểm [chỉ mục không cắt](fma_full_directory.json). Tùy chọn --fetch-metadata chỉ lấy thư mục và phần cuối kho khi chưa có trong bộ đệm riêng. Không giải mã âm thanh.
+
+### Kiểm mã băm FMA full
+
+Bản ghi [kiểm trùng](SELF_REVIEW_FMA_FULL.md) dùng tệp checksums công bố. Trên máy có bộ đệm đã ghim, chạy `"$P" -B -m scripts.v38.fma_full_checksums` rồi `"$P" -B -m scripts.v38.fma_full_flags` để kiểm lại ngoại tuyến. Tùy chọn --fetch-metadata chỉ ở bước đầu và chỉ đọc mục văn bản checksums nếu thiếu. Kiểm khóa trùng giả lập bằng `"$P" -B -m unittest scripts.v38.test_full_catalog`. Không dùng kết quả này làm phép xác nhận.
+
+Kiểm hai nguồn đính chính riêng bằng `"$P" -B -m scripts.v38.fma_id3_check`. Mã chỉ đọc bảng tên công khai và metadata đã ghim. [Biên nhận ID3](fma_id3_check.json) tách nghi vấn báo cáo về thời lượng khỏi trùng mã băm.

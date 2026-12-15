@@ -1,0 +1,48 @@
+{
+  "stage": "published_digests_only",
+  "index": "4f8ca3afb1230c0c1656730010cc33d2d4e374e10b320babc8defd83c009e8f6",
+  "short_manifest": "6abbd35bf39dd61738e8b5e64c3e3ffd7ea5dd0e49b4e416ff428443f89aba63",
+  "proof": {
+    "first_byte": 298,
+    "last_byte": 2576624,
+    "status": 206,
+    "etag": "\"c757fa5ec96c9b6125ac0ce7c1008d8e-10000\"",
+    "name": "fma_full/checksums",
+    "crc32": 2785263010,
+    "compressed_sha256": "fc7aee58f7d48b34a1d5fde0a9b5a93e69eb75ab7d00f3608b11d3597656b931",
+    "text_sha256": "466eee82c81a5b9a3e74ad787e79e08bcca74783c8b7b646225452a8edb145d7",
+    "at": "2026-12-16T06:06:00+07:00"
+  },
+  "partitions_equal": true,
+  "summary": {
+    "all_tracks": {
+      "ids": 106574,
+      "matching_full_and_crop": 2156,
+      "duplicate_in_full": 1532,
+      "duplicate_in_crop": 1216,
+      "duplicate_in_both": 1216,
+      "full_only": 316,
+      "crop_only": 0,
+      "duplicate_in_either": 1532,
+      "full_shared_outside_scope": 0,
+      "cross_id_other_span": 230
+    },
+    "license_fields": {
+      "ids": 6005,
+      "matching_full_and_crop": 445,
+      "duplicate_in_full": 194,
+      "duplicate_in_crop": 64,
+      "duplicate_in_both": 64,
+      "full_only": 130,
+      "crop_only": 0,
+      "duplicate_in_either": 194,
+      "full_shared_outside_scope": 130,
+      "cross_id_other_span": 1
+    },
+    "distinct_full": 105637,
+    "distinct_crops": 105914
+  },
+  "extracted_music": false,
+  "candidate_selected": false,
+  "scope": "Duplicate indicators only. No license adjudication or acoustic matching."
+}

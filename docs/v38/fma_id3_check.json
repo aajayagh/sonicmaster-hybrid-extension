@@ -1,0 +1,34 @@
+{
+  "inputs": {
+    "fma-issue27-h": "807437ae82c10dbcf07389a62204c0ad2cd17cb60cf9481e07321bd0cfd19575",
+    "fma-issue27-comments-h": "397bc8d99c2335dc77460966cfeb191036bac08f95c3d683f9c6212acbcd04dd",
+    "fma-id3-flags-h": "3487898f986a45d95fd394ad49affa48dfdbca0f158f91e81f7ced87be3568b8",
+    "openmic-pin-readme": "69e12b3131a3400b724541cecf042d8321ccdb807fce8e0058d42a86b4f12c10",
+    "openmic-split-a": "41cbcd56479c2cc5d4f269edd4a61760cfee6d0f44a0f8089462a1e356311e8d",
+    "openmic-split-b": "aa438f94207166b8a0dcec072ac89e5f413c591a913a00f8084a7a4c4808ccf7"
+  },
+  "registry_issue": {
+    "reported": 251,
+    "in_directory": 251,
+    "in_license_fields": 90,
+    "openmic_names": 10,
+    "openmic_and_fields": 1
+  },
+  "annotation_errata": {
+    "reported": 10,
+    "in_directory": 10,
+    "in_license_fields": 0,
+    "openmic_names": 10,
+    "openmic_and_fields": 0
+  },
+  "both": {
+    "reported": 9,
+    "in_directory": 9,
+    "in_license_fields": 0,
+    "openmic_names": 9,
+    "openmic_and_fields": 0
+  },
+  "audio_read": false,
+  "cohort_selected": false,
+  "note": "Reported parsing issue and errata, not a file validity test. No per-clip labels used."
+}
