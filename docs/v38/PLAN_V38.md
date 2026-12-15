@@ -43,3 +43,7 @@ Giữ ưu tiên tuyệt đối cho việc thu kết xuất R13, kiểm đủ đi
 ## Sau R13 và R14
 
 Không mở lại cặp A0 và k05 với nhiều ngưỡng hơn. Bằng chứng R13 đòi hỏi đối chứng có cùng bộ chỉnh mà không gắn bộ chọn. Bước tiếp theo nghiên cứu đổi dấu chung và hoán đổi kênh của cặp đã căn chỉnh, so với các phép trung bình riêng và cùng ngân sách dự đoán. Giữ bộ chỉnh đóng băng, kiểm thay đổi thực tế so với đúng đầu ra paired và các chính sách y. Không dùng kết quả R14 để xét phương pháp R13. Đăng ký R15 mới trước phép đo. Chỉ xét xác nhận mới sau khi qua phép so R2 và phản biện.
+
+## Kiểm mốc bản thảo qua R14
+
+[Phản biện](SELF_REVIEW_YF_DRAFT.md) xác nhận cần tách lợi ích của xử lý tín hiệu khỏi quyết định giữ clip. Bài và bảng cố định theo chứng cứ đã cam kết. Trong khi thu R15, soát các hướng chưa dùng có đối chứng trực tiếp, dữ liệu học theo nguồn và chi phí phù hợp. Ưu tiên xác nhận nếu R15 qua đầy đủ, nếu trượt không điều chỉnh lại phép biến đổi dựa trên Val. Đánh giá lại hồ sơ venue và hình thức phản biện chính thức trước mọi quyết định cuối cùng.

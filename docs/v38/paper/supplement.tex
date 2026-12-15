@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q and W denote utility, structure, modulation, learned risk and time-varying correction. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -201,6 +201,91 @@ The broadband controls v40k5 and v75k5 bracket the first three observed settings
 For FAD, the table gives the difference of the pooled point estimates. When a bias-corrected bootstrap endpoint falls outside the stable range of the paired draws, the registered delete-group interval centers on the mean of the pseudovalues. The original difference can lie outside that interval. FAD does not determine the matched comparison.
 
 \section{An incomplete waveform comparison}
-A further study tested where to mix complex spectral coefficients. It required equal target displacement energy before synthesis for each clip. Across \scJMethods{} renders per clip, \scJControlsAffected{} controls exceeded the relative tolerance of \scJMassLimit{} on the same \scJErrIDs{} clips from \scJErrSources{} recordings. The largest relative discrepancy was \scJMassMax{}. This is an energy ratio error. It does not measure perceived quality. All \scJRepairs{} attempts to regenerate the \scJErrCells{} affected outputs failed the check before rescoring. We kept all recordings and made no paired comparison. Across \scJTotalRounds{} studies, \scJRegistered{} rules were registered, \scJTried{} received at least partial measurement and \scWHistory{} completed analysis. The remaining \scJMissing{} rules were never evaluated.
+A further study tested where to mix complex spectral coefficients. It required equal target displacement energy before synthesis for each clip. Across \scJMethods{} renders per clip, \scJControlsAffected{} controls exceeded the relative tolerance of \scJMassLimit{} on the same \scJErrIDs{} clips from \scJErrSources{} recordings. The largest relative discrepancy was \scJMassMax{}. This is an energy ratio error. It does not measure perceived quality. All \scJRepairs{} attempts to regenerate the \scJErrCells{} affected outputs failed the check before rescoring. We kept all recordings and made no paired comparison. At that stage, across \scJTotalRounds{} studies, \scJRegistered{} rules were registered, \scJTried{} received at least partial measurement and \scWHistory{} completed analysis. The remaining \scJMissing{} rules were never evaluated.
 
+
+\begin{table*}[!t]\centering
+\caption{Y. Pooled FAD differences from A0. JK indicates the delete-group jackknife fallback. The last column gives percentiles of paired source differences.}
+\small
+\begin{tabular}{lrrrcc}
+\toprule
+Policy & Difference & Method & Center & Reported \scConfidence\% interval & Percentile interval\\
+\midrule
+\datarows{r13_fad}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Learning a band correction (Y)}
+Each of \scYFolds{} models predicts hybrid signals for the \scYFoldSize{} training recordings omitted from its fitting and epoch selection. All versions stay together. We apply the same static correction as for $E_{\scDPosCap}$. The clean training waveform supplies the regression target only. Overlap between the base models' training sets rules out treating the stacked fit as an independent evaluation. We use the original frozen hybrid on validation.
+
+Let $P_{bt}$ be the sum of mid and side power in band $b$ at frame $t$. Let $M_j$ be a reflected centered mean over $j$ frames and $D_t$ the $\scYLong$-frame mean of total power, floored at $\scYDenFloor$. For each input, compute levels
+\[
+ L_{bjt}=10\log_{10}\left((M_jP_b)_t/D_t+\scYLogFloor\right).
+\]
+Use $j=\scYShort,\scYLong$ for the short and long levels. Also compute a short broadband level using the same denominator. Local windows are fixed across training and validation. The preceding static equalization still uses the entire clip.
+
+The \scYFeatures{} predictors include short, long, short-minus-long and broadband levels of $E_{\scDPosCap}$. For each of $X$ and aligned $S$, subtract the three corresponding corrected short, long and broadband levels. Clip signed offsets at $\pm\scYCueCap$ dB. Include these offsets, each absolute short offset and the absolute difference of the two clipped short offsets.
+
+Fit each band separately. The target subtracts the corrected short level from the clean short level and clips at $\pm\scYTargetCap$ dB. Each clip contributes the temporal mean of the outer product of the intercept, predictors and target. Standardize by training moments with variance floor $\scYVarFloor$. Add \scYPenalty{} times the squared norm of standardized slopes to mean squared error. Leave the intercept unpenalized. Verify the solution against the normal equations in the original coordinates.
+
+At inference we clip the prediction to the training target range and halve it. Smooth gains over \scYShort{} frames, interpolate in dB along log frequency, and apply identical gains to mid and side. Match the reconstructed level to the aligned teacher. Controls c, e and i use a bandwise mean, only corrected-waveform features or the time average of the full clipped prediction. Each is evaluated at $\{\scYCuts\}$ percent and without routing. The unconditional full correction increases PQ by \scYBaseDeltaPQ{} ($\scYBaseIntPQ$) and SSIM by \scYBaseDeltaS{} ($\scYBaseIntS$) over M0. It was registered as a control.
+
+\begin{table*}[t]\centering
+\caption{Y. Direct comparisons at identical utility decisions. Each row subtracts the comparator from the full local regression. Intervals are nominal, paired by source. The t, v and w rows use static correction, broadband attenuation and bandwise attenuation, respectively.}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Policy & Comparator & $\Delta$SSIM & \scConfidence\% interval & $\Delta$PQ & \scConfidence\% interval\\
+\midrule
+\datarows{r13_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Constrained optima (F)}
+Let $w_i$ denote the normalized multiplicity of clip $i$ in a draw. Under a global policy lottery each attribute numerator is linear in the policy weights. For a separate probability $z_i$ of choosing the corrected estimate on each clip, require
+\[
+ \sum_{i\in I_t} w_i z_i \left(e_{i,t}(E_{\scDPosCap})-e_{i,t}(S)\right)
+ \le \scGuardMax\sum_{i\in I_t}w_i e_{i,t}(X).
+\]
+We keep the same full-cohort source multiplicities throughout each joint optimization. Marginal intervals for individual attributes use within-attribute source resampling. Attribute eligibility is fixed from the full sample. A nonpositive denominator makes the joint comparison undefined.
+
+\begin{table*}[t]\centering
+\caption{F. Contributions to the headroom calculation. Conditional intervals use supported replicates. Low and High use all replicates with respective worst and best values for unsupported draws. Omission extrema use defined omissions.}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Anchor & Quantity & Estimate & Conditional \scConfidence\% interval & Valid & Low & High & Omit min & Omit max & Missing\\
+\midrule
+\datarows{r14_effects}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering
+\caption{F. Domain of the feasibility programs. Undefined attribute denominators are checked first, followed by the PQ floor.}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Anchor & Both & $U_g$ only & $H_g$ only & Neither & Below PQ floor & Undefined denominator\\
+\midrule
+\datarows{r14_support}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Where both programs have solutions, $U_g-H_g=(U-H)-(U-U_g)+(H-H_g)$. All comparisons within F hold the W control set fixed. G uses fewer controls. The extra inequalities can require more than two positive policy weights. Neither optimization supplies a FAD estimate. A particular randomized assignment may fail the gates even if the expected errors pass.
+
+Write the minimization form as $c^\top x$ with $Gx\le h$, $Ax=b$ and $0\le x\le1$. For any $u\le0$ and unrestricted $v$, a lower bound is
+\[
+ h^\top u+b^\top v+\sum_j\min\{0,(c-G^\top u-A^\top v)_j\}.
+\]
+This follows by adding the weighted constraint residuals and minimizing over the box. We compare the objective to this bound and check original points with dual simplex and interior-point methods in HiGHS. Both algorithms use the same library.
+
+At t35k5 the constrained headroom is \scFFocus{} with conditional interval $\scFFocusInterval$. Although \scFFocusSupport{} draws remain feasible, the unsupported draws cover both adjusted tails. The extreme bounds reflect this missing support. They do not estimate the quality of a particular system. We keep the registered allocation screen inconclusive.
+
+\section{Exploration and inference costs}
+The complete ledger through F contains \scYRegistered{} distinct registered rules. At least one measurement exists for \scYTried{}, and \scYAnalyzed{} were analyzed fully, counting controls once. The repeated development cohort makes historical multiplicity a limitation even with within-study adjustment. The cost of offline reference evaluation and repeated optimization is separate from inference. At deployment, a routing decision still requires the hybrid and its teacher.
 \end{document}

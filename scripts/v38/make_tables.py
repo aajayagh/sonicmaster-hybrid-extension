@@ -143,6 +143,27 @@ def section(run, macros):
         kl_name,=[k for k in spec['metrics']['secondary'] if re.fullmatch(r'kl[0-9]+',k)]
         macros.update(KLScale=kl_name[2:],YDenFloor=inverse_power(exponent[1]),YLogFloor=inverse_power(exponent[2]),
                       YVarFloor=inverse_power(variance[1]),YCueCap=caps[1],YTargetCap=caps[2])
+        same=[result['paired_contrasts'][a+'_minus_'+c+a[1:]] for a in names for c in 'tvwcei']
+        assert all(x[k]['ci95'][0]>0 for x in same for k in ('pq','ssim'))
+        focus=result['matched']['y40k5']['simple']
+        assert all(v is not None and v>0 for v in focus['leave_source_out'].values())
+        assert all(result['matched'][k]['simple']['estimate']<0 for k in names if k!='y40k5')
+        assert all('paired' in {result['matched'][k]['simple']['mixture'][side] for side in ('left','right')}
+                   for k in names)
+        assert macros['YAbsolute']==macros['YCandidates'] and macros['YSelected']==0
+        assert result['gates']['paired']['passed'] and result['gates']['t20k0']['passed']
+        assert all(r['passed'] for a in names for r in result['leave_source_out'][a].values())
+        assert all(result['matched'][a]['simple']['valid_draws']==result['draws'] for a in names)
+        assert all(not result['gates'][a]['passed'] and result['gates'][a]['violations']
+                   for a in ('intercept','single','stationary'))
+        paired=result['paired_contrasts']['paired_minus_M0']
+        macros.update(YDirect=len(same),YFocus=fmt(focus['estimate'],6),
+                      YInterval=interval_item(focus,'conditional_ci95',6),
+                      YFocusLow=fmt(focus['conservative_lower'],6),
+                      YMinOmit=fmt(min(focus['leave_source_out'].values()),6),
+                      YMaxOmit=fmt(max(focus['leave_source_out'].values()),6),
+                      YBaseDeltaPQ=fmt(paired['pq']['estimate'],6),YBaseDeltaS=fmt(paired['ssim']['estimate'],6),
+                      YBaseIntPQ=interval_item(paired['pq'],'ci95',6),YBaseIntS=interval_item(paired['ssim'],'ci95',6))
         macros.update(YFolds=len(fit['folds']),YFoldSize=jobs[0]['proof']['sources'],YPenalty=fit['penalty'],
                       YShort=windows[1],YLong=windows[2],
                       YCap=re.search(r'cap at (\d+) dB',spec['transform'])[1],
@@ -293,6 +314,27 @@ def section(run, macros):
             yield interval_item(row,'ci95',5)
             yield interval_item(row,'paired_percentile_ci95',5)
         extra['r13_fad.tex']=table(fad13,names)
+        def absolute_y(arm):
+            yield arm
+            item=result['paired_contrasts'][arm+'_minus_A0']
+            for key in ('pq','ssim'):
+                yield fmt(item[key]['estimate'],5)
+                yield interval_item(item[key],'ci95',5)
+            yield fmt(result['systems'][arm]['kl1000'],5)
+            yield fmt(max(r['guard'] for r in result['guards'][arm].values() if r['eligible']),5)
+            yield 'yes' if result['gates'][arm]['passed'] else 'no'
+        extra['r13_absolute.tex']=table(absolute_y,['M0','k05',*spec['renders'],*names])
+        assert all(x>0 for x in [v['pq']['estimate'] for v in same]+[v['ssim']['estimate'] for v in same])
+        assert all(all(o['passed'] for o in result['leave_source_out'][a].values()) for a in names)
+        assert result['matched']['y40k5']['simple']['mixture']['left']=='t20k0'
+        assert result['matched']['y40k5']['simple']['mixture']['right']=='paired'
+        macros.update(YMinDeltaS=fmt(min(v['ssim']['estimate'] for v in same),6),
+                      YMaxDeltaS=fmt(max(v['ssim']['estimate'] for v in same),6),
+                      YMinDeltaPQ=fmt(min(v['pq']['estimate'] for v in same),6),
+                      YMaxDeltaPQ=fmt(max(v['pq']['estimate'] for v in same),6),
+                      YProb=fmt(result['matched']['y40k5']['simple']['mixture']['prob_right'],5),
+                      YComparatorFailures=sum(not r['passed'] for r in result['leave_source_out']['t20k0'].values()))
+
     if run=='r11':
         def comparisons(arm):
             yield arm
@@ -369,9 +411,11 @@ def diagnostic(macros):
     return {'r09_geometry.tex':'\n'.join(rows)+'\n'}
 
 
-def forest():
+def forest(extended=False):
     """Generate a vector forest plot of the reported conditional intervals only."""
     group={'r06':'U','r07':'D','r08':'M','r10':'Q'}
+    if extended:
+        group.update(r11='W',r13='Y')
     points=[]
     for r,letter in group.items():
         spec=committed(r,'protocol')
@@ -382,6 +426,8 @@ def forest():
             lo,hi=q['conditional_ci95']
             points.append((letter,name,q['estimate'],lo,hi))
     n=len(points)
+    if extended:
+        assert n==26
     xlow=-.020
     xhigh=.010
     left,right=55,230
@@ -411,7 +457,7 @@ def forest():
             if i:
                 put(0,y+step/2,r'\color{black!35}\linethickness{0.25pt}\line(1,0){230}')
         label(left-6,y,'r',k)
-        ink='blue!50!black' if letter in ('U','M') else 'black'
+        ink='blue!50!black' if letter in ('U','M','W') else 'black'
         put(x(lo),y,r'\color{'+ink+r'}\linethickness{0.9pt}\line(1,0){'+f'{x(hi)-x(lo):.3f}'+'}')
         for v in (lo,hi):
             put(x(v),y-1.6,r'\color{'+ink+r'}\linethickness{0.55pt}\line(0,1){3.2}')
@@ -531,6 +577,13 @@ def constrained(macros):
                 shown(min(loo) if loo else None),shown(max(loo) if loo else None),
                 str(result['sources']-len(loo))])+LINE)
     q=anchors['t35k5']['contrasts']['against_full']
+    assert all(set(a['draw_status'])=={'both','pq_floor'} for a in anchors.values())
+    assert all(a['programs']['clip_program']['active']==['clip'] for a in anchors.values())
+    assert all(abs(a['contrasts']['global_cost']['point'])<1e-7 for a in anchors.values())
+    assert result['decision']['screen']=='indeterminate'
+    macros.update(FMissing=anchors['t35k5']['draw_status']['pq_floor'],
+                  FAbsCost=fmt(max(a['contrasts']['clip_cost']['point'] for a in anchors.values()),7),
+                  FFocusInterval=interval_item(q,'conditional_ci95',6))
     macros.update(FControls=len(spec['controls']),FQuestions=len(anchors),
                   FTotalRounds=spec['counting']['v38_rounds'],FFocus=fmt(q['point'],6),
                   FFocusLow=fmt(q['conservative_low'],6),FFocusHigh=fmt(q['conservative_high'],6),
@@ -550,8 +603,10 @@ def generate(runs):
             files.update(constrained(macros))
         else:
             files.update(diagnostic(macros) if r=='r09' else section(r,macros))
+    if 'r13' in runs:
+        assert macros['YAbsoluteAll']==macros['YTotalCandidates'] and not macros['YSelectedAll']
     if 'r10' in runs:
-        files['gaps.tex']=forest()
+        files['gaps.tex']=forest('r13' in runs)
         credit_counts(macros)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -561,30 +616,28 @@ def generate(runs):
     for (r,k),(p,rev,h) in SOURCES.items():
         log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
-        log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
-              'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
-              'The ablation block uses D and the final appendix block uses D, M and Q. '
-              'The configuration macros also reference the Setup records above. '
-              'The split limitation and the supplement use Catalog, linked by the split digest to Q. '
-              'These counts describe recording credits and carry no performance information.']
+        groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
+        log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
+              'The opening absolute and matched tables use U. The unconstrained geometric table uses G. '
+              'The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. '
+              'The next matched table uses D, M and Q. Setup records supply configuration constants. '
+              'Catalog supplies recording credit counts, linked to Q by the split digest.']
     if 'r11' in runs:
-        log+=['','W denotes the temporal waveform experiment. The matched table uses W matched estimates. '
-              'The paired control table reads W paired contrasts at the identical utility decision. '
-              'The plot remains limited to the routing experiments U, D, M and Q.']
+        log+=['','W denotes the temporal waveform experiment. The waveform table uses matched estimates. '
+              'W paired contrasts at identical utility decisions, absolute results and pooled FAD records '
+              'supply the corresponding tables in the supplement.']
     if 'r12' in runs:
         log+=['','J was stopped at the technical gate. Counts and the intervention error refer to the '
               'J protocol, its pre-scoring repair specification and the seven original and repair receipts. '
-              'No matched outcomes or candidate CSV exist for J. The diagram and scientific tables end at W.']
+              'J has no matched outcomes or candidate CSV and contributes no scientific estimates.']
     if 'r13' in runs:
-        log[-1]=log[-1].replace('The diagram and scientific tables end at W.',
-                                  'J has no estimates in any scientific table.')
-        log+=['','Y denotes the cross-fitted band residual. Settings and training counts come from Y protocol '
-              'and training. The matched, ablation and FAD tables read Y result. Training, performance, '
-              'and each export are bound by the Y receipts. History includes the incomplete J experiment.']
+        log+=['','Y denotes the cross-fitted band correction. Its protocol and training record supply settings '
+              'and sample counts. The waveform comparison, local correction table, paired ablations and FAD '
+              'intervals use Y result and receipts. The exploration ledger includes the incomplete J study.']
     if 'r14' in runs:
-        log+=['','F uses the G anchors and W panel. It has no Y measurements. Both constrained optima, '
-              'costs of restrictions, support and omission limits read F geometry.anchors. '
-              'F created no additional deployment policy and does not change any prior selection.']
+        log+=['','F uses G targets and the W panel. It has no Y measurements. The constrained optima, costs '
+              'of restrictions, support and omission limits read F geometry.anchors. F created no additional '
+              'deployment policy and does not change earlier selections.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

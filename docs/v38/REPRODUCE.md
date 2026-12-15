@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày kết quả r06 đến r11 và phần kiểm kỹ thuật r12. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày R06–R14, giữ riêng phần kiểm kỹ thuật R12. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,10 +11,10 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở m�
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r12 --check
+python3 -B -S -m scripts.v38.make_tables --through r14 --check
 ```
 
-Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Bốn kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh thứ hai để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
+Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
 
 ## Dựng bản nội bộ
 
@@ -22,10 +22,26 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r12 --tag verify-j-01
+python3 -B -S -m scripts.v38.build_paper --through r14 --tag verify-yf-01
+python3 -B -S -m scripts.v38.build_paper --through r14 --tag verify-yf-02
+python3 -B -S -m scripts.v38.verify_paper verify-yf-01 verify-yf-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
+
+### Bản dựng qua R14
+
+Hai lượt yf-05 và yf-06 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| main.pdf | 6 trang, 138 từ tóm tắt, 19 trích dẫn | 5cf47aebe5f6e0362c91cb73d09c28ffce074f0045161e8c2873a181a895aa26 |
+| supplement.pdf | 5 trang | 3c3593a20a1b5bf6f9fd17d7fea12008457f41de741c58a1533b8fa2f3249a85 |
+| supplement.zip | 226546 byte gồm PDF phụ lục và các CSV U, D, M, Q, W, Y | 7d3166443028c876ce7b4504836f87e2699cad82d5f298c6ceae86227d94da6a |
+
+[Biên nhận R13](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) gồm năm phiên dự đoán ngoài fold, một phiên fit, bốn phiên kết xuất, tám phần FAD và một phiên gộp. Bộ chỉnh SHA-256 016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214. Nếu có bộ đệm riêng, dùng "$P" -B -m scripts.v38.audit13 rồi "$P" -B -m scripts.v38.report13 để đối chiếu. Không khởi chạy lại phép đo. [R14](#r14--chẩn-đoán-khả-thi) dùng bảng R11 và các mốc R09.
+
+### Các bản dựng trước
 
 Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clone điều phối, theo tên --tag. Dùng check-w5 và check-w6 ở hai thư mục trên cùng máy. PDF chính 6 trang, SHA-256 2de83ec12dc4ccbaf84ab442a2435051cec60f146b6b3434f3b22639daed90cf. Phụ lục 3 trang, SHA-256 5fdd67530c858cc5d55867e9df8a01b3b09b1850cf3fb495a4ec3f42b2cc7cbf. ZIP 109911 byte, SHA-256 deb9c5cb439df3ada96bb55835d17d7dc7172f8c59dfe30a31c100316c00d045. Hai lần dựng trùng byte. ZIP chứa phụ lục và năm bảng U, D, M, Q, W. Biểu đồ U, D, M, Q và các bảng G, W trong bài sinh từ Git, xem [bản đồ](paper/SOURCE_MAP.md). Bản cũ đến R10 ở b025615. Không phát hành hoặc nộp.
 
@@ -33,7 +49,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách 67 phiên qua R12, gồm hai lần kiểm công cụ](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r12 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục.
+[Danh sách 87 phiên qua R14, gồm hai lần kiểm công cụ](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r14 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -93,11 +109,11 @@ Bổ sung phép kiểm `"$P" -B -m scripts.v38.fma_availability` trên bản fma
 
 ## Bản cập nhật R12 và trạng thái R13
 
-Hai bản hold-j1 và hold-j2 trùng từng byte. [Bài chính](paper/main.pdf) 6 trang, SHA-256 37d166b8f7e3529ef286c68f0437fecbb66e46c62d8e4fc624853a55cd624a9f. [Phụ lục](paper/supplement.pdf) 3 trang, SHA-256 07986519147b48df73c9478f7d1dbd61d4dc27be6db0fca05b8be26f793c4aac. ZIP dựng trong thư mục của tag riêng, SHA-256 7ddda91b3be075e9e043ef90477ca4d05b352d52ad20952073fe293ab38c20a3. Đã kiểm trang, chữ, liên kết và ẩn danh trên cùng máy. Giới hạn kiểm class và mẫu vẫn như phần trên.
+Hai bản hold-j1 và hold-j2 trùng từng byte. Bài chính ở commit 0c19932 có 6 trang, SHA-256 37d166b8f7e3529ef286c68f0437fecbb66e46c62d8e4fc624853a55cd624a9f. Phụ lục ở cùng commit có 3 trang, SHA-256 07986519147b48df73c9478f7d1dbd61d4dc27be6db0fca05b8be26f793c4aac. ZIP dựng trong thư mục của tag riêng, SHA-256 7ddda91b3be075e9e043ef90477ca4d05b352d52ad20952073fe293ab38c20a3. Đã kiểm trang, chữ, liên kết và ẩn danh trên cùng máy. Giới hạn kiểm class và mẫu vẫn như phần trên.
 
 Thống kê về R12 lấy từ [giao thức](../../artifacts/10_extension/v5/post_c3b/r12/protocol.json), [phạm vi sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json). Chưa có phép so cặp. Để xác minh với bản lưu riêng dùng `"$P" -B -m scripts.v38.parity12` trên máy điều phối. Không chạy lại. Chỉ mục giữ nguyên các hàng cũ bằng cách xếp từng nhóm theo giờ gửi phiên cuối và xếp trong nhóm theo giờ gửi. Để trống SHA kết quả chất lượng ở cả bảy hàng của R12.
 
-Dùng `python3 -B -S -m scripts.v38.fold_inventory` để kiểm lại năm phân hoạch và SHA theo Git. [Đăng ký R13](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) khóa checkpoint theo từng fold và hàm biến đổi. [Bằng chứng huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) kiểm bằng `"$P" -B -m scripts.v38.training13` khi có biên nhận riêng, không chứa trọng số. Không dùng SHA bộ chỉnh làm bằng chứng chất lượng. Chưa đưa R13 vào PDF.
+Dùng `python3 -B -S -m scripts.v38.fold_inventory` để kiểm lại năm phân hoạch và SHA theo Git. [Đăng ký R13](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) khóa checkpoint theo từng fold và hàm biến đổi. [Bằng chứng huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) kiểm bằng `"$P" -B -m scripts.v38.training13` khi có biên nhận riêng, không chứa trọng số. Không dùng SHA bộ chỉnh làm bằng chứng chất lượng. Kết quả của R13 đã ghép với biên nhận trong bản qua R14.
 
 ## Đối chiếu FMA ở mức metadata
 

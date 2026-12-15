@@ -28,11 +28,22 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | J | [r12/protocol](../../../artifacts/10_extension/v5/post_c3b/r12/protocol.json) | 74186685cbb498329e1f1f419c5ced1101a79db0 | 09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8 |
 | J | [r12/repair](../../../artifacts/10_extension/v5/post_c3b/r12/repair.json) | 299e3eb10d5f3627f342674b26969691b52dd082 | 25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3 |
 | J | [r12/parity](../../../artifacts/10_extension/v5/post_c3b/r12/parity.json) | 4a5aa82f0be2be8b2d25321230bf11f9096d3feb | 7937706495fee3c444ce4ddec006fa62e2c868658cef6d2a95b945f8636e7c86 |
+| Y | [r13/protocol](../../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) | 4a5aa82f0be2be8b2d25321230bf11f9096d3feb | 6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace |
+| Y | [r13/result](../../../artifacts/10_extension/v5/post_c3b/r13/result.json) | b063b2929592602639dcb9cfc92f48f9774939e0 | 342462e962b817636072f1b1bcdd7909519990cbaf754d0dd5ea454520c60b0a |
+| Y | [r13/receipts](../../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) | b063b2929592602639dcb9cfc92f48f9774939e0 | 7e9ba85127de2d1ee746c4862d7472e9ca800f2e607c2d9da96d6ec8bd6a1743 |
+| Y | [r13/training](../../../artifacts/10_extension/v5/post_c3b/r13/training.json) | 0c1993292cfa9cad6bc9cb593ad0896464eb6686 | 77561fb8a6efb70d6591eaebd324534f1785b9af7493db21672d6c8ad475c3ae |
+| F | [r14/protocol](../../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) | 78d9353584d07e7923a673aca25cfa7118a325fd | 6e2c2bfa13c69e2a0cfbb62f3d5c015e411d8d4b5e09492f3dac6bf6f52d1733 |
+| F | [r14/result](../../../artifacts/10_extension/v5/post_c3b/r14/result.json) | fc6ab67a94f78aa809c3c7eb84777ec3ceb983a1 | b08f14e5cd6133960db63bc8310f68a6c5535ff902661e0eb179655e849576c6 |
+| F | [r14/receipts](../../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) | fc6ab67a94f78aa809c3c7eb84777ec3ceb983a1 | d039de071f5495bd959fe2f04c6d4af6312bfdc855741341d48c3b86da67d8f0 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 
-The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. The ablation block uses D and the final appendix block uses D, M and Q. The configuration macros also reference the Setup records above. The split limitation and the supplement use Catalog, linked by the split digest to Q. These counts describe recording credits and carry no performance information.
+The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
-W denotes the temporal waveform experiment. The matched table uses W matched estimates. The paired control table reads W paired contrasts at the identical utility decision. The plot remains limited to the routing experiments U, D, M and Q.
+W denotes the temporal waveform experiment. The waveform table uses matched estimates. W paired contrasts at identical utility decisions, absolute results and pooled FAD records supply the corresponding tables in the supplement.
 
-J was stopped at the technical gate. Counts and the intervention error refer to the J protocol, its pre-scoring repair specification and the seven original and repair receipts. No matched outcomes or candidate CSV exist for J. The diagram and scientific tables end at W.
+J was stopped at the technical gate. Counts and the intervention error refer to the J protocol, its pre-scoring repair specification and the seven original and repair receipts. J has no matched outcomes or candidate CSV and contributes no scientific estimates.
+
+Y denotes the cross-fitted band correction. Its protocol and training record supply settings and sample counts. The waveform comparison, local correction table, paired ablations and FAD intervals use Y result and receipts. The exploration ledger includes the incomplete J study.
+
+F uses G targets and the W panel. It has no Y measurements. The constrained optima, costs of restrictions, support and omission limits read F geometry.anchors. F created no additional deployment policy and does not change earlier selections.

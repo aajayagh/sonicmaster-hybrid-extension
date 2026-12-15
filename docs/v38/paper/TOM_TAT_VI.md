@@ -1,23 +1,19 @@
-# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R12
+# Bộ chọn giúp được gì khi giữ cùng chất lượng dự đoán?
 
-**Chưa có cấu hình đủ điều kiện xác nhận độc lập.** Trên 560 đoạn từ 80 bản thu Val, cả 22 ứng viên qua ngưỡng điểm của nhóm. Khi so SSIM ở cùng mức chất lượng sản xuất dự báo (PQ), chưa ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ.
+**Chưa chốt cấu hình V5.** Qua R14 có 26 ứng viên được phân tích đầy đủ. Cả 26 qua ngưỡng điểm của nhóm trên 560 đoạn thuộc 80 bản thu Val. Chưa ứng viên nào chứng minh được lợi thế về độ tương đồng cấu trúc (SSIM) so với toàn bộ đối chứng đã đăng ký ở cùng chất lượng sản xuất dự đoán (PQ).
 
-Ví dụ t50k5 có hiệu SSIM +0,008913 khi chỉ so với thay đổi cường độ cố định. Khi thêm các phương án đơn giản khác ở cùng PQ, hiệu còn −0,000490. Biểu đồ ở trang 4 trình bày khoảng ước lượng cho toàn bộ ứng viên. Mỗi nhóm so với tập đối chứng đã đăng ký của chính vòng đó.
+## Vì sao đạt điểm vẫn chưa đủ?
 
-Phép chẩn đoán G cho phép chọn đầu ra sau khi biết bản sạch. Ở mức PQ của t35k5, giới hạn lạc quan cao hơn biên 0,009997. Nó bỏ qua các ràng buộc về thuộc tính và không phải mức tăng V5 có thể đạt ở suy luận.
+Có hai cách tăng điểm. Ta có thể tạo ra dạng sóng tốt hơn, hoặc chọn đúng đoạn nên dùng dạng sóng đó. Ở R13, nhóm thử bộ chỉnh phổ học từ 420 bản thu SonicMaster tách khỏi 80 bản đánh giá. Khi giữ nguyên quyết định chọn đoạn, bộ chỉnh tăng cả PQ và SSIM trong 24 phép so. Các phép so này dùng chung dữ liệu.
 
-Từ kết quả đó, vòng Q học thêm một bộ chọn rủi ro trên 2.940 đoạn ngắn thuộc 420 nguồn train, tách rời 80 nguồn Val. Không huấn luyện lại lõi M0. Bốn ứng viên Q có hiệu SSIM so biên từ −0,005731 đến −0,005350. Cả bốn khoảng 95% có điều kiện đều ở dưới 0.
+Khi dùng chính bộ chỉnh trên mọi đoạn, không cần bộ chọn, đầu ra đó đã có PQ cao hơn M0 khoảng 0,019057 và SSIM cao hơn 0,002391. Nó tham gia cả bốn hỗn hợp đối chứng được chọn ở cùng PQ. Trong bốn ứng viên mới, chỉ y40k5 có hiệu SSIM dương ở điểm ước lượng, +0,001295. Khoảng 95% theo nguồn là [−0,004512, +0,003499]. Cận dưới sau điều chỉnh là −0,006933. Không nâng hệ đối chứng thành ứng viên sau khi xem kết quả.
 
-Cả 420 nguồn dùng để học và 80 nguồn để đánh giá đều lấy từ phần validation chính thức, tách theo mã bản thu. [Kiểm lại tên nghệ sĩ](../R3_SOURCE_AUDIT.md) xác minh được 416 tên theo bản thu train và 78 theo bản thu Val. Trong số đó, 15 bản Val ghi tên cũng gặp ở train. Không suy ra trùng bản thu. Chưa thể kết luận mô hình khái quát sang nghệ sĩ mới.
+R14 đặt câu hỏi khác. Nếu được xem bản sạch, một bộ chọn giữa A0 và k05 còn có thể làm tốt hơn bao nhiêu? Ở mức PQ của t35k5, chênh lệch tối ưu có ràng buộc so với biên đối chứng là +0,009803. Trong 10.000 lần lấy mẫu lại, 325 lần mục tiêu PQ nằm dưới sàn. Chưa thể kết luận có dư địa đủ chắc chắn. Phân tích này dùng tập đối chứng R11, không bao gồm R13.
 
-R11 đo trực tiếp 1.680 đầu ra. Cả bốn ứng viên giảm năng lượng theo dải có hiệu SSIM ở cùng PQ trong khoảng −0,002930 … −0,001270. Ở cùng quyết định giữ đoạn, hai cách đơn giản hơn là chỉnh tĩnh và chỉnh một dải đều có PQ và SSIM cao hơn. Giữ lại đủ 80 nguồn. [Phản biện R11](../SELF_REVIEW_R11.md).
+## Phạm vi bằng chứng
 
-Qua sáu vòng đã thử 104 luật mới gồm cả đối chứng và hai quy tắc chẩn đoán dựa trên bản sạch. Các vòng cùng dùng một tập phát triển. Chưa có xác nhận mới, phiếu nghe, kết quả Official Test hoặc bằng chứng khái quát qua teacher. Teacher có dùng thông tin suy hao trong prompt. Chỉ bộ chọn ở bước sau không cần nhãn.
+- Chín vòng phát triển từ R06 đến R14 có 144 biến thể đăng ký. Đã đo ít nhất một phần 128 biến thể và phân tích đầy đủ 124. [R12](../SELF_REVIEW_R12.md) dừng ở kiểm tra kỹ thuật, không đưa điểm riêng vào so sánh chính.
+- Hai nhóm học và đánh giá cùng thuộc phần validation chính thức, tách theo mã bản thu. [Có 15 bản Val](../R3_SOURCE_AUDIT.md) trùng tên ghi công với nhóm học. Không suy ra trùng âm thanh hoặc khả năng khái quát sang nghệ sĩ mới.
+- A0 dùng prompt biết suy hao. Bộ chọn phía sau không cần nhãn suy hao. Điểm dự đoán chưa chứng minh người nghe thích hơn. Chưa có xác nhận mới, phiếu nghe thật hoặc điểm Official Test. R15 thuộc đợt tiếp theo, chưa vào bài này.
 
-- [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
-- [Bản đồ số liệu và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md) và [báo cáo](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_J_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
-
-R12 có thêm 20 phương án đăng ký. Bốn đầu ra đã được chấm riêng nhưng sai lệch năng lượng đích ở hai đối chứng khiến cả 16 luật theo ngưỡng chưa được đánh giá. Giữ đủ mọi nguồn. Tổng cộng qua 7 vòng có 124 biến thể đăng ký, 108 đã đo ít nhất một phần và 104 đã phân tích đầy đủ. [Lý do dừng phép so R12](../SELF_REVIEW_R12.md).
-
-R13 đã học bộ chỉnh phổ trên đầu ra ngoài fold. Chưa có kết quả so cặp. Bản thảo chưa sử dụng con số chất lượng nào từ vòng này.
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_YF_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

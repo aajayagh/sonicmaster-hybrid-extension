@@ -97,9 +97,17 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name=='r13'
+        mixed=name in ('r13','r15')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
-        if mixed:
+        if name=='r15':
+            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R15 allocation roster')
+            check([s['remote']['gpu'] for s in systems]==[True]+[False]*14,'R15 device roster')
+            check(result['technical']['model_sha']==cfg['inputs']['residual'] and
+                  result['technical']['views_sha']==systems[0]['proof']['payload'] and
+                  rec['prior_training']==cfg['inputs']['r13_training'],'R15 frozen inputs')
+            check(0<rec['gpu_seconds']<cfg['compute']['gpu_hours_max']*3600 and
+                  rec['gpu_seconds']==systems[0]['proof']['elapsed'],'R15 GPU budget')
+        if name=='r13':
             training,train_rev,train_sha=record(root+'/training.json')
             check(rec['training']==train_sha and training['protocol_commit']==reg and
                   training['protocol']==registration and training['jobs']==systems[:6],'R13 fit binding')
@@ -127,8 +135,9 @@ def entries(through=None):
             kernel=remote.get('sha256',remote.get('kernel'))
             check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
             seen.add(ref)
-            is_fold=mixed and p['role'].startswith('fold')
-            check(remote['gpu'] is is_fold and owner!='aajayagh','Unexpected account or accelerator')
+            is_fold=name=='r13' and p['role'].startswith('fold')
+            on_gpu=is_fold or (name=='r15' and p['role']=='views')
+            check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')
             if is_fold:
                 row=cfg['train']['jobs'][p['index']]
                 check(row['ref'].split('/')[0]==owner and row['checkpoint']==p['checkpoint']
@@ -148,10 +157,10 @@ def entries(through=None):
             if is_repair:
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
-            new_fit=mixed and (is_fold or p['role']=='fit')
+            new_fit=name=='r13' and (is_fold or p['role']=='fit')
             scope='technical_repair' if is_repair else ('training' if new_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
-                       cpu_worker_seconds=0 if is_fold else p['elapsed'],gpu_seconds=p['elapsed'] if is_fold else 0,
+                       cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
                        protocol_path=root+('/repair.json' if is_repair else '/protocol.json'),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
