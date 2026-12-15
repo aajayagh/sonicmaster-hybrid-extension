@@ -1,4 +1,4 @@
-# SC203 V38 · 2026-12-15T20:44:59+07:00
+# SC203 V38 · 2026-12-15T20:54:21+07:00
 Goal ACTIVE trên chat hiện tại, kiểm API sau chuyển chat. Đã chuyển lịch gốc, đúng một lịch 15 phút ACTIVE và khớp §12.
 R0 main bffa588 là tổ tiên, nhánh Bảo e90618ce04 giữ nguyên 608 mục có trước.
 R1 ICME 2027 ICORE A. Khớp hai trang mẫu SPS 10pt. Chưa có SHA class gốc hay phiếu review 2027.
@@ -10,7 +10,7 @@ R5 qua R12. Đã dựng hai lần giống byte, 6 trang và phụ lục 3 trang.
 R12 technical_hold. Bốn đầu ra đã thu, cả 3 lượt sửa scored=0. Cấm lặp. Không có FAD hoặc quyền tạm.
 R13 đã thu đủ 19 phiên. Đóng cả 6 quyền với 403. Chưa thắng 130 đối chứng. Không gửi lại hoặc chọn paired.
 R14 có kết quả ở fc6ab67. Chưa phân định do PQ dưới sàn. Không chạy lại. Chưa có ứng viên R3.
-R15 đang thiết kế đối xứng kênh và dấu. Chưa đo. Cần đăng ký trên origin. Bài sắp cập nhật qua R14.
+R15 SHA 9f7fe4cba08414d0dfdea75841dc0631c9e27b5c3676c237c21da7061361d8fa. Chưa gửi. Xác minh origin và quota GPU trước khi gửi một lần.
 Screen01 và screen02 đã thu, không chạy lại. Chỉ kiểm crop 5 giây. Không cấp xác nhận từ kết quả âm.
 R3 FMA mới kiểm metadata, 82 mã large có cờ. Chưa có cohort. Không dùng lại r05. Không chạm Official Test và Locked Confirm.
 Bảo yêu cầu chỉ tác vụ chính. Không dùng subagent, không Antigravity. Tự phản biện R6 riêng.

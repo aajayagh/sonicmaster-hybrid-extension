@@ -1,0 +1,9 @@
+# R15 · Phản biện trước phép đo đối xứng
+
+**Chỉ cho phép phát triển.** [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) · [Giả thuyết và tiền lệ](../../learn/v38_18_symmetry.md) · [Kết quả R13](SELF_REVIEW_R13.md).
+
+1. R13 cho thấy bộ chỉnh học có ích ở cùng tuyến so với sáu đối chứng. Đầu ra không điều kiện paired là đối chứng mạnh, không được nâng thành ứng viên. R15 phải giữ cả paired và bốn chính sách y trong 134 hệ cũ. Không thay tham số hiệu chỉnh hoặc ngưỡng cũ.
+2. Trung bình bốn dự đoán hoàn nguyên làm giảm sai số bình phương so với trung bình sai số của chúng. Không bảo đảm thắng lượt đồng nhất. So ngẫu nhiên cùng PQ với toàn bộ 154 đối chứng. So trực tiếp với từng phép biến đổi riêng và với anchor dùng cùng số lượt suy luận. Có thể do tín hiệu bị làm mờ. Kết quả phải nêu chi phí.
+3. Bốn nhánh theo ngưỡng dùng cùng utility của bản gốc. Nhánh g100k5 luôn lấy dự đoán trung bình đã chỉnh. Không tuyên bố bất biến cho toàn bộ hệ. Phép chiếu chỉ có tính tương đương về đại số trên cặp tín hiệu đã căn chỉnh và trước các tác động của số học hữu hạn. Có thể còn lệch thiết bị giữa lượt gốc đã lưu và ba lượt mới. Kiểm phiên bản, SHA và checkpoint. Không suy ra tính bất biến của teacher hoặc chất lượng nghe.
+4. Kiểm tĩnh 40 tệp cho gói GPU, 15 tên phiên, không trùng tên nhánh hoặc chính sách cũ. Vẫn cần kiểm trong Kaggle việc hoàn nguyên trên tám ID, xác minh toàn bộ tệp float, trường hợp bốn đầu vào bằng nhau, thứ tự cộng, tái tạo không gain và sự nhất quán 134 hệ cũ. Mọi phiên đều riêng tư. Tệp âm thanh chỉ nằm tại chủ gốc. Chỉ tập embedding có quyền đọc tạm, bộ điểm phục vụ gộp không chia sẻ.
+5. Chỉ cấp phép sau khi đủ quota thực và đã xác minh giao thức trên nhánh từ xa. Không có kết quả mới ở thời điểm viết. Nếu cả năm cấu hình không chứng minh hơn biên đã đăng ký thì kết thúc hướng này. Không chuyển đối chứng thành đề xuất.
