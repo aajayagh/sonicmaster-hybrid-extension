@@ -1,0 +1,9 @@
+# Học rủi ro từ dự đoán ngoài nguồn
+
+Cận R09 ở mức đầu cho lý do thử một bộ dự đoán bằng dữ liệu train. Dùng lại chênh lệch lỗi tái tạo phổ và đặc trưng X, S của các crop train, hoàn toàn không dùng quyết định, PQ hay SSIM theo oracle. Không đưa nhãn suy hao vào mô hình.
+
+- [Wolpert, 1992, Stacked generalization](https://doi.org/10.1016/S0893-6080(05)80023-1) và [Breiman, 1996, Stacked regressions](https://doi.org/10.1007/BF00117832) là tiền lệ cho học dựa trên đầu ra của bộ dự đoán khác. Không tuyên bố xếp tầng dự báo là đóng góp mới.
+- [Tài liệu StackingRegressor, mục mô tả chính, truy cập 2026](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.StackingRegressor.html) phân biệt dự đoán chéo dùng để fit tầng sau với mô hình cơ sở trên toàn bộ train. Dùng năm fold bất biến của C3e. [GroupKFold, mô tả nhóm không giao, truy cập 2026](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html) nêu điều kiện cùng nhóm không vào cả hai phía của một lượt chia. Tất cả biến thể của một bản nhạc cùng fold.
+- [GradientBoostingRegressor, các trường loss và alpha, tài liệu truy cập 2026](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingRegressor.html) và [ví dụ phân vị, phần pinball, truy cập 2026](https://scikit-learn.org/stable/auto_examples/ensemble/plot_gradient_boosting_quantile.html) cho cách đặt phân vị mục tiêu. Ước lượng phân vị của mức tăng lỗi MR-STFT không phải mức tin cậy về PQ, không bảo đảm độ phủ trên dữ liệu khác.
+
+Đánh giá cuối trong vòng phát triển dùng toàn bộ Val cũ. Không ước lượng khả năng tổng quát trên tập train. C3e tạo đầu vào crop ngắn, M3 lấy trung bình cue trên nhiều chunk. Dịch phân phối có thể làm hỏng ngưỡng. Các tín hiệu trung gian sinh bởi các mô hình huấn luyện có giao dữ liệu ở những fold khác nhau. Không xem hồi quy tầng sau như ước lượng hiệu năng ngoài nguồn từ nested CV.

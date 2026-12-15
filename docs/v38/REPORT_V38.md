@@ -87,3 +87,20 @@ Bốn ứng viên qua toàn bộ ngưỡng điểm cả khi bỏ từng nguồn.
 Khi tăng ngưỡng, trung bình theo hai giá trị κ, PQ đi từ 7,627675 xuống 7,605093, SSIM tăng từ 0,776175 lên 0,788238, tỷ lệ giữ từ 0,653571 lên 0,844643. Khi tăng κ từ 0 đến 0,5, SSIM trung bình theo ngưỡng từ 0,782445 lên 0,783528. Chi tiết các ô và tương tác ở importance. Chi phí 760,81 giây tính bên trong 13 phiên CPU. Không sử dụng GPU hoặc huấn luyện lại.
 
 Ba vòng V38 đã thử 64 cấu hình mới, gồm 14 ứng viên và 50 đối chứng, ngoài chín mốc lịch sử. Không tính mỗi tổ hợp nội suy thành một mô hình. Không có ứng viên đạt để sang R3. Bản PDF U+D đã lưu ở 96f7a12. [Bản U+D+M](paper/main.pdf) thêm kết quả r08 từ commit đó. [Phản biện](SELF_REVIEW_UDM_DRAFT.md) vẫn chưa đạt mức chốt.
+
+## R09 · Giới hạn lạc quan khi chỉ được chọn giữa hai đầu ra
+
+**Có dư địa lý thuyết tại mức t35k5, chưa chứng minh được cách khai thác.** [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r09/protocol.json) tại 06f797b trước phép đo, [kết quả](../../artifacts/10_extension/v5/post_c3b/r09/result.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r09/receipts.json) và [phản biện](SELF_REVIEW_R09.md).
+
+Cùng 80 nguồn Val và 560 clip. H là SSIM cao nhất theo kỳ vọng khi trộn 73 luật có trước với xác suất chung ở cùng PQ. U là biên lạc quan cho phép trộn A0 và k05 với xác suất riêng từng clip, biết trước điểm. Khi bootstrap 10.000 lần theo nguồn, seed 42, cả mức PQ lẫn hai biên được dựng lại trong từng lượt. Bốn truy vấn hình học, khoảng phân vị 95% và khoảng sàng lọc lấy phân vị 0,025/4 và 1−0,025/4. Không gán FAD hoặc đánh giá guard cho điểm nội suy.
+
+| Mức | PQ | SSIM thực | H | U | U−H | KTC95 ghép | Khoảng sàng lọc |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| t35k5 | 7,625280 | 0,777296 | 0,777950 | 0,787947 | 0,009997 | [0,006546, 0,011515] | [0,005864, 0,012293] |
+| t50k5 | 7,613495 | 0,783092 | 0,784477 | 0,789552 | 0,005075 | [0,002855, 0,006139] | [0,002400, 0,006601] |
+| t65k5 | 7,608979 | 0,786839 | 0,786926 | 0,790085 | 0,003158 | [0,001709, 0,003604] | [0,001455, 0,003897] |
+| t75k5 | 7,605706 | 0,788702 | 0,788702 | 0,790379 | 0,001677 | [0,000773, 0,001998] | [0,000512, 0,002167] |
+
+Ở t35k5, cận dưới 0,005864 vượt mốc định hướng tài nguyên 0,005. Giữ đủ các nguồn. Từng lần bỏ một nguồn cho hiệu từ 0,009449 đến 0,010175. Độ trôi so 73 điểm mốc bằng 0. Sai lệch số học khi so hai phép giải độc lập nhỏ hơn 10⁻¹⁵. Giới hạn này giả định quyền truy cập thông tin không thể có ở suy luận và có thể vi phạm ràng buộc triển khai. Đây không phải mức tăng của V5.
+
+Hai đối chứng chẩn đoán chọn SSIM cao hơn theo bản sạch, không phải phương pháp. upper_raw giữ M0 ở tỷ lệ 0,976786, trượt clip và bright. upper_corrected giữ k05 ở tỷ lệ 0,982143 và trượt clip với 0,082032. Hiệu FAD của hai luật được tính sau khi gộp embedding thật trong từng lượt lấy mẫu. Không có ứng viên mới. Tổng V38 có bốn vòng, 66 biến thể mới gồm 14 ứng viên, 50 đối chứng và hai phép gán chẩn đoán. Chi phí r09 là 53,212313 giây trong worker, không GPU. Chưa có dữ liệu xác nhận mới.

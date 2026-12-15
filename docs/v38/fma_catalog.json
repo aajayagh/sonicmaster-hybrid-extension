@@ -1,0 +1,33 @@
+{
+  "stage": "catalog only, no assignment or authentication of individual rights",
+  "archive": "https://os.unil.cloud.switch.ch/fma/fma_metadata.zip",
+  "sha1": "f0df49ffe5f2a6008d7dc83c6915b31835dfe733",
+  "sha256": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+  "member": "fma_metadata/raw_tracks.csv",
+  "read_audio": false,
+  "read_measurements": false,
+  "counts": {
+    "https://creativecommons.org/licenses/by/4.0/": {
+      "distinct_track_ids": 5054,
+      "distinct_artist_ids": 730,
+      "labels": [
+        "Attribution"
+      ]
+    },
+    "https://creativecommons.org/publicdomain/zero/1.0/": {
+      "distinct_track_ids": 1018,
+      "distinct_artist_ids": 206,
+      "labels": [
+        "CC0 1.0 Universal"
+      ]
+    },
+    "https://creativecommons.org/licenses/by/3.0/": {
+      "distinct_track_ids": 1279,
+      "distinct_artist_ids": 295,
+      "labels": [
+        "Attribution 3.0 International",
+        "Creative Commons Attribution"
+      ]
+    }
+  }
+}

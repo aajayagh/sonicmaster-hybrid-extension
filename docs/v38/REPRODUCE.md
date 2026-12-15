@@ -44,3 +44,13 @@ Các lệnh cần biên nhận gốc trong .git/v37 và .git/v38 của clone, me
 - [R06](../../artifacts/10_extension/v5/post_c3b/r06/receipts.json) ghim quy tắc utility, điểm và embedding từng hệ. scripts/v38/worker.py dựng lại FAD bằng cùng ma trận trọng số. scripts/v38/summary.py ghép cặp rồi so tại cùng PQ. Giao thức đã đẩy ở 320ae32, worker dùng thực tế lưu tại 802c331. frozen_stats.py sinh từ mã đã ghim bằng scripts/v37/build_recovery.py.
 - [R07](../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) ở mốc đăng ký 802c331. capture07 chỉ đọc X, S và M0 đã xác minh, worker07 chọn hệ trước khi chấm, summary07 ghép các cột mới và cũ. [R08](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) ở mốc đăng ký ff855a9. capture08 chỉ đọc X, S, worker08 và summary08 làm tương tự. Phân công sửa sau lỗi hạ tầng được ghi trong receipts, không đổi byte worker.
 - Mọi phép tính số diễn ra trên Kaggle riêng tư. Đối soát ở [LEASE](LEASE.md) và [sổ quyền](ACCESS.jsonl). Tách 10.000 lượt theo nguồn thành tám phần, giữ đầy đủ mọi biến thể và các phép bỏ nguồn. Tái dùng cùng ma trận trọng số, kiểm SHA trước gộp. Nhãn chỉ vào bước chấm. Xem mỗi protocol.json để kiểm toàn bộ arm, ngưỡng, seed, công thức và luật chọn. Kết quả trước đây dùng nguồn Official Test chỉ được nhắc trong [bản đồ lịch sử](EVIDENCE_MAP.md) và không vào các luật này.
+
+## Chẩn đoán sau bản U+D+M
+
+R09 được ghim tại 06f797b. [Bằng chứng](../../artifacts/10_extension/v5/post_c3b/r09/receipts.json) lưu mã băm nguồn worker, biên nhận API và ma trận bootstrap. Chạy `"$P" -B -m scripts.v38.audit09` trên máy điều phối có sổ riêng để đối chiếu. Không tạo lại phép đo. Kiểm H bằng duyệt mọi cặp tại điểm ước lượng và kiểm U bằng quy hoạch tuyến tính. Hai phép gán có bản sạch không được dùng cho train hoặc suy luận. Không tính FAD nội suy trên các biên.
+
+[Đăng ký tiếp theo](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json) dùng 5 fold tách nguồn của C3e. Trước khi gửi fit, đối chiếu archive của gói m3fit với SHA trong biên nhận. Giữ data.bin, ids.json, inference.json, các mô hình và mặt nạ ngoài Git. Mã nguồn trong fit chỉ gồm fit10.py và method10.py. Phần tính FAD chỉ lấy quyết định, embedding đăng ký và thứ tự lấy mẫu. Chỉ bộ gộp dùng nhãn chấm. Số liệu r10 chưa có khi viết giao thức.
+
+## Kiểm kho FMA
+
+Tải riêng tệp metadata theo [hồ sơ](fma_catalog.json) vào bộ đệm nguồn SC203 nếu cần kiểm độc lập, không dùng audio. Chạy `"$P" -B -m scripts.v38.fma_catalog` để kiểm SHA và số mã duy nhất có URL giấy phép đúng dạng. Không suy ra quyền hoặc độc lập mẫu từ số mục trong danh sách.

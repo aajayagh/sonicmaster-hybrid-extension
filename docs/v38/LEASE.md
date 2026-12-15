@@ -93,3 +93,9 @@
 ## Đã khép R08
 
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) có 13 phiên CPU chạy thực sự, 760,81 giây đồng hồ trong worker, 0 GPU. Hai ý định capture3-r1 được API từ chối với HTTP 429, không có phiên từ xa hay kết quả. Capture3-r2 giữ nguyên SHA. Phân bổ ba phần chưa khởi chạy theo mục infra. Bốn phần đầu vào và tám phần FAD không trùng. Một reducer trên chủ gốc. [Quyền tạm](ACCESS.jsonl) gồm 1 quyền Val và 3 quyền embedding, đã thu toàn bộ và kiểm 403. Không đếm queue, setup, tải, phiên V51 hoặc mục bị từ chối vào thời gian worker.
+
+- 2026-12-15T12:47:37+07:00 maitvng/sc203-v38-r09-bounds-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 4772c857c08b85f6b998c0faa38073c951ffd35486c2f952dd485099e7d12681.
+
+## Đã khép R09
+
+[Một biên nhận CPU](../../artifacts/10_extension/v5/post_c3b/r09/receipts.json). Đã kiểm SHA trên API của bản riêng tư v1 và mã chạy tại 06f797b. Chi phí 53,21 giây đồng hồ trong worker, không có quyền đọc mới. Không gửi lại.

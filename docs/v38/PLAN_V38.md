@@ -15,3 +15,7 @@
 ## Sau R07
 
 Đổi giả thuyết sang dấu hiệu điều biến, không quét thêm D. Giữ các đối chứng utility dày nhất. Nếu không có lợi thế theo giao thức, dừng họ quyết định một chiều này. Khi đó ưu tiên kiểm tra giới hạn của lựa chọn theo clip trước khi đầu tư thêm GPU. Tách kết quả phát triển khỏi việc xác nhận tính tổng quát của phép so. Việc hoàn tất bản dựng không thay điều kiện dừng R6.
+
+## Sau R09
+
+Chỉ thử thêm một lần bộ chọn học trên dữ liệu ngoài fold với mục tiêu rủi ro đuôi cao. So với 73 hệ đã có và các kiểm soát riêng. Nếu không đạt, chuyển loại can thiệp, không thử các phân vị khác trên cùng đặc trưng. Nếu đạt, tách hoàn toàn khâu chuẩn bị xác nhận mới. Nghiên cứu tiền lệ về điểm gãy và độ bao phủ đồng thời để nâng chất lượng kiểm định trước bản giấy mới.

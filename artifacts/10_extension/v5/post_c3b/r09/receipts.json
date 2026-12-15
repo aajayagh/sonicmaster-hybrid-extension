@@ -1,0 +1,61 @@
+{
+  "protocol_commit": "06f797bf5297dd83b9d5d689c2cc68ef03b62ca5",
+  "protocol": "75b4622e94f1ae6d048c4bc9736687b38606c5664adc97c1b9b1a77183a2f5bc",
+  "source": {
+    "binding": {
+      "protocol": "75b4622e94f1ae6d048c4bc9736687b38606c5664adc97c1b9b1a77183a2f5bc",
+      "revision": "06f797bf5297dd83b9d5d689c2cc68ef03b62ca5",
+      "files": {
+        "anchors.json": "3c167cec6e93d35e1e556e9192fbd49a5cd3bd58178f9bc6a639692e8a80df25",
+        "build.json": "d7fc1636791e01ddba47d52d0f23e5734674fa4c99307259da143734fdbcac91",
+        "historical_routing.json": "88c7af6f99345413ecdd76b9449c5460dec6ca4e7f36cea3e3568442f89afbba",
+        "historical_spec.json": "9d7a29999fd2a3cbb4cefc07f9ca15cb43a9eae77a5df65fdea54049825c2897",
+        "protocol.json": "b4f9ad17f4f92a00ac4e3915d5953e16c5f26bb4c8e21ad552ad97abb2666369",
+        "r07_reference.json": "a90be2eaf2fd48bb826729abe88c4f9d5765cbb271d3e0424ed1a6accdde56a7",
+        "receipts.json": "70048b42d1fd45a4ef72254e8ccdfaf04c7b1cc4bdec9a5388b45b484a9cc9f9",
+        "routing.json": "ff90141e80c56e971c2be8c2a25f78c2f383d3e9bc46fffeb20c83acb81b8dc9",
+        "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+        "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+        "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+        "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+        "scripts/v38/method08.py": "e3a914687fbf32bbb42362623b20e1b2d3e276f6b795d966dade8a52dc36c3bc",
+        "scripts/v38/summary.py": "dbeb0752a94d529426f1ff942e79dcfcb6d8111a23f461de70db8bb86484f2dd",
+        "scripts/v38/summary07.py": "cdc35735ea140a06440eac51283b353ed21bfe3790cea0b9430a13b5e5bd6606",
+        "scripts/v38/summary08.py": "cd23503633305a97cc71a7c793836d39ebd8e59d76810dc21ec8c90420e6e6d0",
+        "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+        "scripts/v38/worker07.py": "6a0073a23a299dbb11a36ed9e8ecc72396f379b71cf86d2b3bf41916fb1d6135",
+        "scripts/v38/worker08.py": "7a38e2ea4c1cc768901ec9d9f554035cece842d20443d42f23317f2f802c0ba6",
+        "tags_for_scoring_only.json": "ed74a63a94d2a19062aa0baf177408977ddcef1edcd319ebbd5b007b5c1b1f99",
+        "scripts/v38/geometry09.py": "fae738df189f94ec67b67ddefa6f9b7d718178f3be1d43c6678e0b603719044d",
+        "scripts/v38/measure09.py": "6a6aa61265913c5136094cc785eb9e33f36317264e5425e5f81fbf23bdeef022",
+        "points08.json": "6bcf99811498ab46044bb36d2b518d0fa0bb77fab33d1bfb81fa6705b217b482",
+        "r09.json": "75b4622e94f1ae6d048c4bc9736687b38606c5664adc97c1b9b1a77183a2f5bc"
+      }
+    },
+    "build": "e78066030abe5ff9a021e56dc63a80386158a82f6daad00cfbe2d123e001bc21",
+    "kernel": "4772c857c08b85f6b998c0faa38073c951ffd35486c2f952dd485099e7d12681",
+    "metadata": "54228384795de1ef11b4d75996dc9e91de56c5c80e2936370db93dcdc9b48708"
+  },
+  "remote": {
+    "gpu": false,
+    "internet": false,
+    "private": true,
+    "ref": "maitvng/sc203-v38-r09-bounds-r1",
+    "sha256": "4772c857c08b85f6b998c0faa38073c951ffd35486c2f952dd485099e7d12681",
+    "version": 1
+  },
+  "proof": {
+    "protocol": "75b4622e94f1ae6d048c4bc9736687b38606c5664adc97c1b9b1a77183a2f5bc",
+    "build": "e78066030abe5ff9a021e56dc63a80386158a82f6daad00cfbe2d123e001bc21",
+    "revision": "06f797bf5297dd83b9d5d689c2cc68ef03b62ca5",
+    "payload": "c1781bf4074385877139d1dcfeffc8858bc05ea6f1e1843cffd67969af7c2a58",
+    "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+    "numpy": "2.1.3",
+    "scipy": "1.16.3",
+    "elapsed": 53.21231341399999
+  },
+  "time": "2026-12-15T12:47:37+07:00",
+  "acknowledged": "2026-12-15T12:47:46+07:00",
+  "worker_seconds": 53.21231341399999,
+  "gpu_seconds": 0
+}
