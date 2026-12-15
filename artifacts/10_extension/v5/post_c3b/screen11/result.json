@@ -1,0 +1,513 @@
+{
+  "stage": "fraction_rank_audit",
+  "protocol": "223d4e81eb7605c0a5f79d48ed01dcf42e588c64f4e516c7b279aa881525da1e",
+  "parent": {
+    "protocol": "6f7ea75835fa6ac45dd5275d46c7c899261751fd3f23bb3b8e3ab075ddfed628",
+    "receipt": "9121c2fa504235307fe1a08993cd573f6db9bd50d19a13b0c74f83a0986d7376",
+    "result": "a5aa095cedad42ae9a5cc603b6b97ea8136c7683a4033e10624e9c302ceef898"
+  },
+  "cases": [
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 81,
+      "sources": 47,
+      "multiple": 12,
+      "clip": {
+        "less": 4982,
+        "ties": 62,
+        "early_less": 4982,
+        "early_ties": 62,
+        "point": 0.654320987654321,
+        "ci95": [
+          0.5338728370092896,
+          0.7654320987654321
+        ],
+        "published": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "early_ci95": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 2.220446049250313e-16,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording": {
+        "less": 4899,
+        "ties": 101,
+        "early_less": 4899,
+        "early_ties": 101,
+        "point": 0.6436170212765957,
+        "ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "published": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "early_ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "replay": true,
+        "max_drift": 1.1102230246251565e-16,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "field": "absolute",
+      "margin": 1e-05,
+      "clips": 81,
+      "sources": 47,
+      "multiple": 12,
+      "clip": {
+        "less": 4976,
+        "ties": 67,
+        "early_less": 4976,
+        "early_ties": 67,
+        "point": 0.6296296296296297,
+        "ci95": [
+          0.5119047619047619,
+          0.7386363636363636
+        ],
+        "published": [
+          0.5119047619047619,
+          0.7386363636363636
+        ],
+        "early_ci95": [
+          0.5119047619047619,
+          0.7386363636363636
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording": {
+        "less": 4929,
+        "ties": 95,
+        "early_less": 4929,
+        "early_ties": 76,
+        "point": 0.6152482269503546,
+        "ci95": [
+          0.4875886524822695,
+          0.7322695035460993
+        ],
+        "published": [
+          0.48758865248226946,
+          0.7322695035460992
+        ],
+        "early_ci95": [
+          0.48758865248226946,
+          0.7322695035460992
+        ],
+        "replay": true,
+        "max_drift": 2.220446049250313e-16,
+        "span_change": 1.1102230246251565e-16,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "field": "tagged_guard",
+      "margin": 0.0,
+      "clips": 81,
+      "sources": 47,
+      "multiple": 12,
+      "clip": {
+        "less": 4982,
+        "ties": 62,
+        "early_less": 4982,
+        "early_ties": 62,
+        "point": 0.654320987654321,
+        "ci95": [
+          0.5338728370092896,
+          0.7654320987654321
+        ],
+        "published": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "early_ci95": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 2.220446049250313e-16,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording": {
+        "less": 4899,
+        "ties": 101,
+        "early_less": 4899,
+        "early_ties": 101,
+        "point": 0.6436170212765957,
+        "ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "published": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "early_ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "replay": true,
+        "max_drift": 1.1102230246251565e-16,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "b100k5",
+        "teacher17"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 81,
+      "sources": 47,
+      "multiple": 12,
+      "clip": {
+        "less": 4978,
+        "ties": 63,
+        "early_less": 4978,
+        "early_ties": 63,
+        "point": 0.345679012345679,
+        "ci95": [
+          0.23529411764705882,
+          0.4625
+        ],
+        "published": [
+          0.23529411764705882,
+          0.4625
+        ],
+        "early_ci95": [
+          0.23529411764705882,
+          0.4625
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording": {
+        "less": 4936,
+        "ties": 233,
+        "early_less": 4936,
+        "early_ties": 219,
+        "point": 0.3475177304964539,
+        "ci95": [
+          0.2375886524822695,
+          0.4716312056737589
+        ],
+        "published": [
+          0.23758865248226949,
+          0.4716312056737588
+        ],
+        "early_ci95": [
+          0.23758865248226949,
+          0.4716312056737588
+        ],
+        "replay": true,
+        "max_drift": 1.1102230246251565e-16,
+        "span_change": 5.551115123125783e-17,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "b100k5"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 81,
+      "sources": 47,
+      "multiple": 12,
+      "clip": {
+        "less": 5320,
+        "ties": 210,
+        "early_less": 5320,
+        "early_ties": 210,
+        "point": 0.024691358024691357,
+        "ci95": [
+          0.0,
+          0.07871653125449851
+        ],
+        "published": [
+          0.0,
+          0.07871653125449851
+        ],
+        "early_ci95": [
+          0.0,
+          0.07871653125449851
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording": {
+        "less": 4071,
+        "ties": 2721,
+        "early_less": 4071,
+        "early_ties": 2721,
+        "point": 0.014184397163120567,
+        "ci95": [
+          0.0,
+          0.04964539007092199
+        ],
+        "published": [
+          0.0,
+          0.04964539007092198
+        ],
+        "early_ci95": [
+          0.0,
+          0.04964539007092198
+        ],
+        "replay": true,
+        "max_drift": 1.3877787807814457e-17,
+        "span_change": 6.938893903907228e-18,
+        "valid_draws": 10000,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 560,
+      "sources": 80,
+      "multiple": 7,
+      "clip": {
+        "less": 4859,
+        "ties": 264,
+        "early_less": 4859,
+        "early_ties": 264,
+        "point": 0.3535714285714286,
+        "ci95": [
+          0.30178571428571427,
+          0.40535714285714286
+        ],
+        "published": [
+          0.30178571428571427,
+          0.40535714285714286
+        ],
+        "early_ci95": [
+          0.30178571428571427,
+          0.40535714285714286
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording": {
+        "less": 4859,
+        "ties": 264,
+        "early_less": 4861,
+        "early_ties": 256,
+        "point": 0.3535714285714286,
+        "ci95": [
+          0.30178571428571427,
+          0.40535714285714286
+        ],
+        "published": [
+          0.3017857142857142,
+          0.40535714285714286
+        ],
+        "early_ci95": [
+          0.3017857142857142,
+          0.40535714285714286
+        ],
+        "replay": true,
+        "max_drift": 1.6653345369377348e-16,
+        "span_change": 5.551115123125783e-17,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "b100k5",
+        "teacher17"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 560,
+      "sources": 80,
+      "multiple": 7,
+      "clip": {
+        "less": 4883,
+        "ties": 473,
+        "early_less": 4883,
+        "early_ties": 473,
+        "point": 0.1392857142857143,
+        "ci95": [
+          0.11071428571428571,
+          0.17142857142857143
+        ],
+        "published": [
+          0.11071428571428571,
+          0.17142857142857143
+        ],
+        "early_ci95": [
+          0.11071428571428571,
+          0.17142857142857143
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording": {
+        "less": 4883,
+        "ties": 473,
+        "early_less": 4883,
+        "early_ties": 12,
+        "point": 0.1392857142857143,
+        "ci95": [
+          0.11071428571428571,
+          0.17142857142857143
+        ],
+        "published": [
+          0.10892857142857142,
+          0.16964285714285712
+        ],
+        "early_ci95": [
+          0.10892857142857142,
+          0.16964285714285712
+        ],
+        "replay": true,
+        "max_drift": 5.551115123125783e-17,
+        "span_change": 0.0017857142857143071,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "e100k5",
+        "b100k5"
+      ],
+      "field": "absolute",
+      "margin": 0.0,
+      "clips": 560,
+      "sources": 80,
+      "multiple": 7,
+      "clip": {
+        "less": 4871,
+        "ties": 427,
+        "early_less": 4871,
+        "early_ties": 427,
+        "point": 0.12857142857142856,
+        "ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "published": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "early_ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "replay": true,
+        "max_drift": 0.0,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording": {
+        "less": 4871,
+        "ties": 427,
+        "early_less": 4882,
+        "early_ties": 414,
+        "point": 0.12857142857142856,
+        "ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "published": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "early_ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "replay": true,
+        "max_drift": 5.551115123125783e-17,
+        "span_change": 0.0,
+        "valid_draws": 10000,
+        "omissions": 80,
+        "constant": false
+      }
+    }
+  ],
+  "primary": true,
+  "margin_sensitivity": false,
+  "all_early_reproduced": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

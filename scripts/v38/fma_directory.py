@@ -27,7 +27,7 @@ def require(value):
 def get(site,entry,a,b):
     import requests
     check()
-    require(site==URL and entry['name'] in {'fma_'+s+'.zip' for s in SIZES})
+    require(site==URL and entry['name'] in {'fma_'+s+'.zip' for s in (*SIZES,'full')})
     require(0<=a<=b<int(entry['length']) and b-a<12_000_000)
     span=f'{a}-{b}'
     headers={'If-Match':entry['etag'],'Range':'bytes='+span,'Accept-Encoding':'identity'}

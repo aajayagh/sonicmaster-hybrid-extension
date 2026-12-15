@@ -310,3 +310,13 @@ Khi khớp cùng PQ trên 173 đối chứng, lợi thế SSIM +0,000600 [0,0003
 ## R22 · Hai sai số có thể ngược chiều ngay trong cùng đoạn
 
 [Phản biện riêng](SELF_REVIEW_R22.md) kiểm chẩn đoán sau R17. Ở 53/81 đoạn gắn nhãn stereo, e100k5 có sai số độ rộng thấp hơn power17 nhưng sai số ma trận cao hơn. Có 20 đoạn tốt hơn ở cả hai thước đo. Khi xét mọi đoạn, chỉ 198/560 có hai dấu theo hướng quan tâm. Khi yêu cầu thay đổi lớn hơn 0,00001, khoảng đồng trọng số theo bản thu bao gồm một nửa. Có sai khác nhỏ giữa hai cách tính khoảng ở một cặp phụ khi mọi bản có cùng số đoạn. Giữ tệp gốc và kiểm trước khi đưa khoảng vào bài. Không coi đây là kết quả xác nhận.
+
+### Kiểm khoảng và bản thảo sau H
+
+[Đối chiếu bằng tích chéo nguyên](SELF_REVIEW_SCREEN11.md) tái lập mọi khoảng gốc khi chia sớm. Trên cặp phụ b100k5 trừ teacher17 ở 560 đoạn, số lượt hòa từ 12 thành 473. Với quy đồng, khoảng theo bản thu [0,110714, 0,171429] trùng khoảng theo đoạn. Phép chính và trường hợp dùng biên thay đổi ở [Bảng 34](paper/supplement.pdf) không đổi đến bốn chữ số thập phân. [screen12](SELF_REVIEW_SCREEN12.md) chỉ kiểm hai trung bình công suất trên phổ dựng.
+
+[Bản tiếng Anh](paper/main.pdf) có R18 cùng chẩn đoán R19 và R22. [Phản biện](SELF_REVIEW_H_DRAFT.md) dự đoán reject. Còn thiếu bằng chứng độc lập. T và P vẫn ở giai đoạn phát triển.
+
+### Kế hoạch có điều kiện
+
+[Thiết kế R23](SELF_REVIEW_R23_DESIGN.md) có một ứng viên mới và bốn đối chứng mới, 188 đối chứng tổng cộng. Chỉ chạy khi cả R20 và R21 không có đề cử sau khi gộp và phản biện. Tính cả kế hoạch dự phòng có 199 biến thể trong 18 vòng đăng ký. Không cộng năm phương án này vào số đã đo. Bản H ghi riêng phạm vi đến R18 cùng hai chẩn đoán không thêm biến thể.

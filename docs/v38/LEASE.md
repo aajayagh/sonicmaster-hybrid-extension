@@ -452,3 +452,17 @@ R22 đã thu, xác minh duy nhất phiên riêng tư v1 tắt Internet, không g
 - 2026-12-16T05:20:10+07:00 maitvng/sc203-v38-r20-mean20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 3c9d19e25334d9a4475dae5d9c085230d8441ff25f91bdd0d9e2775a2c451fb5.
 
 [Chốt sổ H](../../artifacts/10_extension/v5/post_c3b/r18/receipts.json) có 17 phiên v1 và đủ hai quyền học, bốn quyền FAD đã đóng. Đã thu summary, xác minh trước khi gửi mean20. Không gửi lại.
+
+- 2026-12-16T05:39:32+07:00 vyonle/sc203-v38-screen11-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 cee1a64d493fe20045a2057f401f3594fc67219ac10b020e9cd2f6a6d219fdc5.
+
+- 2026-12-16T05:39:43+07:00 gianghuongtruong/sc203-v38-screen12-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 fba93dacb8e8d38d6cfa77975ca98c2c9ab77a3d29aba2fa855be0deddfb51cd.
+
+- 2026-12-16T05:40:49+07:00 maitvng/sc203-v38-r21-balance21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 57ca7017a7ea3ec9958198e0cd6b4b5e8100677b0bd6a5900ecfa90cbfe41dcb.
+
+[screen11](../../artifacts/10_extension/v5/post_c3b/screen11/receipt.json) và [screen12](../../artifacts/10_extension/v5/post_c3b/screen12/receipt.json) tại 394b514 đã thu, kiểm giao thức, gói và đầu ra v1. Cả hai riêng tư và tắt Internet, không mở quyền. Không gửi lại.
+
+- 2026-12-16T05:57:37+07:00 maitvng/sc203-v38-r21-band21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 5bc77325036bae25a9933fbb2123d18f3abf027b45aad3da50d739ebb4da7b2b.
+
+free20 đã xác minh trước khi gửi band21. API lúc 05:58 xác nhận input20, teacher20, mean20, balance21 và band21 còn chạy. Không có quyền tạm mới. R23 chưa có LEASE hoặc phiên thực nghiệm.
+
+- 2026-12-16T06:03:03+07:00 maitvng/sc203-v38-r21-frame21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 a53d7c9d150b603fbee53436f15d19e20393ff4d89bf93eb5c448a0051051cf3.

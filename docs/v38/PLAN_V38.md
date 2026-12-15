@@ -122,3 +122,7 @@ Giữ thứ tự H, T và P. [R22](SELF_REVIEW_R22_DESIGN.md) dùng bảng riên
 ## Sau H
 
 Lợi thế SSIM ở R18 xuất hiện tại mức PQ ngoài phạm vi M1. [Phản biện](SELF_REVIEW_R18.md) xác nhận không thể giải quyết bằng thay đổi một nguồn. Đóng họ H, giữ toàn bộ đối chứng. Làm tiếp T và P, kiểm mọi nguồn trước khi quyết định. Nếu có hướng mới, cần lý do và cơ chế tác động khác, tránh quét hệ số để đưa đúng một điểm về phía đạt. Duy trì ưu tiên xác nhận phương án đạt đầu tiên sau R6.
+
+## Sau kiểm công suất dựng
+
+[Hướng R23](SELF_REVIEW_R23_DESIGN.md) chỉ thực hiện khi cả T và P đã có phân tích đầy đủ và không thể đề cử. Không để một phép kiểm nhân tạo thay điều kiện khoa học. Ưu tiên trước hết R3 cho phương án đã đạt theo thứ tự khóa. Chưa mở dữ liệu mới. Tránh chọn giữa các kết quả xác nhận.

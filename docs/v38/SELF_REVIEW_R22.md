@@ -34,3 +34,7 @@ Trong 560 đoạn, mỗi bản có đúng bảy đoạn. Theo đại số hai qu
 ## Phạm vi khoa học
 
 Giả thuyết nảy sinh sau khi đã biết hai trung bình R17. Dù đã khóa câu hỏi trước khi tính đồng thời, không coi đây là kiểm định xác nhận. Đổi nguồn kênh hiệu trước chỉnh phổ còn làm đổi kết quả sau chỉnh. Khoảng cách ma trận chỉ phản ánh thống kê theo dải. Thiếu thứ tự thời gian, cảm nhận nghe và dữ liệu độc lập. [Phản ví dụ](../../learn/v38_28_width_covariance.md) cho thấy hai đại lượng có thể ngược chiều, không xác nhận mức liên quan đến nghe. Bản thảo chưa đạt R6.
+
+## Cập nhật sau khi kiểm thứ hạng
+
+[screen11](SELF_REVIEW_SCREEN11.md) xác nhận chênh lệch ở cặp phụ do xử lý các lượt hòa. Khoảng đồng trọng số bản thu đã quy đồng của b100k5 trừ teacher17 trên toàn bộ Val là [0,110714, 0,171429]. Không thay đổi kết quả trong bảng chính ở độ chính xác hiển thị. Không ghi đè bằng chứng trước.

@@ -8,7 +8,12 @@ from .make_tables import committed
 
 
 def fixture(name, passed=False):
-    spec = committed(name, 'protocol')
+    if name == 'r23':
+        from .round23 import RUN, PROOF, digest, read
+        assert digest(RUN / 'protocol.json') == PROOF
+        spec = read(RUN / 'protocol.json')
+    else:
+        spec = committed(name, 'protocol')
     arm, = spec['alternatives']
     first = arm if passed else None
     pairs = spec['importance']['effects']
@@ -17,7 +22,7 @@ def fixture(name, passed=False):
     data = dict(version=name, decision={'proposed': first},
                 importance={k: {'arms': v.copy()} for k, v in pairs.items()},
                 paired_contrasts={a + '_minus_' + b: contrast() for a, b in pairs.values()})
-    if name == 'r21':
+    if name in ('r21', 'r23'):
         data['interaction'] = contrast()
     return spec, data, first
 

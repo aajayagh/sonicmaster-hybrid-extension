@@ -1,0 +1,283 @@
+{
+  "protocol": "d571d953f35f4014eadde8312fce4f74ad63d49b4ea4fbdaa3a97d08c57788f4",
+  "stage": "flatness_parity",
+  "cases": [
+    {
+      "kind": "silence",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 0,
+        "degenerate": 16,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 0.0,
+      "errors": {
+        "brent": 0.0,
+        "energy": 0.0,
+        "geometric": 0.0,
+        "permuted": 0.0,
+        "scale": 0.0,
+        "stereo": 0.0
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "singleton",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 0,
+        "degenerate": 16,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 0.0,
+      "errors": {
+        "brent": 0.0,
+        "energy": 0.0,
+        "geometric": 0.0,
+        "permuted": 0.0,
+        "scale": 0.0,
+        "stereo": 3.9714090383194955e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "uniform",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 0,
+        "degenerate": 16,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 0.0,
+      "errors": {
+        "brent": 0.0,
+        "energy": 0.0,
+        "geometric": 0.0,
+        "permuted": 0.0,
+        "scale": 0.0,
+        "stereo": 4.440892098500626e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "collapsed",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 0,
+        "degenerate": 16,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 0.0,
+      "errors": {
+        "brent": 0.0,
+        "energy": 0.0,
+        "geometric": 0.0,
+        "permuted": 0.0,
+        "scale": 0.0,
+        "stereo": 5.731296528593548e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "unchanged",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 3.5217239078526044e-12,
+      "errors": {
+        "brent": 8.109068971862143e-13,
+        "energy": 4.964209816620808e-13,
+        "geometric": 1.1102230246251565e-16,
+        "permuted": 2.6645352591003757e-15,
+        "scale": 8.881784197001252e-16,
+        "stereo": 7.326948569174653e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "large_shift",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 0,
+        "degenerate": 0,
+        "out_of_range": 16
+      },
+      "changed": 0,
+      "db": 0.0,
+      "errors": {
+        "brent": 0.0,
+        "energy": 0.0,
+        "geometric": 0.0,
+        "permuted": 0.0,
+        "scale": 0.0,
+        "stereo": 4.440892098500626e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "two_bins",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 0,
+      "db": 7.299958921808382e-13,
+      "errors": {
+        "brent": 1.678102101720924e-13,
+        "energy": 1.5939735100725165e-13,
+        "geometric": 4.440892098500626e-16,
+        "permuted": 0.0,
+        "scale": 4.440892098500626e-16,
+        "stereo": 6.53471581428774e-16
+      },
+      "cast": 0.0,
+      "ok": true
+    },
+    {
+      "kind": "mixed",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 16,
+      "db": 3.9958807443734288,
+      "errors": {
+        "brent": 6.581402089977928e-13,
+        "energy": 4.3421615846160913e-13,
+        "geometric": 1.1102230246251565e-16,
+        "permuted": 1.312727704316785e-12,
+        "scale": 1.312727704316785e-12,
+        "stereo": 8.111372040045576e-16
+      },
+      "cast": 4.522120093358411e-08,
+      "ok": true
+    },
+    {
+      "kind": "sparse",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 16,
+      "db": 3.7638119441793263,
+      "errors": {
+        "brent": 6.812328479099961e-13,
+        "energy": 5.426035458178528e-13,
+        "geometric": 2.220446049250313e-16,
+        "permuted": 8.881784197001252e-16,
+        "scale": 1.3322676295501878e-15,
+        "stereo": 8.643219885659847e-16
+      },
+      "cast": 4.799462993406908e-08,
+      "ok": true
+    },
+    {
+      "kind": "tonal",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 16,
+      "db": 3.839650075660234,
+      "errors": {
+        "brent": 2.163602630389505e-12,
+        "energy": 2.168403660942978e-12,
+        "geometric": 1.6653345369377348e-16,
+        "permuted": 1.7763568394002505e-15,
+        "scale": 3.552713678800501e-15,
+        "stereo": 8.100982842236528e-16
+      },
+      "cast": 1.073581626865788e-07,
+      "ok": true
+    },
+    {
+      "kind": "correlated",
+      "frames": 16,
+      "bins": 73,
+      "counts": {
+        "solved": 16,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 16,
+      "db": 2.9292851627946526,
+      "errors": {
+        "brent": 7.158718062783009e-13,
+        "energy": 5.279795692118162e-13,
+        "geometric": 1.5265566588595902e-16,
+        "permuted": 8.881784197001252e-16,
+        "scale": 1.7763568394002505e-15,
+        "stereo": 9.063155851231295e-16
+      },
+      "cast": 2.9041276409602826e-08,
+      "ok": true
+    },
+    {
+      "kind": "full_width",
+      "frames": 32,
+      "bins": 1025,
+      "counts": {
+        "solved": 32,
+        "degenerate": 0,
+        "out_of_range": 0
+      },
+      "changed": 32,
+      "db": 4.128040541385667,
+      "errors": {
+        "brent": 9.281464485866309e-13,
+        "energy": 6.068373103379198e-13,
+        "geometric": 9.71445146547012e-17,
+        "permuted": 3.552713678800501e-15,
+        "scale": 3.552713678800501e-15,
+        "stereo": 1.0813564856470394e-15
+      },
+      "cast": 4.469931150776078e-08,
+      "ok": true
+    }
+  ],
+  "rejected": [
+    "shape",
+    "empty",
+    "negative",
+    "nan",
+    "infinite",
+    "range"
+  ],
+  "out_of_range_exercised": true,
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

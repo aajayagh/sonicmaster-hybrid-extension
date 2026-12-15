@@ -1,0 +1,34 @@
+{
+  "stage": "directory_only",
+  "source": "048914fbf7a7bd1c85e837e7a36991ac9a38dbff5e3b32c58a63fa9bbbb939e6",
+  "shorter": "8ae28e64b3c84513f9bf379f73e40fd35fa0f5b6b81ef804cb83d498ce8713c9",
+  "proof": {
+    "name": "full",
+    "at": "2026-12-16T06:01:42+07:00",
+    "etag": "\"c757fa5ec96c9b6125ac0ce7c1008d8e-10000\"",
+    "length": 943642698636,
+    "directory_offset": 943634069671,
+    "directory_bytes": 8628867,
+    "entries": 106576,
+    "footer_bytes": 98,
+    "status": [
+      206,
+      206
+    ],
+    "sha256": "35a607da64b7c4596ade15081c3593643ccef3d74d1b717ec602f6838a583543"
+  },
+  "full_entries": 106574,
+  "non_audio_entries": 2,
+  "short_entries": 106574,
+  "common_ids": 106574,
+  "missing_ids": 0,
+  "additional_ids": 0,
+  "matching_crc_size": 2156,
+  "repeated_crc_size_ids": 1532,
+  "license_field_ids": 6005,
+  "common_license_field_ids": 6005,
+  "same_crc_size_with_license_field": 445,
+  "audio_opened": false,
+  "cohort_selected": false,
+  "independent_sources_verified": false
+}

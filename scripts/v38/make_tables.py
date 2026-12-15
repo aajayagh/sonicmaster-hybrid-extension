@@ -1105,7 +1105,8 @@ def paired_stereo_counts(macros):
     values=[]
     for name,t in [('Tagged',tagged),('Margin',margin),('Scorer',guard),('All',full)]:
         fields=[name,str(t['clips']),str(t['sources']),str(count(t)),
-                fmt(t['clip_fraction']['estimate'],4),fmt(t['recording_fraction']['estimate'],4)]
+                fmt(t['clip_fraction']['estimate'],4),interval_item(t['clip_fraction'],'ci95',4),
+                fmt(t['recording_fraction']['estimate'],4),interval_item(t['recording_fraction'],'ci95',4)]
         values.append(' & '.join(fields)+LINE)
     return {'r22_events.tex':'\n'.join(values)+'\n'}
 

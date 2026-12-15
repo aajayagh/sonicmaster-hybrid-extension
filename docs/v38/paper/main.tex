@@ -19,13 +19,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare candidates with control mixtures at the same expected quality, recomputing the strongest mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scCAbsoluteAll{} of \scCTotalCandidates{} candidates met the engineering criteria. All \scCAbove{} candidates with positive adjusted lower bounds on the similarity gain failed at least one criterion. Averaging channel-swapped predictions attenuated the stereo difference signal. Preserving that signal reduced width error but could increase spatial covariance error. One recording contributed \scDenShare\% of the input error on clipping. Omitting it reversed that check for \scDenFlips{} of \scDenPanel{} systems. These exploratory results motivate checking both spatial structure and recording influence when comparing restoration systems.
+Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare candidates with control mixtures at the same expected quality, recomputing the strongest mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scHAbsoluteAll{} of \scHTotalCandidates{} candidates met the engineering criteria. All \scHAbove{} candidates with positive adjusted lower bounds on the similarity gain failed at least one criterion. Averaging channel-swapped predictions attenuated the stereo difference signal. With a fixed mid-channel construction, changing the side channel reduced width error and increased covariance error jointly on \scCConflict{} of \scCConflictDen{} stereo-tagged clips. One recording contributed \scDenShare\% of the input error on clipping. Omitting it reversed that check for \scDenFlips{} of \scDenPanel{} systems. These exploratory results motivate checking both spatial structure and recording influence when comparing restoration systems.
 \end{abstract}
 
 \section{Introduction}
 A restoration pipeline can improve by changing its waveform processor or by learning when to use it. We compare processors with identical routing decisions and compare policies at matched predicted production quality (PQ). The distinction matters when returning a teacher output can itself avoid an error.
 
-Matching mean PQ still leaves open which properties of the recording were preserved. We study two ways a comparison can mislead. Averaging predictions can cancel spatial information that the similarity score discards. A single recording can dominate a normalized attribute error. We registered each experiment before measurement. The influence analysis was post hoc.
+Matching mean PQ still leaves open which properties of the recording were preserved. We study two ways a comparison can mislead. Averaging predictions can cancel spatial information that the similarity score discards. A single recording can dominate a normalized attribute error. We registered each restoration comparison before measurement. We investigated recording influence and co-occurring spatial errors post hoc.
 
 \section{Related work}
 SonicMaster conditions music restoration on text~\cite{sonic}. RESTORE controls individual sources~\cite{restore}, while MPASCNet targets compression artifacts~\cite{mpasc}. Mel-SSIM and waveform fidelity can disagree in music source restoration~\cite{msr}. Spatial speech enhancement also exposes trade-offs between signal quality and spatial cues~\cite{spatialmask}. We ask whether a stereo condition reverses a decision after matching predicted quality on a restored music mix.
@@ -34,7 +34,7 @@ Selective prediction permits rejection~\cite{selective} and deferral delegates a
 
 \begin{table*}[t]
 \centering
-\caption{Development results (U). The teacher (A0) is the reference for all engineering comparisons. M0 is the hybrid. Rows k05 and k1 apply spectral correction to every clip. In a threshold row tTkK, T is the utility cutoff in percent and K is the correction exponent in tenths. The last column includes all eligible attributes, of which clipping and brightness are shown.}
+\caption{Development results (U). The teacher (A0) anchors all engineering comparisons. M0 is the hybrid. Rows k05 and k1 apply spectral correction to every clip. In a threshold row tTkK, T is the utility cutoff in percent and K is the correction exponent in tenths. The last column includes all eligible attributes, of which clipping and brightness are shown.}
 \label{tab:main}
 \begin{tabular}{lrrrrrrc}
 \toprule
@@ -46,26 +46,26 @@ Policy & PQ $\uparrow$ & SSIM $\uparrow$ & $K$ $\downarrow$ & FAD $\downarrow$ &
 \end{table*}
 
 \section{Restoration and routing}
-Let $X$ denote degraded stereo audio, $S$ the released prompt-conditioned teacher output (A0), and $Y$ a frozen hybrid reconstruction (M0). The teacher uses a degradation-informed prompt. The downstream decision sees no degradation label. The clean reference is unavailable to both the decision rule and the hybrid at inference.
+We restore degraded stereo $X$ with a frozen hybrid $Y$ (M0) and a teacher $S$ (A0). Only the teacher receives a degradation-informed prompt. Neither the hybrid nor the router sees the clean reference.
 
 \subsection{Frozen hybrid}
-The hybrid processes $X$ and a time-aligned copy of $S$. A network estimates local utility from the observed signals. Its sigmoid outputs are upsampled to the time--frequency grid. Given a local output $v$, the effective utility is
+Given $X$ and aligned $S$, the hybrid predicts local sigmoid utilities, upsamples them to the spectral grid and rescales each value $v$ to
 \begin{equation}
  u_{\mathrm{eff}} = \operatorname{clip}_{[0,1]}
  \left((v-a)/(b-a)\right).
 \end{equation}
-The frozen endpoints are $a=\scUlo$ and $b=\scUhi$ to the precision shown. If $g$ is the predicted magnitude gate, the teacher magnitude weight becomes $g+\gamma u_{\mathrm{eff}}(1-g)$ with $\gamma=\scGamma$. The phase interpolation weight is $u_{\mathrm{eff}}$ and the learned residual weight is $1-u_{\mathrm{eff}}$. We use the mean of the chunk-level utility means, denoted $u$, to make a single choice for a clip. Utility controls the contribution of the teacher inside the hybrid even when the router is disabled.
+Here $a=\scUlo$, $b=\scUhi$. For predicted gate $g$, the teacher magnitude weight is $g+\gamma u_{\mathrm{eff}}(1-g)$ with $\gamma=\scGamma$. Phase interpolation and residual weights are $u_{\mathrm{eff}}$ and $1-u_{\mathrm{eff}}$. We average chunk utility means to obtain one routing score $u$ per clip.
 
 \subsection{Spectral correction}
 For each mid or side channel, let $B_S$ and $B_Y$ be the time-averaged powers in a common band of the aligned teacher and the hybrid before export. We multiply the hybrid spectrum by an amplitude gain $(B_S/B_Y)^{\kappa/2}$, limited to $\pm\scCap$ dB. We interpolate gains on a log-frequency axis between the centers of the \scBands{} bands. After inversion, the output is level-matched to the aligned teacher. We denote the result by $E_\kappa$, with $E_0=Y$.
 
 \subsection{Utility decision (U)}
-The U rule returns $E_\kappa$ when $u<\tau$, otherwise it returns $S$ in its original alignment and encoding. We evaluate $\tau\in\{\scThresholds\}$ and $\kappa\in\{\scKappas\}$. The candidate set combines routing with nonzero correction. Thresholds without correction enter the control set. Labels enter only when scoring errors for each degradation.
+U returns $E_\kappa$ for $u<\tau$ and the original $S$ otherwise. We test $\tau\in\{\scThresholds\}$ and $\kappa\in\{\scKappas\}$. Candidates combine routing and correction. Uncorrected thresholds are controls.
 
-The fixed-strength controls replace local utility by $u_{\mathrm{eff}}+r(1-u_{\mathrm{eff}})$ for $r\in\{\scStrengths\}$ and recompute the internal gates. These are measured renders. The strongest setting refers to the aligned teacher inside the hybrid. We keep the original teacher as a separate control.
+Fixed-strength controls recompute the gates with $u_{\mathrm{eff}}+r(1-u_{\mathrm{eff}})$ for $r\in\{\scStrengths\}$. Even the strongest uses aligned $S$. We retain the original teacher separately.
 
 \subsection{Observable cues (D and M)}
-D favors the hybrid when utility is low and the hybrid resembles the input more closely than the teacher does. This cue can also reward retention of a degradation. M measures how the teacher changes the ratio of fast to slow modulation energy across Mel bands, motivated by studies of reverberation~\cite{falk,nonSpeech}. Both rules use the same corrected hybrid. The supplement gives their thresholds and control variants.
+D favors the hybrid when utility is low and it resembles $X$ more than $S$ does. This can preserve degradations. M uses changes in fast-to-slow Mel modulation energy associated with reverberation~\cite{falk,nonSpeech}. Both use the same corrected hybrid (supplement).
 
 \begin{table*}[t]
 \centering
@@ -81,18 +81,18 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Suppo
 \end{table*}
 
 \subsection{Learning the risk of intervention (Q)}
-We fit on \scTrainClips{} crops from \scTrainSources{} recordings. The target subtracts teacher loss from the loss of a hybrid trained without that recording. We combine spectral convergence and log-magnitude errors at multiple STFT resolutions~\cite{stft} on left, right, mid and side signals. Training uses no PQ score or degradation label.
+On \scTrainClips{} crops from \scTrainSources{} recordings, we predict out-of-fold hybrid loss minus teacher loss. We combine multiresolution spectral convergence and log-magnitude errors~\cite{stft} on left, right, mid and side signals. Training excludes PQ and degradation labels.
 
-Following stacked prediction~\cite{wolpert,stacking}, we fit logistic predictors of the target sign from utility summaries and normalized network features. A boosted regressor uses out-of-fold probabilities and mean utility to estimate quantile \scQuantile{} of the loss difference. With $u<\scRiskCap$, we select the corrected output below training percentiles $\{\scCoverages\}$. Controls remove the cutoff or correction, restrict features or predict the mean.
+We stack logistic sign predictions from utility and network features~\cite{wolpert,stacking}. A boosted regressor uses out-of-fold probabilities and mean utility to predict quantile \scQuantile{}. For $u<\scRiskCap$, we select corrections below training percentiles $\{\scCoverages\}$.
 
 \subsection{Time-varying correction (W)}
-Inspired by effects transfer~\cite{style}, W attenuates bands of $E_{\scDPosCap}$ where the normalized power exceeds that of the aligned teacher. Both channels share the gain. Controls allow amplification or use broadband attenuation. We apply utility cutoffs of $\{\scWCuts\}$ percent to each treatment.
+W attenuates bands of $E_{\scDPosCap}$ whose normalized power exceeds the aligned teacher's~\cite{style}. Controls allow amplification or broadband attenuation. Utility cutoffs are $\{\scWCuts\}$ percent.
 
 \subsection{Learning the correction (Y)}
-On out-of-fold renders, we regress the clean minus corrected relative band level on short and long power cues from $X$, aligned $S$ and $E_{\scDPosCap}$. Each band has a ridge fit with penalty \scYPenalty{} on standardized slopes. The stereo-linked correction is capped at $\pm\scYCap$ dB. Controls use band means, corrected-signal cues alone or a time-averaged prediction. All use the utility cutoffs of W.
+Y uses ridge regression (penalty \scYPenalty{}) to predict clean minus corrected relative levels per band from short and long power cues in $X$, aligned $S$ and out-of-fold $E_{\scDPosCap}$. Both channels share gains capped at $\pm\scYCap$ dB and the cutoffs of W.
 
 \subsection{Transformed predictions (V)}
-Following the principle of group averaging~\cite{frame}, let $T$ act on the aligned pair $(X,S)$ by identity, global sign reversal, stereo channel exchange or both. Average the $\scVPasses$ waveforms $T^{-1}f(TX,TS)$, where $f$ is the frozen hybrid. Apply the static correction and the learned Y correction to that mean. We evaluate this output on every clip (g100k5) and at the W cutoffs, using the original utility. Controls average identity with each other view separately or with the full mean. The latter uses the same inference budget. We do not regenerate the teacher.
+We apply identity, sign reversal, channel exchange or both to $(X,S)$, invert the transformation after hybrid inference and average~\cite{frame}. Static and learned Y corrections follow. We test unconditional processing (g100k5) and W cutoffs. The teacher remains fixed.
 
 \subsection{Predicting clean band levels (L)}
 We learn quantiles of clean log power from $X$ and aligned $S$ using pinball loss~\cite{quantiles}. Let $v$ be the local level from unconditional Y and $(l,m,h)$ the predicted quartiles. The target is $m$ for n100k5 and $\min(h,\max(l,v))$ for h100k5. Both processors limit the change to $\pm\scLClamp$ dB and share it across channels. Controls remove each input to the predictor or hold each half-width constant over time.
@@ -103,6 +103,9 @@ Let $P$ average the restored polarities without channel exchange, and $Q$ averag
  \ell_j=\frac{\|P_j-Q_j\|^2}{2(\|P_j\|^2+\|Q_j\|^2)}
 \]
 of mean input energy, with zero loss for joint silence. We measure width as side RMS divided by mid RMS and compare normalized spectral covariance matrices with the clean reference (supplement).
+
+\subsection{Shared complex filtering (H)}
+We normalize $X$ and aligned $S$ by their stereo RMS. Band powers and cross moments predict shared complex weights for $aX+bS$ per band and frame. We average its reconstruction with unconditional Y and match teacher level (f100k5).
 
 \section{Evaluation at matched quality}
 \subsection{An operational comparison}
@@ -173,7 +176,7 @@ M0 fails clipping and brightness (Table~\ref{tab:main}). Spectral correction alo
 For t50k5, the SSIM gap falls from $\scFocusMix$ against M1 to $\scFocusAll$ on the full panel (Table~\ref{tab:gaps}). No joint U policy clears its adjusted bound. All retain their point pass under every omission, although the paired PQ intervals extend below the margin.
 
 \subsection{Can observable cues improve routing?}
-Every D and M point gap is negative (Fig.~\ref{fig:gaps}). Removing correction in D violates brightness at every cutoff without changing retention. The closest D gap, $\scDStrong$, turns positive under \scDUnstable{} omission. Both bracketing policies pass under every omission. The m35k5 gap of $\scMSsim$ changes sign under \scNumFlip{} omissions. Both reverse-sign and maximum rules pass the engineering checks, weakening a directional interpretation of the modulation cue.
+All D and M gaps are negative (Fig.~\ref{fig:gaps}). Without correction D fails brightness at every cutoff despite identical retention. The closest D gap ($\scDStrong$) changes sign under \scDUnstable{} omission, and m35k5 ($\scMSsim$) under \scNumFlip{}. Both reversed and maximum rules pass the engineering checks.
 
 \subsection{Can learned risk capture the remaining gain?}
 At t35k5 the G gap of \scGeomGap{} has lower screen \scGeomLower{}, above the \scGeomThreshold{} criterion for allocating research effort (Table~\ref{tab:geometry}). Selecting the higher reference SSIM on each clip without matching PQ violates the clipping criterion even with spectral correction ($\scOracleCorrected$).
@@ -182,7 +185,7 @@ We therefore tested Q. Its gaps range from $\scPredMax$ to $\scPredMin$ against 
 
 \begin{table*}[t]
 \centering
-\caption{Matched SSIM gaps for W, Y, L and C against M1 and their full panels of \scWControls{}, \scYControls{}, \scLControls{} and \scCControls{} controls. Intervals and support refer to the full panel. A dash indicates no match.}
+\caption{SSIM gaps at matched PQ against fixed strengths (M1) and all registered controls. W, Y, L, C and H use \scWControls{}, \scYControls{}, \scLControls{}, \scCControls{} and \scHControls{} controls, respectively. Intervals and counts use all controls. A dash indicates no match.}
 \label{tab:wave}
 \small
 \begin{tabular}{lrrrrr}
@@ -196,6 +199,8 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported dr
 \datarows{r16_matched}
 \midrule
 \datarows{r17_matched}
+\midrule
+\datarows{r18_matched}
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -245,7 +250,7 @@ The channel mean used for SSIM discards the side signal. In C, the fraction of e
 
 Both C candidates pass the engineering checks. Their stereo ratios are \scCStereoA{} and \scCStereoB{}. Neither clears the matched bound (Table~\ref{tab:wave}). Both mixtures favor teacher17, which combines the mid of $F$ with the teacher side.
 
-At fixed power-pooled mid, replacing the side of $F$ with that of $P$ changed absolute width error by $\scCFixedRms$ but increased spectral covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$).
+At fixed power-pooled mid, replacing the side of $F$ with that of $P$ changed absolute width error by $\scCFixedRms$ but increased spectral covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). In a post hoc count, both changes occurred together on \scCConflict{} of \scCConflictDen{} stereo-tagged clips, versus \scCConflictFull{} of \scClips{} overall (supplement).
 
 \subsection{When does one recording matter?}
 Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its observed PQ.
@@ -254,13 +259,16 @@ The interval rule gains $\scLIntervalGap$ in matched SSIM. Against fixed width i
 
 In a post hoc analysis, one recording accounts for \scDenShare\% of the denominator. Omitting it changes the ratio to $\scLOmit$. The check fails in every bootstrap draw containing that recording and passes in every draw without it. Its omission changes the clipping decision for \scDenFlips{} of \scDenPanel{} systems. Shared predictions make these decisions dependent.
 
-\section{Limitations and responsible use}
-In the first \scCTotalRounds{} development studies, we registered \scCRegistered{} rules and fully analyzed \scCAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
+\subsection{A gain below the quality floor}
+In H, f100k5 cleared the matched bound using direct18 and real18. Both controls failed the engineering checks. Relative to the teacher, f100k5 lost PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and failed \scHGuardFailures{} attribute checks. PQ, clarity and stereo still failed after every single-recording omission.
 
-We use one hybrid checkpoint and a prompt-informed teacher. The router uses whole clips. We have no evidence of transfer to long recordings, unfamiliar distortions or a different teacher. Feasibility in expectation need not hold for a realized assignment. Listening evidence and independent replication are pending. The SonicMaster dataset card lists a Creative Commons Attribution license. Audio, weights and identifying material are excluded. Official test evaluation is pending.
+\section{Limitations and responsible use}
+In the first \scHTotalRounds{} development studies, we registered \scHRegistered{} rules and fully analyzed \scHAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
+
+We study one hybrid, a prompt-informed teacher and whole-clip routing. Transfer to long recordings, new distortions and other teachers remains open. Expected feasibility can fail in a realized assignment. Listening, independent replication and official test evaluation are pending. The dataset card lists Creative Commons Attribution. We exclude audio, weights and identifiers.
 
 \section{Conclusion}
-The strongest matched control can be the processor a router sometimes bypasses. In our experiments every adjusted gain at matched PQ coincided with a failed engineering check. Crossed channel interventions localized a spatial failure that mono SSIM could not measure.
+Every adjusted SSIM gain at matched PQ coincided with an engineering failure. The control mixture can itself fall below the quality floor, and better width estimates can accompany larger spatial errors on the same clips.
 
 \section*{Acknowledgments}
 OpenAI Codex (GPT-6) drafted the abstract, all sections and the supplement. It designed the follow-up studies, wrote experiment and analysis code, produced the figure and tables from recorded outputs, and interpreted the results.

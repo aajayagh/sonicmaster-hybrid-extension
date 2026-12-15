@@ -328,27 +328,38 @@ def entries(through=None):
             check(early_sha==rec[stage] and early['protocol_commit']==reg and
                   early['protocol']==registration and early['jobs']==systems[:prefix] and
                   early['gpu_seconds']==rec['gpu_seconds'],name+' preliminary receipt mismatch')
-        if name=='r21':
+        if name in ('r21','r23'):
+            parent = 'r20' if name == 'r21' else 'r21'
             check(len(systems)==14 and [s['proof']['role'] for s in systems]==cfg['compute']['jobs'],
-                  'R21 worker assignment')
-            check(not any(s['remote']['gpu'] for s in systems) and rec['gpu_seconds']==0,'R21 CPU only')
+                  name+' worker assignment')
+            check(not any(s['remote']['gpu'] for s in systems) and rec['gpu_seconds']==0,name+' CPU only')
             check(rec['cpu_worker_wall_seconds']==sum(s['proof']['elapsed'] for s in systems)
-                  and rec['cpu_worker_wall_seconds']<cfg['compute']['cpu_hours_max']*3600,'R21 CPU budget')
+                  and rec['cpu_worker_wall_seconds']<cfg['compute']['cpu_hours_max']*3600,name+' CPU budget')
             for field in ('result','receipts'):
-                check(systems[-1]['source']['r20_'+field]==record(BASE+'/r20/'+field+'.json')[2],
-                      'R21 prior panel '+field)
+                check(systems[-1]['source'][parent+'_'+field]==record(BASE+'/'+parent+'/'+field+'.json')[2],
+                      name+' prior panel '+field)
             fit,_,training_hash=record(BASE+'/r16/training.json')
             check(rec['level_training']==training_hash==cfg['inputs']['r16_training'] and
                   rec['networks']==result['technical']['networks']=={'fitboth':fit['networks']['fitboth']} and
-                  fit['networks']['fitboth']==cfg['inputs']['fitboth'],'R21 predictor')
-            check(result['technical']['model_sha']==cfg['inputs']['residual'],'R21 correction')
+                  fit['networks']['fitboth']==cfg['inputs']['fitboth'],name+' predictor')
+            check(result['technical']['model_sha']==cfg['inputs']['residual'],name+' correction')
             for card in systems[:5]:
                 proof=card['proof']
                 expected=cfg['predictors'][proof['role']]
                 check(proof['predictor']==expected and proof['network_sha']==rec['networks'].get(expected) and
-                      proof['constructed_checks'] and proof['conservation_n']==560 and
-                      0<=proof['conservation_max']<=cfg['scaling']['output_l1_max'] and
-                      0<=proof['solver_error']<=cfg['scaling']['internal_l1_max'],'R21 scaling')
+                      proof['constructed_checks'] and proof['conservation_n']==560,name+' predictor and coverage')
+                if name=='r21':
+                    check(0<=proof['conservation_max']<=cfg['scaling']['output_l1_max'] and
+                          0<=proof['solver_error']<=cfg['scaling']['internal_l1_max'],'R21 scaling')
+                else:
+                    check(0<=proof['conservation_max']<=cfg['shape']['output_max'] and
+                          0<=proof['solver_error']<=cfg['shape']['internal_max'] and
+                          sum(proof['frame_counts'].values())==proof['frame_count']==560*cfg['shape']['frames_per_clip'],
+                          'R23 frame coverage or drift')
+            if name=='r23':
+                for key in ('protocol','receipt','result'):
+                    check(cfg['inputs']['screen12_'+key]==record(BASE+'/screen12/'+key+'.json')[2],
+                          'R23 constructed validation')
         if name=='r17':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'] and len(systems)==14,
                   'R17 worker assignment')

@@ -312,3 +312,14 @@
 - 2026-12-16T05:36:09+07:00 · Kiểm các trang công khai ICME 2027 lúc 05:33. Hướng dẫn tác giả, CFP, lịch, FAQ và trang chủ giữ nguyên SHA. Không thấy phiếu reviewer trong đó và sơ đồ trang. Trang CMT trả chuyển hướng, không đăng nhập hoặc gửi gì. Đã đối chiếu 24 trích dẫn với toàn bộ tệp nguồn, bổ sung bản lưu URL SigSep đã ghim trùng SHA, kiểm 151 ca. Có bản nháp mã áp ràng buộc ở $K/drafts/shape23-design-01, chưa đăng ký, chưa đưa vào gói thực nghiệm. Chưa có quyết định thử trên Val.
 
 - 2026-12-16T05:38:40+07:00 · API xác nhận cả năm phiên T đang chạy. Chủ kho xác nhận riêng tư và 0 cộng tác viên trên kho học, hai kho cho C và hai kho cho H. Kiểm lại goal và lịch nhắc lúc 05:38, vẫn đúng chat và §12. Vẫn ưu tiên T và P, không khởi động lại bất kỳ phiên nào.
+
+- 2026-12-16T05:47:43+07:00 · Sau 394b514 đã tái lập sổ 163 phiên, kiểm 82 tệp sinh. time20 hoàn tất và đã xác minh đủ 560 đoạn. Gửi balance21 sau kiểm kê 264 phiên chủ gốc, còn bốn phiên T. Chưa có kết luận T hoặc P. Bổ sung nhận diện phiên R21 và giữ chỗ gộp T, P cho bộ điều phối screen06. Mã gói screen06 giữ SHA ec13cfceb8908c04aba1e967f82bf9c09d63d7917d3ff42f6677de5393c8c0cd, chưa gửi.
+- [screen11](SELF_REVIEW_SCREEN11.md) xác nhận xử lý lượt hòa là nguyên nhân khác biệt ở cặp phụ. Kết quả chính R22 giữ nguyên tại độ chính xác báo cáo. [screen12](SELF_REVIEW_SCREEN12.md) đạt 12 trường hợp dựng. Không phải xác nhận và chưa có đo trên nhạc cho phép chỉnh mới.
+- Bản H có 137 từ tóm tắt. Đã rút từ bảy trang xuống sáu bằng cách biên tập, giữ đúng cỡ chữ. Ba lần dựng trong môi trường tách biệt trên cùng máy trùng byte, 13 trang phụ lục, 24 trích dẫn, [phản biện](SELF_REVIEW_H_DRAFT.md) còn reject. Chưa thay trạng thái mục tiêu. Tiếp tục T và P. Còn cần kiểm độc lập với nguồn chưa từng xem.
+
+- 2026-12-16T05:59:17+07:00 · Đã thu free20 và kiểm 560 đoạn, 80 nguồn. Kiểm 265 phiên chủ gốc, gửi band21. API lúc 05:58 xác nhận ba phiên T còn lại và hai phiên P đang chạy. Một tiến trình chỉ đọc API bị treo đã được thay bằng lần kiểm có giới hạn thời gian. Không can thiệp kernel. Goal ACTIVE và một lịch nhắc đúng chat đã kiểm 05:55.
+- [R23](SELF_REVIEW_R23_DESIGN.md) SHA-256 1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00. Khóa trước năm hệ trong lúc T, P chưa có kết quả gộp. Chỉ thực hiện khi cả hai vòng đều đã được kiểm và không có đề cử. Không có số mới hoặc quyền tạm của R23. R16 là nguồn đề xuất, không có học lại. Đã qua 160 kiểm thử, đối chiếu 82 tệp sinh và 163 phiên trước khi gắn hai biên nhận mới vào sổ.
+
+- 2026-12-16T06:02:13+07:00 · [Danh mục FMA full](R3_SOURCE_AUDIT.md) có cùng dãy ID với large. Không thể mặc định mọi tệp đều dài hơn. Kiểm lại ngoại tuyến, 10 ca kiểm FMA qua. Không đọc nội dung MP3, không chọn cohort.
+
+- 2026-12-16T06:03:25+07:00 · Đã kiểm input20 đủ 560 đoạn. Sau kiểm kê 266 phiên trên chủ gốc, gửi frame21, API xác nhận hai T và ba P đang chạy. Kiểm lại mục tiêu và đúng một lịch 15 phút giữ nguyên nội dung §12.

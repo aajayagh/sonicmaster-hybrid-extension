@@ -120,11 +120,22 @@ runpy.run_module('scripts.v38.screen06_worker',run_name='__main__')
     print('packed',audit()['kernel'])
 
 
+def available(cpu, gpu, root=LOCAL.parent):
+    """Count real owner slots and retain capacity for the pending summary."""
+    if not 0 <= cpu < 5 or not 0 <= gpu <= 2:
+        return False
+    if cpu < 4:
+        return True
+    return all((root / r / 'collected/summary/proof.json').is_file()
+               for r in ('r17', 'r18', 'r20', 'r21'))
+
+
 def submit():
     from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
     _,spec=protocol()
     p=audit()
-    assert not TICKET.exists() and not ACK.exists()
+    assert not TICKET.exists() and not ACK.exists() and not OUT.exists()
+    assert REF not in (D/'LEASE.md').read_text()
     with (LOCAL.parent/'control.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         for name in ('WAKE_READS','STATE','NEXT_ACTIONS','PLAN_V38','LEASE','OWNERSHIP'):
@@ -139,7 +150,7 @@ def submit():
             if '/sc203-v38-' in ref:
                 from .shared_capacity import concurrent_cpu
                 scope=ref.split('/sc203-v38-')[1].split('-')[0]
-                assert scope in ('r17','r18','r20')
+                assert scope in ('r17','r18','r20','r21')
                 concurrent_cpu(api,ref,scope)
                 cpu+=1
                 continue
@@ -152,10 +163,7 @@ def submit():
                 gpu+=1
             else:
                 cpu+=1
-        assert cpu<5 and gpu<=2
-        # Leave headroom for the waiting reduction, even when its preparation is incomplete.
-        if any(not (LOCAL.parent/r/'collected/summary/proof.json').exists() for r in ('r17','r18')):
-            assert cpu<4
+        assert available(cpu, gpu)
         ticket=dict(**snap,ref=REF,job_sha=p['kernel'],cpu_active=cpu,gpu_active=gpu,gpu=False)
         save(TICKET,ticket)
         check()

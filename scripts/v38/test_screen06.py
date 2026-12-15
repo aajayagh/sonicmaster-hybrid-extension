@@ -4,6 +4,7 @@ import base64
 import json
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 import zlib
 
 from . import screen06_dispatch as trial
@@ -68,5 +69,21 @@ class ObservedControlChecks(unittest.TestCase):
                 verify_result(dict(ok,**changes),self.spec)
 
 
-if __name__=='__main__':
+class ReductionCapacity(unittest.TestCase):
+    def test_spare_capacity(self):
+        with patch.object(Path, 'is_file', return_value=False):
+            self.assertTrue(trial.available(3, 2))
+            self.assertFalse(trial.available(4, 0))
+        with patch.object(Path, 'is_file', return_value=True):
+            self.assertTrue(trial.available(4, 2))
+            self.assertFalse(trial.available(5, 0))
+            self.assertFalse(trial.available(1, 3))
+
+    def test_reserve_during_the_current_rounds(self):
+        for tag in ('r17', 'r18', 'r20', 'r21'):
+            with patch.object(Path, 'is_file', lambda f: tag not in f.parts):
+                self.assertFalse(trial.available(4, 0))
+
+
+if __name__ == '__main__':
     unittest.main()

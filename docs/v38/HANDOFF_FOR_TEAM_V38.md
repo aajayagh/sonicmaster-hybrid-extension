@@ -28,4 +28,4 @@ Bảng ghi miền điểm giữa các ứng viên. Xem [khoảng tin cậy theo 
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bản thảo qua R17 và R19](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_C_DRAFT.md). Có khai báo sử dụng AI, nhóm chưa duyệt hoặc nộp bài.
+[Bản thảo qua R18, R19 và R22](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_H_DRAFT.md). Có khai báo sử dụng AI, nhóm chưa duyệt hoặc nộp bài.

@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. H combines the input and teacher with complex weights shared across channels. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -448,7 +448,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through C contains \scCRegistered{} registered rules. We measured at least part of \scCTried{} and fully analyzed \scCAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through H contains \scHRegistered{} registered rules. We measured at least part of \scHTried{} and fully analyzed \scHAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. H used \scHGpuSeconds{} GPU worker seconds for training. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -602,4 +602,84 @@ System & Crossing & Correction & Scoring & Spatial & Worker\\
 \bottomrule
 \end{tabular}
 \end{table*}
+\subsection{Why width and covariance can disagree}
+Consider a band with positive energy in both signals. In the orthonormal mid and side basis the trace-normalized covariance has diagonal entries $1-q,q$ and off-diagonal entries $c,\bar c$. The squared distance used here equals $(q-q')^2+|c-c'|^2$. Exchanging left and right preserves $q$ and changes $c$ to $-c$. The distance is therefore $2|c|\leq 2\sqrt{q(1-q)}$ by positive semidefiniteness.
+
+For a nonzero waveform $a$, take $(a,0)$ as the reference and compare $(a/2,a/2)$ with $(0,a)$. All three have the same channel mean. Moving from the centered output to the reversed output removes the width error, yet the normalized covariance distance increases from $1/\sqrt{2}$ to $1$ in every active band. This example makes no assumption about perceived quality.
+
+\begin{table*}[!t]\centering
+\caption{C. Post hoc joint events for e100k5 relative to power17. Absolute width error decreases and covariance error increases on the same clip. We average indicators over clips or average within-recording rates over recordings. Intervals are nominal \scConfidence\% BCa intervals from paired recording resamples.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Scope & Clips & Recordings & Joint & Clip rate & Interval & Recording rate & Interval\\
+\midrule
+\datarows{r22_events}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We compared e100k5 with power17 after observing their mean changes. Among \scCConflictSources{} recordings with a stereo tag, \scCConflictAny{} had at least one tagged clip with the joint event and \scCConflictAll{} had it on every tagged clip. Both errors decreased on \scCConflictBetter{} tagged clips. The margin row requires both change magnitudes to exceed \scCConflictTolerance{}. The scorer row substitutes the archived stereo error for the width diagnostic. Ties remain in the denominator. The margin interval for the recording rate includes one half. These descriptive counts reuse C and have no role in selection.
+
+\section{Shared complex filtering (H)}
+We compute the same band partition as in L. For a band, let $G_{AB}$ denote the mean over its bins of $A^*B$ summed over stereo components, divided by the energy of the analysis window summed over channels. The network sees $P_X=G_{XX}$ and $P_S=G_{SS}$ on short and smoothed scales, normalized real and imaginary parts of $G_{XS}$ and the band coordinate. The weights have the form $a=g w e^{i\theta_X}$ and $b=g(1-w)e^{i\theta_S}$ with sigmoid $w$, bounded log gain and bounded phases. The edge bands retain real coefficients. Swapping channels in both inputs preserves the moments. This symmetry is compatible with changes to individual channel relationships.
+
+For clean target $C$ the loss combines the normalized squared residual of $aX+bS-C$ and the absolute difference of log powers. We compute both from the Gram matrix of $X,S,C$. The target moments are unavailable to the predictor. The direct18 control omits the average with Y. The real18 network sets both phase offsets to zero throughout fitting and synthesis. The level18 network retains complex outputs but omits input cross moments. The simple18 control uses equal real coefficients in every bin before the common average with Y.
+
+For each trained setting we use the final weights after \scHSteps{} updates in \scHEpochs{} epochs, batch size \scHBatch{}, seed \scHSeed{} and initial learning rate \scHRate{}. Each predictor has \scHParams{} parameters.
+
+\begin{table*}[!t]\centering
+\caption{H. Absolute scores and selected error ratios. The last column includes every eligible engineering requirement.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrc}
+\toprule
+System & PQ & SSIM & $K$ & FAD & $G_{\rm stereo}$ & $G_{\rm bright}$ & $G_{\rm clip}$ & Pass\\
+\midrule
+\datarows{r18_absolute}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{H. Paired contrasts with nominal recording-level intervals.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Candidate & Control & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r18_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{H. Omission ranges, missing matches and absolute failures. The final interval uses paired differences in pooled FAD from A0.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r18_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{H. Worker seconds. The filter column excludes technical cases. Scoring and total worker time include all clips.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+System & Timed clips & Filter & Scoring & Total\\
+\midrule
+\datarows{r18_costs}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The probability assigned to real18 by the full mixture was \scHRight\%. Fixed strengths alone had no support at the observed quality or in any bootstrap draw. Both direct SSIM intervals against real18 and level18 were positive. We required the primary comparison and all engineering checks to pass before attributing a gain to rotation or cross features. Neither attribution met that rule.
 \end{document}

@@ -3,13 +3,16 @@ from .eligibility import evaluate, require
 from .interpret17 import supports
 
 
-# Exact directed contrasts in the "importance" paragraphs of the three protocols.
+# Exact directed contrasts in the "importance" paragraphs of the registered protocols.
 # Other ablations remain descriptive even when their point estimates are positive.
 RULES = {
     'r18': ('f100k5', {'phase_rotation': 'real18', 'cross_features': 'level18'}),
     'r20': ('time20', {'energy_constraint': 'free20', 'learned_allocation': 'mean20'}),
     'r21': ('balance21', {'frequency_given_frame': 'frame21', 'frame_given_frequency': 'band21',
                           'two_constraints': 'n100k5', 'learning': 'mean21'}),
+    'r23': ('shape23', {'geometric_given_sum': 'sum23', 'sum_given_geometric': 'log23',
+                        'joint': 'h100k5', 'interval': 'median23', 'learning': 'plain23',
+                        'carrier': 'paired', 'two_marginals': 'balance21', 'frame_only': 'frame21'}),
 }
 
 
@@ -34,7 +37,7 @@ def components(spec, data, first):
         positive = positive_ssim(entry)
         direct[label] = dict(control=control, positive=positive, supported=passed and positive)
     checks = dict(primary=passed, direct=direct)
-    if name == 'r21':
+    if name in ('r21', 'r23'):
         # The interaction has its own sign test. It does not enter the decision.
         checks['positive_ssim_interaction'] = positive_ssim(data['interaction'])
     return checks

@@ -49,6 +49,10 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | C | [r17/protocol](../../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) | b5606f958d679f6f4c217d6569024ea8d394fb1a | 25ed418166bd51bd2335a6beff0891dc36ae4a5315a1e3af00a2e1b4b96a8b34 |
 | C | [r17/result](../../../artifacts/10_extension/v5/post_c3b/r17/result.json) | 64d62990cd22cbe39716514b3363adb0ecc0bb64 | c7e377a4595fe434490d81954f9144730d03295f35c4cf2fb63195f2de25e1a4 |
 | C | [r17/receipts](../../../artifacts/10_extension/v5/post_c3b/r17/receipts.json) | 64d62990cd22cbe39716514b3363adb0ecc0bb64 | 60f825debe139a93af010fc6086b46deb20f54f223efd4e0d1a88bdcf1ecfcd8 |
+| H | [r18/protocol](../../../artifacts/10_extension/v5/post_c3b/r18/protocol.json) | d783d810d66c7ec8270ce927cfcd04a5ffc8a37b | ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc |
+| H | [r18/result](../../../artifacts/10_extension/v5/post_c3b/r18/result.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 9a71134e1a97a56f3e00b1826b80ade9f4e1331eac7587fd6da556db85e37e08 |
+| H | [r18/receipts](../../../artifacts/10_extension/v5/post_c3b/r18/receipts.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 619881c1c632fa19d4e2c7726718d047ff73216aba1766dea372f4b44e3bb845 |
+| H | [r18/training](../../../artifacts/10_extension/v5/post_c3b/r18/training.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 8f1084cf4ae4fc229f970dc6b0c659ed2b692a53a44d8c85ebcd2efe6484bc3e |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 | L | [r16/influence_correction](../../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) | bb763133236396336023603b1e9ae44319dc2121 | ce02d20b86dad228486dfdc1e9fe84b2a908b08e3dd41f0e544ac427defe0529 |
@@ -57,6 +61,9 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Sensitivity | [r19/repair](../../../artifacts/10_extension/v5/post_c3b/r19/repair.json) | bb763133236396336023603b1e9ae44319dc2121 | 0f03292fbdcde9df2b78c238651e9976bee238eec75c7b8aa9ba07a67069aedc |
 | Sensitivity | [r19/receipts](../../../artifacts/10_extension/v5/post_c3b/r19/receipts.json) | db98b4ba354bab2a52057561e144779a031404b3 | d88e723e0a76ca5388c0443d80101948884de420a00788e768bf085f75937582 |
 | Sensitivity | [r19/result](../../../artifacts/10_extension/v5/post_c3b/r19/result.json) | db98b4ba354bab2a52057561e144779a031404b3 | 68904729720c250f9ead31faa14c9bca97361ec31cb1ef060e23ebcbdea86006 |
+| Within clip | [r22/protocol](../../../artifacts/10_extension/v5/post_c3b/r22/protocol.json) | ba1a3b6cec72eb8ea3a2457e127dfcb1707ace37 | 6f7ea75835fa6ac45dd5275d46c7c899261751fd3f23bb3b8e3ab075ddfed628 |
+| Within clip | [r22/receipt](../../../artifacts/10_extension/v5/post_c3b/r22/receipt.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 9121c2fa504235307fe1a08993cd573f6db9bd50d19a13b0c74f83a0986d7376 |
+| Within clip | [r22/result](../../../artifacts/10_extension/v5/post_c3b/r22/result.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | a5aa095cedad42ae9a5cc603b6b97ea8136c7683a4033e10624e9c302ceef898 |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -73,5 +80,9 @@ V denotes the polarity and channel projection study. The stereo, paired and matc
 L denotes predicted clean levels. Training settings and identities use L protocol and receipts. L result supplies the matched contrasts, local width comparison and sensitivity. L influence preserves the recorded single-source reversal. L failure and repair document the interrupted control.
 
 C denotes the crossed mid and side interventions. C result supplies the control contrasts, interaction and spatial diagnostics. C receipts supply component and full worker times. C uses the frozen V views and retains the entire L panel.
+
+H denotes the shared two-input complex filter. H protocol, training and receipts provide the fixed architecture, component definitions, steps, costs and exact checkpoint hashes. H result supplies the comparisons against the entire C panel and the four new controls.
+
+Within clip refers to the post hoc C joint sign analysis, using the same clips as C. The joint event counts and the two weighting conventions come from R22. No candidate was added.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.
