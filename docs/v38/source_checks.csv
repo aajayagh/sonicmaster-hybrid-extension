@@ -113,3 +113,9 @@ mtg-raw-meta,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/cafd8e20c
 artist-archive,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/master/README.md,309d29cbe6ffcd8d060a2308c14ee187bc3fc312322bf981156c0f3a890360d3,16557,2026-12-15
 jamendo-robots,https://www.jamendo.com/robots.txt,e200b82d2aec25902b16d4efc88e2bcc82e1ae1048c606c0dfa77d71c773ea75,98,2026-12-15
 jamendo-terms,https://www.jamendo.com/legal/terms-of-use,5cd187002ebee4b03236437576d1c6989aee4c761fa52cf974bb8078aea75533,30113,2026-12-15
+sps-pin-fig1.pdf,https://raw.githubusercontent.com/Betterandrich/Wissenschaftliches-Arbeiten/a68bc3e7855c4e111cc663980acabb23a0bd8bea/fig1.pdf,a558de64121b858381661f04e93f04a07d96c4dc76d2480daac0039f251b86a6,34809,2026-12-15
+sps-pin-refs.bib,https://raw.githubusercontent.com/Betterandrich/Wissenschaftliches-Arbeiten/a68bc3e7855c4e111cc663980acabb23a0bd8bea/refs.bib,7b2fff25ed0e2ab29c35068a4136b0113e9aab116d07ef1116ed0da7d56c300f,13582,2026-12-15
+conferencekit,https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj.pdf,2a9105b98f8673bc4040b93e7a7f7a946c0bd79eb29aed45e9a70e16b7c7043e,170604,2026-12-15
+texlive-siunitx.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/siunitx.tar.xz,6c4262d2c3f6c60f125fb7a56a1ad78ed5d2e9d3be7539ff8a97507b7d29172a,71204,2026-12-15
+texlive-cleveref.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/cleveref.tar.xz,2d52e8f485c20dd4352dda55d14abf94666e845adeb5f630f73d3c67692d22a1,28488,2026-12-15
+texlive-courier.tar.xz,https://mirrors.ctan.org/systems/texlive/tlnet/archive/courier.tar.xz,eaecb5bcd119e6409ac549fdffbe73a6bf7087daef43085104a1ba03787ec989,481072,2026-12-15

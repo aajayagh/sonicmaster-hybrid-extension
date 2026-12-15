@@ -118,6 +118,9 @@ For a fixed cohort, take a candidate's mean PQ and enumerate all pairs of contro
 \section{Interpreting omissions}
 Each deletion removes all variants of one recording. For an attribute that is absent from that recording, the ratio remains unchanged. For an attribute that is present, the ratio is recomputed. Eligibility is fixed from the full cohort. Source omissions diagnose influence. They cannot replace the full-cohort analysis or justify modifying a decision.
 
+\section{Recording and artist overlap}
+The fitting and evaluation sets share no source IDs. We checked the recording titles and IDs against Jamendo credits, including archived metadata. We retained all observations. Artist names were available for \scCreditTraining{} of \scTrainSources{} training recordings and \scCreditVal{} of \scSources{} evaluation recordings. We normalized case, Unicode and whitespace and retained verified aliases. Artist IDs were available for only \scCreditTrainIDs{} and \scCreditValIDs{} recordings, respectively. A name match alone cannot establish a shared performer or duplicate audio. We used no credits to train or select policies.
+
 \section{Limits on reproduction}
 The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
 

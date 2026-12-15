@@ -8,10 +8,12 @@ Phép chẩn đoán G cho phép chọn đầu ra sau khi biết bản sạch. �
 
 Từ kết quả đó, vòng Q học thêm một bộ chọn rủi ro trên 2.940 đoạn ngắn thuộc 420 nguồn train, tách rời 80 nguồn Val. Không huấn luyện lại lõi M0. Bốn ứng viên Q có hiệu SSIM so biên từ −0,005731 đến −0,005350. Cả bốn khoảng 95% có điều kiện đều ở dưới 0.
 
+Cả 420 nguồn dùng để học và 80 nguồn để đánh giá đều lấy từ phần validation chính thức, tách theo mã bản thu. [Kiểm lại tên nghệ sĩ](../R3_SOURCE_AUDIT.md) xác minh được 416 tên theo bản thu train và 78 theo bản thu Val. Trong số đó, 15 bản Val ghi tên cũng gặp ở train. Không suy ra trùng bản thu. Chưa thể kết luận mô hình khái quát sang nghệ sĩ mới.
+
 Qua năm vòng đã thử 89 luật mới gồm cả đối chứng và hai quy tắc chẩn đoán dựa trên bản sạch. Các vòng cùng dùng một tập phát triển. Chưa có xác nhận mới, phiếu nghe, kết quả Official Test hoặc bằng chứng khái quát qua teacher. Teacher có dùng thông tin suy hao trong prompt. Chỉ bộ chọn ở bước sau không cần nhãn.
 
 - [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
 - [Bản đồ số liệu và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md) và [báo cáo](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_UDMGQ_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
+- [Phản biện nội bộ](../SELF_REVIEW_CREDIT_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
 
 Bản này dừng số liệu ở r10. R11 đang thử can thiệp lên dạng sóng và phải được báo riêng sau khi có chứng cứ.

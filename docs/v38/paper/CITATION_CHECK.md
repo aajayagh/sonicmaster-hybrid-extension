@@ -14,7 +14,7 @@ Verified on 2026-12-15 using the linked records and the local [source ledger](..
 | fad | [Proc. Interspeech 2019](https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.html) · Distribution-level audio distance. Interspeech proceedings. |
 | ssim | [10.1109/tip.2003.819861](https://doi.org/10.1109/tip.2003.819861) · The original image similarity index. The Mel implementation is a local adaptation. |
 | bca | [10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410) · Bias-corrected and accelerated bootstrap intervals. The envelope uses a different percentile calculation. |
-| nonSpeech | [Santos, Peters and Falk, JASA meeting abstract](https://doi.org/10.1121/1.4805886) · Temporal modulation on non-speech signals. Only the abstract is used. |
+| nonSpeech | [Santos, Peters and Falk, JASA meeting abstract](https://doi.org/10.1121/1.4805886) · Temporal modulation on non-speech signals. Only the abstract is used. The Crossref author field gives João F. Santos. We checked that BibTeX abbreviates the given names as J. F. |
 | falk | [Falk, Zheng and Chan, IEEE TASL](https://doi.org/10.1109/TASL.2010.2052247) · Non-intrusive quality measures for reverberant and dereverberated speech. |
 | roclottery | [Provost and Fawcett, Sec. 3.1](https://arxiv.org/abs/cs/0009007v1) · Prior convex-hull comparisons in classification. Application-specific metrics differ here. |
 | fang | [Fang and Santos, Sec. 3 and Theorem 3.1](https://arxiv.org/abs/1404.3763v2) · Limits of the standard bootstrap at nondifferentiable functionals under the conditions of their theorem. No assertion that our particular data meet those conditions. |

@@ -26,7 +26,7 @@ P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai lần dựng check-q4 và check-q5 trong hai thư mục trên cùng máy có mã trùng nhau. PDF chính 6 trang có SHA-256 3fdeba60450c4df5d6f7413018021370dbbdfcbf28a31cae7745c2aab68cb112, phụ lục 2 trang 7ca1c2d0f74eb13a2a6587209453cb690d48d95229f42903910351a2cf5b9d37 và ZIP fc2f2e36b089876a7b7a2af02268b9281a887ed4d651dbfe249c82266e2cc5e0. ZIP 91698 byte chứa PDF phụ lục cùng bốn bảng CSV U, D, M và Q. Biểu đồ chính và bảng G nằm trong bài. Bản cũ qua r09 được bảo tồn ở 1d6c057. Không phát hành hay nộp.
+Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai lần dựng check-credit2 và check-credit3 trong hai thư mục trên cùng máy có mã trùng nhau. PDF chính 6 trang có SHA-256 7562af599bb01c59fc653c6a6c7bc36f6c2cd59bf24c2ff7ce95fb8f5c511731, phụ lục 2 trang 6c629365a75fc4223d50376293987478d43696b10237d2f3855967002da0eb8b và ZIP 64dccf03632c82be89bd31f82b309b55185286b03ef49185793d29137300d5f0. ZIP 92600 byte chứa PDF phụ lục cùng bốn bảng CSV U, D, M và Q. Biểu đồ chính và bảng G nằm trong bài. Bản trước khi cập nhật giới hạn nghệ sĩ được lưu tại d508d00. Không phát hành hay nộp.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -60,3 +60,11 @@ Tải riêng tệp metadata theo [hồ sơ](fma_catalog.json) vào bộ đệm n
 ## Đối chiếu credit của tập phát triển
 
 Từ thư mục gốc dùng `"$P" -B -m scripts.v38.reference_credits --verify` và `"$P" -B -m scripts.v38.catalog_recheck --verify`. Cả hai không gọi mạng. Cần có clone thứ hai tại revision trong [kiểm ban đầu](credit_audit.json), bộ đệm sources và các biên nhận riêng ở .git/v38/credits. Kết quả gộp [lần bổ sung](catalog_recheck.json) ràng buộc SHA của lần đầu. Kiểm lại từ catalog công khai có thể khác do trang và tên thay đổi. Không đưa biên nhận từng bài hay danh tính nghệ sĩ vào gói ẩn danh. [Phạm vi truy vấn](R3_SOURCE_AUDIT.md).
+
+## Đối chiếu mẫu dàn trang
+
+[Biên nhận](paper/template_comparison.json) và [mã kiểm](../../scripts/v38/template_parity.py). Với bộ đệm sources khớp [sổ SHA](source_checks.csv), chạy `"$P" -B -m scripts.v38.template_parity --tag sps-test-a` một lần với tag mới. Thư mục đích .git/v38/paper/template-sps-test-a. Ví dụ lấy từ phần View Source của [trang chính thức](https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj). Kiểm PDF do chính trang này cung cấp, chỉ hai trang đầu. Không chạy shell escape và không cài gói vào hệ thống.
+
+Bản sao công khai đã sửa refs.bib của ví dụ. Bốn nhãn trích dẫn trong ví dụ được gắn theo thứ tự đã đối chiếu ở trang cuối bản mẫu. Không dùng thư mục tài liệu tham khảo đó trong bản thảo. Phép so chỉ kiểm chữ và vị trí ở hai trang đầu chế độ 10pt thông thường, cộng SHA của từng ảnh trang Poppler ở 144 dpi. Tệp .cls, chế độ ẩn danh, thư mục tài liệu tham khảo và phần phụ lục của mẫu chưa được kiểm tương đương toàn bộ.
+
+Dùng `"$P" -B -m scripts.v38.reference_inventory` để kiểm 8 tệp trong commit bffa588, các SHA trích đoạn và vị trí theo manifest Val, không đọc audio hay bảng điểm. Biên nhận [reference_inventory.json](reference_inventory.json) giữ riêng hai SHA của manifest LF và CRLF. Kiểm thất bại nếu phép chuyển qua lại không bảo toàn nội dung hoặc hash ở một trong hai đầu sai.

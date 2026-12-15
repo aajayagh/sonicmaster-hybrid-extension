@@ -1,0 +1,44 @@
+{
+  "baseline": "bffa58874e887d649e992192a2d9537150a7adc9",
+  "manifests": {
+    "artifacts/10_extension/v5/clean_retrain/clean_splits.json": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+    "artifacts/10_extension/v5/clean_retrain/clean_targets.json": "4838543df5bc5f1374c23443e1793895a582221b0caca95347b63a038f913c9a",
+    "artifacts/10_extension/v5/clean_retrain/clean_meta.json": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+    "artifacts/10_extension/v5/clean_retrain/data_readiness.json": "ec25e985b94100a6b1b30eff88a7ae55abeb15ed95ec831eac3fabbf2fb75102",
+    "artifacts/10_extension/v5/post_c3b/r05/reference_receipt.json": "34e5c86850f698507d0ba0c1aa89c0e51bcc34457735279932ca6e32234e7809",
+    "artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+    "artifacts/v36/val/locations.json": "e216a5babedd2984dd8ded06e3a93c453f111e25150867f1d3ba9b97f826d437",
+    "artifacts/v36/val/val_manifest.csv": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b"
+  },
+  "revision": "04cc0dd51ff748b41373308d9ee152796c840233",
+  "lookup_lf_sha256": "cbd1285700a252d3742dc30fb58d29b57c66007080005168ba00469ee17f0c3b",
+  "manifest_crlf_sha256": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "metadata_rows": 3500,
+  "grouped_references": 500,
+  "stored_val_references": 80,
+  "retrieval_methods": {
+    "official_parquet": 123,
+    "registered_local": 74,
+    "kaggle": 303
+  },
+  "sample_rate": 44100,
+  "channels": 2,
+  "full_frames": 1323000,
+  "training_crop_frames": 220500,
+  "pcm_format": "SHA-256 of interleaved stereo signed little-endian int32 decoded by libsndfile.",
+  "fingerprints": {
+    "sha256": {
+      "unique_train": 420,
+      "unique_val": 80,
+      "shared": 0,
+      "unique_all": 500
+    },
+    "pcm_i32le_sha256": {
+      "unique_train": 420,
+      "unique_val": 80,
+      "shared": 0,
+      "unique_all": 500
+    }
+  },
+  "scope": "Exact stored excerpt digests only. No raw audio access, new audio hashes, candidate selection, score, or evidence of full-track independence."
+}

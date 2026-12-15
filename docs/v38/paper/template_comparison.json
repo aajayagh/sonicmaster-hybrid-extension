@@ -1,0 +1,55 @@
+{
+  "reference_page_sizes": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "local_page_sizes": [
+    [
+      612.0,
+      792.0
+    ],
+    [
+      612.0,
+      792.0
+    ]
+  ],
+  "reference_words": 1471,
+  "local_words": 1471,
+  "matched_words_on_same_page": 1471,
+  "exact_coordinates": 1471,
+  "within_0_1_pt": 1471,
+  "worst_coordinate_difference_pt": 0.0,
+  "reference_ppm_144": [
+    "418aecdb84bedd97b25b2ab531b8af685b3979ae7c59d962ee0553d729bff453",
+    "b773f8d9f17f315b2c09536e0b99a7e3aff7edb82a84d96c5ed509ea9b43ed6f"
+  ],
+  "local_ppm_144": [
+    "418aecdb84bedd97b25b2ab531b8af685b3979ae7c59d962ee0553d729bff453",
+    "b773f8d9f17f315b2c09536e0b99a7e3aff7edb82a84d96c5ed509ea9b43ed6f"
+  ],
+  "poppler": "pdftoppm version 26.10.0",
+  "inputs": {
+    "sps-pin-ieeeconf.cls": "77950d4bb10945d218da497a94db5c880545ee5f0d9358f1cf0fbeac2d74ddc8",
+    "ctan-ieeetran": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "ctan-bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f",
+    "comment-sty": "27b76432648ff0c428cc0f435d9caa015880fb7d7fc02fbce45f284451a7e7ab",
+    "icme27-kit": "f12da5aeb68337d8217272b1dfa20ac38b68df10da8d371ecea67cf215ae6567",
+    "sps-pin-ieeeconf.tex": "ee2c1e116f56f29e9999bfaae23db6bc7f4b469933a366bb18600f1594db2350",
+    "sps-pin-fig1.pdf": "a558de64121b858381661f04e93f04a07d96c4dc76d2480daac0039f251b86a6",
+    "sps-pin-refs.bib": "7b2fff25ed0e2ab29c35068a4136b0113e9aab116d07ef1116ed0da7d56c300f",
+    "conferencekit": "2a9105b98f8673bc4040b93e7a7f7a946c0bd79eb29aed45e9a70e16b7c7043e",
+    "texlive-siunitx.tar.xz": "6c4262d2c3f6c60f125fb7a56a1ad78ed5d2e9d3be7539ff8a97507b7d29172a",
+    "texlive-cleveref.tar.xz": "2d52e8f485c20dd4352dda55d14abf94666e845adeb5f630f73d3c67692d22a1",
+    "texlive-courier.tar.xz": "eaecb5bcd119e6409ac549fdffbe73a6bf7087daef43085104a1ba03787ec989"
+  },
+  "sample": "a0b1e830e64f3f1b914f269cc4969cc1d95e4ad41c9a368d466571b1432dc3bf",
+  "local_pdf": "f656f1f870882aedcd403b21514bd1c6a72cdf4318d81abd338d4aa2cd82dccf",
+  "tex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "scope": "Public 10pt example pages 1 and 2 only. Labels from reference PDF. Excludes bibliography, appendix and anonymous mode. No class byte equivalence."
+}

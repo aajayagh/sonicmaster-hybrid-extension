@@ -18,7 +18,8 @@ def git(*args):
 
 
 def committed(run, stem):
-    path = str(DATA/run/(stem+'.json'))
+    parent = Path('docs/v38') if run == 'credits' else DATA/run
+    path = str(parent/(stem+'.json'))
     commit = git('log','-1','--format=%H','--',path).decode().strip()
     if not re.fullmatch('[0-9a-f]{40}',commit):
         raise ValueError('No committed record for '+path)
@@ -296,6 +297,27 @@ def forest():
     return '\n'.join(lines)+'\n'
 
 
+def credit_counts(macros):
+    before = committed('credits', 'credit_audit')
+    current = committed('credits', 'catalog_recheck')
+    assert current['initial'] == SOURCES['credits', 'credit_audit'][2]
+    assert current['manifest'] == before['manifest']
+    assert current['split'] == before['split'] == committed('r10','protocol')['data']['split_sha']
+    flags = current['catalog_flags']
+    for cohort, key, id_key in (('train','TrainSources','train_sources_with_artist_id'),
+                                ('validation','Sources','val_sources_with_artist_id')):
+        group = current[cohort]
+        assert group['roster'] == macros[key] == before[cohort]['roster']
+        assert group['identified'] + group['unresolved'] == group['roster']
+        assert 0 <= flags[id_key] <= group['identified']
+    assert flags['validation_sources_sharing_name'] <= current['validation']['identified']
+    macros.update(CreditTraining=current['train']['identified'],
+                  CreditVal=current['validation']['identified'],
+                  CreditTrainIDs=flags['train_sources_with_artist_id'],
+                  CreditValIDs=flags['val_sources_with_artist_id'],
+                  CreditShared=flags['validation_sources_sharing_name'])
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -303,18 +325,21 @@ def generate(runs):
         files.update(diagnostic(macros) if r=='r09' else section(r,macros))
     if 'r10' in runs:
         files['gaps.tex']=forest()
+        credit_counts(macros)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
               'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
               'The ablation block uses D and the final appendix block uses D, M and Q. '
-              'The configuration macros also reference the Setup records above.']
+              'The configuration macros also reference the Setup records above. '
+              'The split limitation and the supplement use Catalog, linked by the split digest to Q. '
+              'These counts describe recording credits and carry no performance information.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

@@ -43,3 +43,16 @@ Vẫn có 15 chuỗi trùng ứng với 15 bản Val. Hai bản có nhiều dạ
 `python -B -m scripts.v38.reference_credits --verify` trên môi trường điều phối đối chiếu file lưu đệm, commit kho Bảo và SHA được ghim. Dữ liệu riêng ngoài Git gồm biên nhận metadata từng trang, không có nhạc. Tham số --fetch-missing chỉ tra các ID chưa có biên nhận. --recheck-whitespace giữ riêng bằng chứng sửa khoảng trắng. Không giả định trang công khai luôn giữ nội dung cũ.
 
 Kiểm tiếp bằng `python -B -m scripts.v38.catalog_recheck --verify`. Tệp hash ghi riêng mã từng shard metadata, toàn bộ biên nhận riêng và kết quả gộp. Trường thiếu vẫn giữ nguyên trong mẫu số. Chỉ mục tìm kiếm công khai có thể thay đổi nên không thể tái lập từng hàng từ Git riêng lẻ. [Lượt kiểm độc lập](SELF_REVIEW_CATALOG.md).
+
+## Độ phủ của âm thanh tham chiếu
+
+[Đối chiếu 8 tệp gốc theo commit](reference_inventory.json) bằng [mã kiểm](../../scripts/v38/reference_inventory.py). Đối chiếu sidecar gốc, đường dẫn và số thứ tự đã đăng ký cho mỗi ID nguồn, chỉ ở validation. Cả 500 trích đoạn 30 giây có SHA file FLAC riêng và SHA PCM giải mã riêng, không có SHA chung giữa 420 và 80. Đây là kiểm metadata đã có. Chưa đọc lại audio. Cả 80 bản sạch Val khớp biên nhận của C3b. Manifest CRLF trong Git có SHA khác bảng vị trí được lập với LF. Tạo chuỗi LF trong bộ nhớ, băm lại đúng SHA cũ và kiểm chuyển ngược phục hồi từng byte. Mọi trường và hàng được giữ.
+
+Không dùng gt_a0_manifest làm âm thanh tham chiếu sạch. Đây là đầu ra teacher với prompt được cung cấp. Mốc clean_targets có 1.323.000 frame stereo 44,1 kHz cho mỗi nguồn. Kho crop huấn luyện chỉ chứa 220.500 frame của mỗi nguồn. Việc biết SHA của đoạn dài không có nghĩa đã kiểm được tất cả cửa sổ của đoạn đó. Chỉ kiểm sha toàn đoạn sẽ bỏ sót những bản cắt lệch nhau.
+
+### Yêu cầu cho lần đăng ký sàng lọc sau
+
+1. Ghim danh sách được phép và độ phủ từng đoạn. Nếu cần phục dựng đủ 500 trích đoạn, ưu tiên bộ đệm sạch đã xác minh. Chỉ dùng hàng Val có ID, vị trí và SHA đã khớp. Không tải cả shard hỗn hợp, không bổ sung dữ liệu từ hai phần khóa. Khi thiếu đoạn thì khai báo vùng không được kiểm và không cấp xác nhận chỉ dựa vào crop.
+2. Trước khi chạy trên Kaggle, đăng ký tập đối chứng dương dùng bản sao các đoạn được phép qua dịch vị trí không tròn frame, đảo kênh, đổi mức, chuyển mã, thay tốc độ và cắt chồng một phần. Đối chứng âm khác nguồn cần kiểm cả trường hợp artist trùng tên. Tách phép chọn ngưỡng khỏi phép kiểm độ nhạy. Báo dương giả và bỏ sót theo nguồn và biến đổi. Không dùng audio xác nhận để chỉnh bộ lọc.
+3. Khóa quy tắc gộp phiếu khớp theo độ lệch và độ co giãn thời gian, xác minh lại vùng khớp. Kiểm cả hai kênh và trường hợp im lặng. So với phép trượt của V37. Ghi rõ thời lượng có thể loại trừ trùng, lập biên nhận cả ca không phân loại. Không đưa ID nghi vấn vào cohort hay thay thế nguồn sau khi xem điểm.
+4. Kiểm quyền từng bài, nghệ sĩ, tên, biên nhận tải và độ phủ catalog đã chạm. Giữ bằng chứng nguồn sạch của mọi cửa sổ trước khi sinh suy hao. Sai khác SHA toàn đoạn không thay được kiểm âm học. Mọi quyết định sàng lọc và thay thế phải hoàn tất trước mở điểm. Đây là kế hoạch kiểm định, chưa đăng ký cohort.
