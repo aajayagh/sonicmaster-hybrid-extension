@@ -79,3 +79,16 @@ Bảng [hiệu ghép chi tiết](prior_contrasts.csv) chép các ước lượng
 - Tất cả tập được nêu bên trên, cả nguồn chọn ngưỡng, HPO, Dev, Pilot, TRAIN đã dùng, OOF, audit hậu nghiệm và âm thanh bên ngoài đã có số đều không đủ tư cách xác nhận mới. Giữ nguyên 110 nguồn MAESTRO và 29 RIR cũ ngoài mọi lựa chọn V38. Không dùng các quan sát r05 để điều chỉnh âm thanh theo tập độc lập.
 - Chỉ train trên split được phép của SonicMaster. Cần kiểm danh tính bản ghi, tác phẩm, nghệ sĩ, giao âm thanh và giấy phép ngoài ở R3 trước sinh. Dev của Pilot có gốc test, không đưa vào bất kỳ tiêu chí chọn V38.
 - Kết quả W1/W2/W5 hoặc chỉ số của các tập khóa đã có trong báo cáo cũ chỉ dẫn phạm vi qua [báo cáo gốc](../v5_plan/REPORT.md). Không đọc lại bảng khóa. Chưa tuyên bố có một thống kê tổng hợp trên mọi thí nghiệm tháng 11.
+
+## V38 · R06, một vòng phát triển
+
+Các hàng dưới đều đã chạm Val 80 nguồn, 560 clip, 10.000 lượt ghép seed 42. Sáu ứng viên đã qua ngưỡng tuyệt đối nhưng không đạt điều kiện hơn biên ở cùng PQ. KTC dưới đây có điều kiện trên miền giao. [Mỗi điểm và guard](../../artifacts/10_extension/v5/post_c3b/r06/result.json) · [Danh sách 17 hệ](../../artifacts/10_extension/v5/post_c3b/r06/policies.csv).
+
+| Luật | ΔSSIM so M1 [KTC95 có giao] | Lượt M1 | ΔSSIM so biên đầy đủ [KTC95 có giao] | Lượt đầy đủ | Cận dưới hiệu chỉnh |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| t35k5 | +0,050608 [0,004672, 0,138606] | 9404 | +0,000310 [−0,001051, 0,009419] | 9859 | −2,000000 |
+| t35k10 | +0,033580 [−0,000090, 0,124538] | 9639 | −0,002176 [−0,005630, −0,000100] | 9991 | −0,008141 |
+| t50k5 | +0,008913 [0,001312, 0,077816] | 9907 | −0,000490 [−0,002493, 0,000802] | 10000 | −0,003257 |
+| t50k10 | +0,003690 [−0,003287, 0,047698] | 9914 | −0,003107 [−0,005726, −0,001169] | 10000 | −0,006696 |
+| t65k5 | +0,007237 [0,001905, 0,043520] | 9950 | +0,000753 [−0,000621, 0,001546] | 10000 | −0,001102 |
+| t65k10 | +0,002086 [−0,002128, 0,016850] | 9290 | −0,001684 [−0,003604, −0,000026] | 10000 | −0,004201 |

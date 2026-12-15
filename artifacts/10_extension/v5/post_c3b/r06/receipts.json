@@ -1,0 +1,517 @@
+{
+  "protocol_commit": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+  "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+  "jobs": [
+    {
+      "ref": "maitvng/sc203-v38-r06-part0-r1",
+      "time": "2026-12-15T11:09:04+07:00",
+      "gpu": false,
+      "kernel": "ea15102b125a0fe2d2b6cffc60450d3b22c7045adeb7168c0b5420b6be6e8c32",
+      "metadata": "95a7beb02d7718b060a639fa904e109eb222d580231616144c20f2282da53f28",
+      "proof": {
+        "index": 0,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1251,
+        "draws_sha256": "0e9bd0176efb8e182e7fa814ee05d428ea2b53393319d0b0030aa3fd734999d7",
+        "build": "5b34c6d3775943d6c87f7a545d1d20cf1c059f4992eb1a3ab12f43c44d682c3f",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 46.692905224000015
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 0,
+          "owner": "maitvng",
+          "start": 0,
+          "stop": 1250,
+          "first": true,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "hoangan269/sc203-v38-r06-part1-r1",
+      "time": "2026-12-15T11:08:25+07:00",
+      "gpu": false,
+      "kernel": "bd33402c65d772afc4492f176ecfe709053b4cf01d87f82e0efa5fe1a551f1f7",
+      "metadata": "958d503ebf2c8abe441685c2e91657e080dae5ac81766dae675fb8c99ea20e2f",
+      "proof": {
+        "index": 1,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "9a21d22e2e86aaab9e5010129f4eca016e5e98f5ee33f3d72603f92430005afb",
+        "build": "1de8f0e7f7c9e6bbf1aabad7f22633c79a4a362081e1cae6c98891672e4a5f13",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 41.522066121999956
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 1,
+          "owner": "hoangan269",
+          "start": 1250,
+          "stop": 2500,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "doanemily/sc203-v38-r06-part2-r1",
+      "time": "2026-12-15T11:08:48+07:00",
+      "gpu": false,
+      "kernel": "a91fcad7ac65711f1b30c94e8e49fa4f81c4eba773bcf0800316ced7d9aeab51",
+      "metadata": "08707a6ea570a29e4233914187f49de6c67d2fc64c09e56722bc7b39c85a6444",
+      "proof": {
+        "index": 2,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "a60e57f107dbb14aa1640950928857b6072528107e2911b9d35e95d5bee2faee",
+        "build": "e081307db2392fe4f007b220852256d64d86e33791f6a900ecc5c485fb17708f",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 40.37797002899998
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 2,
+          "owner": "doanemily",
+          "start": 2500,
+          "stop": 3750,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "nthkhanh/sc203-v38-r06-part3-r1",
+      "time": "2026-12-15T11:08:54+07:00",
+      "gpu": false,
+      "kernel": "e03d0e1a74f8a16e3aabe69a05b675b8f27d5585c0c4d32cda3234177524e2b8",
+      "metadata": "d8b06a6b4325b6e8b2448decbaf9ef5e1027757a6dd089f83d05de80b4d1a856",
+      "proof": {
+        "index": 3,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "06698e7b37d1e923ee07a1ac6f263c288ca39ad670c1790e94edd2f988f79d97",
+        "build": "cdbd76590199c4b7e18aa3006b57ff785494d61b5ae7f3b5b4114c9049bd98b4",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 49.02277676600005
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 3,
+          "owner": "nthkhanh",
+          "start": 3750,
+          "stop": 5000,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "maitvng/sc203-v38-r06-part4-r1",
+      "time": "2026-12-15T11:10:15+07:00",
+      "gpu": false,
+      "kernel": "850de2a266bb51ed9ade934ef2b7c568852b3caf0afb7fe3bbbded53ff5456f0",
+      "metadata": "efa0c725d54c1f47ee05c697174f3c872a9b5f8e803e54bb77a6d5052a1af90d",
+      "proof": {
+        "index": 4,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "a35bc99a5c2620d0803bc4c2ae2404d02a47b2dcdf9c0e76c3d6198626a53306",
+        "build": "2880b827311f92261183a61d9e22e23ad44be514ab94604bab432bfd50a1b5e2",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 42.30102161599996
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 4,
+          "owner": "maitvng",
+          "start": 5000,
+          "stop": 6250,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "hoangan269/sc203-v38-r06-part5-r1",
+      "time": "2026-12-15T11:09:27+07:00",
+      "gpu": false,
+      "kernel": "75c088de3bf482938c1d964351e84a6deb99a42ccb6834c584e4f4d73fbea48b",
+      "metadata": "8d9c34e28a17043512d7357761ac1c48e9a1acbd2bf33e8c606cd59a7d8ec3c9",
+      "proof": {
+        "index": 5,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "a90d561daa81e8043c8454ca6059f9c16deac02c07d84df29830226af88e29e5",
+        "build": "a9d19b5f2d0ffa69ce17ac394372c1565ef93a9cf9e3571e500addf3c95dffc5",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 24.867964650000005
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 5,
+          "owner": "hoangan269",
+          "start": 6250,
+          "stop": 7500,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "doanemily/sc203-v38-r06-part6-r1",
+      "time": "2026-12-15T11:09:34+07:00",
+      "gpu": false,
+      "kernel": "a25940e15f242b0a6841dea9bbf59edf658c1817636fb179689a8d560f24f4cc",
+      "metadata": "1f9ac3f4cea9b1512a993535ca70a2091f238d38a2081383e40f15aae8b09d70",
+      "proof": {
+        "index": 6,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1250,
+        "draws_sha256": "68af8b2b6bf164189bbcebbc89bb656641a676e42d54d30563c452819849c6cc",
+        "build": "f15dc8d1b069ebfeac59c1ddd9442268ebd9e6ab98a5618573ae5ed353f89743",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 47.313266247
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 6,
+          "owner": "doanemily",
+          "start": 7500,
+          "stop": 8750,
+          "first": false,
+          "last": false
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "nthkhanh/sc203-v38-r06-part7-r1",
+      "time": "2026-12-15T11:09:41+07:00",
+      "gpu": false,
+      "kernel": "a0c4a4299cb9cf62f7984cfcbdd42c9e663cf9c536ff64c50abd7c360e47785c",
+      "metadata": "eb3def038d4d29508c44d83e79bcb26df64e7fdea97d73941c2ed730b2dd8d1a",
+      "proof": {
+        "index": 7,
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "count": 1350,
+        "draws_sha256": "e67f9c9fd3f56ceaf2efed5259270a0c97abbe41767e12802b3cf2bde818744b",
+        "build": "b01fd0f162b55dc7e53801c76c0538ea8beafca653b45d7a6f2f1d92fa74e58e",
+        "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+        "numpy": "2.1.3",
+        "elapsed": 30.316449098999954
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": {
+          "index": 7,
+          "owner": "nthkhanh",
+          "start": 8750,
+          "stop": 10000,
+          "first": false,
+          "last": true
+        },
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "5ee5067549f4996ccbe5f25c15f4c2cab42ad7bce8f53f5c46897e4679892cb0",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2"
+        }
+      }
+    },
+    {
+      "ref": "maitvng/sc203-v38-r06-summary-r1",
+      "time": "2026-12-15T11:15:19+07:00",
+      "gpu": false,
+      "kernel": "27f41674c58f283470656d1156388192cfa39a05bf3a7ebfa08f4e3f09add44e",
+      "metadata": "de33ab3c8b43b0745ae9dc4ce95de550f7a12c17603d7b884c74ba18fcbd1ad0",
+      "proof": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "manifest": "115466935fcdd89d29e465523a1098611de81873ec308ea8be004df2d3242a2d",
+        "build": "bd9a84dff6c73e8b10906ab3328fa6ff813ac5a3e6223ec4aeb762790e9ad8d2",
+        "result_sha256": "ff9e9f596ed2c1f1a796020e8195f5c47df770e0459d9f5987c6e75ccd6f3047",
+        "elapsed": 14.756295205000015,
+        "numpy": "2.1.3"
+      },
+      "source": {
+        "protocol": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+        "revision": "320ae3217b1050abc7a8288b086d5acb14f1adcf",
+        "part": null,
+        "arms": [
+          "A0",
+          "M0",
+          "r0.25",
+          "r0.5",
+          "r0.75",
+          "r1",
+          "k05",
+          "k1",
+          "t35k0",
+          "t35k5",
+          "t35k10",
+          "t50k0",
+          "t50k5",
+          "t50k10",
+          "t65k0",
+          "t65k5",
+          "t65k10"
+        ],
+        "manifest": "115466935fcdd89d29e465523a1098611de81873ec308ea8be004df2d3242a2d",
+        "files": {
+          "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+          "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+          "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+          "scripts/v38/summary.py": "dbeb0752a94d529426f1ff942e79dcfcb6d8111a23f461de70db8bb86484f2dd",
+          "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+          "routing.json": "9d22469b2d077ab9a98fd973637e493b879350aec27141df1715da6b7192a6a7",
+          "protocol.json": "518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2",
+          "tags_for_scoring_only.json": "ed74a63a94d2a19062aa0baf177408977ddcef1edcd319ebbd5b007b5c1b1f99",
+          "anchors.json": "3c167cec6e93d35e1e556e9192fbd49a5cd3bd58178f9bc6a639692e8a80df25",
+          "receipts.json": "70048b42d1fd45a4ef72254e8ccdfaf04c7b1cc4bdec9a5388b45b484a9cc9f9"
+        }
+      }
+    }
+  ],
+  "cpu_worker_wall_seconds": 337.1707149579999,
+  "gpu_seconds": 0,
+  "cost_definition": "Sum of in-worker timers. Excludes queue and platform setup. Not billed CPU core hours."
+}

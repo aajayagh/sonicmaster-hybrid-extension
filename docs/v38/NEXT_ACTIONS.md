@@ -1,8 +1,8 @@
-# Tiếp tục trong phiên V38
+# V38 · tiếp tục R2
 
-1. Đã kiểm R0 và danh mục dữ liệu đã chạm. Ảnh API lưu ở .git/v38 bên clone gốc. Không gửi công việc đến tài khoản có trạng thái chưa xác minh.
-2. Đã có EVIDENCE_MAP và hai chỉ mục Git. R1 đã đối chiếu ICORE và ICME. R06 có protocol. Kiểm git show và ls-remote trước khi chạy.
-3. Không đọc kết quả mới trước khi giao thức của vòng có trên origin. Mỗi lần gửi dùng một bộ điều phối, kiểm quota và LEASE. Không dùng thước đo làm nhãn huấn luyện trái quy định.
-4. Xem PLAN_V38 để theo dõi R2–R7. Không ghi đã hoàn tất khi thiếu xác nhận hoặc phản biện.
-
-5. Đọc r06/protocol.json. Lấy đúng score-only của r05 (export0/2/3, M1, input, A0, utility của parity0). Không mở số xác nhận cũ để điều chỉnh. Chuẩn bị worker cột FAD cùng bảng 10.000 draw theo nguồn và reducer trên Kaggle. Kiểm SHA rồi ghi LEASE trước gửi. Sổ quyền và gói cục bộ V38 nằm tại .git/v38 ở clone chính. Không chạy lại việc đã có receipt. Đọc chỉ đạo trong OWNERSHIP.
+1. Đọc WAKE_READS, STATE, PLAN_V38, DECISIONS, BLOCKED_FOR_BAO, LEASE, OWNERSHIP. Kiểm STOP, đĩa, hai nhánh, lịch sử 60 phút và API. Chỉ một lịch §12. Không đổi hoặc chạy lại r06.
+2. Kết quả r06 và đăng ký r07 đi cùng một commit. Giao thức r07 có SHA-256 9d7a29999fd2a3cbb4cefc07f9ca15cb43a9eae77a5df65fdea54049825c2897. Xác minh bằng `scripts.v38.round07.protocol(True)`. Nếu chưa có trên origin, chỉ được hoàn tất commit và push trước. Không đo trước khi xác minh.
+3. B=~/Documents/ChatGPT/sc203-hybrid-v36, P=$B/.git/v36-runtime/bin/python, K=$B/.git/v38. Kiểm packages, pins, jobs, submitted và collected trong $K/r07 cùng trạng thái API, không gửi lại. Mọi lệnh điều phối dùng `caffeinate -i "$P" -B -m scripts.v38.round07` rồi build, submit, status hoặc collect cho từng tên riêng. Chia capture0 đến capture3 trên maitvng, chỉ X, A0 gốc và M0 đã khóa. Kiểm đủ ID và phiên bản. Không nhãn, không mở bản sạch khi trích đặc trưng.
+4. Sau bốn capture, cấp quyền tạm bằng scripts.v38.share07 grant rồi readback riêng cho từng tài khoản phụ. Chỉ bộ embedding r06 đã kiểm, không audio. Chạy part0 đến part7 theo phân công trên bốn tài khoản. Kiểm xong thì revoke và denied ngay. Sau tám tệp chạy share07 prepare, upload đúng một lần, verify. Tiếp theo mới build, submit và collect summary. Mỗi lần chỉ dùng một bộ điều phối. Giữ cả lỗi và biên nhận.
+5. Chạy scripts.v38.audit và scripts.v38.audit07, phản biện riêng trước kết luận, cập nhật REPORT, EVIDENCE_MAP, DECISIONS. Nếu trượt, chọn hướng R2 mới với đối chứng mạnh. Nếu đạt, phản biện và đăng ký R3 trước mọi phát sinh. Không dùng tập từng xem.
+6. R5 tiếp tục đối chiếu template và nguồn. Nguồn có kiểm ở $K/sources. Định danh nguồn số bằng mã ẩn trong PDF và bảng đối chiếu với Git tách riêng. Khóa mọi kết luận theo phạm vi phát triển cho đến khi có R3 độc lập.
