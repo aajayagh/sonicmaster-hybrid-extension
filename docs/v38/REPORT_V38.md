@@ -220,3 +220,11 @@ Tỷ số stereo trên 81 đoạn từ 47 nguồn là 0,331704 [0,269781 … 0,3
 Chi phí trong 15 worker là 3568.3677 giây GPU và 26986.4180 giây CPU. Qua 10 vòng R06–R15 có 169 biến thể đăng ký, 153 đã đo ít nhất một phần, 149 phân tích đầy đủ gồm 31 ứng viên, 116 đối chứng và hai lựa chọn chẩn đoán. R16 đã đăng ký riêng 5 biến thể, tổng qua giao thức mới là 174. Không tính các lần chạy kiểm kỹ thuật là phương án mới.
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r15/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) · [Đối chứng](../../artifacts/10_extension/v5/post_c3b/r15/review_tables.md) · [Các khoảng FAD](../../artifacts/10_extension/v5/post_c3b/r15/fad_intervals.csv) · [Phản biện](SELF_REVIEW_R15.md)
+
+## Kiểm kỹ thuật screen05
+
+[Đối chiếu sau thu](SELF_REVIEW_SCREEN05.md) đạt 15 ca số học đã đăng ký trên ba cỡ lô. Giữ riêng trường hợp thiếu miền, suy biến và đổi đầu mút. Mã từ chối cả sáu loại sai lệch thông tin đầu vào đã thử ở mỗi cỡ lô. Không có dữ liệu âm thanh, không tính là biến thể hoặc lần xác nhận. Kết luận khoa học vẫn giữ nguyên.
+
+## Kiểm kỹ thuật screen04
+
+[Kiểm M3 từ âm thanh](SELF_REVIEW_SCREEN04.md) đã thu đủ 560 đoạn Val từ 80 nguồn. Không thấy thay đổi quyết định trong 139 quy tắc. Chênh lệch utility lớn nhất 5.28991e-07. Dùng lại đặc trưng cấu trúc và điều biến, không tái tạo nhạc và không chấm. Kết quả kỹ thuật này không thay xác nhận R3 hoặc so sánh cùng PQ.

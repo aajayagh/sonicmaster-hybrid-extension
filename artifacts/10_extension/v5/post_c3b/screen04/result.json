@@ -1,0 +1,24 @@
+{
+  "stage": "activation_parity",
+  "seed": 42,
+  "protocol": "d4cb6dc3f4501e01958124c44b880f21101017068789d3f4518fc7588240ef9f",
+  "complete": true,
+  "clips": 560,
+  "sources": 80,
+  "performance_scored": false,
+  "proposed": null,
+  "channels": 30,
+  "rules": 139,
+  "checks": 8,
+  "passed": true,
+  "diagnostics": {
+    "max_abs": {
+      "utility": 5.289912223815918e-07,
+      "R0": 1.3878849131065962e-07,
+      "R1": 1.0592297883249557e-07,
+      "serial": 7.947285962650597e-08
+    },
+    "mismatches": {},
+    "activation_sha256": "741246a5b8a884a3648e19f7af59a1db4bc05a00ac17602be001d40bf17aeda4"
+  }
+}

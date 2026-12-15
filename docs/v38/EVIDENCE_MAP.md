@@ -216,3 +216,11 @@ Từ đặc trưng đã lưu của 80 nguồn Val, 560 đoạn, kiểm 133 luậ
 Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật theo ngưỡng. 5 ứng viên so với 154 đối chứng, lấy mẫu lại 10.000 lần theo nguồn, seed 42. g100k5 có hiệu SSIM cùng PQ +0,000657 [0,000185 … 0,001128], cận dưới đã hiệu chỉnh +0,000138. Tỷ số stereo 0,331704 [0,269781 … 0,393919] trên 81 đoạn thuộc 47 nguồn, giới hạn 0,05. Không đảo khi bỏ nguồn. Tất cả 5 trượt stereo, 4 trượt thêm cận dưới. Dương ở phép so SSIM của một hệ, âm cho quyết định chính. Không chọn ứng viên. Tập này đã dùng phát triển và không hợp lệ cho xác nhận.
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r15/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r15/review_tables.md) · [Kiểm độc lập](SELF_REVIEW_R15.md).
+
+### screen05 · Xác minh phép so tuyến tính phụ
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen05/protocol.json) · [kết quả](../../artifacts/10_extension/v5/post_c3b/screen05/result.json) · [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen05/receipt.json) · [phản biện](SELF_REVIEW_SCREEN05.md). 15 ca dựng, 9, 40 và 83 nhóm với bảy dòng mỗi nhóm. Đạt kiểm mã, không đánh giá khôi phục hoặc độ phủ thống kê. Không có nguồn nhạc, điểm chọn hệ hay KTC hiệu quả.
+
+### screen04 · Đường trích M3 trên âm thanh đã chạm
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen04/protocol.json) · [kết quả](../../artifacts/10_extension/v5/post_c3b/screen04/result.json) · [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) · [kiểm riêng](SELF_REVIEW_SCREEN04.md). 80 nguồn, 560 cặp Val của R2. Đủ 30 đặc trưng, không khác quyết định với 139 quy tắc. Kiểm kỹ thuật toàn lô, không có KTC chất lượng, không có tập mới. Chưa có bằng chứng đồng nhất từng thành phần với ma trận gốc không lưu.

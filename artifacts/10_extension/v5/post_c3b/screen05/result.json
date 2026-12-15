@@ -1,0 +1,152 @@
+{
+  "stage": "linear_parity",
+  "seed": 42,
+  "protocol": "b510126ea67c67d968dc56041b06dd61db08f61d65cb3a4deb1722a84215f4ed",
+  "passed": true,
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "cases": [
+    {
+      "sources": 9,
+      "clips": 63,
+      "case": "positive",
+      "inequalities": 20038,
+      "rejected_changes": {
+        "roster": true,
+        "seed": true,
+        "cohort": true,
+        "source": true,
+        "binding": true,
+        "weights": true
+      },
+      "passed": true
+    },
+    {
+      "sources": 9,
+      "clips": 63,
+      "case": "negative",
+      "inequalities": 20038,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 9,
+      "clips": 63,
+      "case": "outside",
+      "inequalities": 0,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 9,
+      "clips": 63,
+      "case": "switch",
+      "inequalities": 20038,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 9,
+      "clips": 63,
+      "case": "flat",
+      "inequalities": 20038,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 40,
+      "clips": 280,
+      "case": "positive",
+      "inequalities": 20122,
+      "rejected_changes": {
+        "roster": true,
+        "seed": true,
+        "cohort": true,
+        "source": true,
+        "binding": true,
+        "weights": true
+      },
+      "passed": true
+    },
+    {
+      "sources": 40,
+      "clips": 280,
+      "case": "negative",
+      "inequalities": 20122,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 40,
+      "clips": 280,
+      "case": "outside",
+      "inequalities": 0,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 40,
+      "clips": 280,
+      "case": "switch",
+      "inequalities": 20122,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 40,
+      "clips": 280,
+      "case": "flat",
+      "inequalities": 20122,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 83,
+      "clips": 581,
+      "case": "positive",
+      "inequalities": 20334,
+      "rejected_changes": {
+        "roster": true,
+        "seed": true,
+        "cohort": true,
+        "source": true,
+        "binding": true,
+        "weights": true
+      },
+      "passed": true
+    },
+    {
+      "sources": 83,
+      "clips": 581,
+      "case": "negative",
+      "inequalities": 20334,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 83,
+      "clips": 581,
+      "case": "outside",
+      "inequalities": 0,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 83,
+      "clips": 581,
+      "case": "switch",
+      "inequalities": 20334,
+      "rejected_changes": {},
+      "passed": true
+    },
+    {
+      "sources": 83,
+      "clips": 581,
+      "case": "flat",
+      "inequalities": 20334,
+      "rejected_changes": {},
+      "passed": true
+    }
+  ]
+}

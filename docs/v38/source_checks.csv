@@ -153,3 +153,6 @@ ms17-stable,https://arxiv.org/pdf/2407.14358,5af2889daed2b84560781723fac2660f383
 ms17-psd,https://docs.pytorch.org/audio/2.8.0/generated/torchaudio.functional.psd.html,b616b397d2c2ae8eadd49bada9a2943983d01c75f221e99beb7c759d219a2203,45015,2026-12-16
 ms17-auraloss,https://raw.githubusercontent.com/csteinmetz1/auraloss/0853e9e732cd32a7b23f11ef4f0d2975d259e653/auraloss/freq.py,0b6ed496afd45b851bee8bdb2a0a847a40f6f33bc705043be2ea3dee04372554,22790,2026-12-16
 ms17-duong,https://api.crossref.org/works/10.1109/TASL.2010.2050716,7333c1c19e0bf36c8b6c08c3542ff2f0c17cc3f8ce91c64cfc05755a3f19e114,5717,2026-12-16
+msp18-restoration,https://arxiv.org/pdf/2505.21827,d49f50d0630e465f27865c9de8f5ed58baf86a1460eaa66c1aad429494db7b3a,5349414,2026-12-16
+msp18-spatial,https://arxiv.org/pdf/2611.32910,13bad437e40c850508f31113235f50d987bc63b4c5390d5a923bc4910bff6035,191185,2026-12-16
+msp18-overview,https://api.crossref.org/works/10.1109/MMSP64401.2025.11324269,5aea66bbdfa43d78fa1ef1be179cbb547b28f91f9fa5ca2903e5bebd6fdf4c4c,8456,2026-12-16

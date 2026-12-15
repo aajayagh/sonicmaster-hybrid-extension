@@ -70,3 +70,7 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 - [screen04](SELF_REVIEW_SCREEN04_DESIGN.md) sử dụng riêng phần utility để kiểm trên 560 cặp. Chưa xác nhận được ma trận kích hoạt gốc. Đăng ký giới hạn thời gian, kiểm đủ quota và chỗ trước khi dùng GPU. Không trừ chỗ CPU cho phiên này.
 - Chưa có phương pháp được đề cử. Trong khi thu kết quả, rà soát nguồn và điều kiện xác nhận, kiểm cấu trúc gói và tính tái lập. Nếu chưa đạt, tìm cách thay đổi đầu ra dựa trên thông tin thật còn thiếu, không quét mức pha trộn theo điểm Val.
 - [screen05](SELF_REVIEW_SCREEN05_DESIGN.md) kiểm phép so tuyến tính bổ sung trên mảng dựng trước khi cân nhắc cho R3. Không dùng để thay cổng chính.
+
+## Hoàn tất kiểm kỹ thuật M3 và thống kê
+
+[screen04](SELF_REVIEW_SCREEN04.md) đã kiểm đầu ra từ tín hiệu phát triển. [screen05](SELF_REVIEW_SCREEN05.md) đã kiểm phép so phụ trên các trường hợp dựng. Cần khóa trước và kiểm nguồn mới khi có ứng viên đủ điều kiện. Không suy ra tính khái quát từ các phép kiểm công cụ này. [Các công trình về không gian](../../learn/v38_21_spatial_priors.md) đòi hỏi phân biệt đóng góp của cách ra quyết định với nhận xét đã có về độ trung thực không gian.

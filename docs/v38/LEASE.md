@@ -305,3 +305,14 @@ R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi
 - 2026-12-16T00:05:37+07:00 maitvng/sc203-v38-r16-onlyx16-r2 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 171c6e4df0c1d9d6e6af87cb9036e35507249c5d06393a5dbe589aaab9ac21c9.
 
 [Đã kiểm đủ 15 phiên R15](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json), 3568.3677 giây GPU và 26986.4180 giây CPU tính bên trong worker. Không cộng thêm phiên views đã báo. Tất cả quyền tạm cấp cho R15 đã đóng. Không chạy lại.
+
+- 2026-12-16T01:03:39+07:00 maitvng/sc203-v38-r17-b100k5-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 498cb76abb5c9c6389dca7605c93dadc76bf85739158e8d46b3b3dd0e36491bd.
+
+- 2026-12-16T01:04:41+07:00 gianghuongtruong/sc203-v38-screen05-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 3d742aade6673eaa12e0087ea73d4063a8b639936fd13cde8116e19a6fce356f.
+
+- 2026-12-16T01:05:43+07:00 maitvng/sc203-v38-screen04-r1 · GPU · 5 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 b5525ad6dd0c418176465ac3ddd4e998209c86ce27cc607ad391ecda2a8075e8.
+
+- 2026-12-16T01:08:41+07:00 maitvng/sc203-v38-r17-e100k5-r1 · CPU · 4 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.30685 giờ GPU. SHA-256 f9fa4d7fbb4e827ac9a0aab767930acf176e89dd8b22b6132496e1312642dd6f.
+
+- [screen05](../../artifacts/10_extension/v5/post_c3b/screen05/receipt.json) đã đối chiếu biên nhận CPU, 4.575485 giây trong worker. Không gắn tập dữ liệu hoặc cấp quyền.
+- [screen04](../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) đã đối chiếu biên nhận GPU, 334.640394 giây trong worker. Trước gửi API trả 0.352701 giờ GPU khả dụng. Chỉ dùng nguồn của chủ gốc. Không có cấp quyền tạm.
