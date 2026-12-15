@@ -1,6 +1,6 @@
 # Các đối chứng cần dựng mới nếu có ứng viên R3
 
-**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18. R20 mới kiểm giao thức và cấu trúc đầu ra. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
+**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18 và R20. Không đo chất lượng.Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
 
 ## Đếm đầu ra và chính sách
 
@@ -44,3 +44,9 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 ## Ghép hồ sơ sau khi có quyết định
 
 [Thiết kế screen07](SELF_REVIEW_SCREEN07_DESIGN.md) kiểm việc xáo độc lập thứ tự bảng của từng đầu ra. Bản đăng ký tương lai cần giữ mã băm của thứ tự, ánh xạ nguồn, danh sách cánh và quyết định trước khi ghép điểm. Dùng cùng mặt nạ cho các trường của một đoạn, kể cả embedding. Tính FAD trên các hàng đã chọn và cùng bội số nguồn trước khi lấy hiệu hai hệ. Hồ sơ màu phổ theo thuộc tính cần chỉ rõ miền hợp lệ của từng chỉ số riêng. Cấm xem giá trị thiếu là sai số bằng không. Chưa có tập xác nhận mới.
+
+[Kiểm screen07 đã qua](SELF_REVIEW_SCREEN07.md) trên dữ liệu dựng ở bốn lược đồ, hai cỡ nguồn. Trong bốn lược đồ đã kiểm, chỉ f100k5 và time20 còn có thể được xem xét theo thứ tự nếu đạt R2. Cả hai ứng viên R17 đã trượt và vẫn là đối chứng. Không dùng các kiểm thử này để mở bất kỳ nội dung R3 nào.
+
+## Lược đồ R21
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) thêm năm dạng sóng trực tiếp vào 40 dạng sóng của R20. Nếu balance21 đủ điều kiện, cần đúng 183 đối chứng, 184 hệ tính cả ứng viên, 45 đầu ra trực tiếp và 139 chính sách dùng quyết định. Không phát sinh mạng mới. Cần kiểm riêng lược đồ này trên dữ liệu dựng trước xác nhận vì screen07 không có R21.

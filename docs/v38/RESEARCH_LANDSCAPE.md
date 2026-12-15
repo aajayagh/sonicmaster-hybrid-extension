@@ -104,3 +104,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Phân bố thời gian trong từng dải
 
 [Kiểm sau R19](SELF_REVIEW_R19.md) phân biệt sự tập trung của mẫu số và hướng thay đổi của tỷ số. Một quy tắc chọn theo sai số của bài đã nhận dạng sẽ không kiểm được trên dữ liệu mới. [Ghi chép về chuẩn hóa](../../learn/v38_24_time.md) dẫn tới [phương án R20](SELF_REVIEW_R20_DESIGN.md). Học phân bố theo thời gian và kiểm tác dụng của phép bảo toàn năng lượng bằng đối chứng cùng mạng. Chi phí dự kiến từ 1 đến 6 giờ GPU, 7 đến 20 giờ CPU. Rủi ro là giữ cả sai lệch màu phổ của nền và lệch độ dài. Dừng hướng nếu không đạt mọi điều kiện khi đối chiếu toàn bộ đối chứng.
+
+## Ước lượng mức phổ khi giữ cả hai tổng biên
+
+[Lý thuyết và tiền lệ](../../learn/v38_25_marginals.md) gợi ý tách cấu trúc hai chiều khỏi thay đổi chung của đường bao hoặc phân bố tần số. [R21](SELF_REVIEW_R21_DESIGN.md) tái dùng bộ dự báo đã khóa từ R16. Có thể không còn đủ khoảng thay đổi sau khi giữ cả hai biên, hoặc hệ số cuối trở nên quá mạnh. Ước tính 8–24 giờ CPU, tối đa 40, không học thêm. Một ứng viên và cả hai phép bỏ ràng buộc trên cùng dạng sóng nền. Đóng hướng khi trượt phép so đã đăng ký.

@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -109,6 +109,34 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported dr
 \end{tabular}
 \end{table*}
 
+\section{Observable cues and band gains}
+\subsection{Structure-aware decision (D)}
+The utility experiment motivates a second, separately registered experiment on the same development data. We estimate whether returning to the input could recover structure. Define
+\begin{align}
+ D &= \max\{0,\operatorname{SSIM}(X,Y)-\operatorname{SSIM}(X,S)\},\\
+ P &= (1-u)D .
+\end{align}
+Here SSIM compares each output with the observed degraded clip. The target metric later compares each output with the clean recording. Shared structure with $X$ could preserve the degradation as well as musical detail.
+
+For each $Z\in\{\scCutoffs\}$ we choose $E_{\scDPosCap}$ when $P\geq Z/\scDCutoffsDivisor$, otherwise $S$. We compare the same decision without spectral correction and the same correction with a decision based on $D$ alone. We add utility-only cutoffs at $\{\scTauExtra\}$ percent for both corrected and uncorrected outputs. The U candidates also enter the D control set. We registered the rule before measuring the new input similarities.
+
+\subsection{Temporal modulation decision (M)}
+Changes in modulation energy may identify cases where the teacher has recovered transients. Our score is a comparison of two signals. It does not estimate a room decay time.
+
+We sum adjacent Mel power bins into \scModBands{} bands, take square roots, remove the block means and calculate windowed temporal spectra. For each band, we measure the ratio of energy at \scFastBand{} Hz to that at \scSlowBand{} Hz in dB. Let $q$ be the median across bands of the paired change from input to teacher. We form
+\begin{equation}
+ z=1-10^{-\max(q,0)/10},\qquad R=1-(1-u)(1-z).
+\end{equation}
+We keep the corrected hybrid if $R$ is below a threshold of $\{\scMCuts\}$ percent. Controls remove correction, use $z$ alone, replace the joint score with $\max(u,z)$, or invert the sign of $q$ in the joint score. All earlier policies remain available to the comparator.
+
+\subsection{Time-varying correction (W)}
+We start from the float output $E_{\scDPosCap}$ and compute stereo power in the same \scBands{} bands for this signal and the aligned teacher. We smooth each power trace over \scWWindow{} frames and divide by its clip mean. For normalized traces $Y_b$ and $S_b$, the gain in dB is
+\begin{equation}
+ \operatorname{clip}_{[-\scWCap,0]}
+ \left(\scWFactor\log_{10}\frac{S_b+\scWEpsilon}{Y_b+\scWEpsilon}\right).
+\end{equation}
+We smooth the gains over \scWGainWindow{} frames, interpolate on log frequency and apply the same amplitude multiplier to both channels. Attenuation applies before level matching. Controls use a single broadband gain or allow symmetric gains. We measure all \scWTotalRenders{} outputs and apply the same utility cutoffs of $\{\scWCuts\}$ percent to each treatment.
+
 \section{Risk prediction details}
 We use \scTrees{} trees of depth \scDepth{} with learning rate \scRateQ{} and a minimum of \scLeafQ{} training examples per leaf. The model trained for conditional mean uses squared error with identical tree settings. Percentiles are fixed on predictions of the fitted second stage over its training inputs. We use these percentiles to set cutoffs only and report performance on a separate validation cohort. All variants of a source stay together in the folds for the base predictors.
 
@@ -123,7 +151,6 @@ The fitting and evaluation sets share no source IDs. We checked the recording ti
 
 \section{Limits on reproduction}
 The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
-
 
 \begin{table*}[t]\centering
 \caption{W. Unconditional outputs and clip decisions. Prefix s permits symmetric changes, v uses a broadband gain and w applies bandwise attenuation. The interval is for $\Delta$PQ relative to the original teacher. Pass includes every eligible attribute.}
@@ -167,8 +194,6 @@ Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
 \end{tabular}
 \end{table}
 
-
-
 \begin{table}[t]\centering
 \caption{W. FAD differences from A0. The jackknife column gives the center used for each reported interval.}
 \small
@@ -193,8 +218,6 @@ The prefix q denotes quantile regression, a denotes squared-error regression and
 \section{Applying the time-varying treatment}
 Both moving averages use reflected boundaries. We interpolate the gains between arithmetic bin centers, hold the edge gains constant and convert the interpolated decibel values to linear amplitudes. The symmetric control uses the same cap of $\scWCap$ dB in either direction. The broadband control pools energy across frequencies before normalization. All variants use the same aligned teacher for final root mean square matching and the same export depth.
 
-
-
 \section{Interpreting the comparison}
 The broadband controls v40k5 and v75k5 bracket the first three observed settings and pass the engineering criteria. The final setting uses t90k5 as one endpoint. This endpoint violates the clipping constraint. The direct broadband comparison at that setting still favors the control on both reported axes. All unconditional time-varying controls violate the clipping constraint.
 
@@ -202,7 +225,6 @@ For FAD, the table gives the difference of the pooled point estimates. When a bi
 
 \section{An incomplete waveform comparison}
 A further study tested where to mix complex spectral coefficients. It required equal target displacement energy before synthesis for each clip. Across \scJMethods{} renders per clip, \scJControlsAffected{} controls exceeded the relative tolerance of \scJMassLimit{} on the same \scJErrIDs{} clips from \scJErrSources{} recordings. The largest relative discrepancy was \scJMassMax{}. This is an energy ratio error. It does not measure perceived quality. All \scJRepairs{} attempts to regenerate the \scJErrCells{} affected outputs failed the check before rescoring. We kept all recordings and made no paired comparison. At that stage, across \scJTotalRounds{} studies, \scJRegistered{} rules were registered, \scJTried{} received at least partial measurement and \scWHistory{} completed analysis. The remaining \scJMissing{} rules were never evaluated.
-
 
 \begin{table*}[!t]\centering
 \caption{Y. Pooled FAD differences from A0. JK indicates the delete-group jackknife fallback. The last column gives percentiles of paired source differences.}
@@ -301,7 +323,7 @@ Policy & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $K$ & $G_{\max}$ & Pa
 \end{table*}
 
 \section{Polarity and channel operations (V)}
-We use the original floating-point hybrid waveform and compute \scVExtra{} additional inverse-transformed predictions across the cohort. For each clip we transform both inputs, run the same checkpoint, undo the transformation and then average. The operation is equivariant in exact arithmetic before subsequent processing. It gives no guarantee that the average improves on the identity prediction.
+We use the original floating-point hybrid waveform and compute \scVExtra{} additional inverse-transformed predictions across the cohort. For each clip we transform both inputs, run the same checkpoint, undo the transformation and then average. The group average is equivariant in exact arithmetic before subsequent processing. It gives no guarantee that the average improves on the identity prediction.
 
 The neg, lr and neglr controls average the identity prediction with the restored sign, exchange or combined view, respectively. Anchor averages the identity with the full group mean. Each output receives the same static and learned post-processing. Prefixes j, o, x and z denote the respective controls at utility cutoffs of $\{\scVCuts\}$ percent. The corresponding g policies use the full mean. The g100k5 output is unconditional.
 
@@ -319,7 +341,7 @@ Processor & PQ & SSIM & $K$ & FAD & $G_{\rm clip}$ & $G_{\rm bright}$ & $G_{\rm 
 \end{table*}
 
 \begin{table*}[!t]\centering
-\caption{V. Matched SSIM gaps. Support, conditional intervals and lower bounds refer to all \scVControls{} controls. M1 alone is descriptive.}
+\caption{V. Matched SSIM gaps. Counts and intervals use all \scVControls{} controls.}
 \small
 \begin{tabular}{lrrrrr}
 \toprule
@@ -331,7 +353,7 @@ Policy & M1 gap & Full gap & Conditional interval & Valid draws & Lower bound\\
 \end{table*}
 
 \begin{table*}[!t]\centering
-\caption{V. Sensitivity of the matched gap to omitting one recording. Missing indicates no matching mixture. Fail counts omissions that violate an absolute criterion. The final columns give pooled FAD differences from A0 and paired percentile intervals.}
+\caption{V. Omissions without a match or an absolute pass. Paired FAD differences use A0 as reference.}
 \small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{lrrrrrrr}
@@ -343,9 +365,9 @@ Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Percent
 \end{tabular}
 \end{table*}
 
-\begin{table*}[!t]\centering
-\caption{V. All \scVGridPairs{} comparisons at identical routing decisions. The last block compares unconditional outputs. Each difference is the candidate minus the listed comparator and is accompanied by a nominal paired \scConfidence\% interval.}
-\small
+\begin{table*}[tp]\centering
+\caption{V. All \scVGridPairs{} paired contrasts at fixed decisions, ending with unconditional outputs. Intervals are nominal.}
+\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{llrrrr}
 \toprule
@@ -426,7 +448,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through L contains \scLRegistered{} registered rules. We measured at least part of \scLTried{} and fully analyzed \scLAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through C contains \scCRegistered{} registered rules. We measured at least part of \scCTried{} and fully analyzed \scCAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -454,4 +476,130 @@ For shares $w_i=d_i/D$, the reciprocal of $\sum_i w_i^2$ describes concentration
 We identified a reversal before registering the concentration analysis. For each attribute we fixed the largest contributor using input errors alone, then grouped the original paired draws by how often it occurred. For clipping, all \scDenMissing{} draws without this recording pass for h100k5. All \scDenSingle{} draws with one copy and \scDenMore{} draws with multiple copies fail. The paired difference in the ratio between h100k5 and M0 is $\scDenDelta$ with nominal interval $\scDenDeltaCI$. No recording is removed for selection.
 
 For each of the \scDenOthers{} systems with individual error records we checked the contribution directly. For the remaining systems we reconstructed clipping contributions as $G-(1-w_i)G_{-i}$. This tests internal consistency of the archive. These systems share predictions, and the conditional counts quantify neither independent replications nor the chance of passing on new music.
+\section{Separating spatial effects (C)}
+We reuse the \scCViews{} restored views from V. In each view the mid and side signals are the half-sum and half-difference of the channels. Denote the two polarity means by $P$ and $Q$, and their full mean by $F$. For the mid spectra $A$ and $B$ of $P$ and $Q$, the power alternative uses magnitude $[(|A|^2+|B|^2)/2]^{1/2}$ with the phase of $A+B$. A bin is zero when the sum magnitude is at most twice single-precision machine epsilon times that pooled magnitude. We use a periodic Hann window of length \scCFft{}, hop \scHop{} and reflection padding.
+
+\begin{table}[t]\centering
+\caption{C. Restored mid and side sources before correction. Blank combinations were never evaluated. The neg and g100k5 entries reuse V.}
+\small
+\begin{tabular}{lccc}
+\toprule
+Mid & Side from P & Side from F & Teacher side\\
+\midrule
+P & neg & reverse17 & \\
+F & b100k5 & g100k5 & teacher17\\
+Power & e100k5 & power17 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All recombinations pass through the same static correction, learned band processor and level matching. The interaction is the difference between b100k5 and g100k5 minus the difference between neg and reverse17. It includes the effects of every downstream operation.
+
+By the parallelogram identity, $\|F_j\|^2$ equals half the sum of the two component energies minus $\|P_j-Q_j\|^2/4$ in exact arithmetic. A difference between losses in the two components need not imply narrower stereo than in $P$ alone, since $Q$ can have a different initial width. We therefore also inspect the signed change in the side-to-mid RMS ratio before correction. We require a positive lower endpoint for excess side loss, a negative upper endpoint for signed width change from $P$ to $F$, and a negative upper endpoint for the final absolute width error difference between b100k5 and g100k5, all on the stereo subset, before interpreting the evidence as consistent with cancellation. This diagnostic does not select a system.
+
+For the signed diagnostic we compute $\mathrm{RMS}(\mathrm{side})/(\mathrm{RMS}(\mathrm{mid})+10^{-\scCMidEpsilon})$ and subtract the clean ratio. For stereo Fourier coefficients $z=(z_L,z_R)^\top$, sum $zz^*$ over bins and frames in each of \scBands{} bands. Divide each sum by its trace, using zero for a silent band. We average Frobenius distances from the clean matrices divided by $\sqrt{2}$, weighted by the clean traces. The result captures channel correlation and orientation as well as energy balance. A left-right exchange preserves the side-to-mid RMS ratio while permuting the covariance diagonals and conjugating the cross term. The matrix does not capture temporal ordering within a band.
+
+All C candidates pass the engineering checks in all single-recording omissions. Their positive matched gaps in these omissions coexist with negative adjusted lower endpoints in the paired bootstrap. Both maximizing chords join g40k5 and teacher17. The smaller weight on teacher17 rounds to \scCTeacherMin\%. M1 supports \scCMOneA{} draws for b100k5 and \scCMOneB{} for e100k5. Both fall below \scSupport{}. The direct SSIM interval for e100k5 minus b100k5 lies below zero, providing no support for power pooling.
+
+On the stereo subset, the nominal intervals for excess side loss and raw width change are $\scCExcessCI$ and $\scCWidthCI$. In the power-pooled pair the absolute width error decreases (interval $\scCFixedRmsCI$) while the covariance distance increases. With mid fixed at $F$, b100k5 has a larger covariance error than teacher17 by $\scCTeacherCov$ (interval $\scCTeacherCovCI$). These are comparisons with the clean signal. They do not establish perceived spatial quality.
+
+\begin{table}[!ht]\centering
+\caption{C. Stereo error ratios on \scVTagged{} clips from \scVTagSources{} recordings. Flips count changes in this check on omitting one recording. The first row reuses V.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+System & $G_{\rm stereo}$ & \scConfidence\% interval & Flips\\
+\midrule
+\datarows{r17_width}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]\centering
+\caption{C. The retention fraction is one for all unconditional processors. The interval applies to the PQ difference from A0. The last column includes all eligible attributes.}
+\small
+\begin{tabular}{lrrrrrc}
+\toprule
+System & Retention & $\Delta$PQ & Interval & SSIM & $G_{\rm bright}$ & Pass\\
+\midrule
+\datarows{r17_detail}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. Component losses and signed ratio errors before processing, followed by output errors. Covariance gaps subtract the teacher distance. Rows naming two systems subtract the second error from the first. RMS error denotes absolute error in the side-to-mid RMS ratio. Columns refer to the full sample and the stereo-tagged subset. Extrema omit one recording.}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+&\multicolumn{4}{c}{All (\scSources{} recordings)} &\multicolumn{4}{c}{Stereo (\scVTagSources{} recordings)}\\
+Measure & Estimate & Interval & Min & Max & Estimate & Interval & Min & Max\\
+\midrule
+\datarows{r17_spatial}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. Differences in absolute width error on the stereo subset. Side rows use the side of P minus that of F with a fixed choice of mid. The interaction compares those changes at F and P.}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Contrast & Estimate & Interval & Omit min & Omit max\\
+\midrule
+\datarows{r17_attribution}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. Paired differences for component interventions. FAD intervals use percentiles of paired differences with pooled embeddings.}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Contrast & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r17_components}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. Paired differences relative to each named processor. Positive values favor the candidate. The intervals are nominal.}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Candidate & Processor & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r17_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. Sensitivity to recording omission. Missing counts unavailable matches. Fail counts absolute failures. The final columns give pooled FAD differences from A0 with paired percentile intervals.}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r17_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{C. CPU worker seconds. Crossing and correction use \scCTimed{} clips after excluding the technical checks from timing only. Scoring and spatial measurement include all \scClips{} clips. Prediction views were cached.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+System & Crossing & Correction & Scoring & Spatial & Worker\\
+\midrule
+\datarows{r17_costs}
+\bottomrule
+\end{tabular}
+\end{table*}
 \end{document}

@@ -33,6 +33,11 @@ def frozen_weights(last):
         require(len(set(learned.values()))==len(learned)==3 and set(learned).isdisjoint(weights),
                 'network collision')
         weights.update(learned)
+    if last=='r21':
+        spec=committed(last,'protocol')
+        require(spec['inputs']['fitboth']==weights['fitboth'] and
+                spec['inputs']['residual']==weights['paired'],'R21 fixed predictors')
+        require(spec['inputs']['r16_training']==SOURCES['r16','training'][2],'R21 source training')
     return weights
 
 
@@ -53,8 +58,8 @@ def verify_cache(last='r15'):
 
 
 def registry(last):
-    require(last in ('r15','r16','r17','r18','r20'),'unsupported roster')
-    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18','r20') if n<=last}
+    require(last in ('r15','r16','r17','r18','r20','r21'),'unsupported roster')
+    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18','r20','r21') if n<=last}
     direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
     routes={}
     def rule(arm,role,kept):
@@ -79,7 +84,7 @@ def registry(last):
         role='cohort_rank' if arm.startswith('R1_matched_') else 'train_threshold'
         require(arm.endswith(('k5','k0')),'unknown risk version')
         rule(arm,role,'k05' if arm.endswith('k5') else 'M0')
-    for r in ('r11','r13','r15','r16','r17','r18','r20'):
+    for r in ('r11','r13','r15','r16','r17','r18','r20','r21'):
         if r not in registers:
             continue
         spec=registers[r]
@@ -121,7 +126,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

@@ -402,3 +402,9 @@ R17 có đủ năm kết xuất và tám phần FAD cùng mã băm thứ tự re
 - 2026-12-16T03:38:20+07:00 maitvng/sc203-v38-r18-simple18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 72bfccb6764c8689783fedb8adceb9bb2124d03ee964d134ee728ac92ccf92b8.
 
 R17 đủ 14 phiên có biên nhận, không còn quyền tạm. Hai lần kiểm danh mục trước simple18 gặp HTTP 429, cả hai dừng trước intent và lệnh gửi. Kiểm kê tiếp theo thành công với 257 mục, sau đó simple18 được xác nhận 03:38:24. Đã đọc lại cả năm trạng thái đang chạy lúc 03:38:29. Không gửi lại.
+
+- 2026-12-16T03:39:38+07:00 gianghuongtruong/sc203-v38-screen07-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 616bced35701467a25db6eeb8854bd8bacde8c999c53e736ae1414b049b1a2b7.
+
+screen07 r2 hoàn tất. Xác minh riêng tư, không Internet hoặc nguồn gắn thêm. Đã kiểm [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen07/receipt.json) sau khi thu. Không có quyền tạm. Không gửi lại r1 hoặc r2.
+
+- 2026-12-16T03:57:59+07:00 maitvng/sc203-v38-r20-time20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b3b1889e7d2e9fc80ae1ca0b85b480dd0ddd13a7d4ce25da423125b7ba8d5d20.

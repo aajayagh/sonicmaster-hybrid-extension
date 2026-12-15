@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R17, 28/35 ứng viên đạt các ngưỡng tuyệt đối, 3/35 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R17](SELF_REVIEW_R17.md) khắc phục lỗi độ rộng stereo của cách lấy trung bình ở R15, nhưng chưa vượt 167 đối chứng ở cùng PQ. [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md). R18 đang đo, R20 đã học xong.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R17, 28/35 ứng viên đạt các ngưỡng tuyệt đối, 3/35 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R17](SELF_REVIEW_R17.md) khắc phục lỗi độ rộng stereo của cách lấy trung bình ở R15, nhưng chưa vượt 167 đối chứng ở cùng PQ. [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md). R18 và R20 đang đo. R21 mới có thiết kế.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -290,3 +290,9 @@ Trên 81 đoạn gắn thẻ stereo từ 47 bản thu, tỷ số lỗi stereo gi
 So với M0, b100k5 tăng PQ +0,022364 [0,018306, 0,027158] và SSIM +0,003269 [0,002768, 0,003841]. Khi so với teacher17, chênh SSIM chỉ còn +0,000046 [−0,000043, +0,000192]. Cả hai nghiệm khớp dùng trên 97% teacher17. Không đổi đối chứng thành ứng viên. [KTC của FAD trên hiệu ghép](../../artifacts/10_extension/v5/post_c3b/r17/fad_intervals.csv) từ embedding gộp được ghi riêng.
 
 Đã đối chiếu [14 phiên](../../artifacts/10_extension/v5/post_c3b/r17/receipts.json), 27.003,5255 giây CPU, 0 giây GPU mới do dùng lại dự đoán R15. Bốn quyền tạm đều đã đóng, xác minh 403. Đến hết R17 có 12 vòng, 179 biến thể đăng ký, 163 đo ít nhất một phần, 159 phân tích đủ gồm 35 ứng viên, 122 đối chứng và hai lựa chọn chẩn đoán. Qua giao thức R20 vẫn có tổng cộng 189 phương án đăng ký trong 15 vòng. Không lấy các vòng chưa gộp làm kết quả.
+
+### Trạng thái bản thảo sau R17
+
+[Bài tiếng Anh](paper/main.pdf) và [phụ lục](paper/supplement.pdf) đã có kết quả R17 và chẩn đoán R19. [Phản biện](SELF_REVIEW_C_DRAFT.md) dự đoán reject. Kiểm [screen07](SELF_REVIEW_SCREEN07.md) trên dữ liệu dựng đã qua, không đổi quyết định chọn cấu hình. Chưa có xác nhận mới, chưa có gói khóa và chưa chấm Official Test.
+
+[Phép thử R21](SELF_REVIEW_R21_DESIGN.md) có một ứng viên và bốn đối chứng mới. Tổng số theo các giao thức đến R21 là 194 phương án trong 16 vòng kể cả các vòng chưa đo đủ. Giữ riêng số đã có kết quả gộp khi báo hiệu quả.

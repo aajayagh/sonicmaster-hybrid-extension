@@ -46,6 +46,9 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | L | [r16/failure_onlyx16](../../../artifacts/10_extension/v5/post_c3b/r16/failure_onlyx16.json) | 54ec9ff6343420719e2ac492ed0a56b2f4c57a46 | 2fb2010ab932a0faaa4ef82100c2c4b4fafb0f0753a5da65dfb3e103fc8d27a9 |
 | L | [r16/repair_onlyx16](../../../artifacts/10_extension/v5/post_c3b/r16/repair_onlyx16.json) | 54ec9ff6343420719e2ac492ed0a56b2f4c57a46 | f180cc07f80be4be2f3da7524ba5ce8003cffad55c3c95e8d92cbcbe921299b5 |
 | L | [r16/influence](../../../artifacts/10_extension/v5/post_c3b/r16/influence.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 787c8b7f072f98c8e48b13ed28aee10a048b7d1f7c40d1e999af60d890fd2bab |
+| C | [r17/protocol](../../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) | b5606f958d679f6f4c217d6569024ea8d394fb1a | 25ed418166bd51bd2335a6beff0891dc36ae4a5315a1e3af00a2e1b4b96a8b34 |
+| C | [r17/result](../../../artifacts/10_extension/v5/post_c3b/r17/result.json) | 64d62990cd22cbe39716514b3363adb0ecc0bb64 | c7e377a4595fe434490d81954f9144730d03295f35c4cf2fb63195f2de25e1a4 |
+| C | [r17/receipts](../../../artifacts/10_extension/v5/post_c3b/r17/receipts.json) | 64d62990cd22cbe39716514b3363adb0ecc0bb64 | 60f825debe139a93af010fc6086b46deb20f54f223efd4e0d1a88bdcf1ecfcd8 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 | L | [r16/influence_correction](../../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) | bb763133236396336023603b1e9ae44319dc2121 | ce02d20b86dad228486dfdc1e9fe84b2a908b08e3dd41f0e544ac427defe0529 |
@@ -68,5 +71,7 @@ F uses G targets and the W panel. It has no Y measurements. The constrained opti
 V denotes the polarity and channel projection study. The stereo, paired and matched tables use V result. V protocol, extraction and receipts supply the roster, compute and historical binding. The figure retains the earlier routing comparison. V and subsequent unconditional processors are tabulated separately.
 
 L denotes predicted clean levels. Training settings and identities use L protocol and receipts. L result supplies the matched contrasts, local width comparison and sensitivity. L influence preserves the recorded single-source reversal. L failure and repair document the interrupted control.
+
+C denotes the crossed mid and side interventions. C result supplies the control contrasts, interaction and spatial diagnostics. C receipts supply component and full worker times. C uses the frozen V views and retains the entire L panel.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.

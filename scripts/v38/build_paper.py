@@ -44,7 +44,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20'],required=True)
+    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
@@ -105,7 +105,7 @@ def main():
         assert 'r14_geometry' in (tmp/'main.tex').read_text()
         assert 'r14_support' in (tmp/'supplement.tex').read_text()
         assert 'r14_effects' in (tmp/'supplement.tex').read_text()
-    for round_id,prefix in [('r15','V'),('r16','L'),('r17','C'),('r18','H'),('r20','T')]:
+    for round_id,prefix in [('r15','V'),('r16','L'),('r17','C'),('r18','H'),('r20','T'),('r21','P')]:
         if int(args.through[1:])>=int(round_id[1:]):
             allowed.add(prefix+'_policies.csv')
             primary='r15_stereo' if round_id=='r15' else round_id+'_matched'
@@ -117,9 +117,12 @@ def main():
                 for file in ('r16_attributes','r16_detail','r19_concentration'):
                     assert file in (tmp/'supplement.tex').read_text()
             if round_id=='r17':
-                for file in ('r17_spatial','r17_costs','r17_components','r17_attribution'):
+                for file in ('r17_spatial','r17_costs','r17_components','r17_attribution','r17_width'):
                     assert file in (tmp/'supplement.tex').read_text()
-            if round_id in ('r18','r20'):
+            if round_id=='r21':
+                for file in ('r21_scaling','r21_interaction'):
+                    assert file in (tmp/'supplement.tex').read_text()
+            if round_id in ('r18','r20','r21'):
                 for file in (round_id+'_costs',round_id+'_absolute'):
                     assert file in (tmp/'supplement.tex').read_text()
             assert round_id+'_controls' in (tmp/'supplement.tex').read_text()

@@ -102,3 +102,7 @@ Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md).
 ## Sau R17
 
 [Phản biện R17](SELF_REVIEW_R17.md) cho thấy một cách xử lý có thể làm giảm sai số độ rộng trong khi khoảng cách ma trận phổ lại tăng. Đưa cả hai số vào bản thảo, phân biệt chẩn đoán với phép chọn. Đóng họ ghép kênh, không chỉnh mức gộp. Ưu tiên kiểm R18 với 173 đối chứng rồi R20 với 178 đối chứng. Không chuyển phương pháp chỉ để né một nguồn. Song song, rà lại tính tái lập của đối chứng cho một tập xác nhận hoàn toàn mới. Chỉ mở R3 sau khi một ứng viên đã qua cả hai phép kiểm và được phản biện riêng.
+
+## Kiểm hiệu ứng khi giữ hai tổng biên
+
+[R21](SELF_REVIEW_R21_DESIGN.md) là phép thử tiếp theo, tách hai trục trên cùng dự báo đã khóa. Ưu tiên theo thứ tự R18, R20, R21 cho đến khi một ứng viên vượt cả hai điều kiện và được phản biện riêng. Không xem các điểm riêng để đổi ưu tiên. Trong khi dùng chỗ trống để kết xuất, kiểm các trường hợp lỗi, đối chiếu biên nhận, chuẩn bị phụ lục và đánh giá yêu cầu dữ liệu mới. Khi có đề cử, ưu tiên R3 trước khi mở hướng nghiên cứu mới.

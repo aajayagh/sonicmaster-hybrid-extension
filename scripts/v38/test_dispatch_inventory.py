@@ -47,9 +47,9 @@ class InventoryTests(unittest.TestCase):
 
     def test_foreign_sessions_need_exact_role_and_identity(self):
         from .shared_capacity import concurrent_cpu
-        from . import round20, screen06_dispatch
+        from . import round21, screen06_dispatch
         with self.assertRaises(ValueError):
-            concurrent_cpu(None,round20.job('summary')['ref'],'r20')
+            concurrent_cpu(None,round21.job('summary')['ref'],'r21')
         with self.assertRaises(ValueError):
             concurrent_cpu(None,screen06_dispatch.REF+'-other','screen06')
 

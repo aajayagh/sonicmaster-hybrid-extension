@@ -19,13 +19,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a music restoration system gain structural similarity at the same predicted production quality and still fail a basic restoration check? We compare each candidate with mixtures of controls matched in expected quality. We recompute the best mixture in paired recording-level resamples and test errors on the attributes affected by each degradation. Across \scClips{} clips from \scSources{} validation recordings, \scLAbsoluteAll{} of \scLTotalCandidates{} fully evaluated candidates met the engineering criteria. The \scLAbove{} candidates with positive adjusted lower bounds on matched similarity all failed at least one criterion. Averaging transformed waveforms increased stereo error. One recording contributed \scDenShare\% of the input error on clipping. Omitting it reversed that check for \scDenFlips{} of \scDenPanel{} systems. These exploratory results show why a matched comparison needs attribute checks and an analysis of recording influence.
+Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare candidates with control mixtures at the same expected quality, recomputing the strongest mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scCAbsoluteAll{} of \scCTotalCandidates{} candidates met the engineering criteria. All \scCAbove{} candidates with positive adjusted lower bounds on the similarity gain failed at least one criterion. Averaging channel-swapped predictions attenuated the stereo difference signal. Preserving that signal reduced width error but could increase spatial covariance error. One recording contributed \scDenShare\% of the input error on clipping. Omitting it reversed that check for \scDenFlips{} of \scDenPanel{} systems. These exploratory results motivate checking both spatial structure and recording influence when comparing restoration systems.
 \end{abstract}
 
 \section{Introduction}
-A restoration pipeline can improve by changing its waveform processor or by learning when to use it. We compare processors at fixed decisions and compare decisions at matched predicted production quality (PQ). The distinction matters when returning a teacher output can itself avoid an error.
+A restoration pipeline can improve by changing its waveform processor or by learning when to use it. We compare processors with identical routing decisions and compare policies at matched predicted production quality (PQ). The distinction matters when returning a teacher output can itself avoid an error.
 
-Matching mean PQ still leaves open which properties of the recording were preserved. We examine transformed predictions and learned spectral corrections under attribute-specific requirements. We registered each study before measurement. We studied recording influence post hoc. All findings are exploratory.
+Matching mean PQ still leaves open which properties of the recording were preserved. We study two ways a comparison can mislead. Averaging predictions can cancel spatial information that the similarity score discards. A single recording can dominate a normalized attribute error. We registered each experiment before measurement. The influence analysis was post hoc.
 
 \section{Related work}
 SonicMaster conditions music restoration on text~\cite{sonic}. RESTORE controls individual sources~\cite{restore}, while MPASCNet targets compression artifacts~\cite{mpasc}. Mel-SSIM and waveform fidelity can disagree in music source restoration~\cite{msr}. Spatial speech enhancement also exposes trade-offs between signal quality and spatial cues~\cite{spatialmask}. We ask whether a stereo condition reverses a decision after matching predicted quality on a restored music mix.
@@ -64,15 +64,8 @@ The U rule returns $E_\kappa$ when $u<\tau$, otherwise it returns $S$ in its ori
 
 The fixed-strength controls replace local utility by $u_{\mathrm{eff}}+r(1-u_{\mathrm{eff}})$ for $r\in\{\scStrengths\}$ and recompute the internal gates. These are measured renders. The strongest setting refers to the aligned teacher inside the hybrid. We keep the original teacher as a separate control.
 
-\subsection{Structure-aware decision (D)}
-The utility experiment motivates a second, separately registered experiment on the same development data. We estimate whether returning to the input could recover structure. Define
-\begin{align}
- D &= \max\{0,\operatorname{SSIM}(X,Y)-\operatorname{SSIM}(X,S)\},\\
- P &= (1-u)D .
-\end{align}
-Here SSIM compares each output with the observed degraded clip. The target metric later compares each output with the clean recording. Shared structure with $X$ could preserve the degradation as well as musical detail.
-
-For each $Z\in\{\scCutoffs\}$ we choose $E_{\scDPosCap}$ when $P\geq Z/\scDCutoffsDivisor$, otherwise $S$. We compare the same decision without spectral correction and the same correction with a decision based on $D$ alone. We add utility-only cutoffs at $\{\scTauExtra\}$ percent for both corrected and uncorrected outputs. The U candidates also enter the D control set. We registered the rule before measuring the new input similarities.
+\subsection{Observable cues (D and M)}
+D favors the hybrid when utility is low and the hybrid resembles the input more closely than the teacher does. This cue can also reward retention of a degradation. M measures how the teacher changes the ratio of fast to slow modulation energy across Mel bands, motivated by studies of reverberation~\cite{falk,nonSpeech}. Both rules use the same corrected hybrid. The supplement gives their thresholds and control variants.
 
 \begin{table*}[t]
 \centering
@@ -86,14 +79,6 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Suppo
 \bottomrule
 \end{tabular}
 \end{table*}
-\subsection{Temporal modulation decision (M)}
-Changes in modulation energy may identify cases where the teacher has recovered transients. Work on reverberant speech~\cite{falk} and non-speech signals~\cite{nonSpeech} motivates a test of this hypothesis. Our score is a comparison of two signals. It does not estimate a room decay time.
-
-We sum adjacent Mel power bins into \scModBands{} bands, take square roots, remove the block means and calculate windowed temporal spectra. For each band, we measure the ratio of energy at \scFastBand{} Hz to that at \scSlowBand{} Hz in dB. Let $q$ be the median across bands of the paired change from input to teacher. We form
-\begin{equation}
- z=1-10^{-\max(q,0)/10},\qquad R=1-(1-u)(1-z).
-\end{equation}
-We keep the corrected hybrid if $R$ is below a threshold of $\{\scMCuts\}$ percent. Controls remove correction, use $z$ alone, replace the joint score with $\max(u,z)$, or invert the sign of $q$ in the joint score. All earlier policies remain available to the comparator.
 
 \subsection{Learning the risk of intervention (Q)}
 We fit on \scTrainClips{} crops from \scTrainSources{} recordings. The target subtracts teacher loss from the loss of a hybrid trained without that recording. We combine spectral convergence and log-magnitude errors at multiple STFT resolutions~\cite{stft} on left, right, mid and side signals. Training uses no PQ score or degradation label.
@@ -101,12 +86,7 @@ We fit on \scTrainClips{} crops from \scTrainSources{} recordings. The target su
 Following stacked prediction~\cite{wolpert,stacking}, we fit logistic predictors of the target sign from utility summaries and normalized network features. A boosted regressor uses out-of-fold probabilities and mean utility to estimate quantile \scQuantile{} of the loss difference. With $u<\scRiskCap$, we select the corrected output below training percentiles $\{\scCoverages\}$. Controls remove the cutoff or correction, restrict features or predict the mean.
 
 \subsection{Time-varying correction (W)}
-Can the comparison change when we alter the waveforms themselves? Reference-based effects transfer can modify both timbre and dynamics~\cite{style}. We start from the float output $E_{\scDPosCap}$ and compute stereo power in the same \scBands{} bands for this signal and the aligned teacher. We smooth each power trace over \scWWindow{} frames and divide by its clip mean. For normalized traces $Y_b$ and $S_b$, the gain in dB is
-\begin{equation}
- \operatorname{clip}_{[-\scWCap,0]}
- \left(\scWFactor\log_{10}\frac{S_b+\scWEpsilon}{Y_b+\scWEpsilon}\right).
-\end{equation}
-We smooth the gains over \scWGainWindow{} frames, interpolate on log frequency and apply the same amplitude multiplier to both channels. Attenuation applies before level matching. Controls use a single broadband gain or allow symmetric gains. We measure all \scWTotalRenders{} outputs and apply the same utility cutoffs of $\{\scWCuts\}$ percent to each treatment.
+Inspired by effects transfer~\cite{style}, W attenuates bands of $E_{\scDPosCap}$ where the normalized power exceeds that of the aligned teacher. Both channels share the gain. Controls allow amplification or use broadband attenuation. We apply utility cutoffs of $\{\scWCuts\}$ percent to each treatment.
 
 \subsection{Learning the correction (Y)}
 On out-of-fold renders, we regress the clean minus corrected relative band level on short and long power cues from $X$, aligned $S$ and $E_{\scDPosCap}$. Each band has a ridge fit with penalty \scYPenalty{} on standardized slopes. The stereo-linked correction is capped at $\pm\scYCap$ dB. Controls use band means, corrected-signal cues alone or a time-averaged prediction. All use the utility cutoffs of W.
@@ -116,6 +96,13 @@ Following the principle of group averaging~\cite{frame}, let $T$ act on the alig
 
 \subsection{Predicting clean band levels (L)}
 We learn quantiles of clean log power from $X$ and aligned $S$ using pinball loss~\cite{quantiles}. Let $v$ be the local level from unconditional Y and $(l,m,h)$ the predicted quartiles. The target is $m$ for n100k5 and $\min(h,\max(l,v))$ for h100k5. Both processors limit the change to $\pm\scLClamp$ dB and share it across channels. Controls remove each input to the predictor or hold each half-width constant over time.
+
+\subsection{Crossed channel averages (C)}
+Let $P$ average the restored polarities without channel exchange, and $Q$ average those with exchange after undoing the transformations. Write $F=(P+Q)/2$. We pair the mid component of $F$ (b100k5) or its power-pooled alternative (e100k5) with the side of $P$ before the common correction. For either component $j$, averaging removes a fraction
+\[
+ \ell_j=\frac{\|P_j-Q_j\|^2}{2(\|P_j\|^2+\|Q_j\|^2)}
+\]
+of mean input energy, with zero loss for joint silence. We measure width as side RMS divided by mid RMS and compare normalized spectral covariance matrices with the clean reference (supplement).
 
 \section{Evaluation at matched quality}
 \subsection{An operational comparison}
@@ -195,7 +182,7 @@ We therefore tested Q. Its gaps range from $\scPredMax$ to $\scPredMin$ against 
 
 \begin{table*}[t]
 \centering
-\caption{Matched SSIM gaps for W, Y and L against M1 and their full panels of \scWControls{}, \scYControls{} and \scLControls{} controls. Intervals and support use the full panel. A dash indicates no matching pair.}
+\caption{Matched SSIM gaps for W, Y, L and C against M1 and their full panels of \scWControls{}, \scYControls{}, \scLControls{} and \scCControls{} controls. Intervals and support refer to the full panel. A dash indicates no match.}
 \label{tab:wave}
 \small
 \begin{tabular}{lrrrrr}
@@ -207,6 +194,8 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported dr
 \datarows{r13_matched}
 \midrule
 \datarows{r16_matched}
+\midrule
+\datarows{r17_matched}
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -250,9 +239,13 @@ F uses the G targets on the W panel (Table~\ref{tab:constrained}). Constraints l
 \subsection{A structural gain with a spatial cost}
 Within V, only g100k5 has a positive adjusted lower bound (Table~\ref{tab:views}). Every draw has a matching mixture. Omitting one recording at a time leaves the gap between \scVMinOmit{} and \scVMaxOmit{}. Both selected endpoints, neglr and x40k5, also fail the stereo constraint. The envelope includes all registered controls. The supplement reports individual contrasts at equal inference cost.
 
-The stereo check covers \scVTagged{} clips from \scVTagSources{} recordings. The error ratio for the untransformed Y processor is \scVStereoY{}. Averaging identity with polarity reversal gives \scVStereoNeg{}, but pairing identity with channel exchange gives \scVStereoSwap{}. Averaging all views gives \scVRatio{}, with omission estimates from \scVStereoMin{} to \scVStereoMax{}. The absolute error cannot tell us whether the image narrowed or widened.
+The stereo check covers \scVTagged{} clips from \scVTagSources{} recordings. The error ratio for the untransformed Y processor is \scVStereoY{}. Averaging identity with polarity reversal gives \scVStereoNeg{}, but pairing identity with channel exchange gives \scVStereoSwap{}. Averaging all views gives \scVRatio{}, with omission estimates from \scVStereoMin{} to \scVStereoMax{}. Absolute error alone cannot identify the direction.
 
-The channel mean discards the difference signal. Mono SSIM can improve even when the stereo error grows.
+The channel mean used for SSIM discards the side signal. In C, the fraction of energy lost to averaging was $\scCExcess$ higher for side than for mid on the stereo subset. The raw width change was $\scCWidth$. Changing only the side input from g100k5 to b100k5 changed final width error by $\scCError$ (interval $\scCErrorCI$). All prespecified directions agree with cancellation.
+
+Both C candidates pass the engineering checks. Their stereo ratios are \scCStereoA{} and \scCStereoB{}. Neither clears the matched bound (Table~\ref{tab:wave}). Both mixtures favor teacher17, which combines the mid of $F$ with the teacher side.
+
+At fixed power-pooled mid, replacing the side of $F$ with that of $P$ changed absolute width error by $\scCFixedRms$ but increased spectral covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$).
 
 \subsection{When does one recording matter?}
 Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its observed PQ.
@@ -262,12 +255,12 @@ The interval rule gains $\scLIntervalGap$ in matched SSIM. Against fixed width i
 In a post hoc analysis, one recording accounts for \scDenShare\% of the denominator. Omitting it changes the ratio to $\scLOmit$. The check fails in every bootstrap draw containing that recording and passes in every draw without it. Its omission changes the clipping decision for \scDenFlips{} of \scDenPanel{} systems. Shared predictions make these decisions dependent.
 
 \section{Limitations and responsible use}
-In the first \scLTotalRounds{} development studies, we registered \scLRegistered{} rules and fully analyzed \scLAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
+In the first \scCTotalRounds{} development studies, we registered \scCRegistered{} rules and fully analyzed \scCAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
 
-We study a single evaluation checkpoint and a prompt-informed teacher. The router uses whole clips. We have no evidence of transfer to long recordings, unfamiliar distortions or a different teacher. Feasibility in expectation need not hold for a realized assignment. Listening evidence and independent replication are pending. The SonicMaster dataset card lists a Creative Commons Attribution license. Audio, weights and identifying material are excluded. Official test evaluation is pending.
+We use one hybrid checkpoint and a prompt-informed teacher. The router uses whole clips. We have no evidence of transfer to long recordings, unfamiliar distortions or a different teacher. Feasibility in expectation need not hold for a realized assignment. Listening evidence and independent replication are pending. The SonicMaster dataset card lists a Creative Commons Attribution license. Audio, weights and identifying material are excluded. Official test evaluation is pending.
 
 \section{Conclusion}
-A better waveform processor can also become the strongest control for a router. All adjusted gains at matched PQ came from unconditional processors that failed an engineering check. Measuring stereo errors and recording influence changed how we interpreted those gains.
+The strongest matched control can be the processor a router sometimes bypasses. In our experiments every adjusted gain at matched PQ coincided with a failed engineering check. Crossed channel interventions localized a spatial failure that mono SSIM could not measure.
 
 \section*{Acknowledgments}
 OpenAI Codex (GPT-6) drafted the abstract, all sections and the supplement. It designed the follow-up studies, wrote experiment and analysis code, produced the figure and tables from recorded outputs, and interpreted the results.

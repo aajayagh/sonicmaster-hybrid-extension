@@ -400,7 +400,7 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
-                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r17|r18|screen06)-.+',ref)
+                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r17|r18|r21|screen06)-.+',ref)
                 if other:
                     from .shared_capacity import concurrent_cpu
                     concurrent_cpu(api,ref,other[1])

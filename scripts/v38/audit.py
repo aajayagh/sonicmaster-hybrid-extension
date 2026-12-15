@@ -77,8 +77,10 @@ def validate_results(data, spec, *, proof=PROOF, version='r06', arms=ARMS):
         q = variants['simple']
         if q['supported'] and q['conservative_lower'] > 0 and data['gates'][arm]['passed']:
             eligible.append(arm)
-    eligible.sort(key=lambda k:(-data['matched'][k]['simple']['conservative_lower'],-data['systems'][k]['ssim'],
-                                 int(k.split('k')[-1]),int(k.split('k')[0][1:])))
+    # Single-system protocols have no cutoff or exponent tie breaker.
+    if len(eligible)>1:
+        eligible.sort(key=lambda k:(-data['matched'][k]['simple']['conservative_lower'],-data['systems'][k]['ssim'],
+                                    int(k.split('k')[-1]),int(k.split('k')[0][1:])))
     require(data['decision']['eligible']==eligible and data['decision']['proposed']==next(iter(eligible),None),
             'selection violation')
 
