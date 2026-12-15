@@ -1,0 +1,40 @@
+{
+  "role": "mean21",
+  "remote": {
+    "ref": "maitvng/sc203-v38-r21-mean21-r1",
+    "version": 1,
+    "sha256": "5c1949f68b362f163d608b201aa5856b682cdb288e26f096cfd416dd7d75d4b0",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "revision": "3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f",
+  "protocol": "a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d",
+  "metadata": "e424ddf753b2f09a8766dd9a8303817addb5bb882502c11c3e28d32acecfa008",
+  "build": "937f45c7b40dd40a73fe53fb53adc8449e7eb72f505f25ea4bd969b54253886d",
+  "owner": "maitvng",
+  "lease": "2026-12-16T06:21:31+07:00",
+  "acknowledged": "2026-12-16T06:21:36+07:00",
+  "cpu_active": 4,
+  "gpu_active": 0,
+  "log": "952bd189c216eefd80d79c39ed379cc4a5bf6c79abc3645a8751c9798a00f7b1",
+  "status": "ERROR",
+  "summary": "First paired R13 baseline export differs from its FLAC manifest. Aborted before correction, export of mean21, or scoring. Cause and magnitude unresolved.",
+  "first_index": 0,
+  "observed": "273650ee5e297ae134eae7fd8fd6e21637375a0c3071a8550fe20419dd48e5ba",
+  "expected": "71f79c63c812dfa8032365f788449009efafd61631133571c0d54db18f64f2f8",
+  "expected_manifest": "b612fba0cff9c6f8c8e01b33396ee6c037c3acddfa4635561933621623c19a3c",
+  "scored": 0,
+  "output_files": 0,
+  "worker_seconds": null,
+  "checked": "2026-12-16T06:29:45+07:00",
+  "rejected": {
+    "ref": "maitvng/sc203-v38-r21-mean21-r1",
+    "job_sha": "5c1949f68b362f163d608b201aa5856b682cdb288e26f096cfd416dd7d75d4b0",
+    "http": 429,
+    "attempt": 1,
+    "retry_after": null,
+    "time": "2026-12-16T06:19:57+07:00"
+  },
+  "rejected_lease": "2026-12-16T06:19:52+07:00"
+}

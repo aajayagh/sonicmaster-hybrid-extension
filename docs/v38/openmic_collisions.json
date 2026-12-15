@@ -1,0 +1,75 @@
+{
+  "scope": "Published checksums and numeric ID joins only",
+  "git_tree": "e0c25c616558f6acc3938a383ffcdb047e9be2af",
+  "inputs": {
+    "openmic-md5-e3": "fa797c2047e77f9994f51918c10225deabd46c093f563a8edf0df6d74eed4250",
+    "openmic-md5-2-e4": "fa797c2047e77f9994f51918c10225deabd46c093f563a8edf0df6d74eed4250",
+    "openmic-vgg-e4": "bca8e554443ab0b5a8bd352e95826b87544d60bd8322a66b3645664cb6947935",
+    "openmic-vgg-2-e4": "bca8e554443ab0b5a8bd352e95826b87544d60bd8322a66b3645664cb6947935",
+    "openmic-verify-e3": "04b49eb274c11c937af95a9136cf7b0db26a19db96a97fbd31818fa8f8b34fac",
+    "openmic-util-e3": "5de71c0aca736fde074aff0227fd03052345e7a215e06cc2f41abace4bd9b42c",
+    "openmic-splitter-e4": "2fc21f413b0d99503d072073316752f0c2186b1ca735d4c99103465c4360d41b",
+    "openmic-comments-24-e4": "4e72a1fdc30d23a4172b7c2a021205efcad7ae51ef52ccef2a203f086ce68ff3"
+  },
+  "partitions": "298690d1c58b2a4d65160c35b2fa7bca362453d5b21838f5b8f8c8a860af597e",
+  "fma": "c53f83981dec2d42d207c9ab7b2e8b5a1911cb52bb87cc4bf918909fd128abd0",
+  "sample_keys": 20000,
+  "audio_digests": 20000,
+  "feature_digests": 19994,
+  "issue_matches": true,
+  "comparisons": {
+    "audio_file": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "feature_file": {
+      "pairs": 6,
+      "ids": 12,
+      "ids_with_license_field": 1,
+      "crossing_example_splits": 0
+    },
+    "fma_full": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "fma_large": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "feature_and_full": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "feature_and_large": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "full_without_feature": {
+      "pairs": 0,
+      "ids": 0,
+      "ids_with_license_field": 0,
+      "crossing_example_splits": 0
+    },
+    "feature_without_full": {
+      "pairs": 6,
+      "ids": 12,
+      "ids_with_license_field": 1,
+      "crossing_example_splits": 0
+    }
+  },
+  "opened_media": false,
+  "read_item_labels": false,
+  "inferred_offsets": false,
+  "cohort_selected": false,
+  "limits": "Neither file equality nor ID agreement establishes alignment, rights or independence."
+}

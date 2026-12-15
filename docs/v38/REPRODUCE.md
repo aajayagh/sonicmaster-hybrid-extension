@@ -312,3 +312,9 @@ Dùng `"$P" -B -m scripts.v38.fma_full_directory` với thư mục ZIP64 và met
 Bản ghi [kiểm trùng](SELF_REVIEW_FMA_FULL.md) dùng tệp checksums công bố. Trên máy có bộ đệm đã ghim, chạy `"$P" -B -m scripts.v38.fma_full_checksums` rồi `"$P" -B -m scripts.v38.fma_full_flags` để kiểm lại ngoại tuyến. Tùy chọn --fetch-metadata chỉ ở bước đầu và chỉ đọc mục văn bản checksums nếu thiếu. Kiểm khóa trùng giả lập bằng `"$P" -B -m unittest scripts.v38.test_full_catalog`. Không dùng kết quả này làm phép xác nhận.
 
 Kiểm hai nguồn đính chính riêng bằng `"$P" -B -m scripts.v38.fma_id3_check`. Mã chỉ đọc bảng tên công khai và metadata đã ghim. [Biên nhận ID3](fma_id3_check.json) tách nghi vấn báo cáo về thời lượng khỏi trùng mã băm.
+
+### Kiểm sau R22
+
+Kiểm `"$P" -B -m scripts.v38.openmic_collisions` với bộ đệm metadata nguyên gốc, so [biên nhận](openmic_collisions.json). Danh sách MD5 và SHA-1 chỉ được so trong cùng loại tệp. [R24](SELF_REVIEW_R24_DESIGN.md) ghim hàm tạo bảng R17 qua SHA đầu vào R22. Kiểm đăng ký bằng `"$P" -B -m unittest scripts.v38.test_r24_contract`. Chỉ chạy worker trong Kaggle theo quy tắc chủ duy nhất và biên nhận. Sau khi có kết quả, `scripts.v38.audit24` đối chiếu phạm vi, dấu, mức biên và SHA.
+
+[Khắc phục mean21](SELF_REVIEW_R21_REPAIR.md) chỉ cho phép phiên r2 sau khi xác minh Git và phiên r1 không có tệp đầu ra. `scripts.v38.test_r21_contract` kiểm gói gốc, SHA gói có chẩn đoán và định danh. Mọi số trong bài chỉ được lấy sau khi kết quả và biên nhận vào Git. Yêu cầu HTTP 429 không được tính là lần chạy.

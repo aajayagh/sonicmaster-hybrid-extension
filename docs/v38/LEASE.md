@@ -466,3 +466,17 @@ R22 đã thu, xác minh duy nhất phiên riêng tư v1 tắt Internet, không g
 free20 đã xác minh trước khi gửi band21. API lúc 05:58 xác nhận input20, teacher20, mean20, balance21 và band21 còn chạy. Không có quyền tạm mới. R23 chưa có LEASE hoặc phiên thực nghiệm.
 
 - 2026-12-16T06:03:03+07:00 maitvng/sc203-v38-r21-frame21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 a53d7c9d150b603fbee53436f15d19e20393ff4d89bf93eb5c448a0051051cf3.
+
+- 2026-12-16T06:19:52+07:00 maitvng/sc203-v38-r21-mean21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 5c1949f68b362f163d608b201aa5856b682cdb288e26f096cfd416dd7d75d4b0.
+
+- 2026-12-16T06:21:31+07:00 maitvng/sc203-v38-r21-mean21-r1 · đối soát sau HTTP 429 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 5c1949f68b362f163d608b201aa5856b682cdb288e26f096cfd416dd7d75d4b0.
+
+- 2026-12-16T06:30:27+07:00 maitvng/sc203-v38-r21-inverse21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917.
+
+- 2026-12-16T06:32:06+07:00 maitvng/sc203-v38-r21-inverse21-r1 · đối soát sau HTTP 429 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917.
+
+T đã thu và kiểm teacher20. mean21 có một yêu cầu HTTP 429 trước khi chạy. Biên nhận [phiên lỗi](../../artifacts/10_extension/v5/post_c3b/r21/failure_mean21.json) xác nhận v1 riêng tư, SHA đúng, không trả tệp. Chưa có điểm. Hai yêu cầu inverse21 nhận HTTP 429. Kiểm 06:32 VN không thấy trong danh mục 268 phiên, trạng thái và metadata 403. Tại 06:35 có bốn CPU đang chạy, gồm mean20, balance21, band21 và frame21. Chưa có cấp quyền mới.
+
+- 2026-12-16T06:37:29+07:00 maitvng/sc203-v38-r21-inverse21-r1 · kiểm lại sau hai HTTP 429 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917.
+
+06:37:35 inverse21 nhận HTTP 429 lần thứ ba. Kiểm 06:37:52 với 268 phiên không có phiên mang tên này, tra trực tiếp trạng thái và metadata không trả kernel. Không có ACK hoặc tệp điểm. Giữ đủ ba ý định trong sổ. Không tự gửi lại cùng đợt.

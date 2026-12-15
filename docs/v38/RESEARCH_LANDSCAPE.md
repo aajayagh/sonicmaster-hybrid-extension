@@ -118,3 +118,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đổi phân bố công suất ở từng khung. [Ghi chép](../../learn/v38_29_flatness.md) phân biệt độ phẳng trên công suất stereo với đại lượng của bộ chấm. Kiểm riêng một phiên CPU tối đa một giờ bằng [trường hợp dựng](SELF_REVIEW_SCREEN12_DESIGN.md) trước khi đầu tư vào phép đo phục hồi. Rủi ro gồm đề xuất gần phẳng, chuyển tiếp đột ngột và biến đổi khi phân tích lại. Nếu sai công thức hoặc sai khi ép kiểu, chưa áp dụng trên nhạc.
 
 [screen12](SELF_REVIEW_SCREEN12.md) đã qua phần số học. [R23](SELF_REVIEW_R23_DESIGN.md) có năm phương án được chuẩn bị trước khi xem kết quả gộp T, P. Khác P, dùng đích khoảng phân vị và giữ hai trung bình công suất trong từng khung. Chỉ chạy nếu hai hướng trước không có đề cử. Bác bỏ nếu không qua đủ cổng và so khớp. Chưa có bằng chứng trên nhạc cho phép chỉnh này.
+
+### Đối chiếu các phiên bản trên cùng bản thu
+
+[Đại lượng so sánh](../../learn/v38_31_recording_contrast.md) giúp phân biệt chênh lệch do cấu trúc tập bản thu với liên hệ trong bản. [R24](SELF_REVIEW_R24_DESIGN.md) khóa một cặp và hai biên trước khi tính. Chi phí một CPU tối đa một giờ. Chấp nhận kết quả âm hoặc bất định. Không tách tác động nhân quả của các suy hao đi kèm. [Kiểm danh mục OpenMIC](SELF_REVIEW_OPENMIC.md) cho thấy cần đối chiếu trước khi lọc trường giấy phép và kiểm thêm sự trùng âm thanh khi có nguồn mới.

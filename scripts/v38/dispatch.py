@@ -131,13 +131,18 @@ def last_inventory(owner):
 def verified_terminal(ref):
     # The catalog sometimes omits numeric IDs. In that case insist on our
     # exact immutable private v1 receipt as well as an unchanged run timestamp.
-    match = re.fullmatch(r'[^/]+/sc203-v38-(r\d+)-([a-z0-9]+)-r1', ref)
-    if not match:
+    match = re.fullmatch(r'[^/]+/sc203-v38-(r\d+)-([a-z0-9]+)-r[12]', ref)
+    single = re.fullmatch(r'[^/]+/sc203-v38-(screen\d+|r09|r14|r22|r24)(?:-[a-z0-9]+)?-r1', ref)
+    if single:
+        root = LOCAL.parent/single[1]
+        folder, ack = root/'collected', root/'ack.json'
+    elif match:
+        run, key = match.groups()
+        root = LOCAL.parent/run
+        folder = root/'collected'/key
+        ack = root/'submitted'/ref.split('/')[-1]
+    else:
         return False
-    run, key = match.groups()
-    root = LOCAL.parent/run
-    folder = root/'collected'/key
-    ack = root/'submitted'/ref.split('/')[-1]
     if not all(p.is_file() for p in (ack, folder/'remote.json', folder/'proof.json')):
         return False
     remote, ticket = read(folder/'remote.json'), read(ack)

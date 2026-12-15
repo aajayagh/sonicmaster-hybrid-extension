@@ -81,6 +81,50 @@ class MarginalContract(unittest.TestCase):
                 if name.endswith('.py'):
                     compile(raw,name,'exec')
 
+    def test_same_payload_after_unscored_cpu_failure(self):
+        from .diagnostic21 import wrap
+        plan=trial.correction()
+        failed=trial.read(trial.RUN/'failure_mean21.json')
+        self.assertEqual(failed['first_index'],0)
+        self.assertEqual(failed['scored'],0)
+        self.assertEqual(failed['output_files'],0)
+        self.assertNotEqual(failed['observed'],failed['expected'])
+        self.assertEqual(failed['rejected']['http'],429)
+        self.assertEqual(plan['role'],'mean21')
+        self.assertEqual(trial.job('mean21')['ref'],plan['ref'])
+        self.assertEqual(trial.pin_file('mean21').name,'mean21-r2.json')
+        source=trial.LOCAL/'packages'/plan['old_ref'].split('/')[-1]/'kernel.py'
+        replacement=wrap(source.read_text()).encode()
+        self.assertEqual(trial.sha(replacement),plan['new_hash'])
+        self.assertEqual(trial.unpack(replacement),trial.unpack(source.read_bytes()))
+        self.assertEqual(trial.sha(trial.unpack(replacement)['lock21.json']),plan['build'])
+        self.assertNotIn('network.npz',trial.unpack(replacement))
+        with self.assertRaises(AssertionError):
+            wrap(replacement.decode())
+        with self.assertRaises(AssertionError):
+            wrap(source.read_text().replace('scripts.v38.render21','scripts.v38.render20'))
+
+    def test_two_unaccepted_requests(self):
+        job=trial.job('inverse21')
+        pin={'sha':'signed'}
+        tickets=[dict(ref=job['ref'],owner=job['owner'],gpu=False,job_sha='signed',time=t) for t in ('T01','T03')]
+        refusals=[dict(ref=job['ref'],job_sha='signed',http=429,attempt=n,retry_after=None,time=t)
+                  for n,t in enumerate(('T02','T04'),1)]
+        lines=[job['ref']+' signed '+v['time'] for v in tickets]
+        trial.check_denials(job,pin,*tickets,*refusals,lines)
+        for change in (dict(http=503),dict(ref='another/job'),dict(attempt=1),
+                       dict(job_sha='other'),dict(retry_after='3600'),dict(time='T02')):
+            with self.assertRaises(AssertionError):
+                trial.check_denials(job,pin,*tickets,refusals[0],{**refusals[1],**change},lines)
+        for bad in (lines[:1],lines*2):
+            with self.assertRaises(AssertionError):
+                trial.check_denials(job,pin,*tickets,*refusals,bad)
+
+    def test_absent_reservation_does_not_clear_a_live_session(self):
+        ref=trial.job('inverse21')['ref']
+        with self.assertRaises(AssertionError):
+            trial.verify_denied_inverse(None,{ref:['snapshot','RUNNING']})
+
     def test_lease_and_sources(self):
         self.assertEqual(self.spec['compute']['jobs'],trial.KEYS)
         self.assertEqual(len(set(trial.KEYS)),14)
@@ -88,7 +132,8 @@ class MarginalContract(unittest.TestCase):
         for key in trial.KEYS:
             plan=trial.job(key)
             self.assertFalse(plan['gpu'])
-            self.assertEqual(plan['ref'],plan['owner']+'/sc203-v38-r21-'+key+'-r1')
+            suffix='-r2' if key=='mean21' else '-r1'
+            self.assertEqual(plan['ref'],plan['owner']+'/sc203-v38-r21-'+key+suffix)
             self.assertNotEqual(plan['owner'],'aajayagh')
             if key.startswith('part'):
                 self.assertEqual(plan['owner'],trial.READERS[plan['index']%4])

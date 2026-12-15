@@ -19,6 +19,30 @@ class InventoryTests(unittest.TestCase):
         with patch.object(dispatch, 'verified_terminal', return_value=False):
             self.assertFalse(dispatch.reusable(self.ref, self.stamp, self.cache))
 
+    def test_replacement_must_match_its_own_acknowledgement(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        with tempfile.TemporaryDirectory(dir=dispatch.LOCAL.parent) as tmp, patch.object(dispatch,'LOCAL',Path(tmp)/'r06'):
+            for slug,branch,role in (('r16-onlyx16-r2','r16','onlyx16'),
+                                     ('r09-bounds-r1','r09',''),('screen04-r1','screen04','')):
+                root=Path(tmp)/branch
+                ref='owner/sc203-v38-'+slug
+                ack=root/'submitted'/ref.split('/')[-1] if role else root/'ack.json'
+                folder=root/'collected'/role
+                folder.mkdir(parents=True)
+                ack.parent.mkdir(exist_ok=True)
+                ack.write_text(json.dumps(dict(ref=ref,job_sha='pinned')))
+                remote=dict(ref=ref,private=True,version=1,internet=False,sha256='pinned')
+                (folder/'remote.json').write_text(json.dumps(remote))
+                self.assertFalse(dispatch.verified_terminal(ref))
+                (folder/'proof.json').write_text('{}')
+                self.assertTrue(dispatch.verified_terminal(ref))
+                for bad in (dict(version=2),dict(ref=ref+'-other'),dict(private=False),
+                            dict(sha256='other'),dict(internet=True)):
+                    (folder/'remote.json').write_text(json.dumps({**remote,**bad}))
+                    self.assertFalse(dispatch.verified_terminal(ref))
+
     def test_live_and_changed_sessions_always_checked(self):
         with patch.object(dispatch, 'verified_terminal', return_value=True):
             for status in ['QUEUED','RUNNING','SUBMITTED','UNKNOWN','ERROR','PENDING','STARTING']:

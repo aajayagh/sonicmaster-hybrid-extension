@@ -1,0 +1,19 @@
+{
+  "run_id": "r21",
+  "stage": "technical_only",
+  "registered_vn": "2026-12-16T06:30:55+07:00",
+  "attempt": 1,
+  "parent": "a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d",
+  "registration": "3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f",
+  "role": "mean21",
+  "failure": "1848fc840a0053bf1f4bc8f173c58c01b3db7b6258dcfaeee4bb56f7b8371381",
+  "old_ref": "maitvng/sc203-v38-r21-mean21-r1",
+  "ref": "maitvng/sc203-v38-r21-mean21-r2",
+  "old_hash": "5c1949f68b362f163d608b201aa5856b682cdb288e26f096cfd416dd7d75d4b0",
+  "new_hash": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+  "build": "937f45c7b40dd40a73fe53fb53adc8449e7eb72f505f25ea4bd969b54253886d",
+  "diagnostic": "0bb958952f9b4bf4fbba6b2f6766721e0e2c270d3d924527157f5cd32a11603c",
+  "reason": "The first confirmed CPU session for mean21 failed at the first R13 FLAC identity check, before producing any corrected clip, score or output. The earlier 429 was an unaccepted request, not an execution. Differences in file hashes alone cannot distinguish an encoding change from a numerical change or quantify signal error.",
+  "method": "One fresh private CPU allocation after the R16 precedent. Keep all packed files identical, including the exact callable and lock. Add an outer failure-only handler for CPU capability, thread counts, libsndfile version and three array digests on baseline failure. Do not modify the runtime settings, math or scorer. Only the mean21 control may be retried under this amendment.",
+  "requirement": "Verify the terminal private v1 error, empty output, original SHA, log digest, both original leases and acknowledged request, and identical embedded payload. Require 560 exact prior exports and every registered check before scoring. No replacement, omission or candidate decision. No other successful measurement repeated. Reserve one hour for the unmetered failure within the 40 CPU worker-hour limit. Preserve the slot for the R20 reducer."
+}

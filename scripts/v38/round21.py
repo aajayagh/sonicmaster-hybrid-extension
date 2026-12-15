@@ -88,9 +88,60 @@ def protocol(remote=False):
     return rev,spec
 
 
+RECOVERY_ROLE='mean21'
+RECOVERY_HASH='ff1c6b735d4db2e957d099e7a8e6e4f4f883116c5d681974e770a4685cbbb976'
+UNMETERED_RESERVE=3600
+
+
+def correction(remote=False):
+    from .diagnostic21 import wrap
+    path=RUN/'repair_mean21.json'
+    info=RUN/'failure_mean21.json'
+    assert digest(path)==RECOVERY_HASH
+    plan=read(path)
+    failure=read(info)
+    record=LOCAL/'failed'/RECOVERY_ROLE
+    assert plan['failure']==digest(info) and plan['parent']==failure['protocol']==PROOF
+    assert plan['role']==failure['role']==RECOVERY_ROLE and plan['attempt']==1
+    assert failure==read(record/'proof.json') and failure['log']==digest(record/'log.json')
+    assert failure['status']=='ERROR' and failure['scored']==failure['output_files']==failure['first_index']==0
+    assert failure['expected_manifest']==digest(previous.collected('paired')/'exports.json')
+    assert failure['observed']!=failure['expected'] and failure['expected'] in read(previous.collected('paired')/'exports.json').values()
+    assert plan['old_ref']==failure['remote']['ref']==PRIMARY+'/sc203-v38-r21-mean21-r1'
+    assert plan['ref']==plan['old_ref'][:-1]+'2' and plan['ref']==job(RECOVERY_ROLE)['ref']
+    assert plan['diagnostic']==digest(ROOT/'scripts/v38/diagnostic21.py')
+    prior=read(LOCAL/'pins'/'mean21.json')
+    assert prior['sha']==plan['old_hash']==failure['remote']['sha256']
+    assert prior['source']['revision']==plan['registration']==failure['revision']
+    assert prior['build']==failure['build']==plan['build']
+    slug=plan['old_ref'].split('/')[-1]
+    folder=LOCAL/'packages'/slug
+    assert digest(folder/'kernel-metadata.json')==prior['meta']==failure['metadata']
+    original=(folder/'kernel.py').read_bytes()
+    assert sha(original)==plan['old_hash'] and sha(wrap(original.decode()).encode())==plan['new_hash']
+    initial,charge,ack=[read(LOCAL/name/slug) for name in ('jobs','retry','submitted')]
+    assert initial['job_sha']==charge['job_sha']==prior['sha'] and all(ack[k]==v for k,v in charge.items())
+    assert initial['time']==failure['rejected_lease'] and charge['time']==failure['lease']
+    assert read(LOCAL/'rate-limited'/slug)==failure['rejected'] and failure['rejected']['http']==429
+    assert initial['time']<=failure['rejected']['time']<=charge['time']<=failure['acknowledged']==ack['acknowledged']
+    assert failure['acknowledged']<=failure['checked']<=plan['registered_vn']
+    lease=(D/'LEASE.md').read_text().splitlines()
+    for ticket in (initial,charge):
+        assert sum(plan['old_ref'] in line and plan['old_hash'] in line and ticket['time'] in line for line in lease)==1
+    if remote:
+        tip=git('ls-remote','origin','refs/heads/codex/v5-plan').split()[0]
+        for p in (path,info,ROOT/'scripts/v38/diagnostic21.py'):
+            rel=str(p.relative_to(ROOT))
+            revision=git('log','-1','--format=%H','--',rel)
+            assert re.fullmatch('[0-9a-f]{40}',revision)
+            assert git('rev-parse',revision+':'+rel)==git('hash-object',str(p))
+            subprocess.run(['git','merge-base','--is-ancestor',revision,tip],check=True)
+    return plan
+
+
 def job(key):
     assert key in KEYS
-    slug='sc203-v38-r21-'+key+'-r1'
+    slug='sc203-v38-r21-'+key+('-r2' if key==RECOVERY_ROLE else '-r1')
     owner=PRIMARY
     idx=None
     if key in RENDERS:
@@ -123,7 +174,7 @@ def receipt(key):
 
 
 def pin_file(key):
-    return LOCAL/'pins'/(key+'.json')
+    return LOCAL/'pins'/(key+('-r2' if key==RECOVERY_ROLE else '')+'.json')
 
 
 def original_files(spec):
@@ -274,6 +325,13 @@ os.chdir(base)
 sys.path.insert(0,str(base))
 runpy.run_module({j['entry']!r},run_name='__main__')
 """
+    if key==RECOVERY_ROLE:
+        from .diagnostic21 import wrap
+        plan=correction(True)
+        assert not collected(key).exists() and j['ref']==plan['ref']
+        assert sha(code.encode())==plan['old_hash'] and sha(files['lock21.json'])==plan['build']
+        code=wrap(code)
+        assert sha(code.encode())==plan['new_hash']
     assert len(code.encode()) < 900000
     compile(code,'kernel.py','exec')
     check()
@@ -294,6 +352,11 @@ def audit(key):
     pin=read(pin_file(key))
     assert pin['job']==j and pin['sha']==digest(folder/'kernel.py') and pin['meta']==digest(folder/'kernel-metadata.json')
     packed=unpack((folder/'kernel.py').read_bytes())
+    if key==RECOVERY_ROLE:
+        plan=correction()
+        old=LOCAL/'packages'/plan['old_ref'].split('/')[-1]/'kernel.py'
+        assert pin['sha']==plan['new_hash'] and pin['build']==plan['build']
+        assert unpack(old.read_bytes())==packed
     b=packed.pop('lock21.json')
     assert sha(b)==pin['build'] and json.loads(b)==pin['source'] and pin['source']['protocol']==PROOF
     assert {k:sha(v) for k,v in packed.items()}==pin['source']['files']
@@ -313,11 +376,76 @@ def audit(key):
     return pin
 
 
+def renewed(key):
+    return LOCAL/'renewed'/job(key)['slug']
+
+
 def recovered(key):
-    return LOCAL/'retry'/job(key)['slug']
+    return renewed(key) if renewed(key).exists() else LOCAL/'retry'/job(key)['slug']
 
 
-def submit(key, *, retry=False):
+def two_denials(key):
+    """An HTTP refusal is not a Kaggle execution. Preserve both leases and require the same package."""
+    assert key=='inverse21'
+    j=job(key)
+    slug=j['slug']
+    pin=audit(key)
+    a,b=[read(LOCAL/folder/slug) for folder in ('jobs','retry')]
+    one,two=[read(LOCAL/folder/slug) for folder in ('rate-limited','rate-limited-again')]
+    check_denials(j,pin,a,b,one,two,(D/'LEASE.md').read_text().splitlines())
+    return two
+
+
+def check_denials(j,pin,a,b,one,two,lease):
+    assert j['key']=='inverse21' and j['owner']==PRIMARY and not j['gpu']
+    assert one['attempt']==1 and two['attempt']==2
+    assert a['time']<=one['time']<b['time']<=two['time']
+    for ticket,err in ((a,one),(b,two)):
+        assert ticket['ref']==err['ref']==j['ref'] and ticket['owner']==j['owner']
+        assert ticket['job_sha']==err['job_sha']==pin['sha'] and not ticket['gpu']
+        assert err['http']==429 and err['retry_after'] is None
+        assert sum(j['ref'] in line and ticket['time'] in line and pin['sha'] in line for line in lease)==1
+
+
+def verify_unassigned(api,j):
+    from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+    try:
+        state(api,j['ref'])
+    except requests.HTTPError as err:
+        assert err.response.status_code in (403,404)
+    else:
+        raise RuntimeError('Remote status exists')
+    req=ApiGetKernelRequest()
+    req.user_name,req.kernel_slug=j['owner'],j['slug']
+    try:
+        with api.build_kaggle_client() as client:
+            client.kernels.kernels_api_client.get_kernel(req)
+    except requests.HTTPError as err:
+        assert err.response.status_code in (403,404)
+    else:
+        raise RuntimeError('Remote kernel exists')
+
+
+def verify_denied_inverse(api, current):
+    """A rejected reservation cannot occupy a slot or stand in for a scored control."""
+    key='inverse21'
+    j=job(key)
+    assert j['ref'] not in current and not collected(key).exists()
+    assert not (LOCAL/'submitted'/j['slug']).exists()
+    prior=two_denials(key)
+    last=read(LOCAL/'renewal-denied'/j['slug'])
+    ticket=read(renewed(key))
+    assert last['attempt']==3 and last['http']==429
+    assert prior['time']<=ticket['time']<=last['time']
+    assert last['ref']==ticket['ref']==prior['ref'] and not ticket['gpu']
+    assert last['job_sha']==ticket['job_sha']==prior['job_sha']
+    assert sum(ticket['ref'] in line and ticket['time'] in line and ticket['job_sha'] in line
+               for line in (D/'LEASE.md').read_text().splitlines())==1
+    verify_unassigned(api,j)
+
+
+def submit(key, *, retry=False, renew=False):
+    assert not (retry and renew)
     protocol(True)
     j=job(key)
     pin=audit(key)
@@ -338,9 +466,21 @@ def submit(key, *, retry=False):
             assert all((prior_round.LOCAL/'submitted'/prior_round.job(k)['slug']).exists()
                        for k in prior_round.RENDERS)
         current, live, snap=inventory(api,owner,folder=LOCAL)
+        if key==RECOVERY_ROLE:
+            plan=correction(True)
+            prior=plan['old_ref']
+            assert not collected(key).exists() and current[prior][1]=='ERROR' and state(api,prior)=='ERROR'
+            assert verify_remote(api,prior,plan['old_hash'],cpu=True)==read(RUN/'failure_mean21.json')['remote']
+            assert not any(page.files for page in output_pages(api,prior))
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
-        assert not recovered(key).exists()
-        if retry:
+        if renew:
+            from datetime import datetime
+            refusal=two_denials(key)
+            assert not renewed(key).exists() and not collected(key).exists()
+            assert (datetime.fromisoformat(now())-datetime.fromisoformat(refusal['time'])).total_seconds()>=300
+            verify_unassigned(api,j)
+        elif retry:
+            assert not recovered(key).exists()
             failed=read(LOCAL/'rate-limited'/j['slug'])
             assert failed['http']==429 and failed['ref']==j['ref']
             assert failed['job_sha']==pin['sha']==read(receipt(key))['job_sha']
@@ -353,10 +493,14 @@ def submit(key, *, retry=False):
             else:
                 raise RuntimeError('Remote job exists')
         else:
-            assert not receipt(key).exists()
+            assert not receipt(key).exists() and not recovered(key).exists()
         for p in (LOCAL/'jobs').glob('*'):
             req=read(p)
-            assert req['owner']!=owner or req['ref'] in current or (retry and p==receipt(key))
+            if key!='inverse21' and owner==PRIMARY and p==receipt('inverse21') and req['ref'] not in current:
+                assert req['ref']==job('inverse21')['ref']
+                verify_denied_inverse(api,current)
+                continue
+            assert req['owner']!=owner or req['ref'] in current or ((retry or renew) and p==receipt(key))
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','SUBMITTED','STARTING','PENDING'}
@@ -392,10 +536,10 @@ def submit(key, *, retry=False):
             assert sum(ref.startswith((owner+'/sc203-v38-r21-',owner+'/sc203-v38-screen06-')) for ref in live)<4
         assert not j['gpu'] and snap['owner']==owner
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
-        assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)<LIMIT
+        assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)+UNMETERED_RESERVE<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
-        save(recovered(key) if retry else receipt(key),ticket)
-        tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
+        save(renewed(key) if renew else recovered(key) if retry else receipt(key),ticket)
+        tag=' · kiểm lại sau hai HTTP 429 · ' if renew else ' · đối soát sau HTTP 429 · ' if retry else ' · '
         check()
         with (D/'LEASE.md').open('a') as f:
             f.write(f"\n- {ticket['time']} {j['ref']}{tag}{'GPU' if j['gpu'] else 'CPU'} · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
@@ -406,8 +550,8 @@ def submit(key, *, retry=False):
                 res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
         except requests.HTTPError as exc:
             if exc.response.status_code==429:
-                rec=LOCAL/('rate-limited-again' if retry else 'rate-limited')/j['slug']
-                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=2 if retry else 1,
+                rec=LOCAL/('renewal-denied' if renew else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=3 if renew else 2 if retry else 1,
                               retry_after=exc.response.headers.get('Retry-After'),time=now()))
             raise
         assert not getattr(res,'error','')
@@ -427,7 +571,7 @@ def collect(key, fetch):
         page=next(output_pages(api,j['ref']))
         for row in json.loads(page.log):
             for line in row.get('data','').splitlines():
-                if re.search(r'File ".+py", line|^\w+(?:Error|Exception):|^AssertionError|^BASE_HASH ',line) and not re.search(
+                if re.search(r'File ".+py", line|^\w+(?:Error|Exception):|^AssertionError|^BASE_(?:HASH|ENV|ARRAY) ',line) and not re.search(
                         r'cred|access|[Tt]oken|secret|[Kk]ey=|https?:|KGAT|password',line):
                     print(line[:145])
     if not fetch or status!='COMPLETE':
@@ -482,8 +626,8 @@ if __name__=='__main__':
     try:
         if cmd=='build':
             build(key)
-        elif cmd in ('submit','retry'):
-            submit(key,retry=cmd=='retry')
+        elif cmd in ('submit','retry','renew'):
+            submit(key,retry=cmd=='retry',renew=cmd=='renew')
         elif cmd in ('status','collect'):
             collect(key,cmd=='collect')
         else:

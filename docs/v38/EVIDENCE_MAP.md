@@ -271,3 +271,9 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 |---|---|---|---|
 | f100k5 so cùng PQ trên 173 đối chứng | Val 80/560 đã dùng | ΔSSIM +0,000600 [0,000300, 0,000816], hỗ trợ 10.000 lượt | Qua cận, cả hai đầu mút trượt ngưỡng tuyệt đối. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r18/result.json) |
 | f100k5 có qua cổng nhóm? | Cùng Val, giữ đủ | ΔPQ so A0 −0,173290 [−0,220672, −0,131996], stereo 0,306523 [0,259342, 0,339897] | Trượt PQ và sáu thuộc tính. [R6](SELF_REVIEW_R18.md). Không có xác nhận. |
+
+## R21 lỗi trước chấm và câu hỏi R24
+
+- [Đối chứng mean21](SELF_REVIEW_R21_REPAIR.md) · Val phát triển 80 nguồn, 560 đoạn dự kiến. Đã kiểm kết xuất nền đầu tiên và dừng trước xử lý. Số đoạn chấm bằng 0. Không có khoảng, không thay kết quả từng hệ. [Dấu kiểm](../../artifacts/10_extension/v5/post_c3b/r21/failure_mean21.json).
+- [R24](SELF_REVIEW_R24_DESIGN.md) dùng bảng R17 đã chạm, giữ toàn bộ 80 nguồn và 560 đoạn. Câu hỏi là khác biệt trong bản thu. Chưa có số hoặc đề cử. Không phải dữ liệu xác nhận.
+- [OpenMIC](SELF_REVIEW_OPENMIC.md) · siêu dữ liệu 20.000 khóa có sáu cặp cùng MD5 tệp đặc trưng, 0 cặp cùng MD5 Ogg. Kiểm kê toàn danh sách, không lấy mẫu, không tính KTC. Không dùng âm thanh hay chọn bản.

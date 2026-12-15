@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R18, 28/36 ứng viên đạt ngưỡng tuyệt đối, 4/36 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R18](SELF_REVIEW_R18.md) cho thấy lợi thế SSIM có thể nằm ở một mức PQ thấp hơn nhiều so với sàn của nhóm. Đã gửi đủ năm phiên kết xuất R20. R21 đã đăng ký.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R18, 28/36 ứng viên đạt ngưỡng tuyệt đối, 4/36 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R18](SELF_REVIEW_R18.md) cho thấy lợi thế SSIM có thể nằm ở một mức PQ thấp hơn nhiều so với sàn của nhóm. R20 đã thu bốn trong năm kết xuất. R21 còn thiếu đối chứng.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -320,3 +320,7 @@ Khi khớp cùng PQ trên 173 đối chứng, lợi thế SSIM +0,000600 [0,0003
 ### Kế hoạch có điều kiện
 
 [Thiết kế R23](SELF_REVIEW_R23_DESIGN.md) có một ứng viên mới và bốn đối chứng mới, 188 đối chứng tổng cộng. Chỉ chạy khi cả R20 và R21 không có đề cử sau khi gộp và phản biện. Tính cả kế hoạch dự phòng có 199 biến thể trong 18 vòng đăng ký. Không cộng năm phương án này vào số đã đo. Bản H ghi riêng phạm vi đến R18 cùng hai chẩn đoán không thêm biến thể.
+
+### Cập nhật kỹ thuật trước khi gộp T
+
+Đã kiểm bốn kết xuất T, mỗi kết xuất đủ 560 đoạn. [Đối chứng mean21](SELF_REVIEW_R21_REPAIR.md) dừng trước bước chấm vì tệp nền không khớp SHA ở đoạn đầu. Không xem kết quả chưa gộp để ra quyết định. Đăng ký [R24](SELF_REVIEW_R24_DESIGN.md) để so các phiên bản của cùng bản thu, không thêm ứng viên. Tới R24 có 199 phương án đăng ký trong 19 vòng kể cả chẩn đoán và dự phòng. Số đã phân tích đầy đủ qua R18 vẫn là 164.

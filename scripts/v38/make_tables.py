@@ -295,6 +295,18 @@ def section(run, macros):
                 macros['C'+alias+'CI']=interval_item(block,'ci95',6)
         elif run=='r21':
             assert len(jobs)==14 and names==['balance21']
+            failed=committed('r21','failure_mean21')
+            repair=committed('r21','repair_mean21')
+            assert proof['amendment']==SOURCES['r21','repair_mean21'][2]
+            assert proof['failure']==SOURCES['r21','failure_mean21'][2]==repair['failure']
+            assert failed['remote']['sha256']==repair['old_hash'] and failed['remote']['ref']==repair['old_ref']
+            assert failed['scored']==failed['output_files']==0 and failed['status']=='ERROR'
+            replacement,=[j for j in jobs if j['remote']['ref']==repair['ref']]
+            assert replacement['proof']['role']==failed['role']=='mean21'
+            assert replacement['proof']['build']==failed['build']==repair['build']
+            assert replacement['remote']['sha256']==repair['new_hash']
+            assert proof['cpu_worker_wall_seconds']+proof['unmetered_reserve_seconds']<3600*spec['compute']['cpu_hours_max']
+            macros.update(PFailureReserve=proof['unmetered_reserve_seconds'],PFailedScores=failed['scored'])
             assert proof['level_training']==SOURCES['r16','training'][2]==spec['inputs']['r16_training']
             assert proof['networks']==result['technical']['networks']=={'fitboth':spec['inputs']['fitboth']}
             assert committed('r16','training')['networks']['fitboth']==spec['inputs']['fitboth']

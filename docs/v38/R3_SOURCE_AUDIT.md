@@ -174,3 +174,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Xung đột giữa các độ dài
 
 [Bảng mã băm bản full và đối chiếu ghi công](SELF_REVIEW_FMA_FULL.md) cho thấy chỉ dùng SHA-1 đoạn cắt sẽ bỏ sót 130 mã có giá trị lặp trong bản full ở phạm vi 6.005 mã đang xét. Gộp các cờ cũ và mới được 212 mã. Các cờ không phải kết luận về nội dung, quyền sử dụng hoặc tính độc lập. Chưa mở nhạc, chưa xác định cohort.
+
+## Mã băm tệp và trường hợp bỏ sót khi so trùng
+
+[Kiểm riêng OpenMIC](SELF_REVIEW_OPENMIC.md) tái lập sáu cặp có cùng mã băm JSON đặc trưng trong khi không cặp nào có cùng mã băm Ogg. Chỉ một trong mười hai mã có trường giấy phép đang khảo sát. Kiểm trùng trên toàn danh mục trước khi xét từng điều khoản. Cần xác minh bằng phép so tín hiệu theo đoạn khi có giao thức. Giữ trạng thái chưa biết cho cửa sổ và giọng hát. Không mở nhạc, không xem nhãn từng bài, không chọn nguồn.

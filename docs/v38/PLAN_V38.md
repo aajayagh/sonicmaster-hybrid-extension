@@ -126,3 +126,7 @@ Lợi thế SSIM ở R18 xuất hiện tại mức PQ ngoài phạm vi M1. [Ph�
 ## Sau kiểm công suất dựng
 
 [Hướng R23](SELF_REVIEW_R23_DESIGN.md) chỉ thực hiện khi cả T và P đã có phân tích đầy đủ và không thể đề cử. Không để một phép kiểm nhân tạo thay điều kiện khoa học. Ưu tiên trước hết R3 cho phương án đã đạt theo thứ tự khóa. Chưa mở dữ liệu mới. Tránh chọn giữa các kết quả xác nhận.
+
+## Đối chiếu bên trong bản thu và lỗi trước chấm
+
+Giữ chỗ gộp T. Xử lý riêng [lỗi mean21](SELF_REVIEW_R21_REPAIR.md), không sửa bất kỳ phương án hay tiêu chí nào. Giữ R23 sau kết luận T và P. [R24](SELF_REVIEW_R24_DESIGN.md) là chẩn đoán phụ chỉ dùng bảng ẩn danh của R17 đã kiểm qua R22, không thêm phương án hoặc điều kiện chọn. Dùng CPU khác, không gắn kho, không cấp quyền. Ưu tiên xác nhận nếu có ứng viên.
