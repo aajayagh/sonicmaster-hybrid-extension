@@ -1,4 +1,4 @@
-# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R11
+# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R12
 
 **Chưa có cấu hình đủ điều kiện xác nhận độc lập.** Trên 560 đoạn từ 80 bản thu Val, cả 22 ứng viên qua ngưỡng điểm của nhóm. Khi so SSIM ở cùng mức chất lượng sản xuất dự báo (PQ), chưa ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ.
 
@@ -16,6 +16,8 @@ Qua sáu vòng đã thử 104 luật mới gồm cả đối chứng và hai quy
 
 - [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
 - [Bản đồ số liệu và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md) và [báo cáo](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_W_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
+- [Phản biện nội bộ](../SELF_REVIEW_J_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
 
-Bản thảo này chốt số liệu tới R11. Các thử nghiệm tiếp theo cần đăng ký và báo riêng.
+R12 có thêm 20 phương án đăng ký. Bốn đầu ra đã được chấm riêng nhưng sai lệch năng lượng đích ở hai đối chứng khiến cả 16 luật theo ngưỡng chưa được đánh giá. Giữ đủ mọi nguồn. Tổng cộng qua 7 vòng có 124 biến thể đăng ký, 108 đã đo ít nhất một phần và 104 đã phân tích đầy đủ. [Lý do dừng phép so R12](../SELF_REVIEW_R12.md).
+
+R13 đã học bộ chỉnh phổ trên đầu ra ngoài fold. Chưa có kết quả so cặp. Bản thảo chưa sử dụng con số chất lượng nào từ vòng này.

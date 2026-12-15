@@ -1,0 +1,378 @@
+{
+  "protocol_commit": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+  "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+  "scope": "Training only. No validation outcomes.",
+  "jobs": [
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r13-fold0-r1",
+        "version": 1,
+        "sha256": "305ad347dfc63b2cfac99ef02e4672b4ff8f4d4bf05c8e51589e718b7712d3fc",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "time": "2026-12-15T17:56:34+07:00",
+      "ack": "2026-12-15T17:56:37+07:00",
+      "metadata": "7bc919721601d1a16a2227cff6fc447a3488360c2928e5aa8a5c7038d23fb1be",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": 0,
+        "role": "fold0",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+          "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+          "scripts/v38/static13.py": "cf8ef8b3bf683588354e677651fd2e05cce5415a0d0a0b9ebdcb2877259a9f01",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf",
+          "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a"
+        }
+      },
+      "proof": {
+        "payload": "6c0eeb2e2b5477f88310d8e3ef3e97d1877c3a2d2bc42d87b11a8bcfeadbca73",
+        "checkpoint": "bb91eeb8589f3f2ed8a8ee0dcf9f5f8df3b82f93632487503c8ba65cca95abea",
+        "radar": "421412d9ea15fe8f3e2dd85ea8207e1617aa6c75049d5dd9c04a173dcfd06e91",
+        "receipt": "0bbf88e945bf4c3070c741b488e48942e6240c874691053115efd059a8c25873",
+        "sources": 84,
+        "clips": 588,
+        "frames": 253428,
+        "source_hash": "4636c010744ec43637a3f9b8f1b15b328bac17f4689a35311557fb224d1bbbdc",
+        "ids": "738a6fc199d63b62d6c1c41365c65e941d140a539077ceb17b174bdcdac927c8",
+        "epoch": 19,
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fold0",
+        "index": 0,
+        "build": "97fce5fc9e97ab0d67d1c9871d8a27e91d2a4396a25ffdecedf1edc36cb66419",
+        "elapsed": 241.72518091199998,
+        "numpy": "2.1.3"
+      }
+    },
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r13-fold1-r1",
+        "version": 1,
+        "sha256": "59f32656fc9eeb946f116a387b036f0a26c05a185f21f087e26e8a3249b8ea89",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "time": "2026-12-15T17:58:16+07:00",
+      "ack": "2026-12-15T17:58:18+07:00",
+      "metadata": "e8c3eefa2f0f55bc542fc994066967ec3510655e0f9a0121065c8976370777e7",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": 1,
+        "role": "fold1",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+          "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+          "scripts/v38/static13.py": "cf8ef8b3bf683588354e677651fd2e05cce5415a0d0a0b9ebdcb2877259a9f01",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf",
+          "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a"
+        }
+      },
+      "proof": {
+        "payload": "485a7b8a788048c296dda459c818ddf73e746d822615a6c3816c34d6b45ded4e",
+        "checkpoint": "2453e94fb7978ed6103f56829ea0199aed287f77075f8d7cfb4e26874afdf39a",
+        "radar": "4c18287a5b5cab2614c904fca11371f88dacfae759b818124459511c73bd53dd",
+        "receipt": "9f0d4257ab9ac6d4d86d29e9c3090cd69c8329f803462cb34d9c9b01bac09876",
+        "sources": 84,
+        "clips": 588,
+        "frames": 253428,
+        "source_hash": "3200c44673b16fe882b624ee11dd9a6a3581464537b7b8d249f9969ce72f295e",
+        "ids": "78454afbba467d322ae6b34da4c2e930cf9b6bbe78d6669cabbb7e6495448a15",
+        "epoch": 20,
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fold1",
+        "index": 1,
+        "build": "82c132949944d9704d6313297c6861589c8ffc2bfd7428d360100259e677c21d",
+        "elapsed": 239.125394218,
+        "numpy": "2.1.3"
+      }
+    },
+    {
+      "remote": {
+        "ref": "doanemily/sc203-v38-r13-fold2-r1",
+        "version": 1,
+        "sha256": "055fdc4fc0dee37c3dd27950aa250d40d959135f53c26e6abaf70929ce2a22c7",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "time": "2026-12-15T17:57:01+07:00",
+      "ack": "2026-12-15T17:57:03+07:00",
+      "metadata": "faf94130b1ccf3b6efda9270029bcd1d463fde4c899f7911d2d0699fd07a488d",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": 2,
+        "role": "fold2",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+          "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+          "scripts/v38/static13.py": "cf8ef8b3bf683588354e677651fd2e05cce5415a0d0a0b9ebdcb2877259a9f01",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf",
+          "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a"
+        }
+      },
+      "proof": {
+        "payload": "46af29c60489bb6183923164a5f2e9af5452fceb7303754a421b9f4ddd1924ff",
+        "checkpoint": "66c1b55a11ccc360f3f33110580a731c28fa4809eb16512845fb6c46e04ae073",
+        "radar": "d4b026d6c16ef95ef5e9429eacd2e4e1f54a5bba27149b3a98c12d1e881a5b3c",
+        "receipt": "e1665225ca633d1d46af6a947ac4c2eb77ca49bf84d81ed3121456f4b54baa29",
+        "sources": 84,
+        "clips": 588,
+        "frames": 253428,
+        "source_hash": "4df06dfa2d5505dd3878559f3596f3ab38785c56bde792ff88fadb0224ffcdbd",
+        "ids": "d46952c57e5f3c626ce5d4c23535e90b38fc8f75fb8a240ea073e88d8121ae40",
+        "epoch": 20,
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fold2",
+        "index": 2,
+        "build": "8f466690f88e15cb8d6bebd07ddceff327e13b20c1b7b13a93cdad0209f8aac9",
+        "elapsed": 209.10385226300002,
+        "numpy": "2.1.3"
+      }
+    },
+    {
+      "remote": {
+        "ref": "doanemily/sc203-v38-r13-fold3-r1",
+        "version": 1,
+        "sha256": "fdd7b8e9501f04b55649bf4d7181fc725a465cd30b3e1968d0cc5eb61fc9decf",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "time": "2026-12-15T17:57:17+07:00",
+      "ack": "2026-12-15T17:57:20+07:00",
+      "metadata": "0aaf386da977496a416b4f4b8c0bcef6b06031964f9d6f903c459a8bc1b16f9a",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": 3,
+        "role": "fold3",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+          "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+          "scripts/v38/static13.py": "cf8ef8b3bf683588354e677651fd2e05cce5415a0d0a0b9ebdcb2877259a9f01",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf",
+          "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a"
+        }
+      },
+      "proof": {
+        "payload": "032fa62c7895be6f50a92e4e82d07498de0382314aa96b0c497d224476413e9d",
+        "checkpoint": "1991c1785751fb956ea5a89699c0a243bc6e4b893a8f88b0f82a89ada465b595",
+        "radar": "ec774a2110cc5290ef2ceff236f8080c3aade6553c97b236dd4af3f0c41dfb6e",
+        "receipt": "7024d06851dd7d8b4c418f87672a45dcd4ea832711e07ff68694515905d75fb9",
+        "sources": 84,
+        "clips": 588,
+        "frames": 253428,
+        "source_hash": "d9b8b586bd6ec76ff647c1c5bdb02ad55d9877dbba4ee56428db8149bcebd5cf",
+        "ids": "435b066a1a54fbb2216d4adeb0bbb5edf8622257a3703022e942286e3a3931ca",
+        "epoch": 19,
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fold3",
+        "index": 3,
+        "build": "b417a180a26d200b2a1844632a374ccacffef43a0636bde9edf513d82a1f94df",
+        "elapsed": 248.950911509,
+        "numpy": "2.1.3"
+      }
+    },
+    {
+      "remote": {
+        "ref": "hoangan269/sc203-v38-r13-fold4-r1",
+        "version": 1,
+        "sha256": "a6bf766fb72d60ba2dc2da13b332132c4ac1ed09254428a20afe439c688429a7",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "time": "2026-12-15T17:57:42+07:00",
+      "ack": "2026-12-15T17:57:44+07:00",
+      "metadata": "053a1120565c53cdceb7b83e815ba21796287f6fa9543d5dc5ab278afcbeb809",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": 4,
+        "role": "fold4",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+          "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+          "scripts/v38/static13.py": "cf8ef8b3bf683588354e677651fd2e05cce5415a0d0a0b9ebdcb2877259a9f01",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf",
+          "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a"
+        }
+      },
+      "proof": {
+        "payload": "677f1a65fb900289008bd05094407e57bc3d13ee699f2ea7b775cb68aadc9e0e",
+        "checkpoint": "964e631495a3e7b7f3767c835f3cec83188b0e7c93082675c8cb57e29b77107e",
+        "radar": "76e29ac08dfc623ab6231e5eaf41a4ae5993ad20bfcfe0fe5765fe6e2ecfdaea",
+        "receipt": "a436623b1b8d145907fa7908b4f5c16470ab3009c880ccd8142327db56e14271",
+        "sources": 84,
+        "clips": 588,
+        "frames": 253428,
+        "source_hash": "4e4289056e6d9329fdd0732153d4afdbe0e9a6083c1720d6b8ae1a613d0341ac",
+        "ids": "b36da86e1e82b67b987bc763cbe821fe576aa22ad9ddbb932bcdfc86f6d44f8f",
+        "epoch": 20,
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fold4",
+        "index": 4,
+        "build": "8660553ff534fa660e0c1a0b4bc8ea988b58b98eb07aa7f6def972618911d40f",
+        "elapsed": 220.19083882900003,
+        "numpy": "2.1.3"
+      }
+    },
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r13-fit-r1",
+        "version": 1,
+        "sha256": "4b2f55ae667b7a1338c3a1edf51f223a31da7811d3521dff31c7729c7f635bb8",
+        "private": true,
+        "gpu": false,
+        "internet": false
+      },
+      "time": "2026-12-15T18:07:50+07:00",
+      "ack": "2026-12-15T18:07:55+07:00",
+      "metadata": "487271d93e664da0147875b12cce5a101d6ec219e70d8afb90f052b237db460d",
+      "source": {
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "index": null,
+        "role": "fit",
+        "files": {
+          "spec13.json": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+          "scripts/v38/learn13.py": "3e373a5dc60c49cf9440eedbacb65ba2fd41cf15a7145d7c7ba2cbb5a580131a",
+          "gram0.bin": "6c0eeb2e2b5477f88310d8e3ef3e97d1877c3a2d2bc42d87b11a8bcfeadbca73",
+          "gram1.bin": "485a7b8a788048c296dda459c818ddf73e746d822615a6c3816c34d6b45ded4e",
+          "gram2.bin": "46af29c60489bb6183923164a5f2e9af5452fceb7303754a421b9f4ddd1924ff",
+          "gram3.bin": "032fa62c7895be6f50a92e4e82d07498de0382314aa96b0c497d224476413e9d",
+          "gram4.bin": "677f1a65fb900289008bd05094407e57bc3d13ee699f2ea7b775cb68aadc9e0e"
+        },
+        "folds": [
+          {
+            "payload": "6c0eeb2e2b5477f88310d8e3ef3e97d1877c3a2d2bc42d87b11a8bcfeadbca73",
+            "source_hash": "4636c010744ec43637a3f9b8f1b15b328bac17f4689a35311557fb224d1bbbdc",
+            "checkpoint": "bb91eeb8589f3f2ed8a8ee0dcf9f5f8df3b82f93632487503c8ba65cca95abea",
+            "ids": "738a6fc199d63b62d6c1c41365c65e941d140a539077ceb17b174bdcdac927c8",
+            "receipt": "0bbf88e945bf4c3070c741b488e48942e6240c874691053115efd059a8c25873"
+          },
+          {
+            "payload": "485a7b8a788048c296dda459c818ddf73e746d822615a6c3816c34d6b45ded4e",
+            "source_hash": "3200c44673b16fe882b624ee11dd9a6a3581464537b7b8d249f9969ce72f295e",
+            "checkpoint": "2453e94fb7978ed6103f56829ea0199aed287f77075f8d7cfb4e26874afdf39a",
+            "ids": "78454afbba467d322ae6b34da4c2e930cf9b6bbe78d6669cabbb7e6495448a15",
+            "receipt": "9f0d4257ab9ac6d4d86d29e9c3090cd69c8329f803462cb34d9c9b01bac09876"
+          },
+          {
+            "payload": "46af29c60489bb6183923164a5f2e9af5452fceb7303754a421b9f4ddd1924ff",
+            "source_hash": "4df06dfa2d5505dd3878559f3596f3ab38785c56bde792ff88fadb0224ffcdbd",
+            "checkpoint": "66c1b55a11ccc360f3f33110580a731c28fa4809eb16512845fb6c46e04ae073",
+            "ids": "d46952c57e5f3c626ce5d4c23535e90b38fc8f75fb8a240ea073e88d8121ae40",
+            "receipt": "e1665225ca633d1d46af6a947ac4c2eb77ca49bf84d81ed3121456f4b54baa29"
+          },
+          {
+            "payload": "032fa62c7895be6f50a92e4e82d07498de0382314aa96b0c497d224476413e9d",
+            "source_hash": "d9b8b586bd6ec76ff647c1c5bdb02ad55d9877dbba4ee56428db8149bcebd5cf",
+            "checkpoint": "1991c1785751fb956ea5a89699c0a243bc6e4b893a8f88b0f82a89ada465b595",
+            "ids": "435b066a1a54fbb2216d4adeb0bbb5edf8622257a3703022e942286e3a3931ca",
+            "receipt": "7024d06851dd7d8b4c418f87672a45dcd4ea832711e07ff68694515905d75fb9"
+          },
+          {
+            "payload": "677f1a65fb900289008bd05094407e57bc3d13ee699f2ea7b775cb68aadc9e0e",
+            "source_hash": "4e4289056e6d9329fdd0732153d4afdbe0e9a6083c1720d6b8ae1a613d0341ac",
+            "checkpoint": "964e631495a3e7b7f3767c835f3cec83188b0e7c93082675c8cb57e29b77107e",
+            "ids": "b36da86e1e82b67b987bc763cbe821fe576aa22ad9ddbb932bcdfc86f6d44f8f",
+            "receipt": "a436623b1b8d145907fa7908b4f5c16470ab3009c880ccd8142327db56e14271"
+          }
+        ]
+      },
+      "proof": {
+        "payload": "016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214",
+        "sources": 420,
+        "clips": 2940,
+        "gpu": false,
+        "folds": [
+          {
+            "checkpoint": "bb91eeb8589f3f2ed8a8ee0dcf9f5f8df3b82f93632487503c8ba65cca95abea",
+            "ids": "738a6fc199d63b62d6c1c41365c65e941d140a539077ceb17b174bdcdac927c8",
+            "payload": "6c0eeb2e2b5477f88310d8e3ef3e97d1877c3a2d2bc42d87b11a8bcfeadbca73",
+            "receipt": "0bbf88e945bf4c3070c741b488e48942e6240c874691053115efd059a8c25873",
+            "source_hash": "4636c010744ec43637a3f9b8f1b15b328bac17f4689a35311557fb224d1bbbdc"
+          },
+          {
+            "checkpoint": "2453e94fb7978ed6103f56829ea0199aed287f77075f8d7cfb4e26874afdf39a",
+            "ids": "78454afbba467d322ae6b34da4c2e930cf9b6bbe78d6669cabbb7e6495448a15",
+            "payload": "485a7b8a788048c296dda459c818ddf73e746d822615a6c3816c34d6b45ded4e",
+            "receipt": "9f0d4257ab9ac6d4d86d29e9c3090cd69c8329f803462cb34d9c9b01bac09876",
+            "source_hash": "3200c44673b16fe882b624ee11dd9a6a3581464537b7b8d249f9969ce72f295e"
+          },
+          {
+            "checkpoint": "66c1b55a11ccc360f3f33110580a731c28fa4809eb16512845fb6c46e04ae073",
+            "ids": "d46952c57e5f3c626ce5d4c23535e90b38fc8f75fb8a240ea073e88d8121ae40",
+            "payload": "46af29c60489bb6183923164a5f2e9af5452fceb7303754a421b9f4ddd1924ff",
+            "receipt": "e1665225ca633d1d46af6a947ac4c2eb77ca49bf84d81ed3121456f4b54baa29",
+            "source_hash": "4df06dfa2d5505dd3878559f3596f3ab38785c56bde792ff88fadb0224ffcdbd"
+          },
+          {
+            "checkpoint": "1991c1785751fb956ea5a89699c0a243bc6e4b893a8f88b0f82a89ada465b595",
+            "ids": "435b066a1a54fbb2216d4adeb0bbb5edf8622257a3703022e942286e3a3931ca",
+            "payload": "032fa62c7895be6f50a92e4e82d07498de0382314aa96b0c497d224476413e9d",
+            "receipt": "7024d06851dd7d8b4c418f87672a45dcd4ea832711e07ff68694515905d75fb9",
+            "source_hash": "d9b8b586bd6ec76ff647c1c5bdb02ad55d9877dbba4ee56428db8149bcebd5cf"
+          },
+          {
+            "checkpoint": "964e631495a3e7b7f3767c835f3cec83188b0e7c93082675c8cb57e29b77107e",
+            "ids": "b36da86e1e82b67b987bc763cbe821fe576aa22ad9ddbb932bcdfc86f6d44f8f",
+            "payload": "677f1a65fb900289008bd05094407e57bc3d13ee699f2ea7b775cb68aadc9e0e",
+            "receipt": "a436623b1b8d145907fa7908b4f5c16470ab3009c880ccd8142327db56e14271",
+            "source_hash": "4e4289056e6d9329fdd0732153d4afdbe0e9a6083c1720d6b8ae1a613d0341ac"
+          }
+        ],
+        "penalty": 0.02,
+        "max_solver_drift": 2.682298827494378e-13,
+        "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+        "revision": "4a5aa82f0be2be8b2d25321230bf11f9096d3feb",
+        "role": "fit",
+        "index": null,
+        "build": "5d26bcc021b0ce8d90122364a9c34beae10d4bd193306ef83ca5efc0ec0f6b9d",
+        "elapsed": 0.013400106000005962,
+        "numpy": "2.1.3"
+      }
+    }
+  ],
+  "gpu_seconds": 1159.0961777310001,
+  "cpu_worker_wall_seconds": 0.013400106000005962,
+  "fit_sha256": "016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214",
+  "cost_definition": "Sum of wall times inside GPU or CPU workers. Excludes queue and setup."
+}

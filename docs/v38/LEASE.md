@@ -185,3 +185,27 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 ## Đã kết thúc phần kỹ thuật R12
 
 [Bốn phiên gốc và ba lần sửa](../../artifacts/10_extension/v5/post_c3b/r12/parity.json) dùng tổng cộng 21.495,3174 giây tính theo đồng hồ worker CPU, không tính khởi động hoặc xếp hàng. Ba lượt sửa lần lượt 141,7225, 155,2025 và 176,6235 giây. Cả ba scored=0. Không dùng GPU. Không cấp quyền, chưa đưa embedding lên, không có phiên FAD hay gộp kết quả. Không gửi lại.
+
+- 2026-12-15T17:56:34+07:00 maitvng/sc203-v38-r13-fold0-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 2.86983 giờ GPU. SHA-256 305ad347dfc63b2cfac99ef02e4672b4ff8f4d4bf05c8e51589e718b7712d3fc.
+
+- 2026-12-15T17:57:01+07:00 doanemily/sc203-v38-r13-fold2-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 055fdc4fc0dee37c3dd27950aa250d40d959135f53c26e6abaf70929ce2a22c7.
+
+- 2026-12-15T17:57:17+07:00 doanemily/sc203-v38-r13-fold3-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 fdd7b8e9501f04b55649bf4d7181fc725a465cd30b3e1968d0cc5eb61fc9decf.
+
+- 2026-12-15T17:57:42+07:00 hoangan269/sc203-v38-r13-fold4-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 a6bf766fb72d60ba2dc2da13b332132c4ac1ed09254428a20afe439c688429a7.
+
+- 2026-12-15T17:58:16+07:00 maitvng/sc203-v38-r13-fold1-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.86983 giờ GPU. SHA-256 59f32656fc9eeb946f116a387b036f0a26c05a185f21f087e26e8a3249b8ea89.
+
+- 2026-12-15T18:07:50+07:00 maitvng/sc203-v38-r13-fit-r1 · CPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.68017 giờ GPU. SHA-256 4b2f55ae667b7a1338c3a1edf51f223a31da7811d3521dff31c7729c7f635bb8.
+
+- 2026-12-15T18:15:49+07:00 maitvng/sc203-v38-r13-paired-r1 · CPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.54719 giờ GPU. SHA-256 5dc41ae79da4584bd23d2313b5b79bb4bfd140a0b28ca1abe6a6ebf0e69e9f59.
+
+- 2026-12-15T18:16:31+07:00 maitvng/sc203-v38-r13-intercept-r1 · CPU · 1 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.53557 giờ GPU. SHA-256 7076d225d8be9b25782c444c3e38727ecd51e020611f37ac8dc2d71ba4a43933.
+
+- 2026-12-15T18:21:25+07:00 maitvng/sc203-v38-r13-single-r1 · CPU · 2 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.45389 giờ GPU. SHA-256 0d5afc9160c51d796488a7e82a2c023a2f8aca465f77e7be75ac771de604d927.
+
+- 2026-12-15T18:22:09+07:00 maitvng/sc203-v38-r13-stationary-r1 · CPU · 3 CPU và 1 GPU kể cả hàng đợi. Quota API còn 2.44163 giờ GPU. SHA-256 b34dfc4705912a2c8a41e84056979e41abac848b62f653d458931bcc30726f93.
+
+## R13 · Đã thu dữ liệu ngoài fold và nghiệm hồi quy
+
+[Khớp nguồn và gói](../../artifacts/10_extension/v5/post_c3b/r13/training.json) của 5 phiên GPU, tổng 1.159,0962 giây trong worker. Một phiên CPU giải hệ mất 0,0134 giây trong worker. Các con số không gồm xếp hàng hoặc khởi động. Đã đóng quyền crop và xác nhận HTTP 403 từ cả hai tài khoản. Không có checkpoint mới của lõi M0. Đã có biên nhận gửi đủ bốn phiên CPU trên Val. Lỗi 429 khi đọc trạng thái xảy ra trước intent của single. Không gửi trùng.

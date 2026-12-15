@@ -88,9 +88,9 @@ def main():
         assert 'r11_matched' in (tmp/'main.tex').read_text()
         assert 'r11_controls' in (tmp/'supplement.tex').read_text()
     if args.through=='r12':
-        allowed.add('J_policies.csv')
-        assert 'r12_matched' in (tmp/'main.tex').read_text() or 'r12_matched' in (tmp/'supplement.tex').read_text()
-        assert 'r12_controls' in (tmp/'supplement.tex').read_text()
+        assert 'scJPlanned' in (tmp/'main.tex').read_text()
+        assert 'scJMassMax' in (tmp/'supplement.tex').read_text()
+        assert not list((tmp/'generated').glob('r12_*'))
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

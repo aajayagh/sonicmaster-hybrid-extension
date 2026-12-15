@@ -141,7 +141,14 @@ def main():
     parser.add_argument('--check',action='store_true')
     parser.add_argument('--through',help='Last committed restoration round to include, e.g. r11')
     args=parser.parse_args()
-    rows=sorted(entries(args.through),key=lambda x:(x['lease_vn'],x['slug']))
+    # A long-running experiment can span unrelated audits already in the ledger.
+    # Keep each round together, ordered by its last lease. Existing bytes must still be a prefix.
+    rows=list(entries(args.through))
+    end={}
+    for item in rows:
+        key=item['run_id']
+        end[key]=max(end.get(key,''),item['lease_vn'])
+    rows.sort(key=lambda x:(end[x['run_id']],x['lease_vn'],x['slug']))
     check(bool(rows),'No receipt found')
     stream=io.StringIO()
     out=csv.DictWriter(stream,fieldnames=rows[0].keys(),lineterminator='\n')

@@ -1,4 +1,4 @@
-# SC203 · Bàn giao giữa kỳ V38 đến R11
+# SC203 · Bàn giao giữa kỳ V38 đến R12
 
 **Chưa chốt V5 để xác nhận hoặc chấm chính thức.** Cả 22 ứng viên đã qua các ngưỡng điểm của nhóm trên 80 bản thu Val với 560 đoạn. Chưa có ứng viên chứng minh được mức tăng SSIM khi giữ cùng chất lượng sản xuất dự báo (PQ) với tập đối chứng đầy đủ.
 
@@ -12,6 +12,9 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đã đ
 | [R09](SELF_REVIEW_R09.md) | Giới hạn khi biết bản sạch | 2 | — | Chẩn đoán | — |
 | [R10](SELF_REVIEW_R10.md) | Dự báo rủi ro ngoài fold | 23 | 4/4 | −0,005731 … −0,005350 | 0 |
 | [R11](SELF_REVIEW_R11.md) | Điều chỉnh mức theo dải | 15 | 4/4 | −0,002930 … −0,001270 | 0 |
+| [R12](SELF_REVIEW_R12.md) | Mặt nạ phổ phức | 4/20 đã đo riêng | — | Trượt kỹ thuật | Chưa xét |
+
+Qua 7 vòng có 124 biến thể đăng ký, 108 đã đo ít nhất một phần và 104 đã phân tích đầy đủ. Hai đối chứng R12 lệch mức thay đổi ở cùng 7 đoạn. Cả ba lượt sửa không qua kiểm tra. R13 đã học bộ chỉnh phổ ngoài fold, giữ nguyên lõi M0. Chưa có kết luận trên Val.
 
 Khoảng trong bảng đi từ điểm nhỏ nhất tới lớn nhất giữa các ứng viên, không phải KTC. [KTC theo nguồn](EVIDENCE_MAP.md) và [biểu đồ trong bài](paper/main.pdf). Mỗi vòng giữ các đối chứng đã đăng ký riêng. Ví dụ t50k5 có hiệu SSIM +0,008913 khi chỉ so cường độ cố định và −0,000490 khi so với toàn bộ mốc cùng PQ.
 
@@ -19,4 +22,4 @@ Khoảng trong bảng đi từ điểm nhỏ nhất tới lớn nhất giữa c�
 
 **Việc cần người.** Chưa có ba bản phối MedleyDB đầy đủ và phiếu nghe thật. [Danh sách còn thiếu](BLOCKED_FOR_BAO.md). Official Test chỉ được chấm khi qua xác nhận độc lập, khóa gói và có tin nhắn duyệt mới cho đúng gói. Locked Confirm tiếp tục đóng.
 
-[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Nguồn từng số](paper/SOURCE_MAP.md) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_W_DRAFT.md). Bản hiện tại chưa đủ điều kiện nộp.
+[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Nguồn từng số](paper/SOURCE_MAP.md) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_J_DRAFT.md). Bản hiện tại chưa đủ điều kiện nộp.

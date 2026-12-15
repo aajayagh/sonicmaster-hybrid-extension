@@ -25,9 +25,14 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | W | [r11/protocol](../../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) | 1d6c057d33b177789922505354b570d82c2c410f | 1638568fbb8d86b87b66ac580e6ec34027d8b50735fb6cfdd39010cf00db2b19 |
 | W | [r11/result](../../../artifacts/10_extension/v5/post_c3b/r11/result.json) | 92d79a7d34e58680a004d8722c1ce51461abdaa2 | fea59d3c1dbcb6d04123266f73def1d9af8d793c4796a9591bf56e946d3064cf |
 | W | [r11/receipts](../../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) | 92d79a7d34e58680a004d8722c1ce51461abdaa2 | d499210eeeb2ca2d47ceb94e0d064cf68349fbb3d7c221ce1609fbc6587e0b48 |
+| J | [r12/protocol](../../../artifacts/10_extension/v5/post_c3b/r12/protocol.json) | 74186685cbb498329e1f1f419c5ced1101a79db0 | 09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8 |
+| J | [r12/repair](../../../artifacts/10_extension/v5/post_c3b/r12/repair.json) | 299e3eb10d5f3627f342674b26969691b52dd082 | 25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3 |
+| J | [r12/parity](../../../artifacts/10_extension/v5/post_c3b/r12/parity.json) | 4a5aa82f0be2be8b2d25321230bf11f9096d3feb | 7937706495fee3c444ce4ddec006fa62e2c868658cef6d2a95b945f8636e7c86 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 
 The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. The ablation block uses D and the final appendix block uses D, M and Q. The configuration macros also reference the Setup records above. The split limitation and the supplement use Catalog, linked by the split digest to Q. These counts describe recording credits and carry no performance information.
 
 W denotes the temporal waveform experiment. The matched table uses W matched estimates. The paired control table reads W paired contrasts at the identical utility decision. The plot remains limited to the routing experiments U, D, M and Q.
+
+J was stopped at the technical gate. Counts and the intervention error refer to the J protocol, its pre-scoring repair specification and the seven original and repair receipts. No matched outcomes or candidate CSV exist for J. The diagram and scientific tables end at W.

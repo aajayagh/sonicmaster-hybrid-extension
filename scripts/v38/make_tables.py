@@ -45,6 +45,7 @@ def interval_item(item, field, places):
 
 
 def section(run, macros):
+    assert run!='r12', 'Held waveform panel has no quality table'
     spec, result, proof = (committed(run,k) for k in ('protocol','result','receipts'))
     assert spec['run_id']==result['version']==run
     assert SOURCES[run,'protocol'][2]==result['protocol']==proof['protocol']
@@ -102,50 +103,6 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
-    elif run=='r12':
-        counts=spec['counting']
-        assert spec['inputs']['r11_result']==SOURCES['r11','result'][2]
-        assert counts['prior_distinct_new']==macros['WHistory']
-        assert counts['new_candidates']==len(names) and counts['new_controls']==len(spec['ablation'])
-        assert counts['distinct_this_round']==len(result['systems'])
-        assert (macros['Sources'],macros['Clips'])==(result['sources'],result['clips'])
-        assert set(result['technical']['drifts'])==set(spec['frozen_controls'])
-        assert result['decision']['status']=='review_required'
-        assert len(jobs)==len(spec['renders'])+len(spec['compute']['parts'])+1
-        render_proofs={j['proof']['role']:j['proof'] for j in jobs[:len(spec['renders'])]}
-        assert set(render_proofs)==set(spec['renders'])
-        assert all(q['clips']==result['clips'] and q['sources']==result['sources'] for q in render_proofs.values())
-        assert sum(q['clips'] for q in render_proofs.values())==counts['new_audio_clips']
-        actual_mass={k:v['mass'] for k,v in render_proofs.items()}
-        repair=committed('r12','repair')
-        assert repair['protocol']==proof['protocol'] and len(repair['failed_ids'])==7
-        for report in proof['repairs']:
-            assert report['proof']['registration']==SOURCES['r12','repair'][2]
-            assert report['proof']['revision']==SOURCES['r12','repair'][1]
-        correction=proof['repairs'][-1]['proof']
-        assert correction['accepted'] and set(correction['corrected'])==set(repair['roles'])
-        for k,v in correction['corrected'].items():
-            actual_mass[k]=v['mass']
-        assert jobs[-1]['source']['mass']==actual_mass
-        macros.update(JErrIDs=len(repair['failed_ids']),JErrCells=correction['scored'])
-        diag=result['technical']['mask_diagnostics']
-        assert set(diag)==set(render_proofs)
-        peak=max(max(v['within_max'],v['between_max']) for v in diag.values())
-        assert 0<=peak<=1e-6
-        transform=spec['transform']
-        assert ', '.join(map(str,spec['cutoffs']))==macros['WCuts']
-        assert all(result['coverage'][a]==result['coverage']['t'+a[1:]] for a in names)
-        assert all(result['paired_contrasts'][a+'_minus_'+k+a[1:]][metric]['valid_draws']==result['draws']
-                   for a in names for k in ('t','v','x','o','z') for metric in ('pq','ssim','kl1000','fad_clap'))
-        macros.update(JVariants=counts['new_variants'],JHistory=counts['total_distinct_new_v38'],
-                      JTotalCandidates=macros['WTotalCandidates']+len(names),
-                      JTotalRenders=counts['new_audio_clips'],JTotalRounds=counts['v38_rounds'],
-                      JWindow=re.search(r'median of width (\d+)',transform).group(1),
-                      JMargin=re.search(r'amplitude margin (\d+)',transform).group(1),
-                      JStrength='0'+re.search(r'joint mask m=(\.\d+)',transform).group(1),
-                      JMassMax=f'{peak:.3g}',JMethods=len(spec['renders']))
-        macros['AllAbsolute']=sum(macros[x+'Absolute'] for x in 'UDMQWJ')
-        macros['AllSelected']=sum(macros[x+'Selected'] for x in 'UDMQWJ')
     elif run=='r11':
         counts=spec['counting']
         assert counts['prior_distinct_new']==macros['History']
@@ -260,27 +217,6 @@ def section(run, macros):
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
-    if run=='r12':
-        def ablation(pair):
-            name,control=pair
-            ref=control+name[1:]
-            yield name
-            yield ref
-            contrasts=result['paired_contrasts'][name+'_minus_'+ref]
-            for metric in ('pq','ssim'):
-                value=contrasts[metric]
-                yield fmt(value['estimate'],5)
-                yield interval_item(value,'ci95',5)
-        extra['r12_controls.tex']=table(ablation,[(a,b) for a in names for b in 'tvxoz'])
-        def fad_summary(name):
-            item=result['paired_contrasts'][name+'_minus_A0']['fad_clap']
-            yield name
-            yield fmt(item['estimate'],5)
-            yield interval_item(item,'paired_percentile_ci95',5)
-            yield fmt(item.get('jackknife_estimate',item['estimate']),5)
-            yield interval_item(item,'ci95',5)
-            yield 'Jackknife' if 'jackknife_estimate' in item else 'BCa'
-        extra['r12_fad.tex']=table(fad_summary,names)
     if run=='r11':
         def comparisons(arm):
             yield arm
@@ -430,11 +366,53 @@ def credit_counts(macros):
                   CreditShared=flags['validation_sources_sharing_name'])
 
 
+def held_round(macros):
+    spec=committed('r12','protocol')
+    fix=committed('r12','repair')
+    rec=committed('r12','parity')
+    assert rec['status']=='technical_hold' and rec['accepted_attempt'] is None
+    assert rec['protocol_commit']==SOURCES['r12','protocol'][1]
+    assert rec['protocol']==fix['protocol']==SOURCES['r12','protocol'][2]
+    assert rec['repair_commit']==SOURCES['r12','repair'][1] and rec['repair']==SOURCES['r12','repair'][2]
+    assert spec['inputs']['r11_result']==SOURCES['r11','result'][2]
+    assert spec['counting']['prior_distinct_new']==macros['WHistory']
+    assert [v['proof']['role'] for v in rec['jobs']]==spec['renders']
+    assert all(v['proof']['clips']==macros['Clips'] and v['proof']['sources']==macros['Sources']
+               for v in rec['jobs'])
+    assert rec['affected_ids']==fix['failed_ids'] and rec['affected_controls']==fix['roles']
+    ids=set(fix['failed_ids'])
+    bad={k+'/'+s for k in fix['roles'] for s in ids}
+    errors=[]
+    assert len(rec['repairs'])==3
+    for report in rec['repairs']:
+        proof=report['proof']
+        assert proof['registration']==rec['repair'] and proof['revision']==rec['repair_commit']
+        assert not proof['accepted'] and proof['scored']==0 and not proof['corrected']
+        diag=report['diagnostics']
+        assert not diag['accepted'] and set(diag['rerendered'])==bad
+        errors.extend(diag['rerendered'].values())
+    assert min(errors)>fix['tolerance']
+    assert spec['counting']['new_audio_clips']-len(bad)==rec['valid_original_rows']
+    n=spec['counting']['new_variants']
+    assert n==len(spec['ablation'])+len(spec['alternatives'])
+    assert macros['WHistory']+n==spec['counting']['total_distinct_new_v38']
+    macros.update(JPlanned=n,JMethods=len(spec['renders']),JMissing=n-len(spec['renders']),
+                  JErrIDs=len(ids),JErrSources=len({x.rsplit('_',1)[0] for x in ids}),
+                  JErrCells=len(bad),JControlsAffected=len(fix['roles']),JRepairs=len(rec['repairs']),
+                  JTried=macros['WHistory']+len(spec['renders']),
+                  JRegistered=spec['counting']['total_distinct_new_v38'],
+                  JTotalRounds=spec['counting']['v38_rounds'],
+                  JMassMax=fmt(max(errors),5),JMassLimit=fmt(fix['tolerance'],6))
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
-        files.update(diagnostic(macros) if r=='r09' else section(r,macros))
+        if r=='r12':
+            held_round(macros)
+        else:
+            files.update(diagnostic(macros) if r=='r09' else section(r,macros))
     if 'r10' in runs:
         files['gaps.tex']=forest()
         credit_counts(macros)
@@ -457,9 +435,9 @@ def generate(runs):
               'The paired control table reads W paired contrasts at the identical utility decision. '
               'The plot remains limited to the routing experiments U, D, M and Q.']
     if 'r12' in runs:
-        log+=['','J denotes matched spectral displacement. Its point and matched columns, '
-              'same-cutoff ablations and paired FAD intervals read J result. '
-              'The displacement check also binds the J reducer to the four export receipts.']
+        log+=['','J was stopped at the technical gate. Counts and the intervention error refer to the '
+              'J protocol, its pre-scoring repair specification and the seven original and repair receipts. '
+              'No matched outcomes or candidate CSV exist for J. The diagram and scientific tables end at W.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
