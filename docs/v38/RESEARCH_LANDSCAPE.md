@@ -1,3 +1,45 @@
 # Bối cảnh nghiên cứu V38
 
 Ưu tiên tài liệu gốc và bằng chứng có thể bác bỏ từng hướng. Không dùng nhận định về hạng venue chưa kiểm chứng để chốt paper.
+
+## R1 · Soát ngày 15/12/2026
+
+**Câu hỏi có thể kiểm bằng SC203 là liệu quyết định giữ đầu ra teacher ở cấp đoạn có bổ sung cho điều chỉnh âm sắc hay không khi đối chứng có cùng PQ.** Không có cơ sở gọi bất kỳ hệ nào là tốt nhất trên mọi miền. Mốc tra cứu này chỉ bao gồm công trình đã xác minh truy cập được tới ngày trên. Không coi một bài đăng trước phản biện như kết quả đã được nhận.
+
+### Bài toán và tiền lệ
+
+| Nguồn | Điều nguồn thực sự kiểm | Giới hạn đối với SC203 |
+|---|---|---|
+| [SonicMaster, §3.1, Bảng 1–3, 6](https://arxiv.org/abs/2508.03448) | Phục hồi và mastering theo văn bản trên Jamendo, bảy biến thể một nguồn, có kiểm nghe. | A0 có điều kiện bằng lời. Không được gọi toàn pipeline là không dùng thông tin suy hao. Chỉ router nhận tín hiệu mù. |
+| [RESTORE, §2–3](https://arxiv.org/abs/2609.28683) | Điều khiển phục hồi dựa trên tách thành phần, có thể thay đổi mức can thiệp. | Là phản ví dụ với tuyên bố điều khiển mức can thiệp là mới. Tập đo khác. |
+| [NPU-ASLP, tóm tắt](https://arxiv.org/abs/2610.15464), [MPASCNet, §2](https://arxiv.org/abs/2610.16416) | Ghi lại qua thiết bị vật lý và phục hồi nhạc nén, lần lượt. | Sai lệch phối hợp và sai lệch do nén không cùng điều kiện với SonicMaster. Không gộp bảng. |
+| [DTT-BSR+, Interspeech 2026](https://doi.org/10.21437/Interspeech.2026-2291) | Khôi phục từng nguồn bằng mô hình sinh kết hợp hồi quy. | Chỉ ghép hai loại mô hình chưa đủ mới. Bản phối và từng stem là hai mục tiêu khác nhau. |
+| [Low-Latency Neural Models, 2026](https://arxiv.org/abs/2607.12872) | Đánh giá mô hình nhân quả và chi phí thời gian thực. | Phương pháp dùng thống kê toàn đoạn không phải streaming. |
+| [SelectiveNet, 2019](https://arxiv.org/abs/1901.09192), [Learning to Defer, 2020](https://arxiv.org/abs/2006.01862) | Chọn phạm vi tự xử lý và chuyển sang chuyên gia khác. | Phải tính lỗi trên phần giao cho A0 và tất cả đoạn còn lại. Luật ngưỡng không phải bộ dự báo rủi ro đã hiệu chuẩn. |
+
+[Phạm vi](../../learn/v38_01_scope.md) · [Hướng phục hồi](../../learn/v38_02_restoration.md) · [Phép đo](../../learn/v38_03_estimands.md) · [Quyết định giao cho teacher](../../learn/v38_04_routing.md). Tìm qua OpenAlex và Crossref để định vị bài, đọc lại trang tác giả, bản gốc và tài liệu chính thức. [Bản kê nguồn và SHA](source_checks.csv) cho biết bản nào được đọc. Tài liệu đầy đủ được giữ ngoài Git. Không suy diễn hiệu quả nghe từ điểm Audiobox [§2.1](https://arxiv.org/abs/2502.05139), hoặc tính FAD từng đoạn rồi lấy trung bình [§3.3](https://arxiv.org/abs/2311.01616).
+
+### Đọc lại bằng chứng SC203
+
+Theo [bản đồ](EVIDENCE_MAP.md), phần lợi thế K1+ trùng với thay đổi cách xử lý phần đuôi đã có trong PR5. Kết quả phân rã codec trên một metric không xác định được tầng nên sửa trên giọng. Dấu của kết quả giọng thay đổi theo tập con. IAD có điểm dương khi đủ miền giao, nhưng không bảo đảm trên các nhóm thiếu giao. Vì vậy cần tính lại miền giao trong từng lượt lấy mẫu. Các kết quả có gốc Official Test chỉ là lịch sử.
+
+Trên Val sạch dùng để phát triển, đổi độ sâu bit giảm nhưng không loại được vi phạm clip. Biến thiên giữa seed và phân tích bỏ từng nguồn cho thấy trung bình PQ không đủ để nhận biết lỗi cục bộ. M1 tăng vai trò teacher bằng một cường độ chung. M2 chuyển hẳn một số đoạn về teacher, trượt bright. EnvA0 sửa bright, vẫn trượt clip, không nội suy được ở PQ tương ứng. Hai cơ chế có thể sửa lỗi khác nhau nhưng cũng có thể hành xử như một hỗn hợp hằng. C3e/M3 cảnh báo rằng tín hiệu dự báo trên crop không mặc nhiên chuyển sang toàn đoạn. Chưa có chứng cứ cơ chế ghép thắng tại cùng PQ. Không dùng bất kỳ điểm xác nhận hoặc C5 cũ nào trong lựa chọn này.
+
+### Hướng có thể bác bỏ
+
+| Hướng | Giả thuyết và đối chứng | Dự toán | Rủi ro, điều kiện đóng |
+|---|---|---|---|
+| R06 ghép quyết định cấp đoạn với điều chỉnh phổ | Trên các đầu ra có thật đã chấm, ghép policy theo utility, so với biên trên ở cùng PQ của M1, từ chối đơn thuần và hiệu chỉnh đơn thuần. | 4 tài khoản, tối đa 12 CPU-giờ, 0 GPU-giờ. | Có thể chỉ là chỉnh cường độ. Dừng nếu thiếu giao hoặc không qua gate và CI sau kiểm đa biến thể. |
+| Hướng dự phòng theo dải | Khi dự báo cấp đoạn bão hòa, đặt trọng số theo bất đồng giữa các dải trên chính X, A0, M0. So chuyển phổ toàn đoạn và cổng chỉ theo đoạn. | Dự kiến 3–8 giờ GPU, 10–30 giờ CPU. | Tương tác pha hoặc bám lỗi A0. Dừng ở smoke không hữu hạn, hỏng parity hoặc không thắng đối chứng, khóa ngưỡng trước khi thử. |
+| Hướng dự phòng theo rủi ro ngoài nguồn | Học sai khác loss theo nguồn bằng dự báo chéo trên train sạch. Không dùng PQ hoặc nhãn suy hao khi fit. | Dự kiến 5–12 giờ GPU, 15–25 giờ CPU. | R1 đã hụt trên clip dài. Chỉ mở khi kiểm chuyển miền được đăng ký có tín hiệu mạnh hơn utility. |
+| Đánh giá khả năng đảo quyết định | Đo độ nhạy của kết luận matched-PQ trước lựa chọn baseline, tỷ lệ giao và nhóm nguồn. | 2–6 giờ CPU. | Nếu chỉ lặp lại nhận xét về sai lệch mẫu thì không là đóng góp. Mọi phát hiện mới cần lặp trên tập chưa xem. Không thay điều kiện R3 bằng một bài mô tả. |
+
+### R3 và chống rò rỉ
+
+[Đối chiếu dữ liệu ngoài](../../learn/v38_05_cohort.md). Ưu tiên kiểm bộ stereo với quyền nghiên cứu rõ, không dùng lại bất kỳ đoạn, nguồn hoặc đo lường cũ. Phải xác định bản quyền từng nguồn, phạm vi sử dụng, loại trùng trước khi sinh theo tiêu chí đã đăng ký. Chưa công nhận bộ hay ứng viên nào, chưa sinh tập mới. Không dùng dữ liệu ngoài để train.
+
+### Mục tiêu và giới hạn venue
+
+Chọn [IEEE ICME, ICORE 2026 A](https://portal.core.edu.au/conf-ranks/664/) vì [CFP 2027](https://2027.ieeeicme.org/authors/call-for-papers) nhận speech and audio processing. [Lịch chính thức](https://2027.ieeeicme.org/about/important-dates) ghi hạn regular 30/12/2026, [trang chủ](https://2027.ieeeicme.org/) quy định AoE. [Hướng dẫn tác giả](https://2027.ieeeicme.org/authors/initial-author-instructions) dùng tối đa sáu trang gồm references, abstract khoảng 100–150 từ, double blind, tên tác giả “Anonymous ICME Submission”, một ZIP bổ sung 20 MB, không lộ tên hoặc đường dẫn định danh. Ghi mã nguồn bảng và SHA ở bảng ánh xạ nội bộ, dùng mã vô danh trong bản hai chiều. Không nộp. Không áp luật track demo/workshop cho regular. [Mẫu chính thức của SPS](https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj) yêu cầu ieeeconf.cls v1.1 doubleanonymous. Đã đọc nguồn mẫu, đang xác minh bản class, không thay bằng lớp LaTeX trùng tên. [Lưu ý venue](../../learn/v38_06_venue.md).
+
+ISMIR 2027 có [lịch dự kiến](https://ismir2027.ismir.net/) và đúng chủ đề nhạc, nhưng [tra cứu ICORE](https://portal.core.edu.au/conf-ranks/?search=ISMIR&by=acronym&source=ICORE2026&sort=atitle&page=1) không trả kết quả, không dùng để kết luận đạt B+. ICMR có [hạng B](https://portal.core.edu.au/conf-ranks/?search=ICMR&by=acronym&source=all&sort=atitle&page=1) nhưng trọng tâm [retrieval](https://www.icmr2027.org/cfc) kém phù hợp hơn. Không chọn A* chỉ từ thứ hạng. Hướng dẫn phản biện 2026 là mốc soát tạm thời. Không xác nhận form 2027 khi chưa có tài liệu thật.
