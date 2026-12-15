@@ -154,3 +154,7 @@ Trên máy điều phối với bộ đệm gốc, dùng các lệnh sau để k
 "$P" -B -c 'from scripts.v38.audit15 import export_extraction; export_extraction()'
 "$P" -B -m scripts.v38.training16
 ~~~
+
+### Kiểm mã quyết định với số đoạn thay đổi
+
+[Biên nhận kiểm](../../artifacts/10_extension/v5/post_c3b/screen03/receipt.json) dùng [bản sửa](../../artifacts/10_extension/v5/post_c3b/screen03/repair.json) và giữ riêng [lỗi ban đầu](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json). Khi có bộ đệm tại máy điều phối, đối chiếu bằng `"$P" -B -m unittest scripts.v38.test_screen03` và `"$P" -B -m scripts.v38.screen03_audit`. Không gửi lại. Trong chỉ mục, cột thời gian CPU bỏ trống ở lỗi kiểm đầu vào do không có bộ đếm trả về. Seed 42 của screen03 chỉ dùng tạo ma trận kiểm thử và hoán vị, không phải seed bootstrap.

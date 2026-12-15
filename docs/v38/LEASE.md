@@ -265,3 +265,7 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 - 2026-12-15T22:48:01+07:00 gianghuongtruong/sc203-v38-screen03-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 c86067ff58f6d9980d03ff7269ed29aa05b4e1a0cea32857fbfd79b3cc2e39b4.
 
 [screen03-r1](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json) xác nhận ERROR trước khi mở đặc trưng. Không có phép đo hoặc tệp do worker trả về. Không có thời gian bên trong worker. Không gắn thêm dataset hoặc quyền. Lưu mã ban đầu riêng với lần sửa.
+
+- 2026-12-15T23:01:40+07:00 gianghuongtruong/sc203-v38-screen03-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 6ea34b221566b4b854729cee751c0964ac80395912528281177219e40c7fdfeb.
+
+[screen03-r2](../../artifacts/10_extension/v5/post_c3b/screen03/receipt.json) đã kiểm v1 riêng tư, không kết nối mạng và không gắn dữ liệu ngoài. Thời gian trong worker 0.7217383700000255 giây CPU. Không mở quyền tạm. Cả r1 và r2 đã kết thúc. Chỉ r2 có tệp kết quả. Không chạy lại.

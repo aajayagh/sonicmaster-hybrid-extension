@@ -28,3 +28,5 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 ## Kiểm mã chọn trước khi suy luận trên nguồn mới
 
 [Hàm với số đoạn bất kỳ](../../scripts/v38/frozen_routes.py) và [phạm vi dự kiến kiểm](SELF_REVIEW_SCREEN03_DESIGN.md) tách khóa phá hòa khỏi thứ tự đọc tệp. Ứng dụng thực tế cần tạo khóa trước khi xem tín hiệu, tính quyết định một lần trên đầy đủ lô đã đăng ký rồi ghép chính sách. Không mang thứ tự mẫu cũ sang tập mới. Quy tắc theo lô cần báo riêng khi diễn giải kết quả cho từng bản nhạc.
+
+Đã [kiểm mã với chín cỡ lô](SELF_REVIEW_SCREEN03.md). Không thấy thay đổi quyết định ngoài dự kiến. Vẫn thiếu xác minh trích xuất đủ 30 đặc trưng M3 từ tín hiệu thật cho tuyến mới. Các trường hợp kiểm thử không thay cho xác nhận.

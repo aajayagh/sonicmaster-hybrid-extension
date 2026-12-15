@@ -1,0 +1,72 @@
+{
+  "protocol": "63f7511e0bcfed08731c9401f1e8c271adfc3635452f6915a854f09bb0f365bc",
+  "stage": "routing_parity",
+  "seed": 42,
+  "sources": 80,
+  "clips": 560,
+  "archived_local_rules": 133,
+  "constructed_rules": 139,
+  "archived_mismatches": 0,
+  "constructed_mismatches": 0,
+  "cases": [
+    {
+      "size": 1,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 7,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 21,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 77,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 133,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 231,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 413,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 559,
+      "pointwise": 0,
+      "ranked": 0
+    },
+    {
+      "size": 560,
+      "pointwise": 0,
+      "ranked": 0
+    }
+  ],
+  "tie": true,
+  "invalid": {
+    "empty": true,
+    "utility": true,
+    "structure": true,
+    "nonfinite": true,
+    "shape": true,
+    "activations": true,
+    "keys": true
+  },
+  "passed": true,
+  "historical_raw_activation_replay": false,
+  "performance_scored": false,
+  "proposed": null
+}

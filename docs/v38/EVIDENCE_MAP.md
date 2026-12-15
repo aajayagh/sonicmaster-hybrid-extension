@@ -206,3 +206,7 @@ Dữ liệu đã chạm gồm 420 nguồn train, 2.940 đoạn ngoài fold và 8
 | [R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) có đủ ba bộ dự báo phân vị không? | Cùng 420 nguồn train, 2.940 crop 5 giây học riêng từng mô hình. Trọng số không vào Git. | [Ba biên nhận](../../artifacts/10_extension/v5/post_c3b/r16/training.json) có cùng thứ tự mẫu, 26.307 tham số, 10 epoch, 2.100 bước mỗi bộ dự báo, cả hai quyền đã đóng 403. | Chưa tính chất lượng, các KTC hoặc lợi ích độ rộng phân vị trên Val. |
 
 Hai bước không thêm tập xác nhận. Đã đăng ký 11 vòng từ R06 tới R16 với tổng 174 phương án mới. Lượt dự đoán trung gian và mạng phụ huấn luyện không cộng thêm vào số chính sách. Số đã đánh giá đủ phải theo từng kết quả gộp riêng.
+
+## screen03 · Kiểm tương thích phần mềm
+
+Từ đặc trưng đã lưu của 80 nguồn Val, 560 đoạn, kiểm 133 luật cục bộ. Không thấy quyết định khác. Bổ sung kích hoạt M3 dựng cho kiểm thử, giữ nguyên hệ số đã học, so 139 luật kèm thứ hạng theo lô trên chín kích thước. Không có KTC, điểm chất lượng hoặc kết luận khái quát hóa. Không mở nguồn mới. [Lỗi ban đầu](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json) · [Giao thức sửa](../../artifacts/10_extension/v5/post_c3b/screen03/repair.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen03/result.json) · [Phản biện](SELF_REVIEW_SCREEN03.md).
