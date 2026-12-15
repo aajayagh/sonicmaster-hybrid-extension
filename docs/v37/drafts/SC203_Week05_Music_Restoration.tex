@@ -406,7 +406,36 @@ M0, common vs.\ original & $-0.01819\ [-0.02859,-0.00889]$ & $-0.00067\ [-0.0027
 \end{minipage}\par
 The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_result.json}{first comparison} triggered warnings for PQ and guard count. Each guard uses A0 with the corresponding prompt as its reference. M0 failed \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv}{clipping and darkness} with the common prompt, and clipping and brightness with the original prompt. Changing the prompt for M0 alone crossed none of the warning thresholds. We kept the configuration fixed.
 
-We retain \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{seed 20261201} and use 20261202 and 20261203 to measure training variability. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/07bfe1c10830dea72a702e30302470a6ca8707d1/artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json}{first repeat selected epoch 19}. The first repeat has \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json}{560 validation outputs from 80 sources}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json}{first scoring pass is complete}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json}{second repeat selected epoch 20}. Both repeats have the same \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json}{560 validation IDs}. The second scoring pass is pending.
+\subsection*{Training variability}
+We retained \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json}{the prespecified seed 20261201}. All three runs used the same fixed radar, data split, training schedule and validation clips. Their PQ point estimates met the margin, yet each run failed the clipping and brightness guards. The second also failed the airy guard.
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrl}\toprule
+Seed & PQ & SSIM & KL $\times 1000$ & FAD & Failed guards \\ \midrule
+20261201 & 7.60109 & 0.78908 & 0.75479 & 0.07887 & bright, clip \\
+20261202 & 7.59850 & 0.78989 & 0.75759 & 0.07832 & airy, bright, clip \\
+20261203 & 7.59783 & 0.78856 & 0.76221 & 0.07897 & bright, clip \\
+Mean & 7.59914 & 0.78918 & 0.75820 & 0.07872 &  \\
+Sample SD & 0.00172 & 0.00067 & 0.00375 & 0.00035 &  \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv}{Three training runs on the same 560 validation clips from 80 sources.} \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seeds_guards.csv}{Guard sensitivity.}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrr}\toprule
+Seed & $\Delta$PQ vs.\ A0 [95\% CI] & Clip & Without 1458848 \\ \midrule
+20261201 & $-0.04576 [-0.08143, -0.01634]$ & 0.08409 & $-0.03189$ \\
+20261202 & $-0.04835 [-0.08394, -0.01874]$ & 0.58826 & $-0.03035$ \\
+20261203 & $-0.04902 [-0.08481, -0.01976]$ & 0.34887 & $-0.03053$ \\
+\bottomrule\end{tabular}\par
+\href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seeds_contrasts.csv}{Paired differences across sources.} \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json}{Clipping sensitivity by source.}
+\end{minipage}\par
+
+Each interval resamples sources jointly across systems. The sample SD describes variation across training runs. In every run, omitting source 1458848 was the only single-source omission that brought clipping within bounds. We kept all sources in the main analysis. All three PQ intervals include losses exceeding the margin.
 
 \subsection*{Additional evaluation protocols}
 \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_C5_report.json}{C5 uses 50 separate MAESTRO performances}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/codex/v5-plan/artifacts/10_extension/v5/post_c3b/r05/protocol_external.json}{three conditions} cover 17 additional Detmold room responses, 17 peak-normalized inputs scaled by seven before clipping, and 16 high-shelf cuts of 18 dB at 6 kHz. Each condition uses different performances, limiting comparisons across conditions.

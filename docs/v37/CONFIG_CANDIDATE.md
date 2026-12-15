@@ -43,3 +43,7 @@ Mã gốc 15dcbfc791a89f2fdec7f8cec17091adc91f9a40. [Quy tắc và hash](../../a
 ## Kết quả xác nhận ngày 15/12/2026
 
 [Trên 60 nguồn MAESTRO](../../artifacts/10_extension/v5/post_c3b/r05/independent/result.json), ΔPQ so A0 là −0,19290 và punch +0,19929. M0 vượt yêu cầu SSIM và đạt giới hạn KL. [C4 đóng](NO_C4_REPORT.md). Các lần lặp lại đo độ ổn định, không chọn lại seed. SHA của candidate.json giữ nguyên sau khi biết kết quả.
+
+## Kiểm tra ba seed
+
+[Trên cùng 80 nguồn Val](../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv), PQ trung bình là 7,59914 và độ lệch chuẩn mẫu là 0,00172. [Cả ba lần đều trượt clip và bright](../../artifacts/10_extension/v5/post_c3b/r05/seeds_guards.csv). Seed 20261202 còn trượt airy. Giữ seed gốc 20261201 theo quy tắc đặt trước. Hai lần lặp không thay đổi quyết định đóng C4.

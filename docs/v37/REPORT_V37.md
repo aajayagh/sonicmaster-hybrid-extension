@@ -623,3 +623,58 @@ SHA-256 của checkpoint thứ hai là `f143ef55fb5b34f8a4212e34e3efa95925a839d6
 ### T6.1 · Đủ đầu ra PCM24 cho cả hai lần lặp
 
 **Lượt lặp cuối đã xuất đủ 560 clip trên 80 nguồn Val.** [Bản kê 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) có đủ SHA từng đầu ra, thời gian 1.232,58 giây và đỉnh cấp phát 757.650.432 byte trên GPU. [Lượt chấm CPU](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_2_package.json) dùng đúng bản kê này. Chưa có CI95, kết luận về biên PQ −0,05 hoặc hard gate cho các seed lặp trước khi tổng hợp cả ba.
+
+### T6.1 · Đủ hai bộ điểm lặp
+
+**Hai seed lặp đã chấm đủ 560 clip mỗi seed trên cùng 80 nguồn Val.** Lượt [20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval2/receipt.json) mất 3.474,83 giây, lượt [20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json) mất 3.642,42 giây trên CPU. Đây là chi phí chấm, không dùng để so tốc độ suy luận. Biên nhận xác minh đầu ra của từng seed. Các hiệu và CI95 được tính ở bước gộp.
+
+## T6.1 · Độ ổn định của M0 qua ba lần huấn luyện
+
+**Cả ba seed đều trượt clip và bright. Seed 20261202 còn trượt airy.** Giữ 20261201 theo [giao thức đã đăng ký](../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json). Ba lượt dùng chung radar, lịch v3, split, cách chấm và xuất PCM24. Epoch được chọn lần lượt là 20, 19 và 20. Số clip là 560 trên 80 nguồn lặp lại ở từng lượt.
+
+| 80 nguồn, 560 clip | PQ | SSIM | KL×1000 | FAD |
+| --- | ---: | ---: | ---: | ---: |
+| A0 | 7,64685 | 0,59811 | 0,84368 | 0,13276 |
+| 20261201 | 7,60109 | 0,78908 | 0,75479 | 0,07887 |
+| 20261202 | 7,59850 | 0,78989 | 0,75759 | 0,07832 |
+| 20261203 | 7,59783 | 0,78856 | 0,76221 | 0,07897 |
+| Trung bình ba seed | 7,59914 | 0,78918 | 0,75820 | 0,07872 |
+| Độ lệch chuẩn mẫu | 0,00172 | 0,00067 | 0,00375 | 0,00035 |
+
+[Điểm từng seed và độ lệch chuẩn mẫu](../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv). Độ lệch chuẩn mẫu dùng ba giá trị của V5, mỗi lượt có cùng trọng số. A0 chỉ là mốc. FAD của mỗi hệ dùng toàn bộ embedding của hệ và tập sạch. Trung bình qua seed là trung bình ba FAD riêng. Không ghép các lần huấn luyện thành một hệ mới.
+
+| Seed | ΔPQ so A0 [CI95] | Biên −0,05 | Guard trượt | Hard gate |
+| --- | ---: | ---: | ---: | ---: |
+| 20261201 | −0,04576 [−0,08143, −0,01634] | Đạt | bright, clip | Trượt |
+| 20261202 | −0,04835 [−0,08394, −0,01874] | Đạt | airy, bright, clip | Trượt |
+| 20261203 | −0,04902 [−0,08481, −0,01976] | Đạt | bright, clip | Trượt |
+
+[Hiệu ghép theo nguồn](../../artifacts/10_extension/v5/post_c3b/r05/seeds_contrasts.csv). Mỗi CI95 dùng 10.000 lượt ghép theo nguồn, seed 42. Biên PQ áp cho điểm ước lượng. Hard gate gồm SSIM, KL và toàn bộ guard đủ mẫu. Khoảng tin cậy theo nguồn mô tả biến thiên trên tập bản nhạc, khác với độ lệch chuẩn do huấn luyện.
+
+| So A0 [CI95] | ΔSSIM | ΔKL×1000 | ΔFAD | Tâm jackknife ΔFAD nếu dùng |
+| --- | ---: | ---: | ---: | ---: |
+| 20261201 | +0,19097 [0,17747, 0,20438] | −0,08889 [−0,11585, −0,06218] | −0,05389 [−0,05068, −0,02804] | −0,03936 |
+| 20261202 | +0,19178 [0,17824, 0,20534] | −0,08610 [−0,11295, −0,05860] | −0,05443 [−0,05101, −0,02846] | −0,03974 |
+| 20261203 | +0,19044 [0,17690, 0,20389] | −0,08147 [−0,10933, −0,05450] | −0,05378 [−0,05075, −0,02807] | −0,03941 |
+
+Với FAD, CI95 jackknife 20 nhóm theo W2 dùng tâm hiệu chỉnh ở cột cuối. Hiệu điểm FAD gộp có thể nằm ngoài CI này. Bảng chi tiết giữ riêng hai giá trị.
+
+| ΔPQ so A0 [CI95] | Có reverb, 79 nguồn / 214 clip | Không reverb, 80 nguồn / 346 clip |
+| --- | ---: | ---: |
+| 20261201 | −0,11263 [−0,15374, −0,07997] | −0,00441 [−0,05296, 0,03390] |
+| 20261202 | −0,11626 [−0,15777, −0,08323] | −0,00635 [−0,05462, 0,03190] |
+| 20261203 | −0,11397 [−0,15402, −0,08197] | −0,00885 [−0,05803, 0,02916] |
+
+Cả ba khoảng của nhóm có reverb nằm dưới −0,05. Cả ba khoảng của nhóm không có reverb chứa 0. Hai nhóm có chung một số nguồn nên không suy ra kiểm định tương tác từ các khoảng riêng.
+
+| Seed | Clip [CI95] | Bright [CI95] | ΔPQ so 20261201 [CI95] |
+| --- | ---: | ---: | ---: |
+| 20261201 | +0,08409 [−0,04607, 0,09920] | +0,06282 [−0,01358, 0,18331] | Mốc |
+| 20261202 | +0,58826 [−0,04468, 0,66916] | +0,06079 [−0,02162, 0,18270] | −0,00259 [−0,00456, −0,00075] |
+| 20261203 | +0,34887 [−0,04504, 0,39836] | +0,05875 [−0,03219, 0,19701] | −0,00326 [−0,00554, −0,00132] |
+
+[Guard và độ nhạy](../../artifacts/10_extension/v5/post_c3b/r05/seeds_guards.csv). Clip có 96 clip từ 63 nguồn và bright có 30 clip từ 28 nguồn. Bảng dùng đủ nguồn, không loại ngoại lai. PQ trung bình ít thay đổi giữa các lần huấn luyện. Mức vượt ngưỡng của clip dao động mạnh, từ +0,08409 đến +0,58826. [Báo cáo gộp](../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json).
+
+### Độ nhạy giữa các lần lặp
+
+Ở cả ba lượt, 1458848 là nguồn duy nhất trong 63 nguồn khiến kết luận về clip đổi khi bỏ riêng. Sau phép bỏ thử này, clip lần lượt là −0,03189, −0,03035 và −0,03053. Với bright, mỗi lượt có 3 trong 28 phép bỏ nguồn đổi kết luận, gồm 1466090 và 1806770 ở cả ba lượt. Airy của seed 20261202 là +0,06549 [−0,01513, 0,15315] trên 27 clip thuộc 26 nguồn. Bỏ riêng 1234846 hoặc 632410 làm airy về +0,03648 hoặc +0,03319. Đây là phân tích độ nhạy, không thay đổi mẫu chính. Không kết luận toàn bộ khác biệt giữa các seed bắt nguồn từ một tệp.

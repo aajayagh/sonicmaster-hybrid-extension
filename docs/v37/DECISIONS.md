@@ -145,3 +145,11 @@
 - 06:15 VN. Sau xác nhận COMPLETE của Kaggle, đã đối chiếu [lượt xuất 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) với bản kê 20261202, cùng thứ tự 560 ID và cùng phiên bản thư viện. Đã gửi seedeval2-r2 đúng một lần trên CPU tại hoangan269. Các tệp Python của hai gói chấm giống nhau. Chưa thu quyền repval khi lượt chấm còn cần dữ liệu.
 
 - 06:56 VN. Trong lúc chấm lượt lặp cuối, chuẩn bị bảng độ ổn định cho từng nhóm Val. Chép trung bình và độ lệch chuẩn mẫu do Kaggle tính ở by_group, đối chiếu thứ tự ba seed. Tách biến thiên giữa lần huấn luyện và CI95 của từng hiệu theo nguồn. Đây là thay đổi cách trình bày trước khi có kết quả, giữ nguyên tiêu chí, mẫu và mô hình.
+
+- 15/12, 07:18 VN. [Lượt chấm 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval2/receipt.json) đã hoàn thành trên cùng 560 ID và cùng phiên bản với 20261202. Thu hồi quyền Val cuối của hoangan269, xác minh HTTP 403 từ tài khoản đọc. Cả 14 quyền tạm đều có biên nhận thu hồi và kiểm từ phía đọc.
+- 07:19 VN. Chuyển đúng tám tệp đã kiểm SHA gồm điểm, embedding và biên nhận. Lần hỏi trạng thái trước khi tải lên xong trả 403. Tải lên kết thúc thành công, xác minh READY, riêng tư, không có người cộng tác và đủ kích thước từng tệp. Chỉ tải lên một lần.
+- 07:20 VN. Đã gửi một CPU seedeval3-r2 trên maitvng, không Internet. Gói gộp giữ nguyên mã băm candidate.json và điểm mốc A1. Giữ 20261201 theo đăng ký.
+
+- 15/12, 07:28 VN. Đã kiểm [báo cáo gộp](../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json) của ba seed. Cả ba seed đều trượt clip và bright. Seed 20261202 còn trượt airy. Giữ nguyên M0-PCM24 với 20261201. T6 hoàn tất trên dữ liệu hợp lệ hiện có. Không thay đổi lựa chọn hoặc hai điều kiện đã trượt ở T9.
+
+- 07:28 VN. Đã đối chiếu trạng thái của năm nguồn gắn ngoài, kiểm hai gói và lịch sử gửi. Sau khi khép T6, gửi long-r1 và c5-r1 qua cùng bộ điều phối, mỗi lượt một GPU của maitvng. C5 dùng 50 bản riêng, bài dài dùng lại 10 bản từ nhóm 60 nguồn đã xác nhận. Không gộp các nhóm. Bổ sung chỉ báo tiến độ theo nhóm và theo số clip vào bộ đọc log, vẫn dùng trạng thái API để xác nhận kết thúc.

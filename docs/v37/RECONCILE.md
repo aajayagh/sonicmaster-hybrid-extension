@@ -19,7 +19,7 @@
 | C3d.6 | DONE. Đã xác minh [8 ca thử](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_parity.json) và 560 clip. [Tăng loss 22,78%](../../artifacts/10_extension/v5/post_c3b/r05/codec0/codec_paired.json). |
 | C3e | Đã đủ [2.940 đoạn ngoài fold](../../artifacts/10_extension/v5/post_c3b/r05/c3e/risk.json). Đã kiểm [chính sách M3 trên 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/m3route0/policy.json). [PCM16](../../artifacts/10_extension/v5/post_c3b/r05/m30/result.json) và [PCM24](../../artifacts/10_extension/v5/post_c3b/r05/m31/result.json) đã xong. Không đạt ngưỡng giảm loss. |
 | M | [M1, M2, M3 và EnvA0](../../artifacts/10_extension/v5/post_c3b/r05/methods/comparison.md) đã xong. [Cả hai κ dương đều ngoài miền PQ của M1](../../artifacts/10_extension/v5/post_c3b/r05/env_result.json). |
-| Xác nhận | [Độc lập T6.2](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) đã xong, trượt PQ và punch. [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) mô tả hai bài. Đã có điểm riêng seed 20261202, chưa đủ ba seed. |
+| Xác nhận | [Độc lập T6.2](../../artifacts/10_extension/v5/post_c3b/r05/confirm/decision.json) đã xong, trượt PQ và punch. [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) mô tả hai bài. [Cả ba seed](../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv) đều đã chấm và gộp, không lượt nào đạt toàn bộ guard. |
 | C4 | [ĐÓNG](NO_C4_REPORT.md). Trượt điều kiện Val và điều kiện độc lập. Chưa thực hiện hai phép kiểm notebook. |
 
 ## Bảng đầu plan cuối
@@ -32,7 +32,7 @@
 | P0 W1–W5 | DONE phần có dữ liệu. plan_followup, docs/v5_plan/REPORT.md, docs/v36/REPORT_V36.md và artifacts/v36/medley. Ba bản đầy đủ còn thiếu. |
 | P1.1–P1.4 B3, B4, B5, W4 | DONE. plan_followup/b3,b4,b5 và artifacts/v36/blind_prompt. |
 | P1.5 B6 | DONE trên Kaggle dù bảng cũ ghi chưa chạy. Hai Stage 2 r1, score-r2 và [tính lại CI](../../artifacts/10_extension/v5/post_c3b/r05/b6/b6_paired.json). |
-| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình qua gate. C4 đóng. C5 đã chuẩn bị. [Gói nghe Val](LISTENING_PACK.md) đã kiểm, chưa thu phiếu. |
+| C rồi D | C1, C2, C3-data đã có receipts. C3 có 4 SHA và split. C3b không chọn được cấu hình qua gate. C4 đóng. Đã gửi C5 và bài dài. [Gói nghe Val](LISTENING_PACK.md) đã kiểm, chưa thu phiếu. |
 
 ## Đĩa và Git từ 10/12
 
@@ -98,3 +98,13 @@ Sau khi đối chiếu, chủ tài nguyên thu hồi năm quyền VIEWER cho nth
 ## T6.1 ngày 15/12, 06:15 VN
 
 Bản kê 20261203 có SHA-256 `1ad05e68511578707169b3e9f591b5420178b77c84d5eb395821c300708602a0`, khớp [gói CPU](../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_2_package.json). Đã đối chiếu mã, SHA biên nhận huấn luyện và SHA giao thức với gói render đã gửi. Cả hai lượt có cùng 560 ID thuộc 80 nguồn. Âm thanh và trọng số lặp vẫn ở Kaggle riêng tư. Trong 14 quyền đọc tạm, 13 đã thu và có biên nhận từ chối truy cập. Còn một quyền Val để chấm seed thứ hai.
+
+## T6.1 ngày 15/12, 07:20 VN
+
+[Điểm 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seedeval2/receipt.json) khớp SHA bản kê GPU, ứng viên, giao thức và phiên bản bộ chấm. Biên nhận CPU có SHA-256 `e71719afbc1c217fa2c64bff4847ab89b25bbf514fa3f6f4660cae5890d37d4f`. Trước khi gộp, đã kiểm SHA cả tám tệp của hai seed lặp. Đã đối chiếu bản kê chuyển điểm `a3f4d5b4cad7d80175b0b4cbaf421c3df38dd709c946754bf684782a1dda5646` với [nhật ký](ACCESS.jsonl) và gói gửi trên tài khoản chính. Không chuyển audio hoặc checkpoint.
+
+Quyền đọc Val cuối đã đóng. Danh sách quyền tạm không còn mục nào đang hoạt động. Mỗi thao tác thu hồi đều có kiểm chứng từ phía tài khoản đã từng được cấp quyền.
+
+## T6.1 · Báo cáo ba seed
+
+Kết quả [seedeval3-r2](../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json) có SHA-256 \`230ce726e82f774c9bddbfb42760a09cd9d05202d4642423e3822965dc45fd83\`. Khớp đầu vào gốc A1 và hai lần lặp. Đã kiểm 30 dòng điểm, 125 dòng hiệu ghép, 45 dòng guard và 25 dòng trung bình cùng độ lệch chuẩn mẫu. Không gộp số nguồn qua các lần lặp.

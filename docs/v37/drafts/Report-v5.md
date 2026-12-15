@@ -322,7 +322,28 @@ Trên [80 nguồn, 560 clip](../../../artifacts/10_extension/v5/post_c3b/r05/m1t
 
 Mỗi bộ [guard](../../../artifacts/10_extension/v5/post_c3b/r05/blind_guards.csv) dùng A0 với prompt tương ứng làm mốc. A0 so với chính nó không có vi phạm. M0 với prompt chung trượt clip (+0,25697) và dark (+0,05513). M0 với prompt gốc trượt clip và bright. Số vi phạm giữa hai phiên bản M0 bằng nhau. [Nhóm reverb](../../../artifacts/10_extension/v5/post_c3b/r05/blind_result.json) có ΔPQ M0 chung − A0 chung −0,12385 trên 214 clip, nhóm còn lại −0,02371 trên 346 clip. Không tinh chỉnh mô hình theo phép đo này.
 
-Theo [giao thức đa seed](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json), nhóm giữ 20261201 làm seed gốc. Hai lượt huấn luyện lặp 20261202 và 20261203 dùng cùng radar và cách chia nguồn. [Lượt 20261202](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261202/receipt.json) đã chọn epoch 19, [xuất](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval11/seeds_manifest.json) và [chấm 560 clip của 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json). [Lượt 20261203](../../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) chọn epoch 20, đã [xuất đủ 560 clip PCM24](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) và [gửi chấm](../../../artifacts/10_extension/v5/post_c3b/r05/seed_evaluation_2_package.json). Cần điểm trên toàn bộ Val cho cả ba seed để báo trung bình và độ lệch chuẩn mẫu. Không chọn lại seed theo các điểm này.
+### Độ ổn định qua ba seed
+
+**Cả ba seed đều trượt clip và bright. Seed 20261202 còn trượt airy.** Cả ba lượt M0 dùng cùng 560 clip từ 80 nguồn Val, cùng radar, γ=1, F111, κ=0 và PCM24. Nhóm giữ seed gốc 20261201 theo [quy tắc đã đăng ký](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_seed_execution.json).
+
+| 80 nguồn, 560 clip | PQ | SSIM | KL×1000 | FAD |
+| --- | ---: | ---: | ---: | ---: |
+| A0 | 7,64685 | 0,59811 | 0,84368 | 0,13276 |
+| 20261201 | 7,60109 | 0,78908 | 0,75479 | 0,07887 |
+| 20261202 | 7,59850 | 0,78989 | 0,75759 | 0,07832 |
+| 20261203 | 7,59783 | 0,78856 | 0,76221 | 0,07897 |
+| Trung bình ba seed | 7,59914 | 0,78918 | 0,75820 | 0,07872 |
+| Độ lệch chuẩn mẫu | 0,00172 | 0,00067 | 0,00375 | 0,00035 |
+
+[Trung bình và độ lệch chuẩn mẫu của ba lượt](../../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv). A0 chỉ là mốc. Mỗi FAD được tính trên embedding gộp của một lượt.
+
+| Seed | ΔPQ so A0 [CI95] | Biên −0,05 | Guard trượt | Hard gate |
+| --- | ---: | ---: | ---: | ---: |
+| 20261201 | −0,04576 [−0,08143, −0,01634] | Đạt | bright, clip | Trượt |
+| 20261202 | −0,04835 [−0,08394, −0,01874] | Đạt | airy, bright, clip | Trượt |
+| 20261203 | −0,04902 [−0,08481, −0,01976] | Đạt | bright, clip | Trượt |
+
+[Hiệu ghép, CI95 theo 80 nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seeds_contrasts.csv) · [Guard theo từng thuộc tính](../../../artifacts/10_extension/v5/post_c3b/r05/seeds_guards.csv). PQ trung bình ít thay đổi giữa các lần huấn luyện. Mức vượt ngưỡng của clip dao động mạnh, từ +0,08409 đến +0,58826. Ở cả ba lượt, chỉ khi bỏ riêng 1458848 thì kết luận về clip mới đổi. Giữ nguyên nguồn này trong điểm chính. [Đối chiếu từng nguồn](../../../artifacts/10_extension/v5/post_c3b/r05/seedeval3/result.json).
 
 ### MedleyDB Sample
 

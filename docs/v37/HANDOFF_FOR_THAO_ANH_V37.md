@@ -16,6 +16,6 @@
 
 **Kiểm tra bổ sung.** [Prompt chung](../../artifacts/10_extension/v5/post_c3b/r05/blind_contrasts.csv) cho ΔPQ −0,06198 so A0 cùng prompt, trượt clip và dark. [MedleyDB](../../artifacts/10_extension/v5/post_c3b/r05/medley/medley_descriptive.json) cho ΔPQ +0,22658 trên Rainfall và −0,20032 trên Scotch Morris. Hai bài chỉ có giá trị mô tả. [Còn thiếu ba bản phối](BLOCKED_FOR_BAO.md).
 
-**Độ ổn định và phạm vi còn lại.** [Seed 20261202](../../artifacts/10_extension/v5/post_c3b/r05/seedeval1/receipt.json) đã chấm đủ 560 clip. [Seed 20261203](../../artifacts/10_extension/v5/post_c3b/r05/seed20261203/receipt.json) đã chọn epoch 20, [xuất đủ 560 clip](../../artifacts/10_extension/v5/post_c3b/r05/seedeval12/seeds_manifest.json) và đã gửi chấm. Chưa đủ số đa seed, C5 hoặc bài dài. [Gói nghe](LISTENING_PACK.md) đã kiểm, chưa phát phiếu. Hai tập khóa vẫn đóng.
+**Độ ổn định.** [Ba seed](../../artifacts/10_extension/v5/post_c3b/r05/seeds_stability.csv) có PQ trung bình 7,59914, độ lệch chuẩn mẫu 0,00172. Cả ba seed đều trượt clip và bright. Seed 20261202 còn trượt airy. Giữ 20261201. [Gói nghe](LISTENING_PACK.md) đã kiểm, chưa thu phiếu.
 
 [Báo cáo](REPORT_V37.md) · [Lý do đóng C4](NO_C4_REPORT.md) · [Kiểm tra từ Git](REPRODUCE.md) · [Tiến độ](STATE.md)
