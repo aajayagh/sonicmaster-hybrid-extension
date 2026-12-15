@@ -112,6 +112,24 @@ class Roster(unittest.TestCase):
         self.assertEqual(prior['datasets']+[trial.TRANSFER],summary['datasets'])
         self.assertEqual((len(summary['kernels']),len(summary['datasets'])),(11,9))
 
+    def test_concurrent_roles_reject_unknown_or_training(self):
+        from .shared_capacity import concurrent_cpu
+        for other,key in [('r16','fitboth'),('r16','fits'),('r16','part0')]:
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                concurrent_cpu(None,trial.job(key)['ref'],other)
+        with self.assertRaises(ValueError):
+            concurrent_cpu(None,trial.views.job('views')['ref'],'r15')
+        with self.assertRaises(ValueError):
+            concurrent_cpu(None,trial.PRIMARY+'/sc203-v38-r16-unknown-r1','r16')
+
+    def test_early_receipts(self):
+        from .audit15 import extraction
+        from .training16 import inspect
+        vr,_=trial.views.protocol()
+        rev,spec=trial.protocol()
+        self.assertEqual(extraction(vr),trial.read(trial.views.RUN/'extraction.json'))
+        self.assertEqual(inspect(rev,spec),trial.read(trial.RUN/'training.json'))
+
     def test_prior_package(self):
         old=trial.unpack((trial.PREV/'packages'/trial.previous.job('summary')['slug']/'kernel.py').read_bytes())
         names=set(old)|{'spec15.json','utility15.json','lock15.json','scripts/v38/worker15.py',

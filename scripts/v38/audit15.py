@@ -31,6 +31,35 @@ def check_package(name,target,index,files,logs):
     return verified
 
 
+def extraction(rev):
+    """Publish the generation receipt separately from subsequent waveform scoring."""
+    pin=audit('views')
+    proof=check_views()
+    plan=job('views')
+    remote=read(collected('views')/'remote.json')
+    ticket=read(receipt('views'))
+    ack=read(LOCAL/'submitted'/plan['slug'])
+    require(remote==dict(ref=plan['ref'],version=1,sha256=pin['sha'],private=True,
+                         gpu=True,internet=False),'GPU isolation')
+    require(ticket['ref']==remote['ref'] and ticket['job_sha']==pin['sha'] and ticket['gpu'] and
+            ticket['quota']['available_hours']>=1.25 and 0<=ticket['gpu_active']<2 and
+            0<=ticket['cpu_active']<=5 and all(ack[k]==v for k,v in ticket.items()),'GPU lease')
+    lines=[l for l in (D/'LEASE.md').read_text().splitlines() if plan['ref']+' · GPU' in l]
+    require(len(lines)==1 and pin['sha'] in lines[0] and ticket['time'] in lines[0],'launch receipt')
+    require(proof['revision']==pin['source']['revision']==rev,'GPU registration')
+    card=dict(remote=remote,rejected=None,time=ticket['time'],ack=ack['acknowledged'],
+              metadata=pin['meta'],source=pin['source'],proof=proof)
+    return dict(run_id='r15',stage='extraction_only',protocol_commit=rev,protocol=PROOF,jobs=[card],
+                gpu_seconds=proof['elapsed'],interpretation='Three inverse views per clip. No validation score.')
+
+
+def export_extraction():
+    record=extraction(protocol(True)[0])
+    target=RUN/'extraction.json'
+    hold(target,(json.dumps(record,indent=2,allow_nan=False)+'\n').encode())
+    print('Verified extraction',record['gpu_seconds'],digest(target))
+
+
 def receipts(rev):
     logs = [json.loads(x) for x in (D/'ACCESS.jsonl').read_text().splitlines()]
     spec=read(RUN/'protocol.json')
@@ -129,7 +158,10 @@ def receipts(rev):
     require(0 < elapsed < LIMIT, 'time budget')
     require(0<views['elapsed']<GPU_LIMIT and sum(c['remote']['gpu'] for c in cards)==1, 'GPU budget')
     require(reduction['time']<=cards[-1]['time'], 'premature summary')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,prior_training=spec['inputs']['r13_training'],
+    early=read(RUN/'extraction.json')
+    require(early==extraction(rev) and early['jobs']==cards[:1],'original extraction')
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,extraction=digest(RUN/'extraction.json'),
+                prior_training=spec['inputs']['r13_training'],
                 waves=waves,stage=reduction,cpu_worker_wall_seconds=elapsed,gpu_seconds=views['elapsed'],
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')
 

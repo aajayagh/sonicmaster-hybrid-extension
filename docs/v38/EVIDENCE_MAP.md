@@ -197,3 +197,12 @@ Dữ liệu đã chạm gồm 420 nguồn train, 2.940 đoạn ngoài fold và 8
 | y75k5 | −0,027375 [−0,061006 … +0,000559] | +0,191469 [+0,177844 … +0,205010] | −0,001853 [−0,002465 … +0,000365] | −0,002743 |
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) · [Huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r13/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r13/review_tables.md) · [Phản biện](SELF_REVIEW_R13.md)
+
+## R15 và R16 · Chỉ có bằng chứng trung gian
+
+| Câu hỏi | Nguồn đã chạm | Đã làm | Chưa kết luận |
+|---|---|---|---|
+| [R15](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) đã hoàn nguyên đủ ba phép biến đổi chưa? | Cùng 80 nguồn Val, 560 đoạn mỗi phép | [Biên nhận GPU](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) có 3 lần dự đoán bổ sung, 1.680 SHA trong bản kê riêng, đã kiểm 8 trường hợp. | Chưa gộp hoặc tính KTC cho 5 ứng viên và 154 đối chứng. |
+| [R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) có đủ ba bộ dự báo phân vị không? | Cùng 420 nguồn train, 2.940 crop 5 giây học riêng từng mô hình. Trọng số không vào Git. | [Ba biên nhận](../../artifacts/10_extension/v5/post_c3b/r16/training.json) có cùng thứ tự mẫu, 26.307 tham số, 10 epoch, 2.100 bước mỗi bộ dự báo, cả hai quyền đã đóng 403. | Chưa tính chất lượng, các KTC hoặc lợi ích độ rộng phân vị trên Val. |
+
+Hai bước không thêm tập xác nhận. Đã đăng ký 11 vòng từ R06 tới R16 với tổng 174 phương án mới. Lượt dự đoán trung gian và mạng phụ huấn luyện không cộng thêm vào số chính sách. Số đã đánh giá đủ phải theo từng kết quả gộp riêng.

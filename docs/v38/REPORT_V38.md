@@ -194,3 +194,9 @@ Tất cả 24 so sánh cùng ngưỡng với t, v, w, c, e và i có khoảng da
 Qua chín vòng R06–R14, 144 biến thể đã đăng ký, 128 được đo ít nhất một phần, 124 đã phân tích đầy đủ gồm 26 ứng viên, 96 đối chứng và hai lựa chọn chẩn đoán. R14 kết thúc trước R13 và không đưa các hệ mới của R13 vào tối ưu. Các kết quả R13 không thay quyết định của R14.
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) · [Huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r13/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r13/review_tables.md) · [Phản biện](SELF_REVIEW_R13.md)
+
+## Tiến độ R15 và R16 trước khi gộp
+
+[R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) hoàn thành phần dự đoán đổi dấu, đổi kênh và kết hợp. [R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json) đã huấn luyện xong ba mạng dự đoán mức phổ sạch. Các mạng cùng số tham số và thứ tự mẫu. Chỉ mạng sử dụng hai tín hiệu được dùng cho hai cách sửa đề xuất. Hai mạng một tín hiệu là đối chứng. Giữ nguyên M0 và bộ chỉnh R13.
+
+Đã đăng ký trước tổng cộng 174 phương án qua 11 vòng kể cả 25 phương án R15 và 5 phương án R16. Không dùng thời gian chạy, loss trên train hay số lần dự đoán làm bằng chứng tăng chất lượng. Mốc đủ kết luận vẫn là R14. Không có xác nhận mới hoặc chấm chính thức ở mốc này.

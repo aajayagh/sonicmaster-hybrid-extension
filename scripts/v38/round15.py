@@ -342,6 +342,11 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
+                if ref.startswith(owner+'/sc203-v38-r16-'):
+                    from .shared_capacity import concurrent_cpu
+                    concurrent_cpu(api,ref,'r16')
+                    cpu+=1
+                    continue
                 from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
                 assert ref.startswith(owner+'/sc203-')
                 if ref.startswith(owner+'/sc203-v38-'):

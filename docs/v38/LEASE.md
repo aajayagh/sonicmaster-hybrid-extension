@@ -245,3 +245,19 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 - 2026-12-15T21:49:10+07:00 gianghuongtruong/sc203-v38-r16-fits-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 c74bdb65d867e2abc8b4445c7836936cd691f03354d838037cc2249f60e17dd9.
 
 - 2026-12-15T21:49:31+07:00 vyonle/sc203-v38-r16-fitx-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 25fd774e5e98016e28c180153dd8324634ad978f14f2decdc3d7760d943aa378.
+
+- 2026-12-15T22:04:33+07:00 maitvng/sc203-v38-r15-neg-r1 · CPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.55710 giờ GPU. SHA-256 80bd55c6ebb07a96226f1c5724ce6a8a4e31418c00eb07f4d0df3720929143b9.
+
+- 2026-12-15T22:05:28+07:00 maitvng/sc203-v38-r15-lr-r1 · CPU · 1 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.55710 giờ GPU. SHA-256 b117b21124ebde238e07f2e16688fdfe30507f417bf8e4a05037f593ded5ae10.
+
+- 2026-12-15T22:07:27+07:00 maitvng/sc203-v38-r15-neglr-r1 · CPU · 2 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.55710 giờ GPU. SHA-256 c151dfdbf201bf238fca8de956ae39db6763db2ce5d6fb18b8fd51efca2c06b6.
+
+- 2026-12-15T22:10:22+07:00 maitvng/sc203-v38-r15-anchor-r1 · CPU · 3 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.55710 giờ GPU. SHA-256 7c585bb1a95852d8eb9fd7695d026073d02db72f96b04613d5ff85056ef42ac8.
+
+- 2026-12-15T22:11:56+07:00 maitvng/sc203-v38-r15-g100k5-r1 · CPU · 4 CPU và 1 GPU kể cả hàng đợi. Quota API còn 0.55710 giờ GPU. SHA-256 a14d021e55b76b56c68fcf03f8ab8baec6a81c1a934368ebb517089e66447d30.
+
+## R15 và R16 · Các bước GPU đã đóng
+
+[Trích xuất R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) v1 đúng SHA, 3568.36773898 giây trong worker. Không có chia sẻ tín hiệu. Năm phiên CPU đã có xác nhận riêng. Hai lần 429 xảy ra ở bước đọc trạng thái trước khi ghi vé của neglr và anchor. Không có phiên trùng.
+
+[Huấn luyện R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json) gồm ba worker v1, tổng 1586.68695166 giây bên trong worker. Thời gian cộng qua các worker có chạy song song, không tính hàng đợi hoặc khởi tạo nền tảng. Quyền tạm trên bộ crop 14232926 đã thu hồi sau khi thu đủ phần từng người. gianghuongtruong bị từ chối 403 lúc 22:08:59 VN, vyonle bị từ chối 403 lúc 22:10:28 VN. API chủ gốc xác nhận còn riêng tư và 0 cộng tác viên lúc 22:10:52 VN. Đối chiếu [biên nhận quyền](ACCESS.jsonl). Không cộng chi phí lần nữa khi gộp kết quả.

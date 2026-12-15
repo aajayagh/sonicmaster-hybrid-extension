@@ -145,3 +145,12 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 ### Kiểm phụ thuộc nếu cần xác nhận
 
 Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số đã có. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.
+
+### Đối chiếu biên nhận GPU trước số liệu cuối
+
+Trên máy điều phối với bộ đệm gốc, dùng các lệnh sau để kiểm biên nhận. Lệnh từ chối ghi đè nội dung khác. [R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) chỉ chứa dấu kiểm đầu ra GPU. [R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json) ghi SHA của ba tệp mạng, đường học, mã gói và thời gian. Bộ kiểm đầy đủ về sau so các bản ghi này với các hàng đầu của biên nhận cuối. Hai bước không ghi điểm phục hồi.
+
+~~~sh
+"$P" -B -c 'from scripts.v38.audit15 import export_extraction; export_extraction()'
+"$P" -B -m scripts.v38.training16
+~~~

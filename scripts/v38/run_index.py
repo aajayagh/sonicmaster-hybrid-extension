@@ -99,6 +99,13 @@ def entries(through=None):
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
         mixed=name in ('r13','r15','r16')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
+        if name in ('r15','r16'):
+            stage='training' if name=='r16' else 'extraction'
+            early,_,early_sha=record(root+'/'+stage+'.json')
+            prefix=3 if name=='r16' else 1
+            check(early_sha==rec[stage] and early['protocol_commit']==reg and
+                  early['protocol']==registration and early['jobs']==systems[:prefix] and
+                  early['gpu_seconds']==rec['gpu_seconds'],name+' preliminary receipt mismatch')
         if name=='r16':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R16 allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,'R16 devices')

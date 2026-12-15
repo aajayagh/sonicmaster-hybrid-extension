@@ -142,7 +142,11 @@ def receipts(rev):
     gpu=sum(c['proof']['elapsed'] for c in cards if c['remote']['gpu'])
     require(0<gpu<GPU_LIMIT and sum(c['remote']['gpu'] for c in cards)==3,'GPU budget')
     require(reduction['time']<=cards[-1]['time'], 'premature summary')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,prior_training=spec['inputs']['r13_training'],
+    from .training16 import inspect
+    early=read(RUN/'training.json')
+    require(early==inspect(rev,spec) and early['jobs']==cards[:len(FITS)],'original training')
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,training=digest(RUN/'training.json'),
+                prior_training=spec['inputs']['r13_training'],
                 waves=waves,stage=reduction,cpu_worker_wall_seconds=elapsed,gpu_seconds=gpu,networks=networks,
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')
 

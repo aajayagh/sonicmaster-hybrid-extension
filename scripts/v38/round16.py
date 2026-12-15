@@ -379,13 +379,14 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
+                if ref.startswith(owner+'/sc203-v38-r15-'):
+                    from .shared_capacity import concurrent_cpu
+                    concurrent_cpu(api,ref,'r15')
+                    cpu+=1
+                    continue
                 from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
                 assert ref.startswith(owner+'/sc203-')
-                if ref.startswith(owner+'/sc203-v38-'):
-                    intents=views.LOCAL/'jobs'/ref.split('/')[-1]
-                    assert ref.startswith(owner+'/sc203-v38-r15-') and intents.exists()
-                    prior=read(intents)
-                    assert prior['ref']==ref and prior['owner']==owner
+                assert not ref.startswith(owner+'/sc203-v38-')
                 req=ApiGetKernelRequest()
                 req.user_name,req.kernel_slug=ref.split('/')
                 with api.build_kaggle_client() as client:
