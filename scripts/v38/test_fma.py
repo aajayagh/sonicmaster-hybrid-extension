@@ -56,5 +56,26 @@ class RangeProtocol(unittest.TestCase):
                 decode(unsafe,info,len(unsafe)+42)
 
 
+class CatalogVocalFields(unittest.TestCase):
+    def test_indicators_are_distinct(self):
+        from .fma_voice_fields import describe,indicator
+        rows=[(True,False,False,True),(False,True,True,False),(True,True,False,False),
+              (False,False,False,False),(False,False,True,False)]
+        meta=describe(rows)
+        self.assertEqual([meta[k] for k in ('both','flag_only','genre_only','neither')],[1,1,1,2])
+        self.assertEqual(meta['instrumental_with_language_or_lyricist'],2)
+        self.assertEqual(meta['none_of_the_four'],1)
+        self.assertFalse(indicator('0'))
+        self.assertTrue(indicator('1'))
+        for value in ('','true','2','instrumental',None):
+            with self.assertRaises(ValueError):
+                indicator(value)
+
+    def test_unknown_fields_are_not_converted_to_boolean(self):
+        from .fma_voice_fields import describe
+        with self.assertRaises(ValueError):
+            describe([(False,None,False,False)])
+
+
 if __name__=='__main__':
     unittest.main()

@@ -20,7 +20,7 @@ def bindings():
 
 def frozen_weights(last):
     weights=bindings()
-    for tag in ('r16','r18'):
+    for tag in ('r16','r18','r20'):
         if tag>last:
             continue
         spec=committed(tag,'protocol')
@@ -45,14 +45,16 @@ def verify_cache(last='r15'):
         paths[role]=root/'r16/collected'/role/'network.npz'
     for role in ('fitphase','fitreal','fitpower'):
         paths[role]=root/'r18/collected'/role/'network.npz'
+    for role in ('fitpair','fitinput','fitteacher'):
+        paths[role]=root/'r20/collected'/role/'network.npz'
     for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
-    require(last in ('r15','r16','r17','r18'),'unsupported roster')
-    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18') if n<=last}
+    require(last in ('r15','r16','r17','r18','r20'),'unsupported roster')
+    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18','r20') if n<=last}
     direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
     routes={}
     def rule(arm,role,kept):
@@ -77,7 +79,7 @@ def registry(last):
         role='cohort_rank' if arm.startswith('R1_matched_') else 'train_threshold'
         require(arm.endswith(('k5','k0')),'unknown risk version')
         rule(arm,role,'k05' if arm.endswith('k5') else 'M0')
-    for r in ('r11','r13','r15','r16','r17','r18'):
+    for r in ('r11','r13','r15','r16','r17','r18','r20'):
         if r not in registers:
             continue
         spec=registers[r]
@@ -95,7 +97,7 @@ def registry(last):
     return direct,routes,registers[last]
 
 
-def dependencies(last):
+def plan_outputs(last):
     direct,routes,spec=registry(last)
     controls=set(spec['control_names'])
     require({'A0','M0','paired','k05'}<=controls,'anchors absent')
@@ -109,12 +111,17 @@ def dependencies(last):
         plans[proposal]=dict(comparators=len(controls),evaluated_policies=len(arms),
                              direct_outputs=sorted(required),intermediate_only=sorted(required-arms),
                              routed=len(arms&set(routes)))
+    return plans
+
+
+def dependencies(last):
+    plans=plan_outputs(last)
     return dict(stage='design_only',protocol=SOURCES[last,'protocol'][2],models=frozen_weights(last),plans=plans)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

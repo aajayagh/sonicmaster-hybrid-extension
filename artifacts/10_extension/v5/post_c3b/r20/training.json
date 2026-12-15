@@ -1,0 +1,220 @@
+{
+  "run_id": "r20",
+  "stage": "training_only",
+  "protocol_commit": "db98b4ba354bab2a52057561e144779a031404b3",
+  "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+  "sources": 420,
+  "clips": 2940,
+  "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "crop_manifest": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "jobs": [
+    {
+      "remote": {
+        "ref": "vyonle/sc203-v38-r20-fitpair-r1",
+        "version": 1,
+        "sha256": "cd3c77e073dc919b0491e5894f61a2795830231de4b039e2e29d7b294869fee4",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T02:26:53+07:00",
+      "ack": "2026-12-16T02:26:56+07:00",
+      "metadata": "e15f82160d850aac9d6a140084cbfcf4473ba077e06773d0fba2e97745f486dc",
+      "source": {
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "index": null,
+        "role": "fitpair",
+        "files": {
+          "spec20.json": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+          "scripts/v38/train20.py": "468fdf315dff71fd68713f50f40f9a790e1d8c5d91ab0134e6a039025658c6bd",
+          "scripts/v38/method20.py": "29ee60fa646b8d74a3d9cece9e87166918014a61b4b5bf5a6f427e0442b7d752",
+          "scripts/v38/method16.py": "ca967e3a6439ee74e022884052ecd5b6fb98eda2fa535412d919aa0882b6dfa2",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "build": "005c4719d14b55fc94991fd5c3a0eacb7e5ff779d3c242a79e5222b150aca400",
+        "role": "fitpair",
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "payload": "3a3d865dc3538d3e6e30cc1ef1123fc9a7e7b9223da1cbe13a82dc610526361c",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 1.1920928955078125e-07,
+        "parameters": 26257,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.046198323369026184,
+          0.042427703738212585,
+          0.04125198721885681,
+          0.04060078784823418,
+          0.039972737431526184,
+          0.03955146297812462,
+          0.03922462463378906,
+          0.038952235132455826,
+          0.03880222141742706,
+          0.038701966404914856
+        ],
+        "peak_vram": 4460333568,
+        "elapsed": 427.347631735
+      }
+    },
+    {
+      "remote": {
+        "ref": "vyonle/sc203-v38-r20-fitinput-r1",
+        "version": 1,
+        "sha256": "8d8302bbee297b4dbc279736e8c5e89c3480a984fdcbff0041ab789d8331ba4e",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T02:27:15+07:00",
+      "ack": "2026-12-16T02:27:18+07:00",
+      "metadata": "7f8483611ff10541829e34d933b432132983c504452c9057fbed515e59c29967",
+      "source": {
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "index": null,
+        "role": "fitinput",
+        "files": {
+          "spec20.json": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+          "scripts/v38/train20.py": "468fdf315dff71fd68713f50f40f9a790e1d8c5d91ab0134e6a039025658c6bd",
+          "scripts/v38/method20.py": "29ee60fa646b8d74a3d9cece9e87166918014a61b4b5bf5a6f427e0442b7d752",
+          "scripts/v38/method16.py": "ca967e3a6439ee74e022884052ecd5b6fb98eda2fa535412d919aa0882b6dfa2",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "build": "5ef275193b5c1cb1628a386d0440bc58f0381806bc2397ac6994762afe155cd5",
+        "role": "fitinput",
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "payload": "11ab53801c99dcda4f8aa094272e15e6a4c3d854ee3a749eba7eb3b39cea58d4",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 2.384185791015625e-07,
+        "parameters": 26257,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.0630359873175621,
+          0.061219535768032074,
+          0.05984283238649368,
+          0.05840764567255974,
+          0.05737355723977089,
+          0.056610070168972015,
+          0.05617162957787514,
+          0.05578794330358505,
+          0.055608123540878296,
+          0.05545416846871376
+        ],
+        "peak_vram": 4460333568,
+        "elapsed": 435.568283782
+      }
+    },
+    {
+      "remote": {
+        "ref": "gianghuongtruong/sc203-v38-r20-fitteacher-r1",
+        "version": 1,
+        "sha256": "e626fe1876abbada8244efc482bcbfdd8fb5cc72bfb961513f42d1704b61882a",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T02:28:26+07:00",
+      "ack": "2026-12-16T02:28:30+07:00",
+      "metadata": "71e8e625cdd96c4ec23fb9cebfc70999177e3a104f1981046eaead75e8deaf18",
+      "source": {
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "index": null,
+        "role": "fitteacher",
+        "files": {
+          "spec20.json": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+          "scripts/v38/train20.py": "468fdf315dff71fd68713f50f40f9a790e1d8c5d91ab0134e6a039025658c6bd",
+          "scripts/v38/method20.py": "29ee60fa646b8d74a3d9cece9e87166918014a61b4b5bf5a6f427e0442b7d752",
+          "scripts/v38/method16.py": "ca967e3a6439ee74e022884052ecd5b6fb98eda2fa535412d919aa0882b6dfa2",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b",
+        "build": "f8900cab8b475d6a19ce40296d984dc8a6948a3e40fdcf87c2219b0a2a1cef8d",
+        "role": "fitteacher",
+        "revision": "db98b4ba354bab2a52057561e144779a031404b3",
+        "payload": "648bbb6c99963a0df9b78f501ef491b817b599e9363ce58df59e42a2814abd2d",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 2.384185791015625e-07,
+        "parameters": 26257,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.07584473490715027,
+          0.07051726430654526,
+          0.06960080564022064,
+          0.06911113858222961,
+          0.06871749460697174,
+          0.06840456277132034,
+          0.06817880272865295,
+          0.06805247068405151,
+          0.0679689422249794,
+          0.06787107139825821
+        ],
+        "peak_vram": 4460333568,
+        "elapsed": 487.80763754000003
+      }
+    }
+  ],
+  "networks": {
+    "fitpair": "3a3d865dc3538d3e6e30cc1ef1123fc9a7e7b9223da1cbe13a82dc610526361c",
+    "fitinput": "11ab53801c99dcda4f8aa094272e15e6a4c3d854ee3a749eba7eb3b39cea58d4",
+    "fitteacher": "648bbb6c99963a0df9b78f501ef491b817b599e9363ce58df59e42a2814abd2d"
+  },
+  "closure": {
+    "vyonle": {
+      "opened": "2026-12-16T02:26:31+07:00",
+      "closed": "2026-12-16T02:35:45+07:00",
+      "http": 403,
+      "can_read": false
+    },
+    "gianghuongtruong": {
+      "opened": "2026-12-16T02:27:28+07:00",
+      "closed": "2026-12-16T02:37:47+07:00",
+      "http": 403,
+      "can_read": false
+    }
+  },
+  "gpu_seconds": 1350.7235530570001,
+  "cost_definition": "Sum of three worker timers. Excludes queue and setup.",
+  "interpretation": "Training loss only. No validation score or selection."
+}

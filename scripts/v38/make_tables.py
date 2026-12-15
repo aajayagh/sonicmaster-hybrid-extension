@@ -57,7 +57,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L','r17':'C','r18':'H'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -103,10 +103,10 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
-    elif run in ('r15','r16','r17','r18'):
+    elif run in ('r15','r16','r17','r18','r20'):
         from .eligibility import evaluate
         reasons,proposal=evaluate(run,spec,result)
-        predecessor={'r15':'r13','r16':'r15','r17':'r16','r18':'r17'}[run]
+        predecessor={'r15':'r13','r16':'r15','r17':'r16','r18':'r17','r20':'r18'}[run]
         prior=committed(predecessor,'result')
         assert set(prior['systems'])==set(spec['frozen_controls'])==set(result['technical']['drifts'])
         assert spec['inputs']['r13_result']==SOURCES['r13','result'][2]
@@ -124,7 +124,7 @@ def section(run, macros):
         assert all(result['gates'][k]==v for k,v in prior['gates'].items())
         assert all(result['leave_source_out'][k]==v for k,v in prior['leave_source_out'].items())
         assert len(reasons)==len(names) and proposal==result['decision']['proposed']
-        last={'r15':'Y','r16':'V','r17':'L','r18':'C'}[run]
+        last={'r15':'Y','r16':'V','r17':'L','r18':'C','r20':'H'}[run]
         assert counts['previous_registered']==macros[last+'Registered']
         assert counts['registered_through_'+run]==counts['previous_registered']+counts['new_variants']
         for kind,value in dict(Registered=counts['registered_through_'+run],
@@ -251,23 +251,41 @@ def section(run, macros):
             assert all(j['proof']['views_sha']==proof['views_sha'] for j in jobs[:5])
             stereo=result['spatial']['stereo']
             assert (stereo['sources'],stereo['clips'])==(macros['VTagSources'],macros['VTagged'])
-            macros.update(CTimed=jobs[0]['proof']['timed_clips'],CViews=len(spec['views'])+1)
+            from .interpret17 import assessments
+            interpretation=assessments(result)
+            assert '2048 samples and 512 hop' in spec['transform']
+            macros.update(CTimed=jobs[0]['proof']['timed_clips'],CViews=len(spec['views'])+1,
+                          CFft=re.search(r'(\d+) samples and 512 hop',spec['transform'])[1],
+                          CCancellation=int(interpretation['consistent_with_cancellation']),
+                          CPowerBenefit=int(interpretation['power_pooling_support']))
+            for alias,key in [('Excess','excess_loss'),('Width','raw_f_minus_p'),
+                              ('Error','b100k5_error_vs_g')]:
+                block=stereo['summaries'][key]
+                macros['C'+alias]=fmt(block['estimate'],6)
+                macros['C'+alias+'CI']=interval_item(block,'ci95',6)
         else:
-            assert run=='r18'
-            assert jobs[-1]['source']['r17_result']==SOURCES['r17','result'][2]
-            assert jobs[-1]['source']['r17_receipts']==SOURCES['r17','receipts'][2]
+            assert run in ('r18','r20')
+            for key in ('result','receipts'):
+                assert jobs[-1]['source'][predecessor+'_'+key]==SOURCES[predecessor,key][2]
             training=committed(run,'training')
             assert proof['training']==SOURCES[run,'training'][2] and training['jobs']==jobs[:3]
             assert proof['networks']==result['technical']['networks']==training['networks']
-            assert len(jobs)==17 and set(names)=={'f100k5'}
+            expected,control={'r18':('f100k5','simple18'),'r20':('time20','mean20')}[run]
+            assert len(jobs)==17 and names==[expected]
             train=spec['train']
-            macros.update(HParams=f"{train['parameters']:,}",HEpochs=train['epochs'],HSeed=train['seed'],
-                          HBatch=train['batch'],HRate=train['lr'],HSteps=jobs[0]['proof']['steps'])
+            for suffix,value in dict(Params=f"{train['parameters']:,}",Epochs=train['epochs'],Seed=train['seed'],
+                                     Batch=train['batch'],Rate=train['lr'],Steps=jobs[0]['proof']['steps']).items():
+                macros[short+suffix]=value
             for j in jobs[3:8]:
                 rec=j['proof']
                 key=spec['predictors'][rec['role']]
                 assert rec['network_sha']==training['networks'].get(key)
-                assert (key is None)==(rec['role']=='simple18')
+                assert (key is None)==(rec['role']==control)
+                if run=='r20':
+                    if rec['role']=='free20':
+                        assert rec['conservation_n']==0 and rec['conservation_max'] is None
+                    else:
+                        assert rec['conservation_n']==result['clips'] and 0<=rec['conservation_max']<=1e-5
     elif run=='r13':
         training=committed('r13','training')
         assert training['protocol']==result['protocol'] and training['protocol_commit']==proof['protocol_commit']
@@ -456,7 +474,7 @@ def section(run, macros):
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
-    if run in ('r15','r16','r17','r18'):
+    if run in ('r15','r16','r17','r18','r20'):
         def fixed(pair):
             a,b=pair
             row=result['paired_contrasts'][a+'_minus_'+b]
@@ -538,6 +556,18 @@ def section(run, macros):
             probes += [(a+'_'+suffix,a+' '+label) for a in spec['renders'] for suffix,label in
                        [('signed','bias'),('cov_vs_A0','cov. gap')]]
             extra['r17_spatial.tex']=table(diagnostic_row,probes)
+            def stereo_row(item):
+                key,caption=item
+                value=result['spatial']['stereo']['summaries'][key]
+                yield caption
+                yield fmt(value['estimate'],6)
+                yield interval_item(value,'ci95',6)
+                yield fmt(value['omit_min'],6)
+                yield fmt(value['omit_max'],6)
+            attribution=[(arm+'_error_vs_g',arm+' vs. g100k5') for arm in spec['renders']]
+            attribution.extend([('side_at_p','Side at P'),('side_at_f','Side at F'),
+                                ('side_at_power','Side at pooled power'),('cross_interaction','Interaction')])
+            extra['r17_attribution.tex']=table(stereo_row,attribution)
             def components(key):
                 title,block=key
                 yield title
@@ -558,16 +588,18 @@ def section(run, macros):
                 yield fmt(p['diagnostic_seconds'],2)
                 yield fmt(p['elapsed'],2)
             extra['r17_costs.tex']=table(times,jobs[:5])
-        elif run=='r18':
-            pairs=[(a,b) for a in names for b in ['k05','paired','neg','g100k5','n100k5','h100k5',
-                                                  'b100k5','e100k5',*spec['renders']] if a!=b]
+        elif run in ('r18','r20'):
+            reference=['k05','paired','neg','g100k5','n100k5','h100k5','b100k5','e100k5']
+            if run=='r20':
+                reference.append('f100k5')
+            pairs=[(a,b) for a in names for b in reference+spec['renders'] if a!=b]
             def phase_times(job):
                 row=job['proof']
                 yield row['role']
                 yield str(row['timed_clips'])
                 for key in ('filter_seconds','score_seconds','elapsed'):
                     yield fmt(row[key],2)
-            extra['r18_costs.tex']=table(phase_times,jobs[3:8])
+            extra[run+'_costs.tex']=table(phase_times,jobs[3:8])
             def phase_arms(a):
                 yield a
                 for key in ('pq','ssim','kl1000','fad_clap'):
@@ -575,7 +607,7 @@ def section(run, macros):
                 for key in ('stereo','bright','clip'):
                     yield fmt(result['guards'][a][key]['guard'],5)
                 yield 'yes' if result['gates'][a]['passed'] else 'no'
-            extra['r18_absolute.tex']=table(phase_arms,spec['renders'])
+            extra[run+'_absolute.tex']=table(phase_arms,spec['renders'])
         extra[run+'_controls.tex']=('\\midrule\n'.join(
             table(fixed,[pair for pair in pairs if pair[0]==a]) for a in names))
         extra[run+'_sensitivity.tex']=table(sensitivity,names)
@@ -659,7 +691,7 @@ def section(run, macros):
         q=result['matched'].get(arm,{}).get('simple',{})
         mix=q.get('mixture') or {}
         keep=result['coverage'].get(arm)
-        if run in ('r15','r16','r17','r18') and arm in spec['renders']:
+        if run in ('r15','r16','r17','r18','r20') and arm in spec['renders']:
             assert keep is None
             keep=1.0
         table_out.writerow([arm,'candidate' if arm in names else 'control',x['pq'],x['ssim'],x['kl1000'],
@@ -885,6 +917,62 @@ def constrained(macros):
             [('geometry',rows),('support',support),('effects',detail)]}
 
 
+def concentration(macros):
+    """Describe R16 sensitivity from the registered follow-up. No additional candidate."""
+    parent=committed('r16','result')
+    note=committed('r16','influence_correction')
+    spec,failed,repair,rec,data=(committed('r19',n) for n in
+                                 ('protocol','failure','repair','receipts','result'))
+    assert note['original']==SOURCES['r16','influence'][2] and note['result']==SOURCES['r16','result'][2]
+    fix=repair['repair']
+    assert fix['protocol']==failed['protocol']==SOURCES['r19','protocol'][2]
+    assert fix['correction']==SOURCES['r16','influence_correction'][2]
+    assert fix['failure']==rec['prior_error']==SOURCES['r19','failure'][2]
+    assert failed['status']=='ERROR' and failed['output_files']==0
+    assert rec['proof']['payload']==SOURCES['r19','result'][2]
+    assert rec['protocol_commit']==rec['proof']['revision']==SOURCES['r19','repair'][1]
+    assert data['protocol']==SOURCES['r19','repair'][2]==rec['proof']['protocol']
+    assert spec['parent_hashes']['result']==repair['parent_hashes']['result']==SOURCES['r16','result'][2]
+    assert spec['cohorts']==repair['cohorts'] and spec['direct']==repair['direct']
+    assert data['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+    assert data['technical']['passed'] and data['technical']['max_drift']<=spec['tolerance']
+    assert data['draws']==spec['stats']['draws'] and data['seed']==spec['stats']['seed']
+    assert data['attributes'].keys()==spec['cohorts'].keys()==parent['guards']['A0'].keys()
+    entries=[]
+    for name,row in sorted(data['attributes'].items()):
+        roster=spec['systems'] if name=='clip' else spec['direct']
+        assert set(roster)==set(row['arms'])
+        assert [row['sources'],row['n']]==spec['cohorts'][name]
+        assert row['dominant_flips']==sum(r['dominant_flips'] for r in row['arms'].values())
+        for arm,r in row['arms'].items():
+            frozen=parent['guards'][arm][name]
+            assert abs(r['estimate']-frozen['guard'])<=spec['tolerance']
+            assert r['dominant_flips']+r['other_flips']==frozen['flips']
+            assert r['valid_draws']==data['draws']
+            assert sum(g['n'] for g in r['conditional'])==data['draws']
+        entries.append(' & '.join((name,str(row['sources']),str(row['n']),fmt(row['max_share'],4),
+                       fmt(row['denominator_count'],2),str(len(roster)),str(row['dominant_flips'])))+LINE)
+    clip=data['attributes']['clip']
+    assert clip['marked_is_dominant'] and clip['dominant_clips']==1
+    assert [k for k,r in data['attributes'].items() if r['max_share']>.5]==['clip']
+    assert all(r['estimate']>spec['metrics']['absolute_gate']['guard_ratio_max']
+               for r in clip['arms'].values() if r['dominant_flips'])
+    target=clip['arms']['h100k5']
+    assert target['dominant_flips'] and not target['other_flips']
+    assert abs(target['dominant_omitted']-parent['guards']['h100k5']['clip']['leave_source_out'][note['source']])<=spec['tolerance']
+    groups=target['conditional']
+    assert [g['copies'] for g in groups]==['none','once','repeated']
+    assert groups[0]['above']==0 and all(g['above']==g['n'] for g in groups[1:])
+    macros.update(DenShare=fmt(100*clip['max_share'],2),DenFlips=clip['dominant_flips'],
+                  DenPanel=len(clip['arms']),DenOthers=len(spec['direct']),
+                  DenTerms=fmt(clip['denominator_count'],3),DenTags=len(data['attributes']),
+                  DenMissing=f"{groups[0]['n']:,}",DenSingle=f"{groups[1]['n']:,}",
+                  DenMore=f"{groups[2]['n']:,}",DenContribution=fmt(target['dominant_contribution'],6),
+                  DenDelta=fmt(clip['contrasts']['h100k5_minus_M0']['estimate'],6),
+                  DenDeltaCI=interval_item(clip['contrasts']['h100k5_minus_M0'],'ci95',6))
+    return {'r19_concentration.tex':'\n'.join(entries)+'\n'}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -900,13 +988,15 @@ def generate(runs):
     if 'r10' in runs:
         files['gaps.tex']=forest('r13' in runs)
         credit_counts(macros)
+    if 'r16' in runs:
+        files.update(concentration(macros))
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r19':'Sensitivity','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -946,16 +1036,20 @@ def generate(runs):
         log+=['','H denotes the shared two-input complex filter. H protocol, training and receipts provide '
               'the fixed architecture, component definitions, steps, costs and exact checkpoint hashes. '
               'H result supplies the comparisons against the entire C panel and the four new controls.']
+    if 'r20' in runs:
+        log+=['','T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.']
+    if 'r16' in runs:
+        log+=['','Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18','r20'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
-    files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])
+    files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1) if i!=19])
     directory=DOC/'generated'
     if not opt.check:
         from .paper_env import check

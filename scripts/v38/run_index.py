@@ -101,6 +101,8 @@ def entries(through=None):
             kind='activation_parity'
         if name=='screen05':
             kind='linear_parity'
+        if name=='screen06':
+            kind='spectral_parity'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -190,6 +192,11 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen06':
+            check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
+                  and (result['clips'],result['recordings'],result['local_rules'])==(560,80,133)
+                  and rec['proof']['meta']==cfg['clean_manifest'] and rec['remote']['ref']==cfg['compute']['ref']
+                  and not rec['remote']['gpu'] and not rec['proof']['gpu'],'spectral scope')
         if name=='screen05':
             check(result['stage']==kind and result['constructed_only'] and result['passed'] and
                   not result['performance_scored'] and result['proposed'] is None and

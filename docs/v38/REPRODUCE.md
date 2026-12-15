@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày R06–R16, giữ riêng phần kiểm kỹ thuật R12. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày R06–R16 và chẩn đoán hậu kiểm R19, giữ riêng phần kiểm kỹ thuật R12. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
 
 ## Đọc lại từ Git
 
@@ -29,21 +29,23 @@ python3 -B -S -m scripts.v38.verify_paper verify-l-01 verify-l-02 --check-pdfs
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản dựng qua R16
+### Bản dựng qua R16 với chẩn đoán R19
 
-Hai lượt level-02 và level-03 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
+Cờ --through r16 chốt các nghiên cứu phương pháp đến L. Từ bản này, bộ sinh còn đối chiếu chẩn đoán hậu kiểm R19 trên chính dữ liệu R16 và tự động đưa vào. Không đưa kết quả R17, R18 hoặc R20 còn thiếu vào bài. Để dựng bản trước R19 dùng đúng Git bb76313. Xem [phản biện bản có chẩn đoán](SELF_REVIEW_INFLUENCE_DRAFT.md).
+
+Hai lượt influence-02 và influence-03 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
 
 | Tệp | Nội dung | SHA-256 |
 |---|---|---|
-| main.pdf | 6 trang, 125 từ tóm tắt, 23 trích dẫn | efe4cbdf84d2cc9560536d8a4b8e3611c6cc60df239746c6dd62a90ffaab46e4 |
-| supplement.pdf | 8 trang | b40f81ea970bc1796cec5af2acf0f96c5811c2b6c41cd7a91cb0bfc33e981f4b |
-| supplement.zip | 257980 byte gồm PDF phụ lục và các CSV U, D, M, Q, W, Y, V, L | 1a1a26772263c38f85e00fcc62800c574c42b27b56d170c76afbbb2fcd626a96 |
+| main.pdf | 6 trang, 129 từ tóm tắt, 24 trích dẫn | 59ec06e19986cc039fc5f6f87f6f43c14a98ff2f09dd12d7cb6b5f3a5b70cc77 |
+| supplement.pdf | 9 trang | b967876906f33593154b4d1a1fccfbd1c2055e0e697f00c211d28aa988650982 |
+| supplement.zip | 261103 byte gồm PDF phụ lục và các CSV U, D, M, Q, W, Y, V, L | d6a49d0626909fa004cca67094c3163e2c011bea18af1db9f7fab6c9ef79a7bb |
 
 [Biên nhận R13](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) gồm năm phiên dự đoán ngoài fold, một phiên fit, bốn phiên kết xuất, tám phần FAD và một phiên gộp. Bộ chỉnh SHA-256 016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214. Nếu có bộ đệm riêng, dùng "$P" -B -m scripts.v38.audit13 rồi "$P" -B -m scripts.v38.report13 để đối chiếu. Không khởi chạy lại phép đo. [R14](#r14--chẩn-đoán-khả-thi) dùng bảng R11 và các mốc R09.
 
 ### Các bản dựng trước
 
-Bản R15 với stereo-05 và stereo-06 cùng các mã gốc vẫn ở edd6c2b. Bản mới giữ 124 hàng qua R16, kể cả phiên lỗi onlyx16 r1 và các kiểm tra công cụ.
+Bản R15 với stereo-05 và stereo-06 cùng các mã gốc vẫn ở edd6c2b. Bản level-04 và level-05 ở bb76313 giữ 124 hàng qua R16, kể cả phiên lỗi onlyx16 r1 và các kiểm tra công cụ.
 
 Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clone điều phối, theo tên --tag. Dùng check-w5 và check-w6 ở hai thư mục trên cùng máy. PDF chính 6 trang, SHA-256 2de83ec12dc4ccbaf84ab442a2435051cec60f146b6b3434f3b22639daed90cf. Phụ lục 3 trang, SHA-256 5fdd67530c858cc5d55867e9df8a01b3b09b1850cf3fb495a4ec3f42b2cc7cbf. ZIP 109911 byte, SHA-256 deb9c5cb439df3ada96bb55835d17d7dc7172f8c59dfe30a31c100316c00d045. Hai lần dựng trùng byte. ZIP chứa phụ lục và năm bảng U, D, M, Q, W. Biểu đồ U, D, M, Q và các bảng G, W trong bài sinh từ Git, xem [bản đồ](paper/SOURCE_MAP.md). Bản cũ đến R10 ở b025615. Không phát hành hoặc nộp.
 
@@ -51,7 +53,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách 124 phiên qua R16, gồm sáu phiên kiểm công cụ của screen01–05](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r16 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
+[Danh sách 126 phiên qua R16 và chẩn đoán R19, gồm sáu phiên kiểm công cụ của screen01–05](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r19 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -205,3 +207,10 @@ Sau khi thu R19, [biên nhận](../../artifacts/10_extension/v5/post_c3b/r19/rec
 ## R20 · Phân bố thời gian
 
 [Danh sách đầy đủ](../../artifacts/10_extension/v5/post_c3b/r20/protocol.json) ghi phiên bản nguồn, ba tập tham số, hạt giống, mạng dự kiến và mọi cánh đối chứng. Trước phép đo dùng `"$P" -B -m unittest scripts.v38.test_r20_contract` để kiểm cấu trúc với bộ đệm riêng. Bộ điều phối round20 và share20 tách gói học từ train, gói kết xuất, quyền embedding và gói gộp. Chỉ chạy phép học và đo trên Kaggle. Kiểm training20 sau khi cả ba phiên kết thúc và thu quyền, kiểm audit20 và report20 sau khi nhận được bộ gộp. Không suy ra kết quả chất lượng từ mất mát học.
+
+Ba mạng R20 đã qua [kiểm riêng](SELF_REVIEW_R20_TRAINING.md). [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r20/training.json) ghim từng tệp NPZ theo SHA và lưu vết thời gian của GPU. Sau khi có biên nhận trong Git, dùng `"$P" -B -S -m scripts.v38.control_roster r20 --verify-cache` để kiểm các tệp cần cho xác nhận về sau. Mã chỉ kiểm phụ thuộc, không mở dữ liệu mới.
+
+## Kiểm trước dữ liệu mới
+
+- [Kiểm metadata giọng hát](R3_SOURCE_AUDIT.md) bằng `"$P" -B -m scripts.v38.fma_voice_fields`. Cần snapshot metadata đã ghim và bản mã nguồn SonicMaster đúng commit. Không đọc tệp audio. Chạy kiểm thử riêng bằng `"$P" -B -m unittest scripts.v38.test_fma`.
+- [Gói screen06](SELF_REVIEW_SCREEN06_DESIGN.md) kiểm cấu trúc bằng `"$P" -B -m unittest scripts.v38.test_screen06`. Dùng tín hiệu Val ở kho gốc. Không chạy thuật toán trên Mac, không sinh kết quả xác nhận từ thí nghiệm công cụ.

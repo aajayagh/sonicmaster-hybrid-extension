@@ -1,0 +1,15 @@
+{
+  "stage": "metadata_only",
+  "previous": "0ee485fb521b142828fd40b362de476c51fe38d11937fb5a505c1e6a78e6dabc",
+  "page_pattern": "https://www.jamendo.com/track/{id}/{title-slug}",
+  "responses": {
+    "404": 6
+  },
+  "attribution_changes": 0,
+  "unchanged_missing": {
+    "train": 4,
+    "val": 2
+  },
+  "records_sha256": "874251506a0ac993d9bd0d2fe5752b65e5b82b1552ed5944d963be42e0488f03",
+  "scope": "Public title-slug variant after canonical-ID check. Missing page is not evidence of recording absence."
+}

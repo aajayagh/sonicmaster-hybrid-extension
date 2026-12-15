@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R16, 26/33 ứng viên đạt các cổng điểm, 3/33 vượt cận SSIM ở cùng PQ, không có ứng viên đạt cả hai. h100k5 của R16 chỉ trượt clip. Bỏ một nguồn sẽ đảo kết luận, vì vậy giữ đầy đủ 80 nguồn trong kết quả và báo riêng độ nhạy. [Phản biện R16](SELF_REVIEW_R16.md) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r16/review_tables.md). R17 đang chạy, R18 đã học xong và chưa chấm.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R16, 26/33 ứng viên đạt các cổng điểm, 3/33 vượt cận SSIM ở cùng PQ, không có ứng viên đạt cả hai. h100k5 của R16 chỉ trượt clip. Bỏ một nguồn sẽ đảo kết luận, vì vậy giữ đầy đủ 80 nguồn trong kết quả và báo riêng độ nhạy. [Phản biện R16](SELF_REVIEW_R16.md) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r16/review_tables.md). R17 và R18 đang đo, R20 đã học xong.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -269,3 +269,7 @@ Qua R06–R16 có 11 vòng, 174 biến thể đăng ký, 158 được đo một 
 [Kiểm riêng](SELF_REVIEW_R19.md) xác nhận chỉ nhóm clip có một nguồn chiếm trên nửa mẫu số. Một bản thu đóng góp 86,87% tổng sai số đầu vào của 96 đoạn thuộc 63 bản thu. Khi bỏ bản đó, 24/164 hệ đổi từ trượt sang đạt riêng ở clip. Với h100k5, không có lượt nào vượt 0,05 trong 3.670 lượt bootstrap thiếu bản thu ấy. Toàn bộ 3.705 lượt có một bản và 2.625 lượt có từ hai bản đều vượt. Đây là phân tích hậu kiểm trên cùng mẫu. Giữ nguyên toàn bộ nguồn, cổng, phép so cùng PQ và quyết định R16.
 
 [Bảng 15 thuộc tính](../../artifacts/10_extension/v5/post_c3b/r19/concentration.csv) dùng chín hệ cho từng thuộc tính khác. Chỉ báo mẫu số không tự giải thích hướng thay đổi. Tại bright và clarity, có trường hợp từ đạt thành trượt khi bỏ nguồn đóng góp lớn nhất. Không coi số hệ là số phép lặp độc lập. R19 không tạo biến thể. Qua các đăng ký R06–R19 có 14 vòng và 184 biến thể tính cả các vòng chưa gộp. Bài qua R16 báo riêng các vòng đã khép lại trước đó.
+
+## Phạm vi kết quả và phần đang thực hiện
+
+Bản [tiếng Anh](paper/main.pdf) và [phụ lục](paper/supplement.pdf) dùng kết quả R06–R16 cùng chẩn đoán R19, đã [phản biện riêng](SELF_REVIEW_INFLUENCE_DRAFT.md). Đã kiểm bốn đầu ra R17, còn một đối chứng chưa xong. R18 đã học xong, đang đo. [R20](SELF_REVIEW_R20_TRAINING.md) học ba bộ tham số, đã đóng các quyền đọc, chưa có phép so chất lượng. Tổng số phương án đăng ký qua R20 là 189 trong 15 vòng, gồm cả các vòng chưa đủ dữ liệu. Chưa có xác nhận mới hoặc kết quả Official Test.

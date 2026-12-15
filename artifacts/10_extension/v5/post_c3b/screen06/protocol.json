@@ -1,0 +1,82 @@
+{
+  "id": "screen06",
+  "stage": "spectral_parity",
+  "registered_vn": "2026-12-16T02:39:00+07:00",
+  "base_revision": "db98b4ba354bab2a52057561e144779a031404b3",
+  "seed": 42,
+  "draws": 0,
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "clean_manifest": "4da963b713b8880afec49e868c122eb00fa1c764a10b486a9f0f863d5fa9da7a",
+  "pool_manifest": "35f45e7b3731e8845410564f577ba03da0d6d251365225ce1520b021f916bbea",
+  "model": {
+    "arm": "c4_v3_learned_gamma1",
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "seed": 20261201,
+    "epoch": 20,
+    "F": "111",
+    "gamma_override": 1.0,
+    "export": "PCM_24"
+  },
+  "payload": {
+    "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+    "scripts/v38/method10.py": "abaa628dc78a1ccf8d5fbe35aa495364beb77151d118a93def7f53759a15994f",
+    "scripts/v38/frozen_routes.py": "403018d27c25107bdc68f9b1515b116b5bea5e4b66f09ac9c14e8eacec30ac14",
+    "models.json": "b20a9ca27ad3b4ad6200ae57f3b6eedb765626b25731f0e36d4f39aba4185dd8",
+    "settings.json": "6413658871fcec395d6da52b99afe9f6c428f97b79d4a2ae35089ededa883423",
+    "conditioning.json": "5de1650151e76d1f4cb052d4d73b17c048375076a2611a9293d63ba52076e691",
+    "scripts/v38/capture07.py": "636c5cc9bd76c67e4579eab61c0889ecaa13ce73e79f2f98bacc56d067751a5b",
+    "scripts/v38/mel_frozen.py": "5232ec456261101ebd14baf3d9598cb40edaccb2301a649813466ac66d8c15e6",
+    "runtime.json": "5ef10a6e5f34d92961baf8a1d861841c7da1afc3533fbb489d90eae3d84cdc0b",
+    "roster06.json": "4da963b713b8880afec49e868c122eb00fa1c764a10b486a9f0f863d5fa9da7a",
+    "archived06.json": "200404534b9c720b7976a68177cef0ea7eeb35ddd561c86e9a22f88f951cb464",
+    "scripts/v38/observed06.py": "6e60e1423ad880cf68f5fdb13499eb5596c3ab925f90124be056dd968318c6ed",
+    "scripts/v38/screen06_worker.py": "89a5534bb4dfb03f5e0dad422021ce1cc7201197f04f61ee8138cc13c8068b4b"
+  },
+  "prior": {
+    "r07": "16915a109d2a340a2ddfa6736ac19e0fe89d9b5cf6124d69f4b99fa8f93660ef",
+    "r08": "6d4bdea65de340a9471da01948ea8b513a794b6eb58cd0e541b0a3ddb6d17872",
+    "screen03": "b63a8dc2a2b0932010a2e2d5a644fd322412559bc93dee25e0e2ddb95f297078",
+    "screen04": "2a2645a0e9d6ad7b4b82d21e1a5164a0089e84067be22bdaae746bb8d45a057e"
+  },
+  "versions": {
+    "librosa": "0.11.0",
+    "numpy": "2.1.3",
+    "skimage": "0.25.2",
+    "soundfile": "0.14.0"
+  },
+  "question": "Can a single spectral feature pass reproduce the two auxiliary inputs missing from the screen04 replay and every clip-local routing decision, using PCM24 hybrid audio and the teacher on the original time base?",
+  "scope": "Technical check only. Same 80 Val recordings and 560 degraded clips. No quality measurements, ranking, learning, clean audio read, external source, labels, test or confirmation access. Utility and the two frozen risk inputs are context fixtures only. No inference about absolute performance. No registration of new variants.",
+  "procedure": "Read only input and unaligned teacher files from the verified manifest and the M0 float member for each of the 560 registered sample IDs. Apply the original PCM24 conversion. Reuse the Mel power transform of each observed signal for both measurements. Verify all six preserved values and all 133 local decisions on every row. The six M3 decisions do not use either spectral cue and are out of scope. The archive may be compared only after the fresh masks have been built. Do not persist fresh audio, decisions, or per-clip measurements.",
+  "columns": [
+    "similarity_X_M0",
+    "similarity_X_S",
+    "positive_difference",
+    "median_X",
+    "median_S",
+    "median_paired_change"
+  ],
+  "tolerance": [
+    1e-06,
+    1e-06,
+    1e-06,
+    1e-06,
+    1e-06,
+    1e-06
+  ],
+  "pass_rule": "Max absolute differences at most the stated per-column tolerances, identical mask decisions and recipient names for every rule. Absolute numeric tolerances are at most one thousandth of the smallest structural threshold. Any changed assignment is a hold. No performance claim or authorization of R3. Preserve any failure and preregister any repair. Do not repeat a successful check.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "ref": "maitvng/sc203-v38-screen06-r1",
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "dataset_sources": [
+      "maitvng/sc203-v37-val560-r1"
+    ],
+    "kernel_sources": [
+      "maitvng/sc203-v37-render0-r1"
+    ],
+    "platform": "One private offline Kaggle CPU session using original-owner resources. No new grants. Full inventory, quota, lease before launch, no duplicate. Preserve the R17 and R18 reduction slots."
+  }
+}

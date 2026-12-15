@@ -21,6 +21,8 @@ def evaluate(name,spec,data):
     require((data['sources'],data['clips'],data['seed'],data['draws'])==(80,560,42,10000),'design')
     candidates=spec['alternatives']
     controls=set(spec['control_names'])
+    if name in ('r18','r20'):
+        require(candidates==[{'r18':'f100k5','r20':'time20'}[name]],'single candidate identity')
     require((len(candidates),len(controls))==ROUNDS[name] and len(spec['control_names'])==len(controls),'counts')
     require({'A0','M0'}<=controls and controls.isdisjoint(candidates),'comparator overlap')
     require(set(data['matched'])==set(candidates) and len(set(candidates))==len(candidates),'candidate list')
@@ -74,7 +76,9 @@ def evaluate(name,spec,data):
         require(result,'unknown tie breaker')
         return (-data['matched'][a]['simple']['conservative_lower'],-data['systems'][a]['ssim'],
                 int(result[2]),int(result[1]),candidates.index(a))
-    eligible.sort(key=order)
+    # Only cutoff families with several registered candidates need a comparator.
+    if len(candidates)>1:
+        eligible.sort(key=order)
     first=next(iter(eligible),None)
     require(data['decision']['eligible']==eligible and data['decision']['proposed']==first,'promotion mismatch')
     return reasons,first

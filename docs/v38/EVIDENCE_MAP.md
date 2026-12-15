@@ -245,3 +245,7 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 | Câu hỏi | Dữ liệu đã chạm | Kết quả | Diễn giải |
 |---|---|---|---|
 | Một bản thu chiếm đa số mẫu số clip? | Val R16, 63/96 trên 80/560 | 86,87% cho nguồn từng đảo kết luận. Do mô tả mẫu nên không báo CI của nồng độ. h100k5 trừ M0 +0,021607 [0,004119, 0,026168]. | Có, chỉ ở clip trong 15 thuộc tính. [Bảng](../../artifacts/10_extension/v5/post_c3b/r19/concentration.csv) · [phép so](../../artifacts/10_extension/v5/post_c3b/r19/result.json) · [phản biện](SELF_REVIEW_R19.md). Không có phương pháp mới hoặc xác nhận. |
+
+## Phần học R20
+
+[Ba phiên học](../../artifacts/10_extension/v5/post_c3b/r20/training.json) dùng 420 nguồn train, 2.940 đoạn. [Kiểm riêng](SELF_REVIEW_R20_TRAINING.md) xác nhận trọng số, không có CI chất lượng hoặc phép chấm Val trong phần học. Chưa được dùng để kết luận phương pháp.

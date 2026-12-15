@@ -20,10 +20,10 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 
 Khoảng trong bảng là từ điểm thấp nhất tới cao nhất giữa các ứng viên. [Khoảng tin cậy theo nguồn](EVIDENCE_MAP.md) ghi riêng cho từng phép so. Qua 11 vòng, 174 phương án đăng ký, 158 đo một phần trở lên và 154 phân tích đủ.
 
-**Nguyên nhân chưa chọn.** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 tăng 0,002747 SSIM ở cùng PQ với cận sau hiệu chỉnh 0,001557, nhưng trượt clip 0,105700 [−0,038448 … 0,122794]. Chỉ khi bỏ một bản thu thì kết luận mới đảo. Điểm chính giữ nguyên mọi nguồn.
+**Nguyên nhân chưa chọn.** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 tăng 0,002747 SSIM ở cùng PQ với cận sau hiệu chỉnh 0,001557, nhưng trượt clip 0,105700 [−0,038448 … 0,122794]. Chỉ khi bỏ một bản thu thì kết luận mới đảo. Điểm chính giữ nguyên mọi nguồn. [R19](SELF_REVIEW_R19.md) xác định bản thu đó chiếm 86,87% mẫu số clip. Phép bỏ nguồn đổi riêng tiêu chí này ở 24/164 hệ.
 
-**Giới hạn.** Các vòng dùng lại Val. [Có 15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. R17 và R18 được theo dõi riêng. Không dùng lại MAESTRO r05 để xác nhận.
+**Giới hạn.** Các vòng dùng lại Val. [Có 15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. R17, R18 và R20 được theo dõi riêng. Không dùng lại MAESTRO r05 để xác nhận.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_L_DRAFT.md). Chưa đủ điều kiện nộp.
+[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_INFLUENCE_DRAFT.md). Chưa đủ điều kiện nộp.

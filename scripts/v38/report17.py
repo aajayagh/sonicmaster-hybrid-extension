@@ -1,5 +1,6 @@
 """Display audited, paired R17 data. No scoring or model fitting."""
 from .audit import hold
+from .interpret17 import assessments
 from .audit17 import check_result, comparisons
 from .report13 import decision, fad_intervals, fmt, interval
 from .round17 import RENDERS, RUN, PROOF, read, digest
@@ -91,6 +92,23 @@ def create(data, spec, rec):
         for k,v in group['summaries'].items():
             row(k,interval(v['estimate'],v['ci95']),fmt(v['omit_min']),fmt(v['omit_max']))
         lines.append('')
+    reading=assessments(data)
+    lines.extend(['## Kiểm ba điều kiện diễn giải trên nhóm stereo','',
+                  'Mỗi điều kiện sử dụng một khoảng ghép riêng. Không thay thế điều kiện chọn ứng viên.',''])
+    header('Đại lượng','Điều kiện nghiêm ngặt','Ước lượng và KTC','Đạt')
+    for label,name,criterion in [('Phần mất thêm của kênh hiệu','excess_loss','cận dưới dương'),
+                                 ('Độ rộng thô F trừ P','raw_f_minus_p','cận trên âm'),
+                                 ('Sai số b100k5 trừ g100k5','b100k5_error_vs_g','cận trên âm')]:
+        item=data['spatial']['stereo']['summaries'][name]
+        row(label,criterion,interval(item['estimate'],item['ci95']),
+            'có' if reading['components'][name] else 'không')
+    lines.extend(['',('Đủ ba điều kiện phù hợp với hiện tượng triệt tiêu.' if
+                      reading['consistent_with_cancellation'] else
+                      'Chưa đủ ba điều kiện để diễn giải theo giả thuyết triệt tiêu.'),
+                  'Không suy ra nguyên nhân tại một tầng cụ thể hoặc cảm nhận của người nghe.','',
+                  ('e100k5 đủ điều kiện và khoảng SSIM trực tiếp với b100k5 có cận dưới dương.' if
+                   reading['power_pooling_support'] else
+                   'Chưa đủ điều kiện quy lợi ích cho bước gộp công suất.'),''])
     lines.extend(['## Thời gian cộng thêm','',
                   'Giây CPU theo đồng hồ trong worker, loại tám đoạn kiểm kỹ thuật khỏi hai cột thành phần. Không gộp sinh teacher, chạy mạng, đọc tệp, xuất âm thanh hay chấm vào hai cột đó. Hai cột chấm chính và đo không gian tính đủ 560 đoạn. Chẩn đoán năng lượng trước khi ghép và thời gian đọc dữ liệu vẫn tính trong toàn phiên.',''])
     header('Hệ','Đoạn tính giờ','Ghép kênh','Chỉnh phổ','Chấm chính','Đo không gian','Toàn phiên')

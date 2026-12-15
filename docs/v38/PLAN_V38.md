@@ -90,3 +90,7 @@ Giữ thứ tự xem xét ứng viên theo vòng. [R18](SELF_REVIEW_R18_DESIGN.m
 ## Sau kiểm chẩn đoán R19
 
 Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md). Giữ nguyên thứ tự ưu tiên của R17 và R18. [R20](SELF_REVIEW_R20_DESIGN.md) có thể học độc lập khi chủ gốc đang chấm. Kiểm riêng từng tài khoản sau khi thu và đối chiếu quyền tạm trước lượt tiếp. Chỉ gộp sau khi đã khóa bằng chứng R18. Khi có ứng viên đạt R2, tách hoàn toàn phần xác nhận, ưu tiên khóa dữ liệu, tác quyền, tiêu chí so cùng PQ, phép kiểm trùng và mã xử lý mới.
+
+## Hợp nhất bản thảo, rà dữ liệu xác nhận
+
+[Đánh giá bản có R19](SELF_REVIEW_INFLUENCE_DRAFT.md) vẫn dự đoán reject. Khảo sát các trường metadata giọng hát trước khi chọn bộ xác nhận, xem [kiểm nguồn](R3_SOURCE_AUDIT.md). Kiểm hai tín hiệu quan sát bằng [screen06](SELF_REVIEW_SCREEN06_DESIGN.md) khi có chỗ. Giữ ưu tiên gộp R17 trước. Khi có kết quả, kiểm cả chi phí và ba điều kiện về không gian. Dùng chỗ CPU mới cho R18 rồi R20, không dùng xác nhận làm phương tiện so chọn.

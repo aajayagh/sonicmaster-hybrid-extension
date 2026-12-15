@@ -358,3 +358,19 @@ R16 đã [kiểm đủ 17 phiên](../../artifacts/10_extension/v5/post_c3b/r16/r
 - 2026-12-16T02:15:11+07:00 gianghuongtruong/sc203-v38-r19-denominator-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.73028 giờ GPU. SHA-256 b73eeb9e619558d73fcbc976f95c669efd405dabd88eaa3c0bd35669452fe871.
 
 [R19 r2](../../artifacts/10_extension/v5/post_c3b/r19/receipts.json) xác nhận gửi 02:15:16 ngày 16/12 VN. Đã thu và kiểm mã nguồn, đầu vào, khóa giao thức, riêng tư và đầu ra. 1,465575 giây CPU trong worker, 0 giây GPU, không gắn kho, không cấp quyền tạm. Dự phòng riêng một giờ cho r1 không có biên nhận thời gian. Đóng cả hai mã phiên.
+
+- 2026-12-16T02:26:53+07:00 vyonle/sc203-v38-r20-fitpair-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.32065 giờ GPU. SHA-256 cd3c77e073dc919b0491e5894f61a2795830231de4b039e2e29d7b294869fee4.
+
+- 2026-12-16T02:27:15+07:00 vyonle/sc203-v38-r20-fitinput-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 29.31569 giờ GPU. SHA-256 8d8302bbee297b4dbc279736e8c5e89c3480a984fdcbff0041ab789d8331ba4e.
+
+- 2026-12-16T02:28:26+07:00 gianghuongtruong/sc203-v38-r20-fitteacher-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.73028 giờ GPU. SHA-256 e626fe1876abbada8244efc482bcbfdd8fb5cc72bfb961513f42d1704b61882a.
+
+- 2026-12-16T02:37:25+07:00 maitvng/sc203-v38-r18-f100k5-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 a7638f5aff3c2309cd46401127eac7d2a85b20a99a7f5d7114fda0b7d24cdc7e.
+
+[R20](../../artifacts/10_extension/v5/post_c3b/r20/training.json) đủ ba phiên học, 1.350,723553 giây GPU theo đồng hồ worker. Hai tài khoản xác minh bị từ chối 403 sau thu hồi, lần lượt lúc 02:35:45 và 02:37:47. Kho 14232926 riêng tư và không còn cộng tác viên. Đã tạo đủ năm gói CPU, chưa gửi. f100k5 của R18 dùng chỗ sau khi e100k5 của R17 hoàn tất.
+
+- 2026-12-16T02:42:57+07:00 maitvng/sc203-v38-r18-direct18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 82ac51d29a28b5fa4d6b0ac63cd8af5bedfa9f4ebe9bd6924bf455dda6cbdcae.
+
+- 2026-12-16T02:48:11+07:00 maitvng/sc203-v38-r18-real18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 972f9db334a4937bf2f122d6dab4a45f92bf0e7b8c374a8b14f74022e796659f.
+
+- 2026-12-16T02:50:50+07:00 maitvng/sc203-v38-r18-level18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 f12a0dd98a55bc731e83d11e5610a377c4ab2b199450353ebeea257f2981c42e.

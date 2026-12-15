@@ -48,6 +48,12 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | L | [r16/influence](../../../artifacts/10_extension/v5/post_c3b/r16/influence.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 787c8b7f072f98c8e48b13ed28aee10a048b7d1f7c40d1e999af60d890fd2bab |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
+| L | [r16/influence_correction](../../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) | bb763133236396336023603b1e9ae44319dc2121 | ce02d20b86dad228486dfdc1e9fe84b2a908b08e3dd41f0e544ac427defe0529 |
+| Sensitivity | [r19/protocol](../../../artifacts/10_extension/v5/post_c3b/r19/protocol.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | ef9345da341d4b7c91ee512d9c78470932249e83596785882c8ee413ae03a697 |
+| Sensitivity | [r19/failure](../../../artifacts/10_extension/v5/post_c3b/r19/failure.json) | bb763133236396336023603b1e9ae44319dc2121 | 57ac104976b732caebdab000e97a96a14bf7d2a7515b0cb2799d42de23c18d48 |
+| Sensitivity | [r19/repair](../../../artifacts/10_extension/v5/post_c3b/r19/repair.json) | bb763133236396336023603b1e9ae44319dc2121 | 0f03292fbdcde9df2b78c238651e9976bee238eec75c7b8aa9ba07a67069aedc |
+| Sensitivity | [r19/receipts](../../../artifacts/10_extension/v5/post_c3b/r19/receipts.json) | db98b4ba354bab2a52057561e144779a031404b3 | d88e723e0a76ca5388c0443d80101948884de420a00788e768bf085f75937582 |
+| Sensitivity | [r19/result](../../../artifacts/10_extension/v5/post_c3b/r19/result.json) | db98b4ba354bab2a52057561e144779a031404b3 | 68904729720c250f9ead31faa14c9bca97361ec31cb1ef060e23ebcbdea86006 |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -62,3 +68,5 @@ F uses G targets and the W panel. It has no Y measurements. The constrained opti
 V denotes the polarity and channel projection study. The stereo, paired and matched tables use V result. V protocol, extraction and receipts supply the roster, compute and historical binding. The figure retains the earlier routing comparison. V and subsequent unconditional processors are tabulated separately.
 
 L denotes predicted clean levels. Training settings and identities use L protocol and receipts. L result supplies the matched contrasts, local width comparison and sensitivity. L influence preserves the recorded single-source reversal. L failure and repair document the interrupted control.
+
+Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.

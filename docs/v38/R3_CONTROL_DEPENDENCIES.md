@@ -1,6 +1,6 @@
 # Các đối chứng cần dựng mới nếu có ứng viên R3
 
-**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
+**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18. R20 mới kiểm giao thức và cấu trúc đầu ra. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
 
 ## Đếm đầu ra và chính sách
 
@@ -13,6 +13,7 @@ Một chính sách có thể chọn giữa hai tệp đã dựng từ cùng ngu�
 | [R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) với n100k5 hoặc h100k5 | 162 | 163 | 24 | 139 |
 | [R17](../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) với b100k5 hoặc e100k5 | 167 | 168 | 29 | 139 |
 | [R18](../../artifacts/10_extension/v5/post_c3b/r18/protocol.json) với f100k5 | 173 | 174 | 35 | 139 |
+| [R20](../../artifacts/10_extension/v5/post_c3b/r20/protocol.json) với time20 | 178 | 179 | 40 | 139 |
 
 Ở hàng đầu cần dùng dạng sóng g100k5 khi bộ chọn giữ đầu ra đã chỉnh. Chính sách luôn áp dụng g100k5 không thuộc tập đối chứng trong hàng đó. Không chấm riêng một ứng viên thứ hai. Ở R16, n100k5 và h100k5 dùng cùng mạng dự báo với hai đầu vào. R17 giữ cả hai đầu ra này làm đối chứng. Nếu cần xác nhận, chỉ một trong b100k5 và e100k5 được xét. Bốn lượt dự đoán thô để ghép tổng và hiệu được dùng chung với R15. Các tiền tố n và h ở R08 là luật điều biến với ngưỡng khác. Kiểm theo mã đầy đủ và vòng đăng ký. Không phân loại chỉ theo ký tự đầu.
 
@@ -35,3 +36,7 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 
 
 [Kiểm trích đặc trưng](SELF_REVIEW_SCREEN04_DESIGN.md) tách mạng utility của V5 khỏi bộ giải mã, sử dụng tín hiệu phát triển. [Đã kiểm 139 quyết định](SELF_REVIEW_SCREEN04.md) sau khi trích đủ 30 đặc trưng trên tín hiệu phát triển. Hai đặc trưng khác của các đối chứng cũ vẫn lấy từ bộ đệm. Xác nhận trên nguồn mới phải tính lại mọi đầu vào.
+
+## Kiểm hai đặc trưng từ tín hiệu gốc
+
+[Thiết kế screen06](SELF_REVIEW_SCREEN06_DESIGN.md) tách S đã căn của khối utility khỏi S chưa căn của hai đặc trưng so với tín hiệu đầu vào. [Mô đun mới](../../scripts/v38/observed06.py) dùng chung một phổ Mel cho mỗi dạng sóng, còn [bộ chọn](../../scripts/v38/frozen_routes.py) nhận các giá trị phù hợp. Chỉ kiểm sự đồng nhất của 133 luật cục bộ trên dữ liệu phát triển, không suy ra xác nhận toàn tuyến. Không mang hai cột đã đo hoặc mặt nạ Val sang cohort mới.

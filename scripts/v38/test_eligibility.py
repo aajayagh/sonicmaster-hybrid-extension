@@ -76,6 +76,37 @@ class PositiveBoundTests(unittest.TestCase):
                          flip['omission'])
 
 
+class TestSingleCandidate(unittest.TestCase):
+    # Minimal metadata fixtures for control flow. No signal data or saved measurements.
+    def setUp(self):
+        self.plan=committed('r20','protocol')
+        self.assertEqual(self.plan['alternatives'],['time20'])
+        roster=self.plan['control_names']+self.plan['alternatives']
+        guards={str(i):dict(n=10,eligible=True,guard=0.) for i in range(15)}
+        cohort={str(i):None for i in range(80)}
+        match=dict(valid_draws=10000,undefined=0,leave_source_out=cohort,estimate=.01,
+                   mixture=dict(left='M0',right='A0',prob_right=.5),supported=True,conservative_lower=.001)
+        self.record=dict(version='r20',technical={'passed':True},sources=80,clips=560,seed=42,draws=10000,
+            systems={k:dict(pq=1.,ssim=.5 if k=='time20' else .3,kl1000=1.) for k in roster},
+            guards={'A0':guards,'time20':guards},leave_source_out={'time20':cohort},
+            gates={'time20':dict(pq=True,ssim=True,kl=True,violations=[],passed=True)},
+            matched={'time20':dict(simple=match)},
+            decision=dict(status='review_required',proposed='time20',eligible=['time20']))
+
+    def test_single_positive_does_not_require_cutoff_in_name(self):
+        self.assertEqual(evaluate('r20',self.plan,self.record),({'time20':[]},'time20'))
+
+    def test_zero_is_not_a_positive_lower_bound(self):
+        self.record['matched']['time20']['simple']['conservative_lower']=0.
+        self.record['decision'].update(proposed=None,eligible=[])
+        self.assertEqual(evaluate('r20',self.plan,self.record),({'time20':['adjusted_lower']},None))
+
+    def test_ablation_cannot_become_the_sole_candidate(self):
+        self.plan['alternatives']=['free20']
+        with self.assertRaisesRegex(ValueError,'single candidate identity'):
+            evaluate('r20',self.plan,self.record)
+
+
 class ProspectiveRoster(unittest.TestCase):
     def test_intermediate_does_not_become_candidate(self):
         from .control_roster import dependencies
@@ -100,9 +131,19 @@ class ProspectiveRoster(unittest.TestCase):
             self.assertFalse(v['intermediate_only'])
 
 
+    def test_only_prospective_result_can_be_selected(self):
+        from .control_roster import plan_outputs
+        for name,count in [('r17',29),('r18',35),('r20',40)]:
+            for arm,plan in plan_outputs(name).items():
+                self.assertEqual(len(plan['direct_outputs']),count)
+                self.assertEqual(plan['routed'],139)
+                self.assertEqual(plan['evaluated_policies'],plan['comparators']+1)
+                self.assertIn(arm,plan['direct_outputs'])
+                self.assertEqual(plan['intermediate_only'],[])
+
     def test_crossed_and_direct_arms_remain_separate(self):
         from .control_roster import registry
-        for name,n in [('r17',169),('r18',174)]:
+        for name,n in [('r17',169),('r18',174),('r20',179)]:
             direct,routes,protocol=registry(name)
             self.assertEqual(len(routes),139)
             self.assertTrue(direct.isdisjoint(routes))

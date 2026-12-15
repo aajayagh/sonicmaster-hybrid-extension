@@ -427,12 +427,31 @@ Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQF
 
 \section{Exploration and inference costs}
 The ledger through L contains \scLRegistered{} registered rules. We measured at least part of \scLTried{} and fully analyzed \scLAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. CPU worker times include scoring and cannot estimate deployment latency.
+\begin{table*}[!t]\centering
+\caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Attribute & Recordings & Clips & Share & Equivalent & Systems & Flips\\
+\midrule
+\datarows{r19_concentration}
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Auditing an attribute reversal}
 Keep every tagged variant of a recording together. For recording $i$, let $d_i$ sum the input errors and let $a_i$ sum the candidate errors minus the teacher errors. Write $D=\sum_i d_i$ and $G=\sum_i a_i/D$. When $D>d_i$, omission gives
 \[
   G-G_{-i}=\frac{a_i-Gd_i}{D-d_i}.
 \]
-Thus a large change can reflect excess error on that recording, a small remaining denominator, or both. A change of sign alone cannot distinguish these explanations. A zero input error does not remove the corresponding excess error from the numerator.
+Thus a large change can reflect excess error on that recording, a small remaining denominator, or both. A change of sign alone cannot distinguish these explanations. A zero input error can still have a nonzero excess error.
 
-Use the same exported audio for every comparison. The M0 column uses the archived PCM export throughout. A similarly named pre-export prediction cannot substitute for that column. None of these comparisons includes listening responses or an independent confirmation cohort.
+The first audit failed because we extracted a pre-export M0 column. We registered a correction using the PCM values already used by the primary scorer. All original ratios, intervals and omission decisions then matched within tolerance.
+
+\section{How concentrated is input error?}
+For shares $w_i=d_i/D$, the reciprocal of $\sum_i w_i^2$ describes concentration. It equals the number of recordings for uniform shares. We continue to use the actual recording count for resampling. Only clipping has a share above half among the \scDenTags{} attributes. Its equivalent count is \scDenTerms{}. From that same recording, $a_i/D$ for h100k5 equals $\scDenContribution$. The direction of a change depends on both $a_i$ and $d_i$.
+
+We identified a reversal before registering the concentration analysis. For each attribute we fixed the largest contributor using input errors alone, then grouped the original paired draws by how often it occurred. For clipping, all \scDenMissing{} draws without this recording pass for h100k5. All \scDenSingle{} draws with one copy and \scDenMore{} draws with multiple copies fail. The paired difference in the ratio between h100k5 and M0 is $\scDenDelta$ with nominal interval $\scDenDeltaCI$. No recording is removed for selection.
+
+For each of the \scDenOthers{} systems with individual error records we checked the contribution directly. For the remaining systems we reconstructed clipping contributions as $G-(1-w_i)G_{-i}$. This tests internal consistency of the archive. These systems share predictions, and the conditional counts quantify neither independent replications nor the chance of passing on new music.
 \end{document}

@@ -132,3 +132,21 @@ Kết luận chỉ có giá trị đối với các thư mục small, medium và
 [Biên nhận](catalog_revisit.json) và [mã kiểm](../../scripts/v38/catalog_revisit.py) đối chiếu thêm 11 tệp JSONL theo ngày trong [JamendoMaxCaps](https://huggingface.co/datasets/amaai-lab/JamendoMaxCaps/tree/13090d785d071dcd617636deaa4a9775936ac995) và 39 trang tìm kiếm theo tên bài của [Openverse](https://api.openverse.org/v1/schema/). Tra nguồn Jamendo với tùy chọn filter_dead=false để giữ cả liên kết hỏng. Trong 723 lượt kết quả, không có URL trỏ đúng sáu mã thiếu tên, cũng không có cặp tên đã chuẩn hóa và thời lượng khớp. Hai truy vấn chạm 240 kết quả. Các tệp theo ngày có phạm vi hạn chế và dãy ngày của nguồn dừng ở đầu 2024. Không suy ra các bản thu vắng mặt trong toàn bộ các kho.
 
 Giữ 416 tên đã kiểm trên 420 bản học và 78 trên 80 bản đánh giá. Không sửa tệp đối chiếu ban đầu hay chọn nguồn cho R3. Chỉ dùng thông tin danh mục, không kiểm nhạc hoặc giấy phép bản ghi ở bước này. Trên máy điều phối có bản lưu, kiểm lại bằng `"$P" -B -m scripts.v38.catalog_revisit`. Mã so cả 50 dấu kiểm tệp với biên nhận gộp, không truy vấn lại kết quả tìm kiếm có thể thay đổi theo thời gian.
+
+## Ghi công và khả năng xác định giọng hát
+
+[Tra URL kèm tiêu đề](catalog_slug_check.json) cho cả sáu ID còn thiếu trả 404. Giữ nguyên 494 trong 500 mã có tên. Một URL không truy cập được không cho biết bản thu có còn tồn tại hoặc có trùng người biểu diễn hay không.
+
+[Đối chiếu thêm](fma_voice_fields.json) ghép các cột theo ID trong metadata và tệp checksums riêng cho từng kích thước. Không đọc âm thanh, chọn danh sách hoặc tạo suy hao. Phạm vi là các mã có nhãn giấy phép đang khảo sát, không chứng nhận quyền dùng. [Notebook của FMA, ô mã có biến drop](https://github.com/mdeff/fma/blob/607364e7d8263f890d23c838802f29637600611f/creation.ipynb) bỏ trường track_instrumental khi tạo tracks.csv. Trường trong bảng thô và mã thể loại Instrumental nằm ở hai nơi.
+
+| Kho | ID | Có cả hai | Chỉ cờ thô | Chỉ thể loại | Không có cả hai | Không có cả bốn dấu hiệu |
+|---|---:|---:|---:|---:|---:|---:|
+| small | 601 | 13 | 25 | 91 | 472 | 444 |
+| medium | 1.224 | 15 | 75 | 126 | 1.008 | 888 |
+| large | 6.005 | 356 | 292 | 1.567 | 3.790 | 3.372 |
+
+Cột cuối còn yêu cầu vắng cả ngôn ngữ lẫn người viết lời. Ở large, có 44 trường hợp một trong hai dấu hiệu nhạc không lời cùng xuất hiện với trường ngôn ngữ hoặc người viết lời. Không đủ bằng chứng để xem đó là mâu thuẫn ở cửa sổ sẽ dùng.
+
+[Mã tạo suy hao](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final_chunks.py#L95-L129) bỏ lựa chọn vocal nếu trường đầu vào khác chuỗi vocal. [Phiên xử lý piano cũ](../../scripts/v37/degrade.py) gán instrumental cố định. Không mang giả định ấy sang nhạc hỗn hợp. Trước khi tạo tập, khóa cách kiểm tình trạng giọng hát và quy tắc cho thông tin chưa rõ. Không suy ngược từ cờ thô bằng không, từ việc có mã ngôn ngữ, hoặc từ điểm phục hồi. Tách riêng mọi kiểm tra nội dung dùng cho tạo suy hao khỏi việc học và suy luận của V5. Chưa tạo cohort.
+
+Kiểm lại bằng [mã đọc metadata](../../scripts/v38/fma_voice_fields.py) với kho nguồn đã ghim. Kết quả chỉ đếm mã theo trường, không ước lượng số bản có giọng hát.

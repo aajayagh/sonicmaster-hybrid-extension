@@ -1,0 +1,51 @@
+{
+  "stage": "metadata_only",
+  "sources": {
+    "sonicmaster_revision": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+    "sonicmaster_generation_sha256": "c3a067e3004e717875e04ba813b60aaa735b0c12c523118ce89043e6ee367e5b",
+    "fma_creation_sha256": "63a091cb6941c6bd153ffbeac1e7620d4815496c5958122c6bfa2d6ca0dd4a52",
+    "raw_indicator_dropped": true
+  },
+  "metadata": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+  "checksums": "6abbd35bf39dd61738e8b5e64c3e3ffd7ea5dd0e49b4e416ff428443f89aba63",
+  "genre": "Instrumental",
+  "genre_code": 1235,
+  "subsets": {
+    "small": {
+      "total": 601,
+      "both": 13,
+      "flag_only": 25,
+      "genre_only": 91,
+      "neither": 472,
+      "language_present": 26,
+      "lyricist_present": 4,
+      "instrumental_with_language_or_lyricist": 1,
+      "none_of_the_four": 444
+    },
+    "medium": {
+      "total": 1224,
+      "both": 15,
+      "flag_only": 75,
+      "genre_only": 126,
+      "neither": 1008,
+      "language_present": 117,
+      "lyricist_present": 5,
+      "instrumental_with_language_or_lyricist": 1,
+      "none_of_the_four": 888
+    },
+    "large": {
+      "total": 6005,
+      "both": 356,
+      "flag_only": 292,
+      "genre_only": 1567,
+      "neither": 3790,
+      "language_present": 443,
+      "lyricist_present": 20,
+      "instrumental_with_language_or_lyricist": 44,
+      "none_of_the_four": 3372
+    }
+  },
+  "selected": null,
+  "read_audio": false,
+  "caveat": "Fields and genres may be incomplete or refer to entire tracks. No vocal state, rights, disjointness, cohort membership or score is inferred."
+}

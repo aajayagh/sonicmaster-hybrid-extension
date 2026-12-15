@@ -17,10 +17,14 @@ R16 học ba phân vị của mức phổ sạch. n100k5 chỉnh về trung vị
 
 Riêng h100k5, tỷ số clip bằng 0,105700 [−0,038448 … 0,122794] ở 96 đoạn thuộc 63 bản thu. Chỉ một lần bỏ nguồn làm thay đổi kết luận, tỷ số khi đó bằng −0,025396. Vẫn giữ đầy đủ dữ liệu. Cổng này xét sai số độ phẳng phổ trên nhóm mang nhãn clip. Nó không đếm số mẫu bị cắt đỉnh.
 
+## Vì sao một bản thu có ảnh hưởng lớn?
+
+[Chẩn đoán R19](../SELF_REVIEW_R19.md) cho thấy một bản thu chiếm 86,87% tổng sai số đầu vào ở nhóm clip. Trong 10.000 lượt lấy mẫu lại, h100k5 qua tiêu chí này ở cả 3.670 lượt vắng bản thu đó và trượt ở mọi lượt có mặt nó. Bỏ bản thu đó đổi riêng quyết định clip của 24 trong 164 hệ. Đây là phân tích sau khi đã quan sát độ nhạy, trên cùng dữ liệu. Giữ đủ bản thu và mọi tiêu chí gốc.
+
 ## Độ chắc chắn và phần chưa có
 
 Có 174 phương án đăng ký trong 11 vòng qua R16. Đã đo ít nhất một phần 158 phương án, phân tích đầy đủ 154. Cả 11 vòng dùng lại cùng tập phát triển của phần validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh tổng quát sang nghệ sĩ mới hay người nghe thích hơn.
 
-R17 và R18 đã đăng ký riêng, chưa đưa vào bản này. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+R17, R18 và R20 đã đăng ký riêng, chưa đưa vào bản này. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_L_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_INFLUENCE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
