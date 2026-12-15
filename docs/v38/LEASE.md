@@ -442,3 +442,13 @@ screen10 tại 8d68a75 đã thu và khớp [biên nhận](../../artifacts/10_ext
 - 2026-12-16T05:13:10+07:00 hngnguynqucc/sc203-v38-r18-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 77b46d5bff5bb7e73a228c05c12eb80697f5686bbc3cb1cd1e7259376b674f5c.
 
 R18 đã thu đủ tám phần FAD từ bốn tài khoản theo đúng cặp 0/4, 1/5, 2/6, 3/7. Bốn lần kiểm lại đều nhận 403. Chủ kho 14430422 xác nhận số cộng tác viên bằng không sau khi đóng quyền cuối. [Biên nhận từng thao tác](ACCESS.jsonl). Không cấp lại quyền.
+
+- 2026-12-16T05:15:38+07:00 maitvng/sc203-v38-r18-summary-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 86386bd85429c4cd030a1af5745407c02165844a787db68bf133b2c467ccd88f.
+
+- 2026-12-16T05:16:04+07:00 gianghuongtruong/sc203-v38-r22-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 78d6cec842ca8007b4075d56864bdf59454a97f8ec61f0503726a54282694b68.
+
+R22 đã thu, xác minh duy nhất phiên riêng tư v1 tắt Internet, không gắn kho và không mở quyền. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r22/receipt.json) ghim gói ở ba1a3b6 và kết quả. Không gửi lại.
+
+- 2026-12-16T05:20:10+07:00 maitvng/sc203-v38-r20-mean20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 3c9d19e25334d9a4475dae5d9c085230d8441ff25f91bdd0d9e2775a2c451fb5.
+
+[Chốt sổ H](../../artifacts/10_extension/v5/post_c3b/r18/receipts.json) có 17 phiên v1 và đủ hai quyền học, bốn quyền FAD đã đóng. Đã thu summary, xác minh trước khi gửi mean20. Không gửi lại.

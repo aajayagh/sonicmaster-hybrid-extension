@@ -1,0 +1,55 @@
+{
+  "id": "screen12",
+  "stage": "flatness_parity",
+  "registered_vn": "2026-12-16T05:27:45+07:00",
+  "hypothesis": "For finite nonnegative one-sided stereo powers, a common log-power correction can retain the geometric and arithmetic means on the positive support in each frame. An incompatible or too large correction should leave the entire frame unchanged.",
+  "split": "constructed",
+  "seed": 42,
+  "plans": [
+    "silence",
+    "singleton",
+    "uniform",
+    "collapsed",
+    "unchanged",
+    "large_shift",
+    "two_bins",
+    "mixed",
+    "sparse",
+    "tonal",
+    "correlated",
+    "full_width"
+  ],
+  "clean_manifest": "6d53b65461c83d4c9963980da957c017bcfe320b2d44a48a18da5581d7f75f9b",
+  "payload": {
+    "plans.json": "6d53b65461c83d4c9963980da957c017bcfe320b2d44a48a18da5581d7f75f9b",
+    "scripts/v38/frame_contrast.py": "52ae9c07f74ac8b3b266fc0c18aaf606171d34f9277771843ed30bfef4a17dc2",
+    "scripts/v38/screen12_worker.py": "45b0381be82cc800a4d96ac3fbb8f93cd68d24956f1ea20571889fed6796bcea"
+  },
+  "algorithm": "Center log powers and log proposed power gains on positive bins. Rescale the proposed log shape along one ray to the initial log arithmetic-to-geometric ratio. Bisection on the unit-peak shape between zero and target plus log of support size, 42 steps. Ignore zeros. Return identity for fewer than two positive bins, near uniform or collapsed frames at 1e-12, and where the required gain exceeds 8 dB in any bin. Incoming gains bounded by 4 dB.",
+  "oracle": "Independent scalar target from raw arithmetic and mean log of positive powers, unscaled exponent bracket by doubling, solve with scipy brentq. Check the resulting log-power gain after the same whole-frame decision.",
+  "technical": "Require twelve constructed panels, all finite, deterministic replay, positive support unchanged, gain bound, agreement with scalar reference, both means, frequency permutation, common level scaling and stereo reapplication within 1e-8. Require relative energy and mean-log drift at most 1e-6 after casting amplitude gain to float32. Entire forced large-shift panel must fall back without any change. Nonconstant mixed and wide panels must show a nonzero change. Reject all six malformed fixtures.",
+  "invalid": [
+    "shape",
+    "empty",
+    "negative",
+    "nan",
+    "infinite",
+    "range"
+  ],
+  "tolerance": 1e-08,
+  "cast_tolerance": 1e-06,
+  "interpretation": "Technical check on arrays only. No audio, inverse synthesis, performance metric, development example, candidate, held-out cohort, inference or trained model. A pass cannot establish preservation of the benchmark clipping error or qualify a policy. No automatic change to R20 or R21.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen12-r1",
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "jobs": 1,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  }
+}

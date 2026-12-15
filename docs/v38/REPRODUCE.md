@@ -274,3 +274,15 @@ Các trình báo cáo R18, R20 và R21 dùng [đối chiếu thành phần](../.
 ### Chẩn đoán R22 về sai số theo từng đoạn
 
 [Thiết kế](SELF_REVIEW_R22_DESIGN.md), [giao thức](../../artifacts/10_extension/v5/post_c3b/r22/protocol.json) và [suy luận về ma trận phổ](../../learn/v38_28_width_covariance.md). Dùng `"$P" -B -m unittest scripts.v38.test_r22_contract` trong môi trường có tệp lỗi R17 đã ghim và bảng Val được phép. Việc dựng lại gói cần quyền đọc các đầu vào riêng này. Trên máy điều phối, [r22_inputs](../../scripts/v38/r22_inputs.py) kiểm tệp, thứ tự và bỏ định danh. Không chạy [r22_worker](../../scripts/v38/r22_worker.py) trên máy điều phối. Phiên riêng dùng lệnh chung của screen_offline, tên mô đun `scripts.v38.round22`, theo thứ tự build, submit một lần, collect. Đối chiếu trạng thái trước từng bước và không gửi lại phiên có biên nhận. Chạy `"$P" -B -m scripts.v38.audit22` sau khi thu. Chỉ thêm phiên vào run_index khi kết quả đã có trong Git. Mỗi ma trận có hàng là thay đổi sai số độ rộng và cột là thay đổi sai số hiệp phương sai. Thứ tự giảm, ngang, tăng. Ô góc phải hàng đầu là biến cố quan tâm.
+
+### Kiểm độ nhạy của phân vị rời rạc
+
+[screen11](SELF_REVIEW_SCREEN11_DESIGN.md) có mô đun điều phối `screen11_dispatch`, kiểm bằng `screen11_audit`. Chỉ nhận gói đúng SHA gốc nếu đã ghim trong Git. Dùng `"$P" -B -m unittest scripts.v38.test_screen11` để kiểm hợp đồng và mã nguồn. Phép tính thứ hạng và khoảng chạy trên Kaggle. Cần đọc đầy đủ kết luận kiểm kỹ thuật bên cạnh kết quả R22.
+
+### R18
+
+Đối chiếu [mạng](../../artifacts/10_extension/v5/post_c3b/r18/training.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r18/receipts.json), [chỉ số](../../artifacts/10_extension/v5/post_c3b/r18/policies.csv) và [bảng](../../artifacts/10_extension/v5/post_c3b/r18/review_tables.md). Trên máy có bộ đệm gốc, chạy `"$P" -B -m scripts.v38.audit18` và `"$P" -B -m scripts.v38.report18` để so tệp theo byte. Trên bản sao Git, chạy `"$P" -B -m scripts.v38.eligibility --through r18` để kiểm lần lượt từng phép chọn. Giữ cột hỗ trợ bằng không của M1. Điểm thấp phạt lượt thiếu không phải hiệu SSIM tại cặp quan sát.
+
+### Kiểm trên phổ dựng
+
+[screen12](SELF_REVIEW_SCREEN12_DESIGN.md) kiểm [frame_contrast](../../scripts/v38/frame_contrast.py). Kiểm cấu trúc qua `"$P" -B -m unittest scripts.v38.test_screen12`. Dùng screen12_dispatch trên tài khoản đã ghim, screen12_audit để đối chiếu. Chỉ mã, mảng dựng và tên trường hợp kiểm, không có dữ liệu âm nhạc.

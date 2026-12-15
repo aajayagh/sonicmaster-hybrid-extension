@@ -123,6 +123,10 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen09':
             kind='sparse_guard_parity'
+        if name=='screen12':
+            kind='flatness_parity'
+        if name=='screen11':
+            kind='fraction_rank_audit'
         if name=='screen10':
             kind='aggregate_audit'
         hold = root in holds
@@ -214,6 +218,21 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen12':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and rec['proof']['meta']==cfg['clean_manifest']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg,
+                  'flatness check scope')
+            check([v['kind'] for v in result['cases']]==cfg['plans'] and len(result['cases'])==12,
+                  'flatness cases')
+        if name=='screen11':
+            check(result['stage']==kind and result['passed'] and not result['performance_scored'] and
+                  result['proposed'] is None and len(result['cases'])==8 and
+                  rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json'] and
+                  rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg,'rank audit')
+            for key in ('protocol','receipt','result'):
+                check(result['parent'][key]==cfg['parent'][key]==record(BASE+'/r22/'+key+'.json')[2],
+                      'rank audit parent')
         if name=='screen10':
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None and
                   result['constructed'] and not rec['remote']['gpu'] and not rec['proof']['gpu'] and

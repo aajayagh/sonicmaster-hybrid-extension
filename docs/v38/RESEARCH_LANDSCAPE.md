@@ -110,3 +110,9 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 [Lý thuyết và tiền lệ](../../learn/v38_25_marginals.md) gợi ý tách cấu trúc hai chiều khỏi thay đổi chung của đường bao hoặc phân bố tần số. [R21](SELF_REVIEW_R21_DESIGN.md) tái dùng bộ dự báo đã khóa từ R16. Có thể không còn đủ khoảng thay đổi sau khi giữ cả hai biên, hoặc hệ số cuối trở nên quá mạnh. Ước tính 8–24 giờ CPU, tối đa 40, không học thêm. Một ứng viên và cả hai phép bỏ ràng buộc trên cùng dạng sóng nền. Đóng hướng khi trượt phép so đã đăng ký.
 
 [Kiểm thông tin bộ nhiều nhạc cụ](SELF_REVIEW_AAM_FORMAT.md) và [tài liệu gốc](../../learn/v38_27_stereo_sources.md) cho thấy số kênh bản phối cần kiểm riêng với số nhạc cụ. Chưa có cơ sở thay bằng một tập mono để xác nhận khẳng định về stereo.
+
+## Sai khác không gian và độ phẳng phổ
+
+[Phản ví dụ](../../learn/v38_28_width_covariance.md) chỉ ra hai thông tin bị mất khi chỉ so độ rộng và tín hiệu trung bình. [R22](SELF_REVIEW_R22.md) cho thấy sai số độ rộng có thể giảm trong khi sai số ma trận tăng ngay trên cùng đoạn. Cần giữ phạm vi gắn nhãn và điều kiện độ lớn thay đổi. Không đồng nhất một trong hai với cảm nhận thính giác.
+
+Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đổi phân bố công suất ở từng khung. [Ghi chép](../../learn/v38_29_flatness.md) phân biệt độ phẳng trên công suất stereo với đại lượng của bộ chấm. Kiểm riêng một phiên CPU tối đa một giờ bằng [trường hợp dựng](SELF_REVIEW_SCREEN12_DESIGN.md) trước khi đầu tư vào phép đo phục hồi. Rủi ro gồm đề xuất gần phẳng, chuyển tiếp đột ngột và biến đổi khi phân tích lại. Nếu sai công thức hoặc sai khi ép kiểu, chưa áp dụng trên nhạc.

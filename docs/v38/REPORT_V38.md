@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R17, 28/35 ứng viên đạt các ngưỡng tuyệt đối, 3/35 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R17](SELF_REVIEW_R17.md) khắc phục lỗi độ rộng stereo của cách lấy trung bình ở R15, nhưng chưa vượt 167 đối chứng ở cùng PQ. [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md). R18 và R20 đang đo. R21 mới có thiết kế.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R18, 28/36 ứng viên đạt ngưỡng tuyệt đối, 4/36 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R18](SELF_REVIEW_R18.md) cho thấy lợi thế SSIM có thể nằm ở một mức PQ thấp hơn nhiều so với sàn của nhóm. Đã gửi đủ năm phiên kết xuất R20. R21 đã đăng ký.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -298,3 +298,15 @@ So với M0, b100k5 tăng PQ +0,022364 [0,018306, 0,027158] và SSIM +0,003269 [
 [Phép thử R21](SELF_REVIEW_R21_DESIGN.md) có một ứng viên và bốn đối chứng mới. Tổng số theo các giao thức đến R21 là 194 phương án trong 16 vòng kể cả các vòng chưa đo đủ. Giữ riêng số đã có kết quả gộp khi báo hiệu quả.
 
 [Kiểm chéo số tổng hợp](SELF_REVIEW_SCREEN10.md) dựng lại bao lõm và kiểm từng cặp được báo trên 982 hàng của chín bảng đến R17. Kết quả khớp 35 ứng viên, 28 qua điểm và ba qua cận, hai nhóm không giao. Đã giữ gói kiểm cục bộ riêng. Không có phép đo lại tín hiệu hoặc xác nhận mới.
+
+## R18 · Bộ lọc phức có vượt cả hai yêu cầu?
+
+**Không.** [f100k5](SELF_REVIEW_R18.md) đạt SSIM 0,816422 nhưng PQ chỉ 7,473562. Chênh PQ với A0 −0,173290 [−0,220672, −0,131996], với M0-PCM24 −0,127527 [−0,150357, −0,107615]. Sáu guard vượt ngưỡng gồm boom, bright, clarity, clip, stereo và vocal. Khi bỏ từng bản thu vẫn trượt PQ, clarity và stereo ở cả 80 lần. Giữ đủ 560 đoạn.
+
+Khi khớp cùng PQ trên 173 đối chứng, lợi thế SSIM +0,000600 [0,000300, 0,000816], cận dưới +0,000300, đủ miền ở mọi lượt. Hai đầu mút là direct18 và real18 đều trượt ngưỡng tuyệt đối. Riêng nhóm cường độ M1 không có miền giao. Không quy lợi ích cho pha hoặc tương quan chéo dù khoảng trực tiếp thuận lợi, vì chưa qua phép kiểm chính. Đóng họ H. [Các so sánh và độ nhạy](../../artifacts/10_extension/v5/post_c3b/r18/review_tables.md) · [Hiệu FAD](../../artifacts/10_extension/v5/post_c3b/r18/fad_intervals.csv).
+
+[17 phiên](../../artifacts/10_extension/v5/post_c3b/r18/receipts.json) gồm ba phiên học, năm kết xuất, tám phần FAD và một lượt gộp. Đã đóng mọi quyền đọc. Tổng qua R18 gồm 13 vòng, 184 phương án đăng ký, 168 đã đo ít nhất một phần, 164 phân tích đầy đủ. Cộng R19 và R22 là 15 vòng đã có kết quả hoặc biên bản giữ kỹ thuật. Cả hai là chẩn đoán không có biến thể mới. Cộng thêm R20 và R21 đang triển khai là 17 vòng đăng ký, 194 biến thể.
+
+## R22 · Hai sai số có thể ngược chiều ngay trong cùng đoạn
+
+[Phản biện riêng](SELF_REVIEW_R22.md) kiểm chẩn đoán sau R17. Ở 53/81 đoạn gắn nhãn stereo, e100k5 có sai số độ rộng thấp hơn power17 nhưng sai số ma trận cao hơn. Có 20 đoạn tốt hơn ở cả hai thước đo. Khi xét mọi đoạn, chỉ 198/560 có hai dấu theo hướng quan tâm. Khi yêu cầu thay đổi lớn hơn 0,00001, khoảng đồng trọng số theo bản thu bao gồm một nửa. Có sai khác nhỏ giữa hai cách tính khoảng ở một cặp phụ khi mọi bản có cùng số đoạn. Giữ tệp gốc và kiểm trước khi đưa khoảng vào bài. Không coi đây là kết quả xác nhận.

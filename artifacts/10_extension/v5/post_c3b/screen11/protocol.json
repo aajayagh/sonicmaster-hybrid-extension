@@ -1,0 +1,40 @@
+{
+  "id": "screen11",
+  "stage": "fraction_rank_audit",
+  "registered_vn": "2026-12-16T05:19:23+07:00",
+  "parent": {
+    "protocol": "6f7ea75835fa6ac45dd5275d46c7c899261751fd3f23bb3b8e3ab075ddfed628",
+    "receipt": "9121c2fa504235307fe1a08993cd573f6db9bd50d19a13b0c74f83a0986d7376",
+    "result": "a5aa095cedad42ae9a5cc603b6b97ea8136c7683a4033e10624e9c302ceef898"
+  },
+  "hypothesis": "Rounding per-recording proportions before aggregating can change discrete BCa tie ranks. With exactly seven clips per source, a common integer denominator must give identical ranks and intervals under both weighting schemes.",
+  "scope": "Technical check of all 8 preregistered R22 frequency tables only. Use the same anonymized errors, ordinal IDs, masks, margins, recording draws and omissions. Reconstruct signs independently. No new restoration comparison, model, population, score, exclusion, search or decision.",
+  "original_basis": "Record early-division rank counts and intervals as a reproduction check. Report deviations from each original CI without rewriting any R22 entry. No favorable interval choice.",
+  "rule": "Integer sums for clip rates. For equal recording weights multiply each source rate by the least common multiple of group sizes before summing. Compare proportions by cross products of integers for all draw indices. BCa uses half the probability mass of tied draws for bias correction and the original leave-one-recording-out acceleration. Check both the rational ranking and the ordinary BCa calculation after final division.",
+  "technical": "Require all 8 original count grids, both group sizes, 10000 fixed draws, every original omission range and point, paired weight SHA, cross product signs and late-division BCa endpoints within 1e-12. Require identical exact intervals for each of the three complete-panel pairs. If pre-division replay differs, report separately and do not assert the cause of the old difference without further evidence.",
+  "interpretation": "No confirmation. Keep original nominal R22 intervals. Separately disclose every changed endpoint, the primary sign criterion and the 1e-5 sensitivity. If either corrected primary lower bound is not above one half, do not claim a supported majority. Clip and recording estimates remain distinct on the tagged subset. Technical pass is not scientific support.",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "seed": 42,
+  "draws": 10000,
+  "tolerance": 1e-12,
+  "clean_manifest": "e9e0c0ab150a6e4c63381615c22e3e55f0ab360b0a547241572551d810f4f0f4",
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "plans.json": "e9e0c0ab150a6e4c63381615c22e3e55f0ab360b0a547241572551d810f4f0f4",
+    "scripts/v38/screen11_worker.py": "f9e5825b276dcc58f8969c0961d4793e79de14c0379dc1a01ef6cddf7a76bae4",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236"
+  },
+  "compute": {
+    "owners": [
+      "vyonle"
+    ],
+    "ref": "vyonle/sc203-v38-screen11-r1",
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "jobs": 1,
+    "internet": false,
+    "private": true,
+    "dataset_sources": [],
+    "kernel_sources": []
+  }
+}

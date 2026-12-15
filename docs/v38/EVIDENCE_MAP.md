@@ -260,3 +260,14 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 ## Phạm vi loại trừ từ kho Bảo
 
 [Kiểm EXT](SELF_REVIEW_MUSDB_HISTORY.md) tại e90618ce04 nối đúng 40 mã và tên trong danh mục đầu vào với 120 hàng đã đo ở bảng codec. Chỉ dùng trường danh tính. Loại các bản MedleyDB này khỏi mọi lượt xác nhận. [Biên nhận](musdb_history.json) không ghi điểm, khoảng hay tệp âm thanh. [Kiểm lại 982 hàng tổng hợp](SELF_REVIEW_SCREEN10.md) đến C dùng lại chính Val, không thêm bản thu hoặc cơ hội đề cử.
+
+## R22 · Hai thước đo trên cùng một đoạn
+
+Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu hay ứng viên. 53/81 đoạn stereo thuộc 35 trong 47 bản thu đồng thời giảm sai số độ rộng và tăng sai số ma trận ở e100k5 trừ power17. Tỷ lệ theo đoạn 0,6543 [0,5339, 0,7654] với tiêu chí dấu, cả hai thay đổi vượt 0,00001 thì còn 51/81. Trên cả 560 đoạn của 80 bản thu có 198 trường hợp. [Biên nhận và giới hạn BCa](SELF_REVIEW_R22.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r22/result.json).
+
+## R18 · Bộ lọc phức chung
+
+| Câu hỏi | Split và số nguồn/đoạn | Ước lượng [KTC 95%] | Kết luận và bằng chứng |
+|---|---|---|---|
+| f100k5 so cùng PQ trên 173 đối chứng | Val 80/560 đã dùng | ΔSSIM +0,000600 [0,000300, 0,000816], hỗ trợ 10.000 lượt | Qua cận, cả hai đầu mút trượt ngưỡng tuyệt đối. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r18/result.json) |
+| f100k5 có qua cổng nhóm? | Cùng Val, giữ đủ | ΔPQ so A0 −0,173290 [−0,220672, −0,131996], stereo 0,306523 [0,259342, 0,339897] | Trượt PQ và sáu thuộc tính. [R6](SELF_REVIEW_R18.md). Không có xác nhận. |

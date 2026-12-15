@@ -190,3 +190,8 @@ ccmix-project,https://www.loria.fr/~aliutkus/kam/,143af4ec49220570933b9429303019
 ccmix-kampdf,https://www.loria.fr/~aliutkus/kam/KAM.pdf,a79dd2f87dc1a46294607df3874821851bd237438584db9d003149e7757b37d6,1432443,2026-12-16
 ccmix-paper-cr,https://api.crossref.org/works?query.title=Kernel%20additive%20models%20for%20source%20separation&rows=3,5ed67ace919c066c3e97d007f7733a3b7831f04cc541855f2c7447e9b01caaef,21609,2026-12-16
 musdb-roster-pinned,https://raw.githubusercontent.com/sigsep/website/9c258a903c5bebe54d21c376cd96042003c0fcba/content/datasets/assets/tracklist.csv,5e0a9252774412be23971ebfb7d384c0b2f29842eed2fa16aab69cf825b332b1,8182,2026-12-16
+flat-lib23,https://librosa.org/doc/0.11.0/generated/librosa.feature.spectral_flatness.html,a602918cbf706be4a55599a2282a2151e6faeeec5ec1575685ea9b317a4f6d8d,22327,2026-12-16
+flat-libsrc23,https://raw.githubusercontent.com/librosa/librosa/0.11.0/librosa/feature/spectral.py,cd6f6a0304eab5697f78677daa456684c85f0f31fb80eac9d76c434c26a6c314,76549,2026-12-16
+flat-escort23,https://arxiv.org/abs/1706.04599,bdcce0f6ecb8a7dc3b75015b42c9c0d29979db535a772e315ddd4daefc02961a,42115,2026-12-16
+flat-escort23-pdf,https://arxiv.org/pdf/1706.04599,cb654a65acb785ed4387d6c2db1301d065075dddc2d363676836a2f2a14bc50d,1349691,2026-12-16
+flat-cr23,"https://api.crossref.org/works?query.title=spectral%20flatness%20measure%20audio%20tonality&select=title,DOI,published,abstract&rows=8",15ec9e0cd8b005a7f16bb5bbe46e4d1a5a5e8ac3d9c17abc80ed4809f2b719e2,4779,2026-12-16

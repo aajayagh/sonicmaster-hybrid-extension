@@ -118,3 +118,7 @@ Giữ ưu tiên ghép H và kiểm đủ 173 đối chứng. Nếu đạt, tách
 ## Phân biệt hai trung bình và một biến cố đồng thời
 
 Giữ thứ tự H, T và P. [R22](SELF_REVIEW_R22_DESIGN.md) dùng bảng riêng gọn của R17 trên một CPU khác. Không thêm biến thể hoặc cơ hội lựa chọn. Dùng [đẳng thức về hai thành phần](../../learn/v38_28_width_covariance.md) và đối chiếu từng đoạn để giới hạn cách diễn giải. Nếu không đạt tiêu chí mô tả thì báo hai trung bình và tần suất, không nói đa số. Tách khỏi phép xác nhận và khỏi điều kiện chốt cấu hình.
+
+## Sau H
+
+Lợi thế SSIM ở R18 xuất hiện tại mức PQ ngoài phạm vi M1. [Phản biện](SELF_REVIEW_R18.md) xác nhận không thể giải quyết bằng thay đổi một nguồn. Đóng họ H, giữ toàn bộ đối chứng. Làm tiếp T và P, kiểm mọi nguồn trước khi quyết định. Nếu có hướng mới, cần lý do và cơ chế tác động khác, tránh quét hệ số để đưa đúng một điểm về phía đạt. Duy trì ưu tiên xác nhận phương án đạt đầu tiên sau R6.

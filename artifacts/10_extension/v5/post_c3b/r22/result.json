@@ -1,0 +1,683 @@
+{
+  "stage": "paired_stereo_diagnostic",
+  "protocol": "6f7ea75835fa6ac45dd5275d46c7c899261751fd3f23bb3b8e3ab075ddfed628",
+  "cases": [
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 47,
+      "clips": 81,
+      "counts": [
+        [
+          20,
+          0,
+          53
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          6
+        ]
+      ],
+      "recordings_with_event": 35,
+      "recordings_all_events": 25,
+      "clip_fraction": {
+        "estimate": 0.654320987654321,
+        "ci95": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6410256410256411,
+        "omit_max": 0.6753246753246753,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.6436170212765957,
+        "ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6358695652173914,
+        "omit_max": 0.657608695652174,
+        "omissions": 47,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -0.1457159678256219,
+        "ci95": [
+          -0.177500033732493,
+          -0.11533707765284269
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -0.1500751353067756,
+        "omit_max": -0.13842565839122267,
+        "omissions": 47,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.031164237361387744,
+        "ci95": [
+          0.018778592418046858,
+          0.04770631027795322
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.02706216823053764,
+        "omit_max": 0.03346903673352927,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "definition": "absolute",
+      "margin": 1e-05,
+      "sources": 47,
+      "clips": 81,
+      "counts": [
+        [
+          18,
+          2,
+          51
+        ],
+        [
+          0,
+          3,
+          0
+        ],
+        [
+          2,
+          0,
+          5
+        ]
+      ],
+      "recordings_with_event": 34,
+      "recordings_all_events": 23,
+      "clip_fraction": {
+        "estimate": 0.6296296296296297,
+        "ci95": [
+          0.5119047619047619,
+          0.7386363636363636
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6153846153846154,
+        "omit_max": 0.6493506493506493,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.6152482269503545,
+        "ci95": [
+          0.48758865248226946,
+          0.7322695035460992
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6068840579710144,
+        "omit_max": 0.628623188405797,
+        "omissions": 47,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -0.1457159678256219,
+        "ci95": [
+          -0.177500033732493,
+          -0.11533707765284269
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -0.1500751353067756,
+        "omit_max": -0.13842565839122267,
+        "omissions": 47,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.031164237361387744,
+        "ci95": [
+          0.018778592418046858,
+          0.04770631027795322
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.02706216823053764,
+        "omit_max": 0.03346903673352927,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "definition": "tagged_guard",
+      "margin": 0.0,
+      "sources": 47,
+      "clips": 81,
+      "counts": [
+        [
+          19,
+          0,
+          53
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          6
+        ]
+      ],
+      "recordings_with_event": 35,
+      "recordings_all_events": 25,
+      "clip_fraction": {
+        "estimate": 0.654320987654321,
+        "ci95": [
+          0.5338728370092898,
+          0.7654320987654321
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6410256410256411,
+        "omit_max": 0.6753246753246753,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.6436170212765957,
+        "ci95": [
+          0.5159574468085106,
+          0.7588652482269503
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.6358695652173914,
+        "omit_max": 0.657608695652174,
+        "omissions": 47,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -0.14571597344345516,
+        "ci95": [
+          -0.1775000368096748,
+          -0.11533708263011479
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -0.15007514157627203,
+        "omit_max": -0.13842566659698238,
+        "omissions": 47,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.031164237361387744,
+        "ci95": [
+          0.018778592418046858,
+          0.04770631027795322
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.02706216823053764,
+        "omit_max": 0.03346903673352927,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "b100k5",
+        "teacher17"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 47,
+      "clips": 81,
+      "counts": [
+        [
+          3,
+          0,
+          28
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          43
+        ]
+      ],
+      "recordings_with_event": 21,
+      "recordings_all_events": 10,
+      "clip_fraction": {
+        "estimate": 0.345679012345679,
+        "ci95": [
+          0.23529411764705882,
+          0.4625
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.32051282051282054,
+        "omit_max": 0.36363636363636365,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.3475177304964539,
+        "ci95": [
+          0.23758865248226949,
+          0.4716312056737588
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.3333333333333333,
+        "omit_max": 0.3550724637681159,
+        "omissions": 47,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": 0.005171247755920365,
+        "ci95": [
+          -0.0015389421856922972,
+          0.011868580030296633
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.0037597598237603647,
+        "omit_max": 0.006455801053085257,
+        "omissions": 47,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.06772073628749373,
+        "ci95": [
+          0.05363872583146748,
+          0.08381033126075037
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.06440761184572043,
+        "omit_max": 0.06944071447495435,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "stereo",
+      "arms": [
+        "e100k5",
+        "b100k5"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 47,
+      "clips": 81,
+      "counts": [
+        [
+          15,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          35,
+          0,
+          29
+        ]
+      ],
+      "recordings_with_event": 2,
+      "recordings_all_events": 0,
+      "clip_fraction": {
+        "estimate": 0.024691358024691357,
+        "ci95": [
+          0.0,
+          0.07871653125449851
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.01282051282051282,
+        "omit_max": 0.025974025974025976,
+        "omissions": 47,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.014184397163120567,
+        "ci95": [
+          0.0,
+          0.04964539007092198
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.007246376811594202,
+        "omit_max": 0.014492753623188404,
+        "omissions": 47,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": 2.6020130004964667e-06,
+        "ci95": [
+          1.2339509468282663e-08,
+          5.810089587144446e-06
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 1.6961535103049214e-06,
+        "omit_max": 3.228214156058204e-06,
+        "omissions": 47,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 4.0004695585032506e-08,
+        "ci95": [
+          -9.340765067581179e-07,
+          1.0441094400909699e-06
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -2.2943199032644097e-07,
+        "omit_max": 3.172841772068051e-07,
+        "omissions": 47,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "e100k5",
+        "power17"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 80,
+      "clips": 560,
+      "counts": [
+        [
+          118,
+          0,
+          198
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          66,
+          0,
+          176
+        ]
+      ],
+      "recordings_with_event": 69,
+      "recordings_all_events": 0,
+      "clip_fraction": {
+        "estimate": 0.3535714285714286,
+        "ci95": [
+          0.30178571428571427,
+          0.40535714285714286
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.3471971066907776,
+        "omit_max": 0.35804701627486435,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.35357142857142854,
+        "ci95": [
+          0.3017857142857142,
+          0.40535714285714286
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.3471971066907775,
+        "omit_max": 0.35804701627486435,
+        "omissions": 80,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -0.02098523643169696,
+        "ci95": [
+          -0.029056170541745273,
+          -0.014885133761822987
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -0.02134852389831502,
+        "omit_max": -0.01918095296156171,
+        "omissions": 80,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.004779091908976781,
+        "ci95": [
+          0.002878032425535685,
+          0.007676312459947773
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.004131133943060004,
+        "omit_max": 0.00501692707401815,
+        "omissions": 80,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "b100k5",
+        "teacher17"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 80,
+      "clips": 560,
+      "counts": [
+        [
+          241,
+          0,
+          78
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          137,
+          0,
+          104
+        ]
+      ],
+      "recordings_with_event": 49,
+      "recordings_all_events": 0,
+      "clip_fraction": {
+        "estimate": 0.1392857142857143,
+        "ci95": [
+          0.11071428571428571,
+          0.17142857142857143
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.13562386980108498,
+        "omit_max": 0.1410488245931284,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.13928571428571423,
+        "ci95": [
+          0.10892857142857142,
+          0.16964285714285712
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.13562386980108496,
+        "omit_max": 0.14104882459312834,
+        "omissions": 80,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -0.0002829440951164063,
+        "ci95": [
+          -0.001342315192095612,
+          0.0008606218379993546
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -0.0005133971319190555,
+        "omit_max": -0.00012187233105308229,
+        "omissions": 80,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 0.0065334303371109275,
+        "ci95": [
+          0.0036612215740851684,
+          0.010153802246755198
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.00595076909493679,
+        "omit_max": 0.006806689125112059,
+        "omissions": 80,
+        "constant": false
+      }
+    },
+    {
+      "scope": "all",
+      "arms": [
+        "e100k5",
+        "b100k5"
+      ],
+      "definition": "absolute",
+      "margin": 0.0,
+      "sources": 80,
+      "clips": 560,
+      "counts": [
+        [
+          69,
+          0,
+          72
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          121,
+          0,
+          298
+        ]
+      ],
+      "recordings_with_event": 45,
+      "recordings_all_events": 0,
+      "clip_fraction": {
+        "estimate": 0.12857142857142856,
+        "ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.12115732368896925,
+        "omit_max": 0.1301989150090416,
+        "omissions": 80,
+        "constant": false
+      },
+      "recording_fraction": {
+        "estimate": 0.12857142857142856,
+        "ci95": [
+          0.09821428571428571,
+          0.16607142857142856
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 0.12115732368896923,
+        "omit_max": 0.13019891500904157,
+        "omissions": 80,
+        "constant": false
+      },
+      "width_change": {
+        "estimate": -3.4309414829040543e-06,
+        "ci95": [
+          -8.242923125109232e-05,
+          5.534720687950547e-05
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": -1.723145526400203e-05,
+        "omit_max": 1.695474863326648e-05,
+        "omissions": 80,
+        "constant": false
+      },
+      "covariance_change": {
+        "estimate": 3.4883437725649474e-05,
+        "ci95": [
+          2.5837745169905547e-06,
+          0.00010441327398319883
+        ],
+        "valid_draws": 10000,
+        "method": "paired source BCa",
+        "omit_min": 1.5837876754155768e-05,
+        "omit_max": 4.501084632430081e-05,
+        "omissions": 80,
+        "constant": false
+      }
+    }
+  ],
+  "anchors_checked": 39,
+  "max_drift": 2.7755575615628914e-17,
+  "weights": {
+    "stereo": "a0970fae23ec242e20ecb8df974e836517ebc0181c3c2ddfc3b4b109b0a4532a",
+    "all": "58d7af9abc8d1cde372926b37e4d318e2f95e1656f5767a596c9ec6b4974a7d1"
+  },
+  "decision": {
+    "status": "diagnostic_only",
+    "eligible": [],
+    "proposed": null
+  },
+  "paired_majority_supported": true,
+  "parent_hashes": {
+    "protocol": "25ed418166bd51bd2335a6beff0891dc36ae4a5315a1e3af00a2e1b4b96a8b34",
+    "result": "c7e377a4595fe434490d81954f9144730d03295f35c4cf2fb63195f2de25e1a4",
+    "receipts": "60f825debe139a93af010fc6086b46deb20f54f223efd4e0d1a88bdcf1ecfcd8"
+  },
+  "seed": 42,
+  "draws": 10000,
+  "new_variants": 0,
+  "passed": true
+}

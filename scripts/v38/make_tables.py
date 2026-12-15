@@ -136,6 +136,10 @@ def section(run, macros):
                                SelectedAll=macros[last+'SelectedAll']+macros[short+'Selected'],
                                GpuSeconds=fmt(proof['gpu_seconds'],1)).items():
             macros[short+kind]=value
+        if run in ('r18','r20','r21'):
+            macros[short+'Above']=macros[last+'Above']+sum(
+                item['simple']['supported'] and item['simple']['conservative_lower']>0
+                for item in result['matched'].values())
         if run=='r15':
             assert proof['jobs'][0]['proof']['payload']==result['technical']['views_sha']
             assert proof['jobs'][0]['proof']['additional_passes']==len(spec['views'])
@@ -312,6 +316,27 @@ def section(run, macros):
             assert proof['networks']==result['technical']['networks']==training['networks']
             expected,control={'r18':('f100k5','simple18'),'r20':('time20','mean20')}[run]
             assert len(jobs)==17 and names==[expected]
+            if run=='r18':
+                from .component_claims import components
+                review=components(spec,result,proposal)
+                q=result['matched'][expected]
+                full=q['simple']
+                assert not review['primary'] and all(v['positive'] and not v['supported']
+                                                       for v in review['direct'].values())
+                assert reasons[expected]==['pq','boom','bright','clarity','clip','stereo','vocal']
+                assert q['m1']['estimate'] is None and q['m1']['valid_draws']==0
+                assert [full['mixture'][side] for side in ('left','right')]==['direct18','real18']
+                assert all(not result['gates'][v]['passed'] for v in ('direct18','real18'))
+                assert all(value is not None and value>0 for value in full['leave_source_out'].values())
+                assert all(not row['pq'] and {'clarity','stereo'}<=set(row['violations'])
+                           for row in result['leave_source_out'][expected].values())
+                contrast=result['paired_contrasts'][expected+'_minus_A0']['pq']
+                macros.update(HPQChange=fmt(contrast['estimate'],4),
+                              HPQInterval=interval_item(contrast,'ci95',4),
+                              HGuardFailures=len(result['gates'][expected]['violations']),
+                              HStereo=fmt(result['guards'][expected]['stereo']['guard'],4),
+                              HRight=fmt(100*full['mixture']['prob_right'],2),
+                              HMatched=fmt(full['estimate'],6), HBound=fmt(full['conservative_lower'],6))
             train=spec['train']
             for suffix,value in dict(Params=f"{train['parameters']:,}",Epochs=train['epochs'],Seed=train['seed'],
                                      Batch=train['batch'],Rate=train['lr'],Steps=jobs[0]['proof']['steps']).items():
@@ -1044,6 +1069,47 @@ def concentration(macros):
     return {'r19_concentration.tex':'\n'.join(entries)+'\n'}
 
 
+def paired_stereo_counts(macros):
+    """Post hoc C diagnostic. Consume only committed sign grids, never rerun the worker."""
+    spec,rec,result=(committed('r22',stem) for stem in ('protocol','receipt','result'))
+    assert result['stage']==spec['stage']=='paired_stereo_diagnostic' and result['passed']
+    assert result['protocol']==rec['proof']['protocol']==SOURCES['r22','protocol'][2]
+    assert rec['protocol_commit']==rec['proof']['revision']==SOURCES['r22','protocol'][1]
+    assert rec['proof']['payload']==SOURCES['r22','result'][2]
+    assert rec['proof']['meta']==spec['clean_manifest'] and rec['proof']['weights']==result['weights']['stereo']
+    assert rec['remote']['private'] and not rec['remote']['gpu'] and not rec['remote']['internet']
+    assert result['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+    assert result['new_variants']==0 and len(result['cases'])==8
+    for k in ('protocol','result','receipts'):
+        assert result['parent_hashes'][k]==spec['parent_hashes'][k]==SOURCES['r17',k][2]
+    assert result['max_drift']<=spec['anchor_tolerance'] and result['anchors_checked']==39
+    assert result['draws']==spec['stats']['draws']==10000 and result['seed']==42
+    tagged,margin,guard,first,second,full,all_first,all_second=result['cases']
+    assert all(t['scope']=='stereo' and (t['sources'],t['clips'])==(47,81)
+               for t in (tagged,margin,guard,first,second))
+    assert all(t['scope']=='all' and (t['sources'],t['clips'])==(80,560)
+               for t in (full,all_first,all_second))
+    assert [v['arms'] for v in (tagged,first,second)]==[v['arms'] for v in (full,all_first,all_second)]==spec['pairs']
+    assert tagged['arms']==guard['arms']==margin['arms']==['e100k5','power17']
+    assert tagged['definition']==margin['definition']=='absolute' and guard['definition']=='tagged_guard'
+    assert tagged['margin']==guard['margin']==full['margin']==0 and margin['margin']==spec['sensitivity_margin']
+    def count(row):
+        grid=row['counts']
+        assert len(grid)==3 and all(len(v)==3 for v in grid) and sum(map(sum,grid))==row['clips']
+        return grid[0][2]
+    macros.update(CConflict=count(tagged), CConflictDen=tagged['clips'],
+                  CConflictAny=tagged['recordings_with_event'], CConflictAll=tagged['recordings_all_events'],
+                  CConflictSources=tagged['sources'], CConflictMargin=count(margin),
+                  CConflictTolerance=fmt(margin['margin'],5), CConflictGuard=count(guard),
+                  CConflictFull=count(full), CConflictBetter=tagged['counts'][0][0])
+    values=[]
+    for name,t in [('Tagged',tagged),('Margin',margin),('Scorer',guard),('All',full)]:
+        fields=[name,str(t['clips']),str(t['sources']),str(count(t)),
+                fmt(t['clip_fraction']['estimate'],4),fmt(t['recording_fraction']['estimate'],4)]
+        values.append(' & '.join(fields)+LINE)
+    return {'r22_events.tex':'\n'.join(values)+'\n'}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -1061,13 +1127,15 @@ def generate(runs):
         credit_counts(macros)
     if 'r16' in runs:
         files.update(concentration(macros))
+    if 'r18' in runs:
+        files.update(paired_stereo_counts(macros))
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1106,7 +1174,8 @@ def generate(runs):
     if 'r18' in runs:
         log+=['','H denotes the shared two-input complex filter. H protocol, training and receipts provide '
               'the fixed architecture, component definitions, steps, costs and exact checkpoint hashes. '
-              'H result supplies the comparisons against the entire C panel and the four new controls.']
+              'H result supplies the comparisons against the entire C panel and the four new controls.', '',
+              'Within clip refers to the post hoc C joint sign analysis, using the same clips as C. The joint event counts and the two weighting conventions come from R22. No candidate was added.']
     if 'r21' in runs:
         log+=['','P denotes two constrained power marginals. P uses the registered L level estimator. '
               'Interaction intervals use paired P resamples including the unconstrained L processor. '
