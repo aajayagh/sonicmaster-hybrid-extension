@@ -172,3 +172,11 @@ marg21-idel,https://arxiv.org/abs/1609.06349,7c2b898b20d494cc79960b1971ab9cbbe5e
 marg21-idel-pdf,https://arxiv.org/pdf/1609.06349,93ab59982cf5ab90d87c688d4ca5927da7955b3b8b17a4041fb292af5a81c673,1097079,2026-12-16
 marg21-cuturi,https://arxiv.org/abs/1306.0895,cb9f9e186a02c5c18837d57f1730f29532478c4e17389e3feeab249f4478a875,39557,2026-12-16
 marg21-peyre,https://arxiv.org/abs/1803.00567,b2022f83f142d12c65400d0c5d9d79af7b3617ba90e5e1d712f4d2687dd93734,42921,2026-12-16
+openmic-split-a,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558f6acc3938a383ffcdb047e9be2af/examples/split01_train.csv,41cbcd56479c2cc5d4f269edd4a61760cfee6d0f44a0f8089462a1e356311e8d,199936,2026-12-16
+openmic-split-b,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558f6acc3938a383ffcdb047e9be2af/examples/split01_test.csv,aa438f94207166b8a0dcec072ac89e5f413c591a913a00f8084a7a4c4808ccf7,68186,2026-12-16
+openmic-map,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558f6acc3938a383ffcdb047e9be2af/class-map.json,1651b760d99a5d338aeff5b1a3ccae8f61d49ecc58cae7070295e9d081639cb9,374,2026-12-16
+openmic-pin-readme,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558f6acc3938a383ffcdb047e9be2af/README.md,69e12b3131a3400b724541cecf042d8321ccdb807fce8e0058d42a86b4f12c10,3368,2026-12-16
+openmic-parse,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558f6acc3938a383ffcdb047e9be2af/old_scripts/parse_aggregated_responses.py,70a95f8595795e0e15254ff6f5a32893e5c72143f02d5ab05434e72d54b53fc9,1955,2026-12-16
+openmic-tree,https://api.github.com/repos/cosmir/openmic-2018/git/trees/master?recursive=1,0ef90bc787fc9d117fc7fc5b040d4f65a564b97389610c793de3ddd4f50d0788,21743,2026-12-16
+openmic-zen,https://zenodo.org/api/records/1432913,8ffe26fe7f3add1ebf01303198dfdc2153e9d79b37e09b704d6a0f7264e99b3c,5785,2026-12-16
+openmic-paper,https://bmcfee.github.io/papers/ismir2018_openmic.pdf,ae4884d326f5f69d52730aa8516b97703e0d5f70f4a129e40ddd18ed892fe42c,692749,2026-12-16

@@ -123,6 +123,8 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen09':
             kind='sparse_guard_parity'
+        if name=='screen10':
+            kind='aggregate_audit'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -212,6 +214,18 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen10':
+            check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None and
+                  result['constructed'] and not rec['remote']['gpu'] and not rec['proof']['gpu'] and
+                  rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['meta']==cfg['clean_manifest'],
+                  'aggregate scope')
+            check(set(result['panels'])==set(cfg['panels']) and len(result['panels'])==9 and
+                  all(v['points']==cfg['panels'][k]['points'] for k,v in result['panels'].items()),
+                  'aggregate coverage')
+            for k,v in cfg['panels'].items():
+                path='docs/v38/paper/generated/'+k+'_policies.csv'
+                check(hashlib.sha256(git('show',cfg['report_commit']+':'+path)).hexdigest()==v['csv_sha256'],
+                      'aggregate source CSV')
         if name=='screen09':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and not rec['remote']['gpu'] and not rec['proof']['gpu']

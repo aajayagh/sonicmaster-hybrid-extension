@@ -1,0 +1,214 @@
+{
+  "stage": "marginal_parity",
+  "protocol": "80a362050b55a459bb93f5968a4a17097fd897b9c380b945d249831de6172968",
+  "seed": 42,
+  "cases": [
+    {
+      "panel": "69876060eeb196dc727b86e04650605b8369236de686fd3850b4e2fbeac071f6",
+      "sources": 12,
+      "clips": 84,
+      "systems": 184,
+      "direct": 45,
+      "routed": 139,
+      "weights": 10025,
+      "draws": 10000,
+      "omissions": 12,
+      "groups": 12,
+      "rejected": [
+        "duplicate",
+        "foreign_assembly",
+        "ids",
+        "mask_digest",
+        "missing_direct",
+        "missing_route",
+        "nan",
+        "non_boolean",
+        "recipient",
+        "registry",
+        "row_shift",
+        "source",
+        "swapped",
+        "wrong_width"
+      ],
+      "worst_drift": 1.9539925233402755e-14,
+      "passed": true
+    },
+    {
+      "panel": "69876060eeb196dc727b86e04650605b8369236de686fd3850b4e2fbeac071f6",
+      "sources": 40,
+      "clips": 280,
+      "systems": 184,
+      "direct": 45,
+      "routed": 139,
+      "weights": 10061,
+      "draws": 10000,
+      "omissions": 40,
+      "groups": 20,
+      "rejected": [
+        "duplicate",
+        "foreign_assembly",
+        "ids",
+        "mask_digest",
+        "missing_direct",
+        "missing_route",
+        "nan",
+        "non_boolean",
+        "recipient",
+        "registry",
+        "row_shift",
+        "source",
+        "swapped",
+        "wrong_width"
+      ],
+      "worst_drift": 1.9317880628477724e-14,
+      "passed": true
+    }
+  ],
+  "exact": {
+    "analytic_l1": 1.9893498104384122e-07,
+    "iterations": 8,
+    "residual": 1.9893498104384122e-07,
+    "near_disconnected_stopped": true
+  },
+  "scaling": [
+    {
+      "fixture": "blocks",
+      "shape": [
+        64,
+        97
+      ],
+      "arm": "balance21",
+      "steps": 5,
+      "solver_l1": 1.4086743500304442e-07,
+      "frequency_l1": 1.450124037136814e-07,
+      "frame_l1": 1.1296701510478603e-08,
+      "required_l1": 1.450124037136814e-07,
+      "support": true,
+      "stereo_cross": 5.290436559301274e-08
+    },
+    {
+      "fixture": "blocks",
+      "shape": [
+        64,
+        97
+      ],
+      "arm": "band21",
+      "steps": 1,
+      "solver_l1": 8.52689863608163e-17,
+      "frequency_l1": 9.848771216940215e-09,
+      "frame_l1": 0.08216974709139908,
+      "required_l1": 9.848771216940215e-09,
+      "support": true,
+      "stereo_cross": 5.328475531769406e-08
+    },
+    {
+      "fixture": "blocks",
+      "shape": [
+        64,
+        97
+      ],
+      "arm": "frame21",
+      "steps": 1,
+      "solver_l1": 1.664120540267544e-16,
+      "frequency_l1": 0.07572207632186954,
+      "frame_l1": 1.0651504675664483e-08,
+      "required_l1": 1.0651504675664483e-08,
+      "support": true,
+      "stereo_cross": 5.476178723961741e-08
+    },
+    {
+      "fixture": "range",
+      "shape": [
+        64,
+        259
+      ],
+      "arm": "balance21",
+      "steps": 12,
+      "solver_l1": 7.648978527982683e-08,
+      "frequency_l1": 7.812977580513133e-08,
+      "frame_l1": 2.4373181139427206e-08,
+      "required_l1": 7.812977580513133e-08,
+      "support": true,
+      "stereo_cross": 5.351641046619204e-08
+    },
+    {
+      "fixture": "range",
+      "shape": [
+        64,
+        259
+      ],
+      "arm": "band21",
+      "steps": 1,
+      "solver_l1": 1.977785707474961e-16,
+      "frequency_l1": 1.2620538742014018e-08,
+      "frame_l1": 0.17437972453055914,
+      "required_l1": 1.2620538742014018e-08,
+      "support": true,
+      "stereo_cross": 5.7994880497559785e-08
+    },
+    {
+      "fixture": "range",
+      "shape": [
+        64,
+        259
+      ],
+      "arm": "frame21",
+      "steps": 1,
+      "solver_l1": 2.537111154443881e-16,
+      "frequency_l1": 0.07337332151743929,
+      "frame_l1": 2.5013596609956183e-08,
+      "required_l1": 2.5013596609956183e-08,
+      "support": true,
+      "stereo_cross": 5.2616131893782666e-08
+    },
+    {
+      "fixture": "full",
+      "shape": [
+        1025,
+        2581
+      ],
+      "arm": "balance21",
+      "steps": 3,
+      "solver_l1": 6.781695577365391e-10,
+      "frequency_l1": 1.5112920745888363e-09,
+      "frame_l1": 2.1845476219270682e-09,
+      "required_l1": 2.1845476219270682e-09,
+      "support": true,
+      "stereo_cross": 5.4670827011160296e-08
+    },
+    {
+      "fixture": "full",
+      "shape": [
+        1025,
+        2581
+      ],
+      "arm": "band21",
+      "steps": 1,
+      "solver_l1": 5.723277193124846e-16,
+      "frequency_l1": 1.4058451477942585e-09,
+      "frame_l1": 0.015858909739133297,
+      "required_l1": 1.4058451477942585e-09,
+      "support": true,
+      "stereo_cross": 5.466541153371246e-08
+    },
+    {
+      "fixture": "full",
+      "shape": [
+        1025,
+        2581
+      ],
+      "arm": "frame21",
+      "steps": 1,
+      "solver_l1": 9.453381830110362e-16,
+      "frequency_l1": 0.009995683669459682,
+      "frame_l1": 2.1439890435346147e-09,
+      "required_l1": 2.1439890435346147e-09,
+      "support": true,
+      "stereo_cross": 5.4694491136234206e-08
+    }
+  ],
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

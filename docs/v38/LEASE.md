@@ -408,3 +408,15 @@ R17 đủ 14 phiên có biên nhận, không còn quyền tạm. Hai lần kiể
 screen07 r2 hoàn tất. Xác minh riêng tư, không Internet hoặc nguồn gắn thêm. Đã kiểm [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen07/receipt.json) sau khi thu. Không có quyền tạm. Không gửi lại r1 hoặc r2.
 
 - 2026-12-16T03:57:59+07:00 maitvng/sc203-v38-r20-time20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b3b1889e7d2e9fc80ae1ca0b85b480dd0ddd13a7d4ce25da423125b7ba8d5d20.
+
+- 2026-12-16T04:14:54+07:00 gianghuongtruong/sc203-v38-screen08-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 39e29ddc411efdce9bf4e93c9f29ca823786a10743d97e18d0509f7157bcbd3a.
+
+- 2026-12-16T04:15:16+07:00 vyonle/sc203-v38-screen09-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 9d9b9501bc381481c087079d439a272604fc892274ed44679ceddd8187747e64.
+
+Hai phiên screen08, screen09 đăng ký ở 71f080f đã thu và kiểm riêng. Tổng cộng hai phiên CPU chạy riêng tư với Internet tắt, không gắn kho và không có quyền tạm. [Biên nhận 08](../../artifacts/10_extension/v5/post_c3b/screen08/receipt.json) · [Biên nhận 09](../../artifacts/10_extension/v5/post_c3b/screen09/receipt.json). Không gửi lại.
+
+- 2026-12-16T04:18:34+07:00 maitvng/sc203-v38-r20-free20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 ea3d6d72802cabe5439f3a5085f537684ba4a545fd6dc73f46d969e7a585f3d6.
+
+- 2026-12-16T04:30:08+07:00 maitvng/sc203-v38-r20-input20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b252ea7575b16114680b6bfb6e1da60adc5b398e1557432ac15dd7ade5938996.
+
+- 2026-12-16T04:31:24+07:00 maitvng/sc203-v38-r20-teacher20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 e8a8fd061d644e961b7925b9a563ab78c084484be20c6877dce5c1220019d166.

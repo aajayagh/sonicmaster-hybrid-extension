@@ -37,3 +37,7 @@
 ## Hành động
 
 Giữ bản này ở trạng thái phát triển. Kiểm f100k5 rồi time20 theo đăng ký, không đổi điểm ưu tiên sau khi xem từng cánh. Dành tập xác nhận cho một ứng viên đủ điều kiện. Nếu chưa đạt, ưu tiên phương pháp làm thay đổi biểu diễn đầu ra trên nhiều nguồn, đồng thời giữ phép kiểm âm sắc và quan hệ stereo.
+
+### Kiểm bổ sung về môi trường dựng
+
+[Đối chiếu đầu vào](paper/build_inputs_r17.json) giữa cross-isolated-01 và cross-isolated-02 giữ nguyên tệp đầu ra của cross-05 và cross-06. Cả hai dùng thư mục người dùng trống, TeX Live 2026 trên cùng máy và cùng bản sao lớp SPS. Đã so các tệp nguồn xuất hiện trong lần chạy pdfTeX cuối, tên cơ sở BibTeX và các CSV bổ sung. Không chứng minh khớp mọi bản phân phối, các lượt biên dịch trước lượt cuối hoặc nguồn gốc byte của lớp mẫu chính thức. Kết luận khoa học và đánh giá tạm giữ nguyên.

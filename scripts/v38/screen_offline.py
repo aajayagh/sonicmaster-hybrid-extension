@@ -38,7 +38,10 @@ def protocol(j,remote=True):
     assert account['status']=='READY' and account['bootstrap_pass'] is True
     assert spec['clean_manifest']==spec['payload']['plans.json']
     assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
-    assert len(spec['payload'])==7 and [k for k in spec['payload'] if not k.endswith('.py')]==['plans.json']
+    expected=set(j.CODE)|{'plans.json'}
+    if j.NAME in ('screen08','screen09'):
+        expected.add('scripts/v37/frozen_stats.py')
+    assert set(spec['payload'])==expected
     closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
     assert closed['protocol']==old.PROOF and not closed['can_read'] and closed['http'] in (403,404)
     j.verify_sources(spec)

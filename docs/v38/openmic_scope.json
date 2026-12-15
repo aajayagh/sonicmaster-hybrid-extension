@@ -1,0 +1,42 @@
+{
+  "stage": "metadata_only",
+  "sources": {
+    "openmic-split-a": "41cbcd56479c2cc5d4f269edd4a61760cfee6d0f44a0f8089462a1e356311e8d",
+    "openmic-split-b": "aa438f94207166b8a0dcec072ac89e5f413c591a913a00f8084a7a4c4808ccf7",
+    "openmic-map": "1651b760d99a5d338aeff5b1a3ccae8f61d49ecc58cae7070295e9d081639cb9",
+    "openmic-pin-readme": "69e12b3131a3400b724541cecf042d8321ccdb807fce8e0058d42a86b4f12c10",
+    "openmic-parse": "70a95f8595795e0e15254ff6f5a32893e5c72143f02d5ab05434e72d54b53fc9",
+    "openmic-tree": "0ef90bc787fc9d117fc7fc5b040d4f65a564b97389610c793de3ddd4f50d0788",
+    "openmic-zen": "8ffe26fe7f3add1ebf01303198dfdc2153e9d79b37e09b704d6a0f7264e99b3c",
+    "openmic-paper": "ae4884d326f5f69d52730aa8516b97703e0d5f70f4a129e40ddd18ed892fe42c"
+  },
+  "tree": "e0c25c616558f6acc3938a383ffcdb047e9be2af",
+  "prefix_counts": {
+    "a": {
+      "keys": 14915,
+      "unique_numeric_prefixes": 14915,
+      "prefix_in_fma": 14915,
+      "prefix_with_license_field": 711,
+      "artist_ids": 264
+    },
+    "b": {
+      "keys": 5085,
+      "unique_numeric_prefixes": 5085,
+      "prefix_in_fma": 5085,
+      "prefix_with_license_field": 373,
+      "artist_ids": 93
+    },
+    "all": {
+      "keys": 20000,
+      "unique_numeric_prefixes": 20000,
+      "prefix_in_fma": 20000,
+      "prefix_with_license_field": 1084,
+      "artist_ids": 357
+    }
+  },
+  "selected": null,
+  "read_audio": false,
+  "read_annotation_rows": false,
+  "verified_window_alignment": false,
+  "interpretation": "Numeric prefixes only. No claim of aligned excerpts, voice labels, rights, independence or absent vocals. OpenMIC uses partial annotations on ten-second excerpts."
+}

@@ -1,0 +1,11 @@
+# Khi nào nhãn giọng hát có cùng phạm vi với đoạn cần làm suy hao?
+
+- [Humphrey, Durand và McFee, ISMIR 2018, §2.3, §3](https://bmcfee.github.io/papers/ismir2018_openmic.pdf) mô tả việc chọn cửa sổ mười giây từ các bản đầy đủ. Các cửa sổ ứng viên dịch bốn giây. Việc chọn ưu tiên độ hiện diện khác nhau của từng nhạc cụ. Mỗi bản đóng góp tối đa một ví dụ. Người gắn nhãn chỉ được hỏi về một phần tổ hợp đoạn và lớp.
+- [Bản phát hành OpenMIC-2018, Zenodo, 2018](https://zenodo.org/records/1432913) phân biệt trích đoạn, phản hồi, nhãn tổng hợp, đặc trưng và metadata. [Bảng lớp](https://github.com/cosmir/openmic-2018/blob/e0c25c616558f6acc3938a383ffcdb047e9be2af/class-map.json) có voice. [Mã tổng hợp](https://github.com/cosmir/openmic-2018/blob/e0c25c616558f6acc3938a383ffcdb047e9be2af/old_scripts/parse_aggregated_responses.py#L22-L32) lưu mức liên quan theo đoạn và nhạc cụ. Một mã có mặt trong danh sách phân hoạch không chứng minh có ai đã trả lời về voice cho mã ấy.
+- [Kho FMA của Defferrard và cộng sự, mục Data, kiểm năm 2026](https://github.com/mdeff/fma#data) cho biết small, medium và large chứa trích đoạn ba mươi giây. Dữ liệu cả bài là một bản phát hành khác. [Mã sinh suy hao SonicMaster, dòng 95–129, kiểm năm 2026](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final_chunks.py#L95-L129) dùng thông tin giọng hát khi xác định phép xử lý có thể áp dụng.
+
+## Hệ quả cho nghiên cứu
+
+Đối chiếu [hai danh sách công khai](../docs/v38/openmic_scope.json) chỉ cho thấy khả năng nối mã. Chưa xác minh mốc gốc hoặc quy ước thời gian bằng sóng. Một nhãn dương có thể giúp kiểm sự hiện diện nếu được chứng minh thuộc đúng cửa sổ cần dùng. Một nhãn âm cho mười giây không đủ để loại giọng hát ở hai mươi giây còn lại. Không thay thế tiếng hát bằng mọi loại giọng nói. Không dùng nhãn này để chọn phương pháp, huấn luyện, quyết định xử lý hoặc mô phỏng phiếu nghe.
+
+Giữ ba trạng thái có bằng chứng, không có bằng chứng sau kiểm đầy đủ và chưa biết. Không biến trạng thái chưa biết thành instrumental. Trước khi sinh dữ liệu thật cần khóa độc lập phạm vi nhạc, tiêu chí cấp phép, từng cửa sổ và cách xử lý trường hợp không xác định. Cân đối bằng nghệ sĩ phải được phân biệt với số mã bản thu khác nhau.

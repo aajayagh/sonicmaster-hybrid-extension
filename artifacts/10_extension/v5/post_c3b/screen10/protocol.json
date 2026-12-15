@@ -1,0 +1,94 @@
+{
+  "id": "screen10",
+  "stage": "aggregate_audit",
+  "registered_vn": "2026-12-16T04:33:03+07:00",
+  "base_revision": "71f080fd393f8bb61e1b7466b9fe5c3cc5f49dbc",
+  "seed": null,
+  "draws": 0,
+  "split": "published_development_aggregates_only",
+  "tolerance": "1e-10",
+  "clean_manifest": "56c0286547e885b8fb5457254588c3466bb97c25d091fdea03a231b3ebfae8f6",
+  "payload": {
+    "scripts/v38/replay_points.py": "fcbed0c4e29353a149a7fd791606e27759aeae2b693aa9637cf674d9eaa4e21b",
+    "scripts/v38/screen10_worker.py": "9be2db0d0354a8d337466b0ef39dd7c103f2f1df466817e92a2850bad58da919",
+    "plans.json": "56c0286547e885b8fb5457254588c3466bb97c25d091fdea03a231b3ebfae8f6"
+  },
+  "report_commit": "3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f",
+  "panels": {
+    "C": {
+      "points": 169,
+      "candidates": 2,
+      "csv_sha256": "2f14e1f2f295eeab70e58275d796433f57296eb165ef9064174364eb7a673bca"
+    },
+    "D": {
+      "points": 53,
+      "candidates": 4,
+      "csv_sha256": "f92fa8a3ce5c6b2e3800abaef41ee5d1ee1df9734ea4d7a9029a05558396460e"
+    },
+    "L": {
+      "points": 164,
+      "candidates": 2,
+      "csv_sha256": "13536ef5a5105f0490bf434684428cda3964b4c22a52e2572a1f1625875655f3"
+    },
+    "M": {
+      "points": 73,
+      "candidates": 4,
+      "csv_sha256": "1ec8ef2016f96743256bb814bd24b5de5044bc25977784f66484ef0e0b95e906"
+    },
+    "Q": {
+      "points": 99,
+      "candidates": 4,
+      "csv_sha256": "689234f0aac9b549983626c5823c95005845bd6e2bfb88fbcbad1a8963220723"
+    },
+    "U": {
+      "points": 17,
+      "candidates": 6,
+      "csv_sha256": "fdc39f6f8dc1ceb20f6b265c31e30df05230686d79df55e83f378e35fc5943c8"
+    },
+    "V": {
+      "points": 159,
+      "candidates": 5,
+      "csv_sha256": "94035f2d28edbeace8119282cd5d1962b66e9ea40521b8141d6c7cf971e1d288"
+    },
+    "W": {
+      "points": 114,
+      "candidates": 4,
+      "csv_sha256": "629aa3a29b3a6ba964ec899855ba3f611e54980259848aa76508eb3cea878ddc"
+    },
+    "Y": {
+      "points": 134,
+      "candidates": 4,
+      "csv_sha256": "60b66da12be54d63e75433620df8bfe2f8d6f6c2b1bd811b971c69e523908da9"
+    }
+  },
+  "reported": {
+    "candidates": 35,
+    "absolute": 28,
+    "matched": 3,
+    "joint": 0
+  },
+  "invalid_cases": [
+    "endpoint",
+    "weight",
+    "gap",
+    "status",
+    "ratio",
+    "role",
+    "duplicate"
+  ],
+  "question": "Do the anonymous reported tables certify the same point comparisons as the archived exhaustive pair search?",
+  "scope": "Audit only. Use the committed validation aggregates from the nine completed studies with proposals. No individual measurements, ranking, audio, checkpoint, label metadata at clip level, fitting, confidence interval estimation or selection changes.",
+  "procedure": "Rebuild each upper concave chain with exact fractions from decimal strings, retaining the highest SSIM at tied PQ. Verify supporting lines against every control. Independently substitute the recorded chord and weight at candidate PQ. Reconstruct all four engineering checks from published point scores and the 15 recorded guard ratios. Read the registered support and adjusted bounds as inputs. Synthetic tests cover dominated points, ties, a singleton and missing support. Try each named corruption with a fresh CSV digest to exercise the semantic checks.",
+  "pass_rule": "Every row must meet the reported point flags, maximum absolute mismatch in PQ, envelope SSIM or matched gap <=1e-10, all seven deliberate corruptions rejected, and exact agreement with the four aggregate counts. A failure is technical only, preserve it. No rerun on success and no reinterpretation of a candidate decision.",
+  "compute": {
+    "owners": [
+      "vyonle"
+    ],
+    "ref": "vyonle/sc203-v38-screen10-r1",
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "kernel_sources": [],
+    "dataset_sources": [],
+    "platform": "One private offline CPU session, no mounts or access grants. Verify denial from R20 and live inventory. All queued and unrelated work counts toward limits of five CPU and two GPU. Lease and verify revision on origin before submission."
+  }
+}

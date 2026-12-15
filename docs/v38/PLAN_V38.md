@@ -106,3 +106,11 @@ Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md).
 ## Kiểm hiệu ứng khi giữ hai tổng biên
 
 [R21](SELF_REVIEW_R21_DESIGN.md) là phép thử tiếp theo, tách hai trục trên cùng dự báo đã khóa. Ưu tiên theo thứ tự R18, R20, R21 cho đến khi một ứng viên vượt cả hai điều kiện và được phản biện riêng. Không xem các điểm riêng để đổi ưu tiên. Trong khi dùng chỗ trống để kết xuất, kiểm các trường hợp lỗi, đối chiếu biên nhận, chuẩn bị phụ lục và đánh giá yêu cầu dữ liệu mới. Khi có đề cử, ưu tiên R3 trước khi mở hướng nghiên cứu mới.
+
+## Giới hạn xác nhận và tái lập
+
+[Đối chiếu danh mục và cửa sổ](SELF_REVIEW_FMA_JOINT.md) chưa cho phép đồng nhất mã đoạn ngắn với ba mươi giây cần dùng để sinh suy hao. Không kết luận không có giọng hát từ nhãn thiếu. Không hình thành danh sách xác nhận. [screen08](SELF_REVIEW_SCREEN08.md) và [screen09](SELF_REVIEW_SCREEN09.md) đã kiểm cách ghép, bảo toàn và xử lý các trường sai số thưa trên dữ liệu dựng. [screen10](SELF_REVIEW_SCREEN10_DESIGN.md) chỉ phục vụ người tái lập số trên các bảng tổng hợp. Chưa có kết luận về R18 trước khi gộp.
+
+## Mốc kiểm tiếp theo sau bản C
+
+Giữ ưu tiên ghép H và kiểm đủ 173 đối chứng. Nếu đạt, tách quyết định đề cử khỏi việc chọn nguồn, kiểm quyền và phạm vi nhãn giọng hát của từng cửa sổ trước khi sinh. Nếu thiếu bằng chứng thì tiếp tục T và P theo thứ tự đã khóa. Nếu chỉ có lợi ích trong một bảng không khớp đầy đủ, báo rõ và giữ điều kiện bác bỏ. Chưa có lý do mở thêm phép quét trên Val. Gói kiểm điểm tổng hợp của C chỉ hỗ trợ kiểm lại số liệu còn thiếu trong các bảng rút gọn.

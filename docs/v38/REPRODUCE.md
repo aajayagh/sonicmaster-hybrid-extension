@@ -236,3 +236,23 @@ Một lược đồ mới và phép đổi tỷ lệ ma trận, xem [phản bi�
 ### Kiểm miền sai số của screen09
 
 [Thiết kế](SELF_REVIEW_SCREEN09_DESIGN.md) và [mô đun](../../scripts/v38/attribute_panel.py) chỉ đọc trường lỗi ở từng đoạn sau khi có bản ghi khóa quyết định. Dùng `"$P" -B -m unittest scripts.v38.test_screen09` để kiểm kiểu trường, khóa và biên nhận giả định. Không mở nhạc hoặc đo ở máy điều phối.
+
+### Kiểm giao metadata
+
+Dùng `"$P" -B -m scripts.v38.fma_joint_fields` và `"$P" -B -m scripts.v38.openmic_scope` với bộ đệm SC203. Đọc lại danh mục FMA, tệp checksum và danh sách phân hoạch OpenMIC đã khóa SHA, không lấy âm thanh, nhãn từng bài hay đặc trưng âm nhạc. Mặc định chỉ so biên nhận. [Phản biện phạm vi](SELF_REVIEW_FMA_JOINT.md). Đối chiếu kiểm thử giả lập bằng `"$P" -B -m unittest scripts.v38.test_fma_joint`.
+
+### Đối chiếu bản C với cấu hình TeX tách riêng
+
+Hai lần dựng tiếp theo dùng HOME mới, tắt shell escape, chỉ truyền biến đường dẫn cần thiết cho các tiến trình TeX và ghi tệp đầu vào của lần chạy cuối. Từ bản có công cụ kiểm này và nội dung bài qua R17, đặt tên thư mục chưa sử dụng.
+
+```sh
+python3 -B -S -m scripts.v38.build_paper --through r17 --tag check-c-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r17 --tag check-c-02 --isolated
+python3 -B -S -m scripts.v38.paper_inputs check-c-01 check-c-02 --check-record r17
+```
+
+[Biên nhận](paper/build_inputs_r17.json) dùng đúng nội dung bài tại 3d841ad. [Hàm kiểm](../../scripts/v38/paper_inputs.py) đối chiếu 58 đầu vào của tác giả với Git, tám tệp phụ thuộc riêng, 106 tệp TeX hệ thống và ba tệp trung gian. Danh sách đầu vào của hai lượt này khớp nhau. Bài chính, phụ lục và ZIP vẫn khớp các mã băm của cross-05 và cross-06. Đây là hai lần dựng trên cùng máy. Biên nhận có thể khác nếu dùng bản phân phối TeX khác dù chữ hiển thị trùng nhau. Bỏ --check-record r17 để xem biên nhận tại máy đó. Không đổi SHA tệp gốc để làm khớp.
+
+### Kiểm bảng tại điểm quan sát
+
+[screen10](SELF_REVIEW_SCREEN10_DESIGN.md) dùng đúng các CSV ở 3d841ad và tỷ số thuộc tính từ kết quả gốc cùng các giao thức, không đọc nhạc. Chạy `"$P" -B -m unittest scripts.v38.test_screen10` để kiểm cấu trúc. Số phải được kiểm trên Kaggle sau khi đăng ký. Chỉ tái lập phép so điểm từ bảng, không thể khôi phục toàn bộ CI từ các giá trị trung bình.

@@ -150,3 +150,7 @@ Cột cuối còn yêu cầu vắng cả ngôn ngữ lẫn người viết lời
 [Mã tạo suy hao](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts/degrade_final_chunks.py#L95-L129) bỏ lựa chọn vocal nếu trường đầu vào khác chuỗi vocal. [Phiên xử lý piano cũ](../../scripts/v37/degrade.py) gán instrumental cố định. Không mang giả định ấy sang nhạc hỗn hợp. Trước khi tạo tập, khóa cách kiểm tình trạng giọng hát và quy tắc cho thông tin chưa rõ. Không suy ngược từ cờ thô bằng không, từ việc có mã ngôn ngữ, hoặc từ điểm phục hồi. Tách riêng mọi kiểm tra nội dung dùng cho tạo suy hao khỏi việc học và suy luận của V5. Chưa tạo cohort.
 
 Kiểm lại bằng [mã đọc metadata](../../scripts/v38/fma_voice_fields.py) với kho nguồn đã ghim. Kết quả chỉ đếm mã theo trường, không ước lượng số bản có giọng hát.
+
+## Đối chiếu trường giọng hát và tên nghệ sĩ
+
+[Kiểm giao](SELF_REVIEW_FMA_JOINT.md) cho thấy 350 mã có hai chỉ báo instrumental, không có hai trường ngôn ngữ và lời, không vướng các cờ so trùng đã báo và tên trong phạm vi chỉ tương ứng một mã nghệ sĩ, nhưng chỉ thuộc 29 mã nghệ sĩ. [OpenMIC](openmic_scope.json) có 1.084 tiền tố trùng số với trường giấy phép FMA đang xét. Chưa đối chiếu được cửa sổ và chưa đọc nhãn từng bản. Không dùng tiền tố hay trường trống làm nhãn giọng hát. Chưa có cohort mới.

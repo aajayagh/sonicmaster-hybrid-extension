@@ -1,0 +1,191 @@
+{
+  "stage": "sparse_guard_parity",
+  "protocol": "343accb5359b257d15f7ca5785954d69c88f14c52772faa032ed7b1e4ab04d6f",
+  "seed": 42,
+  "cases": [
+    {
+      "panel": "e5cd0ab950d18b2f5a8f8b9df7b7c22bed1769f31970fe00f3eb99640379736a",
+      "sources": 12,
+      "clips": 84,
+      "systems": 174,
+      "routes": 139,
+      "fields_checked": 2610,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "e5cd0ab950d18b2f5a8f8b9df7b7c22bed1769f31970fe00f3eb99640379736a",
+      "sources": 40,
+      "clips": 280,
+      "systems": 174,
+      "routes": 139,
+      "fields_checked": 2610,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "891d9c20d99159788b92693334864e5c06b7a2a9c2e8bfa3d8fa183dfd6564cd",
+      "sources": 12,
+      "clips": 84,
+      "systems": 179,
+      "routes": 139,
+      "fields_checked": 2685,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "891d9c20d99159788b92693334864e5c06b7a2a9c2e8bfa3d8fa183dfd6564cd",
+      "sources": 40,
+      "clips": 280,
+      "systems": 179,
+      "routes": 139,
+      "fields_checked": 2685,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "69876060eeb196dc727b86e04650605b8369236de686fd3850b4e2fbeac071f6",
+      "sources": 12,
+      "clips": 84,
+      "systems": 184,
+      "routes": 139,
+      "fields_checked": 2760,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "69876060eeb196dc727b86e04650605b8369236de686fd3850b4e2fbeac071f6",
+      "sources": 40,
+      "clips": 280,
+      "systems": 184,
+      "routes": 139,
+      "fields_checked": 2760,
+      "ratios_checked": 30,
+      "draws": 10000,
+      "sizes": [
+        0,
+        9,
+        10,
+        14,
+        7
+      ],
+      "rejected": [
+        "bool",
+        "changed",
+        "decision",
+        "inactive",
+        "missing",
+        "nan",
+        "negative",
+        "tags",
+        "zero_denominator"
+      ],
+      "worst": 0.0,
+      "passed": true
+    }
+  ],
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

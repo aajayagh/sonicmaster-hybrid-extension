@@ -1,0 +1,271 @@
+{
+  "scope": "Metadata only. Intersections are descriptive counts, not a cohort or a licensing, vocal-state, artist-identity or independence determination.",
+  "selected": null,
+  "read_audio": false,
+  "voice_sha256": "ee97ce023225dda9cd03af5f51c99d45b249364c9f1d3d28c326a4b9e1a434c1",
+  "credits_sha256": "9d6cb635bdf5923d37ba60ace711bdfc3456ca0aa7b49f424e9b5ab1472b11f2",
+  "metadata": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+  "subsets": {
+    "small": {
+      "both": {
+        "tracks": 13,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 13,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text": {
+        "tracks": 13,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 13,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text_or_flags": {
+        "tracks": 13,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 13,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_unique_artist_key_without_text_or_flags": {
+        "tracks": 13,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 13,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "no_indicators": {
+        "tracks": 444,
+        "artist_ids": 95,
+        "name_keys": 94,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 437,
+            "artist_ids": 92,
+            "name_keys": 91
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 7,
+            "artist_ids": 3,
+            "name_keys": 3
+          }
+        }
+      }
+    },
+    "medium": {
+      "both": {
+        "tracks": 15,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 15,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text": {
+        "tracks": 15,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 15,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text_or_flags": {
+        "tracks": 15,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 15,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_unique_artist_key_without_text_or_flags": {
+        "tracks": 15,
+        "artist_ids": 5,
+        "name_keys": 5,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 15,
+            "artist_ids": 5,
+            "name_keys": 5
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "no_indicators": {
+        "tracks": 888,
+        "artist_ids": 125,
+        "name_keys": 123,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 843,
+            "artist_ids": 121,
+            "name_keys": 119
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 45,
+            "artist_ids": 5,
+            "name_keys": 5
+          }
+        }
+      }
+    },
+    "large": {
+      "both": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 356,
+            "artist_ids": 30,
+            "name_keys": 30
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 356,
+            "artist_ids": 30,
+            "name_keys": 30
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_without_text_or_flags": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 350,
+            "artist_ids": 29,
+            "name_keys": 29
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "both_unique_artist_key_without_text_or_flags": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 350,
+            "artist_ids": 29,
+            "name_keys": 29
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 0,
+            "artist_ids": 0,
+            "name_keys": 0
+          }
+        }
+      },
+      "no_indicators": {
+        "tracks": 3372,
+        "artist_ids": 639,
+        "name_keys": 635,
+        "by_license": {
+          "https://creativecommons.org/licenses/by/4.0/": {
+            "tracks": 2565,
+            "artist_ids": 465,
+            "name_keys": 461
+          },
+          "https://creativecommons.org/publicdomain/zero/1.0/": {
+            "tracks": 807,
+            "artist_ids": 189,
+            "name_keys": 189
+          }
+        }
+      }
+    }
+  }
+}

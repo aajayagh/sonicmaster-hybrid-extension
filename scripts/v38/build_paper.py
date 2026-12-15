@@ -46,6 +46,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21'],required=True)
     p.add_argument('--tag',required=True)
+    p.add_argument('--isolated',action='store_true',
+                   help='Run TeX with a new home, a minimal environment and file recording.')
     p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
     check()
@@ -67,10 +69,21 @@ def main():
     shutil.copytree(DOC/'generated',tmp/'generated')
     env=dict(os.environ,TEXMFHOME=str(tex),TEXINPUTS=str(tex)+':',BSTINPUTS=str(tex)+':',
              SOURCE_DATE_EPOCH='1797307200',FORCE_SOURCE_DATE='1')
+    if args.isolated:
+        home=tmp/'empty-home'
+        home.mkdir(mode=0o700)
+        # Keep the system TeX installation. Drop user trees, profiles, remote
+        # credentials and the caller's TeX configuration from child environments.
+        env={key:env[key] for key in ('PATH','TEXMFHOME','TEXINPUTS','BSTINPUTS',
+                                        'SOURCE_DATE_EPOCH','FORCE_SOURCE_DATE')}
+        env.update(HOME=str(home),TMPDIR=str(home),BIBINPUTS='.',LC_ALL='C',TZ='UTC',
+                   TEXMFVAR=str(home/'var'),TEXMFCONFIG=str(home/'config'),TEXMFCACHE=str(home/'var'))
     stats={}
     for name in ('main','supplement'):
         check()
         latex=['pdflatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error',name+'.tex']
+        if args.isolated:
+            latex.insert(1,'-recorder')
         run(tmp,env,*latex)
         if name=='main':
             run(tmp,env,'bibtex',name)
