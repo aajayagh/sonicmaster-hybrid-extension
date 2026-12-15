@@ -48,7 +48,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name=='r09' else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14') else 'restoration')
         screen=kind=='detector'
         hold = root in holds
         if hold:
@@ -89,6 +89,14 @@ def entries(through=None):
         listed={m.group(1) for line in lease
                 if (m:=re.match(r'^- [\dT:+-]+ ([\w-]+/sc203-v38-'+name+r'-[\w-]+) · ',line))}
         check(not refs&denied and listed==refs|denied,name+' lease coverage')
+        if name=='r14':
+            check(rec['source']['build']==rec['proof']['build'] and rec['proof']['revision']==reg,
+                  'Diagnostic binding')
+            check(rec['proof']['role']=='diagnostic' and len(systems)==1 and
+                  result['decision']['status']=='diagnostic_only' and result['decision']['proposed'] is None
+                  and result['decision']['eligible']==[], 'R14 cannot select a candidate')
+            check(set(result['systems'])==set(cfg['controls']) and
+                  set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
         mixed=name=='r13'
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
         if mixed:

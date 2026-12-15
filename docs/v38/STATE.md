@@ -1,5 +1,5 @@
-# SC203 V38 · 2026-12-15T18:57:47+07:00
-Goal API blocked, updatedAt 18:47:13 VN, không có lệnh dừng. Lịch 15 phút ACTIVE đúng §12. Tiếp tục công việc, không tạo bản sao.
+# SC203 V38 · 2026-12-15T19:18:51+07:00
+Goal ACTIVE sau khi Bảo bật lại. Lịch gốc 15 phút đã kiểm, đúng §12. Chỉ tác vụ chính làm, không tạo bản sao.
 R0 main bffa588 là tổ tiên, nhánh Bảo e90618ce04 giữ nguyên 608 mục có trước.
 R1 ICME 2027 ICORE A. Khớp hai trang mẫu SPS 10pt. Chưa có SHA class gốc hay phiếu review 2027.
 R06–R11 đã kiểm, 6 vòng, 104 biến thể mới. Cả 22 ứng viên qua ngưỡng điểm Val, 0 hơn biên cùng PQ.
@@ -9,6 +9,7 @@ R11 đăng ký 1d6c057. Đã kiểm 114 hệ và 12 phiên. Ba READER đóng 403
 R5 qua R12. Đã dựng hai lần giống byte, 6 trang và phụ lục 3 trang. 18 trích dẫn. Chưa đạt R6.
 R12 technical_hold. Bốn đầu ra đã thu, cả 3 lượt sửa scored=0. Cấm lặp. Không có FAD hoặc quyền tạm.
 R13 4a5aa82 đã thu 5 GPU + 1 fit. Cả hai quyền crop đóng 403. Bốn phiên Val đang chạy. Chưa chuyển embedding.
+R14 chẩn đoán riêng trên R09 và R11, chưa gửi. Chỉ chạy khi đăng ký đã có trên origin và đã kiểm không trùng.
 Screen01 và screen02 đã thu, không chạy lại. Chỉ kiểm crop 5 giây. Không cấp xác nhận từ kết quả âm.
 R3 FMA mới kiểm metadata, 82 mã large có cờ. Chưa có cohort. Không dùng lại r05. Không chạm Official Test và Locked Confirm.
 Bảo yêu cầu chỉ tác vụ chính. Không dùng subagent, không Antigravity. Tự phản biện R6 riêng.

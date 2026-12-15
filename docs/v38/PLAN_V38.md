@@ -35,3 +35,7 @@ Screen01 đạt các ca định trước nhưng thất bại khi lệch lưới 
 ## Sau R12
 
 [R12 chưa kết luận](SELF_REVIEW_R12.md). Không lặp sửa. Chuẩn bị R13 dùng năm mô hình ngoài fold, kiểm SHA và phân hoạch nguồn trước khi cho phép học. Học mức hiệu chỉnh có giới hạn theo thời gian và tần số. Đối chiếu các cách bỏ thông tin và tất cả chính sách đã kiểm qua R11 ở cùng PQ. Chỉ đăng ký và chạy phép so phát triển. Nếu không đạt, đánh giá lại cơ chế và giá trị khoa học của việc đổi mục tiêu nghiên cứu trước khi mở vòng mới.
+
+## Phân tích song song với R13
+
+Giữ ưu tiên tuyệt đối cho việc thu kết xuất R13, kiểm đủ điều kiện rồi xử lý FAD, thu quyền và tự phản biện. R14 là bước chẩn đoán độc lập ở cấp phát triển với [các mốc đã có của R09 và R11](SELF_REVIEW_R14_DESIGN.md). Không cần kết quả R13 để xác định câu hỏi hoặc đo R14. Không thay biên đối chứng của bất kỳ ứng viên nào. Chỉ dùng R14 để phân biệt hạn chế do hai lựa chọn đầu ra với hạn chế do chi phí giữ các ngưỡng chung. Kết luận về một bộ chọn triển khai vẫn cần đủ R2 và R3.

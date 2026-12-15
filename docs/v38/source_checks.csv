@@ -133,3 +133,14 @@ dcomplex,https://arxiv.org/abs/2008.00264,58f6f9fba7dd6766ca3876180012014e4c6054
 bs-music,https://arxiv.org/abs/2209.15174,2f5cc98405b836aaba06b3a2d1e5b10b144fa1eb8d17ab4864a1f9bfd745e490,40561,2026-12-15
 mp-music,https://arxiv.org/pdf/2610.16416,cff5bb5fe04983a509464e8db81e95de219d7a6a36d9a54cb4b342601ae9294c,1351630,2026-12-15
 sonic-scorer-src,https://raw.githubusercontent.com/AMAAI-Lab/SonicMaster/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py,c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456,20639,2026-12-15
+lp14-agarwal,https://proceedings.mlr.press/v80/agarwal18a.html,5616fa1dd93d8956e8d72afa1b1b76fc1016e1ce4b4ba59db60365b166790410,14101,2026-12-15
+lp14-cotter,https://proceedings.mlr.press/v98/cotter19a.html,7aeb9fa68d8b94e678c0d632eb6b877d8defe816ec6f58154df7e23326a1315e,16097,2026-12-15
+lp14-116-highs,https://docs.scipy.org/doc/scipy-1.16.2/reference/optimize.linprog-highs.html,aad9cc57bb4f7cf97b45b3487c470ea4fbbb227f060beb85f5116d4ad9071b57,45763,2026-12-15
+lp14-116-highs-ds,https://docs.scipy.org/doc/scipy-1.16.2/reference/optimize.linprog-highs-ds.html,7d260b3c1d997c9c0648ca3a739c9c5d18782a9cd89545d6318ff6566ff651e1,42412,2026-12-15
+lp14-116-highs-ipm,https://docs.scipy.org/doc/scipy-1.16.2/reference/optimize.linprog-highs-ipm.html,3f14781ea043e81a607d8e4b176730156292b5161ff73f0f2b40dbec81204271,41137,2026-12-15
+stereo-frames,https://arxiv.org/abs/2110.03336,258e52f7300713b2539d272bda4a6ae96aa17cf974a14eaccdc099f2a2a16960,44804,2026-12-15
+stereo-theory,https://arxiv.org/abs/1907.10905,58db4b4e91cbe448edf055448a22962e502826d30f1ec2d4885be4c9219532b6,40243,2026-12-15
+stereo-equiv,https://proceedings.mlr.press/v139/elesedy21a.html,774bf0d7dffa33f72acef4888aa8db578b8eb24d87b450ae70fb0cf0b5bd490c,14283,2026-12-15
+stereo-demucs,https://arxiv.org/abs/1911.13254,61a1efbfa74b63a23f7fc174b7e9dd03a4c1041608c34bcd28bdd60b9526e0ea,43320,2026-12-15
+stereo-augment.py,https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/augment.py,37b417127df087e226307d668d39a6795118a1181ebbe252fd1572025eaf8b68,3804,2026-12-15
+stereo-apply.py,https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/apply.py,b626af3b659a91aaa8386550690e0795c314e90ff64dee7a73deeaaee1275840,12944,2026-12-15

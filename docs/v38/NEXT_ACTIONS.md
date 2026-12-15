@@ -1,4 +1,4 @@
-# V38 · R13
+# V38 · R13 và chẩn đoán R14
 
 1. Chỉ tác vụ chính làm toàn bộ. Không subagent, không Antigravity. Kiểm STOP, đĩa, WAKE_READS, STATE, PLAN_V38, DECISIONS, LEASE, OWNERSHIP, BLOCKED_FOR_BAO. Kiểm status và origin cả hai nhánh, cửa sổ 60 phút và API. Không tạo lịch hoặc goal thứ hai. R06–R11 đã hoàn thành, mọi quyền tạm đóng. Không lặp phiên.
 2. R12 kết thúc với technical_hold. Xem SELF_REVIEW_R12.md, LEASE.md và r12/parity.json. Đã dùng hết ba lần sửa. Không tính FAD, không so cặp, không gửi lại, không cấp quyền cho R12.
@@ -11,3 +11,5 @@
 8. Sau bốn đầu ra dùng share13 waves prepare, upload một lần, verify. Chỉ sau khi có biên nhận riêng tư dùng share13 access grant và readback cho bốn người, mỗi người hai phần theo giao thức. Sau khi thu đủ từng người phải access revoke và denied. Sau đó stage prepare, upload, verify rồi round13 build, submit, collect summary. Kiểm độc lập R6 trước mọi kết luận.
 9. Sau summary dùng scripts.v38.audit13 và scripts.v38.report13. Kiểm lần đầu thực tế kết quả, thống kê, quyền và thời gian riêng từng loại thiết bị. Không dùng dữ liệu R12 bị giữ để bổ sung so sánh. Xem SELF_REVIEW_FMA_DIRECTORY.md trước bất kỳ dự thảo nào về xác nhận.
 10. Sau R6 riêng và commit số đo R13 mới dùng make_tables --through r13. Chưa sửa mô tả bài theo kết quả chưa có. Kiểm số liệu, tách chi phí CPU và GPU, cập nhật TeX và tự phản biện trước khi dựng bản mới. Lịch gốc thực sự chạy, không tạo lịch hoặc goal khác.
+
+11. R14 độc lập với kết quả R13. Không chạy trước khi có origin chứa r14/protocol.json, SHA đóng trong scripts.v38.round14.PROOF. Kiểm $K/r14/{intent.json,ack.json,pins.json,collected} và trạng thái API thực. Dùng scripts.v38.round14 build, submit, collect một lần theo tiến độ. Chỉ một phiên CPU riêng của maitvng khi đủ chỗ. Không cấp quyền mới. Không cho phép lặp lại phép đo thành công. Dùng scripts.v38.audit14 rồi scripts.v38.report14 sau khi đủ biên nhận. Phản biện độc lập trước kết luận. Cập nhật sổ, bài và nguồn dữ liệu sau commit kết quả. Dù nhãn của chẩn đoán là gì, nó không cấp quyền R3.

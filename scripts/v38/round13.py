@@ -422,7 +422,12 @@ def submit(key, *, retry=False):
                     cpu+=1
             else:
                 from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
-                assert ref.startswith(owner+'/sc203-') and not ref.startswith(owner+'/sc203-v38-')
+                assert ref.startswith(owner+'/sc203-')
+                if ref.startswith(owner+'/sc203-v38-'):
+                    from . import round14 as diagnostic
+                    assert owner==PRIMARY and ref==diagnostic.REF
+                    assert read(diagnostic.ACK)['job_sha']==diagnostic.audit()['kernel']
+                    assert read(diagnostic.ACK)['ref']==ref and not read(diagnostic.ACK)['gpu']
                 req=ApiGetKernelRequest()
                 req.user_name,req.kernel_slug=ref.split('/')
                 with api.build_kaggle_client() as client:
