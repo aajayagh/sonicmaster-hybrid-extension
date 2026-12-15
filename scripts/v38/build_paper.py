@@ -40,7 +40,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07'],required=True)
+    p.add_argument('--through',choices=['r08'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=BASE/'.git/v38/paper/tex')
     args=p.parse_args()
@@ -74,10 +74,10 @@ def main():
         stats[name]=pdf_check(tmp,env,name,6)
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
-    assert len(paths)==(3 if args.through=='r07' else 2)
+    assert len(paths)==4
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:
-            assert f.name in ('U_policies.csv','D_policies.csv','supplement.pdf')
+            assert f.name in ('U_policies.csv','D_policies.csv','M_policies.csv','supplement.pdf')
             if f.suffix=='.csv':
                 assert not re.search(r'https?://|@|/Users/|[0-9a-f]{40}',f.read_text())
             entry=zipfile.ZipInfo(f.name,(2026,12,15,0,0,0))

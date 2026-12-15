@@ -55,7 +55,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short='U' if run=='r06' else 'D'
+    short={'r06':'U','r07':'D','r08':'M'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -101,6 +101,20 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
+    elif run=='r08':
+        high,slow=re.search(r'H=sum over \[(\d+,\d+)\) Hz, L=sum over \[(\d+,\d+)\)',spec['feature']).groups()
+        macros.update(VariantsM=spec['counting']['new_variants'],TotalNew=spec['counting']['total_distinct_new_v38'],
+                      TotalCandidates=macros['UCandidates']+macros['DCandidates']+len(names),
+                      FastBand=high.replace(',','--'),SlowBand=slow.replace(',','--'),
+                      MCuts=', '.join(str(t) for t in spec['risk_cutoffs_percent']),
+                      ModBands=re.search(r'power.astype.*reshape\((\d+),',git('show',proof['protocol_commit']+
+                              ':scripts/v38/method08.py').decode()).group(1),
+                      NumFlip=sum(v is not None and v>0 for v in result['matched']['m35k5']['simple']['leave_source_out'].values()),
+                      MLow=fmt(result['coverage']['m35k5']),MHigh=fmt(result['coverage']['m80k5']),
+                      MLimited=result['matched']['m35k5']['m1']['valid_draws'],
+                      MHold=fmt(result['importance']['effects']['ssim']['kappa'][0],6),
+                      MCorrected=fmt(result['importance']['effects']['ssim']['kappa'][1],6),
+                      MSsim=fmt(result['matched']['m35k5']['simple']['estimate'],6))
     else:
         macros.update(DUnstable=sum(bool(x is not None and x>0) for x in result['matched']['p25k5']['simple']['leave_source_out'].values()),
                       DPairLeft=result['matched']['p25k5']['simple']['mixture']['left'],
@@ -178,21 +192,21 @@ def generate(runs):
         files.update(section(r,macros))
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
-         'Keep this file separate from the blinded manuscript. Tables U and D denote the utility and structural rounds. '
+         'Keep this file separate from the blinded manuscript. U, D and M refer to utility, structure and modulation respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
-    files=generate(['r06'] if opt.through=='r06' else ['r06','r07'])
+    files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])
     directory=DOC/'generated'
     if not opt.check:
         from scripts.v37.remote import check

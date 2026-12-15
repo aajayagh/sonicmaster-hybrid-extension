@@ -2,14 +2,14 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày r06 và r07. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. R08 là kết quả mới hơn trong [báo cáo](REPORT_V38.md) và cần đưa vào mốc giấy tiếp theo. Các vòng này không có phép chấm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày r06, r07 và r08. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
 
 ## Đọc lại từ Git
 
 Ở thư mục gốc của bản checkout đầy đủ có lịch sử Git, chạy bằng Python 3.11 trở lên. Bộ sinh định dạng lại giá trị đã có. Không chạy mô hình, đo tín hiệu hay ước lượng lại thống kê ở máy điều phối.
 
 ```sh
-python3 -B -m scripts.v38.make_tables --through r07 --check
+python3 -B -m scripts.v38.make_tables --through r08 --check
 ```
 
 Bỏ cờ cuối để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -21,12 +21,12 @@ Dùng worktree điều phối SC203, môi trường v36-runtime có sẵn thư v
 ```sh
 P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
 "$P" -B -m scripts.v38.paper_deps
-"$P" -B -m scripts.v38.build_paper --through r07 --tag verify-ud-01
+"$P" -B -m scripts.v38.build_paper --through r08 --tag verify-udm-01
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai lần kiểm check-d3 và check-d4 trên cùng hệ thống cho mã chính d542560d09bc511394b0771e0d02a6b142b9451555613170b25d0fb0802f4ab0, phụ lục a7efa9e0d0596ff8aea71cecc2ede82c76827f4698b1a27c60516a23db66a0e6 và ZIP c6a668c5135928ce5e95aa82c578258255e58a8e530676489f148c77630983c5. ZIP chỉ chứa phụ lục và hai bảng CSV. Không phát hành hay nộp.
+Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai bản check-m1 và check-m2 cho kết quả trùng nhau. SHA-256 của PDF chính là d0bea977c332d294d0f8dd8262a6f64866966afc289d19a6008b0f91d93eb8e3, phụ lục 9710db77986cbd83790a882e47c8ec5dd6a6f9959eace4ae8a2da906a840e4ba và ZIP 178e44354eb4d88a1b1240f58b21dcbd6d9a1af99ca200857fe1a81b268df7fe. ZIP gồm phụ lục và ba bảng CSV, 54557 byte. Mốc cũ U+D có tại 96f7a12. Không phát hành hay nộp.
 
 ## Kiểm kết quả riêng trên máy điều phối
 

@@ -1,6 +1,6 @@
 # Internal mapping for the anonymous draft
 
-Keep this file separate from the blinded manuscript. Tables U and D denote the utility and structural rounds. Only the rounds listed below are represented in this build. All rounding is for display.
+Keep this file separate from the blinded manuscript. U, D and M refer to utility, structure and modulation respectively. Only the rounds listed below are represented in this build. All rounding is for display.
 
 | ID | Artifact | Revision | SHA-256 |
 |---|---|---|---|
@@ -13,3 +13,6 @@ Keep this file separate from the blinded manuscript. Tables U and D denote the u
 | D | [r07/protocol](../../../artifacts/10_extension/v5/post_c3b/r07/protocol.json) | 802c33123973fc64e6fe4e824855f12fa1495c50 | 9d7a29999fd2a3cbb4cefc07f9ca15cb43a9eae77a5df65fdea54049825c2897 |
 | D | [r07/result](../../../artifacts/10_extension/v5/post_c3b/r07/result.json) | ff855a95e8abae08e48a7c332fc8909a6545c183 | 16915a109d2a340a2ddfa6736ac19e0fe89d9b5cf6124d69f4b99fa8f93660ef |
 | D | [r07/receipts](../../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) | ff855a95e8abae08e48a7c332fc8909a6545c183 | 73b8b83a0d0f617c423d0a098bdf7ce859d30b5891db3fb188c2db4a29dcb3d3 |
+| M | [r08/protocol](../../../artifacts/10_extension/v5/post_c3b/r08/protocol.json) | ff855a95e8abae08e48a7c332fc8909a6545c183 | b4f9ad17f4f92a00ac4e3915d5953e16c5f26bb4c8e21ad552ad97abb2666369 |
+| M | [r08/result](../../../artifacts/10_extension/v5/post_c3b/r08/result.json) | 96f7a1278720053ef144c03f61044ab749763770 | 6d4bdea65de340a9471da01948ea8b513a794b6eb58cd0e541b0a3ddb6d17872 |
+| M | [r08/receipts](../../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) | 96f7a1278720053ef144c03f61044ab749763770 | 75241aa53506ae1a631dc4e75327c0082308a0882796f025aa6d92a80c0a9f0d |

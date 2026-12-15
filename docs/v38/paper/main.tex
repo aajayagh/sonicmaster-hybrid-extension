@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A music restoration system can improve its average similarity to a clean reference simply by changing how often it preserves the input. We ask how much an adaptive decision adds when simpler controls can operate at the same mean predicted production quality. We compare clip-level routing with an envelope of randomized control policies. Each paired bootstrap replicate reconstructs the envelope from complete source recordings. On \scClips{} degraded clips from \scSources{} validation recordings, all \scUCandidates{} utility-based and \scDCandidates{} structure-based candidates meet the prespecified engineering thresholds. None establishes an advantage over the full control set under the registered simultaneous decision rule. A narrower comparison with fixed intervention strengths gives a more favorable answer for some policies. The distinction matters when using objective metrics to decide which systems warrant independent evaluation.
+A music restoration system can improve its average similarity to a clean reference simply by changing how often it preserves the input. We ask how much an adaptive decision adds when simpler controls can operate at the same mean predicted production quality. We compare clip-level routing with an envelope of randomized control policies. Each paired bootstrap replicate reconstructs the envelope from complete source recordings. On \scClips{} degraded clips from \scSources{} validation recordings, all \scTotalCandidates{} candidates across three rounds meet the prespecified engineering thresholds. None establishes an advantage over the full control set under the registered simultaneous decision rule. A narrower comparison with fixed intervention strengths gives a more favorable answer for some policies. The distinction matters when using objective metrics to decide which systems warrant independent evaluation.
 \end{abstract}
 
 \section{Introduction}
@@ -77,7 +77,7 @@ The utility experiment motivates a second, separately registered experiment on t
 \end{align}
 Here SSIM compares each output with the observed degraded clip. The target metric later compares each output with the clean recording. Shared structure with $X$ could preserve the degradation as well as musical detail.
 
-For each $Z\in\{\scCutoffs\}$ we choose $E_{\scDPosCap}$ when $P\geq Z/\scDCutoffsDivisor$, otherwise $S$. We compare the same decision without spectral correction and the same correction with a decision based on $D$ alone. We add utility-only cutoffs at $\{\scTauExtra\}$ percent for both corrected and uncorrected outputs. The U candidates also enter the D control set. All these decisions were fixed before computing the new input similarities.
+For each $Z\in\{\scCutoffs\}$ we choose $E_{\scDPosCap}$ when $P\geq Z/\scDCutoffsDivisor$, otherwise $S$. We compare the same decision without spectral correction and the same correction with a decision based on $D$ alone. We add utility-only cutoffs at $\{\scTauExtra\}$ percent for both corrected and uncorrected outputs. The U candidates also enter the D control set. We registered the rule before measuring the new input similarities.
 
 \begin{table*}[t]
 \centering
@@ -91,6 +91,15 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Suppo
 \bottomrule
 \end{tabular}
 \end{table*}
+\subsection{Temporal modulation decision (M)}
+Changes in modulation energy may identify cases where the teacher has recovered transients. Work on reverberant speech~\cite{falk} and non-speech signals~\cite{nonSpeech} motivates a test of this hypothesis. Our score is a comparison of two signals. It does not estimate a room decay time.
+
+We sum adjacent Mel power bins into \scModBands{} bands, take square roots, remove the block means and calculate windowed temporal spectra. For each band, we measure the ratio of energy at \scFastBand{} Hz to that at \scSlowBand{} Hz in dB. Let $q$ be the median across bands of the paired change from input to teacher. We form
+\begin{equation}
+ z=1-10^{-\max(q,0)/10},\qquad R=1-(1-u)(1-z).
+\end{equation}
+We keep the corrected hybrid if $R$ is below a threshold of $\{\scMCuts\}$ percent. Controls remove correction, use $z$ alone, replace the joint score with $\max(u,z)$, or invert the sign of $q$ in the joint score. All earlier policies remain available to the comparator.
+
 \section{Evaluation at matched quality}
 \subsection{An operational comparison}
 For control $j$, let $p_j$ and $s_j$ be its mean PQ and mean reference SSIM on the same clips. A policy that selects control $j$ independently of the signal with probability $\lambda_j$ has expected scores $\sum_j \lambda_j(p_j,s_j)$. At a candidate's observed quality $p$, the best expected SSIM in this family is
@@ -109,7 +118,7 @@ We use the SonicMaster validation split with \scSources{} distinct source record
 
 We use the first \scFrames{} frames at \scRate{} Hz. The hybrid aligns the teacher within \scAlign{} samples and processes \scChunk{} s chunks with a Hann window and overlap fraction \scOverlap. The model checkpoint is fixed at epoch \scEpoch{} with seed \scTrainSeed. We preserve the original \scInBits-bit teacher and use \scOutBits-bit lossless export for hybrid outputs. Each routing policy returns a previously rendered output exactly. The assignment is fixed before joining the chosen clip's scores, errors and embedding. This produces the same collection of inputs for aggregation as routing the renders and rescoring them with the same fixed per-clip evaluators.
 
-We compute SSIM on separately normalized log-Mel images. The spectral divergence $K$ is the evaluator's KL statistic in thousandths between temporal means of the output and reference log-Mel spectra, normalized across frequency. FAD uses the pooled CLAP embeddings of the selected outputs and clean references. Lower values favor the candidate for both $K$ and FAD.
+We compute SSIM on separately normalized log-Mel images. The spectral divergence $K$ is the evaluator’s KL statistic, reported in thousandths. It compares temporal means of the output and reference log-Mel spectra after normalization across frequency. FAD uses the pooled CLAP embeddings of the selected outputs and clean references. Lower values favor the candidate for both $K$ and FAD.
 
 \begin{table*}[t]
 \centering
@@ -150,6 +159,19 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Suppo
 \bottomrule
 \end{tabular}
 \end{table*}
+\begin{table*}[t]
+\centering
+\caption{Matched comparison for M. The full set has \scMControls{} controls, including the reverse-sign rule. T in mTk5 is the threshold in percent.}
+\label{tab:mod}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Supported draws & Lower bound\\
+\midrule
+\datarows{r08_matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+
 \section{Results}
 \subsection{Thresholds and matched performance}
 Table~\ref{tab:main} shows that the frozen hybrid exceeds the allowed error ratios for clipping ($\scAClip$) and brightness ($\scABright$). Spectral correction alone reduces the latter error while the former remains above the threshold. The least permissive routing setting without spectral correction already passes on the observed cohort. The joint policies therefore cannot claim that spectral correction is necessary to meet the thresholds.
@@ -169,8 +191,13 @@ The retained fraction decreases from \scDCoverStart{} to \scDCoverEnd{} as the t
 
 All D candidates have negative point gaps against the full envelope (Table~\ref{tab:dmatch}). The gap closest to zero is $\scDStrong$ with a lower bound of $\scDLower$. Its sign becomes positive in \scDUnstable{} of the \scSources{} source omissions. The bracketing controls at this point, \scDPairLeft{} and \scDPairRight, retain their engineering pass in every source omission. For this comparison, infeasible endpoints cannot explain the loss of apparent advantage. The uncertainties remain compatible with a small positive effect at that setting.
 
+\subsection{Does the temporal cue resolve the ambiguity?}
+The retained fraction ranges from \scMLow{} to \scMHigh. All modulation candidates satisfy the absolute criteria in every source omission, yet the point gaps are negative for every threshold (Table~\ref{tab:mod}). For m35k5 the full gap is $\scMSsim$. Its sign reverses in \scNumFlip{} omissions. The M1 comparison at this threshold supports only \scMLimited{} draws. The other thresholds retain negative full gaps in every omission.
+
+Across the prespecified thresholds, mean SSIM changes from \scMHold{} without spectral correction to \scMCorrected{} with correction. In isolation, the modulation threshold fails the clipping check at every cutoff. The max and reverse-sign rules both pass the point criteria. These controls make a directional acoustic explanation difficult to defend. A system could change high-rate envelope energy by adding artifacts as well as by restoring transients.
+
 \subsection{Extent of exploration}
-The U study added \scVariantsU{} policies and D added another \scVariantsD{}, counting both new candidates and new controls. These \scVariantsAll{} policies share the same validation recordings. A policy reused as a control is counted once. The second study deliberately responds to a weakness exposed by the first, so it is not an independent replication. The multiplicity screen within a study cannot correct this history.
+U, D and M added \scVariantsU, \scVariantsD{} and \scVariantsM{} policies respectively, including new controls. These \scTotalNew{} policies share the same validation recordings. A policy reused as a control is counted once. Each subsequent study responds to a weakness exposed by the previous one. None provides independent replication. The multiplicity screen within a study cannot correct this history.
 
 \section{Limitations and responsible use}
 The control set is finite. The envelope can include controls that fail individual attribute requirements. A negative matched result therefore does not establish that an equally good feasible policy exists. Conversely, a positive difference against a weak control would say little about more competitive baselines. Matching mean PQ also leaves the distribution of losses across recordings unconstrained.

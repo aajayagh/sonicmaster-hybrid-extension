@@ -86,4 +86,4 @@ Bốn ứng viên qua toàn bộ ngưỡng điểm cả khi bỏ từng nguồn.
 
 Khi tăng ngưỡng, trung bình theo hai giá trị κ, PQ đi từ 7,627675 xuống 7,605093, SSIM tăng từ 0,776175 lên 0,788238, tỷ lệ giữ từ 0,653571 lên 0,844643. Khi tăng κ từ 0 đến 0,5, SSIM trung bình theo ngưỡng từ 0,782445 lên 0,783528. Chi tiết các ô và tương tác ở importance. Chi phí 760,81 giây tính bên trong 13 phiên CPU. Không sử dụng GPU hoặc huấn luyện lại.
 
-Ba vòng V38 đã thử 64 cấu hình mới, gồm 14 ứng viên và 50 đối chứng, ngoài chín mốc lịch sử. Không tính mỗi tổ hợp nội suy thành một mô hình. Không có ứng viên đạt để sang R3. Bản PDF U+D là mốc đã khóa ở r07, phải thêm r08 sau khi kết quả đã nằm trong Git.
+Ba vòng V38 đã thử 64 cấu hình mới, gồm 14 ứng viên và 50 đối chứng, ngoài chín mốc lịch sử. Không tính mỗi tổ hợp nội suy thành một mô hình. Không có ứng viên đạt để sang R3. Bản PDF U+D đã lưu ở 96f7a12. [Bản U+D+M](paper/main.pdf) thêm kết quả r08 từ commit đó. [Phản biện](SELF_REVIEW_UDM_DRAFT.md) vẫn chưa đạt mức chốt.

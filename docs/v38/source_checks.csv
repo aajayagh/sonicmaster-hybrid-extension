@@ -63,3 +63,8 @@ srmod-pdf,https://arxiv.org/pdf/1510.04620,44adf8be9c2f1fd768d6039b421ca0918b379
 srmod-code,https://raw.githubusercontent.com/jfsantos/SRMRpy/master/srmrpy/srmr.py,ed23aa832c6b470d1c7069b419ff8d4a5be0ec69f45aeb1fe71992c3fbebdbbc,5235,2026-12-15
 srmod-measures,https://api.crossref.org/works/10.1109/ICASSP.2018.8461421,c052aa54f8c590ce8b13c60c0d8e66426e5a6ec45d0022ec7ea88aede62f3a60,4871,2026-12-15
 srmod-known,https://raw.githubusercontent.com/jfsantos/SRMRpy/master/README.md,6573df7d6a58d1da710e68b72660b87de4877f87b8d34795185b33ec264ad0a8,3879,2026-12-15
+dir-fang,https://arxiv.org/abs/1404.3763,a850d4cd56a40b5f5c103253346b98569c1505adebbb28659e79ef2d4fd57b8f,40070,2026-12-15
+dir-fang-pdf,https://arxiv.org/pdf/1404.3763,614ac2e985181235a6e8cc47fd5a29b42d4f5ffeaf0c429eda41c212d13e16e9,995446,2026-12-15
+boyd-convex,https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf,40d976c83c18cce1900eff8c41bd5ad408c102b813af39d05ff85678ccf8d76e,6881335,2026-12-15
+roc-hull,https://arxiv.org/abs/cs/0009007,93d2605d8dd4f4d86f85ec44adcadcc523236181dbc2aae23241880c285ea7ea,42184,2026-12-15
+roc-hull-pdf,https://arxiv.org/pdf/cs/0009007,883204dde704274ff2bf084ffa4616d9b1a05bb460f5e064d67ef8400381fbfd,328616,2026-12-15
