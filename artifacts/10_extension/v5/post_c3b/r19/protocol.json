@@ -1,0 +1,721 @@
+{
+  "run_id": "r19",
+  "registered_vn": "2026-12-16T01:52:21+07:00",
+  "stage": "Post hoc denominator diagnostic only. No performance measurement, training, policy search, gate substitution, new waveform or independent confirmation.",
+  "parent": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+  "parent_hashes": {
+    "protocol": "b79dd1537457ff03ed005f6cee8860d79facae95d33b2396cdf8b3a4c86f8eff",
+    "result": "797e857cca182234c4afe1cd84382f4b1c51e9337363723b8b591a871eb14610",
+    "receipts": "75e57a0ea3768a0bef6ee914547c278ee5cf8a4b6a6ceb6ededa5f0190304b03",
+    "influence": "787c8b7f072f98c8e48b13ed28aee10a048b7d1f7c40d1e999af60d890fd2bab"
+  },
+  "question": "How concentrated is input-error mass across contributing recordings? Is the previously identified h100k5 clip reversal consistent with one source accounting for more than half of that mass? Registration follows inspection of the existing omission result and individual errors. The concentration analysis itself has not been run.",
+  "data": {
+    "split": "R16 Val only, 80 development sources, 560 clips in the parent panel, ordinal sources within each tag. No identifiers, waveform, weights, external, official or confirmation data.",
+    "split_sha": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+    "metadata_registry": "eed108c2dd036cae5cb4c97b304a60a9b2543d9b89b86a7453ee85001c25424c",
+    "anonymous_table": "8fe8705d31e4c0c8c12b48044f457154d1b1911e6d9384d55a55a9df4ae9c301"
+  },
+  "model": {
+    "arm": "c4_v3_learned_gamma1",
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "seed": 20261201,
+    "epoch": 20,
+    "F": "111",
+    "gamma_override": 1.0,
+    "export": "PCM_24"
+  },
+  "metrics": {
+    "main": "Mel-SSIM vs best randomized mixture of two simple controls at the same population-average PQ, estimated on these recordings",
+    "secondary": [
+      "pq",
+      "ssim",
+      "kl1000",
+      "fad_clap",
+      "15 attribute guard ratios",
+      "coverage",
+      "reverb PQ and SSIM as descriptive subgroup only"
+    ],
+    "orientation": "candidate minus comparator, lower KL and FAD better",
+    "absolute_gate": {
+      "pq_delta_min": -0.05,
+      "ssim_delta_min": 0.12,
+      "kl1000_ratio_max": 1.05,
+      "guard_n_min": 10,
+      "guard_ratio_max": 0.05,
+      "all_required": true,
+      "guard": "sum(eY-eA0)/sum(eX) by attribute. Eligible when n>=10 clips. Nonpositive denominator not a pass. Group labels in evaluation only."
+    }
+  },
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "errors19.json": "8fe8705d31e4c0c8c12b48044f457154d1b1911e6d9384d55a55a9df4ae9c301",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v38/worker19.py": "6f84916fb9ec92e891022b7e1b9566ad16ec1e2614f2e71493ff08ea9c7b2ae3"
+  },
+  "systems": [
+    "A0",
+    "M0",
+    "r0.25",
+    "r0.5",
+    "r0.75",
+    "r1",
+    "k05",
+    "k1",
+    "t35k0",
+    "t35k5",
+    "t35k10",
+    "t50k0",
+    "t50k5",
+    "t50k10",
+    "t65k0",
+    "t65k5",
+    "t65k10",
+    "t10k0",
+    "t10k5",
+    "t20k0",
+    "t20k5",
+    "t25k0",
+    "t25k5",
+    "t30k0",
+    "t30k5",
+    "t40k0",
+    "t40k5",
+    "t45k0",
+    "t45k5",
+    "t55k0",
+    "t55k5",
+    "t60k0",
+    "t60k5",
+    "t70k0",
+    "t70k5",
+    "t75k0",
+    "t75k5",
+    "t80k0",
+    "t80k5",
+    "t90k0",
+    "t90k5",
+    "d25k5",
+    "d50k5",
+    "d100k5",
+    "d200k5",
+    "p25k0",
+    "p50k0",
+    "p100k0",
+    "p200k0",
+    "p25k5",
+    "p50k5",
+    "p100k5",
+    "p200k5",
+    "m35k0",
+    "m50k0",
+    "m65k0",
+    "m80k0",
+    "h35k5",
+    "h50k5",
+    "h65k5",
+    "h80k5",
+    "b35k5",
+    "b50k5",
+    "b65k5",
+    "b80k5",
+    "n35k5",
+    "n50k5",
+    "n65k5",
+    "n80k5",
+    "m35k5",
+    "m50k5",
+    "m65k5",
+    "m80k5",
+    "q60k0",
+    "q70k0",
+    "q80k0",
+    "q90k0",
+    "f60k5",
+    "f70k5",
+    "f80k5",
+    "f90k5",
+    "a60k5",
+    "a70k5",
+    "a80k5",
+    "a90k5",
+    "l60k5",
+    "l70k5",
+    "l80k5",
+    "l90k5",
+    "R0_train_k0",
+    "R0_train_k5",
+    "R1_train_k0",
+    "R1_train_k5",
+    "R1_matched_k0",
+    "R1_matched_k5",
+    "q60k5",
+    "q70k5",
+    "q80k5",
+    "q90k5",
+    "down",
+    "broad",
+    "symmetric",
+    "s40k5",
+    "s50k5",
+    "s65k5",
+    "s75k5",
+    "v40k5",
+    "v50k5",
+    "v65k5",
+    "v75k5",
+    "w40k5",
+    "w50k5",
+    "w65k5",
+    "w75k5",
+    "paired",
+    "intercept",
+    "single",
+    "stationary",
+    "c40k5",
+    "c50k5",
+    "c65k5",
+    "c75k5",
+    "e40k5",
+    "e50k5",
+    "e65k5",
+    "e75k5",
+    "i40k5",
+    "i50k5",
+    "i65k5",
+    "i75k5",
+    "y40k5",
+    "y50k5",
+    "y65k5",
+    "y75k5",
+    "neg",
+    "lr",
+    "neglr",
+    "anchor",
+    "j40k5",
+    "j50k5",
+    "j65k5",
+    "j75k5",
+    "o40k5",
+    "o50k5",
+    "o65k5",
+    "o75k5",
+    "x40k5",
+    "x50k5",
+    "x65k5",
+    "x75k5",
+    "z40k5",
+    "z50k5",
+    "z65k5",
+    "z75k5",
+    "g40k5",
+    "g50k5",
+    "g65k5",
+    "g75k5",
+    "g100k5",
+    "onlyx16",
+    "onlys16",
+    "fixed16",
+    "n100k5",
+    "h100k5"
+  ],
+  "direct": [
+    "A0",
+    "M0",
+    "paired",
+    "g100k5",
+    "n100k5",
+    "h100k5",
+    "onlyx16",
+    "onlys16",
+    "fixed16"
+  ],
+  "cohorts": {
+    "airy": [
+      26,
+      27
+    ],
+    "boom": [
+      12,
+      12
+    ],
+    "bright": [
+      28,
+      30
+    ],
+    "clarity": [
+      25,
+      26
+    ],
+    "clip": [
+      63,
+      96
+    ],
+    "comp": [
+      58,
+      89
+    ],
+    "dark": [
+      21,
+      29
+    ],
+    "mic": [
+      36,
+      43
+    ],
+    "mud": [
+      22,
+      28
+    ],
+    "punch": [
+      36,
+      40
+    ],
+    "stereo": [
+      47,
+      81
+    ],
+    "vocal": [
+      30,
+      39
+    ],
+    "volume": [
+      24,
+      25
+    ],
+    "warm": [
+      30,
+      35
+    ],
+    "xband": [
+      49,
+      66
+    ]
+  },
+  "extra": [
+    [
+      "h100k5",
+      "n100k5"
+    ],
+    [
+      "h100k5",
+      "fixed16"
+    ],
+    [
+      "h100k5",
+      "paired"
+    ],
+    [
+      "h100k5",
+      "g100k5"
+    ]
+  ],
+  "r16_comparison": {
+    "n100k5": {
+      "estimate": 0.005482884394347298,
+      "conditional_ci95": [
+        0.004150341142495795,
+        0.0069352852448866485
+      ],
+      "conservative_lower": 0.003961218605405411,
+      "valid_draws": 10000,
+      "mixture": {
+        "left": "onlyx16",
+        "right": "fixed16",
+        "prob_right": 0.79694181515053
+      },
+      "comparisons": {
+        "A0": {
+          "pq": {
+            "estimate": -0.05418254137039202,
+            "ci95": [
+              -0.08851145840730364,
+              -0.023332593779378373
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "ssim": {
+            "estimate": 0.20484030777013973,
+            "ci95": [
+              0.1915572203243584,
+              0.21797344841447142
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.052177640834218386,
+            "ci95": [
+              -0.10273140062717423,
+              0.0041845978726029465
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.05112433208691111,
+            "ci95": [
+              -0.050388612914282385,
+              -0.02384650342218377
+            ],
+            "valid_draws": 10000,
+            "method": "paired delete-group jackknife t",
+            "jackknife_estimate": -0.037117558168233075,
+            "bca_ci95": [
+              -0.05414768557904862,
+              -0.03962029871865418
+            ],
+            "groups": 20,
+            "paired_percentile_ci95": [
+              -0.07158580015840398,
+              -0.048330362404269835
+            ]
+          }
+        },
+        "M0": {
+          "pq": {
+            "estimate": -0.008419203758240457,
+            "ci95": [
+              -0.023603477257871795,
+              0.005715319401098413
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "ssim": {
+            "estimate": 0.013874873646804953,
+            "ci95": [
+              0.012069940437595308,
+              0.015577514422254624
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": 0.0367156654712224,
+            "ci95": [
+              -0.005865934134027823,
+              0.08100883355903273
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": 0.0027654296990090727,
+            "ci95": [
+              -0.00029361284827190574,
+              0.005948959285022121
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "paired_percentile_ci95": [
+              0.00010275810198775716,
+              0.0065774722236736135
+            ]
+          }
+        }
+      }
+    },
+    "h100k5": {
+      "estimate": 0.0027471026926915165,
+      "conditional_ci95": [
+        0.001687234142602409,
+        0.004632574152905675
+      ],
+      "conservative_lower": 0.0015570489817438083,
+      "valid_draws": 10000,
+      "mixture": {
+        "left": "g100k5",
+        "right": "fixed16",
+        "prob_right": 0.6570883036337175
+      },
+      "comparisons": {
+        "A0": {
+          "pq": {
+            "estimate": -0.03433142134121425,
+            "ci95": [
+              -0.06825179179374057,
+              -0.004467737264207956
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "ssim": {
+            "estimate": 0.20214576905320492,
+            "ci95": [
+              0.18903145644538544,
+              0.21519530372598586
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.12254332335552531,
+            "ci95": [
+              -0.1587883869926638,
+              -0.08307295889465738
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.05484188483357917,
+            "ci95": [
+              -0.0521679241912998,
+              -0.027399820584282905
+            ],
+            "valid_draws": 10000,
+            "method": "paired delete-group jackknife t",
+            "jackknife_estimate": -0.03978387238779135,
+            "bca_ci95": [
+              -0.05625805940301437,
+              -0.04600633793053142
+            ],
+            "groups": 20,
+            "paired_percentile_ci95": [
+              -0.07535827750430706,
+              -0.053405884649567574
+            ]
+          }
+        },
+        "M0": {
+          "pq": {
+            "estimate": 0.011431916270937315,
+            "ci95": [
+              0.0025859896739716436,
+              0.021060860312781378
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "ssim": {
+            "estimate": 0.01118033492987014,
+            "ci95": [
+              0.01004703063867162,
+              0.012326039176269487
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "kl1000": {
+            "estimate": -0.033650017050084524,
+            "ci95": [
+              -0.06015434681732875,
+              -0.008025385391061684
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa"
+          },
+          "fad_clap": {
+            "estimate": -0.000952123047658987,
+            "ci95": [
+              -0.0025314437078717356,
+              0.0016879227014680433
+            ],
+            "valid_draws": 10000,
+            "method": "paired source BCa",
+            "paired_percentile_ci95": [
+              -0.0030734873656908307,
+              0.0008761278553539526
+            ]
+          }
+        }
+      }
+    }
+  },
+  "control_names": [
+    "A0",
+    "M0",
+    "r0.25",
+    "r0.5",
+    "r0.75",
+    "r1",
+    "k05",
+    "k1",
+    "t35k0",
+    "t35k5",
+    "t35k10",
+    "t50k0",
+    "t50k5",
+    "t50k10",
+    "t65k0",
+    "t65k5",
+    "t65k10",
+    "t10k0",
+    "t10k5",
+    "t20k0",
+    "t20k5",
+    "t25k0",
+    "t25k5",
+    "t30k0",
+    "t30k5",
+    "t40k0",
+    "t40k5",
+    "t45k0",
+    "t45k5",
+    "t55k0",
+    "t55k5",
+    "t60k0",
+    "t60k5",
+    "t70k0",
+    "t70k5",
+    "t75k0",
+    "t75k5",
+    "t80k0",
+    "t80k5",
+    "t90k0",
+    "t90k5",
+    "d25k5",
+    "d50k5",
+    "d100k5",
+    "d200k5",
+    "p25k0",
+    "p50k0",
+    "p100k0",
+    "p200k0",
+    "p25k5",
+    "p50k5",
+    "p100k5",
+    "p200k5",
+    "m35k0",
+    "m50k0",
+    "m65k0",
+    "m80k0",
+    "h35k5",
+    "h50k5",
+    "h65k5",
+    "h80k5",
+    "b35k5",
+    "b50k5",
+    "b65k5",
+    "b80k5",
+    "n35k5",
+    "n50k5",
+    "n65k5",
+    "n80k5",
+    "m35k5",
+    "m50k5",
+    "m65k5",
+    "m80k5",
+    "q60k0",
+    "q70k0",
+    "q80k0",
+    "q90k0",
+    "f60k5",
+    "f70k5",
+    "f80k5",
+    "f90k5",
+    "a60k5",
+    "a70k5",
+    "a80k5",
+    "a90k5",
+    "l60k5",
+    "l70k5",
+    "l80k5",
+    "l90k5",
+    "R0_train_k0",
+    "R0_train_k5",
+    "R1_train_k0",
+    "R1_train_k5",
+    "R1_matched_k0",
+    "R1_matched_k5",
+    "q60k5",
+    "q70k5",
+    "q80k5",
+    "q90k5",
+    "down",
+    "broad",
+    "symmetric",
+    "s40k5",
+    "s50k5",
+    "s65k5",
+    "s75k5",
+    "v40k5",
+    "v50k5",
+    "v65k5",
+    "v75k5",
+    "w40k5",
+    "w50k5",
+    "w65k5",
+    "w75k5",
+    "paired",
+    "intercept",
+    "single",
+    "stationary",
+    "c40k5",
+    "c50k5",
+    "c65k5",
+    "c75k5",
+    "e40k5",
+    "e50k5",
+    "e65k5",
+    "e75k5",
+    "i40k5",
+    "i50k5",
+    "i65k5",
+    "i75k5",
+    "y40k5",
+    "y50k5",
+    "y65k5",
+    "y75k5",
+    "neg",
+    "lr",
+    "neglr",
+    "anchor",
+    "j40k5",
+    "j50k5",
+    "j65k5",
+    "j75k5",
+    "o40k5",
+    "o50k5",
+    "o65k5",
+    "o75k5",
+    "x40k5",
+    "x50k5",
+    "x65k5",
+    "x75k5",
+    "z40k5",
+    "z50k5",
+    "z65k5",
+    "z75k5",
+    "g40k5",
+    "g50k5",
+    "g65k5",
+    "g75k5",
+    "g100k5",
+    "onlyx16",
+    "onlys16",
+    "fixed16"
+  ],
+  "prior": "Preserve both R16 matched comparisons against all 162 controls, A0 and M0 contrasts, full paired FAD differences and their intervals from the original pooled embedding computation. Those quantities are verified copies, not new tests. No rescore or FAD interpolation. Unreduced R17 and R18 fall outside this diagnostic. Do not use results to choose an R16 parameter or create any source-specific fallback.",
+  "statistic": "For each of 15 eligible attributes group the input errors by source. For positive total D let w_i be source input error divided by D. Record largest w, number of contributing clips in that source, zero weights and 1/sum(w_i^2). The inverse concentration is a descriptive count of equally weighted sources, not inferential sample size. Ties use the first ordinal of lexicographically sorted parent IDs. Evaluate clip on all 164 systems. Evaluate all remaining attributes on nine prespecified systems with raw error records.",
+  "decomposition": "For a fixed arm with full guard R and single omissions R_minus_i, recover its excess error contribution in units of D as R minus (1-w_i)*R_minus_i. For nine arms including both candidates verify against directly aggregated clip errors and use direct values when available. Check the sum identity, every original ratio, each omission and pass/fail parity. Hold on mismatch. Never remove the dominant recording from the point value.",
+  "stats": {
+    "seed": 42,
+    "draws": 10000,
+    "unit": "source_id with all tagged variants kept together",
+    "confidence": 0.95,
+    "procedure": "Identical resampling multiplicities for all arms within an attribute. Recompute each guard ratio, paired BCa intervals, all source omissions and paired differences for the direct arms against A0 and M0 plus four declared secondary contrasts. Use the same recording order and group jackknife convention as R16. Report counts, numbers above the original limit and median ratios for draws with zero, one or at least two copies of the largest input-error source. Source selection is fixed across draws and ignores the output errors. These are conditional diagnostics, not probabilities of a scientific claim. No confidence interval for the descriptive concentration index."
+  },
+  "tolerance": 1e-09,
+  "decision": "Descriptive flag only if the largest share is strictly above one half. Report both directions at every tag. A change of an omission decision is evidence of sensitivity only. Never exclude, promote a policy or change a threshold. On a technical failure, retain evidence and hold the diagnostic. No search over cutoffs or replacement sources.",
+  "counting": {
+    "v38_rounds": 14,
+    "previous_registered": 184,
+    "new_variants": 0,
+    "registered_through_r19": 184,
+    "selected": 0
+  },
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-r19-denominator-r1",
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "kernel_sources": [],
+    "dataset_sources": [],
+    "platform": "One private offline CPU session on an authorized profile. Zero mount points and no additional grants. Fresh API quota and live jobs, maximum five CPU and two GPU including queued. Lease before submit. Verify closure of the R18 temporary crop grant. At most three separately documented technical recoveries, no repeat on success."
+  }
+}

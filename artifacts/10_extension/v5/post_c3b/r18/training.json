@@ -1,0 +1,217 @@
+{
+  "run_id": "r18",
+  "stage": "training_only",
+  "protocol_commit": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+  "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+  "sources": 420,
+  "clips": 2940,
+  "split_sha256": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "crop_manifest": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "jobs": [
+    {
+      "remote": {
+        "ref": "vyonle/sc203-v38-r18-fitphase-r1",
+        "version": 1,
+        "sha256": "ed0329cf73b61d8b61ddaf8e53f38b4dc8ec382493ffc311ffa55d876ee92b7d",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T01:27:12+07:00",
+      "ack": "2026-12-16T01:27:15+07:00",
+      "metadata": "afe9f3488d62fb9d234a917290376ce7f217e60b826793850b6ae8590402417e",
+      "source": {
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "index": null,
+        "role": "fitphase",
+        "files": {
+          "spec18.json": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+          "scripts/v38/train18.py": "15746da3d9d1e09a269bd3534a93956a45beefc9ebf08b2ce04b89f81868e48c",
+          "scripts/v38/method18.py": "2e5fbf0dcff4e08e94664cd4fbe8afba2d14a46194dd456478658169aab0a71e",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "build": "b2d614691b6a18de6d759ae4e15b47c010ebcdb923dad72662a83712c88fd665",
+        "role": "fitphase",
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "payload": "ae509e1ac083fba24cee56b2eee0c435ec3d6de1d19cb1166a932d9580f74eeb",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 1.3372098806030408e-07,
+        "parameters": 26332,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.41212767362594604,
+          0.3745613098144531,
+          0.3685312569141388,
+          0.3642665147781372,
+          0.3609832525253296,
+          0.35886478424072266,
+          0.3572295904159546,
+          0.35591834783554077,
+          0.355081707239151,
+          0.35464951395988464
+        ],
+        "peak_vram": 8339375616,
+        "elapsed": 686.088753925
+      }
+    },
+    {
+      "remote": {
+        "ref": "vyonle/sc203-v38-r18-fitreal-r1",
+        "version": 1,
+        "sha256": "cbfbbdf8e76dd02928bddbc21328c433500a884b6c3f5ea3e2d0b70a752097de",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T01:27:29+07:00",
+      "ack": "2026-12-16T01:27:31+07:00",
+      "metadata": "61f7fa66bae5a93c79ca5e63ea9cd848b58e4956a5b31ab8cbfccd8e78c5ea40",
+      "source": {
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "index": null,
+        "role": "fitreal",
+        "files": {
+          "spec18.json": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+          "scripts/v38/train18.py": "15746da3d9d1e09a269bd3534a93956a45beefc9ebf08b2ce04b89f81868e48c",
+          "scripts/v38/method18.py": "2e5fbf0dcff4e08e94664cd4fbe8afba2d14a46194dd456478658169aab0a71e",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "build": "fbe4a1c8187510cffa2616c12c1355aae14121cdaa7efeb4230a6172d26ea090",
+        "role": "fitreal",
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "payload": "d593379a9f89a88ecfaa698d3d920f1b8db9811c95a79f5380c01cac3933d0ca",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 1.3372098806030408e-07,
+        "parameters": 26332,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.41737768054008484,
+          0.3884531557559967,
+          0.3842712640762329,
+          0.38161396980285645,
+          0.37941330671310425,
+          0.3779703974723816,
+          0.37710151076316833,
+          0.3762265741825104,
+          0.3756604790687561,
+          0.3753974437713623
+        ],
+        "peak_vram": 8339375616,
+        "elapsed": 568.669041506
+      }
+    },
+    {
+      "remote": {
+        "ref": "gianghuongtruong/sc203-v38-r18-fitpower-r1",
+        "version": 1,
+        "sha256": "b0186e42ccd3d37ba22bd2b54121dc1f7aa27815002f22f0675b61a975707471",
+        "private": true,
+        "gpu": true,
+        "internet": false
+      },
+      "rejected": null,
+      "time": "2026-12-16T01:28:43+07:00",
+      "ack": "2026-12-16T01:28:47+07:00",
+      "metadata": "a8886375c1010491ef2ddbe1751aa0512ed47fb98c76d446b357cc6247989b56",
+      "source": {
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "index": null,
+        "role": "fitpower",
+        "files": {
+          "spec18.json": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+          "scripts/v38/train18.py": "15746da3d9d1e09a269bd3534a93956a45beefc9ebf08b2ce04b89f81868e48c",
+          "scripts/v38/method18.py": "2e5fbf0dcff4e08e94664cd4fbe8afba2d14a46194dd456478658169aab0a71e",
+          "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+          "split.json": "c71f7fb8ef4338610fd0251849b1f91fd81d361f41041fce65d6e8f5050a91bf"
+        }
+      },
+      "proof": {
+        "protocol": "ffaddcd2068db78136b64860f6812d84eb16b906f17a043370beb15f18b45dbc",
+        "build": "d7a1aeebddac933dc4f5b3dfb7ba9381caca3207a4b67b99324eedf4926b02c4",
+        "role": "fitpower",
+        "revision": "d783d810d66c7ec8270ce927cfcd04a5ffc8a37b",
+        "payload": "8a472d97f34043c55414255f84cfeac1b352cc8f5c318681aab6ece096d4c539",
+        "gpu": true,
+        "torch": "2.11.0+cu130",
+        "numpy": "2.1.3",
+        "identity": 1.3372098806030408e-07,
+        "parameters": 26332,
+        "epochs": 10,
+        "seed": 42,
+        "steps": 2100,
+        "sources": 420,
+        "clips": 2940,
+        "train_sha": "2827fd4d58b7fda0a93873f8e6a72cfa4ed5e67ea177ec1ecd939d3f837abd0b",
+        "samples_sha": "44e48832eb5ddbda49150c5fb3772664c3a163ceaa5f577f8d0d1fc2d28cbed6",
+        "permutation_sha": "005b4b417ae6557206ddb4e385876fa111ce91664bc09cf0aadf5e5f620852e9",
+        "history": [
+          0.41161996126174927,
+          0.3764236569404602,
+          0.3691319227218628,
+          0.36472660303115845,
+          0.3613860011100769,
+          0.3595598042011261,
+          0.35803836584091187,
+          0.35674381256103516,
+          0.3559759259223938,
+          0.35561177134513855
+        ],
+        "peak_vram": 8339375616,
+        "elapsed": 469.51495493000004
+      }
+    }
+  ],
+  "networks": {
+    "fitphase": "ae509e1ac083fba24cee56b2eee0c435ec3d6de1d19cb1166a932d9580f74eeb",
+    "fitreal": "d593379a9f89a88ecfaa698d3d920f1b8db9811c95a79f5380c01cac3933d0ca",
+    "fitpower": "8a472d97f34043c55414255f84cfeac1b352cc8f5c318681aab6ece096d4c539"
+  },
+  "closure": {
+    "vyonle": {
+      "opened": "2026-12-16T01:26:51+07:00",
+      "closed": "2026-12-16T01:40:05+07:00",
+      "http": 403,
+      "can_read": false
+    },
+    "gianghuongtruong": {
+      "opened": "2026-12-16T01:27:51+07:00",
+      "closed": "2026-12-16T01:38:35+07:00",
+      "http": 403,
+      "can_read": false
+    }
+  },
+  "gpu_seconds": 1724.272750361,
+  "cost_definition": "Sum of three worker timers. Excludes queue and setup.",
+  "interpretation": "Training loss only. No validation score or selection."
+}

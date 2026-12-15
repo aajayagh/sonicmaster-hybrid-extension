@@ -44,7 +44,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17'],required=True)
+    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
@@ -88,24 +88,24 @@ def main():
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
     allowed={name+'_policies.csv' for name in 'UDMQ'}|{'supplement.pdf'}
-    if args.through in ('r11','r12','r13','r14','r15','r16','r17'):
+    if args.through in ('r11','r12','r13','r14','r15','r16','r17','r18'):
         allowed.add('W_policies.csv')
         assert 'r11_matched' in (tmp/'main.tex').read_text()
         assert 'r11_controls' in (tmp/'supplement.tex').read_text()
-    if args.through in ('r12','r13','r14','r15','r16','r17'):
+    if args.through in ('r12','r13','r14','r15','r16','r17','r18'):
         assert 'scJPlanned' in (tmp/'main.tex').read_text()
         assert 'scJMassMax' in (tmp/'supplement.tex').read_text()
         assert not list((tmp/'generated').glob('r12_*'))
-    if args.through in ('r13','r14','r15','r16','r17'):
+    if args.through in ('r13','r14','r15','r16','r17','r18'):
         allowed.add('Y_policies.csv')
         assert 'r13_matched' in (tmp/'main.tex').read_text()
         assert 'r13_controls' in (tmp/'supplement.tex').read_text()
         assert 'r13_fad' in (tmp/'supplement.tex').read_text()
-    if args.through in ('r14','r15','r16','r17'):
+    if args.through in ('r14','r15','r16','r17','r18'):
         assert 'r14_geometry' in (tmp/'main.tex').read_text()
         assert 'r14_support' in (tmp/'supplement.tex').read_text()
         assert 'r14_effects' in (tmp/'supplement.tex').read_text()
-    for round_id,prefix in [('r15','V'),('r16','L'),('r17','C')]:
+    for round_id,prefix in [('r15','V'),('r16','L'),('r17','C'),('r18','H')]:
         if int(args.through[1:])>=int(round_id[1:]):
             allowed.add(prefix+'_policies.csv')
             primary='r15_stereo' if round_id=='r15' else round_id+'_matched'
@@ -113,8 +113,14 @@ def main():
             if round_id=='r15':
                 assert 'r15_matched' in (tmp/'supplement.tex').read_text()
                 assert 'r15_absolute' in (tmp/'supplement.tex').read_text()
+            if round_id=='r16':
+                for file in ('r16_attributes','r16_detail'):
+                    assert file in (tmp/'supplement.tex').read_text()
             if round_id=='r17':
                 for file in ('r17_spatial','r17_costs','r17_components'):
+                    assert file in (tmp/'supplement.tex').read_text()
+            if round_id=='r18':
+                for file in ('r18_costs','r18_absolute'):
                     assert file in (tmp/'supplement.tex').read_text()
             assert round_id+'_controls' in (tmp/'supplement.tex').read_text()
             assert round_id+'_sensitivity' in (tmp/'supplement.tex').read_text()

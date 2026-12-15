@@ -37,9 +37,43 @@ class DecisionTests(unittest.TestCase):
         self.check_failure('technical hold')
 
     def test_no_diagnostic_candidate(self):
-        for name in ('r09','r12','r14'):
+        for name in ('r09','r12','r14','r19'):
             with self.subTest(name=name),self.assertRaisesRegex(ValueError,'no selectable policies'):
                 trace(name)
+
+
+class PositiveBoundTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from .make_tables import ROOT, DATA
+        import json
+        root=ROOT/DATA/'r16'
+        cls.plan=json.loads((root/'protocol.json').read_bytes())
+        cls.result=json.loads((root/'result.json').read_bytes())
+        cls.influence=json.loads((root/'influence.json').read_bytes())
+
+    def test_full_panel_and_margin_are_both_required(self):
+        reasons,first=evaluate('r16',self.plan,self.result)
+        self.assertIsNone(first)
+        self.assertEqual(reasons,{'n100k5':['pq','airy','boom'],'h100k5':['clip']})
+        for arm in self.plan['alternatives']:
+            gap=self.result['matched'][arm]['simple']
+            self.assertGreater(gap['conservative_lower'],0)
+            self.assertTrue(gap['supported'])
+        weak=self.result['matched']['n100k5']['m1']
+        self.assertIsNone(weak['estimate'])
+        self.assertFalse(weak['supported'])
+
+    def test_omitting_a_recording_cannot_promote(self):
+        self.assertTrue(self.influence['all_sources_retained'])
+        flip,=self.influence['flips']
+        arm=flip['arm']
+        self.assertTrue(self.result['leave_source_out'][arm][flip['source']]['passed'])
+        self.assertFalse(self.result['gates'][arm]['passed'])
+        self.assertEqual(self.result['decision']['eligible'],[])
+        self.assertEqual(self.result['guards'][arm][flip['tag']]['guard'],flip['full'])
+        self.assertEqual(self.result['guards'][arm][flip['tag']]['leave_source_out'][flip['source']],
+                         flip['omission'])
 
 
 class ProspectiveRoster(unittest.TestCase):
@@ -64,6 +98,17 @@ class ProspectiveRoster(unittest.TestCase):
             self.assertEqual(v['routed'],139)
             self.assertEqual(set(v['direct_outputs'])&set(spec['alternatives']),{arm})
             self.assertFalse(v['intermediate_only'])
+
+
+    def test_crossed_and_direct_arms_remain_separate(self):
+        from .control_roster import registry
+        for name,n in [('r17',169),('r18',174)]:
+            direct,routes,protocol=registry(name)
+            self.assertEqual(len(routes),139)
+            self.assertTrue(direct.isdisjoint(routes))
+            self.assertEqual(len(direct)+len(routes),n)
+            self.assertTrue(set(protocol['alternatives'])<=direct)
+            self.assertEqual(len(protocol['control_names'])+len(protocol['alternatives']),n)
 
 
 if __name__=='__main__':

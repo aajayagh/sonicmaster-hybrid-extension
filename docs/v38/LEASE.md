@@ -320,3 +320,33 @@ R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi
 - 2026-12-16T01:19:38+07:00 maitvng/sc203-v38-r17-reverse17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 502bef059beff413137d0a7bf74cebe68efd17cd2c10c563d94c180245ef26e5.
 
 - 2026-12-16T01:23:14+07:00 maitvng/sc203-v38-r17-power17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 e32fc91fdc4afc963ae2eb3b82fbd321702dfd3c541f226b61bb99001ee01fec.
+
+- 2026-12-16T01:27:12+07:00 vyonle/sc203-v38-r18-fitphase-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.67969 giờ GPU. SHA-256 ed0329cf73b61d8b61ddaf8e53f38b4dc8ec382493ffc311ffa55d876ee92b7d.
+
+- 2026-12-16T01:27:29+07:00 vyonle/sc203-v38-r18-fitreal-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 29.67595 giờ GPU. SHA-256 cbfbbdf8e76dd02928bddbc21328c433500a884b6c3f5ea3e2d0b70a752097de.
+
+- 2026-12-16T01:28:43+07:00 gianghuongtruong/sc203-v38-r18-fitpower-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 b0186e42ccd3d37ba22bd2b54121dc1f7aa27815002f22f0675b61a975707471.
+
+- 2026-12-16T01:34:56+07:00 hoangan269/sc203-v38-r16-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 a108353ad1772130a8f293186308b0c6b6e3f98914784621cc33e4bd0646930c.
+
+- 2026-12-16T01:35:18+07:00 hoangan269/sc203-v38-r16-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 3109d834e8ec3f727f186ca7719c829bbf6a69edec6a9c3022e45876a5de200a.
+
+- 2026-12-16T01:36:00+07:00 doanemily/sc203-v38-r16-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 c02fbdafc5c87159889824a8815dff59cf3a6192d9be1b8487cc1315dac60b65.
+
+- 2026-12-16T01:36:20+07:00 doanemily/sc203-v38-r16-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 9adabecbef6cb5687baeb0dbfb33eb671773ec882c95aca8b74ed3cede174902.
+
+- 2026-12-16T01:37:22+07:00 nthkhanh/sc203-v38-r16-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 ef34fa73d968d61edc88ffb01d44529da5126ab6a3221730f3858552e9e32367.
+
+- 2026-12-16T01:37:45+07:00 nthkhanh/sc203-v38-r16-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 812be2d74a8075bd8e5a126c5e5d59d0e7bf54a9412fd463194e3072dc159ccd.
+
+- 2026-12-16T01:39:21+07:00 hngnguynqucc/sc203-v38-r16-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 42860a348c2882bde75a9ffece4f9f2d165f29f78f2b28cf1143ffb54b0c213d.
+
+- 2026-12-16T01:39:35+07:00 hngnguynqucc/sc203-v38-r16-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 6bbce1a883f78729546033d59419b837d30933ce31709192e1c9841f847c11b2.
+
+- 2026-12-16T01:42:45+07:00 maitvng/sc203-v38-r16-summary-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 d5667e09d761bc7bf79ea2c91614100e37fc3581b178269b04af9892cf0a25b5.
+
+[Biên nhận học R18](../../artifacts/10_extension/v5/post_c3b/r18/training.json) ghi 1724.272750 giây GPU cho cả ba worker. Đã đóng quyền crop của cả hai tài khoản, xác minh 403 ở từng tài khoản. R16 có đủ tám phần FAD và đã đóng bốn quyền embedding với 403. Chủ gốc kiểm lại các kho 14232926, 14425462 và 14425632 đều riêng tư, không có cộng tác viên. [Biên nhận truy cập](ACCESS.jsonl). Phiên summary R16 đã xác nhận gửi 2026-12-16T01:42:56+07:00.
+
+- 2026-12-16T01:47:05+07:00 maitvng/sc203-v38-r17-teacher17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 6ce01bd20fef850c2634f35d0d726d62ddd09823eb41c1453bc2f403f736168c.
+
+R16 đã [kiểm đủ 17 phiên](../../artifacts/10_extension/v5/post_c3b/r16/receipts.json), 27038.019513 giây CPU, 1586.686952 giây GPU. Ghi một lần cho ba mạng, không cộng thêm bản ghi huấn luyện. Giữ riêng r1 lỗi trước chấm và một giờ dự phòng, không coi là CPU đã đo. R17 đã gửi đủ năm phiên kết xuất, không gửi lại. R18 đã đóng gói năm phiên CPU nhưng chưa gửi.

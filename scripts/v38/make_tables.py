@@ -57,7 +57,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L','r17':'C'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y','r15':'V','r16':'L','r17':'C','r18':'H'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -103,10 +103,10 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
-    elif run in ('r15','r16','r17'):
+    elif run in ('r15','r16','r17','r18'):
         from .eligibility import evaluate
         reasons,proposal=evaluate(run,spec,result)
-        predecessor={'r15':'r13','r16':'r15','r17':'r16'}[run]
+        predecessor={'r15':'r13','r16':'r15','r17':'r16','r18':'r17'}[run]
         prior=committed(predecessor,'result')
         assert set(prior['systems'])==set(spec['frozen_controls'])==set(result['technical']['drifts'])
         assert spec['inputs']['r13_result']==SOURCES['r13','result'][2]
@@ -124,7 +124,7 @@ def section(run, macros):
         assert all(result['gates'][k]==v for k,v in prior['gates'].items())
         assert all(result['leave_source_out'][k]==v for k,v in prior['leave_source_out'].items())
         assert len(reasons)==len(names) and proposal==result['decision']['proposed']
-        last={'r15':'Y','r16':'V','r17':'L'}[run]
+        last={'r15':'Y','r16':'V','r17':'L','r18':'C'}[run]
         assert counts['previous_registered']==macros[last+'Registered']
         assert counts['registered_through_'+run]==counts['previous_registered']+counts['new_variants']
         for kind,value in dict(Registered=counts['registered_through_'+run],
@@ -176,11 +176,69 @@ def section(run, macros):
             assert jobs[-1]['source']['r15_result']==SOURCES['r15','result'][2]
             assert jobs[-1]['source']['r15_receipts']==SOURCES['r15','receipts'][2]
             assert proof['networks']==result['technical']['networks']
+            training=committed('r16','training')
+            failed=committed('r16','failure_onlyx16')
+            correction=committed('r16','repair_onlyx16')
+            assert proof['training']==SOURCES['r16','training'][2] and training['jobs']==jobs[:3]
+            assert proof['amendment']==SOURCES['r16','repair_onlyx16'][2]
+            assert proof['failure']==SOURCES['r16','failure_onlyx16'][2]==correction['failure']
+            assert failed['scored']==0 and failed['output_files']==0
+            replacement,=[j for j in jobs if j['remote']['ref']==correction['ref']]
+            assert replacement['remote']['sha256']==correction['new_hash']
+            assert replacement['proof']['build']==failed['build']
             train=spec['train']
             assert all(j['proof']['payload']==proof['networks'][j['proof']['role']] for j in jobs[:3])
             macros.update(LParams=f"{train['parameters']:,}",LEpochs=train['epochs'],LSeed=train['seed'],
                           LBatch=train['batch'],LRate=train['lr'],LQuantiles=', '.join(map(str,train['quantiles'])))
-        else:
+            rep=train['representation']
+            widths=re.search(r'^(\d+) disjoint bands',rep)
+            windows=re.search(r'Divide (\d+) and (\d+) frame mean powers by (\d+)',rep)
+            settings=re.search(r'clip to \+/-([0-9]+) dB and smooth for (\d+) frames',spec['transform'])
+            assert widths and windows and settings
+            macros.update(LSteps=f"{jobs[0]['proof']['steps']:,}",LBands=widths[1],
+                          LShort=windows[1],LMedium=windows[2],LRef=windows[3],
+                          LClamp=settings[1],LSmooth=settings[2],LNetworks=len(training['networks']))
+            for arm,letter in [('n100k5','Median'),('h100k5','Interval')]:
+                row=result['matched'][arm]['simple']
+                macros['L'+letter+'Gap']=fmt(row['estimate'],6)
+                macros['L'+letter+'Lower']=fmt(row['conservative_lower'],6)
+                macros['L'+letter+'CI']=interval_item(row,'conditional_ci95',6)
+                macros['L'+letter+'Support']=row['valid_draws']
+                for field in ('pq','ssim'):
+                    pair=result['paired_contrasts'][arm+'_minus_paired'][field]
+                    macros['L'+letter+field.upper()]=fmt(pair['estimate'],6)
+                    macros['L'+letter+field.upper()+'CI']=interval_item(pair,'ci95',6)
+            effect=committed('r16','influence')
+            assert effect['all_sources_retained'] and effect['result']==SOURCES[run,'result'][2]
+            reversal,=effect['flips']
+            assert reversal['arm']=='h100k5' and reversal['tag']=='clip'
+            assert set(result['gates']['n100k5']['violations'])=={'airy','boom'}
+            assert not result['gates']['n100k5']['pq'] and result['gates']['h100k5']['pq']
+            assert result['gates']['h100k5']['violations']==['clip']
+            clip=result['guards']['h100k5']['clip']
+            assert reversal['full']==clip['guard'] and reversal['omission']==clip['leave_source_out'][reversal['source']]
+            assert clip['flips']==1 and reversal['omission']<spec['metrics']['absolute_gate']['guard_ratio_max']
+            assert all(result['matched'][k]['simple']['valid_draws']==spec['stats']['draws'] and
+                       all(v is not None and v>0 for v in result['matched'][k]['simple']['leave_source_out'].values())
+                       for k in names)
+            better=[a for group in ('r06','r07','r08','r10','r11','r13','r15','r16')
+                    for a,item in committed(group,'result')['matched'].items()
+                    if item['simple']['supported'] and item['simple']['conservative_lower']>0]
+            assert set(better)=={'g100k5',*names} and not macros['LSelectedAll']
+            assert result['matched']['n100k5']['m1']['estimate'] is None
+            macros.update(LAbove=len(better),LClipsTag=clip['n'],LTagSources=clip['sources'],
+                          LGuard=fmt(clip['guard'],6),LGuardCI=interval_item(clip,'ci95',6),
+                          LOmit=fmt(reversal['omission'],6),LFlips=clip['flips'],
+                          LMOneSupport=result['matched']['n100k5']['m1']['valid_draws'],
+                          LNominalPQ=fmt(result['paired_contrasts']['n100k5_minus_A0']['pq']['estimate'],6),
+                          LNominalAir=fmt(result['guards']['n100k5']['airy']['guard'],6),
+                          LNominalBoom=fmt(result['guards']['n100k5']['boom']['guard'],6))
+            for suffix,other in [('Fixed','fixed16'),('Median','n100k5')]:
+                for field in ('ssim','pq'):
+                    x=result['paired_contrasts']['h100k5_minus_'+other][field]
+                    macros['LD'+field.upper()+suffix]=fmt(x['estimate'],6)
+                    macros['LD'+field.upper()+suffix+'CI']=interval_item(x,'ci95',6)
+        elif run=='r17':
             assert jobs[-1]['source']['r16_result']==SOURCES['r16','result'][2]
             assert jobs[-1]['source']['r16_receipts']==SOURCES['r16','receipts'][2]
             assert spec['inputs']['r15_extraction']==SOURCES['r15','extraction'][2]
@@ -191,6 +249,22 @@ def section(run, macros):
             stereo=result['spatial']['stereo']
             assert (stereo['sources'],stereo['clips'])==(macros['VTagSources'],macros['VTagged'])
             macros.update(CTimed=jobs[0]['proof']['timed_clips'],CViews=len(spec['views'])+1)
+        else:
+            assert run=='r18'
+            assert jobs[-1]['source']['r17_result']==SOURCES['r17','result'][2]
+            assert jobs[-1]['source']['r17_receipts']==SOURCES['r17','receipts'][2]
+            training=committed(run,'training')
+            assert proof['training']==SOURCES[run,'training'][2] and training['jobs']==jobs[:3]
+            assert proof['networks']==result['technical']['networks']==training['networks']
+            assert len(jobs)==17 and set(names)=={'f100k5'}
+            train=spec['train']
+            macros.update(HParams=f"{train['parameters']:,}",HEpochs=train['epochs'],HSeed=train['seed'],
+                          HBatch=train['batch'],HRate=train['lr'],HSteps=jobs[0]['proof']['steps'])
+            for j in jobs[3:8]:
+                rec=j['proof']
+                key=spec['predictors'][rec['role']]
+                assert rec['network_sha']==training['networks'].get(key)
+                assert (key is None)==(rec['role']=='simple18')
     elif run=='r13':
         training=committed('r13','training')
         assert training['protocol']==result['protocol'] and training['protocol_commit']==proof['protocol_commit']
@@ -379,7 +453,7 @@ def section(run, macros):
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
-    if run in ('r15','r16','r17'):
+    if run in ('r15','r16','r17','r18'):
         def fixed(pair):
             a,b=pair
             row=result['paired_contrasts'][a+'_minus_'+b]
@@ -426,6 +500,22 @@ def section(run, macros):
                     yield fmt(result['guards'][arm][k]['guard'],5)
                 yield interval_item(result['guards'][arm]['stereo'],'ci95',5)
             extra['r15_absolute.tex']=table(projection,['paired','neg','lr','neglr','anchor','g100k5'])
+        elif run=='r16':
+            pairs=[(a,b) for a in names for b in ['k05','paired','g100k5',*spec['renders']] if a!=b]
+            def attribute(key):
+                arm,tag=key
+                item=result['guards'][arm][tag]
+                yield arm
+                yield tag
+                yield str(item['sources'])
+                yield str(item['n'])
+                yield fmt(item['guard'],6)
+                yield interval_item(item,'ci95',6)
+                yield str(item['flips'])
+                yield fmt(min(item['leave_source_out'].values()),6)
+                yield fmt(max(item['leave_source_out'].values()),6)
+            extra['r16_attributes.tex']=table(attribute,[(a,k) for a in [*names,'fixed16']
+                                                        for k in ('clip','airy','boom','stereo')])
         elif run=='r17':
             pairs=[(a,b) for a in names for b in ['k05','paired','neg','g100k5','n100k5','h100k5',
                                                     *spec['renders']] if a!=b]
@@ -465,8 +555,24 @@ def section(run, macros):
                 yield fmt(p['diagnostic_seconds'],2)
                 yield fmt(p['elapsed'],2)
             extra['r17_costs.tex']=table(times,jobs[:5])
-        else:
-            pairs=[(a,b) for a in names for b in ['k05','paired','g100k5',*spec['renders']] if a!=b]
+        elif run=='r18':
+            pairs=[(a,b) for a in names for b in ['k05','paired','neg','g100k5','n100k5','h100k5',
+                                                  'b100k5','e100k5',*spec['renders']] if a!=b]
+            def phase_times(job):
+                row=job['proof']
+                yield row['role']
+                yield str(row['timed_clips'])
+                for key in ('filter_seconds','score_seconds','elapsed'):
+                    yield fmt(row[key],2)
+            extra['r18_costs.tex']=table(phase_times,jobs[3:8])
+            def phase_arms(a):
+                yield a
+                for key in ('pq','ssim','kl1000','fad_clap'):
+                    yield fmt(result['systems'][a][key],5)
+                for key in ('stereo','bright','clip'):
+                    yield fmt(result['guards'][a][key]['guard'],5)
+                yield 'yes' if result['gates'][a]['passed'] else 'no'
+            extra['r18_absolute.tex']=table(phase_arms,spec['renders'])
         extra[run+'_controls.tex']=('\\midrule\n'.join(
             table(fixed,[pair for pair in pairs if pair[0]==a]) for a in names))
         extra[run+'_sensitivity.tex']=table(sensitivity,names)
@@ -550,7 +656,7 @@ def section(run, macros):
         q=result['matched'].get(arm,{}).get('simple',{})
         mix=q.get('mixture') or {}
         keep=result['coverage'].get(arm)
-        if run in ('r15','r16','r17') and arm in spec['renders']:
+        if run in ('r15','r16','r17','r18') and arm in spec['renders']:
             assert keep is None
             keep=1.0
         table_out.writerow([arm,'candidate' if arm in names else 'control',x['pq'],x['ssim'],x['kl1000'],
@@ -797,7 +903,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -828,18 +934,22 @@ def generate(runs):
               'processors are tabulated separately.']
     if 'r16' in runs:
         log+=['','L denotes predicted clean levels. Training settings and identities use L protocol and '
-              'receipts. L result supplies the matched contrasts, local width comparison and sensitivity.']
+              'receipts. L result supplies the matched contrasts, local width comparison and sensitivity. L influence preserves the recorded single-source reversal. L failure and repair document the interrupted control.']
     if 'r17' in runs:
         log+=['','C denotes the crossed mid and side interventions. C result supplies the control contrasts, '
               'interaction and spatial diagnostics. C receipts supply component and full worker times. '
               'C uses the frozen V views and retains the entire L panel.']
+    if 'r18' in runs:
+        log+=['','H denotes the shared two-input complex filter. H protocol, training and receipts provide '
+              'the fixed architecture, component definitions, steps, costs and exact checkpoint hashes. '
+              'H result supplies the comparisons against the entire C panel and the four new controls.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

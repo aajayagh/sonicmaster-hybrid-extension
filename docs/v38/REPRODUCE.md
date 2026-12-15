@@ -144,7 +144,7 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 
 ### Kiểm phụ thuộc nếu cần xác nhận
 
-Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16, r17 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số cũ và ba mạng dự báo khi đã gồm R16. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.
+Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16, r17, r18 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số cũ và ba mạng dự báo R16, thêm ba mạng lọc khi đã gồm R18. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.
 
 ### Đối chiếu biên nhận GPU trước số liệu cuối
 
@@ -172,3 +172,24 @@ Lệnh kiểm cấu trúc tại máy điều phối dùng bộ đệm riêng đ�
 - [screen04](../../artifacts/10_extension/v5/post_c3b/screen04/protocol.json) là kiểm tra kỹ thuật. [Cách trích](../../scripts/v38/activations04.py) chỉ tạo đặc trưng từ X và S. Sau khi thu bằng [bộ điều phối](../../scripts/v38/screen04_dispatch.py), dùng scripts.v38.screen04_audit để kiểm đủ lô, gói nguồn, quota và tiêu chí sai lệch. Không tính là ứng viên mới.
 
 - [screen05](../../artifacts/10_extension/v5/post_c3b/screen05/protocol.json) chỉ kiểm [phép so bổ sung](FIXED_SLOPE_CHECK.md) trên mảng dựng. Kiểm khóa cấu trúc bằng `"$P" -B -m unittest scripts.v38.test_fixed_slope`. Tính toán chỉ ở phiên Kaggle, sau đó đối chiếu bằng [mã kiểm](../../scripts/v38/screen05_audit.py). Không cộng số ca kiểm vào số hệ đã thử.
+
+
+## R18 · Truy xuất bộ lọc
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r18/protocol.json) khóa từ trước ba vai trò, mục tiêu từ các tích phổ, thứ tự dữ liệu, bốn phép bỏ thành phần và luật chọn duy nhất. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r18/training.json) có mã băm từng tệp NPZ và bản ghi tổng hợp tốc độ. Xem [kiểm sau khi thu](SELF_REVIEW_R18_TRAINING.md). Trên máy điều phối với bộ đệm gốc, kiểm lại mà không tính tín hiệu bằng các lệnh sau.
+
+~~~sh
+"$P" -B -m unittest scripts.v38.test_r18_contract
+"$P" -B -m scripts.v38.training18
+"$P" -B -S -m scripts.v38.control_roster r18 --verify-cache
+~~~
+
+[Mã học](../../scripts/v38/train18.py) kiểm trực tiếp công thức năng lượng, [mã kết xuất](../../scripts/v38/render18.py) khóa SHA trước chấm. Không giải nén trọng số chưa kiểm vào mô hình. [Mã gộp](../../scripts/v38/summary18.py) giữ đủ 169 hệ cũ của R17. Chỉ kiểm audit18 và report18 khi có đủ kết quả gốc. Không dùng tệp học để thay cho kết quả gộp.
+
+## Kết quả R16 và dữ liệu chẩn đoán
+
+- [Bộ gộp](../../scripts/v38/summary16.py) dùng cả 159 hệ cũ và năm kết xuất. Kiểm mã quyết định từ Git bằng `python3 -B -S -m scripts.v38.eligibility --through r16`. Xem [phản biện R16](SELF_REVIEW_R16.md). Cả hai ứng viên vượt cận nhưng không hệ nào đạt tất cả điều kiện. [Hồ sơ gốc](../../artifacts/10_extension/v5/post_c3b/r16/influence.json) của phép bỏ nguồn duy nhất làm thay đổi cổng điểm được trích từ sai số đã lưu bằng scripts.v38.influence16.
+- Tại máy điều phối dùng các mô đun audit16, report16, influence16 trong scripts.v38 với kho riêng gốc. Việc này chỉ đối chiếu số đã lưu. Các tệp xuất lại phải trùng byte. Không chấm lại hoặc đổi lần sửa onlyx16.
+- [R19](../../artifacts/10_extension/v5/post_c3b/r19/protocol.json) có [bảng đầu vào theo số thứ tự](../../scripts/v38/influence19_inputs.py). Kiểm cấu trúc tại máy điều phối bằng `"$P" -B -m unittest scripts.v38.test_r19_contract`. Phép tính mới chỉ thực hiện trong [worker Kaggle](../../scripts/v38/worker19.py), không tải tín hiệu. [Đối chiếu](../../scripts/v38/audit19.py) sau khi thu. Các khoảng về PQ, SSIM và FAD của phương pháp là bản lấy lại nguyên vẹn từ R16.
+
+Gói kiểm thử không cần tập âm thanh. Chạy từng mô-đun bằng `python -m unittest scripts.v38.test_r19_contract` trong môi trường dự án có biên nhận gốc. Với Python không nhận thư mục namespace khi dùng discover, có thể truyền danh sách đầy đủ tên mô-đun. Các phép kiểm đăng ký và tệp nguồn không thực thi mô hình.

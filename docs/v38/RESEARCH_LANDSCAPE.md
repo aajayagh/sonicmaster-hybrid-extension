@@ -96,3 +96,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Chia sẻ hệ số lọc giữa hai kênh
 
 [Đối chiếu gần nhất](../../learn/v38_21_spatial_priors.md) và [cơ sở bộ lọc](../../learn/v38_22_shared_filter.md). Ước lượng hai hệ số phức dựa trên quan hệ pha và mức phổ. Vì hai đầu vào có thể có ảnh không gian khác nhau, dùng chung hệ số không bảo đảm an toàn stereo. Thử trên 420 nguồn học, đánh giá 80 nguồn phát triển, giữ 173 đối chứng và toàn bộ cổng. Chi phí dự kiến 1–6 giờ GPU, 7–20 giờ CPU cộng dồn. Dừng thiết kế nếu f100k5 không vượt tiêu chí chính. Chưa kết luận lợi ích của pha nếu thiếu tương phản trực tiếp đã đăng ký.
+
+### Mẫu số trong tỷ số sai số
+
+[Hill, Jost và Efron](../../learn/v38_23_denominator.md) cung cấp cách đọc mức tập trung và ảnh hưởng, không chứng minh thuộc tính nào cần loại. [Thiết kế R19](SELF_REVIEW_R19_DESIGN.md) kiểm liệu số bản thu có thể che khác biệt lớn về đóng góp vào mẫu số. Một CPU riêng tư tối đa một giờ. Chỉ báo mức tập trung và độ nhạy. Không biến chỉ số nồng độ thành cỡ mẫu thống kê, không chọn hệ bằng cách bỏ một nguồn.

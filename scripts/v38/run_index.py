@@ -73,7 +73,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -182,6 +182,15 @@ def entries(through=None):
             check(rec['gpu_seconds']==rec['proof']['elapsed']<=3600*cfg['compute']['gpu_hours_max']
                   and rec['gpu_free']>=cfg['compute']['minimum_quota'],'activation replay budget')
             check(rec['prior']==cfg['screen03_result']==record(BASE+'/screen03/result.json')[2],'prior check')
+        if name=='r19':
+            check(result['stage']=='denominator_diagnostic' and result['decision']['status']=='diagnostic_only'
+                  and result['decision']['proposed'] is None and result['decision']['eligible']==[],
+                  'R19 cannot promote a candidate')
+            check(result['frozen_comparison']==cfg['r16_comparison'] and
+                  rec['proof']['table']==cfg['data']['anonymous_table'] and rec['proof']['revision']==reg
+                  and rec['remote']['ref']==cfg['compute']['ref'],'R19 parent and input binding')
+            check(cfg['parent_hashes']['result']==record(BASE+'/r16/result.json')[2] and
+                  cfg['parent_hashes']['receipts']==record(BASE+'/r16/receipts.json')[2],'R19 parent evidence')
         if name=='r14':
             check(rec['source']['build']==rec['proof']['build'] and rec['proof']['revision']==reg,
                   'Diagnostic binding')
@@ -190,12 +199,12 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15','r16','screen04')
+        mixed=name in ('r13','r15','r16','r18','screen04')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
-        if name in ('r15','r16'):
-            stage='training' if name=='r16' else 'extraction'
+        if name in ('r15','r16','r18'):
+            stage='extraction' if name=='r15' else 'training'
             early,_,early_sha=record(root+'/'+stage+'.json')
-            prefix=3 if name=='r16' else 1
+            prefix=1 if name=='r15' else 3
             check(early_sha==rec[stage] and early['protocol_commit']==reg and
                   early['protocol']==registration and early['jobs']==systems[:prefix] and
                   early['gpu_seconds']==rec['gpu_seconds'],name+' preliminary receipt mismatch')
@@ -212,16 +221,24 @@ def entries(through=None):
             check(cfg['inputs']['r15_extraction']==record(BASE+'/r15/extraction.json')[2] and
                   all(s['proof']['views_sha']==cfg['inputs']['view_manifest'] for s in systems[:5]),
                   'R17 reuses registered views')
-        if name=='r16':
-            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R16 allocation roster')
-            check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,'R16 devices')
+        if name in ('r16','r18'):
+            prior='r15' if name=='r16' else 'r17'
+            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],name+' allocation roster')
+            check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,name+' devices')
             check(result['technical']['networks']==rec['networks']=={
-                  j['proof']['role']:j['proof']['payload'] for j in systems[:3]},'R16 predictor provenance')
-            check(result['technical']['model_sha']==cfg['inputs']['residual'],'R16 base correction')
+                  j['proof']['role']:j['proof']['payload'] for j in systems[:3]},name+' predictor provenance')
+            check(result['technical']['model_sha']==cfg['inputs']['residual'],name+' base correction')
             check(0<rec['gpu_seconds']<cfg['compute']['gpu_hours_max']*3600 and
-                  rec['gpu_seconds']==sum(j['proof']['elapsed'] for j in systems[:3]),'R16 GPU budget')
-            check(systems[-1]['source']['r15_result']==record(BASE+'/r15/result.json')[2] and
-                  systems[-1]['source']['r15_receipts']==record(BASE+'/r15/receipts.json')[2],'R16 frozen panel')
+                  rec['gpu_seconds']==sum(j['proof']['elapsed'] for j in systems[:3]),name+' GPU budget')
+            check(systems[-1]['source'][prior+'_result']==record(BASE+'/'+prior+'/result.json')[2] and
+                  systems[-1]['source'][prior+'_receipts']==record(BASE+'/'+prior+'/receipts.json')[2],name+' frozen panel')
+            for entry in systems[3:8]:
+                part=entry['proof']
+                learner=cfg['predictors'][part['role']]
+                check(part['predictor']==learner and part['network_sha']==rec['networks'].get(learner),
+                      name+' render assignment')
+                check(learner is not None or (name=='r18' and part['role']=='simple18'),
+                      'invalid parameter-free control')
         if name=='r15':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R15 allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]+[False]*14,'R15 device roster')
@@ -262,11 +279,11 @@ def entries(through=None):
             check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
             seen.add(ref)
             is_fold=name=='r13' and p['role'].startswith('fold')
-            quantile_fit=name=='r16' and p['role'] in cfg['train']['owners']
-            if quantile_fit:
+            network_fit=name in ('r16','r18') and p['role'] in cfg['train']['owners']
+            if network_fit:
                 check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
-                      'R16 training assignment')
-            on_gpu=name=='screen04' or quantile_fit or is_fold or (name=='r15' and p['role']=='views')
+                      name+' training assignment')
+            on_gpu=name=='screen04' or network_fit or is_fold or (name=='r15' and p['role']=='views')
             check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')
             if is_fold:
                 row=cfg['train']['jobs'][p['index']]
@@ -289,18 +306,18 @@ def entries(through=None):
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
             recovery_file='repair_onlyx16.json' if name=='r16' else 'repair.json'
             new_fit=name=='r13' and (is_fold or p['role']=='fit')
-            scope='technical_repair' if is_repair else ('training' if new_fit or quantile_fit else kind)
+            scope='technical_repair' if is_repair else ('training' if new_fit or network_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
                        protocol_path=root+'/'+(recovery_file if is_repair else filename),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
-                       roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit or quantile_fit else
+                       roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit or network_fit else
                             (cfg['cue_sha256'] if name=='screen03' else
                              (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'])),
-                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if quantile_fit else model.get('checkpoint_sha256','')),
-                       baseline_seed=cfg['train']['seed'] if quantile_fit else model.get('seed',''),bootstrap_seed='' if precheck else (cfg['seed'] if screen else cfg['stats']['seed']),
+                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if network_fit else model.get('checkpoint_sha256','')),
+                       baseline_seed=cfg['train']['seed'] if network_fit else model.get('seed',''),bootstrap_seed='' if precheck else (cfg['seed'] if screen else cfg['stats']['seed']),
                        weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),
                        receipt_commit=train_rev if new_fit else proofrev,
                        receipt_sha256=train_sha if new_fit else proofsha,result_commit=revision,result_sha256=sha)

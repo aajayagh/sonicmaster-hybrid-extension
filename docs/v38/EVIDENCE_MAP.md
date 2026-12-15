@@ -224,3 +224,11 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 ### screen04 · Đường trích M3 trên âm thanh đã chạm
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen04/protocol.json) · [kết quả](../../artifacts/10_extension/v5/post_c3b/screen04/result.json) · [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) · [kiểm riêng](SELF_REVIEW_SCREEN04.md). 80 nguồn, 560 cặp Val của R2. Đủ 30 đặc trưng, không khác quyết định với 139 quy tắc. Kiểm kỹ thuật toàn lô, không có KTC chất lượng, không có tập mới. Chưa có bằng chứng đồng nhất từng thành phần với ma trận gốc không lưu.
+
+### R16 · Đã gộp đủ 164 hệ trên Val phát triển
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) · [bảng](../../artifacts/10_extension/v5/post_c3b/r16/review_tables.md) · [kết quả](../../artifacts/10_extension/v5/post_c3b/r16/result.json) · [biên nhận](../../artifacts/10_extension/v5/post_c3b/r16/receipts.json) · [phản biện](SELF_REVIEW_R16.md). Cùng 80 bản thu, 560 đoạn đã chạm. 420 bản huấn luyện tách mã. ΔSSIM ở cùng PQ của n100k5 là +0,005483 [0,004150, 0,006935], của h100k5 là +0,002747 [0,001687, 0,004633]. Hai cận điều chỉnh dương. Hệ đầu trượt PQ, airy, boom. Hệ sau trượt clip 0,105700 [−0,038448, 0,122794]. [Một lần đảo theo nguồn](../../artifacts/10_extension/v5/post_c3b/r16/influence.json) khi bỏ 1458848. Không chọn lại. Không xác nhận độc lập.
+
+### R18 · Chỉ phần huấn luyện
+
+[Biên nhận ba mạng](../../artifacts/10_extension/v5/post_c3b/r18/training.json) · [đối chiếu](SELF_REVIEW_R18_TRAINING.md). 420 nguồn train cũ, 2.940 đoạn. Không thêm dữ liệu mới, không có điểm chất lượng, không có KTC hoặc quyết định về V5. Quyền tạm đã đóng. R17 đang triển khai độc lập.

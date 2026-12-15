@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Lần đầu tiên có ứng viên vượt cận SSIM ở cùng PQ, nhưng g100k5 của R15 vi phạm điều kiện stereo. Qua R15, 26/31 ứng viên được phân tích đủ đạt ngưỡng điểm của nhóm, 1/31 qua cận SSIM đã điều chỉnh và 0/31 đạt đồng thời. [Phản biện R15](SELF_REVIEW_R15.md) giải thích hai kết luận khác nhau. R16 đang được kiểm trên Val.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R16, 26/33 ứng viên đạt các cổng điểm, 3/33 vượt cận SSIM ở cùng PQ, không có ứng viên đạt cả hai. h100k5 của R16 chỉ trượt clip. Bỏ một nguồn sẽ đảo kết luận, vì vậy giữ đầy đủ 80 nguồn trong kết quả và báo riêng độ nhạy. [Phản biện R16](SELF_REVIEW_R16.md) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r16/review_tables.md). R17 đang chạy, R18 đã học xong và chưa chấm.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -228,3 +228,34 @@ Chi phí trong 15 worker là 3568.3677 giây GPU và 26986.4180 giây CPU. Qua 1
 ## Kiểm kỹ thuật screen04
 
 [Kiểm M3 từ âm thanh](SELF_REVIEW_SCREEN04.md) đã thu đủ 560 đoạn Val từ 80 nguồn. Không thấy thay đổi quyết định trong 139 quy tắc. Chênh lệch utility lớn nhất 5.28991e-07. Dùng lại đặc trưng cấu trúc và điều biến, không tái tạo nhạc và không chấm. Kết quả kỹ thuật này không thay xác nhận R3 hoặc so sánh cùng PQ.
+
+## R16 · Cải thiện cấu trúc và độ nhạy của cổng clip
+
+Đăng ký trước ở cfe79ce. Ba mạng dự báo phân vị mức sạch theo dải, không dùng PQ hoặc nhãn suy hao trong học hay quyết định. Tất cả đầu ra R16 sửa trên dạng sóng paired của R13. n100k5 nhắm trung vị. h100k5 chỉ sửa khi mức hiện tại nằm ngoài khoảng hai tứ phân vị. Tập 80 nguồn, 560 đoạn phát triển. Bảng dùng chênh lệch với A0 cho hai cột đầu, KTC95 ghép theo nguồn. So khớp dùng đủ 162 đối chứng. Cận quyết định ở mức 0,025/2, tính cả lượt ngoài miền.
+
+| Hệ | ΔPQ | ΔSSIM | ΔSSIM cùng PQ | Lượt có miền | Cận dưới | Trượt |
+|---|---|---|---|---:|---:|---|
+| n100k5 | −0,054183 [−0,088511 … −0,023333] | 0,204840 [0,191557 … 0,217973] | 0,005483 [0,004150 … 0,006935] | 10000 | 0,003961 | PQ, airy, boom |
+| h100k5 | −0,034331 [−0,068252 … −0,004468] | 0,202146 [0,189031 … 0,215195] | 0,002747 [0,001687 … 0,004633] | 10000 | 0,001557 | clip |
+
+Mức tăng SSIM ở cùng PQ vẫn dương trong 80 lần bỏ từng nguồn ở cả hai hệ. Không có lần nào n100k5 đủ điều kiện điểm. Với h100k5, 79/80 lần vẫn trượt. M1 không có đối chứng ở PQ gốc của n100k5. Không dùng khoảng từ riêng 1.324 lượt M1 có miền để ra quyết định.
+
+| Hệ và thuộc tính | Nguồn | Đoạn | Tỷ số [KTC95] | Số lần đảo |
+|---|---:|---:|---|---:|
+| n100k5 · airy | 26 | 27 | 0,201012 [0,059309 … 0,369410] | 0 |
+| n100k5 · boom | 12 | 12 | 0,069777 [0,030509 … 0,103452] | 0 |
+| n100k5 · clip | 63 | 96 | −0,021505 [−0,078838 … −0,003275] | 0 |
+| h100k5 · clip | 63 | 96 | 0,105700 [−0,038448 … 0,122794] | 1 |
+| h100k5 · airy | 26 | 27 | 0,027595 [−0,011402 … 0,068373] | 0 |
+| h100k5 · boom | 12 | 12 | 0,012730 [−0,007748 … 0,044545] | 0 |
+| fixed16 · clip | 63 | 96 | 0,091000 [−0,038717 … 0,106256] | 1 |
+
+Riêng khi bỏ 1458848, clip của h100k5 xuống −0,025396. [Đối chiếu gốc](../../artifacts/10_extension/v5/post_c3b/r16/influence.json) cho thấy một đoạn có thẻ clip ở nguồn đó. Sai số độ phẳng phổ lần lượt là 0,00046733 ở A0, 0,00109680 ở h100k5 và 0,00035769 ở n100k5. Không suy ra mức bão hòa tín hiệu từ đại lượng này. Không bỏ đoạn, không thay quy tắc.
+
+h100k5 so với fixed16 tăng 0,005543 PQ [0,004218, 0,007255] và 0,000058 SSIM [−0,000244, 0,000268]. So với n100k5, h100k5 giữ PQ tốt hơn nhưng giảm SSIM. Không đủ bằng chứng quy lợi ích riêng cho độ rộng theo thời gian. Các khoảng FAD chính dùng dự phòng jackknife theo nhóm. [Bảng FAD](../../artifacts/10_extension/v5/post_c3b/r16/fad_intervals.csv) báo cả khoảng phân vị từ cùng hiệu ghép và phân biệt tâm ước lượng.
+
+Chi phí của 17 phiên có đầu ra là 1586.6870 giây GPU và 27038.0195 giây CPU trong worker. Ghi riêng lần dừng trước chấm onlyx16 r1, thời gian thực không biết. r2 giữ nguyên tệp số, thêm chẩn đoán và qua kiểm tra. Khớp mọi mốc lịch sử. Đã thu đủ sáu quyền tạm của R16, bốn quyền embedding và hai quyền crop.
+
+Qua R06–R16 có 11 vòng, 174 biến thể đăng ký, 158 được đo một phần trở lên và 154 được phân tích đầy đủ. Trong đó có 33 ứng viên, 119 đối chứng và hai luật chẩn đoán. R17 và R18 đã đăng ký thêm mười biến thể trước khi có kết quả gộp R16. Tổng đăng ký qua R18 là 184. [Phần học R18](SELF_REVIEW_R18_TRAINING.md) đã kiểm, chưa đo hiệu quả. Không tính kiểm công cụ hoặc chẩn đoán mẫu số là phương pháp mới.
+
+[Giao thức R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r16/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r16/receipts.json) · [Toàn bộ 164 hệ](../../artifacts/10_extension/v5/post_c3b/r16/policies.csv) · [Phản biện](SELF_REVIEW_R16.md).

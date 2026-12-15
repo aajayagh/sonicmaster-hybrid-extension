@@ -1,0 +1,41 @@
+{
+  "stage": "posthoc_diagnostic_only",
+  "result": "797e857cca182234c4afe1cd84382f4b1c51e9337363723b8b591a871eb14610",
+  "inputs": {
+    "original": "3ee324c8a60f0bd586a27c85ace7feab9ca20108a90ea70069953f58c63c4f16",
+    "paired": "5b94dbbdcdbbb7f506e7bc78c5134779bc01d96b338bc750e6fd1fe72ae5cf71",
+    "n100k5": "c450badbd413ab6b79ae9027d54449ad0a5baa511219a7457a1ba6743aab1a56",
+    "h100k5": "f0b03476f03f979e06100a9a09f71da6dadb827794536e2cfa38079d0e16c5ef",
+    "onlyx16": "469f00bc0346a8b28d85d842aa0cc2fabda32fc216810dd2fc166813fcae6b34",
+    "onlys16": "4bf447e1564864497427f6b47233b557691bf568f83d4f7b161e125d4fbdd65a",
+    "fixed16": "0a068f2d271c7817a7378520422da711e0553751d24cffccc206adf413229b17"
+  },
+  "scientific_decision": {
+    "eligible": [],
+    "proposed": null,
+    "status": "review_required"
+  },
+  "all_sources_retained": true,
+  "flips": [
+    {
+      "arm": "h100k5",
+      "source": "1458848",
+      "tag": "clip",
+      "full": 0.10569990023218834,
+      "omission": -0.025396320993736943,
+      "recorded_errors": {
+        "1458848_deg7": {
+          "input": 0.005015240050852299,
+          "A0": 0.0004673260264098644,
+          "M0": 0.002400761004537344,
+          "paired": 0.0005634436383843422,
+          "n100k5": 0.0003576916642487049,
+          "h100k5": 0.001096803229302168,
+          "onlyx16": 0.004083612468093634,
+          "onlys16": 0.0010521821677684784,
+          "fixed16": 0.0010123839601874352
+        }
+      }
+    }
+  ]
+}

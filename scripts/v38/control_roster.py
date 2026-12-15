@@ -20,15 +20,18 @@ def bindings():
 
 def frozen_weights(last):
     weights=bindings()
-    if last in ('r16','r17'):
-        spec=committed('r16','protocol')
-        training=committed('r16','training')
-        require(training['protocol']==SOURCES['r16','protocol'][2] and
-                training['protocol_commit']==SOURCES['r16','protocol'][1],'training registration')
+    for tag in ('r16','r18'):
+        if tag>last:
+            continue
+        spec=committed(tag,'protocol')
+        training=committed(tag,'training')
+        require(training['protocol']==SOURCES[tag,'protocol'][2] and
+                training['protocol_commit']==SOURCES[tag,'protocol'][1],'training registration')
         learned={row['proof']['role']:row['proof']['payload'] for row in training['jobs']}
-        require(learned==training['networks'] and set(learned)==set(spec['predictors'].values()),
-                'quantile networks')
-        require(len(set(learned.values()))==len(learned)==3,'network collision')
+        require(learned==training['networks'] and set(learned)==set(spec['predictors'].values())-{None},
+                'network roster')
+        require(len(set(learned.values()))==len(learned)==3 and set(learned).isdisjoint(weights),
+                'network collision')
         weights.update(learned)
     return weights
 
@@ -40,14 +43,16 @@ def verify_cache(last='r15'):
            'q':root/'r10/collected/fit/models.json','paired':root/'r13/collected/fit/residual.json'}
     for role in ('fitboth','fitx','fits'):
         paths[role]=root/'r16/collected'/role/'network.npz'
+    for role in ('fitphase','fitreal','fitpower'):
+        paths[role]=root/'r18/collected'/role/'network.npz'
     for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
-    require(last in ('r15','r16','r17'),'unsupported roster')
-    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17') if n<=last}
+    require(last in ('r15','r16','r17','r18'),'unsupported roster')
+    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18') if n<=last}
     direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
     routes={}
     def rule(arm,role,kept):
@@ -72,7 +77,7 @@ def registry(last):
         role='cohort_rank' if arm.startswith('R1_matched_') else 'train_threshold'
         require(arm.endswith(('k5','k0')),'unknown risk version')
         rule(arm,role,'k05' if arm.endswith('k5') else 'M0')
-    for r in ('r11','r13','r15','r16','r17'):
+    for r in ('r11','r13','r15','r16','r17','r18'):
         if r not in registers:
             continue
         spec=registers[r]
@@ -109,7 +114,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17'))
+    p.add_argument('run',choices=('r15','r16','r17','r18'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

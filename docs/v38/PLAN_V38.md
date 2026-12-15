@@ -78,3 +78,7 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 ## Công việc song song với phép so R16 và R17
 
 Giữ thứ tự xem xét ứng viên theo vòng. [R18](SELF_REVIEW_R18_DESIGN.md) học trực tiếp tổ hợp phức của hai quan sát. Các mạng chỉ dùng train SonicMaster. Đối chứng R17 bắt buộc trước khi gộp. Nếu R18 không đạt, đóng hướng mà không thay mức trộn hay chọn lại đối chứng. Nếu đạt, kiểm R6 trước khi quyết định xác nhận. Không dùng vòng mới để thay thế bằng chứng sai lệch stereo của R15.
+
+## Sau R16
+
+[Hai cận dương và hai lỗi](SELF_REVIEW_R16.md) tách rõ phép so ở cùng điểm dự đoán khỏi mức an toàn từng thuộc tính. [Chẩn đoán mẫu số](SELF_REVIEW_R19_DESIGN.md) kiểm riêng vai trò nguồn ảnh hưởng mà không thay cách đánh giá. Chốt bằng chứng trong Git rồi sửa bài qua L. Không dùng nhóm xác nhận để chỉnh phương pháp. R17, R18 giữ nguyên phép so đã đăng ký. Nếu chưa có ứng viên, tiếp tục tìm cơ chế mới có lợi ích trên nhiều nguồn, không thiết kế theo một mã bài.
