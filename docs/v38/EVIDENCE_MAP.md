@@ -210,3 +210,9 @@ Hai bước không thêm tập xác nhận. Đã đăng ký 11 vòng từ R06 t�
 ## screen03 · Kiểm tương thích phần mềm
 
 Từ đặc trưng đã lưu của 80 nguồn Val, 560 đoạn, kiểm 133 luật cục bộ. Không thấy quyết định khác. Bổ sung kích hoạt M3 dựng cho kiểm thử, giữ nguyên hệ số đã học, so 139 luật kèm thứ hạng theo lô trên chín kích thước. Không có KTC, điểm chất lượng hoặc kết luận khái quát hóa. Không mở nguồn mới. [Lỗi ban đầu](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json) · [Giao thức sửa](../../artifacts/10_extension/v5/post_c3b/screen03/repair.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen03/result.json) · [Phản biện](SELF_REVIEW_SCREEN03.md).
+
+## R15 · Khi giữ cùng PQ, có thể tăng SSIM và vẫn qua mọi thuộc tính không?
+
+Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật theo ngưỡng. 5 ứng viên so với 154 đối chứng, lấy mẫu lại 10.000 lần theo nguồn, seed 42. g100k5 có hiệu SSIM cùng PQ +0,000657 [0,000185 … 0,001128], cận dưới đã hiệu chỉnh +0,000138. Tỷ số stereo 0,331704 [0,269781 … 0,393919] trên 81 đoạn thuộc 47 nguồn, giới hạn 0,05. Không đảo khi bỏ nguồn. Tất cả 5 trượt stereo, 4 trượt thêm cận dưới. Dương ở phép so SSIM của một hệ, âm cho quyết định chính. Không chọn ứng viên. Tập này đã dùng phát triển và không hợp lệ cho xác nhận.
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r15/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r15/review_tables.md) · [Kiểm độc lập](SELF_REVIEW_R15.md).

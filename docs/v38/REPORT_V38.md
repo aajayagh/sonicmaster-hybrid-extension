@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ bằng chứng xác nhận độc lập. Qua R14, cả 26 ứng viên đã phân tích đầy đủ đều đạt ngưỡng điểm Val, nhưng chưa có ứng viên vượt đối chứng ở cùng PQ theo cận đã đăng ký. R12 dừng ở bước kỹ thuật. R14 là chẩn đoán. Xem [kết quả R13](SELF_REVIEW_R13.md) và [giới hạn của phép so](SELF_REVIEW_R14.md).
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Lần đầu tiên có ứng viên vượt cận SSIM ở cùng PQ, nhưng g100k5 của R15 vi phạm điều kiện stereo. Qua R15, 26/31 ứng viên được phân tích đủ đạt ngưỡng điểm của nhóm, 1/31 qua cận SSIM đã điều chỉnh và 0/31 đạt đồng thời. [Phản biện R15](SELF_REVIEW_R15.md) giải thích hai kết luận khác nhau. R16 đang được kiểm trên Val.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -199,4 +199,24 @@ Qua chín vòng R06–R14, 144 biến thể đã đăng ký, 128 được đo í
 
 [R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) hoàn thành phần dự đoán đổi dấu, đổi kênh và kết hợp. [R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json) đã huấn luyện xong ba mạng dự đoán mức phổ sạch. Các mạng cùng số tham số và thứ tự mẫu. Chỉ mạng sử dụng hai tín hiệu được dùng cho hai cách sửa đề xuất. Hai mạng một tín hiệu là đối chứng. Giữ nguyên M0 và bộ chỉnh R13.
 
-Đã đăng ký trước tổng cộng 174 phương án qua 11 vòng kể cả 25 phương án R15 và 5 phương án R16. Không dùng thời gian chạy, loss trên train hay số lần dự đoán làm bằng chứng tăng chất lượng. Mốc đủ kết luận vẫn là R14. Không có xác nhận mới hoặc chấm chính thức ở mốc này.
+Đã đăng ký trước tổng cộng 174 phương án qua 11 vòng kể cả 25 phương án R15 và 5 phương án R16. Không dùng thời gian chạy, loss trên train hay số lần dự đoán làm bằng chứng tăng chất lượng. Tại thời điểm mới có biên nhận GPU, mốc đủ kết luận là R14. Không có xác nhận mới hoặc chấm chính thức ở mốc này.
+
+## R15 · Có lợi thế ở cùng PQ nhưng trượt stereo
+
+Ở cả 5 ứng viên, các cổng điểm PQ, SSIM, KL và 14 thuộc tính khác đều qua. Riêng stereo trượt ở cả 5. Bảng giữ 80 nguồn và toàn bộ 560 đoạn. Khoảng 95% ghép theo nguồn. So khớp dùng 154 đối chứng và KTC có điều kiện trên các lượt có miền. Cận dưới áp dụng mức 0,025/5 và gán −2 cho lượt thiếu miền.
+
+| Hệ | ΔPQ so A0 | ΔSSIM so A0 | Tỷ số stereo | ΔSSIM cùng PQ | Lượt có miền | Cận dưới |
+|---|---|---|---|---|---:|---:|
+| g40k5 | −0,011535 [−0,043582 … 0,013907] | 0,182373 [0,168314 … 0,196308] | 0,323569 [0,260265 … 0,386612] | 0,000838 [−0,003074 … 0,001743] | 9996 | −0,006699 |
+| g50k5 | −0,020044 [−0,053237 … 0,006590] | 0,186462 [0,172415 … 0,200434] | 0,325727 [0,261773 … 0,388382] | −0,003578 [−0,007788 … −0,000985] | 10000 | −0,008837 |
+| g65k5 | −0,022834 [−0,056362 … 0,004543] | 0,190353 [0,176657 … 0,204083] | 0,330825 [0,268729 … 0,393201] | −0,002388 [−0,004339 … −0,000021] | 10000 | −0,004725 |
+| g75k5 | −0,024341 [−0,057775 … 0,003398] | 0,192345 [0,178632 … 0,205898] | 0,330986 [0,268906 … 0,393215] | −0,001784 [−0,002330 … 0,000561] | 10000 | −0,002623 |
+| g100k5 | −0,023709 [−0,057682 … 0,004592] | 0,194246 [0,180708 … 0,207799] | 0,331704 [0,269781 … 0,393919] | 0,000657 [0,000185 … 0,001128] | 10000 | 0,000138 |
+
+g100k5 là trung bình bốn dự đoán đã hoàn nguyên, luôn được áp dụng trước k05 và bộ chỉnh paired. Kết quả khớp PQ tăng 0,000657 SSIM, cận dưới +0,000138, 80 lần bỏ nguồn đều dương. Cả hai đối chứng ở đầu mút neglr và x40k5 cũng trượt stereo, vẫn giữ chúng trong biên theo đăng ký. Không diễn giải phép so như đã có hỗn hợp thỏa các ràng buộc.
+
+Tỷ số stereo trên 81 đoạn từ 47 nguồn là 0,331704 [0,269781 … 0,393919] ở g100k5. Bỏ từng nguồn liên quan vẫn trên 0,3205. So sánh cùng điều kiện cho thấy dấu hiệu đi kèm các phép đổi kênh. Hệ chỉ đổi dấu có tỷ số 0,014543, hệ chỉ đổi kênh 0,323437, phép kết hợp 0,302496, và anchor 0,106764. Đây là chênh lệch sai số so A0 chia cho tổng sai số đầu vào. Không biết từ tỷ số này âm hình bị thu hẹp hay mở rộng. Không loại nguồn hoặc chuyển đối chứng thành ứng viên.
+
+Chi phí trong 15 worker là 3568.3677 giây GPU và 26986.4180 giây CPU. Qua 10 vòng R06–R15 có 169 biến thể đăng ký, 153 đã đo ít nhất một phần, 149 phân tích đầy đủ gồm 31 ứng viên, 116 đối chứng và hai lựa chọn chẩn đoán. R16 đã đăng ký riêng 5 biến thể, tổng qua giao thức mới là 174. Không tính các lần chạy kiểm kỹ thuật là phương án mới.
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r15/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) · [Đối chứng](../../artifacts/10_extension/v5/post_c3b/r15/review_tables.md) · [Các khoảng FAD](../../artifacts/10_extension/v5/post_c3b/r15/fad_intervals.csv) · [Phản biện](SELF_REVIEW_R15.md)

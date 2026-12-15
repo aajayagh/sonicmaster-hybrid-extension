@@ -301,3 +301,7 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 - 2026-12-16T00:01:29+07:00 maitvng/sc203-v38-r15-summary-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 80f8c9ad8edbc39116985281d2c5b5cd5904a717f822fdd5d7186c2734f0e2ba.
 
 R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi đều trả 403. Một lần hỏi trạng thái part4 bị 403 trong lúc chuyển hồ sơ, đã xác minh thành công đúng phiên và SHA khi dùng lại đúng chủ, không gửi lại. Chủ gốc xác nhận riêng tư, 0 cộng tác viên. [Nhật ký cấp và thu hồi](ACCESS.jsonl).
+
+- 2026-12-16T00:05:37+07:00 maitvng/sc203-v38-r16-onlyx16-r2 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 171c6e4df0c1d9d6e6af87cb9036e35507249c5d06393a5dbe589aaab9ac21c9.
+
+[Đã kiểm đủ 15 phiên R15](../../artifacts/10_extension/v5/post_c3b/r15/receipts.json), 3568.3677 giây GPU và 26986.4180 giây CPU tính bên trong worker. Không cộng thêm phiên views đã báo. Tất cả quyền tạm cấp cho R15 đã đóng. Không chạy lại.

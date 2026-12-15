@@ -55,3 +55,7 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 ## Chuẩn bị xác nhận trên dữ liệu chưa xem
 
 [Kiểm phụ thuộc](R3_CONTROL_DEPENDENCIES.md) đối chiếu tên và mã băm, không chọn ứng viên. Bước sau cần tách các hàm ứng dụng cho cỡ mẫu mới khỏi vòng lặp 560 đoạn. Không áp dụng lại thứ hạng hoặc mặt nạ Val. Chỉ đóng lựa chọn và giao thức xác nhận nếu có đủ cận, phản biện, bằng chứng nguồn và quyền. Không mở dữ liệu để thăm dò trước.
+
+## Sau R15
+
+[Phản biện](SELF_REVIEW_R15.md) xác định một phản ví dụ quan trọng. Lợi thế SSIM trung bình hai kênh có thể tồn tại ở cùng PQ đồng thời với vi phạm stereo. Giữ nguyên phương pháp và kết quả này trong nhóm đối chứng. Đổi cấu trúc bài để phân biệt thay đổi dạng sóng, lợi ích chọn đoạn và ràng buộc bị mất khi chấm mono. Ưu tiên hoàn tất R16 đang chạy. Tìm tiền lệ về tính nhất quán pha và ảnh stereo. Nếu thử xử lý riêng hai thành phần, đặt đối chứng giữ nguyên duy nhất một thành phần và đối chứng giữ cả hai. Không đổi trực tiếp một tỷ số mục tiêu theo nhãn. Đăng ký trước, đánh giá bằng cả điểm cùng PQ và tất cả cổng trên nguồn đầy đủ.
