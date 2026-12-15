@@ -1,0 +1,22 @@
+{
+  "scope": "EXT catalog identities only",
+  "panel_commit": "e90618ce042b75077e7824a6f38ec5670efabf46",
+  "paths": {
+    "outputs/lanes/c3/ext_v34/license_retained.csv": "264e4e341ef615446aa2942dd254240ee546ff027329b6e0c97e34ff1f9c03c8",
+    "outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-medley40-inputs-r1/ext_sources.csv": "008fe0174d48c22dd901b6df775c6d5d93c2407ad8dc36f8bc00bf549d47eeeb",
+    "outputs/lanes/c3/ext_v34/sc203-c3-v34-ext-codec-original-k4-r1/distances_k4.csv": "5016269420cf8cd26a8cc56ab141a34da6449e6e3305f998714ee8076065bd42"
+  },
+  "catalog": "https://raw.githubusercontent.com/sigsep/website/9c258a903c5bebe54d21c376cd96042003c0fcba/content/datasets/assets/tracklist.csv",
+  "sha256": "5e0a9252774412be23971ebfb7d384c0b2f29842eed2fa16aab69cf825b332b1",
+  "tracks": 150,
+  "historic_catalog_rows": 94,
+  "aliases": 2,
+  "medley": 46,
+  "medley_in_ext": 40,
+  "measured_ext_keys": 40,
+  "measured_ext_rows": 120,
+  "medley_outside_this_manifest": 6,
+  "v37_missing_name_matches": 0,
+  "selected": false,
+  "audio_opened": false
+}

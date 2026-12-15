@@ -180,3 +180,13 @@ openmic-parse,https://raw.githubusercontent.com/cosmir/openmic-2018/e0c25c616558
 openmic-tree,https://api.github.com/repos/cosmir/openmic-2018/git/trees/master?recursive=1,0ef90bc787fc9d117fc7fc5b040d4f65a564b97389610c793de3ddd4f50d0788,21743,2026-12-16
 openmic-zen,https://zenodo.org/api/records/1432913,8ffe26fe7f3add1ebf01303198dfdc2153e9d79b37e09b704d6a0f7264e99b3c,5785,2026-12-16
 openmic-paper,https://bmcfee.github.io/papers/ismir2018_openmic.pdf,ae4884d326f5f69d52730aa8516b97703e0d5f70f4a129e40ddd18ed892fe42c,692749,2026-12-16
+aam-release,https://zenodo.org/api/records/5794629,7c059e3645608c4d7939d86625aaf50c68818360d1580bad8c3232f5ae55f3f6,7842,2026-12-16
+aam-cr,https://api.crossref.org/works/10.1186/s13636-023-00278-7,9fe49c685bed717158929067d979cdcc78bafa0f8d42ba44dfa266e870923fbe,27422,2026-12-16
+aam-journal,https://link.springer.com/article/10.1186/s13636-023-00278-7,f380611889e2f330f9de537d898aae1d33539a878d5356c49115540ef3fbc6d2,404740,2026-12-16
+aam-journal-pdf,https://link.springer.com/content/pdf/10.1186/s13636-023-00278-7.pdf,af8ebcde0a9e30498a5ca41e043fcacfc494f800625eae07fa55707f817fb011,1743598,2026-12-16
+aam-meta-info.zip,https://zenodo.org/records/5794629/files/info.zip,113c265ffb48c44d67fa7806a11b2aa222ff35153ddd35ba96a8142678812ba7,11464390,2026-12-16
+flac-spec,https://www.rfc-editor.org/rfc/rfc9639.txt,8906404937771aba300e1f7810534efbb8ef722a5a9970e11beaee858c966a13,225770,2026-12-16
+ccmix-project,https://www.loria.fr/~aliutkus/kam/,143af4ec49220570933b94293030191420de4c766a24eab571dadc0e38ffc2f6,6568,2026-12-16
+ccmix-kampdf,https://www.loria.fr/~aliutkus/kam/KAM.pdf,a79dd2f87dc1a46294607df3874821851bd237438584db9d003149e7757b37d6,1432443,2026-12-16
+ccmix-paper-cr,https://api.crossref.org/works?query.title=Kernel%20additive%20models%20for%20source%20separation&rows=3,5ed67ace919c066c3e97d007f7733a3b7831f04cc541855f2c7447e9b01caaef,21609,2026-12-16
+musdb-roster-pinned,https://raw.githubusercontent.com/sigsep/website/9c258a903c5bebe54d21c376cd96042003c0fcba/content/datasets/assets/tracklist.csv,5e0a9252774412be23971ebfb7d384c0b2f29842eed2fa16aab69cf825b332b1,8182,2026-12-16

@@ -69,6 +69,23 @@ class ReviewerInputs(unittest.TestCase):
             defined={v.get_name() for v in table.get_symbols() if v.is_assigned() or v.is_imported() or v.is_namespace()}
             self.assertFalse(list(missing(table,defined|set(dir(builtins))|{'__file__','__name__'})))
 
+    def test_terminal_summary_shapes(self):
+        from .screen_offline import case_count
+        self.assertEqual(case_count({'stage':'aggregate_audit','panels':self.data['panels']}),9)
+        for stage,n in [('marginal_parity',2),('sparse_guard_parity',6)]:
+            self.assertEqual(case_count({'stage':stage,'cases':[None]*n}),n)
+
+    def test_protocol_belongs_to_worker_proof(self):
+        from .replay_bundle import verify_receipt
+        receipt=dict(protocol_commit='commit',proof=dict(protocol=run.PROOF,revision='commit',
+                                                        payload=run.sha(b'fixture')))
+        verify_receipt(receipt,b'fixture')
+        with self.assertRaisesRegex(ValueError,'receipt'):
+            verify_receipt(receipt,b'altered')
+        receipt['proof']['protocol']='wrong'
+        with self.assertRaisesRegex(ValueError,'registration'):
+            verify_receipt(receipt,b'fixture')
+
     def test_incomplete_panel(self):
         data=dict(protocol=run.PROOF,stage=self.data['stage'],performance_scored=False,
                   constructed=True,proposed=None,panels={})

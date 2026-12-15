@@ -1,0 +1,108 @@
+{
+  "stage": "aggregate_audit",
+  "protocol": "9f401a77ddfd11b94fb0393aeae0a210b35d09c0544e1b4444c73b95fb552e30",
+  "panels": {
+    "C": {
+      "points": 169,
+      "candidates": 2,
+      "absolute": 2,
+      "matched": 0,
+      "joint": [],
+      "worst": 4.346464973272496e-16,
+      "supported": 2
+    },
+    "D": {
+      "points": 53,
+      "candidates": 4,
+      "absolute": 4,
+      "matched": 0,
+      "joint": [],
+      "worst": 3.80113979536135e-16,
+      "supported": 4
+    },
+    "L": {
+      "points": 164,
+      "candidates": 2,
+      "absolute": 0,
+      "matched": 2,
+      "joint": [],
+      "worst": 3.5334797781661e-16,
+      "supported": 2
+    },
+    "M": {
+      "points": 73,
+      "candidates": 4,
+      "absolute": 4,
+      "matched": 0,
+      "joint": [],
+      "worst": 6.922697080472178e-16,
+      "supported": 4
+    },
+    "Q": {
+      "points": 99,
+      "candidates": 4,
+      "absolute": 4,
+      "matched": 0,
+      "joint": [],
+      "worst": 2.7302065032867577e-16,
+      "supported": 4
+    },
+    "U": {
+      "points": 17,
+      "candidates": 6,
+      "absolute": 6,
+      "matched": 0,
+      "joint": [],
+      "worst": 3.298960657625237e-16,
+      "supported": 6
+    },
+    "V": {
+      "points": 159,
+      "candidates": 5,
+      "absolute": 0,
+      "matched": 1,
+      "joint": [],
+      "worst": 4.1552872277493676e-16,
+      "supported": 5
+    },
+    "W": {
+      "points": 114,
+      "candidates": 4,
+      "absolute": 4,
+      "matched": 0,
+      "joint": [],
+      "worst": 4.674758649291866e-16,
+      "supported": 4
+    },
+    "Y": {
+      "points": 134,
+      "candidates": 4,
+      "absolute": 4,
+      "matched": 0,
+      "joint": [],
+      "worst": 5.393566987647562e-16,
+      "supported": 4
+    }
+  },
+  "counts": {
+    "candidates": 35,
+    "absolute": 28,
+    "matched": 3,
+    "supported": 35,
+    "points": 982,
+    "joint": 0
+  },
+  "rejected": [
+    "endpoint",
+    "weight",
+    "gap",
+    "status",
+    "ratio",
+    "role",
+    "duplicate"
+  ],
+  "constructed": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

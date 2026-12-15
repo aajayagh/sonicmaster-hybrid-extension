@@ -46,13 +46,19 @@ reports fixed development comparisons and carries no held-out scores.
 """
 
 
+def verify_receipt(receipt,payload):
+    proof=receipt['proof']
+    require(proof['protocol']==PROOF and proof['revision']==receipt['protocol_commit'],'registration')
+    require(proof['payload']==sha(payload),'receipt')
+
+
 def contents():
     spec=json.loads((RUN/'protocol.json').read_bytes())
     require(sha((RUN/'protocol.json').read_bytes())==PROOF,'protocol')
     result=json.loads((RUN/'result.json').read_bytes())
     receipt=json.loads((RUN/'receipt.json').read_bytes())
-    require(verify_result(result,spec) and receipt['protocol']==PROOF,'unverified point check')
-    require(receipt['proof']['payload']==sha((RUN/'result.json').read_bytes()),'receipt')
+    require(verify_result(result,spec),'unverified point check')
+    verify_receipt(receipt,(RUN/'result.json').read_bytes())
     inputs=reported(REV,ROUNDS)
     encoded=json.dumps(inputs,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
     require(sha(encoded)==spec['clean_manifest'],'changed point inputs')

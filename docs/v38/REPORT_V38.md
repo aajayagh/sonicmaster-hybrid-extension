@@ -296,3 +296,5 @@ So với M0, b100k5 tăng PQ +0,022364 [0,018306, 0,027158] và SSIM +0,003269 [
 [Bài tiếng Anh](paper/main.pdf) và [phụ lục](paper/supplement.pdf) đã có kết quả R17 và chẩn đoán R19. [Phản biện](SELF_REVIEW_C_DRAFT.md) dự đoán reject. Kiểm [screen07](SELF_REVIEW_SCREEN07.md) trên dữ liệu dựng đã qua, không đổi quyết định chọn cấu hình. Chưa có xác nhận mới, chưa có gói khóa và chưa chấm Official Test.
 
 [Phép thử R21](SELF_REVIEW_R21_DESIGN.md) có một ứng viên và bốn đối chứng mới. Tổng số theo các giao thức đến R21 là 194 phương án trong 16 vòng kể cả các vòng chưa đo đủ. Giữ riêng số đã có kết quả gộp khi báo hiệu quả.
+
+[Kiểm chéo số tổng hợp](SELF_REVIEW_SCREEN10.md) dựng lại bao lõm và kiểm từng cặp được báo trên 982 hàng của chín bảng đến R17. Kết quả khớp 35 ứng viên, 28 qua điểm và ba qua cận, hai nhóm không giao. Đã giữ gói kiểm cục bộ riêng. Không có phép đo lại tín hiệu hoặc xác nhận mới.

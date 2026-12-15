@@ -195,6 +195,11 @@ def main(j):
         sys.exit(1)
 
 
+def case_count(data):
+    """Use the verified schema only to label the terminal summary."""
+    return len(data['panels'] if data['stage']=='aggregate_audit' else data['cases'])
+
+
 def preserve(j,verify_result):
     check()
     rev,spec=protocol(j)
@@ -218,4 +223,4 @@ def preserve(j,verify_result):
         cpu_worker_wall_seconds=proof['elapsed'])
     hold(j.RUN/'result.json',(j.OUT/'result.json').read_bytes())
     hold(j.RUN/'receipt.json',encode(receipt))
-    print('Audited constructed fixtures',data['passed'],len(data['cases']),proof['payload'])
+    print('Audited',data['stage'],data['passed'],case_count(data),proof['payload'])

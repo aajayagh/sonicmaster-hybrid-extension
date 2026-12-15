@@ -1,5 +1,6 @@
 """Display audited, paired R20 data. No scoring or model fitting."""
 from .audit import hold
+from .component_claims import append_review
 from .audit20 import check_result, comparisons
 from .report13 import decision, fad_intervals, fmt, interval
 from .round20 import RENDERS, RUN, PROOF, read, digest
@@ -91,6 +92,7 @@ def create(data, spec, rec):
         row(p['role'],fmt(p['filter_seconds']),fmt(p['score_seconds']),fmt(p['elapsed']))
     lines.extend(['','SHA-256 kết quả gốc '+digest(RUN/'result.json')+'.',
                   'Không dùng phụ lục này để chọn đối chứng làm ứng viên hoặc để mở tập xác nhận.'])
+    append_review(lines, spec, data)
     return '\n'.join(lines)+'\n'
 
 

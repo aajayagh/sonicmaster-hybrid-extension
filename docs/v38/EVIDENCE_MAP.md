@@ -256,3 +256,7 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 |---|---|---|---|
 | Ghép kênh có vượt đối chứng tại cùng PQ? | Val 80/560, cùng các vòng trước | ΔSSIM b100k5 +0,000124 [−0,002728, 0,000344], e100k5 +0,000231 [−0,002601, 0,000564]. | Cả hai đạt điểm nhưng cận hiệu chỉnh âm. [Bảng](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md) · [gốc](../../artifacts/10_extension/v5/post_c3b/r17/result.json). |
 | Kênh hiệu có ảnh hưởng đến độ rộng? | Nhóm stereo Val 47/81 | Sai số b100k5 trừ g100k5 −0,145716 [−0,177502, −0,115338]. Khoảng cách ma trận e100k5 trừ power17 +0,031164 [0,018779, 0,047706]. | Có tác động mô tả, hai thước đo không đồng nhất. [Phản biện](SELF_REVIEW_R17.md). Tất cả nguồn trên đã dùng, không đủ điều kiện xác nhận. |
+
+## Phạm vi loại trừ từ kho Bảo
+
+[Kiểm EXT](SELF_REVIEW_MUSDB_HISTORY.md) tại e90618ce04 nối đúng 40 mã và tên trong danh mục đầu vào với 120 hàng đã đo ở bảng codec. Chỉ dùng trường danh tính. Loại các bản MedleyDB này khỏi mọi lượt xác nhận. [Biên nhận](musdb_history.json) không ghi điểm, khoảng hay tệp âm thanh. [Kiểm lại 982 hàng tổng hợp](SELF_REVIEW_SCREEN10.md) đến C dùng lại chính Val, không thêm bản thu hoặc cơ hội đề cử.

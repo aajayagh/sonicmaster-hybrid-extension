@@ -1,0 +1,134 @@
+{
+  "stage": "metadata_only",
+  "directory": "5bf193a48d259c42a675a999d8b24a3aca2ba9e891c5e7a342400e022e429e93",
+  "positions": "First and last local header in each archive",
+  "cases": {
+    "0001_mix.flac": {
+      "sha256": "7487cfc4d25f3738eba72371985ea6b3e1a00b496daed59c209cad40ecc00992",
+      "time": "2026-12-16T04:49:11+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        0,
+        29
+      ],
+      "flac_metadata": [
+        71,
+        96
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 5411993
+    },
+    "1000_mix.flac": {
+      "sha256": "7a0242241cdea562f858618e90c274ab06ddb72ca558b0528a8b3e2e5ac23ea9",
+      "time": "2026-12-16T04:49:14+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        14695811523,
+        14695811552
+      ],
+      "flac_metadata": [
+        14695811594,
+        14695811619
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 7323108
+    },
+    "1001_mix.flac": {
+      "sha256": "8dc68eed884a08d11971a54a83211a062d5d3a129441b2b80c672c97c16c032d",
+      "time": "2026-12-16T04:49:16+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        0,
+        29
+      ],
+      "flac_metadata": [
+        71,
+        96
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 6909727
+    },
+    "2000_mix.flac": {
+      "sha256": "19f0ed7944e8ab2779e98e63195c268b9ab2e1219138f1c84d6b8993c47d04b0",
+      "time": "2026-12-16T04:49:19+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        14713994707,
+        14713994736
+      ],
+      "flac_metadata": [
+        14713994778,
+        14713994803
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 7554421
+    },
+    "2001_mix.flac": {
+      "sha256": "3ccfd4756a30902cbd0d8e121724b7b2754b4cdc468b125d83c97dcd12097113",
+      "time": "2026-12-16T04:49:21+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        0,
+        29
+      ],
+      "flac_metadata": [
+        71,
+        96
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 7514101
+    },
+    "3000_mix.flac": {
+      "sha256": "1e0694c81acf7ada184454afd2b06ceba47c289c09de2437e901783b2432bbbd",
+      "time": "2026-12-16T04:49:23+07:00",
+      "status": [
+        206,
+        206
+      ],
+      "local_header": [
+        14765734287,
+        14765734316
+      ],
+      "flac_metadata": [
+        14765734358,
+        14765734383
+      ],
+      "sample_rate": 44100,
+      "channels": 1,
+      "bits": 24,
+      "samples_per_channel": 5828222
+    }
+  },
+  "declared_formats": {
+    "1ch_44100Hz_24bit": 6
+  },
+  "decoded_audio": false,
+  "frame_bytes": 0,
+  "selected": null,
+  "caveat": "A channel count cannot establish spatial variation. These six fixed positions do not certify the remainder of the archive. Never infer voice status, rights or eligibility."
+}

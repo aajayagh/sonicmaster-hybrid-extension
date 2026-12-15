@@ -108,3 +108,5 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ## Ước lượng mức phổ khi giữ cả hai tổng biên
 
 [Lý thuyết và tiền lệ](../../learn/v38_25_marginals.md) gợi ý tách cấu trúc hai chiều khỏi thay đổi chung của đường bao hoặc phân bố tần số. [R21](SELF_REVIEW_R21_DESIGN.md) tái dùng bộ dự báo đã khóa từ R16. Có thể không còn đủ khoảng thay đổi sau khi giữ cả hai biên, hoặc hệ số cuối trở nên quá mạnh. Ước tính 8–24 giờ CPU, tối đa 40, không học thêm. Một ứng viên và cả hai phép bỏ ràng buộc trên cùng dạng sóng nền. Đóng hướng khi trượt phép so đã đăng ký.
+
+[Kiểm thông tin bộ nhiều nhạc cụ](SELF_REVIEW_AAM_FORMAT.md) và [tài liệu gốc](../../learn/v38_27_stereo_sources.md) cho thấy số kênh bản phối cần kiểm riêng với số nhạc cụ. Chưa có cơ sở thay bằng một tập mono để xác nhận khẳng định về stereo.

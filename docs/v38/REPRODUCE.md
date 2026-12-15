@@ -256,3 +256,17 @@ python3 -B -S -m scripts.v38.paper_inputs check-c-01 check-c-02 --check-record r
 ### Kiểm bảng tại điểm quan sát
 
 [screen10](SELF_REVIEW_SCREEN10_DESIGN.md) dùng đúng các CSV ở 3d841ad và tỷ số thuộc tính từ kết quả gốc cùng các giao thức, không đọc nhạc. Chạy `"$P" -B -m unittest scripts.v38.test_screen10` để kiểm cấu trúc. Số phải được kiểm trên Kaggle sau khi đăng ký. Chỉ tái lập phép so điểm từ bảng, không thể khôi phục toàn bộ CI từ các giá trị trung bình.
+
+### Gói đối chiếu số tổng hợp qua bản C
+
+Tại máy điều phối dùng `"$P" -B -m scripts.v38.replay_bundle --tag cross-reviewer-01`. Lệnh kiểm cả bằng chứng Kaggle và mã băm bảng nguồn tại 3d841ad, ghi mới hoặc đối chiếu tệp ZIP đã có. [Biên bản](SELF_REVIEW_SCREEN10.md). Gói gồm 12 mục, không có tệp nhạc, trọng số, dữ liệu theo đoạn hay thông tin tài khoản. Người kiểm tra chỉ cần Python chuẩn để đối chiếu bảng. Theo giới hạn dự án, phép kiểm số đã thực hiện trên Kaggle. Không dùng công cụ này để suy ngược CI hoặc FAD. Đây là tệp nội bộ riêng, không tự động đính kèm bài.
+
+### Dữ liệu định dạng AAM
+
+Các lệnh `"$P" -B -m scripts.v38.aam_directory` và `"$P" -B -m scripts.v38.aam_format` so tệp lưu riêng với các SHA trong Git. Mặc định không dùng mạng. [Kiểm](SELF_REVIEW_AAM_FORMAT.md) chỉ dùng thông tin ZIP và các trường định dạng, không đọc hoặc phát khung tín hiệu. Lệnh `"$P" -B -m unittest scripts.v38.test_aam_format` dùng header giả định.
+
+### Lịch sử dùng nguồn và kiểm kết luận thành phần
+
+Trên máy có hai checkout và tệp SigSep đã ghim, chạy `"$P" -B -m scripts.v38.musdb_history` để đối chiếu [biên nhận gộp](musdb_history.json). [Phạm vi](SELF_REVIEW_MUSDB_HISTORY.md) chỉ gồm các khóa thuộc EXT.
+
+Các trình báo cáo R18, R20 và R21 dùng [đối chiếu thành phần](../../scripts/v38/component_claims.py) sau khi kiểm kết quả đã gộp. Nó đọc cận trực tiếp từ đúng chiều của từng cặp và đối chiếu quyết định chính bằng [eligibility](../../scripts/v38/eligibility.py). Dùng `"$P" -B -m unittest scripts.v38.test_component_claims` để kiểm điều kiện trên dữ liệu dựng. Phép thử tương tác SSIM ở R21 chỉ để mô tả.

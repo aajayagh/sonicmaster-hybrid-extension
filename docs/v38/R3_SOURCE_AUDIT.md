@@ -154,3 +154,11 @@ Kiểm lại bằng [mã đọc metadata](../../scripts/v38/fma_voice_fields.py)
 ## Đối chiếu trường giọng hát và tên nghệ sĩ
 
 [Kiểm giao](SELF_REVIEW_FMA_JOINT.md) cho thấy 350 mã có hai chỉ báo instrumental, không có hai trường ngôn ngữ và lời, không vướng các cờ so trùng đã báo và tên trong phạm vi chỉ tương ứng một mã nghệ sĩ, nhưng chỉ thuộc 29 mã nghệ sĩ. [OpenMIC](openmic_scope.json) có 1.084 tiền tố trùng số với trường giấy phép FMA đang xét. Chưa đối chiếu được cửa sổ và chưa đọc nhãn từng bản. Không dùng tiền tố hay trường trống làm nhãn giọng hát. Chưa có cohort mới.
+
+## AAM và ccMixter
+
+[Phản biện định dạng](SELF_REVIEW_AAM_FORMAT.md) xác minh thư mục ba kho bản phối và trường STREAMINFO của sáu vị trí đầu, cuối. Sáu tệp khai báo mono, không lấy khung tín hiệu. ccMixter có vấn đề truy cập, giấy phép từng bài và giao tên ghi công cần kiểm. Không có nguồn nào được xác nhận hoặc chọn mới.
+
+## Lịch sử MUSDB18-HQ
+
+[Đối chiếu với EXT ở nhánh Bảo](SELF_REVIEW_MUSDB_HISTORY.md) bằng ID và tên cho thấy 40 trong 46 tên MedleyDB tại danh mục SigSep trùng các bản đã đo. Loại các bản này ở mọi định dạng. Sáu tên ngoài bảng không đương nhiên đủ điều kiện. Chưa chọn nguồn.

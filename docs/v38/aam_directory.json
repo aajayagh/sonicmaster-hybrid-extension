@@ -1,0 +1,73 @@
+{
+  "stage": "metadata_only",
+  "release": "7c059e3645608c4d7939d86625aaf50c68818360d1580bad8c3232f5ae55f3f6",
+  "declared_license": "cc-by-4.0",
+  "config_zip": "113c265ffb48c44d67fa7806a11b2aa222ff35153ddd35ba96a8142678812ba7",
+  "text_members": {
+    "config/AAM2020-0001-1000.conf": "90cd99c5f17618cff6825c474018975a9312a3b247d94fcbdb9379c6f70bd3ed",
+    "config/AAM2020-1001-2000.conf": "bbefab3a28666d9cd67a6b686c30946cca1920d26c318cf03deb0246c46e720e",
+    "config/AAM2020-2001-3000.conf": "25e05761559b20fac02d8ab074ff0ebe298868fa9c58be79d793ab4b9869e7a7",
+    "instruments.txt": "328ebb20aa022e7cafcc75228a09ffb58548318f1b38cf16e0a10c2789b800e2"
+  },
+  "parts": {
+    "0001-1000-audio-mixes.zip": {
+      "directory": {
+        "name": "0001-1000-audio-mixes.zip",
+        "sha256": "7cada62d64bfac68335e163f3fd4a4e6a2ef74f4018a4455421f939b2f392a5f",
+        "time": "2026-12-16T04:48:12+07:00",
+        "offset": 14710460380,
+        "bytes": 91558,
+        "publisher_checksum": "md5:55feacbd10405191098f1906174c374b",
+        "full_length": 14710551938,
+        "status": [
+          206,
+          206,
+          206
+        ]
+      },
+      "entries": 1000,
+      "stored": 1000
+    },
+    "1001-2000-audio-mixes.zip": {
+      "directory": {
+        "name": "1001-2000-audio-mixes.zip",
+        "sha256": "9bd0b05ef6d6b706523f824564139a4842fd81a23478b344ed9ead64881b608f",
+        "time": "2026-12-16T04:48:15+07:00",
+        "offset": 14730448348,
+        "bytes": 91606,
+        "publisher_checksum": "md5:35958837ad306a5cf064c775670d7efe",
+        "full_length": 14730539954,
+        "status": [
+          206,
+          206,
+          206
+        ]
+      },
+      "entries": 1000,
+      "stored": 1000
+    },
+    "2001-3000-audio-mixes.zip": {
+      "directory": {
+        "name": "2001-3000-audio-mixes.zip",
+        "sha256": "abf963aa1c4c5e0ebb862be48d61987d6e7fb381c2a65aa5d9cb6dbda9149bc6",
+        "time": "2026-12-16T04:48:17+07:00",
+        "offset": 14778333046,
+        "bytes": 91618,
+        "publisher_checksum": "md5:cf716165098919cfa1b144705204ebfc",
+        "full_length": 14778424664,
+        "status": [
+          206,
+          206,
+          206
+        ]
+      },
+      "entries": 1000,
+      "stored": 1000
+    }
+  },
+  "files": 3000,
+  "files_in_shared_size_crc_groups": 0,
+  "selected": null,
+  "audio_frames_read": false,
+  "caveat": "Central directories and configuration text only. File size and CRC are weak identity checks. No assessment of the musical content, actual channel separation, rights or cohort membership."
+}

@@ -420,3 +420,7 @@ Hai phiên screen08, screen09 đăng ký ở 71f080f đã thu và kiểm riêng.
 - 2026-12-16T04:30:08+07:00 maitvng/sc203-v38-r20-input20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b252ea7575b16114680b6bfb6e1da60adc5b398e1557432ac15dd7ade5938996.
 
 - 2026-12-16T04:31:24+07:00 maitvng/sc203-v38-r20-teacher20-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 e8a8fd061d644e961b7925b9a563ab78c084484be20c6877dce5c1220019d166.
+
+- 2026-12-16T04:39:30+07:00 vyonle/sc203-v38-screen10-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 05050db936854d9c39d52e1ea26e20e2ef5151d7ad1c97df3c40b39b3e52e86d.
+
+screen10 tại 8d68a75 đã thu và khớp [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen10/receipt.json). Chỉ một phiên riêng, không mở quyền đọc. Sửa dòng in tổng hợp và đường dẫn khóa trong chương trình đóng gói, không gửi lại phép tính.
