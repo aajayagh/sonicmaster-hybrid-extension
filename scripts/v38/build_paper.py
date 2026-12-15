@@ -40,7 +40,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r08'],required=True)
+    p.add_argument('--through',choices=['r09'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=BASE/'.git/v38/paper/tex')
     args=p.parse_args()

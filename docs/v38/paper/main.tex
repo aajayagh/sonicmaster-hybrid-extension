@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A music restoration system can improve its average similarity to a clean reference simply by changing how often it preserves the input. We ask how much an adaptive decision adds when simpler controls can operate at the same mean predicted production quality. We compare clip-level routing with an envelope of randomized control policies. Each paired bootstrap replicate reconstructs the envelope from complete source recordings. On \scClips{} degraded clips from \scSources{} validation recordings, all \scTotalCandidates{} candidates across three rounds meet the prespecified engineering thresholds. None establishes an advantage over the full control set under the registered simultaneous decision rule. A narrower comparison with fixed intervention strengths gives a more favorable answer for some policies. The distinction matters when using objective metrics to decide which systems warrant independent evaluation.
+A music restoration system can improve its average similarity to a clean reference simply by changing how often it preserves the input. We ask how much an adaptive decision adds when simpler controls can operate at the same mean predicted production quality. We compare clip-level routing with an envelope of randomized control policies. Each paired bootstrap replicate reconstructs the envelope from complete source recordings. On \scClips{} degraded clips from \scSources{} validation recordings, all \scTotalCandidates{} candidates across three rounds meet the prespecified engineering thresholds. None establishes an advantage over the full control set under the registered simultaneous decision rule. A narrower comparison with fixed intervention strengths gives a more favorable answer for some policies. A relaxation that gives each clip its own mixture weight bounds the remaining advantage for a fixed pair of outputs. This diagnostic separates limits of the available renders from failures of a particular decision rule.
 \end{abstract}
 
 \section{Introduction}
@@ -111,7 +111,7 @@ For control $j$, let $p_j$ and $s_j$ be its mean PQ and mean reference SSIM on t
 \end{equation}
 An optimum exists at a vertex whenever $p$ is in range. At most two coordinates there can be positive. Otherwise, the corresponding columns $(1,p_j)^\top$ are linearly dependent, allowing a nonzero feasible perturbation in either direction. This gives a direct implementation by enumerating bracketing pairs and evaluating each chord at $p$. We include endpoints and keep the higher SSIM for tied quality. We never extrapolate.
 
-The estimand is the vertical gap $s-H(p)$. We evaluate both the fixed-strength family alone (M1) and the registered full control set. The latter adds the unaligned teacher, spectral correction alone and threshold routing without correction. The mixture weights depend on the cohort and the target point. They define a benchmark in expectation. An individual randomized assignment need not meet the target exactly. We do not interpolate FAD, blend audio or claim that a mixture of controls satisfies the deployment thresholds.
+Convex-hull selection has a precedent in classification under varying operating conditions~\cite{roclottery}. Here the estimand is the vertical gap $s-H(p)$. We evaluate both the fixed-strength family alone (M1) and the registered full control set. The latter adds the unaligned teacher, spectral correction alone and threshold routing without correction. The mixture weights depend on the cohort and the target point. They define a benchmark in expectation. An individual randomized assignment need not meet the target exactly. We do not interpolate FAD, blend audio or claim that a mixture of controls satisfies the deployment thresholds.
 
 \subsection{Data and measurements}
 We use the SonicMaster validation split with \scSources{} distinct source recordings, \scVersions{} degradations per source and \scClips{} total clips. We exclude historical pilot and development sets derived from official test recordings. Previously inspected external scores cannot be used for confirmation. No official test scores or locked confirmation data enter the analysis. This cohort has been used in earlier model development, so the intervals below do not protect against all historical adaptation.
@@ -144,7 +144,7 @@ A nonpositive denominator cannot pass. The other requirements are $\Delta\mathrm
 \subsection{Uncertainty and support}
 We resample source IDs with replacement \scDraws{} times using seed \scSeed. Each selected recording carries all its degraded versions, with identical multiplicities across systems. We recompute attribute ratios within their tagged source cohorts. We recompute pooled FAD for each policy in each draw before subtraction. For paired differences we use bias-corrected and accelerated intervals~\cite{bca}, with a registered delete-group jackknife fallback for unstable FAD tails. We also omit each source once for sensitivity analysis. No recording is removed from the point estimate.
 
-For the matched comparison we recalculate $p$, every control point and the maximizing chord in every draw. We report a conditional percentile interval from draws in common support. A decision requires the observed point and at least \scSupport{} supported draws. Unsupported draws receive $\scWorst$ for a separate conservative lower bound, the lowest possible difference of two SSIM values. For a round with $m$ candidates we require the empirical quantile at $\scAlpha/m$ to be positive on the full control set, in addition to the engineering pass. This is a prespecified multiplicity screen. A change of maximizing pair can make the envelope nonsmooth. We make no guarantee of exact coverage near ties or at the edge of support.
+For the matched comparison we recalculate $p$, every control point and the maximizing chord in every draw. We report a conditional percentile interval from draws in common support. A decision requires the observed point and at least \scSupport{} supported draws. Unsupported draws receive $\scWorst$ for a separate conservative lower bound, the lowest possible difference of two SSIM values. For a round with $m$ candidates we require the empirical quantile at $\scAlpha/m$ to be positive on the full control set, in addition to the engineering pass. This is a prespecified multiplicity screen. A change of maximizing pair can make the envelope nonsmooth. Standard bootstrap consistency then requires care~\cite{fang}. We make no guarantee of exact coverage near ties or at the edge of support.
 
 
 \begin{table*}[t]
@@ -168,6 +168,27 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Suppo
 Policy & M1 gap & Full gap & Conditional \scConfidence\% interval (full) & Supported draws & Lower bound\\
 \midrule
 \datarows{r08_matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{How much room is left for a binary decision?}
+An unsuccessful comparison may reflect the observables, or the available audio outputs may offer little room for improvement. We distinguish these explanations in a separate evaluation-only study (G). For each clip $i$ consider the segment between the measured points of A0 and $E_{\scDPosCap}$. Allow the probability of choosing the second endpoint to vary freely with the clip, with full knowledge of its reference scores. At a given mean PQ, the maximum expected SSIM in this relaxation is $U(p)$.
+
+To evaluate $U$, orient each segment from lower to higher PQ. If the endpoints tie, retain the larger SSIM. Start at all lower-PQ endpoints. Move along segments in descending order of their SSIM change per unit PQ until the target is reached. If a lower-slope segment receives positive PQ while a higher-slope segment has unused capacity, reallocating an equal amount of PQ to the latter improves SSIM. This exchange argument establishes optimality. Source multiplicities scale each segment's capacity. A separate linear program checks the original points.
+
+We estimate $U(p)-H(p)$ at the PQ of \scGeomQueries{} registered utility policies. Every bootstrap draw recomputes each target, the control hull and the relaxation. The bound applies only to binary routing over these renders. It allows arbitrary use of the reference and ignores attribute constraints. The comparison hull includes other renders, so the two feasible sets need not be nested. We never train on the assignments.
+
+\begin{table*}[t]
+\centering
+\caption{Remaining SSIM advantage under a reference-aware relaxation (G). Each row uses the indicated policy's mean PQ. $H$ uses \scGeomControls{} existing controls. $U$ uses clip-specific weights. The last column adjusts the screening quantiles for the number of targets.}
+\label{tab:geometry}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Anchor & PQ & SSIM & $H$ & $U$ & $U-H$ & \scConfidence\% interval & Adjusted screen\\
+\midrule
+\datarows{r09_geometry}
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -196,8 +217,13 @@ The retained fraction ranges from \scMLow{} to \scMHigh. All modulation candidat
 
 Across the prespecified thresholds, mean SSIM changes from \scMHold{} without spectral correction to \scMCorrected{} with correction. In isolation, the modulation threshold fails the clipping check at every cutoff. The max and reverse-sign rules both pass the point criteria. These controls make a directional acoustic explanation difficult to defend. A system could change high-rate envelope energy by adding artifacts as well as by restoring transients.
 
+\subsection{An optimistic limit on the routing advantage}
+At the operating point of t35k5 the gap between the relaxed boundary and the control envelope is \scGeomGap{} (Table~\ref{tab:geometry}). Its lower screening bound \scGeomLower{} exceeds the prespecified value of \scGeomThreshold{} used to decide whether to test another observable model. The omission estimates span \scGeomFloor{} to \scGeomCeiling. This is a research allocation rule. It carries no claim of perceptual significance. The room for improvement is smaller at the other three operating points.
+
+A separate diagnostic chooses whichever endpoint has the larger clean-reference SSIM on each clip without matching PQ. Even this rule violates the clipping constraint. Its ratio is \scOracleRaw{} for the uncorrected hybrid and \scOracleCorrected{} for the corrected hybrid. The latter shows a positive matched gap of \scOracleMix{} at its own PQ. Reference access and the clipping failure independently preclude this choice in deployment.
+
 \subsection{Extent of exploration}
-U, D and M added \scVariantsU, \scVariantsD{} and \scVariantsM{} policies respectively, including new controls. These \scTotalNew{} policies share the same validation recordings. A policy reused as a control is counted once. Each subsequent study responds to a weakness exposed by the previous one. None provides independent replication. The multiplicity screen within a study cannot correct this history.
+U, D and M added \scVariantsU, \scVariantsD{} and \scVariantsM{} policies respectively, including new controls. These \scTotalNew{} policies share the same validation recordings. A policy reused as a control is counted once. We separately record \scDiagCount{} reference-dependent assignments and \scGeomQueries{} geometric queries. Each subsequent study responds to a weakness exposed by the previous one. None provides independent replication. The multiplicity screen within a study cannot correct this history.
 
 \section{Limitations and responsible use}
 The control set is finite. The envelope can include controls that fail individual attribute requirements. A negative matched result therefore does not establish that an equally good feasible policy exists. Conversely, a positive difference against a weak control would say little about more competitive baselines. Matching mean PQ also leaves the distribution of losses across recordings unconstrained.
@@ -207,7 +233,7 @@ The teacher uses prompt information that may be unavailable in a blind deploymen
 We use the SonicMaster validation material for evaluation under the attribution terms stated on its dataset card. The artifact contains aggregate measurements, code and descriptions of the analysis. Audio, model weights, access credentials and private listening materials are excluded. There has been no official test evaluation for this study.
 
 \section{Conclusion}
-A routing policy can meet structural, quality and attribute criteria and still lack a demonstrated advantage over simple controls at matched mean PQ. In this validation study the conclusion depends on whether the control family includes a threshold-only decision. Reporting the control family, common support and uncertainty together makes that dependence visible.
+A routing policy can meet structural, quality and attribute criteria and still lack a demonstrated advantage over simple controls at matched mean PQ. In this validation study the conclusion depends on whether the control family includes a threshold-only decision. The reference-aware relaxation indicates where better decisions could matter, while the clipping failures show why maximizing structural similarity alone would be unsafe as a selection rule.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

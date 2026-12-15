@@ -19,3 +19,7 @@
 ## Sau R09
 
 Chỉ thử thêm một lần bộ chọn học trên dữ liệu ngoài fold với mục tiêu rủi ro đuôi cao. So với 73 hệ đã có và các kiểm soát riêng. Nếu không đạt, chuyển loại can thiệp, không thử các phân vị khác trên cùng đặc trưng. Nếu đạt, tách hoàn toàn khâu chuẩn bị xác nhận mới. Nghiên cứu tiền lệ về điểm gãy và độ bao phủ đồng thời để nâng chất lượng kiểm định trước bản giấy mới.
+
+## Sau R10
+
+Đo R11 trực tiếp trên 560 đoạn với dạng sóng mới. So với điều chỉnh mức chung mọi dải, điều chỉnh đối xứng, mốc tĩnh và mọi luật cũ. Giữ bộ chấm đã xác minh. Đóng hướng nếu không thắng như giao thức. Không huấn luyện trên dữ liệu ngoài. Chuẩn bị phép kiểm trùng bản ghi ngay cả khi có dịch cửa sổ. Nâng bản giấy để phản ánh đúng thứ tự thử và các kết quả âm khi từng vòng đã lưu trong Git.

@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong ba vòng phát triển, cả 14 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
+Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong năm vòng phát triển đã kiểm qua R10, cả 18 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -104,3 +104,22 @@ Cùng 80 nguồn Val và 560 clip. H là SSIM cao nhất theo kỳ vọng khi tr
 Ở t35k5, cận dưới 0,005864 vượt mốc định hướng tài nguyên 0,005. Giữ đủ các nguồn. Từng lần bỏ một nguồn cho hiệu từ 0,009449 đến 0,010175. Độ trôi so 73 điểm mốc bằng 0. Sai lệch số học khi so hai phép giải độc lập nhỏ hơn 10⁻¹⁵. Giới hạn này giả định quyền truy cập thông tin không thể có ở suy luận và có thể vi phạm ràng buộc triển khai. Đây không phải mức tăng của V5.
 
 Hai đối chứng chẩn đoán chọn SSIM cao hơn theo bản sạch, không phải phương pháp. upper_raw giữ M0 ở tỷ lệ 0,976786, trượt clip và bright. upper_corrected giữ k05 ở tỷ lệ 0,982143 và trượt clip với 0,082032. Hiệu FAD của hai luật được tính sau khi gộp embedding thật trong từng lượt lấy mẫu. Không có ứng viên mới. Tổng V38 có bốn vòng, 66 biến thể mới gồm 14 ứng viên, 50 đối chứng và hai phép gán chẩn đoán. Chi phí r09 là 53,212313 giây trong worker, không GPU. Chưa có dữ liệu xác nhận mới.
+
+## R10 · Học phân vị rủi ro trên 420 nguồn tách biệt
+
+**Bốn quy tắc học mới đều đạt cổng điểm, nhưng cả bốn kém biên đối chứng ở cùng PQ trên Val theo ước lượng điểm. Không có ứng viên R3.** [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json) 8e3ee2e, [sổ phiên](../../artifacts/10_extension/v5/post_c3b/r10/receipts.json), [bảng 99 luật](../../artifacts/10_extension/v5/post_c3b/r10/policies.csv), [thống kê](../../artifacts/10_extension/v5/post_c3b/r10/result.json) và [phản biện](SELF_REVIEW_R10.md).
+
+Trên 2.940 crop của 420 bản thu train sạch, tạo dự báo xác suất tăng lỗi ngoài fold từ R0 và R1, năm fold mỗi fold 84 nguồn. Dùng hai xác suất và u, fit mô hình cây tăng cường dự đoán phân vị 0,8 của hiệu MR-STFT giữa hybrid và A0. Mỗi mô hình dùng 64 cây, độ sâu tối đa 2, tốc độ học 0,05, ít nhất 56 hàng mỗi lá, seed 42. So với hồi quy trung bình, R1 riêng, bỏ điều kiện utility, bỏ hiệu chỉnh và M3. Đã huấn luyện bộ chọn, không huấn luyện lại lõi M0. Không dùng PQ, nhãn suy hao hoặc quyết định oracle làm nhãn.
+
+qTk5 giữ EnvA0 κ=0,5 khi dự báo rủi ro không vượt phân vị T% trên train và u < 0,75. Ngưỡng cố định trước khi đọc đặc trưng Val. Nhóm 80 nguồn Val, 560 clip, không giao train. Bootstrap theo nguồn 10.000 lần seed 42, cận quyết định 0,025/4 trên 95 mốc đối chứng. Tỷ lệ giữ quan sát khác phân vị danh nghĩa. Khoảng matched có điều kiện theo lượt được bao. Điểm FAD gộp lại từ embedding tại từng lượt.
+
+| Luật | Giữ | ΔPQ so A0 [KTC95] | ΔSSIM so M1 [KTC95] | Lượt M1 | ΔSSIM so đầy đủ [KTC95] | Lượt đầy đủ | Cận điều chỉnh |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| q60k5 | 0,5857 | −0,009633 [−0,040911, +0,014639] | +0,090769 [+0,023267, +0,156596] | 7744 | −0,005731 [−0,013653, −0,000408] | 9998 | −0,015935 |
+| q70k5 | 0,6786 | −0,027481 [−0,062369, −0,000143] | +0,023042 [−0,005658, +0,115309] | 9698 | −0,005543 [−0,013882, −0,001094] | 10000 | −0,016872 |
+| q80k5 | 0,7589 | −0,037774 [−0,072376, −0,010098] | +0,002039 [−0,007826, +0,043417] | 9511 | −0,005350 [−0,012760, −0,000683] | 10000 | −0,015216 |
+| q90k5 | 0,7625 | −0,038303 [−0,072794, −0,010429] | +0,001558 [−0,007819, +0,040546] | 9404 | −0,005484 [−0,012763, −0,000777] | 10000 | −0,015051 |
+
+Ở cả bốn mức, bỏ hiệu chỉnh làm trượt bright. Dùng hồi quy trung bình hoặc chỉ R1 với điều kiện utility và hiệu chỉnh cũng qua cổng điểm. q60k5 đảo bright một lần khi bỏ nguồn 632410 nhưng hiệu so biên vẫn âm. Không loại nguồn. Tại q80k5 và q90k5, tỷ lệ giữ là 0,758929 và 0,762500. Tính trung bình qua hai mức κ, SSIM từ 0,764606 tới 0,781130 khi tăng phân vị. Tính trung bình qua bốn phân vị, SSIM từ 0,775067 tới 0,775957 khi thêm hiệu chỉnh. Chưa có bằng chứng cho lợi thế học phân vị. Đóng hướng này.
+
+R10 có 26 cột mới so với r08. Ba cột phát lại đúng M3 cũ nên chỉ có 23 luật mới, bốn ứng viên và 19 đối chứng. Năm vòng V38 đã thử 89 cấu hình mới, gồm 18 ứng viên, 69 đối chứng và hai phép gán chẩn đoán biết bản sạch. Không cộng truy vấn hình học hoặc bootstrap. Chi phí 522,55 giây trong 10 worker CPU. Đã kiểm SHA khôi phục mô hình, không lệch dự báo. Mã mô hình b20a9ca27ad3b4ad6200ae57f3b6eedb765626b25731f0e36d4f39aba4185dd8. Không đưa trọng số, mặt nạ hoặc dữ liệu train vào Git.

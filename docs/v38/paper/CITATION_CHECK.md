@@ -16,5 +16,7 @@ Verified on 2026-12-15 using the linked records and the local [source ledger](..
 | bca | [10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410) · Bias-corrected and accelerated bootstrap intervals. The envelope uses a different percentile calculation. |
 | nonSpeech | [Santos, Peters and Falk, JASA meeting abstract](https://doi.org/10.1121/1.4805886) · Temporal modulation on non-speech signals. Only the abstract is used. |
 | falk | [Falk, Zheng and Chan, IEEE TASL](https://doi.org/10.1109/TASL.2010.2052247) · Non-intrusive quality measures for reverberant and dereverberated speech. |
+| roclottery | [Provost and Fawcett, Sec. 3.1](https://arxiv.org/abs/cs/0009007v1) · Prior convex-hull comparisons in classification. Application-specific metrics differ here. |
+| fang | [Fang and Santos, Sec. 3 and Theorem 3.1](https://arxiv.org/abs/1404.3763v2) · Limits of the standard bootstrap at nondifferentiable functionals under the conditions of their theorem. No assertion that our particular data meet those conditions. |
 
 The source manifest also records the [dataset card](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/raw/main/README.md) and [SSIM implementation reference](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity). The class used for the local layout check came from a versioned copy and is kept outside the distribution. No comparison to a published system is inferred from scores on other corpora.

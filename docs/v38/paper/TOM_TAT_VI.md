@@ -1,4 +1,4 @@
-# Bản làm việc cho nhóm · U, D và M
+# Bản làm việc cho nhóm · U, D, M và giới hạn G
 
 **Chưa có cấu hình đủ điều kiện xác nhận.** Bản thảo hỏi liệu một bộ chọn theo từng đoạn có giữ được cấu trúc tốt hơn khi so ở cùng điểm chất lượng sản xuất do Audiobox dự báo.
 
@@ -8,6 +8,8 @@ M dùng thay đổi điều biến nhanh giữa đầu vào và teacher để qu
 
 - [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
 - [Nguồn số và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md), [kết quả đầy đủ](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_UDM_DRAFT.md). Chưa đạt mức chốt bài. Không nộp, không phát hành.
+- [Phản biện nội bộ](../SELF_REVIEW_UDMG_DRAFT.md). Chưa đạt mức chốt bài. Không nộp, không phát hành.
 
-Đây là ảnh chụp ở mốc r08. Các vòng sau phải được ghi vào Git và phản biện trước khi nâng phiên bản.
+G là phép chẩn đoán. Ở mức PQ của t35k5, giới hạn SSIM lý thuyết cao hơn biên đối chứng 0,009997. Điều này đòi hỏi biết bản sạch, được chọn xác suất riêng cho từng đoạn và bỏ qua giới hạn thuộc tính. Hai phép gán theo bản sạch đều trượt clip. Không tính đây là mức tăng của V5.
+
+Đây là ảnh chụp ở mốc r09. Các vòng sau phải được ghi vào Git và phản biện trước khi nâng phiên bản.

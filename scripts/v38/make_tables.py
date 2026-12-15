@@ -185,25 +185,56 @@ def section(run, macros):
             run+'_paired.tex':table(pq,[a for a in controls+names if a!='A0'])}
 
 
+def diagnostic(macros):
+    run='r09'
+    spec,result,proof=(committed(run,name) for name in ('protocol','result','receipts'))
+    assert spec['run_id']==result['version']==run
+    assert proof['protocol_commit']==SOURCES[run,'protocol'][1]
+    assert SOURCES[run,'protocol'][2]==proof['protocol']==result['protocol']
+    assert proof['proof']['payload']==SOURCES[run,'result'][2]
+    assert result['decision']=={'proposed':None,'eligible':[],'status':'diagnostic_only'}
+    assert result['technical']['passed'] and result['sources']==macros['Sources']
+    g=result['geometry']
+    rows=[]
+    for name in spec['operating_points']:
+        x=g['anchors'][name]
+        gap=x['gap']
+        assert gap['valid_draws']==result['draws']
+        row=[name,*[fmt(x[k],5) for k in ('pq','ssim','control','upper')],fmt(gap['point'],5),
+             interval_item(gap,'interval95',5), interval_item(gap,'simultaneous_screen',5)]
+        rows.append(' & '.join(row)+LINE)
+    q=g['anchors']['t35k5']['gap']
+    macros.update(GeomControls=len(spec['controls']),GeomQueries=len(rows),
+                  GeomThreshold=re.search(r'exceeds ([.0-9]+) SSIM',spec['decision']).group(1),
+                  GeomGap=fmt(q['point'],6),GeomLower=fmt(q['simultaneous_screen'][0],6),
+                  GeomFloor=fmt(min(q['leave_source_out'].values()),6),
+                  GeomCeiling=fmt(max(q['leave_source_out'].values()),6),
+                  OracleRaw=fmt(result['guards']['upper_raw']['clip']['guard'],5),
+                  OracleCorrected=fmt(result['guards']['upper_corrected']['clip']['guard'],5),
+                  OracleMix=fmt(result['matched']['upper_corrected']['simple']['estimate'],6),
+                  DiagCount=spec['counting']['new_diagnostic_assignments'])
+    return {'r09_geometry.tex':'\n'.join(rows)+'\n'}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
-        files.update(section(r,macros))
+        files.update(diagnostic(macros) if r=='r09' else section(r,macros))
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
-         'Keep this file separate from the blinded manuscript. U, D and M refer to utility, structure and modulation respectively. '
+         'Keep this file separate from the blinded manuscript. U, D, M and G denote utility, structure, modulation and the diagnostic bound respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

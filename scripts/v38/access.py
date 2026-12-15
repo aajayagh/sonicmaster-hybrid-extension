@@ -41,7 +41,7 @@ def reader(user, want, *, marker=marker, record=record):
     print(user, '8 registered files visible')
 
 
-def change(user, grant, *, marker=marker, record=record, validation=False):
+def change(user, grant, *, marker=marker, record=record, validation=False, wave11=False):
     op = 'grant' if grant else 'revoke'
     assert not marker(user, op).exists()
     assert marker(user, 'grant').exists() is (not grant)
@@ -49,6 +49,13 @@ def change(user, grant, *, marker=marker, record=record, validation=False):
     api = authenticate(PRIMARY)
     meta = read(receipt('inputs'))
     dataset = GROUPS['inputs']
+    if wave11:
+        assert not validation and user in PROFILES[1:]
+        from .round11 import LOCAL as WAVE_CACHE, PROOF, WAVES
+        meta=read(WAVE_CACHE/'waves-verified.json')
+        assert meta['target']==WAVES and WAVES==PRIMARY+'/sc203-v38-r11-emb-v1'
+        assert meta['protocol']==PROOF and meta['private'] and meta['phase']=='verified'
+        dataset=WAVES.split('/')[1]
     if validation:
         from scripts.v37.pool_contract import READER, DATASET
         from .common import CACHE

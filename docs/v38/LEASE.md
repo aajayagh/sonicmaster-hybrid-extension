@@ -99,3 +99,27 @@
 ## Đã khép R09
 
 [Một biên nhận CPU](../../artifacts/10_extension/v5/post_c3b/r09/receipts.json). Đã kiểm SHA trên API của bản riêng tư v1 và mã chạy tại 06f797b. Chi phí 53,21 giây đồng hồ trong worker, không có quyền đọc mới. Không gửi lại.
+
+- 2026-12-15T13:10:26+07:00 maitvng/sc203-v38-r10-fit-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 00f97e21af5ecbb8acfeedc45f1db02f63651a23d6ccf676e0229222ead276b6.
+
+- 2026-12-15T13:12:26+07:00 hoangan269/sc203-v38-r10-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 ac262265208e876db6d2e0f3e14a2316b05438fd7d4bae801affb347950eab61.
+
+- 2026-12-15T13:12:37+07:00 doanemily/sc203-v38-r10-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 002007e7f279d0747d13a8beb05882e41cba5438debf610141968f7ee6c8f7ba.
+
+- 2026-12-15T13:12:48+07:00 nthkhanh/sc203-v38-r10-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 93acf5841a109546baf35d759d3acc31dc9bd6cccc0c96ea8737161755d44535.
+
+- 2026-12-15T13:13:04+07:00 hoangan269/sc203-v38-r10-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 8cf725ea89390220826e73d69b9a6a1466c9b6ae0df37e06048d42e65e5256e4.
+
+- 2026-12-15T13:13:14+07:00 doanemily/sc203-v38-r10-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 01684a65dd5c977e56594483c44f2315c2cad13337b2c56904c1174465358788.
+
+- 2026-12-15T13:13:26+07:00 nthkhanh/sc203-v38-r10-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 99675825198dbedc1545aa8769156057b5ba646481943dc546cfca1d7c896d38.
+
+- 2026-12-15T13:13:37+07:00 doanemily/sc203-v38-r10-part0-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 58208e8276800ced2685cc7ee712632d26e741eb22b0514a83b69ae8df5ebf2b.
+
+- 2026-12-15T13:13:47+07:00 nthkhanh/sc203-v38-r10-part4-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 1c54abec7fe95bcff44eb88888141094a961ab11507d28f8f15f23af7836416e.
+
+- 2026-12-15T13:17:20+07:00 maitvng/sc203-v38-r10-summary-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 fe2c615bb550745686a54ed2e5ded763d5dfca6f5bb199d81dbb8e4019bcca38.
+
+## Đã khép R10
+
+[Mười biên nhận](../../artifacts/10_extension/v5/post_c3b/r10/receipts.json) gồm fit và tổng hợp trên maitvng cùng tám phần FAD trên ba tài khoản còn lại. Tổng thời gian trong worker 522,55 giây CPU, không GPU. Ba quyền đọc embedding đã đóng và có 403. Không có yêu cầu gửi lại hoặc quyền cần thu. Mọi tệp mô hình và mặt nạ lưu riêng.

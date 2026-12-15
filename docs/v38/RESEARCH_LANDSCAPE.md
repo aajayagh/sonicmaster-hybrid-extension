@@ -51,3 +51,7 @@ ISMIR 2027 có [lịch dự kiến](https://ismir2027.ismir.net/) và đúng ch�
 ### R2 · Quy tắc đổi hướng
 
 R06–r08 trượt biên mạnh. [R09](SELF_REVIEW_R09.md) cho thấy một điểm có cận lạc quan đủ lớn để khảo sát học một luật mới. [Tổng hợp ngoài fold](../../learn/v38_10_training.md) dùng đúng 420 nguồn train và hiệu MR-STFT của crop. Dịch phân phối từ crop ngắn sang cả đoạn vẫn là nguy cơ. Giữ mốc M3 cũ, không hồi quy theo PQ và không dùng oracle r09 để tạo nhãn.
+
+### Từ quyết định theo đoạn sang điều khiển năng lượng
+
+[Đối chiếu tài liệu và phép chấm](../../learn/v38_12_temporal.md). Các công trình trước đã nghiên cứu EQ và nén theo tham chiếu. Phép kiểm tiếp theo tách tác động của hướng đổi mức và độ phân giải theo tần số, ở cả ngưỡng cố định và cùng PQ. Giới hạn của R09 chỉ áp dụng cho hai đầu ra ban đầu. R11 thay đổi đầu ra nên phải đo thật, không nội suy điểm. Kết quả không được suy thành đánh giá chủ quan.
