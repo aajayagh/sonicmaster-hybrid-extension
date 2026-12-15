@@ -31,13 +31,13 @@ Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và
 
 ### Bản dựng qua R16 với chẩn đoán R19
 
-Cờ --through r16 chốt các nghiên cứu phương pháp đến L. Từ bản này, bộ sinh còn đối chiếu chẩn đoán hậu kiểm R19 trên chính dữ liệu R16 và tự động đưa vào. Không đưa kết quả R17, R18 hoặc R20 còn thiếu vào bài. Để dựng bản trước R19 dùng đúng Git bb76313. Xem [phản biện bản có chẩn đoán](SELF_REVIEW_INFLUENCE_DRAFT.md).
+Cờ --through r16 chốt các nghiên cứu phương pháp đến L. Từ bản này, bộ sinh còn đối chiếu chẩn đoán hậu kiểm R19 trên chính dữ liệu R16 và tự động đưa vào. Không đưa kết quả R17, R18 hoặc R20 còn thiếu vào bài. Để dựng bản trước R19 dùng đúng Git bb76313. Xem [phản biện bản có chẩn đoán](SELF_REVIEW_INFLUENCE_DRAFT.md) ở b8f942a và [bổ sung ghi nhận sử dụng AI](SELF_REVIEW_DISCLOSURE_DRAFT.md).
 
-Hai lượt influence-02 và influence-03 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
+Hai lượt disclosure-01 và disclosure-02 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
 
 | Tệp | Nội dung | SHA-256 |
 |---|---|---|
-| main.pdf | 6 trang, 129 từ tóm tắt, 24 trích dẫn | 59ec06e19986cc039fc5f6f87f6f43c14a98ff2f09dd12d7cb6b5f3a5b70cc77 |
+| main.pdf | 6 trang, 129 từ tóm tắt, 24 trích dẫn | 3d27c5abe5009f9f40ef0099c93115319a9199f1c68e5e0dc27caf407af14658 |
 | supplement.pdf | 9 trang | b967876906f33593154b4d1a1fccfbd1c2055e0e697f00c211d28aa988650982 |
 | supplement.zip | 261103 byte gồm PDF phụ lục và các CSV U, D, M, Q, W, Y, V, L | d6a49d0626909fa004cca67094c3163e2c011bea18af1db9f7fab6c9ef79a7bb |
 
@@ -218,3 +218,9 @@ Ba mạng R20 đã qua [kiểm riêng](SELF_REVIEW_R20_TRAINING.md). [Biên nh�
 ### Kiểm bảng ghép screen07
 
 [Danh sách kiểm](SELF_REVIEW_SCREEN07_DESIGN.md) dẫn tới giao thức, mã ghép và phép kiểm FAD. `"$P" -B -m unittest scripts.v38.test_screen07` kiểm cấu trúc với mã nguồn đã commit mà không cần mở audio hoặc chạy lại phép đo. Phiên tính toán thuộc CPU riêng trên Kaggle. Không gắn kho dữ liệu, mô hình hoặc kết quả của hệ thống thật.
+
+Sau [lỗi kiểm kiểu trả về](../../artifacts/10_extension/v5/post_c3b/screen07/failure.json), chỉ [bản sửa đã đăng ký](../../artifacts/10_extension/v5/post_c3b/screen07/repair.json) dùng thư mục screen07-repair1. Không chạy lại r1. Kiểm cả nhánh trả trực tiếp và trường hợp trả từ một lô khác trước khi sử dụng.
+
+### Đối chiếu kết quả R17
+
+Từ bộ đệm riêng đã thu đủ, dùng `scripts.v38.audit17` và `scripts.v38.report17` để so bản xuất với [biên nhận](../../artifacts/10_extension/v5/post_c3b/r17/receipts.json). Không gửi lại phiên. SHA-256 của [kết quả](../../artifacts/10_extension/v5/post_c3b/r17/result.json) là `c7e377a4595fe434490d81954f9144730d03295f35c4cf2fb63195f2de25e1a4`. Từ Git, `"$P" -B -S -m scripts.v38.eligibility --through r17` kiểm lại các điều kiện chọn và `scripts.v38.interpret17.assessments` xử lý riêng các khoảng ở nhóm stereo. KTC FAD trong [bảng](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md) dùng paired_percentile_ci95. Giữ trường ci95 của jackknife riêng. [Thuyết minh](SELF_REVIEW_R17.md).

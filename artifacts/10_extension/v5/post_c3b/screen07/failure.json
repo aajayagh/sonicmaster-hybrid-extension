@@ -1,0 +1,28 @@
+{
+  "role": "panel_parity",
+  "remote": {
+    "ref": "gianghuongtruong/sc203-v38-screen07-r1",
+    "version": 1,
+    "sha256": "ce566b9e3a412561694210b01c4c9192332a22dcebacf6e34c2b8171edab1d01",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "protocol_commit": "c49256a41dfe2e55dd8d4aec5eb916712933ef8a",
+  "protocol": "e79f7dd633926e98be2dbfb85251db1b27c8aa15924794789bc1011eae7eae8e",
+  "metadata": "f6cad5a68e14a89804b79b2e203bc54e2345ef302ffeb06fb9deeb23d8917d21",
+  "build": "157d2dff13c94a6221140c98e07c15cf85cff2dc4d3c2612c622af33cbd3a83d",
+  "owner": "gianghuongtruong",
+  "lease": "2026-12-16T03:15:31+07:00",
+  "acknowledged": "2026-12-16T03:15:34+07:00",
+  "cpu_active": 0,
+  "gpu_active": 0,
+  "log_sha256": "39dcfd993e2849a09e57b297f18fc328067b959edd8b631282bf1333eb49bc38",
+  "status": "ERROR",
+  "scored": 0,
+  "completed_cases": 0,
+  "output_files": 0,
+  "worker_seconds": null,
+  "summary": "An incorrect tuple return from JoinedPanel.resolve for direct systems failed exact array equality (screen07_worker.py line 88) before any pooled distance or case output. No actual data used.",
+  "checked": "2026-12-16T03:17:30+07:00"
+}

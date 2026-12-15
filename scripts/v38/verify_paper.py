@@ -75,6 +75,12 @@ def verify(left,right,*,cache=None,public=False):
         for name,path in files.items():
             require(package.read(name)==path.read_bytes(), 'archive mismatch '+name)
     page=subprocess.check_output(['pdftotext','-raw','-f','1','-l','1',str(left/'main.pdf'),'-'],text=True)
+    full=subprocess.check_output(['pdftotext','-raw',str(left/'main.pdf'),'-'],text=True)
+    disclosure=re.search(r'Acknowledgments(.*?)References',full,re.S)
+    require(disclosure is not None,'missing disclosure')
+    marked=' '.join(re.sub(r' \d+ *$', '',disclosure[1],flags=re.M).replace('-\n','').split())
+    require(all(w in marked for w in ('OpenAI Codex','abstract','supplement','code','figure','tables')),
+            'incomplete disclosure')
     abstract=re.search(r'Abstract +1\n(.*?)\n1\. Introduction',page,re.S)
     require(abstract,'abstract boundaries')
     words=re.sub(r' \d+ *$', '', abstract[1],flags=re.M).replace('-\n','').split()

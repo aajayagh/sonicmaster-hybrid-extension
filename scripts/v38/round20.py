@@ -400,9 +400,10 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
-                if ref.startswith((PRIMARY+'/sc203-v38-r17-',PRIMARY+'/sc203-v38-r18-')):
+                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r17|r18|screen06)-.+',ref)
+                if other:
                     from .shared_capacity import concurrent_cpu
-                    concurrent_cpu(api,ref,'r17' if '/sc203-v38-r17-' in ref else 'r18')
+                    concurrent_cpu(api,ref,other[1])
                     cpu+=1
                     continue
                 from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
@@ -419,7 +420,7 @@ def submit(key, *, retry=False):
                     cpu+=1
         assert gpu+int(j['gpu'])<=2 and cpu+int(not j['gpu'])<=5
         if key in RENDERS and not (prior_round.collected('summary')/'proof.json').exists():
-            assert sum(ref.startswith(owner+'/sc203-v38-r20-') for ref in live)<4
+            assert sum(ref.startswith((owner+'/sc203-v38-r20-',owner+'/sc203-v38-screen06-')) for ref in live)<4
         if j['gpu']:
             assert snap['quota']['available_hours']>=4*(gpu+1)
             assert snap['owner']==owner

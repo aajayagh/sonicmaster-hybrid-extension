@@ -44,7 +44,7 @@ def main():
             'budget or input')
     require(proof['role']==data['stage'],'role')
     verify_result(data,spec)
-    receipt=dict(protocol_commit=rev,proof=proof,remote=remote,acknowledged=ack['acknowledged'],
+    receipt=dict(prior_error=spec['repair']['failure'],protocol_commit=rev,proof=proof,remote=remote,acknowledged=ack['acknowledged'],
         lease=ticket['time'],metadata=pin['metadata'],gpu_seconds=0,gpu_free=ticket['quota']['available_hours'],
         cpu_worker_wall_seconds=proof['elapsed'])
     hold(RUN/'result.json',(OUT/'result.json').read_bytes())

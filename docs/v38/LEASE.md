@@ -374,3 +374,31 @@ R16 đã [kiểm đủ 17 phiên](../../artifacts/10_extension/v5/post_c3b/r16/r
 - 2026-12-16T02:48:11+07:00 maitvng/sc203-v38-r18-real18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 972f9db334a4937bf2f122d6dab4a45f92bf0e7b8c374a8b14f74022e796659f.
 
 - 2026-12-16T02:50:50+07:00 maitvng/sc203-v38-r18-level18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 f12a0dd98a55bc731e83d11e5610a377c4ab2b199450353ebeea257f2981c42e.
+
+- 2026-12-16T03:15:31+07:00 gianghuongtruong/sc203-v38-screen07-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 ce566b9e3a412561694210b01c4c9192332a22dcebacf6e34c2b8171edab1d01.
+
+[screen07 r1](../../artifacts/10_extension/v5/post_c3b/screen07/failure.json) được xác nhận gửi 03:15:34 ngày 16/12 VN. Phiên riêng, CPU, không mạng, không gắn kho. Kết thúc lỗi kiểm kiểu trả về, không có tệp kết quả, chưa hoàn thành phép thử đầu tiên. Không tính thời gian chưa biết vào số đã đo. Dự phòng một giờ cho r1. [Bản sửa](../../artifacts/10_extension/v5/post_c3b/screen07/repair.json) có phiên riêng. Không gửi lại r1.
+
+- 2026-12-16T03:22:41+07:00 hoangan269/sc203-v38-r17-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 1170d168778e0eb0156666827b038d37ffad466582a9645595d7ebaa521045b8.
+
+- 2026-12-16T03:23:04+07:00 hoangan269/sc203-v38-r17-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 aa9b3a92c215f99e680c5b7dbfcf7ea87e65ff5c4b8a5a916a33ff0f2a823698.
+
+- 2026-12-16T03:24:01+07:00 doanemily/sc203-v38-r17-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 ceb0f77b8d07c29f8eff310efd6df45c82a2826b94fb7e6f4b47cd7aa6154209.
+
+- 2026-12-16T03:24:22+07:00 doanemily/sc203-v38-r17-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 3ae6df9d4fe1c03e207b5efc5d2a60c0fefd6a89277f5cfb5649cdbe95f6bdb8.
+
+- 2026-12-16T03:25:16+07:00 nthkhanh/sc203-v38-r17-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 e377a151eec4b64728eb8628d59fc5c8ed5f5af6ab3a6889b359a7eb6b1a7e34.
+
+- 2026-12-16T03:25:37+07:00 nthkhanh/sc203-v38-r17-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 004b456e8ce95780faa616b595d89e89f65960a095181308777af942e96584a2.
+
+- 2026-12-16T03:26:22+07:00 hngnguynqucc/sc203-v38-r17-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 71441b4faccff5f8266b1d1f558f213d90b965f2db7586920d48a17419c3b433.
+
+- 2026-12-16T03:26:36+07:00 hngnguynqucc/sc203-v38-r17-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 74c35669a4531cdf98071c5850b88e6cd9252bb08b7a7a8fb23b48e04dc51c76.
+
+R17 có đủ năm kết xuất và tám phần FAD cùng mã băm thứ tự resampling. Cả bốn tài khoản được thu hồi ngay theo từng cặp và xác minh 403, chủ gốc đọc lại kho 14428140 riêng tư không cộng tác viên. [Bằng chứng](ACCESS.jsonl). Lần đọc đầu tiên khi đang tải kho trả 403 trên chủ gốc, đã kiểm lại sau xác nhận tạo và không gửi trùng.
+
+- 2026-12-16T03:30:07+07:00 maitvng/sc203-v38-r17-summary-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 46ce57e78d37d74706235e1527203b292d8fdab817ca5cb56843769dfb839bb4.
+
+- 2026-12-16T03:38:20+07:00 maitvng/sc203-v38-r18-simple18-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 72bfccb6764c8689783fedb8adceb9bb2124d03ee964d134ee728ac92ccf92b8.
+
+R17 đủ 14 phiên có biên nhận, không còn quyền tạm. Hai lần kiểm danh mục trước simple18 gặp HTTP 429, cả hai dừng trước intent và lệnh gửi. Kiểm kê tiếp theo thành công với 257 mục, sau đó simple18 được xác nhận 03:38:24. Đã đọc lại cả năm trạng thái đang chạy lúc 03:38:29. Không gửi lại.

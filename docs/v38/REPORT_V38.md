@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R16, 26/33 ứng viên đạt các cổng điểm, 3/33 vượt cận SSIM ở cùng PQ, không có ứng viên đạt cả hai. h100k5 của R16 chỉ trượt clip. Bỏ một nguồn sẽ đảo kết luận, vì vậy giữ đầy đủ 80 nguồn trong kết quả và báo riêng độ nhạy. [Phản biện R16](SELF_REVIEW_R16.md) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r16/review_tables.md). R17 và R18 đang đo, R20 đã học xong.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đến R17, 28/35 ứng viên đạt các ngưỡng tuyệt đối, 3/35 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R17](SELF_REVIEW_R17.md) khắc phục lỗi độ rộng stereo của cách lấy trung bình ở R15, nhưng chưa vượt 167 đối chứng ở cùng PQ. [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md). R18 đang đo, R20 đã học xong.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -273,3 +273,20 @@ Qua R06–R16 có 11 vòng, 174 biến thể đăng ký, 158 được đo một 
 ## Phạm vi kết quả và phần đang thực hiện
 
 Bản [tiếng Anh](paper/main.pdf) và [phụ lục](paper/supplement.pdf) dùng kết quả R06–R16 cùng chẩn đoán R19, đã [phản biện riêng](SELF_REVIEW_INFLUENCE_DRAFT.md). Đã kiểm bốn đầu ra R17, còn một đối chứng chưa xong. R18 đã học xong, đang đo. [R20](SELF_REVIEW_R20_TRAINING.md) học ba bộ tham số, đã đóng các quyền đọc, chưa có phép so chất lượng. Tổng số phương án đăng ký qua R20 là 189 trong 15 vòng, gồm cả các vòng chưa đủ dữ liệu. Chưa có xác nhận mới hoặc kết quả Official Test.
+
+## R17 · Có thể giữ độ rộng stereo sau khi lấy trung bình không?
+
+**Có trên tiêu chí RMS của Val.** Cả hai ứng viên đều qua cổng điểm và không đổi quyết định khi bỏ lần lượt từng bản thu. Dù vậy, cả hai đều thiếu bằng chứng về lợi ích cấu trúc khi so với tập đủ 167 đối chứng ở cùng PQ. [Phản biện riêng](SELF_REVIEW_R17.md) · [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) · [Các bảng và phép cắt bỏ](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md).
+
+Kênh tổng lấy từ cả bốn dự đoán đã hoàn nguyên, bằng trung bình dạng sóng ở b100k5 hoặc gộp công suất ở e100k5. Kênh hiệu chỉ lấy từ cặp giữ thứ tự kênh. Có 80 bản thu, 560 đoạn, 10.000 lượt bootstrap ghép theo bản thu, seed 42. Cả hai có miền so khớp đầy đủ trong mọi lượt. Ngưỡng quyết định là cận dưới đã điều chỉnh trên hai ứng viên, dùng phân vị 0,0125.
+
+| Hệ | ΔPQ với A0 [KTC 95%] | ΔSSIM với A0 [KTC 95%] | ΔSSIM cùng PQ [KTC 95%] | Cận dưới |
+|---|---|---|---|---|
+| b100k5 | −0,023399 [−0,057598, +0,004841] | +0,194235 [0,180703, 0,207795] | +0,000124 [−0,002728, +0,000344] | −0,003560 |
+| e100k5 | −0,023175 [−0,057062, +0,005115] | +0,194120 [0,180593, 0,207668] | +0,000231 [−0,002601, +0,000564] | −0,003400 |
+
+Trên 81 đoạn gắn thẻ stereo từ 47 bản thu, tỷ số lỗi stereo giảm từ 0,331704 ở g100k5 xuống 0,014600 ở b100k5 và 0,014605 ở e100k5. Cả ba điều kiện mô tả đã đăng ký đều phù hợp với hiện tượng triệt tiêu ở kênh hiệu khi lấy trung bình. Tuy nhiên, e100k5 có khoảng cách ma trận phổ lớn hơn power17 ở cùng kênh tổng, chênh +0,031164 [0,018779, 0,047706]. Độ rộng theo RMS chỉ đo một khía cạnh của không gian. Chưa có đánh giá nghe.
+
+So với M0, b100k5 tăng PQ +0,022364 [0,018306, 0,027158] và SSIM +0,003269 [0,002768, 0,003841]. Khi so với teacher17, chênh SSIM chỉ còn +0,000046 [−0,000043, +0,000192]. Cả hai nghiệm khớp dùng trên 97% teacher17. Không đổi đối chứng thành ứng viên. [KTC của FAD trên hiệu ghép](../../artifacts/10_extension/v5/post_c3b/r17/fad_intervals.csv) từ embedding gộp được ghi riêng.
+
+Đã đối chiếu [14 phiên](../../artifacts/10_extension/v5/post_c3b/r17/receipts.json), 27.003,5255 giây CPU, 0 giây GPU mới do dùng lại dự đoán R15. Bốn quyền tạm đều đã đóng, xác minh 403. Đến hết R17 có 12 vòng, 179 biến thể đăng ký, 163 đo ít nhất một phần, 159 phân tích đủ gồm 35 ứng viên, 122 đối chứng và hai lựa chọn chẩn đoán. Qua giao thức R20 vẫn có tổng cộng 189 phương án đăng ký trong 15 vòng. Không lấy các vòng chưa gộp làm kết quả.

@@ -98,3 +98,7 @@ Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md).
 ## Kiểm chuỗi đo cho một tập mới
 
 [screen07](SELF_REVIEW_SCREEN07_DESIGN.md) kiểm đối chiếu lô theo khóa và công thức FAD trên dữ liệu dựng. Đã đóng gói screen06. Giữ chỗ gộp R17, chưa tính lại các đặc trưng bị thiếu trên dữ liệu thật. Nếu có ứng viên R2 đạt, đọc lại phép so và lập biên bản R6 trước quyết định xác nhận. Nếu chưa đạt, giữ thứ tự R18 và R20. Không thay đổi các cánh sau khi đã có kết quả R17.
+
+## Sau R17
+
+[Phản biện R17](SELF_REVIEW_R17.md) cho thấy một cách xử lý có thể làm giảm sai số độ rộng trong khi khoảng cách ma trận phổ lại tăng. Đưa cả hai số vào bản thảo, phân biệt chẩn đoán với phép chọn. Đóng họ ghép kênh, không chỉnh mức gộp. Ưu tiên kiểm R18 với 173 đối chứng rồi R20 với 178 đối chứng. Không chuyển phương pháp chỉ để né một nguồn. Song song, rà lại tính tái lập của đối chứng cho một tập xác nhận hoàn toàn mới. Chỉ mở R3 sau khi một ứng viên đã qua cả hai phép kiểm và được phản biện riêng.

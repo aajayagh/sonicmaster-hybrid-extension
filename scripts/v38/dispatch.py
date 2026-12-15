@@ -116,17 +116,56 @@ runpy.run_module({module!r},run_name='__main__')
     print(key, owner, len(code), digest(folder/'kernel.py'), flush=True)
 
 
+def last_inventory(owner):
+    """Last complete listing only. Failed checks and leases are never snapshots."""
+    snapshots = list(LOCAL.parent.glob('*/inventory/'+owner+'-*.json'))
+    if snapshots:
+        latest = read(max(snapshots, key=lambda p: p.stat().st_mtime_ns))
+        meta = latest['summary']
+        assert meta['owner'] == owner and meta['count'] == len(latest['jobs'])
+        return latest['jobs']
+    originals = sorted(LOCAL.parent.glob('inventory-*-'+owner+'.json'))
+    return read(originals[-1])['jobs'] if originals else {}
+
+
+def verified_terminal(ref):
+    # The catalog sometimes omits numeric IDs. In that case insist on our
+    # exact immutable private v1 receipt as well as an unchanged run timestamp.
+    match = re.fullmatch(r'[^/]+/sc203-v38-(r\d+)-([a-z0-9]+)-r1', ref)
+    if not match:
+        return False
+    run, key = match.groups()
+    root = LOCAL.parent/run
+    folder = root/'collected'/key
+    ack = root/'submitted'/ref.split('/')[-1]
+    if not all(p.is_file() for p in (ack, folder/'remote.json', folder/'proof.json')):
+        return False
+    remote, ticket = read(folder/'remote.json'), read(ack)
+    return (remote.get('ref') == ref == ticket.get('ref') and remote.get('version') == 1
+            and remote.get('private') is True and remote.get('internet') is False
+            and bool(ticket.get('job_sha')) and remote.get('sha256') == ticket['job_sha'])
+
+
+def reusable(ref, version, cache):
+    previous = cache.get(ref)
+    if not previous or previous[0] != version or previous[1] not in TERMINAL:
+        return False
+    if not version[2] or version[2] in ('2010-04-01 00:00:00', 'None'):
+        return False
+    if version[2][:10] < '2026-12-15':
+        return True
+    return previous[1] == 'COMPLETE' and '/sc203-v38-' in ref and verified_terminal(ref)
+
+
 def inventory(api, owner, *, folder=LOCAL):
     check()
     catalog = listing(api)
-    originals = sorted(LOCAL.parent.glob('inventory-*-'+owner+'.json'))
-    cache = read(originals[-1])['jobs'] if originals else {}
+    cache = last_inventory(owner)
     current = {}
     live = {}
     for ref, version in catalog.items():
-        previous = cache.get(ref)
-        if previous and previous[0] == version and previous[1] in TERMINAL and version[2][:10] < '2026-12-15':
-            status = previous[1]
+        if reusable(ref, version, cache):
+            status = cache[ref][1]
         else:
             status = state(api, ref)
         current[ref] = [version, status]

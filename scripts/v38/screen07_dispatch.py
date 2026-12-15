@@ -1,5 +1,6 @@
 """Coordinator for the private, unscored control check."""
 import ast
+import copy
 import base64
 import contextlib
 import fcntl
@@ -24,9 +25,12 @@ from .round07 import verify_remote
 
 OWNER='gianghuongtruong'
 RUN=old.RUN.parent/'screen07'
-PROOF='e79f7dd633926e98be2dbfb85251db1b27c8aa15924794789bc1011eae7eae8e'
-LOCAL=old.LOCAL.parent/'screen07'
-SLUG='sc203-v38-screen07-r1'
+PARENT='e79f7dd633926e98be2dbfb85251db1b27c8aa15924794789bc1011eae7eae8e'
+PROOF='ac06ff2186d194645c571fd46327f283715eee9ab6dcd4844012285005beae0f'
+FILE=RUN/'repair.json'
+ORIGINAL=old.LOCAL.parent/'screen07'
+LOCAL=old.LOCAL.parent/'screen07-repair1'
+SLUG='sc203-v38-screen07-r2'
 REF=OWNER+'/'+SLUG
 PKG=LOCAL/'packages'/SLUG
 OUT=LOCAL/'collected'
@@ -35,9 +39,26 @@ TICKET=LOCAL/'intent.json'
 ACK=LOCAL/'ack.json'
 
 
+def verify_repair(spec):
+    base=read(RUN/'protocol.json')
+    bad=read(RUN/'failure.json')
+    repaired=copy.deepcopy(spec)
+    meta=repaired.pop('repair')
+    assert meta['protocol']==bad['protocol']==digest(RUN/'protocol.json')==PARENT
+    assert meta['registration']==bad['protocol_commit'] and meta['failure']==digest(RUN/'failure.json')
+    assert meta['old_ref']==base['compute']['ref']==bad['remote']['ref']
+    assert meta['attempt']==1 and bad['completed_cases']==bad['output_files']==bad['scored']==0
+    assert bad['status']=='ERROR' and bad['checked']<=spec['registered_vn']
+    repaired['compute']['ref']=meta['old_ref']
+    repaired['registered_vn']=base['registered_vn']
+    repaired['payload']['scripts/v38/panel_join.py']=meta['original_module']
+    assert repaired==base
+    return bad
+
+
 def protocol(remote=True):
     check()
-    path=RUN/'protocol.json'
+    path=FILE
     assert digest(path)==PROOF
     rel=str(path.relative_to(ROOT))
     rev=git('log','-1','--format=%H','--',rel)
@@ -46,6 +67,9 @@ def protocol(remote=True):
         tip=git('ls-remote','origin','refs/heads/codex/v5-plan').split()[0]
         subprocess.run(['git','merge-base','--is-ancestor',rev,tip],check=True)
     spec=read(path)
+    verify_repair(spec)
+    for path in (RUN/'protocol.json',RUN/'failure.json'):
+        assert git('rev-parse',rev+':'+str(path.relative_to(ROOT)))==git('hash-object',str(path))
     assert spec['id']=='screen07' and spec['compute']['owners']==[OWNER] and OWNER!='aajayagh'
     assert spec['compute']['ref']==REF
     account=read(old.PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts'][OWNER]
@@ -68,7 +92,7 @@ def package(rev,spec):
     assert {k:sha(v) for k,v in files.items()}==spec['payload']
     for k in ('scripts/v38/panel_join.py','scripts/v38/screen07_worker.py','scripts/v36/summarize_scores.py'):
         assert files[k]==subprocess.check_output(['git','show',rev+':'+k])
-    files['screen.json']=(RUN/'protocol.json').read_bytes()
+    files['screen.json']=FILE.read_bytes()
     meta=dict(id=REF,title=SLUG,code_file='kernel.py',language='python',kernel_type='script',is_private=True,
               enable_gpu=False,enable_internet=False,enable_tpu=False,competition_sources=[],
               dataset_sources=spec['compute']['dataset_sources'],kernel_sources=spec['compute']['kernel_sources'])
@@ -128,6 +152,12 @@ def submit():
         api=authenticate(OWNER)
         current,live,snap=inventory(api,OWNER,folder=LOCAL)
         assert REF not in current
+        original=verify_repair(spec)['remote']
+        assert current[original['ref']][1]=='ERROR'
+        assert verify_remote(api,original['ref'],original['sha256'],cpu=True)==original
+        assert not any(p.files for p in output_pages(api,original['ref']))
+        assert read(ORIGINAL/'ack.json')['job_sha']==original['sha256']
+        assert (D/'LEASE.md').read_text().count(original['ref']+' · CPU')==1
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','STARTING','SUBMITTED','PENDING'}
@@ -187,7 +217,7 @@ def collect():
     proof=read(OUT/'proof.json')
     require(proof['payload']==digest(OUT/'result.json') and p['build']==proof['build'],'payload')
     require(proof['revision']==p['binding']['revision'] and proof['protocol']==PROOF,'protocol')
-    require(proof['meta']==read(RUN/'protocol.json')['clean_manifest'],'input')
+    require(proof['meta']==read(FILE)['clean_manifest'],'input')
     require(0<proof['elapsed']<=3600,'budget')
     hold(OUT/'remote.json',encode(remote))
     print('verified',proof['payload'],proof['elapsed'])

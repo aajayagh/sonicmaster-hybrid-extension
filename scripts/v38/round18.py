@@ -391,9 +391,10 @@ def submit(key, *, retry=False):
                 else:
                     cpu+=1
             else:
-                if ref.startswith((PRIMARY+'/sc203-v38-r17-',PRIMARY+'/sc203-v38-r16-')):
+                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r16|r17|r20|screen06)-.+',ref)
+                if other:
                     from .shared_capacity import concurrent_cpu
-                    concurrent_cpu(api,ref,'r17' if '/sc203-v38-r17-' in ref else 'r16')
+                    concurrent_cpu(api,ref,other[1])
                     cpu+=1
                     continue
                 from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest

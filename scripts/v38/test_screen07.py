@@ -15,13 +15,13 @@ from .screen07_audit import verify_result
 class PanelParity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.spec=run.read(run.RUN/'protocol.json')
+        cls.spec=run.read(run.FILE)
         cls.files=run.dependency_files()
         cls.plans=json.loads(cls.files['plans.json'])
 
     def test_manifest_and_limits(self):
         spec=self.spec
-        self.assertEqual(run.digest(run.RUN/'protocol.json'),run.PROOF)
+        self.assertEqual(run.digest(run.FILE),run.PROOF)
         self.assertEqual({k:run.sha(v) for k,v in self.files.items()},spec['payload'])
         self.assertEqual(spec['clean_manifest'],run.sha(self.files['plans.json']))
         self.assertEqual(spec['compute']['kernel_sources']+spec['compute']['dataset_sources'],[])
@@ -33,6 +33,32 @@ class PanelParity(unittest.TestCase):
         self.assertEqual(set(self.files),{'scripts/v37/frozen_stats.py','scripts/v36/summarize_scores.py',
             'plans.json','scripts/v38/panel_join.py','scripts/v38/screen07_worker.py'})
         self.assertEqual(list(spec['panel_digests']),[p['candidate'] for p in self.plans])
+
+    def test_direct_return_and_panel_isolation(self):
+        from .panel_join import JoinedPanel
+        # Identity-only sentinels, no tensors or statistics.
+        panel=object.__new__(JoinedPanel)
+        panel._token=object()
+        panel.routes={}
+        panel.arms=panel.direct=('A0','M0')
+        direct={'A0':object(),'M0':object()}
+        for arm in panel.direct:
+            self.assertIs(panel.resolve((panel._token,direct),arm),direct[arm])
+        with self.assertRaisesRegex(ValueError,'foreign assembly'):
+            panel.resolve((object(),direct),'A0')
+
+    def test_repair_changes_only_the_direct_branch(self):
+        source=run.verify_repair(self.spec)
+        self.assertEqual(source['completed_cases'],0)
+        self.assertEqual(source['remote']['ref'],self.spec['repair']['old_ref'])
+        wrong=copy.deepcopy(self.spec)
+        wrong['tolerance']=1e-3
+        with self.assertRaises(AssertionError):
+            run.verify_repair(wrong)
+        wrong=copy.deepcopy(self.spec)
+        wrong['payload']['scripts/v38/screen07_worker.py']='a'*64
+        with self.assertRaises(AssertionError):
+            run.verify_repair(wrong)
 
     def test_plan_excludes_other_candidates(self):
         self.assertEqual(len(self.plans),4)

@@ -56,6 +56,20 @@ def precheck_entry(root,lease):
         label='denominator_parity_error'
         split,roster=cfg['data']['split_sha'],cfg['data']['metadata_registry']
         checkpoint,seed,bootstrap=cfg['model']['checkpoint_sha256'],cfg['model']['seed'],cfg['stats']['seed']
+    elif run=='screen07':
+        fix,_,_=record(root+'/repair.json')
+        repair=fix['repair']
+        check(repair['registration']==reg and repair['old_ref']==ref and repair['attempt']==1 and
+              f['completed_cases']==f['scored']==0,'screen07 initial failure')
+        check(repair['original_module']==cfg['payload']['scripts/v38/panel_join.py'] and
+              all(fix['payload'][n]==h for n,h in cfg['payload'].items() if n!='scripts/v38/panel_join.py')
+              and all(fix[k]==v for k,v in cfg.items() if k not in ('payload','compute','registered_vn')),
+              'screen07 changed technical criterion')
+        check(datetime.fromisoformat(f['acknowledged'])<=datetime.fromisoformat(f['checked'])<=
+              datetime.fromisoformat(fix['registered_vn']),'screen07 error chronology')
+        label='panel_parity_error'
+        split,roster=cfg['split'],cfg['clean_manifest']
+        checkpoint,seed,bootstrap='','',cfg['seed']
     else:
         check(run=='screen03' and f['scored']==0,'Precheck was not an unscored failure')
         label='routing_precheck_error'
@@ -111,7 +125,7 @@ def entries(through=None):
         recname='parity.json' if hold else ('receipt.json' if screen else 'receipts.json')
         precheck=None
         filename='protocol.json'
-        if name in ('screen03','r19'):
+        if name in ('screen03','screen07','r19'):
             precheck=precheck_entry(root,lease)
             seen.add(precheck['owner']+'/'+precheck['slug'])
             filename='repair.json'

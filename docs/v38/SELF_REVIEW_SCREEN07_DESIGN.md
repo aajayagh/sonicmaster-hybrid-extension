@@ -16,3 +16,9 @@
 ## Giới hạn
 
 Lệnh giải QR và SVD có thể sử dụng cùng thư viện đại số. Trường hợp dựng kiểm sự tương thích giữa hai công thức ở số chiều thấp và quy tắc sắp thứ tự các hàng. Nó không chạy CLAP, không đo cảm nhận, không kiểm soát sai số suy luận ở kích thước thật và không chứng minh hai tập độc lập. Cần kiểm tiếp mọi đầu ra khi có ứng viên, bao gồm nguồn gốc CLAP, điểm riêng, trường lỗi có điều kiện và thứ tự lô. Một phiên CPU riêng tư tối đa một giờ, không cấp quyền hoặc gắn nguồn. Không gửi lại lần thành công.
+
+## Kiểm riêng sau lỗi phiên đầu
+
+[Biên nhận r1](../../artifacts/10_extension/v5/post_c3b/screen07/failure.json) xác nhận lỗi trước khi hoàn tất trường hợp dựng đầu tiên. Khi thêm mã định danh để không ghép nhầm lô, nhánh trả hệ trực tiếp cũng bị thêm một phần tử. Kiểm so khớp chính xác với từng hàng ở dòng 88 của worker phát hiện lỗi. Không có đầu ra, không có FAD hoặc hệ thật nào được chấm.
+
+[Bản sửa kỹ thuật](../../artifacts/10_extension/v5/post_c3b/screen07/repair.json) giới hạn thay đổi ở hàm resolve. Giữ mã lô trong bộ chứa của align, trả đúng mảng ở nhánh trực tiếp và chỉ import NumPy ở nhánh dùng mặt nạ. Kiểm mới dùng hai đối tượng nhận diện riêng cho A0 và M0, buộc kết quả là chính đối tượng đầu vào và từ chối mã lô khác. Dữ liệu dựng, khóa vị trí, hạt giống, tiêu chí và toàn bộ worker giữ nguyên. Chưa coi đạt cho tới khi có kết quả kiểm của Kaggle. Giữ r1 riêng, chỉ dùng r2 sau khi xác minh đăng ký trên origin.

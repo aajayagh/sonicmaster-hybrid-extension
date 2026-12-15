@@ -91,11 +91,11 @@ class JoinedPanel:
 
     def resolve(self,block,arm):
         """One system at a time, so a full bank of routed embeddings never has to be retained."""
-        import numpy as np
         token,aligned=block
         require(token is self._token,'foreign assembly')
         require(arm in self.arms and set(aligned)==set(self.direct),'unregistered output')
         if arm in self.routes:
+            import numpy as np
             keep,target=self.routes[arm]
             return np.where(keep[:,None],aligned[target],aligned['A0'])
-        return self._token,MappingProxyType(aligned)[arm]
+        return aligned[arm]

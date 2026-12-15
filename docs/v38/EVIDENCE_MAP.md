@@ -249,3 +249,10 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 ## Phần học R20
 
 [Ba phiên học](../../artifacts/10_extension/v5/post_c3b/r20/training.json) dùng 420 nguồn train, 2.940 đoạn. [Kiểm riêng](SELF_REVIEW_R20_TRAINING.md) xác nhận trọng số, không có CI chất lượng hoặc phép chấm Val trong phần học. Chưa được dùng để kết luận phương pháp.
+
+## R17 · Dùng lại Val cho phát triển
+
+| Câu hỏi | Split và số nguồn/đoạn | Ước lượng [KTC 95%] | Kết luận và bằng chứng |
+|---|---|---|---|
+| Ghép kênh có vượt đối chứng tại cùng PQ? | Val 80/560, cùng các vòng trước | ΔSSIM b100k5 +0,000124 [−0,002728, 0,000344], e100k5 +0,000231 [−0,002601, 0,000564]. | Cả hai đạt điểm nhưng cận hiệu chỉnh âm. [Bảng](../../artifacts/10_extension/v5/post_c3b/r17/review_tables.md) · [gốc](../../artifacts/10_extension/v5/post_c3b/r17/result.json). |
+| Kênh hiệu có ảnh hưởng đến độ rộng? | Nhóm stereo Val 47/81 | Sai số b100k5 trừ g100k5 −0,145716 [−0,177502, −0,115338]. Khoảng cách ma trận e100k5 trừ power17 +0,031164 [0,018779, 0,047706]. | Có tác động mô tả, hai thước đo không đồng nhất. [Phản biện](SELF_REVIEW_R17.md). Tất cả nguồn trên đã dùng, không đủ điều kiện xác nhận. |

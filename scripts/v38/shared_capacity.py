@@ -6,6 +6,18 @@ from scripts.v37.remote import PRIMARY, check
 
 def concurrent_cpu(api, ref, other):
     check()
+    if other=='screen06':
+        from . import screen06_dispatch as m
+        if ref!=m.REF or m.OWNER!=PRIMARY:
+            raise ValueError('Unexpected spectral check')
+        ticket,ack=read(m.TICKET),read(m.ACK)
+        assert all(ack[k]==v for k,v in ticket.items())
+        assert ticket['ref']==ref and ticket['owner']==PRIMARY and not ticket['gpu']
+        pin=m.audit()
+        assert ticket['job_sha']==pin['kernel'] and pin['binding']['protocol']==m.PROOF
+        bound=verify_remote(api,ref,pin['kernel'],cpu=True)
+        assert bound==dict(ref=ref,version=1,sha256=pin['kernel'],private=True,gpu=False,internet=False)
+        return other
     if other=='r16':
         from . import round16 as m
         allowed=(*m.RENDERS,'summary')

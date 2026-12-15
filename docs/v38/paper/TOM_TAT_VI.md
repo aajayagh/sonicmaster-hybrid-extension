@@ -27,4 +27,4 @@ Có 174 phương án đăng ký trong 11 vòng qua R16. Đã đo ít nhất mộ
 
 R17, R18 và R20 đã đăng ký riêng, chưa đưa vào bản này. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_INFLUENCE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_DISCLOSURE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
