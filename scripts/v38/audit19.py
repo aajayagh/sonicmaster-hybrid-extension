@@ -17,6 +17,19 @@ def check_interval(row):
         require(math.isfinite(lo) and math.isfinite(hi) and lo<=hi,'interval')
 
 
+def archived_check(row,baseline,tol):
+    require(row['valid_draws']==10000-baseline['undefined'] and baseline['loo_undefined']==0,
+            'resampling domain')
+    a,b=row['ci95'],baseline['ci95']
+    require((a is None)==(b is None),'interval availability')
+    if a is not None:
+        require(len(a)==len(b)==2 and all(abs(x-y)<=tol for x,y in zip(a,b)),'interval parity')
+    values=list(baseline['leave_source_out'].values())
+    require(len(values)==baseline['sources'] and abs(min(values)-row['omit_min'])<=tol
+            and abs(max(values)-row['omit_max'])<=tol,'sensitivity bounds')
+    require(any(abs(row['dominant_omitted']-value)<=tol for value in values),'unknown omission')
+
+
 def verify(data,spec):
     require(data['stage']=='denominator_diagnostic' and data['version']=='r19','role')
     require(data['protocol']==PROOF and data['decision']==dict(status='diagnostic_only',eligible=[],proposed=None),
@@ -44,9 +57,15 @@ def verify(data,spec):
         for k,r in item['arms'].items():
             check_interval(r)
             baseline=previous['guards'][k][tag]
+            archived_check(r,baseline,spec['tolerance'])
             require(abs(r['estimate']-baseline['guard'])<=spec['tolerance'],'guard changed')
             require(r['other_flips']+int(r['dominant_flips'])==baseline['flips'],'omission drift')
+            limit=spec['metrics']['absolute_gate']['guard_ratio_max']
+            require(r['dominant_flips']==((r['estimate']>limit)!=(r['dominant_omitted']>limit)),
+                    'reversal direction')
             groups=r['conditional']
+            require([v['n'] for v in groups]==[v['n'] for v in item['arms']['A0']['conditional']],
+                    'resample partition')
             require([v['copies'] for v in groups]==['none','once','repeated'],'conditional bins')
             require(sum(v['n'] for v in groups)==10000 and all(0<=v['above']<=v['n'] for v in groups),
                     'conditional counts')
@@ -59,6 +78,14 @@ def verify(data,spec):
             check_interval(row)
             require(abs(row['estimate']-item['arms'][a]['estimate']+item['arms'][b]['estimate'])
                     <=spec['tolerance'],'contrast')
+    require(data['technical']['max_drift']==max(v['max_drift'] for v in data['attributes'].values()),
+            'worst drift')
+    clip=data['attributes']['clip']
+    if clip['marked_is_dominant']:
+        marked=read(RUN.parent/'r16/influence.json')['flips'][0]['source']
+        for arm,r in clip['arms'].items():
+            omit=previous['guards'][arm]['clip']['leave_source_out'][marked]
+            require(abs(omit-r['dominant_omitted'])<=spec['tolerance'],'marked source identity')
     return True
 
 

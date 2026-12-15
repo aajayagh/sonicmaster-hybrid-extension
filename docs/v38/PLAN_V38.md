@@ -86,3 +86,7 @@ Giữ thứ tự xem xét ứng viên theo vòng. [R18](SELF_REVIEW_R18_DESIGN.m
 ## Sau phản biện bản L
 
 [Phản biện](SELF_REVIEW_L_DRAFT.md) đặt ưu tiên kiểm trực tiếp cơ chế trên R17 và R18. [R19](../../artifacts/10_extension/v5/post_c3b/r19/repair.json) chỉ kiểm giải thích về mức ảnh hưởng, với bản PCM24 đúng nguồn. Kết quả chẩn đoán không cấp quyền chọn. Chuẩn bị hướng kế tiếp dùng sai số trên train và kiểm từng thành phần độc lập, giữ nguyên rào cản stereo, PQ và thuộc tính. Không điều chỉnh theo đoạn đã xác định. Đích vẫn là một phép xác nhận đã đăng ký trên dữ liệu hoàn toàn mới.
+
+## Sau kiểm chẩn đoán R19
+
+Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md). Giữ nguyên thứ tự ưu tiên của R17 và R18. [R20](SELF_REVIEW_R20_DESIGN.md) có thể học độc lập khi chủ gốc đang chấm. Kiểm riêng từng tài khoản sau khi thu và đối chiếu quyền tạm trước lượt tiếp. Chỉ gộp sau khi đã khóa bằng chứng R18. Khi có ứng viên đạt R2, tách hoàn toàn phần xác nhận, ưu tiên khóa dữ liệu, tác quyền, tiêu chí so cùng PQ, phép kiểm trùng và mã xử lý mới.

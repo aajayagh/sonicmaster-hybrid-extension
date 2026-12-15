@@ -219,9 +219,9 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15','r16','r18','screen04')
+        mixed=name in ('r13','r15','r16','r18','r20','screen04')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
-        if name in ('r15','r16','r18'):
+        if name in ('r15','r16','r18','r20'):
             stage='extraction' if name=='r15' else 'training'
             early,_,early_sha=record(root+'/'+stage+'.json')
             prefix=1 if name=='r15' else 3
@@ -241,8 +241,8 @@ def entries(through=None):
             check(cfg['inputs']['r15_extraction']==record(BASE+'/r15/extraction.json')[2] and
                   all(s['proof']['views_sha']==cfg['inputs']['view_manifest'] for s in systems[:5]),
                   'R17 reuses registered views')
-        if name in ('r16','r18'):
-            prior='r15' if name=='r16' else 'r17'
+        if name in ('r16','r18','r20'):
+            prior={'r16':'r15','r18':'r17','r20':'r18'}[name]
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],name+' allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,name+' devices')
             check(result['technical']['networks']==rec['networks']=={
@@ -257,8 +257,13 @@ def entries(through=None):
                 learner=cfg['predictors'][part['role']]
                 check(part['predictor']==learner and part['network_sha']==rec['networks'].get(learner),
                       name+' render assignment')
-                check(learner is not None or (name=='r18' and part['role']=='simple18'),
+                check(learner is not None or (name,part['role']) in {('r18','simple18'),('r20','mean20')},
                       'invalid parameter-free control')
+                if name=='r20':
+                    if part['role']=='free20':
+                        check(part['conservation_n']==0 and part['conservation_max'] is None,'R20 free control')
+                    else:
+                        check(part['conservation_n']==560 and 0<=part['conservation_max']<=1e-5,'R20 energy check')
         if name=='r15':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R15 allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]+[False]*14,'R15 device roster')
@@ -299,7 +304,7 @@ def entries(through=None):
             check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
             seen.add(ref)
             is_fold=name=='r13' and p['role'].startswith('fold')
-            network_fit=name in ('r16','r18') and p['role'] in cfg['train']['owners']
+            network_fit=name in ('r16','r18','r20') and p['role'] in cfg['train']['owners']
             if network_fit:
                 check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
                       name+' training assignment')

@@ -239,3 +239,9 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 |---|---|---|---|
 | Sai số M0 ở ví dụ thay đổi quyết định | Val R16, một đoạn trong nhóm clip 63 nguồn và 96 đoạn | [Số của panel0](../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) là 0,00097698. Trích dẫn cũ dùng c3b 0,00240076. Đây là một ô đã ghi, không có CI riêng. | [R16](SELF_REVIEW_R16.md) dùng panel0 khi gộp. Giữ toàn bộ nguồn. |
 | Có thể phân rã theo mẫu số chưa | Val R16, 80 nguồn và 560 đoạn, 15 thuộc tính | [r1 lỗi](../../artifacts/10_extension/v5/post_c3b/r19/failure.json), không có tệp trả về hoặc CI mới | Chưa kết luận. [Sửa riêng dãy M0](../../artifacts/10_extension/v5/post_c3b/r19/repair.json). Không thêm nguồn hoặc biến thể. |
+
+## Chẩn đoán R19 đã gộp
+
+| Câu hỏi | Dữ liệu đã chạm | Kết quả | Diễn giải |
+|---|---|---|---|
+| Một bản thu chiếm đa số mẫu số clip? | Val R16, 63/96 trên 80/560 | 86,87% cho nguồn từng đảo kết luận. Do mô tả mẫu nên không báo CI của nồng độ. h100k5 trừ M0 +0,021607 [0,004119, 0,026168]. | Có, chỉ ở clip trong 15 thuộc tính. [Bảng](../../artifacts/10_extension/v5/post_c3b/r19/concentration.csv) · [phép so](../../artifacts/10_extension/v5/post_c3b/r19/result.json) · [phản biện](SELF_REVIEW_R19.md). Không có phương pháp mới hoặc xác nhận. |

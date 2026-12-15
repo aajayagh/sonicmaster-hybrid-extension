@@ -100,3 +100,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Mẫu số trong tỷ số sai số
 
 [Hill, Jost và Efron](../../learn/v38_23_denominator.md) cung cấp cách đọc mức tập trung và ảnh hưởng, không chứng minh thuộc tính nào cần loại. [Thiết kế R19](SELF_REVIEW_R19_DESIGN.md) kiểm liệu số bản thu có thể che khác biệt lớn về đóng góp vào mẫu số. Một CPU riêng tư tối đa một giờ. Chỉ báo mức tập trung và độ nhạy. Không biến chỉ số nồng độ thành cỡ mẫu thống kê, không chọn hệ bằng cách bỏ một nguồn.
+
+### Phân bố thời gian trong từng dải
+
+[Kiểm sau R19](SELF_REVIEW_R19.md) phân biệt sự tập trung của mẫu số và hướng thay đổi của tỷ số. Một quy tắc chọn theo sai số của bài đã nhận dạng sẽ không kiểm được trên dữ liệu mới. [Ghi chép về chuẩn hóa](../../learn/v38_24_time.md) dẫn tới [phương án R20](SELF_REVIEW_R20_DESIGN.md). Học phân bố theo thời gian và kiểm tác dụng của phép bảo toàn năng lượng bằng đối chứng cùng mạng. Chi phí dự kiến từ 1 đến 6 giờ GPU, 7 đến 20 giờ CPU. Rủi ro là giữ cả sai lệch màu phổ của nền và lệch độ dài. Dừng hướng nếu không đạt mọi điều kiện khi đối chiếu toàn bộ đối chứng.

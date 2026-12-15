@@ -263,3 +263,9 @@ Qua R06–R16 có 11 vòng, 174 biến thể đăng ký, 158 được đo một 
 ## Kiểm dữ liệu sau R16
 
 [Đính chính](../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) thay một ô minh họa trong [phản biện R16](SELF_REVIEW_R16.md). Sai số M0-PCM24 của đoạn 1458848_deg7 là 0,00097698. Tệp trích ban đầu đọc trường cùng tên từ c3b. Bộ gộp gốc đã dùng đúng panel0 cho M0 nên giữ nguyên mọi tỷ số, khoảng và quyết định. [R19 r1](../../artifacts/10_extension/v5/post_c3b/r19/failure.json) dừng tại kiểm tra sai lệch, không có số liệu chẩn đoán đủ điều kiện. [Giao thức sửa](../../artifacts/10_extension/v5/post_c3b/r19/repair.json) giữ nguyên 15 thuộc tính và sai số kỹ thuật tối đa. [Bản thảo qua R16](SELF_REVIEW_L_DRAFT.md) chưa đủ điều kiện R6.
+
+## R19 · Mức tập trung và độ nhạy
+
+[Kiểm riêng](SELF_REVIEW_R19.md) xác nhận chỉ nhóm clip có một nguồn chiếm trên nửa mẫu số. Một bản thu đóng góp 86,87% tổng sai số đầu vào của 96 đoạn thuộc 63 bản thu. Khi bỏ bản đó, 24/164 hệ đổi từ trượt sang đạt riêng ở clip. Với h100k5, không có lượt nào vượt 0,05 trong 3.670 lượt bootstrap thiếu bản thu ấy. Toàn bộ 3.705 lượt có một bản và 2.625 lượt có từ hai bản đều vượt. Đây là phân tích hậu kiểm trên cùng mẫu. Giữ nguyên toàn bộ nguồn, cổng, phép so cùng PQ và quyết định R16.
+
+[Bảng 15 thuộc tính](../../artifacts/10_extension/v5/post_c3b/r19/concentration.csv) dùng chín hệ cho từng thuộc tính khác. Chỉ báo mẫu số không tự giải thích hướng thay đổi. Tại bright và clarity, có trường hợp từ đạt thành trượt khi bỏ nguồn đóng góp lớn nhất. Không coi số hệ là số phép lặp độc lập. R19 không tạo biến thể. Qua các đăng ký R06–R19 có 14 vòng và 184 biến thể tính cả các vòng chưa gộp. Bài qua R16 báo riêng các vòng đã khép lại trước đó.

@@ -162,3 +162,6 @@ tf18-phase,https://arxiv.org/pdf/1911.02746,7a0075019803a6feb20bc1b04b06896595a1
 concentration-hill,https://api.crossref.org/works/10.2307/1934352,b8789f5cb99cad90db4b705fc11cd2c7031c44f5db3fdc6bc415124784ff8369,3145,2026-12-16
 concentration-jost,https://api.crossref.org/works/10.1111/j.2006.0030-1299.14714.x,1b8eb7ff246cefbdb903283447c60eaceac1cb5efcfd3663d2a2beccf1a778c6,7285,2026-12-16
 concentration-jab,https://api.crossref.org/works/10.1111/j.2517-6161.1992.tb01866.x,9e89d5420849857f3741f8286c58a51642e1252ff4035453abbe4bea3177e329,9137,2026-12-16
+contrast-time-leaf,https://arxiv.org/abs/2101.08596,eea057f3a8a4bec1dbe9b64d27419efc4df22040cf7eb32379b054eb6942b0d9,41651,2026-12-16
+contrast-time-normalization,https://api.crossref.org/works/10.1109/LSP.2018.2878620,a21dbbf555fcd5b52e7e2fed7e4b8c362a4b4437876fd9fcd8966b06dae62a74,8143,2026-12-16
+contrast-time-pcen,https://arxiv.org/abs/1607.05666,fc9fd7a7cbd9a92feaa26093124818a18533e65ab6d977790bec1f3e33fa5248,41145,2026-12-16

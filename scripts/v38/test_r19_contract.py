@@ -70,6 +70,16 @@ class InfluencePreflight(unittest.TestCase):
         with self.assertRaises(AssertionError):
             run.verify_repair(changed)
 
+    def test_reject_archive_disagreement(self):
+        from .audit19 import archived_check
+        src=dict(undefined=0,loo_undefined=0,ci95=[-.2,.1],sources=2,leave_source_out={'a':.03,'b':.07})
+        row=dict(valid_draws=10000,ci95=[-.2,.1],omit_min=.03,omit_max=.07,dominant_omitted=.03)
+        archived_check(row,src,1e-9)
+        for k,v in (('valid_draws',9999),('ci95',None),('ci95',[-.1,.1]),('omit_min',0.),
+                    ('omit_max',1.),('dominant_omitted',.05)):
+            with self.subTest(k=k),self.assertRaises(ValueError):
+                archived_check({**row,k:v},src,1e-9)
+
     def test_worker_fields(self):
         tree=ast.parse(self.files['scripts/v38/worker19.py'])
         keys={v.slice.value for v in ast.walk(tree) if isinstance(v,ast.Subscript) and
