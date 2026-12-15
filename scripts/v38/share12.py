@@ -8,8 +8,9 @@ import requests
 
 from scripts.v37.remote import authenticate, check, now, PRIMARY
 from . import access
+from .r12_inputs import effective
 from .common import D, digest, log, read, save, stage, checked_index
-from .round12 import LOCAL, PROFILES, PREV, PROOF, RENDERS, TRANSFER, WAVES, check_wave, collected, protocol
+from .round12 import LOCAL, PROFILES, PREV, PROOF, RENDERS, TRANSFER, WAVES, collected, protocol
 
 
 def permission(action, user):
@@ -33,7 +34,7 @@ def permission(action, user):
     if action in ('grant','revoke'):
         if action=='grant':
             for name in RENDERS:
-                check_wave(name)
+                effective(name)
         access.change(user,action=='grant',marker=marker,record=record,wave12=True)
         return
     assert action in ('readback','denied')
@@ -62,8 +63,8 @@ def transfer(prefix,action):
         src={'a0.bin':stage('inputs')/'a0.bin'}
         assert digest(src['a0.bin'])==read(stage('inputs')/'r06-index.json')['files']['a0.bin']
         for kind in RENDERS:
-            check_wave(kind)
-            src[kind+'.bin']=collected(kind)/'embeddings.npz'
+            _,folder=effective(kind)
+            src[kind+'.bin']=folder/'embeddings.npz'
     else:
         target,index,title=TRANSFER,'r12-index.json','SC203 V38 R12 FAD V1'
         src={}

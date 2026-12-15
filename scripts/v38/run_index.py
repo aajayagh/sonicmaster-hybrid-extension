@@ -55,6 +55,14 @@ def entries(through=None):
         registered=datetime.fromisoformat(git('log','-1','--format=%cI',reg).decode().strip())
         check(datetime.fromisoformat(cfg['registered_vn'])<=registered,name+' registration date')
         systems=rec.get('jobs',[rec])
+        repairs=rec.get('repairs',[])
+        if repairs:
+            fix,fix_rev,fix_hash=record(root+'/repair.json')
+            check(fix['protocol']==registration, 'repair parent')
+            for report in repairs:
+                check(report['proof']['revision']==fix_rev and report['proof']['registration']==fix_hash,
+                      'repair registration')
+            systems=systems[:-1]+repairs+systems[-1:]
         # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
         refs={row.get('remote',row)['ref'] for row in systems}
         denied=set()
@@ -93,9 +101,14 @@ def entries(through=None):
             matches=[line for line in lease if ref+' · ' in line and when in line and kernel in line]
             check(len(matches)==1,ref+' lease mismatch')
             model=cfg.get('model',{})
-            yield dict(run_id=name,scope=kind,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
+            is_repair=j in repairs
+            if is_repair:
+                when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
+                check(when_registered<=datetime.fromisoformat(when),'repair chronology')
+            yield dict(run_id=name,scope='technical_repair' if is_repair else kind,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=p['elapsed'],gpu_seconds=0,
-                       protocol_path=root+'/protocol.json',protocol_commit=reg,protocol_sha256=registration,
+                       protocol_path=root+('/repair.json' if is_repair else '/protocol.json'),
+                       protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
                        roster_sha256=cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'],

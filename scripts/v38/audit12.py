@@ -13,6 +13,9 @@ from .round12 import (D, KEYS, LIMIT, LOCAL, PROFILES, PROOF, RUN,
 def receipts(rev):
     logs = [json.loads(x) for x in (D/'ACCESS.jsonl').read_text().splitlines()]
     cards = []
+    from .r12_inputs import selected,effective
+    _,corrections=selected()
+    actual={k:effective(k)[0] for k in RENDERS}
     mapping = {}
     baseline = read(PREV/'collected/part0/proof.json')
     for key in KEYS:
@@ -46,13 +49,13 @@ def receipts(rev):
             require(check_wave(key)==proof and proof['revision']==rev,'render binding')
         else:
             require(proof['weights']==baseline['weights'] and proof['numpy']==baseline['numpy'], 'draw mismatch')
-            require(pin['source']['exports']=={k:read(collected(k)/'proof.json')['exports'] for k in RENDERS},
+            require(pin['source']['exports']=={k:actual[k]['exports'] for k in RENDERS},
                     'export drift')
             require(pin['source']['manifest']==read(LOCAL/'waves-verified.json')['manifest'],'FAD input metadata')
             if key=='summary':
-                require(pin['source']['scores']=={k:mapping[k] for k in RENDERS},'scoring record drift')
+                require(pin['source']['scores']=={k:actual[k]['payload'] for k in RENDERS},'scoring record drift')
                 require(pin['source']['parts']==[mapping[f'part{i}'] for i in range(8)], 'input drift')
-                require(pin['source']['mass']=={k:digest(collected(k)/'mass.json') for k in RENDERS},
+                require(pin['source']['mass']=={k:actual[k]['mass'] for k in RENDERS},
                         'displacement receipt drift')
                 require(pin['source']['reduction']==read(LOCAL/'stage-verified.json')['manifest'],
                         'reduction manifest drift')
@@ -77,9 +80,9 @@ def receipts(rev):
         assigned=[card for card in cards if card['remote']['ref'].split('/')[0]==owner]
         require(len(assigned)==2 and all(events[2]['time']<=card['time']<=card['ack']<=events[3]['time']
                                          for card in assigned), 'reader assignment or lease time')
-    elapsed=sum(card['proof']['elapsed'] for card in cards)
+    elapsed=sum(card['proof']['elapsed'] for card in cards+corrections)
     require(0 < elapsed < LIMIT, 'time budget')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,cpu_worker_wall_seconds=elapsed,gpu_seconds=0,
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,repairs=corrections,cpu_worker_wall_seconds=elapsed,gpu_seconds=0,
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')
 
 

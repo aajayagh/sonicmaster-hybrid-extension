@@ -1,0 +1,86 @@
+{
+  "id": "r12-technical-repair",
+  "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+  "revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+  "registered_vn": "2026-12-15T17:20:18+07:00",
+  "worker": "be14e85e7a2c158495861b4c695b58978be5b0a33022986fbd73d27c017c1599",
+  "originals": {
+    "joint": {
+      "ref": "maitvng/sc203-v38-r12-joint-r1",
+      "kernel": "2215443fa95dc13ad56924d631da3c928cf24c1a710a6079291e884a6d455e3b",
+      "proof": "0f1363a2fb9dd9ccd5afeeef4acfb875037a6f2f1aeca274593e9e6e69298faa",
+      "payload": {
+        "spectral.json": "3e33efe55229aeefe4e87270529c8ae21e1d0c90239445f29132fde9c13b883d",
+        "pq.json": "4c2e966ddb2c8374c1956155403e21849a619c1888a993fe8d8dfd3ecd55e1c6",
+        "embeddings.npz": "8f0b09876788e712dade14d71a94aa43768aa65e6b1736df5312f0f6b831ea2d"
+      },
+      "mass": "a46f65620ad6dae0a008bd3346704c3099961751a89e33dae18ed599f88c9d0b",
+      "exports": "b03cb1142b6a0353941add89619f5a37fac29daedd2397b85a5bc87ced432985"
+    },
+    "uncertain": {
+      "ref": "maitvng/sc203-v38-r12-uncertain-r1",
+      "kernel": "7d7cebdfae538d75ef8c4d49bd335c53c5335e9efffe346582a55cb3bf896bc5",
+      "proof": "1909aa58deef9b1a063ffe278cb629d3644ca1bb8c323412ce9944f1256690e8",
+      "payload": {
+        "spectral.json": "16570c1e5b15eca9ad16c0935251672e3c1c906038cf4f952d6ac0f82f63ec2e",
+        "pq.json": "ca60998a29c3357f9d751ec7b83e4d0f243e46838638dd5329899879d6ad6303",
+        "embeddings.npz": "b190513543feec5db1142aab0b2ecd4cbbc4697f0a1d9ef7bbd818659802a956"
+      },
+      "mass": "4f7ef3d7a5282df3497c4425ba010072dbf9f92df2fe2ac87db786b6119875c5",
+      "exports": "90286e41f5f7ea52f16e302eb541545c2eae540163dc7e5fc995b564381b6ca0"
+    },
+    "oriented": {
+      "ref": "maitvng/sc203-v38-r12-oriented-r1",
+      "kernel": "f1485038dd8ad6e58a6e416aa2f40423e19c5e9f3c71ae4b54d279399ba62ac2",
+      "proof": "76afd210bd6699cdce5f4e78b0824ddf6bbeca8104e5cc7a25bba93340263bd3",
+      "payload": {
+        "spectral.json": "3f182bb7240f258fd97f812271dacb1b9580e654da796a6fcb4d4ebdb789a173",
+        "pq.json": "be1b18366c52bc3536ed76746b2810de3c209cd56d5a04f131da0c83dfb81f3d",
+        "embeddings.npz": "2eb3f22506091fbb56fb5d2f2c06a4d0ac7bae0252aa1a07083dad605c4bd054"
+      },
+      "mass": "6f6d6e3991f7ec225a193b2aab220f857f7fe8ab0e5e4b0eec24888aba23c613",
+      "exports": "02236c52ce88c91814365e7e43898563fbab41f5dbc3251b86f8523c43b9b8f0"
+    },
+    "uniform": {
+      "ref": "maitvng/sc203-v38-r12-uniform-r1",
+      "kernel": "3d61cc42526a0281fd1f02038d768ec8a0a3f018f6b776c0529b561c62ea92a0",
+      "proof": "f22ffebbe998b4881501a757974e138186dc12633ed7a9fd945ab171dc1b9851",
+      "payload": {
+        "spectral.json": "4c0266b04b170ac92e340f0b3cbe31bf01b60ec6f98b1d986b2b6d7158a3b109",
+        "pq.json": "83d7e6a8a96d26c6c100e03f279588c578217b16aaada87aad3133470113710d",
+        "embeddings.npz": "27bb03622936a23f3812f3d5b52ce86528f1a5b3a194a4f6ab89bfed626e9260"
+      },
+      "mass": "9ee474dbbe19a159e3a866a356feb9e0819ad2b2ff63c4c30169ba314bc857e7",
+      "exports": "fbb26b8fdddc9e41d3d74d165d80267d54d0c2425199d18b13d7029f0f90acfc"
+    }
+  },
+  "roles": [
+    "oriented",
+    "uniform"
+  ],
+  "failed_ids": [
+    "1131072_deg7",
+    "1297489_deg4",
+    "1297489_deg5",
+    "1458848_deg6",
+    "1689626_deg7",
+    "2058135_deg2",
+    "2092930_deg3"
+  ],
+  "tolerance": 1e-06,
+  "floor": 1e-20,
+  "reference": "joint",
+  "timing": "After receipt verification of the four renders. No manual inspection of R12 quality scores, selection or paired evaluation before this filing. Machine checks compared keys, item counts, hashes and displacement diagnostics.",
+  "definition": "On exactly the IDs that failed the registered between-machine target check, compute the same two control transforms with the original inputs and frozen method and scorer functions. Never replace joint, uncertain or any of the other 553 rows of either affected control. No substitutions of targets or overrides of computed masks. Never alter any original receipt, file or protocol.",
+  "selection": "Require the original 1e-6 relative tolerance for every row against the original joint anchor. Check original CLAP payloads, test masks and freeze corrected export hashes before calling any scorer. Score only on a complete technical pass and only for the failed 14 controls. Same sample IDs and original ordering within each subset. Replace each failed row in a new derived version, leave all other stored outputs unchanged. Do not compare quality across repairs. Retain all old and new evidence. Use the first successful technical result. Original scientific gates, ranking, FAD, controls, bootstrap matrices and worker sources unchanged.",
+  "failure": "At most three private CPU allocations on the original owner. Another allocation requires a documented pre-score parity failure of the previous one. Never relaunch a subset with completed new scores. If unresolved, stop this repair and declare a technical hold. No promotion on hold.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "additional_cpu_hours_max": 3,
+    "within_parent_cpu_hours_max": 30,
+    "gpu_hours_max": 0,
+    "temporary_grants": 0
+  }
+}

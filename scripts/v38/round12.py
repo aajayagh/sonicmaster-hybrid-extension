@@ -88,7 +88,9 @@ def job(key):
         entry='worker12'
     else:
         prior=previous.job('summary')
-        kernels=prior['kernels']+[job(a)['ref'] for a in RENDERS]
+        from .r12_inputs import selected
+        _,attempts=selected()
+        kernels=prior['kernels']+[job(a)['ref'] for a in ('joint','uncertain')]+[attempts[-1]['remote']['ref']]
         datasets=[*prior['datasets'],TRANSFER]
         entry='summary12'
     return dict(key=key,slug=slug,owner=owner,ref=owner+'/'+slug,index=idx,kernels=kernels,
@@ -160,7 +162,8 @@ def paths_for(key,spec):
         files.update(original_files(spec))
         include('scripts/v38/render12.py','scripts/v38/structure_transfer.py')
         return files,{}
-    waves={a:check_wave(a) for a in RENDERS}
+    from .r12_inputs import effective
+    waves={a:effective(a)[0] for a in RENDERS}
     ids=read(R/'c3b/pq.json')['ids']
     assert digest(R/'parity0.json')==spec['data']['inputs']['parity0.json']
     rec=read(R/'parity0.json')['records']

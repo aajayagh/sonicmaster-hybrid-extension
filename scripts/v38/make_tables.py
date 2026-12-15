@@ -116,7 +116,18 @@ def section(run, macros):
         assert set(render_proofs)==set(spec['renders'])
         assert all(q['clips']==result['clips'] and q['sources']==result['sources'] for q in render_proofs.values())
         assert sum(q['clips'] for q in render_proofs.values())==counts['new_audio_clips']
-        assert jobs[-1]['source']['mass']=={k:v['mass'] for k,v in render_proofs.items()}
+        actual_mass={k:v['mass'] for k,v in render_proofs.items()}
+        repair=committed('r12','repair')
+        assert repair['protocol']==proof['protocol'] and len(repair['failed_ids'])==7
+        for report in proof['repairs']:
+            assert report['proof']['registration']==SOURCES['r12','repair'][2]
+            assert report['proof']['revision']==SOURCES['r12','repair'][1]
+        correction=proof['repairs'][-1]['proof']
+        assert correction['accepted'] and set(correction['corrected'])==set(repair['roles'])
+        for k,v in correction['corrected'].items():
+            actual_mass[k]=v['mass']
+        assert jobs[-1]['source']['mass']==actual_mass
+        macros.update(JErrIDs=len(repair['failed_ids']),JErrCells=correction['scored'])
         diag=result['technical']['mask_diagnostics']
         assert set(diag)==set(render_proofs)
         peak=max(max(v['within_max'],v['between_max']) for v in diag.values())
