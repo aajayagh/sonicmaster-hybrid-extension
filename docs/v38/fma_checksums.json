@@ -1,0 +1,87 @@
+{
+  "directory_sha256": "8ae28e64b3c84513f9bf379f73e40fd35fa0f5b6b81ef804cb83d498ce8713c9",
+  "subsets": {
+    "small": {
+      "proof": {
+        "name": "fma_small/checksums",
+        "first_byte": 299,
+        "last_byte": 198511,
+        "archive_etag": "\"0c99b6eda4ec8d7f62f635c4f65d7c9f-1465\"",
+        "crc32": 3331565442,
+        "compressed_sha256": "eb06bd5eaad716090a7b2a8fff20edf1491179c134a40582373e3375df307e25",
+        "text_sha256": "d383729de53444db45da2de2807c22fb78a06e4ed329065b619dcae92a342106",
+        "at": "2026-12-15T18:42:46+07:00"
+      },
+      "summary": {
+        "catalog_size": 8000,
+        "unique_digests": 8000,
+        "tagged_ids": 601,
+        "tagged_digests": 601,
+        "repeated_entries": 0,
+        "repeated_groups": 0,
+        "ids_in_repeated_groups": 0,
+        "cross_artist_groups": 0,
+        "cross_allowed_license_groups": 0,
+        "groups_also_outside_allowed_labels": 0,
+        "ids_with_globally_unique_digest": 601,
+        "common_with_previous": 0,
+        "different_digest_from_previous": 0
+      }
+    },
+    "medium": {
+      "proof": {
+        "name": "fma_medium/checksums",
+        "first_byte": 300,
+        "last_byte": 613537,
+        "archive_etag": "\"5f09d48481a7c6d4c8035156c5bc5b2e-4545\"",
+        "crc32": 1133978905,
+        "compressed_sha256": "252668a33713537e612fd0e7c15c0999729770e4774a93242bfd7f1e4d870c4e",
+        "text_sha256": "b58bb6051bf327e894d282b3ba89d3ff81cf57dedafcb600e2eca478b34168c1",
+        "at": "2026-12-15T18:42:49+07:00"
+      },
+      "summary": {
+        "catalog_size": 25000,
+        "unique_digests": 24996,
+        "tagged_ids": 1224,
+        "tagged_digests": 1224,
+        "repeated_entries": 0,
+        "repeated_groups": 0,
+        "ids_in_repeated_groups": 0,
+        "cross_artist_groups": 0,
+        "cross_allowed_license_groups": 0,
+        "groups_also_outside_allowed_labels": 0,
+        "ids_with_globally_unique_digest": 1224,
+        "common_with_previous": 8000,
+        "different_digest_from_previous": 0
+      }
+    },
+    "large": {
+      "proof": {
+        "name": "fma_large/checksums",
+        "first_byte": 299,
+        "last_byte": 2579402,
+        "archive_etag": "\"150d434dec77ecfcfa78aea547235a0f-9566\"",
+        "crc32": 3357545781,
+        "compressed_sha256": "e66ce02f13f28d36ab4100a2167fecaa3d9c8c7d8f471191e90e0b2f8eadade9",
+        "text_sha256": "91dba85f80c3f8130176186f8891d38dd68b5e360b3161b56959f8bf6d257ebb",
+        "at": "2026-12-15T18:42:52+07:00"
+      },
+      "summary": {
+        "catalog_size": 106574,
+        "unique_digests": 105914,
+        "tagged_ids": 6005,
+        "tagged_digests": 5977,
+        "repeated_entries": 28,
+        "repeated_groups": 28,
+        "ids_in_repeated_groups": 56,
+        "cross_artist_groups": 1,
+        "cross_allowed_license_groups": 0,
+        "groups_also_outside_allowed_labels": 8,
+        "ids_with_globally_unique_digest": 5941,
+        "common_with_previous": 25000,
+        "different_digest_from_previous": 0
+      }
+    }
+  },
+  "scope": "Publisher SHA-1 strings for MP3 files as distributed. Only the checksums text member and its local header were read. No rehashing audio, listening, rights determination or assignment."
+}

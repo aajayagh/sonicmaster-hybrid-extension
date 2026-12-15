@@ -70,3 +70,9 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Một lựa chọn học có điều kiện
 
 [Phân tích tiền lệ và thiết kế phân biệt với R10](../../learn/v38_16_crossfit_filter.md). Chỉ khi R12 trượt mới đánh giá có nên mở phép thử điều chỉnh phổ học theo vùng. Chi phí dự trù 1–5 giờ GPU cho 5 phần suy luận ngoài fold và học bộ hiệu chỉnh, 8–20 giờ CPU cho kết xuất, đối chứng và chấm, cần kiểm quota trước gửi. Phải so với hiệu chỉnh tĩnh, bản học rút gọn và biên trước đó. Nếu không hơn cùng PQ sau các cổng thì dừng, không quét thêm mô hình trên cùng Val.
+
+### Phân tách nguồn sau khi đối chiếu kho ngoài
+
+[Đối chiếu FMA](R3_SOURCE_AUDIT.md) cho thấy một cặp cùng checksum có thể mang mã nghệ sĩ khác nhau. Tách chỉ theo artist_id sẽ không bảo đảm độc lập. Khi có phương pháp qua R2, nên khóa trước cả điều kiện về nhóm checksum, tên ghi công, quyền từng bản, đối chiếu vân tay và cách giải quyết nghi vấn. Việc đọc tên hoặc checksum trong danh mục không phải xem điểm xác nhận.
+
+[ICME 2027](https://2027.ieeeicme.org/authors/initial-author-instructions) dùng CMT. Sơ đồ trang công khai tại lần kiểm lại liệt kê các sự kiện. Chưa xác nhận được phiếu chấm của kỳ 2027 từ các trang thông tin công khai. Không coi sự vắng mặt trên sơ đồ là bằng chứng không có biểu mẫu. Phần View Source của [mẫu chính thức](https://www.overleaf.com/latex/templates/ieee-signal-processing-society-conference-and-workshop-template/xdqvgfmfghwj) vẫn khớp bản so trước ở cấp mã mẫu. Không suy ra SHA lớp gốc.

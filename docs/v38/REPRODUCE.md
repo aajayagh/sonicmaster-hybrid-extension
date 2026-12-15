@@ -98,3 +98,16 @@ Hai bản hold-j1 và hold-j2 trùng từng byte. [Bài chính](paper/main.pdf) 
 Thống kê về R12 lấy từ [giao thức](../../artifacts/10_extension/v5/post_c3b/r12/protocol.json), [phạm vi sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json). Chưa có phép so cặp. Để xác minh với bản lưu riêng dùng `"$P" -B -m scripts.v38.parity12` trên máy điều phối. Không chạy lại. Chỉ mục giữ nguyên các hàng cũ bằng cách xếp từng nhóm theo giờ gửi phiên cuối và xếp trong nhóm theo giờ gửi. Để trống SHA kết quả chất lượng ở cả bảy hàng của R12.
 
 Dùng `python3 -B -S -m scripts.v38.fold_inventory` để kiểm lại năm phân hoạch và SHA theo Git. [Đăng ký R13](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) khóa checkpoint theo từng fold và hàm biến đổi. [Bằng chứng huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) kiểm bằng `"$P" -B -m scripts.v38.training13` khi có biên nhận riêng, không chứa trọng số. Không dùng SHA bộ chỉnh làm bằng chứng chất lượng. Chưa đưa R13 vào PDF.
+
+## Đối chiếu FMA ở mức metadata
+
+Trên máy điều phối có bản lưu riêng của metadata, từ W chạy các mô đun sau, không dùng GPU, không chấm hoặc đọc bản thu.
+
+~~~sh
+"$P" -B -m scripts.v38.fma_directory
+"$P" -B -m scripts.v38.fma_checksums
+"$P" -B -m scripts.v38.fma_credit_check
+"$P" -B -m unittest scripts.v38.test_fma
+~~~
+
+Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau kiểm [bảng của nhà phát hành](fma_checksums.json) và so từng nhóm với cỡ tệp, CRC. Hai bước này hỗ trợ --fetch-metadata khi thiếu bản lưu ZIP64 hay bảng checksums. Chỉ yêu cầu metadata tại các URL trong [danh mục](fma_availability.json), dừng khi phiên bản hoặc phạm vi thay đổi. Không ghi lại ngày của biên nhận gốc. Bước thứ ba dùng các biên nhận riêng cho [đối chiếu tên](fma_credit_check.json). Không chuyển danh sách ID, nội dung ghi âm hoặc khóa truy cập vào Git.

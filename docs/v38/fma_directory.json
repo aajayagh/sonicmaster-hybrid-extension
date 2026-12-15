@@ -1,0 +1,94 @@
+{
+  "catalog_and_headers": "048914fbf7a7bd1c85e837e7a36991ac9a38dbff5e3b32c58a63fa9bbbb939e6",
+  "base_url": "https://os.unil.cloud.switch.ch/fma/",
+  "subsets": {
+    "small": {
+      "proof": {
+        "name": "small",
+        "at": "2026-12-15T18:40:44+07:00",
+        "etag": "\"0c99b6eda4ec8d7f62f635c4f65d7c9f-1465\"",
+        "length": 7679594875,
+        "directory_offset": 7678967074,
+        "directory_bytes": 627703,
+        "entries": 8002,
+        "footer_bytes": 98,
+        "status": [
+          206,
+          206
+        ],
+        "sha256": "d11ab619e4dfd2f330d546aaa71409e72748fe5b74722766b1e4a6c7adf9ed5d"
+      },
+      "mp3_names": 8000,
+      "other_names": [
+        "fma_small/README.txt",
+        "fma_small/checksums"
+      ],
+      "missing_catalog_ids": 0,
+      "unexpected_ids": 0,
+      "licensed_labels_in_both": 601,
+      "artist_ids_in_both": 126,
+      "repeated_size_crc_entries": 0,
+      "overlap_smaller": 0,
+      "different_size_or_crc": 0
+    },
+    "medium": {
+      "proof": {
+        "name": "medium",
+        "at": "2026-12-15T18:41:21+07:00",
+        "etag": "\"5f09d48481a7c6d4c8035156c5bc5b2e-4545\"",
+        "length": 23825005356,
+        "directory_offset": 23822959213,
+        "directory_bytes": 2046045,
+        "entries": 25002,
+        "footer_bytes": 98,
+        "status": [
+          206,
+          206
+        ],
+        "sha256": "98b1cebf9ea78d3d465fbf0204d60c626e81c537a8d03c8d581aae62429e8c0c"
+      },
+      "mp3_names": 25000,
+      "other_names": [
+        "fma_medium/README.txt",
+        "fma_medium/checksums"
+      ],
+      "missing_catalog_ids": 0,
+      "unexpected_ids": 0,
+      "licensed_labels_in_both": 1224,
+      "artist_ids_in_both": 183,
+      "repeated_size_crc_entries": 0,
+      "overlap_smaller": 8000,
+      "different_size_or_crc": 0
+    },
+    "large": {
+      "proof": {
+        "name": "large",
+        "at": "2026-12-15T18:41:26+07:00",
+        "etag": "\"150d434dec77ecfcfa78aea547235a0f-9566\"",
+        "length": 100306112191,
+        "directory_offset": 100297403398,
+        "directory_bytes": 8708695,
+        "entries": 106576,
+        "footer_bytes": 98,
+        "status": [
+          206,
+          206
+        ],
+        "sha256": "20aeafda6db938804901dbc036e91fcd94a160f31d5beba12dbdbabc33873350"
+      },
+      "mp3_names": 106574,
+      "other_names": [
+        "fma_large/README.txt",
+        "fma_large/checksums"
+      ],
+      "missing_catalog_ids": 0,
+      "unexpected_ids": 0,
+      "licensed_labels_in_both": 6005,
+      "artist_ids_in_both": 908,
+      "repeated_size_crc_entries": 28,
+      "overlap_smaller": 25000,
+      "different_size_or_crc": 0
+    }
+  },
+  "scope": "Only ZIP64 central directories and end records. No local file header or audio payload. CRC and size are metadata, not content authentication or rights verification. No cohort selected."
+}

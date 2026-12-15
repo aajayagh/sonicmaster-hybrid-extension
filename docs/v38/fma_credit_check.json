@@ -1,0 +1,52 @@
+{
+  "fma_metadata": "69e1b84eca8b5a4a34b032fdbf9055427f0db17cb7c2fc3c10ba8ad6d91f64bb",
+  "checksums": "6abbd35bf39dd61738e8b5e64c3e3ffd7ea5dd0e49b4e416ff428443f89aba63",
+  "credits": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+  "internal_sources": 500,
+  "internal_with_artists": 494,
+  "subsets": {
+    "small": {
+      "metadata_ids": 601,
+      "without_artist_name": 0,
+      "without_track_name": 0,
+      "names_with_multiple_artist_ids": 1,
+      "artist_ids_with_multiple_names": 0,
+      "shared_credit_strings": 0,
+      "same_artist_name_ids": 0,
+      "same_title_ids": 0,
+      "same_artist_and_title_ids": 0,
+      "same_title_and_any_credit_ids": 0,
+      "other_id_same_archive_digest": 0,
+      "any_flagged_ids": 0
+    },
+    "medium": {
+      "metadata_ids": 1224,
+      "without_artist_name": 0,
+      "without_track_name": 0,
+      "names_with_multiple_artist_ids": 2,
+      "artist_ids_with_multiple_names": 0,
+      "shared_credit_strings": 1,
+      "same_artist_name_ids": 4,
+      "same_title_ids": 0,
+      "same_artist_and_title_ids": 0,
+      "same_title_and_any_credit_ids": 0,
+      "other_id_same_archive_digest": 0,
+      "any_flagged_ids": 4
+    },
+    "large": {
+      "metadata_ids": 6005,
+      "without_artist_name": 0,
+      "without_track_name": 0,
+      "names_with_multiple_artist_ids": 5,
+      "artist_ids_with_multiple_names": 0,
+      "shared_credit_strings": 2,
+      "same_artist_name_ids": 13,
+      "same_title_ids": 5,
+      "same_artist_and_title_ids": 0,
+      "same_title_and_any_credit_ids": 0,
+      "other_id_same_archive_digest": 64,
+      "any_flagged_ids": 82
+    }
+  },
+  "scope": "Catalog labels only against 500 internal development sources. HTML unescape, NFC, casefold, whitespace normalization. Flags indicate equal strings or publisher hashes within the same FMA archive. No inference of independence, recording identity or licensing. No sources selected."
+}

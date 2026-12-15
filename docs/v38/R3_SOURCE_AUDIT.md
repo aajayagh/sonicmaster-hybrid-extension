@@ -108,3 +108,21 @@ Không có cờ khác mã trong thí nghiệm. Công cụ này không thay kiể
 [Biên nhận](fma_availability.json) · [Mã đối chiếu](../../scripts/v38/fma_availability.py) · [Bảng gốc](fma_catalog.json). Kiểm HTTP HEAD ngày 15/12/2026 tại bốn địa chỉ trong README của nhóm FMA cho phản hồi 200 và tiêu đề chấp nhận vùng byte. Không nhận byte nội dung nào từ các tệp âm thanh. Tiêu đề HTTP chưa chứng minh truy xuất được từ Kaggle, tính toàn vẹn của bất kỳ tệp MP3 nào, giấy phép của bản thu cụ thể hay chất lượng stereo.
 
 Chưa chọn ID, chưa tạo cohort. Trong trường hợp có ứng viên, khóa phiên bản, điều kiện đủ mẫu, quyền từng bài và cách thay thế trước khi sinh. Số nghệ sĩ ở đây chỉ là giới hạn trên của số ID có thể dùng khi lấy tối đa một bài trên mỗi mã. Chưa khử bí danh hoặc giao với các nguồn cũ. Không đưa số này vào số mẫu xác nhận của paper.
+
+## Đối chiếu thư mục ZIP, bảng checksum và tên trên ba bản FMA
+
+**Trong bản large, 82 mã có ít nhất một dấu hiệu cần rà soát trước khi dùng làm xác nhận.** Chỉ đọc [thư mục ZIP64](fma_directory.json), tệp văn bản [checksums](fma_checksums.json) và bảng metadata. Chỉ mục tập tin khớp danh mục phát hành ở cả ba bản. Mỗi truy vấn theo vùng byte được kiểm HTTP 206, ETag và phạm vi chính xác. Mã chưa đọc phần dữ liệu của bất kỳ MP3 nào. Không có cohort, lọc theo điểm hay phép đo chất lượng.
+
+Hai nhãn xét ở đây là CC BY 4.0 và CC0 1.0. Cột SHA khác nhau chỉ tính trong nhóm có nhãn. Cột SHA lặp đếm tất cả ID trong nhóm có một ID khác cùng SHA trong toàn bản, kể cả ngoài nhóm có nhãn. Tên nghệ sĩ và tên bài so với 500 bản phát triển nội bộ. Các cờ là hợp theo ID, không cộng qua các bản lồng nhau.
+
+| Bản | MP3 | ID có nhãn | SHA khác nhau | ID có SHA lặp | Trùng tên nghệ sĩ | Trùng tên bài | Có cờ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| small | 8000 | 601 | 601 | 0 | 0 | 0 | 0 |
+| medium | 25000 | 1224 | 1224 | 0 | 4 | 0 | 4 |
+| large | 106574 | 6005 | 5977 | 64 | 13 | 5 | 82 |
+
+Trong nhóm large, 28 cặp có cùng chuỗi SHA-1 do bên phát hành công bố. Một cặp mang hai mã nghệ sĩ. Ngoài 56 mã này, tám mã có SHA lặp với mã thuộc phần ngoài hai nhãn. Cách nhóm theo cỡ tệp và CRC32 trùng cách nhóm theo SHA-1 trên toàn bộ thư mục. Đây là kiểm tra tính nhất quán của metadata. Chưa tính lại bất kỳ SHA nào của bản ghi.
+
+[Đối chiếu tên](fma_credit_check.json) có hai chuỗi tên nghệ sĩ chung ứng với 13 mã large và năm mã có tên bài chung. Không trùng đồng thời cả hai tên. Năm chuỗi tên nghệ sĩ trong nhóm large ứng với nhiều mã nghệ sĩ. Tên được giải mã HTML, chuẩn hóa NFC, chữ hoa thường và khoảng trắng. Chưa phân giải nghệ danh hoặc các bản phối. Sáu nguồn phát triển còn thiếu tên nghệ sĩ. Một bản mã hóa khác cũng có thể làm thay đổi checksum. Không được gọi các mã còn lại là độc lập hoặc đã có quyền sử dụng.
+
+Kết luận chỉ có giá trị đối với các thư mục small, medium và large. Chưa kiểm full, tính đúng của giấy phép từng bản hoặc đường truyền từ Kaggle. [Tự phản biện](SELF_REVIEW_FMA_DIRECTORY.md).

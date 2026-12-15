@@ -1,0 +1,9 @@
+# Tự phản biện riêng về FMA
+
+**Chỉ đủ bằng chứng cho kết luận ở cấp danh mục.** [Bảng kiểm](R3_SOURCE_AUDIT.md) không phải danh sách ứng viên hoặc bộ xác nhận.
+
+1. Mỗi tên tệp MP3 có một mã duy nhất. Có thể có hai mã khác nhau cùng tệp. Trên 106.574 ID large có 105.914 chuỗi SHA-1. Tách theo mã tệp đơn thuần không ngăn lặp. Phân hoạch theo cỡ tệp và CRC32 trùng phân hoạch theo chuỗi SHA-1 của bên phát hành ở cả ba kho. Chưa kiểm byte âm thanh.
+2. Sai số đếm do chỉ nhìn vào hai nhãn giấy phép. Trong large có 28 nhóm gồm hai mã mang nhãn, sáu nhóm gồm một mã mang nhãn và một mã khác, hai nhóm có một mã mang nhãn và hai mã khác. Như vậy 64 mã mang nhãn có bản sao theo thông tin của kho, dù số dòng lặp sau khi giữ một mã trong từng nhóm có nhãn chỉ là 28. Không phân giải quyền bằng cách chọn phiên bản có nhãn thuận lợi hơn.
+3. Một cặp cùng chuỗi SHA có hai mã nghệ sĩ. Ngược lại, tên giống nhau có thể thuộc hai nghệ sĩ khác nhau. Giao về tên bài hoặc tên nghệ sĩ là cờ kiểm thủ công. Sáu nguồn nội bộ còn thiếu tên. Vẫn cần xác minh nghệ sĩ, tiêu đề, quyền của tác phẩm, bản ghi, lịch sử sử dụng và trùng âm thanh với ngân hàng được phép trước xác nhận.
+4. Máy điều phối chỉ đọc phần cuối, thư mục và tệp checksums. Bộ đọc giới hạn phạm vi trước khi đọc nội dung HTTP, kiểm cả vị trí tuyệt đối ZIP64 và ranh giới tệp văn bản. Ban đầu trình đọc giả định phần đuôi là cả tệp nên sai vị trí ZIP64. Đã sửa bằng cách giữ đúng vị trí gốc và từ chối mọi seek ra khỏi phần metadata. Các bài thử từ chối phản hồi đầy đủ, sai vùng, sai ETag, dòng trùng, sai đường dẫn và kích thước. Không có quyền truy cập kho trên Kaggle nào được cấp thêm.
+5. Giữ câu hỏi R3 tách khỏi quyết định R2. Nếu được mở, giao thức cần khóa cách xử lý mọi xung đột trước khi sinh dữ liệu và ghi biên nhận riêng. Không lấy 5.941 mã có SHA duy nhất hoặc các mã không cờ làm kích thước xác nhận.

@@ -1,4 +1,4 @@
-# SC203 V38 · 2026-12-15T18:27:18+07:00
+# SC203 V38 · 2026-12-15T18:51:32+07:00
 Goal ACTIVE sau khi Bảo bật lại, lịch gốc 15 phút ACTIVE. Không tạo bản sao.
 R0 main bffa588 là tổ tiên, nhánh Bảo e90618ce04 giữ nguyên 608 mục có trước.
 R1 ICME 2027 ICORE A. Khớp hai trang mẫu SPS 10pt. Chưa có SHA class gốc hay phiếu review 2027.
@@ -10,7 +10,7 @@ R5 qua R12. Đã dựng hai lần giống byte, 6 trang và phụ lục 3 trang.
 R12 technical_hold. Bốn đầu ra đã thu, cả 3 lượt sửa scored=0. Cấm lặp. Không có FAD hoặc quyền tạm.
 R13 4a5aa82 đã thu 5 GPU + 1 fit. Hai quyền crop đã đóng 403. Đã gửi đủ 4 nhánh Val, chưa chuyển embedding.
 Screen01 và screen02 đã thu, không chạy lại. Chỉ kiểm crop 5 giây. Không cấp xác nhận từ kết quả âm.
-R3 đã kiểm danh mục FMA và tên ghi công 494/500 bản phát triển. 15 bản Val trùng tên nghệ sĩ với train. Chưa có ứng viên. Không dùng lại MAESTRO r05. Không chạm Official Test hoặc Locked Confirm.
+R3 FMA mới kiểm metadata, 82 mã large có cờ. Chưa có cohort. Không dùng lại r05. Không chạm Official Test và Locked Confirm.
 Bảo yêu cầu chỉ tác vụ chính. Không dùng subagent, không Antigravity. Tự phản biện R6 riêng.
 AUTOMATION_ID=c70ff7c7-ee38-4e0c-913d-3c04c3e02ff7
 END_REASON=ACTIVE_WORK

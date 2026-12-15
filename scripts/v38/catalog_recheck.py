@@ -54,7 +54,7 @@ def check_artist(artist_id, prior, receipts):
     receipts[str(f.relative_to(CACHE))] = digest(f)
 
 
-def recheck():
+def recheck(*, return_credits=False):
     check()
     names, initial = base.main(['--verify'])
     titles, train, val = base.roster()
@@ -138,7 +138,7 @@ def recheck():
     def stats(group):
         n = sum(bool(names[s]) for s in group)
         return dict(roster=len(group), identified=n, unresolved=len(group)-n)
-    return dict(initial=digest(D/'credit_audit.json'), split=initial['split'], manifest=initial['manifest'],
+    report=dict(initial=digest(D/'credit_audit.json'), split=initial['split'], manifest=initial['manifest'],
                 train=stats(train), validation=stats(val), catalog_flags=base.catalog_summary(names, train, val),
                 multiple_names=sum(len({base.key(n['name']) for n in row})>1 for row in names.values()),
                 maxcaps=dict(revision=REV, files=archive, records=sum(len(v['rows']) for v in records.values()),
@@ -146,6 +146,10 @@ def recheck():
                 openverse=dict(queries=len(remaining), pages=queries, recovered=len(found)),
                 receipt_count=len(receipt), private_receipts=canonical(receipt), lookup=canonical(names),
                 scope='Bounded metadata cross-check. No audio, scores, removal, artist attribution of performance or confirmation selection.')
+    if return_credits:
+        assert report==read(TARGET) and canonical(names)==report['lookup']
+        return names
+    return report
 
 
 if __name__ == '__main__':

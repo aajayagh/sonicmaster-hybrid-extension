@@ -89,13 +89,25 @@ def entries(through=None):
         listed={m.group(1) for line in lease
                 if (m:=re.match(r'^- [\dT:+-]+ ([\w-]+/sc203-v38-'+name+r'-[\w-]+) · ',line))}
         check(not refs&denied and listed==refs|denied,name+' lease coverage')
-        check(systems and rec.get('gpu_seconds',0)==0,name+' unexpected GPU use')
+        mixed=name=='r13'
+        check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
+        if mixed:
+            training,train_rev,train_sha=record(root+'/training.json')
+            check(rec['training']==train_sha and training['protocol_commit']==reg and
+                  training['protocol']==registration and training['jobs']==systems[:6],'R13 fit binding')
+            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R13 allocation roster')
+            check([s['remote']['gpu'] for s in systems]==[True]*5+[False]*14,'R13 device roster')
+            check(result['technical']['model_sha']==training['fit_sha256']==systems[5]['proof']['payload'],
+                  'R13 corrected-model digest')
+            gpu_seconds=sum(s['proof']['elapsed'] for s in systems[:5])
+            check(0<gpu_seconds<cfg['compute']['gpu_hours_max']*3600 and
+                  gpu_seconds==training['gpu_seconds']==rec['gpu_seconds'],'R13 GPU budget')
         if hold:
             check(len(repairs)==3 and len(systems)==7,name+' hold coverage')
         else:
             final=systems[-1]['proof']
             check(final.get('payload',final.get('result_sha256'))==sha,name+' result digest')
-        seconds=sum(j['proof']['elapsed'] for j in systems)
+        seconds=sum(j['proof']['elapsed'] for j in systems if not j.get('remote',j)['gpu'])
         check(math.isclose(seconds,rec.get('cpu_worker_wall_seconds',rec.get('worker_seconds',seconds)),
                            rel_tol=1e-10),name+' time mismatch')
         check(0<seconds<3600*cfg['compute']['cpu_hours_max'],name+' time cap')
@@ -107,7 +119,12 @@ def entries(through=None):
             kernel=remote.get('sha256',remote.get('kernel'))
             check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
             seen.add(ref)
-            check(remote['gpu'] is False and owner!='aajayagh','Unexpected account or accelerator')
+            is_fold=mixed and p['role'].startswith('fold')
+            check(remote['gpu'] is is_fold and owner!='aajayagh','Unexpected account or accelerator')
+            if is_fold:
+                row=cfg['train']['jobs'][p['index']]
+                check(row['ref'].split('/')[0]==owner and row['checkpoint']==p['checkpoint']
+                      and row['held_sha256']==p['source_hash'],'R13 fold mapping')
             if 'remote' in j:
                 check(remote['private'] and remote['version']==1 and not remote['internet'],ref+' isolation')
             check(p['protocol']==registration and p['elapsed']>0,ref+' proof')
@@ -123,17 +140,21 @@ def entries(through=None):
             if is_repair:
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
-            yield dict(run_id=name,scope='technical_repair' if is_repair else kind,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
-                       cpu_worker_seconds=p['elapsed'],gpu_seconds=0,
+            new_fit=mixed and (is_fold or p['role']=='fit')
+            scope='technical_repair' if is_repair else ('training' if new_fit else kind)
+            yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
+                       cpu_worker_seconds=0 if is_fold else p['elapsed'],gpu_seconds=p['elapsed'] if is_fold else 0,
                        protocol_path=root+('/repair.json' if is_repair else '/protocol.json'),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
-                       roster_sha256=cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'],
-                       baseline_checkpoint_sha256=model.get('checkpoint_sha256',''),
+                       roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit else
+                            (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry']),
+                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else model.get('checkpoint_sha256',''),
                        baseline_seed=model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
-                       weights_sha256=p.get('weights',''),receipt_path=root+'/'+recname,
-                       receipt_commit=proofrev,receipt_sha256=proofsha,result_commit=revision,result_sha256=sha)
+                       weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),
+                       receipt_commit=train_rev if new_fit else proofrev,
+                       receipt_sha256=train_sha if new_fit else proofsha,result_commit=revision,result_sha256=sha)
 
 
 def main():
