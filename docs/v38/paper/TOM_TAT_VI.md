@@ -1,15 +1,17 @@
-# Bản làm việc cho nhóm · U, D, M và giới hạn G
+# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R10
 
-**Chưa có cấu hình đủ điều kiện xác nhận.** Bản thảo hỏi liệu một bộ chọn theo từng đoạn có giữ được cấu trúc tốt hơn khi so ở cùng điểm chất lượng sản xuất do Audiobox dự báo.
+**Chưa có cấu hình đủ điều kiện xác nhận độc lập.** Trên 560 đoạn từ 80 bản thu Val, cả 18 ứng viên qua ngưỡng điểm của nhóm. Khi so SSIM ở cùng mức chất lượng sản xuất dự báo (PQ), chưa ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ.
 
-Trên 80 bản thu Val với 560 đoạn, cả sáu ứng viên U, bốn ứng viên D và bốn ứng viên M đạt ngưỡng điểm tuyệt đối. Không ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ. Ví dụ t50k5 có hiệu SSIM +0,008913 khi chỉ so với thay đổi cường độ cố định, nhưng còn −0,000490 khi thêm các phương án đơn giản khác ở cùng PQ. Dùng SSIM giữa đầu vào và từng đầu ra làm tín hiệu chọn cũng chưa giải quyết được vấn đề.
+Ví dụ t50k5 có hiệu SSIM +0,008913 khi chỉ so với thay đổi cường độ cố định. Khi thêm các phương án đơn giản khác ở cùng PQ, hiệu còn −0,000490. Biểu đồ ở trang 4 trình bày khoảng ước lượng cho toàn bộ ứng viên. Mỗi nhóm so với tập đối chứng đã đăng ký của chính vòng đó.
 
-M dùng thay đổi điều biến nhanh giữa đầu vào và teacher để quyết định lúc nào nên giữ teacher. Cả bốn hiệu SSIM so với biên 69 đối chứng tại cùng PQ đều âm. Ba vòng dùng lại cùng tập phát triển, đã thử 64 cấu hình mới gồm cả các đối chứng. Chưa có xác nhận độc lập mới hay đánh giá nghe. Chỉ bộ chọn không cần nhãn. Teacher dùng prompt có thông tin suy hao. Không dùng kết quả thử nghiệm này để xin chạy Official Test.
+Phép chẩn đoán G cho phép chọn đầu ra sau khi biết bản sạch. Ở mức PQ của t35k5, giới hạn lạc quan cao hơn biên 0,009997. Nó bỏ qua các ràng buộc về thuộc tính và không phải mức tăng V5 có thể đạt ở suy luận.
+
+Từ kết quả đó, vòng Q học thêm một bộ chọn rủi ro trên 2.940 đoạn ngắn thuộc 420 nguồn train, tách rời 80 nguồn Val. Không huấn luyện lại lõi M0. Bốn ứng viên Q có hiệu SSIM so biên từ −0,005731 đến −0,005350. Cả bốn khoảng 95% có điều kiện đều ở dưới 0.
+
+Qua năm vòng đã thử 89 luật mới gồm cả đối chứng và hai quy tắc chẩn đoán dựa trên bản sạch. Các vòng cùng dùng một tập phát triển. Chưa có xác nhận mới, phiếu nghe, kết quả Official Test hoặc bằng chứng khái quát qua teacher. Teacher có dùng thông tin suy hao trong prompt. Chỉ bộ chọn ở bước sau không cần nhãn.
 
 - [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
-- [Nguồn số và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md), [kết quả đầy đủ](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_UDMG_DRAFT.md). Chưa đạt mức chốt bài. Không nộp, không phát hành.
+- [Bản đồ số liệu và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md) và [báo cáo](../REPORT_V38.md)
+- [Phản biện nội bộ](../SELF_REVIEW_UDMGQ_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
 
-G là phép chẩn đoán. Ở mức PQ của t35k5, giới hạn SSIM lý thuyết cao hơn biên đối chứng 0,009997. Điều này đòi hỏi biết bản sạch, được chọn xác suất riêng cho từng đoạn và bỏ qua giới hạn thuộc tính. Hai phép gán theo bản sạch đều trượt clip. Không tính đây là mức tăng của V5.
-
-Đây là ảnh chụp ở mốc r09. Các vòng sau phải được ghi vào Git và phản biện trước khi nâng phiên bản.
+Bản này dừng số liệu ở r10. R11 đang thử can thiệp lên dạng sóng và phải được báo riêng sau khi có chứng cứ.

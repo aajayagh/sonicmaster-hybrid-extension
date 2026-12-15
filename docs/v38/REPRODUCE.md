@@ -2,14 +2,14 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày r06, r07, r08 và giới hạn chẩn đoán r09. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày r06 đến r10. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
 
 ## Đọc lại từ Git
 
 Ở thư mục gốc của bản checkout đầy đủ có lịch sử Git, chạy bằng Python 3.11 trở lên. Bộ sinh định dạng lại giá trị đã có. Không chạy mô hình, đo tín hiệu hay ước lượng lại thống kê ở máy điều phối.
 
 ```sh
-python3 -B -m scripts.v38.make_tables --through r09 --check
+python3 -B -m scripts.v38.make_tables --through r10 --check
 ```
 
 Bỏ cờ cuối để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -21,12 +21,12 @@ Dùng worktree điều phối SC203, môi trường v36-runtime có sẵn thư v
 ```sh
 P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
 "$P" -B -m scripts.v38.paper_deps
-"$P" -B -m scripts.v38.build_paper --through r09 --tag verify-udmg-01
+"$P" -B -m scripts.v38.build_paper --through r10 --tag verify-udmgq-01
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai bản check-g1 và check-g2 cho kết quả trùng nhau. SHA-256 của PDF chính là dea9dff7c4e35c883dc0a6819999ce7926d2b5c0b2e61bcd0586466629becd06, phụ lục 9710db77986cbd83790a882e47c8ec5dd6a6f9959eace4ae8a2da906a840e4ba và ZIP 178e44354eb4d88a1b1240f58b21dcbd6d9a1af99ca200857fe1a81b268df7fe. ZIP gồm phụ lục và ba bảng CSV cho U, D và M, 54557 byte. Bảng G nằm trong bài. Mốc trước U+D+M đã lưu ở 06f797b, U+D đã lưu ở 96f7a12. Không phát hành hay nộp.
+Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai lần dựng check-q4 và check-q5 trong hai thư mục trên cùng máy có mã trùng nhau. PDF chính 6 trang có SHA-256 3fdeba60450c4df5d6f7413018021370dbbdfcbf28a31cae7745c2aab68cb112, phụ lục 2 trang 7ca1c2d0f74eb13a2a6587209453cb690d48d95229f42903910351a2cf5b9d37 và ZIP fc2f2e36b089876a7b7a2af02268b9281a887ed4d651dbfe249c82266e2cc5e0. ZIP 91698 byte chứa PDF phụ lục cùng bốn bảng CSV U, D, M và Q. Biểu đồ chính và bảng G nằm trong bài. Bản cũ qua r09 được bảo tồn ở 1d6c057. Không phát hành hay nộp.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -45,14 +45,14 @@ Các lệnh cần biên nhận gốc trong .git/v37 và .git/v38 của clone, me
 - [R07](../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) ở mốc đăng ký 802c331. capture07 chỉ đọc X, S và M0 đã xác minh, worker07 chọn hệ trước khi chấm, summary07 ghép các cột mới và cũ. [R08](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) ở mốc đăng ký ff855a9. capture08 chỉ đọc X, S, worker08 và summary08 làm tương tự. Phân công sửa sau lỗi hạ tầng được ghi trong receipts, không đổi byte worker.
 - Mọi phép tính số diễn ra trên Kaggle riêng tư. Đối soát ở [LEASE](LEASE.md) và [sổ quyền](ACCESS.jsonl). Tách 10.000 lượt theo nguồn thành tám phần, giữ đầy đủ mọi biến thể và các phép bỏ nguồn. Tái dùng cùng ma trận trọng số, kiểm SHA trước gộp. Nhãn chỉ vào bước chấm. Xem mỗi protocol.json để kiểm toàn bộ arm, ngưỡng, seed, công thức và luật chọn. Kết quả trước đây dùng nguồn Official Test chỉ được nhắc trong [bản đồ lịch sử](EVIDENCE_MAP.md) và không vào các luật này.
 
-## Chẩn đoán sau bản U+D+M
+## Giới hạn chẩn đoán và mô hình rủi ro
 
 R09 được ghim tại 06f797b. [Bằng chứng](../../artifacts/10_extension/v5/post_c3b/r09/receipts.json) lưu mã băm nguồn worker, biên nhận API và ma trận bootstrap. Chạy `"$P" -B -m scripts.v38.audit09` trên máy điều phối có sổ riêng để đối chiếu. Không tạo lại phép đo. Kiểm H bằng duyệt mọi cặp tại điểm ước lượng và kiểm U bằng quy hoạch tuyến tính. Hai phép gán có bản sạch không được dùng cho train hoặc suy luận. Không tính FAD nội suy trên các biên.
 
-[Đăng ký tiếp theo](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json) dùng 5 fold tách nguồn của C3e. Trước khi gửi fit, đối chiếu archive của gói m3fit với SHA trong biên nhận. Giữ data.bin, ids.json, inference.json, các mô hình và mặt nạ ngoài Git. Mã nguồn trong fit chỉ gồm fit10.py và method10.py. Phần tính FAD chỉ lấy quyết định, embedding đăng ký và thứ tự lấy mẫu. Chỉ bộ gộp dùng nhãn chấm. Số liệu r10 chưa có khi viết giao thức.
+[Đăng ký tiếp theo](../../artifacts/10_extension/v5/post_c3b/r10/protocol.json) dùng 5 fold tách nguồn của C3e. Trước khi gửi fit, đối chiếu archive của gói m3fit với SHA trong biên nhận. Giữ data.bin, ids.json, inference.json, các mô hình và mặt nạ ngoài Git. Mã nguồn trong fit chỉ gồm fit10.py và method10.py. Phần tính FAD chỉ lấy quyết định, embedding đăng ký và thứ tự lấy mẫu. Chỉ bộ gộp dùng nhãn chấm. Biến thể r10 đã lưu tại 1d6c057.
+
+Dùng `"$P" -B -m scripts.v38.audit10` để kiểm 10 biên nhận trên máy điều phối. Các tệp ở [r10](../../artifacts/10_extension/v5/post_c3b/r10/result.json) chứa số đo. SHA mô hình nằm ở jobs[0].proof.models của receipts.json. Không đưa tệp mô hình vào phụ lục. Các mô hình được tái lập và đối chiếu trên Kaggle, chưa có lần tái lập độc lập của bên thứ ba.
 
 ## Kiểm kho FMA
 
 Tải riêng tệp metadata theo [hồ sơ](fma_catalog.json) vào bộ đệm nguồn SC203 nếu cần kiểm độc lập, không dùng audio. Chạy `"$P" -B -m scripts.v38.fma_catalog` để kiểm SHA và số mã duy nhất có URL giấy phép đúng dạng. Không suy ra quyền hoặc độc lập mẫu từ số mục trong danh sách.
-
-Kết quả r10 đã có sau mốc giấy G. Dùng `"$P" -B -m scripts.v38.audit10` để kiểm 10 biên nhận trên máy điều phối. Các tệp ở [r10](../../artifacts/10_extension/v5/post_c3b/r10/result.json) chứa số đo. SHA mô hình nằm ở jobs[0].proof.models của receipts.json. Không đưa tệp mô hình vào phụ lục. Bản G chưa dùng số r10.

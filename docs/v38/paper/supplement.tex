@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D and M denote the utility, structure and modulation experiments described in the manuscript. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+This supplement reports development results. U, D, M and Q denote the utility, structure, modulation and learned-risk experiments described in the manuscript. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. The intervals in these tables refer only to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -66,6 +66,52 @@ Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
 \end{tabular}
 \end{table}
 
+\begin{table}[t]
+\centering
+\caption{Q. Paired differences against the original teacher.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
+\midrule
+\datarows{r10_paired}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]\centering
+\caption{Decision ablations (D). Rows d use $D$ alone. Rows p use the discounted value $P$. The suffix k0 denotes no spectral correction and k5 denotes $\kappa=\scDPosCap$. Retained is the fraction assigned to the hybrid. The bracketed interval refers to $\Delta$PQ against A0.}
+\label{tab:detail}
+\begin{tabular}{lrrrrrc}
+\toprule
+Policy & Retained & $\Delta$PQ & \scConfidence\% interval & SSIM & $G_{\rm bright}$ & Pass \\
+\midrule
+\datarows{r07_detail}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Matched comparisons for structure (D), modulation (M) and learned risk (Q). Gaps are in SSIM units. Conditional intervals and counts use the full control family of each round. The final column includes unsupported draws and the within-round adjustment. M1 is descriptive.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r07_matched}
+\midrule
+\datarows{r08_matched}
+\midrule
+\datarows{r10_matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Risk prediction details}
+We use \scTrees{} trees of depth \scDepth{} with learning rate \scRateQ{} and a minimum of \scLeafQ{} training examples per leaf. The model trained for conditional mean uses squared error with identical tree settings. Percentiles are fixed on predictions of the fitted second stage over its training inputs. We use these percentiles to set cutoffs only and report performance on a separate validation cohort. All variants of a source stay together in the folds for the base predictors.
+
 \section{Reconstructing a decision}
 For a fixed cohort, take a candidate's mean PQ and enumerate all pairs of controls. Discard pairs whose PQ range excludes the target. Interpolate the expected SSIM on remaining segments. If both endpoints have identical PQ at the target, use the endpoint with larger SSIM. The largest expected SSIM gives the benchmark. An empty collection marks an unsupported point. Use the same procedure after resampling complete recordings. Count every unsupported replicate. The reported conditional interval excludes these replicates, while the decision quantile assigns them the prespecified worst-case value.
 
@@ -74,4 +120,13 @@ Each deletion removes all variants of one recording. For an attribute that is ab
 
 \section{Limits on reproduction}
 The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
+
+\section{Limits of the fixed-strength comparison}
+M1-only gaps can be large near the edge of its attainable range. At q60k5 and q90k5 there are \scPredSuppLow{} and \scPredSuppHigh{} supported draws, respectively, below the \scSupport{} required for a supported comparison. The full control set includes the competing risk rules. We do not use the M1-only gaps for selection.
+
+\section{How to read the policy files}
+Each CSV lists the candidate and control policies in a single round. A blank matched field denotes a control or an unsupported quantity. Coverage denotes the fraction assigned away from the original teacher. When two points have identical PQ the higher SSIM is retained. The reported weight applies to the right endpoint. These mixtures represent expected scores under random assignment independent of the clip. Their attribute checks cannot be inferred from mean SSIM and PQ.
+
+\section{Definitions for Q}
+The prefix q denotes quantile regression, a denotes squared-error regression and l denotes the second logistic predictor. Prefix f removes the utility ceiling. Each numeric index identifies a training percentile. Suffix k0 removes the spectral correction while k5 applies it. Linear controls with suffix train use the training cutoff. The matched linear control uses a historical validation-wide rank with fixed coverage and is unsuitable for single-clip use.
 \end{document}

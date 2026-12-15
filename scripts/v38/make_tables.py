@@ -55,7 +55,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -101,6 +101,34 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
+    elif run=='r10':
+        fit=proof['jobs'][0]['proof']
+        model=spec['fit']['trees']
+        assert fit['role']=='fit' and fit['overlap']==0 and fit['held_sources']==result['sources']
+        assert spec['counting']['prior_distinct_new']==macros['TotalNew']+macros['DiagCount']
+        assert fit['models']==proof['jobs'][-1]['source']['models']
+        assert len(result['technical']['legacy'])==spec['counting']['legacy_replays']
+        assert all(result['gates'][name]['passed'] and not result['decision']['eligible'] for name in names)
+        assert all(result['matched'][name]['simple']['conditional_ci95'][1]<0 for name in names)
+        macros.update(ClipCount=result['guards']['A0']['clip']['n'],
+            ClipSources=result['guards']['A0']['clip']['sources'],
+            BrightCount=result['guards']['A0']['bright']['n'],
+            BrightSources=result['guards']['A0']['bright']['sources'],
+            PredMin=fmt(result['matched']['q80k5']['simple']['estimate'],6),
+            PredMax=fmt(result['matched']['q60k5']['simple']['estimate'],6),
+            PredSuppLow=result['matched']['q60k5']['m1']['valid_draws'],
+            PredSuppHigh=result['matched']['q90k5']['m1']['valid_draws'])
+        macros.update(TotalCandidates=macros['TotalCandidates']+len(names),
+            VariantsQ=spec['counting']['new_variants'],History=spec['counting']['total_distinct_new_v38'],
+            TrainSources=fit['sources'],TrainClips=f"{fit['clips']:,}",Folds=fit['folds'],
+            Quantile=model['alpha'],Trees=model['n_estimators'],Depth=model['max_depth'],
+            RateQ=model['learning_rate'],LeafQ=model['min_samples_leaf'],RiskCap=spec['utility_cap'],
+            Coverages=', '.join(map(str,spec['coverages'])),
+            QFlip=result['guards']['q60k5']['bright']['flips'],
+            QKeepA=fmt(result['coverage']['q80k5']),QKeepB=fmt(result['coverage']['q90k5']),
+            QBright=fmt(result['guards']['q60k5']['bright']['guard'],6),
+            QInfluential=fmt(max(v for v in result['guards']['q60k5']['bright']['leave_source_out'].values()
+                              if v is not None),6))
     elif run=='r08':
         high,slow=re.search(r'H=sum over \[(\d+,\d+)\) Hz, L=sum over \[(\d+,\d+)\)',spec['feature']).groups()
         macros.update(VariantsM=spec['counting']['new_variants'],TotalNew=spec['counting']['total_distinct_new_v38'],
@@ -156,7 +184,7 @@ def section(run, macros):
     def table(fun,order):
         return '\n'.join(' & '.join(fun(key))+LINE for key in order)+'\n'
     def detail(arm):
-        yield arm
+        yield arm.replace('_',r'\_')
         yield fmt(result['coverage'][arm])
         yield fmt(result['paired_contrasts'][arm+'_minus_A0']['pq']['estimate'])
         yield interval_item(result['paired_contrasts'][arm+'_minus_A0']['pq'],'ci95',4)
@@ -216,25 +244,84 @@ def diagnostic(macros):
     return {'r09_geometry.tex':'\n'.join(rows)+'\n'}
 
 
+def forest():
+    """Generate a vector forest plot of the reported conditional intervals only."""
+    group={'r06':'U','r07':'D','r08':'M','r10':'Q'}
+    points=[]
+    for r,letter in group.items():
+        spec=committed(r,'protocol')
+        result=committed(r,'result')
+        for name in spec['alternatives']:
+            q=result['matched'][name]['simple']
+            assert q['supported'] and q['conditional_ci95'] is not None
+            lo,hi=q['conditional_ci95']
+            points.append((letter,name,q['estimate'],lo,hi))
+    n=len(points)
+    xlow=-.020
+    xhigh=.010
+    left,right=55,230
+    def x(v):
+        if not xlow<=v<=xhigh:
+            raise ValueError('Plot axis must include the entire interval')
+        return left+(right-left)*(v-xlow)/(xhigh-xlow)
+    y0=22
+    step=10
+    top=y0+n*step
+    lines=[r'\setlength{\unitlength}{1pt}',r'\begin{picture}(237,'+str(top+9)+')',
+           r'\scriptsize']
+    def put(xpos,ypos,style):
+        lines.append(r'\put('+f'{xpos:.3f},{ypos:.3f}'+'){'+style+'}')
+    def label(xpos,ypos,alignment,word):
+        put(xpos,ypos,r'\makebox(0,0)['+alignment+']{'+word+'}')
+    for tick in (-.020,-.010,0.,.010):
+        put(x(tick),y0,r'\color{black!25}\linethickness{0.25pt}\line(0,1){'+str(n*step)+'}')
+        label(x(tick),y0-8,'c','$'+('0' if not tick else f'{tick:.2f}')+'$')
+    put(x(0),y0,r'\linethickness{0.7pt}\line(0,1){'+str(n*step)+'}')
+    label((left+right)/2,2,'c',r'SSIM gap at matched PQ')
+    prev=None
+    for i,(letter,k,p,lo,hi) in enumerate(points):
+        y=top-(i+.5)*step
+        if letter!=prev:
+            label(1,y,'l',r'\textbf{'+letter+'}')
+            if i:
+                put(0,y+step/2,r'\color{black!35}\linethickness{0.25pt}\line(1,0){230}')
+        label(left-6,y,'r',k)
+        ink='blue!50!black' if letter in ('U','M') else 'black'
+        put(x(lo),y,r'\color{'+ink+r'}\linethickness{0.9pt}\line(1,0){'+f'{x(hi)-x(lo):.3f}'+'}')
+        for v in (lo,hi):
+            put(x(v),y-1.6,r'\color{'+ink+r'}\linethickness{0.55pt}\line(0,1){3.2}')
+        put(x(p),y,r'\color{'+ink+r'}\circle*{3.5}')
+        prev=letter
+    lines.append(r'\end{picture}')
+    return '\n'.join(lines)+'\n'
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
         files.update(diagnostic(macros) if r=='r09' else section(r,macros))
+    if 'r10' in runs:
+        files['gaps.tex']=forest()
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
-         'Keep this file separate from the blinded manuscript. U, D, M and G denote utility, structure, modulation and the diagnostic bound respectively. '
+         'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+    if 'r10' in runs:
+        log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
+              'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
+              'The ablation block uses D and the final appendix block uses D, M and Q. '
+              'The configuration macros also reference the Setup records above.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

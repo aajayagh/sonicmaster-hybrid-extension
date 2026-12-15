@@ -1,6 +1,6 @@
 # Internal mapping for the anonymous draft
 
-Keep this file separate from the blinded manuscript. U, D, M and G denote utility, structure, modulation and the diagnostic bound respectively. Only the rounds listed below are represented in this build. All rounding is for display.
+Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. Only the rounds listed below are represented in this build. All rounding is for display.
 
 | ID | Artifact | Revision | SHA-256 |
 |---|---|---|---|
@@ -19,3 +19,8 @@ Keep this file separate from the blinded manuscript. U, D, M and G denote utilit
 | G | [r09/protocol](../../../artifacts/10_extension/v5/post_c3b/r09/protocol.json) | 06f797bf5297dd83b9d5d689c2cc68ef03b62ca5 | 75b4622e94f1ae6d048c4bc9736687b38606c5664adc97c1b9b1a77183a2f5bc |
 | G | [r09/result](../../../artifacts/10_extension/v5/post_c3b/r09/result.json) | 8e3ee2eaeee15fff641edbb93968114913e92e68 | c1781bf4074385877139d1dcfeffc8858bc05ea6f1e1843cffd67969af7c2a58 |
 | G | [r09/receipts](../../../artifacts/10_extension/v5/post_c3b/r09/receipts.json) | 8e3ee2eaeee15fff641edbb93968114913e92e68 | 3dd7a49caf0a79a20ce1f15f1623b4e85110b7ef7f108a937c504201a221cc81 |
+| Q | [r10/protocol](../../../artifacts/10_extension/v5/post_c3b/r10/protocol.json) | 8e3ee2eaeee15fff641edbb93968114913e92e68 | 5b02ea537ad2d635d5ed0a981010c048375d368d13c1ca6239585fea38c55dbb |
+| Q | [r10/result](../../../artifacts/10_extension/v5/post_c3b/r10/result.json) | 1d6c057d33b177789922505354b570d82c2c410f | 33cd521dbc278824c7e5cc2667e0dd69fb4a7bb3e63eb671bbacdd3db3dbc37c |
+| Q | [r10/receipts](../../../artifacts/10_extension/v5/post_c3b/r10/receipts.json) | 1d6c057d33b177789922505354b570d82c2c410f | a47bde31e487444ed4c11958f2fca7a508590c8763fe616c689102d61cc114d2 |
+
+The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. The ablation block uses D and the final appendix block uses D, M and Q. The configuration macros also reference the Setup records above.

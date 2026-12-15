@@ -40,7 +40,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r09'],required=True)
+    p.add_argument('--through',choices=['r10'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=BASE/'.git/v38/paper/tex')
     args=p.parse_args()
@@ -71,13 +71,20 @@ def main():
             run(tmp,env,'bibtex',name)
             run(tmp,env,*latex)
         run(tmp,env,*latex)
+        for _ in range(3):
+            before=(tmp/(name+'.aux')).read_bytes()
+            run(tmp,env,*latex)
+            if before==(tmp/(name+'.aux')).read_bytes():
+                break
+        else:
+            raise ValueError('Unstable TeX references or line numbering')
         stats[name]=pdf_check(tmp,env,name,6)
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
-    assert len(paths)==4
+    assert len(paths)==5
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:
-            assert f.name in ('U_policies.csv','D_policies.csv','M_policies.csv','supplement.pdf')
+            assert f.name in ('U_policies.csv','D_policies.csv','M_policies.csv','Q_policies.csv','supplement.pdf')
             if f.suffix=='.csv':
                 assert not re.search(r'https?://|@|/Users/|[0-9a-f]{40}',f.read_text())
             entry=zipfile.ZipInfo(f.name,(2026,12,15,0,0,0))

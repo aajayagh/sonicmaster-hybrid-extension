@@ -123,3 +123,9 @@
 ## Đã khép R10
 
 [Mười biên nhận](../../artifacts/10_extension/v5/post_c3b/r10/receipts.json) gồm fit và tổng hợp trên maitvng cùng tám phần FAD trên ba tài khoản còn lại. Tổng thời gian trong worker 522,55 giây CPU, không GPU. Ba quyền đọc embedding đã đóng và có 403. Không có yêu cầu gửi lại hoặc quyền cần thu. Mọi tệp mô hình và mặt nạ lưu riêng.
+
+- 2026-12-15T13:39:41+07:00 maitvng/sc203-v38-r11-down-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 17212c773c953d2950481430bac4516816013c172a5a76ee27c284cc11f4e748.
+
+- 2026-12-15T13:40:08+07:00 maitvng/sc203-v38-r11-broad-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 e1c6285a54f8e60e5fa06122a663bdda84048b798d32b9053d3c5707e0bb0bc9.
+
+- 2026-12-15T13:40:36+07:00 maitvng/sc203-v38-r11-symmetric-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 1990a366db2a09a5079936518f07312214c35ce560a175b66cc73ad3b284bd75.
