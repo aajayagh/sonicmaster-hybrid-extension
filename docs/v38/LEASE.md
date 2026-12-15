@@ -424,3 +424,21 @@ Hai phiên screen08, screen09 đăng ký ở 71f080f đã thu và kiểm riêng.
 - 2026-12-16T04:39:30+07:00 vyonle/sc203-v38-screen10-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 05050db936854d9c39d52e1ea26e20e2ef5151d7ad1c97df3c40b39b3e52e86d.
 
 screen10 tại 8d68a75 đã thu và khớp [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen10/receipt.json). Chỉ một phiên riêng, không mở quyền đọc. Sửa dòng in tổng hợp và đường dẫn khóa trong chương trình đóng gói, không gửi lại phép tính.
+
+- 2026-12-16T05:10:09+07:00 hoangan269/sc203-v38-r18-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 98376b2b6f680668ca18e9b02636c12e618928dff2c1d3b93653a24a090342b3.
+
+- 2026-12-16T05:10:23+07:00 hoangan269/sc203-v38-r18-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 e457e08c15bd84bf891cbec253779f776373b1d6b62668fc2ff22a7c1790547b.
+
+- 2026-12-16T05:10:54+07:00 doanemily/sc203-v38-r18-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 cdeb1a027c3e55b8ef6eecce80ec90e1699c97dc977a6ea8f9e79841d5b14c76.
+
+- 2026-12-16T05:11:06+07:00 doanemily/sc203-v38-r18-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 ebf68fe3fff97817791609d2961e84693db1b6687239dce67ddffafc049c8474.
+
+- 2026-12-16T05:12:00+07:00 nthkhanh/sc203-v38-r18-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 79a81c24ddde06f8a7f227baaf9ebbb23cf4e3b9fc4ff59075fcac0d20647923.
+
+- 2026-12-16T05:12:15+07:00 nthkhanh/sc203-v38-r18-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 e53d7574cbf624315fa76e5425d0b4d48430ca7e69fe7287394b5e326e47526f.
+
+- 2026-12-16T05:13:02+07:00 hngnguynqucc/sc203-v38-r18-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 f11636e67f6e55e96a13e67b847d88064e0c9c90d8c77e345f7b1579068b5742.
+
+- 2026-12-16T05:13:10+07:00 hngnguynqucc/sc203-v38-r18-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 77b46d5bff5bb7e73a228c05c12eb80697f5686bbc3cb1cd1e7259376b674f5c.
+
+R18 đã thu đủ tám phần FAD từ bốn tài khoản theo đúng cặp 0/4, 1/5, 2/6, 3/7. Bốn lần kiểm lại đều nhận 403. Chủ kho 14430422 xác nhận số cộng tác viên bằng không sau khi đóng quyền cuối. [Biên nhận từng thao tác](ACCESS.jsonl). Không cấp lại quyền.

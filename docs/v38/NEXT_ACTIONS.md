@@ -10,10 +10,10 @@
 7. R18 học xong theo d783d81, cả hai quyền đóng. Không gửi lại mạng. Không dùng điểm riêng. Xem SELF_REVIEW_R18_TRAINING.
 8. R15 và R16 đều chưa đạt. Giữ cả các hệ trượt điểm trong nhóm đối chứng. Không cấp lại quyền cũ.
 
-9. screen01–05 đã kiểm. Sổ 144 dòng qua R17, R19, screen07–09. Đã kiểm run_index --through r19 --check.
+9. screen01–05 đã kiểm. Sổ 145 dòng qua R17, R19, screen07–10. Đã kiểm run_index --through r19 --check.
 10. R17 đã thu đủ năm hệ và tám phần FAD. Đã xác minh 403 sau thu hồi cả bốn quyền. Không mở lại. Không gửi lại phần đã có biên nhận.
 11. R17 đã gộp, thu, kiểm audit17, report17, eligibility và interpret17. Đọc SELF_REVIEW_R17. Không đề cử. Không đo lại.
-12. R18 đã gửi f100k5, direct18, real18, level18, simple18. Đã thu direct18, f100k5, real18, level18. Còn simple18 RUNNING lúc 04:59. Chỉ thu khi đã xong. Đủ năm và đã kiểm xong bốn quyền R17 thì chuẩn bị waves R18. Kiểm lần lượt cặp 0/4, 1/5, 2/6, 3/7, thu hồi và thử lại 403 ngay từng cặp. Sau kiểm cả tám, gộp với 169 hệ R17 theo Git.
+12. Đã thu đủ năm kết xuất R18, tám phần FAD và đóng bốn quyền 403, kho 14430422 không còn cộng tác viên. Không cấp lại quyền hoặc gửi lại phần nào. Tiếp tục từ stage-intent, stage-verified, pins, jobs, submitted và collected/summary. Thu, audit18, report18, kiểm eligibility và phản biện riêng. Chỉ f100k5 được xem xét trên đủ 173 đối chứng.
 13. R19 xong. Không gửi lại r1 hoặc r2. Đã cập nhật và kiểm run_index --through r19, cả hai phiên R19. Các vòng còn chạy không được coi là hoàn tất.
 14. Đang ưu tiên kết quả mới và cơ chế có thể kiểm được trên nhiều nguồn. Kiểm lại phiếu ICME và lớp mẫu từ nguồn chính thức trước khi tự chấm cuối. Chưa có xác nhận R3.
 15. R20 đã học xong. Cả hai quyền đóng, xem SELF_REVIEW_R20_TRAINING. Đã kiểm và tạo đủ năm gói CPU. Không build hoặc train lại. Tận dụng chỗ sau khi R18 có đủ việc và đảm bảo chỗ gộp của mỗi vòng.
@@ -29,6 +29,8 @@
 
 22. [screen09](SELF_REVIEW_SCREEN09.md) kiểm xong lỗi thuộc tính, không gửi lại. Đã thêm screen08 và 09 vào sổ. Đọc SELF_REVIEW_FMA_JOINT.md trước khi cân nhắc R3.
 
-23. [screen10](SELF_REVIEW_SCREEN10.md) đã thu, kiểm và đóng gói ở $K/paper/cross-reviewer-01.zip và cross-reviewer-02.zip. Không gửi lại. Sau Git dùng run_index --through r19 rồi --check để thêm phiên này. Không phát hành.
+23. [screen10](SELF_REVIEW_SCREEN10.md) đã thu, kiểm và đóng gói ở $K/paper/cross-reviewer-01.zip và cross-reviewer-02.zip. Không gửi lại. Đã thêm vào sổ và kiểm bằng run_index --through r19 --check. Không phát hành.
 
 24. Khi chạy report18, report20, report21, kiểm bảng điều kiện diễn giải của component_claims và đối chiếu lại các khoảng trực tiếp trong lượt R6. Không dùng các khoảng phụ để đổi quyết định. [Lịch sử EXT](SELF_REVIEW_MUSDB_HISTORY.md) đã loại 40 bản MedleyDB, không dùng lại ở R3.
+
+25. R22 hậu kiểm R17, đọc SELF_REVIEW_R22_DESIGN. Chỉ sau khi Git xác nhận đăng ký, dùng round22 build, submit một lần, collect, audit22, tự phản biện riêng. Không thay ứng viên. Không dùng thời gian hoặc tài khoản gộp H. Khi bằng chứng R22 đã vào Git dùng run_index --through r22 và --check, giữ mọi dòng cũ.

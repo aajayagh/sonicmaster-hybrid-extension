@@ -114,3 +114,7 @@ Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md).
 ## Mốc kiểm tiếp theo sau bản C
 
 Giữ ưu tiên ghép H và kiểm đủ 173 đối chứng. Nếu đạt, tách quyết định đề cử khỏi việc chọn nguồn, kiểm quyền và phạm vi nhãn giọng hát của từng cửa sổ trước khi sinh. Nếu thiếu bằng chứng thì tiếp tục T và P theo thứ tự đã khóa. Nếu chỉ có lợi ích trong một bảng không khớp đầy đủ, báo rõ và giữ điều kiện bác bỏ. Chưa có lý do mở thêm phép quét trên Val. Gói kiểm điểm tổng hợp của C chỉ hỗ trợ kiểm lại số liệu còn thiếu trong các bảng rút gọn.
+
+## Phân biệt hai trung bình và một biến cố đồng thời
+
+Giữ thứ tự H, T và P. [R22](SELF_REVIEW_R22_DESIGN.md) dùng bảng riêng gọn của R17 trên một CPU khác. Không thêm biến thể hoặc cơ hội lựa chọn. Dùng [đẳng thức về hai thành phần](../../learn/v38_28_width_covariance.md) và đối chiếu từng đoạn để giới hạn cách diễn giải. Nếu không đạt tiêu chí mô tả thì báo hai trung bình và tần suất, không nói đa số. Tách khỏi phép xác nhận và khỏi điều kiện chốt cấu hình.

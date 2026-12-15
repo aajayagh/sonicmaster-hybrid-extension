@@ -107,7 +107,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -128,7 +128,7 @@ def entries(through=None):
         hold = root in holds
         if hold:
             kind = 'technical_hold'
-        recname='parity.json' if hold else ('receipt.json' if screen else 'receipts.json')
+        recname='parity.json' if hold else ('receipt.json' if screen or name=='r22' else 'receipts.json')
         precheck=None
         filename='protocol.json'
         if name in ('screen03','screen07','r19'):
@@ -273,6 +273,16 @@ def entries(through=None):
             check(rec['gpu_seconds']==rec['proof']['elapsed']<=3600*cfg['compute']['gpu_hours_max']
                   and rec['gpu_free']>=cfg['compute']['minimum_quota'],'activation replay budget')
             check(rec['prior']==cfg['screen03_result']==record(BASE+'/screen03/result.json')[2],'prior check')
+        if name=='r22':
+            check(result['stage']=='paired_stereo_diagnostic' and result['passed'] and
+                  result['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+                  and result['new_variants']==0 and len(result['cases'])==8,'R22 scope')
+            check(rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['proof']['revision']==reg and rec['remote']['ref']==cfg['compute']['ref']
+                  and rec['proof']['weights']==result['weights']['stereo'],'R22 binding')
+            for key in ('protocol','receipts','result'):
+                check(cfg['parent_hashes'][key]==result['parent_hashes'][key]==
+                      record(BASE+'/r17/'+key+'.json')[2],'R22 parent')
         if name=='r19':
             check(result['stage']=='denominator_diagnostic' and result['decision']['status']=='diagnostic_only'
                   and result['decision']['proposed'] is None and result['decision']['eligible']==[],
