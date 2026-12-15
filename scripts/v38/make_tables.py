@@ -57,7 +57,7 @@ def section(run, macros):
     reducer=jobs[-1]['proof']
     assert reducer.get('result_sha256',reducer.get('payload'))==SOURCES[run,'result'][2]
     names = spec['alternatives']
-    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J'}[run]
+    short={'r06':'U','r07':'D','r08':'M','r10':'Q','r11':'W','r12':'J','r13':'Y'}[run]
     macros[short+'Candidates']=len(names)
     macros[short+'Controls']=len(spec['control_names'])
     macros[short+'Absolute']=sum(bool(result['gates'][a]['passed']) for a in names)
@@ -103,6 +103,49 @@ def section(run, macros):
                       SSIMFloor=gate['ssim_delta_min'],KLRatio=gate['kl1000_ratio_max'],
                       ScorerCount=len(result['guards']['A0']),VariantsU=spec['counting']['new_variants_total'],
                       RefPQ=fmt(result['systems']['A0']['pq']),RefSSIM=fmt(result['systems']['A0']['ssim']))
+    elif run=='r13':
+        training=committed('r13','training')
+        assert training['protocol']==result['protocol'] and training['protocol_commit']==proof['protocol_commit']
+        assert proof['training']==SOURCES['r13','training'][2] and jobs[:6]==training['jobs']
+        assert result['decision']['status']=='review_required'
+        assert result['technical']['model_sha']==training['fit_sha256']==jobs[5]['proof']['payload']
+        assert spec['inputs']['r12_parity']==SOURCES['r12','parity'][2]
+        assert spec['inputs']['r11_result']==SOURCES['r11','result'][2]
+        assert [j['proof']['role'] for j in jobs]==spec['compute']['jobs']
+        assert [j['remote']['gpu'] for j in jobs]==[True]*5+[False]*14
+        assert set(result['technical']['drifts'])==set(spec['frozen_controls'])
+        assert result['sources']==macros['Sources'] and result['clips']==macros['Clips']
+        counts=spec['counting']
+        assert counts['prior_fully_analyzed']==macros['WHistory']
+        assert counts['prior_registered']==macros['JRegistered']
+        assert counts['prior_measured_at_least_partially']==macros['JTried']
+        assert counts['new_candidates']==len(names)
+        assert counts['new_controls']==len(spec['ablation'])
+        assert counts['new_variants']==len(names)+len(spec['ablation'])
+        assert counts['new_audio_clips']==sum(j['proof']['clips'] for j in jobs[6:10])
+        assert all(job['proof']['model_sha']==training['fit_sha256'] for job in jobs[6:10])
+        assert counts['registered_through_r13']==macros['JRegistered']+counts['new_variants']
+        fit=jobs[5]['proof']
+        assert fit['sources']==macros['TrainSources'] and f"{fit['clips']:,}"==macros['TrainClips']
+        assert len(fit['folds'])==macros['Folds'] and fit['penalty']==spec['train']['penalty']
+        assert all(row['proof']['sources']==jobs[0]['proof']['sources'] for row in jobs[:5])
+        assert set(spec['modes'])==set('ycei')
+        assert all(x in spec['control_names'] for x in ('A0','M0','k05','k1'))
+        windows=re.search(r'means of (\d+) and (\d+) frames',spec['train']['representation'])
+        assert windows is not None
+        macros.update(YFolds=len(fit['folds']),YFoldSize=jobs[0]['proof']['sources'],YPenalty=fit['penalty'],
+                      YShort=windows[1],YLong=windows[2],
+                      YCap=re.search(r'cap at (\d+) dB',spec['transform'])[1],
+                      YFeatures=re.search(r'1,(\d+) features,target',spec['train']['fit'])[1],
+                      YMethods=len(spec['renders']),YVariants=counts['new_variants'],
+                      YTotalCandidates=macros['WTotalCandidates']+len(names),
+                      YTotalRenders=counts['new_audio_clips'],YTotalRounds=counts['v38_rounds'],
+                      YRegistered=counts['registered_through_r13'],
+                      YTried=counts['prior_measured_at_least_partially']+counts['new_variants'],
+                      YAnalyzed=counts['prior_fully_analyzed']+counts['new_variants'],
+                      YAbsoluteAll=sum(macros[k+'Absolute'] for k in 'UDMQWY'),
+                      YSelectedAll=sum(macros[k+'Selected'] for k in 'UDMQWY'),
+                      YGpuSeconds=fmt(training['gpu_seconds'],1),YCuts=', '.join(map(str,spec['cutoffs'])))
     elif run=='r11':
         counts=spec['counting']
         assert counts['prior_distinct_new']==macros['History']
@@ -217,6 +260,29 @@ def section(run, macros):
         yield fmt(result['guards'][arm]['bright']['guard'])
         yield 'yes' if result['gates'][arm]['passed'] else 'no'
     extra = {} if run=='r06' else {run+'_detail.tex':table(detail,spec['ablation']+names)}
+    if run=='r13':
+        def effect(pair):
+            a,c=pair
+            contrast=result['paired_contrasts'][a+'_minus_'+c+a[1:]]
+            yield a
+            yield c+a[1:]
+            for metric in ('ssim','pq'):
+                item=contrast[metric]
+                assert item['valid_draws']==spec['stats']['draws']
+                yield fmt(item['estimate'],5)
+                yield interval_item(item,'ci95',5)
+        extra['r13_controls.tex']=table(effect,[(a,c) for a in names for c in 'tvwcei'])
+        def fad13(a):
+            row=result['paired_contrasts'][a+'_minus_A0']['fad_clap']
+            assert row['method'] in ('paired source BCa','paired delete-group jackknife t')
+            fallback=row['method']=='paired delete-group jackknife t'
+            yield a
+            yield fmt(row['estimate'],5)
+            yield 'JK' if fallback else 'BCa'
+            yield fmt(row['jackknife_estimate'] if fallback else row['estimate'],5)
+            yield interval_item(row,'ci95',5)
+            yield interval_item(row,'paired_percentile_ci95',5)
+        extra['r13_fad.tex']=table(fad13,names)
     if run=='r11':
         def comparisons(arm):
             yield arm
@@ -422,7 +488,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
               'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
@@ -438,13 +504,19 @@ def generate(runs):
         log+=['','J was stopped at the technical gate. Counts and the intervention error refer to the '
               'J protocol, its pre-scoring repair specification and the seven original and repair receipts. '
               'No matched outcomes or candidate CSV exist for J. The diagram and scientific tables end at W.']
+    if 'r13' in runs:
+        log[-1]=log[-1].replace('The diagram and scientific tables end at W.',
+                                  'J has no estimates in any scientific table.')
+        log+=['','Y denotes the cross-fitted band residual. Settings and training counts come from Y protocol '
+              'and training. The matched, ablation and FAD tables read Y result. Training, performance, '
+              'and each export are bound by the Y receipts. History includes the incomplete J experiment.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

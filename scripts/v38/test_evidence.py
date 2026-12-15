@@ -42,6 +42,35 @@ class RunLedger(unittest.TestCase):
                 list(run_index.entries('r06'))
 
 
+class TechnicalHold(unittest.TestCase):
+    def test_no_comparison_for_failed_parity(self):
+        from . import make_tables
+        with self.assertRaisesRegex(AssertionError,'Held waveform panel'):
+            make_tables.section('r12',{})
+
+    def test_reject_claim_of_repaired_scores(self):
+        from . import make_tables
+        real=make_tables.committed
+        def modified(run,stem):
+            data=real(run,stem)
+            if (run,stem)==('r12','parity'):
+                data['repairs'][0]['proof']['scored']=14
+            return data
+        with patch.object(make_tables,'committed',modified), self.assertRaises(AssertionError):
+            make_tables.generate([f'r{i:02d}' for i in range(6,13)])
+
+    def test_no_generated_tables_without_committed_result(self):
+        from . import make_tables
+        real=make_tables.git
+        def uncommitted(*args):
+            if args[0]=='log' and str(args[-1]).endswith('r13/result.json'):
+                return b''
+            return real(*args)
+        with patch.object(make_tables,'git',uncommitted), self.assertRaisesRegex(
+                ValueError, 'No committed record for .+/r13/result.json'):
+            make_tables.section('r13',{})
+
+
 class FoldInventory(unittest.TestCase):
     def test_outer_and_inner_leakage(self):
         import copy
