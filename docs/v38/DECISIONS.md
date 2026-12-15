@@ -1,0 +1,10 @@
+# Nhật ký quyết định V38
+
+- 2026-12-15T10:35:05+07:00 · STOP không tồn tại, kiểm đĩa trước mỗi lệnh. Nhánh nhóm bffa58874e887d649e992192a2d9537150a7adc9, main a4f6e72d9ebdcc483bf0267c90c8872c4be5f2c7. main đã là tổ tiên, không cần merge. Nhánh Bảo ba76cb19200a248070b121c166103a7fe9bacc25. Hai SHA khớp origin qua ls-remote, không có commit cần đẩy từ hai nhánh lúc bắt đầu.
+- Đã đối chiếu git status trên root SC203 chưa commit, v2/repository, research-v5-panel, sonicmaster-kaggle, clone gốc, worktree nhóm và ba bản phụ thuộc trong sc203-ag-v26. Nhánh Bảo có 12 tệp theo dõi thay đổi và 596 mục chưa theo dõi. Chỉ dùng bản Git đã đóng để dẫn chứng. Không gom tệp cũ hay đẩy nhánh khác. Clone gốc có liên kết docs/v37. Lưu nguyên.
+- V37 kết thúc ở bffa588, không dùng điều kiện dừng V37 cho V38. Lịch V37 đã xóa, lịch cũ khác của SC203 đều tạm ngừng. Tạo một heartbeat V38 trong cùng cuộc trò chuyện, ID c70ff7c7-ee38-4e0c-913d-3c04c3e02ff7.
+- Theo hai tin nhắn mới, bỏ hẳn Antigravity và mọi yêu cầu chờ trợ lý. Có thể dùng nhiều nhất một tác vụ con. Ưu tiên phản biện. Nếu không có công cụ tác vụ con thì thực hiện lượt tự phản biện riêng như R6.
+
+- 10:46 VN. Chỉ đẩy ba tệp mới ở research-v5-panel tại e90618ce04. Đã kiểm lại 608 thay đổi có trước vẫn nguyên. Đã kiểm lịch c70ff7c7-ee38-4e0c-913d-3c04c3e02ff7 ACTIVE, đúng thread và nguyên văn §12. Mốc cũ không còn hoạt động.
+- R0 kiểm toàn bộ 17 hồ sơ, bốn tài khoản có trạng thái đầy đủ. Các phiên không đọc được được tách riêng. Không lấy số giờ còn lại để thay thế kiểm trạng thái từng phiên. Ưu tiên chia việc trên các tài khoản đã xác minh, kiểm lại trực tiếp trước khi gửi.
+- Lựa chọn ban đầu là IEEE ICME 2027, ICORE2026 A, chủ đề speech and audio processing. [Nguồn xếp hạng](https://portal.core.edu.au/conf-ranks/664/), [lời mời](https://2027.ieeeicme.org/authors/call-for-papers), [yêu cầu](https://2027.ieeeicme.org/authors/initial-author-instructions). Chưa gọi đây là bài đủ sức nhận. Không có mẫu review 2027 đã xác minh. Dùng hướng dẫn ICME 2026 có ghi rõ niên khóa để rà soát trước.

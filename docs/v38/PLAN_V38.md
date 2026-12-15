@@ -1,0 +1,13 @@
+# Kế hoạch V38
+
+Đích là một bài báo có thể bảo vệ trước phản biện của một venue đạt yêu cầu. Kết quả bất lợi và các phân tích bất định đi cùng kết quả chính.
+
+- R0 kiểm worktree, đầu nhánh, quota và lịch. Lập sổ nguồn dữ liệu đã chạm, tách kết quả lịch sử khỏi số đo mới. Ghi thiếu CI và nguồn chưa kiểm.
+- R1 kiểm tài liệu tới thời điểm khả dụng, đối chiếu mã và protocol, ưu tiên kết quả đối chứng bất lợi. Kiểm hạng chính thức, hạn, mẫu, ẩn danh, quy định artifact và form review trước khi chọn venue.
+- R2 đăng ký từng vòng trước phép đo, khóa tập phát triển, đối chứng A0, M0 và baseline ở cùng PQ, danh sách mọi biến thể, thống kê, giá thành và luật dừng từng hướng. Mọi phép đo lên Kaggle. Mỗi thất bại có lý do và quyết định tiếp.
+- R3 giữ riêng danh sách nguồn chưa dùng trước mọi lần chạy xác nhận. Kiểm giấy phép, SHA và trùng nguồn. Khóa một ứng viên, một lượt. Không dùng lại tập đã xem. OOD và bài dài chỉ mô tả.
+- R4 chỉ chuẩn bị khi R2 và R3 cùng đạt. Không chấm Official Test. Chưa có duyệt riêng sau 15/12 cho gói V38. Tuyệt đối không mở Locked Confirm.
+- R5 viết bài và phụ lục theo mẫu chính thức, sinh số từ Git, xác minh trích dẫn, kiểm PDF và hướng dẫn tái lập. Bản tóm tắt và bàn giao tiếng Việt.
+- R6 đánh giá riêng trước kết luận, ứng viên và phiên bản giấy. Đối chiếu tối thiểu năm bài gần đây cùng venue, dùng form thật, ghi điểm yếu và xử lý. Chỉ kết luận đủ sức khi dự đoán từ weak accept, đủ sản phẩm và không còn lỗi nghiêm trọng. Không cam kết được nhận.
+- R7 theo dõi ba bản nhạc còn thiếu và gói nghe nội bộ. Không tạo phản hồi giả, không phát gói. Không có Antigravity theo chỉ đạo mới.
+- Cứ hai giờ so lại bằng chứng mới, thời gian còn lại và câu hỏi paper. Mỗi giờ tối đa ba commit. Mỗi thay đổi có ý nghĩa cần được đẩy trong 60 phút.
