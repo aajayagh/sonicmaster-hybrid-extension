@@ -1,5 +1,7 @@
 """Preflight the R16 registration and its dependency on R15. No signal processing."""
 import ast
+import builtins
+import symtable
 import hashlib
 import json
 import unittest
@@ -13,6 +15,22 @@ class Roster(unittest.TestCase):
     def setUpClass(cls):
         cls.spec=trial.read(trial.RUN/'protocol.json')
         cls.methods=ast.parse(Path('scripts/v38/method16.py').read_bytes())
+
+    def test_unbound_worker_and_coordinator_names(self):
+        # A successful compile cannot catch a missing import in a nested grant handler.
+        root=Path('scripts/v38')
+        def unbound(block,known):
+            for sym in block.get_symbols():
+                if sym.is_referenced() and sym.is_global() and sym.get_name() not in known:
+                    yield (block.get_name(),sym.get_name())
+            for child in block.get_children():
+                yield from unbound(child,known)
+        for p in sorted(root.glob('*1[56].py')):
+            with self.subTest(file=p.name):
+                table=symtable.symtable(p.read_text(),str(p),'exec')
+                known={v.get_name() for v in table.get_symbols()
+                       if v.is_assigned() or v.is_imported() or v.is_namespace()}
+                self.assertEqual(list(unbound(table,known|set(dir(builtins))|{'__file__','__name__'})),[])
 
     def test_protocol(self):
         s=self.spec

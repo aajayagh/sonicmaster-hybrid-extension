@@ -51,3 +51,7 @@ Không mở lại cặp A0 và k05 với nhiều ngưỡng hơn. Bằng chứng 
 ## Chạy phần học R16 độc lập trong thời gian R15
 
 Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức cục bộ bằng [mạng phân vị](SELF_REVIEW_R16_DESIGN.md), chỉ có ba phiên GPU học mới trên phần train được phép. Tách hoàn toàn người đọc dữ liệu học khỏi người nhận embedding R15. R15 vẫn ưu tiên năm chỗ kết xuất tại chủ gốc. Chỉ gộp R16 sau khi kiểm toàn bộ biên nhận R15. Nếu R15 đã có ứng viên đủ điều kiện, giữ nguyên ưu tiên xác nhận của ứng viên đó, không dùng điểm xác nhận để so hạng hai vòng.
+
+## Chuẩn bị xác nhận trên dữ liệu chưa xem
+
+[Kiểm phụ thuộc](R3_CONTROL_DEPENDENCIES.md) đối chiếu tên và mã băm, không chọn ứng viên. Bước sau cần tách các hàm ứng dụng cho cỡ mẫu mới khỏi vòng lặp 560 đoạn. Không áp dụng lại thứ hạng hoặc mặt nạ Val. Chỉ đóng lựa chọn và giao thức xác nhận nếu có đủ cận, phản biện, bằng chứng nguồn và quyền. Không mở dữ liệu để thăm dò trước.

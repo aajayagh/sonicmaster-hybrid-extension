@@ -1,0 +1,100 @@
+"""Account for dependencies of potential R3 comparators. Never fetch data or choose a winner."""
+import argparse
+import hashlib
+import json
+
+from .make_tables import committed, SOURCES
+
+
+def require(ok,what):
+    if not ok:
+        raise ValueError(what)
+
+
+def bindings():
+    """Only the estimator digests travel. Historical sample masks do not."""
+    return dict(m3=committed('r10','protocol')['inputs']['m3']['m3fit/linear.json'],
+                q=committed('r10','receipts')['jobs'][0]['proof']['models'],
+                paired=committed('r13','training')['fit_sha256'])
+
+
+def verify_cache():
+    from .paper_env import PAPER
+    root=PAPER.parent
+    paths={'m3':root.parent/'v37/pull/sc203-v37-m3fit-r1/linear.json',
+           'q':root/'r10/collected/fit/models.json','paired':root/'r13/collected/fit/residual.json'}
+    for name,h in bindings().items():
+        p=paths[name]
+        require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
+
+
+def registry(last):
+    require(last in ('r15','r16'),'unsupported roster')
+    registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16') if n<=last}
+    direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
+    routes={}
+    def rule(arm,role,kept):
+        require(arm not in routes and arm not in direct,'ambiguous '+arm)
+        require(kept in direct and kept!='A0','unknown output '+kept)
+        routes[arm]=(role,kept)
+    for t in (35,50,65):
+        for k,label in ((0,'M0'),(5,'k05'),(10,'k1')):
+            rule(f't{t}k{k}','utility',label)
+    for t in registers['r07']['new_utility_threshold_percent']:
+        rule(f't{t}k0','utility','M0')
+        rule(f't{t}k5','utility','k05')
+    for cut in registers['r07']['cutoffs_milli']:
+        rule(f'd{cut}k5','structure','k05')
+        rule(f'p{cut}k0','structure','M0')
+        rule(f'p{cut}k5','structure','k05')
+    for cut in registers['r08']['risk_cutoffs_percent']:
+        for tag in ('m','h','b','n'):
+            rule(f'{tag}{cut}k5','modulation','k05')
+        rule(f'm{cut}k0','modulation','M0')
+    for arm in registers['r10']['alternatives']+registers['r10']['ablation']:
+        role='cohort_rank' if arm.startswith('R1_matched_') else 'train_threshold'
+        require(arm.endswith(('k5','k0')),'unknown risk version')
+        rule(arm,role,'k05' if arm.endswith('k5') else 'M0')
+    for r in ('r11','r13','r15','r16'):
+        if r not in registers:
+            continue
+        spec=registers[r]
+        if 'frozen_controls' in spec:
+            require(set(spec['frozen_controls'])==direct|set(routes),'prior controls '+r)
+        for arm in spec['renders']:
+            require(arm not in direct|set(routes),'duplicate render '+arm)
+            direct.add(arm)
+        for code,kept in spec.get('modes',{}).items():
+            for cut in spec['cutoffs']:
+                rule(f'{code}{cut}k5','utility',kept)
+        require(set(spec['control_names']+spec['alternatives'])==direct|set(routes),'panel '+r)
+    require({a for a,(kind,_) in routes.items() if kind=='cohort_rank'}==
+            {'R1_matched_k0','R1_matched_k5'},'batch-dependent comparator')
+    return direct,routes,registers[last]
+
+
+def dependencies(last):
+    direct,routes,spec=registry(last)
+    controls=set(spec['control_names'])
+    require({'A0','M0','paired','k05'}<=controls,'anchors absent')
+    plans={}
+    for proposal in spec['alternatives']:
+        arms=controls|{proposal}
+        require(arms.intersection(spec['alternatives'])=={proposal},'multiple proposals')
+        # A direct output can be an intermediate without being eligible for separate selection.
+        required=(arms&direct)|{routes[k][1] for k in arms if k in routes}
+        require(required<=direct and 'A0' in required,'direct outputs')
+        plans[proposal]=dict(comparators=len(controls),evaluated_policies=len(arms),
+                             direct_outputs=sorted(required),intermediate_only=sorted(required-arms),
+                             routed=len(arms&set(routes)))
+    return dict(stage='design_only',protocol=SOURCES[last,'protocol'][2],models=bindings(),plans=plans)
+
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('run',choices=('r15','r16'))
+    p.add_argument('--verify-cache',action='store_true')
+    args=p.parse_args()
+    if args.verify_cache:
+        verify_cache()
+    print(json.dumps(dependencies(args.run),indent=2))

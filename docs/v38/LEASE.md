@@ -239,3 +239,9 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) gồm 5 phiên GPU dùng 1159.0962 giây và 14 phiên CPU dùng 20666.5313 giây trong worker. Bao gồm năm fold và fit trong biên nhận huấn luyện đã báo, không cộng hai lần. Tám phần FAD trên bốn tài khoản, gói riêng 14415871 và 14417074. Hai quyền crop và bốn quyền embedding được thu hồi, cả sáu lần đọc sau đó đều trả 403. Phiên gộp riêng v1 đã thu và kiểm. Không gửi lại.
 
 - 2026-12-15T20:55:49+07:00 maitvng/sc203-v38-r15-views-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 1.55872 giờ GPU. SHA-256 2669bd2e3d0400588bd30a6b023e99f7f8a0fa28c970572732149783d83feca4.
+
+- 2026-12-15T21:48:12+07:00 vyonle/sc203-v38-r16-fitboth-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 7c10c72623807e5017a85e94d6060169740bc99dfb1aae84c68e4b5656d4081d.
+
+- 2026-12-15T21:49:10+07:00 gianghuongtruong/sc203-v38-r16-fits-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 c74bdb65d867e2abc8b4445c7836936cd691f03354d838037cc2249f60e17dd9.
+
+- 2026-12-15T21:49:31+07:00 vyonle/sc203-v38-r16-fitx-r1 · GPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 25fd774e5e98016e28c180153dd8324634ad978f14f2decdc3d7760d943aa378.

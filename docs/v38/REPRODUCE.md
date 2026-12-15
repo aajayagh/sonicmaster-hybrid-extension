@@ -141,3 +141,7 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 ### Đối chiếu quyết định phát triển
 
 [Kiểm độc lập từ Git](../../scripts/v38/eligibility.py) bằng `python3 -B -S -m scripts.v38.eligibility --through r13`. Đọc sáu vòng có ứng viên đã gộp qua R14. Kiểm lại ngưỡng, thuộc tính đủ mẫu, tập đối chứng, miền giao, cận dưới và danh sách đề xuất bằng biên nhận gốc. R09 và R14 là chẩn đoán, R12 không có kết quả gộp. Cả 26 ứng viên trượt ít nhất cận dưới hiệu chỉnh. Không lấy đối chứng làm đề xuất. Lệnh kiểm lại quyết định từ số đã ghi, không chạy lại bootstrap. [Kiểm thử](../../scripts/v38/test_eligibility.py) chạy bằng `python3 -B -S -m unittest scripts.v38.test_eligibility`. Chỉ đổi sang r15 hoặc r16 khi đã có kết quả đầy đủ trong Git. Một đề xuất hợp lệ vẫn cần phản biện và xác nhận độc lập.
+
+### Kiểm phụ thuộc nếu cần xác nhận
+
+Dùng `python3 -B -S -m scripts.v38.control_roster r15` hoặc thay r15 bằng r16 để so danh sách đầu ra và chính sách trong Git. Thêm --verify-cache trên máy điều phối để đối chiếu SHA của ba bộ tham số đã có. [Cách diễn giải](R3_CONTROL_DEPENDENCIES.md) nêu riêng đối chứng cần xếp hạng theo lô. Không nạp dữ liệu hoặc tự chọn ứng viên.

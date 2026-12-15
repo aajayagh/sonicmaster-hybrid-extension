@@ -42,5 +42,29 @@ class DecisionTests(unittest.TestCase):
                 trace(name)
 
 
+class ProspectiveRoster(unittest.TestCase):
+    def test_intermediate_does_not_become_candidate(self):
+        from .control_roster import dependencies
+        plans=dependencies('r15')['plans']
+        self.assertEqual(len(plans),5)
+        for k,v in plans.items():
+            self.assertEqual(v['intermediate_only'],[] if k=='g100k5' else ['g100k5'])
+            self.assertEqual(len(v['direct_outputs']),20)
+            self.assertEqual(v['evaluated_policies'],155)
+
+    def test_direct_quantile_names_are_distinct(self):
+        from .control_roster import dependencies, registry
+        direct,routes,spec=registry('r16')
+        for tag in ('h','n'):
+            self.assertIn(tag+'100k5',direct)
+            self.assertEqual(routes[tag+'80k5'],('modulation','k05'))
+        plans=dependencies('r16')['plans']
+        for arm,v in plans.items():
+            self.assertEqual(len(v['direct_outputs']),24)
+            self.assertEqual(v['routed'],139)
+            self.assertEqual(set(v['direct_outputs'])&set(spec['alternatives']),{arm})
+            self.assertFalse(v['intermediate_only'])
+
+
 if __name__=='__main__':
     unittest.main()
