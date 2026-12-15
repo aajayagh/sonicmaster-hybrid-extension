@@ -133,6 +133,16 @@ def section(run, macros):
         assert all(x in spec['control_names'] for x in ('A0','M0','k05','k1'))
         windows=re.search(r'means of (\d+) and (\d+) frames',spec['train']['representation'])
         assert windows is not None
+        desc=spec['train']['representation']
+        exponent=re.search(r'floored at 1e-(\d+), add 1e-(\d+)',desc)
+        variance=re.search(r'variance floor 1e-(\d+)',spec['train']['fit'])
+        caps=re.search(r'\[-(\d+),\d+\].*\[-(\d+),\d+\] dB',desc)
+        assert all(v is not None for v in (exponent,variance,caps))
+        def inverse_power(v):
+            return '10^{-'+str(v)+'}'
+        kl_name,=[k for k in spec['metrics']['secondary'] if re.fullmatch(r'kl[0-9]+',k)]
+        macros.update(KLScale=kl_name[2:],YDenFloor=inverse_power(exponent[1]),YLogFloor=inverse_power(exponent[2]),
+                      YVarFloor=inverse_power(variance[1]),YCueCap=caps[1],YTargetCap=caps[2])
         macros.update(YFolds=len(fit['folds']),YFoldSize=jobs[0]['proof']['sources'],YPenalty=fit['penalty'],
                       YShort=windows[1],YLong=windows[2],
                       YCap=re.search(r'cap at (\d+) dB',spec['transform'])[1],
@@ -471,12 +481,73 @@ def held_round(macros):
                   JMassMax=fmt(max(errors),5),JMassLimit=fmt(fix['tolerance'],6))
 
 
+def constrained(macros):
+    run='r14'
+    spec,result,rec=(committed(run,name) for name in ('protocol','result','receipts'))
+    assert spec['run_id']==result['version']==run
+    assert rec['protocol_commit']==rec['proof']['revision']==SOURCES[run,'protocol'][1]
+    assert SOURCES[run,'protocol'][2]==rec['protocol']==result['protocol']
+    assert rec['proof']['payload']==SOURCES[run,'result'][2]
+    assert spec['inputs']['r11_result']==SOURCES['r11','result'][2]
+    assert spec['inputs']['r09_result']==SOURCES['r09','result'][2]
+    assert spec['inputs']['resamples']==rec['proof']['weights']==result['technical']['weights']
+    assert result['sources']==macros['Sources'] and result['clips']==macros['Clips']
+    assert result['technical']['passed'] and result['decision']['status']=='diagnostic_only'
+    assert result['decision']['eligible']==[] and result['decision']['proposed'] is None
+    assert set(spec['controls'])==set(result['systems']) and spec['counting']['new_variants']==0
+    assert spec['counting']['previous_registrations']==macros['YRegistered']
+    rows=[]
+    support=[]
+    detail=[]
+    anchors=result['geometry']['anchors']
+    assert set(anchors)==set(spec['operating_points'])
+    for a in spec['operating_points']:
+        row=anchors[a]
+        assert row['point_status']=='both' and result['gates'][a]['passed']
+        c=row['contrasts']
+        ug,hg=(row['programs'][x+'_program']['optimum'] for x in ('clip','global'))
+        main=c['against_full']
+        values=[row['target'],row['control'],hg,row['upper'],ug,main['point']]
+        rows.append(' & '.join([a,*[fmt(x,5) for x in values],
+            interval_item(main,'conditional_ci95',5),str(main['supported_draws']),
+            fmt(main['conservative_low'],5)])+LINE)
+        statuses=row['draw_status']
+        assert sum(statuses.values())==spec['stats']['draws']
+        support.append(' & '.join([a,*[str(statuses.get(k,0)) for k in
+            ('both','clip_only','global_only','neither','pq_floor','denominator')]])+LINE)
+        # Remove negative zero after display rounding only. Preserve raw estimates in Git.
+        def shown(x):
+            value=fmt(x,5)
+            return '0.00000' if value=='-0.00000' else value
+        for key,display in [('against_full','U_g-H'),('joint','U_g-H_g'),
+                           ('unrestricted','U-H'),('clip_cost','U-U_g'),('global_cost','H-H_g')]:
+            v=c[key]
+            assert v['supported_draws']+v['missing']==spec['stats']['draws']
+            assert len(v['leave_source_out'])==result['sources']
+            loo=[x for x in v['leave_source_out'].values() if x is not None]
+            detail.append(' & '.join([a,'$'+display+'$',shown(v['point']),
+                interval_item(v,'conditional_ci95',5).replace('-0.00000','0.00000'),str(v['supported_draws']),
+                shown(v['conservative_low']),shown(v['conservative_high']),
+                shown(min(loo) if loo else None),shown(max(loo) if loo else None),
+                str(result['sources']-len(loo))])+LINE)
+    q=anchors['t35k5']['contrasts']['against_full']
+    macros.update(FControls=len(spec['controls']),FQuestions=len(anchors),
+                  FTotalRounds=spec['counting']['v38_rounds'],FFocus=fmt(q['point'],6),
+                  FFocusLow=fmt(q['conservative_low'],6),FFocusHigh=fmt(q['conservative_high'],6),
+                  FFocusSupport=q['supported_draws'],FGuardCount=len(spec['guard_counts']),
+                  FFloor=spec['direction_screen']['materiality'])
+    return {f'r14_{key}.tex':'\n'.join(lines)+'\n' for key,lines in
+            [('geometry',rows),('support',support),('effects',detail)]}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
         if r=='r12':
             held_round(macros)
+        elif r=='r14':
+            files.update(constrained(macros))
         else:
             files.update(diagnostic(macros) if r=='r09' else section(r,macros))
     if 'r10' in runs:
@@ -488,7 +559,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         log+=['','The main figure reads matched.simple.estimate and conditional_ci95 from U, D, M and Q. '
               'Main comparisons use U. The geometric table uses G. Paired appendix tables use U, D, M and Q. '
@@ -510,13 +581,17 @@ def generate(runs):
         log+=['','Y denotes the cross-fitted band residual. Settings and training counts come from Y protocol '
               'and training. The matched, ablation and FAD tables read Y result. Training, performance, '
               'and each export are bound by the Y receipts. History includes the incomplete J experiment.']
+    if 'r14' in runs:
+        log+=['','F uses the G anchors and W panel. It has no Y measurements. Both constrained optima, '
+              'costs of restrictions, support and omission limits read F geometry.anchors. '
+              'F created no additional deployment policy and does not change any prior selection.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1)])

@@ -111,3 +111,7 @@ Trên máy điều phối có bản lưu riêng của metadata, từ W chạy c�
 ~~~
 
 Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau kiểm [bảng của nhà phát hành](fma_checksums.json) và so từng nhóm với cỡ tệp, CRC. Hai bước này hỗ trợ --fetch-metadata khi thiếu bản lưu ZIP64 hay bảng checksums. Chỉ yêu cầu metadata tại các URL trong [danh mục](fma_availability.json), dừng khi phiên bản hoặc phạm vi thay đổi. Không ghi lại ngày của biên nhận gốc. Bước thứ ba dùng các biên nhận riêng cho [đối chiếu tên](fma_credit_check.json). Không chuyển danh sách ID, nội dung ghi âm hoặc khóa truy cập vào Git.
+
+## R14 · Chẩn đoán khả thi
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) tại 78d9353 dùng đúng gói gộp R11, các điểm R09 và hai tệp [feasible14.py](../../scripts/v38/feasible14.py), [measure14.py](../../scripts/v38/measure14.py). Không chạy đồng thời một bản sao. Một lượt đo độc lập trong Kaggle dùng lại các mảng FAD gộp đã ghim. Đối chiếu [công thức](FEASIBLE_FRONTIER.md) và [bảng](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md). Dùng `"$P" -B -m scripts.v38.audit14` và `"$P" -B -m scripts.v38.report14` với bộ đệm riêng. Dùng `"$P" -B -m unittest scripts.v38.test_diagnostic14` để kiểm hợp đồng về miền, số lượt thiếu và quy tắc quyết định. Không đọc trọng số chọn ở từng đoạn. Dấu âm ở số làm tròn về không chỉ sai số dấu phẩy động.

@@ -171,3 +171,16 @@ Truy vấn từ 120 nguồn khác trong 420 bản phát triển dùng cho huấn
 | Câu hỏi | Dữ liệu đã chạm | Kết quả | CI và kết luận | Nguồn |
 |---|---|---|---|---|
 | Đặt thay đổi tại vùng mơ hồ của X và rõ hướng của S có tăng SSIM ở cùng PQ? | Val phát triển cũ, 80 nguồn, 560 đoạn, bốn đầu ra gốc đã chấm riêng | 7 ID thuộc 6 nguồn trong mỗi đối chứng oriented và uniform vượt ngưỡng tương đối 10⁻⁶. Cả 3 lượt sửa cùng sai lệch, 0 hàng được chấm lại | Chưa có phép so cặp, chưa tính CI. Giữ vì lỗi kỹ thuật, không xét chọn. Không tái dùng làm xác nhận | [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r12/protocol.json) · [Sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json) · [Phản biện](SELF_REVIEW_R12.md) |
+
+## R14 · Khả thi ở cùng PQ khi giữ mọi cổng
+
+Tập phát triển Val đã dùng, 80 nguồn và 560 đoạn. Phép đo mới giải hai bài toán tối ưu từ các điểm từng đoạn đã có. Cùng 10.000 lượt theo nguồn, seed 42 và 80 lượt bỏ nguồn. Không có waveform mới, FAD ghép của hệ thật dùng lại các mảng đã gộp. Ở cả bốn mức, các cận bảo thủ là [−2, 2]. Kết luận chưa phân định, không đề cử. Không đủ điều kiện dùng làm xác nhận.
+
+| Mốc | Ug − H | KTC 95% có điều kiện | Có miền | PQ dưới sàn | Thấp nhất và cao nhất khi bỏ một nguồn |
+|---|---:|---:|---:|---:|---:|
+| t35k5 | +0,009803 | [+0,006288 … +0,011381] | 9675 | 325 | +0,009250 … +0,009997 |
+| t50k5 | +0,004850 | [+0,002466 … +0,006031] | 8539 | 1461 | +0,004496 … +0,005118 |
+| t65k5 | +0,002917 | [+0,001279 … +0,003434] | 7735 | 2265 | +0,002466 … +0,003043 |
+| t75k5 | +0,001487 | [+0,000140 … +0,001803] | 7143 | 2857 | +0,001301 … +0,001522 |
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r14/result.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · [Phản biện](SELF_REVIEW_R14.md)

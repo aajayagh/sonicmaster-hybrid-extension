@@ -40,7 +40,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r10','r11','r12','r13'],required=True)
+    p.add_argument('--through',choices=['r10','r11','r12','r13','r14'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--tex',type=Path,default=PAPER/'tex')
     args=p.parse_args()
@@ -83,19 +83,23 @@ def main():
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
     allowed={name+'_policies.csv' for name in 'UDMQ'}|{'supplement.pdf'}
-    if args.through in ('r11','r12','r13'):
+    if args.through in ('r11','r12','r13','r14'):
         allowed.add('W_policies.csv')
         assert 'r11_matched' in (tmp/'main.tex').read_text()
         assert 'r11_controls' in (tmp/'supplement.tex').read_text()
-    if args.through in ('r12','r13'):
+    if args.through in ('r12','r13','r14'):
         assert 'scJPlanned' in (tmp/'main.tex').read_text()
         assert 'scJMassMax' in (tmp/'supplement.tex').read_text()
         assert not list((tmp/'generated').glob('r12_*'))
-    if args.through=='r13':
+    if args.through in ('r13','r14'):
         allowed.add('Y_policies.csv')
         assert 'r13_matched' in (tmp/'main.tex').read_text()
         assert 'r13_controls' in (tmp/'supplement.tex').read_text()
         assert 'r13_fad' in (tmp/'supplement.tex').read_text()
+    if args.through=='r14':
+        assert 'r14_geometry' in (tmp/'main.tex').read_text()
+        assert 'r14_support' in (tmp/'supplement.tex').read_text()
+        assert 'r14_effects' in (tmp/'supplement.tex').read_text()
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

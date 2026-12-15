@@ -209,3 +209,9 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 ## R13 · Đã thu dữ liệu ngoài fold và nghiệm hồi quy
 
 [Khớp nguồn và gói](../../artifacts/10_extension/v5/post_c3b/r13/training.json) của 5 phiên GPU, tổng 1.159,0962 giây trong worker. Một phiên CPU giải hệ mất 0,0134 giây trong worker. Các con số không gồm xếp hàng hoặc khởi động. Đã đóng quyền crop và xác nhận HTTP 403 từ cả hai tài khoản. Không có checkpoint mới của lõi M0. Đã có biên nhận gửi đủ bốn phiên CPU trên Val. Lỗi 429 khi đọc trạng thái xảy ra trước intent của single. Không gửi trùng.
+
+- 2026-12-15T19:30:28+07:00 maitvng/sc203-v38-r14-feasible-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 2.05072 giờ GPU. SHA-256 50cba1d102a0bafbac7e15e31b7c224267d38c74ed109f19e4e5b5621f6ec20b.
+
+## R14 · Đã thu
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · một phiên CPU riêng tư, 241.1564 giây trong worker, 0 GPU. Không huấn luyện, không mở quyền hoặc tạo bộ dữ liệu mới. Không gửi lại.

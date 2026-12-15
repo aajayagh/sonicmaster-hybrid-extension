@@ -158,3 +158,20 @@ Screen02 thử lại với các mã truy vấn phát triển khác, giữ ngư�
 **Chưa thể kết luận tác dụng của mặt nạ phổ.** Trên 560 đoạn của 80 bản thu Val, có bảy đoạn thuộc sáu bản thu ở mỗi đối chứng oriented và uniform lệch quá ngưỡng 10⁻⁶ so với joint. Ba lần dựng lại có cùng sai lệch lớn nhất 0,09888661. Đây là tỷ lệ sai khác năng lượng đích trước tổng hợp. Không suy ra chênh lệch chất lượng nghe. Cả ba lần sửa dừng trước khi chấm. Giữ nguyên mọi nguồn và dừng phép so theo [đăng ký sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json).
 
 Đến hết R12 có bảy vòng phát triển đã khởi động. Sáu vòng đầu đã phân tích 104 biến thể, gồm 22 ứng viên, 80 đối chứng và hai lựa chọn chẩn đoán. Trong 20 biến thể R12 đăng ký thêm, đã dựng và chấm riêng bốn đầu ra nền, 16 luật theo ngưỡng chưa đánh giá. Như vậy có tổng cộng 124 biến thể đăng ký, 108 đã thử ở ít nhất một bước đo và 104 đã phân tích đầy đủ. Không tính 14 hàng dựng lại thành biến thể. Chưa có ứng viên cho xác nhận độc lập. [Kiểm tra riêng](SELF_REVIEW_R12.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json).
+
+## R14 · Chi phí đáp ứng đồng thời các ngưỡng
+
+**Dữ liệu phát triển chưa phân định được có nên tiếp tục chỉ đổi cách chọn giữa A0 và k05.** Chẩn đoán này hoàn thành trước khi có kết quả R13 và không dùng đầu ra R13. Trên 560 đoạn của 80 bản thu Val, H là SSIM tối đa ở cùng PQ khi trộn ngẫu nhiên 114 chính sách R11. Ug là giới hạn có quyền xem bản sạch để chọn riêng giữa A0 và k05 ở từng đoạn, nhưng phải đáp ứng mọi cổng trong kỳ vọng. Không có điểm của ứng viên mới ở bảng này.
+
+| Mốc | Ug − H | KTC 95% có điều kiện | Có miền | PQ dưới sàn | Thấp nhất và cao nhất khi bỏ một nguồn |
+|---|---:|---:|---:|---:|---:|
+| t35k5 | +0,009803 | [+0,006288 … +0,011381] | 9675 | 325 | +0,009250 … +0,009997 |
+| t50k5 | +0,004850 | [+0,002466 … +0,006031] | 8539 | 1461 | +0,004496 … +0,005118 |
+| t65k5 | +0,002917 | [+0,001279 … +0,003434] | 7735 | 2265 | +0,002466 … +0,003043 |
+| t75k5 | +0,001487 | [+0,000140 … +0,001803] | 7143 | 2857 | +0,001301 … +0,001522 |
+
+Tại điểm gốc, thêm cổng vào hỗn hợp đối chứng không làm giảm cực đại trong sai số tính. Với phép chọn theo đoạn, điều kiện clip chặt ở cả bốn nghiệm, chi phí về SSIM nhỏ hơn 0,000006. Tất cả lượt thiếu miền đều do PQ đích thấp hơn sàn. Ở t35k5, ngay cả khi đã có 9.675 lượt có miền và tất cả lần bỏ nguồn đều cao hơn mốc cấp nguồn lực 0,005, cận bảo thủ vẫn không đạt. Cả bốn cặp cận [−2, 2] phản ánh cách tính các lượt thiếu miền. Không lấy khoảng có điều kiện làm căn cứ thông qua.
+
+R14 là vòng phát triển thứ chín theo thứ tự đăng ký. Vẫn 144 biến thể đăng ký mới tính từ R06 đến R14, gồm cả R13 đang đánh giá và R12 thiếu phép so. R14 không thêm hệ nào. Bốn truy vấn dùng lại các mức PQ R09 với tập đối chứng lớn hơn. Chưa có bằng chứng độc lập.
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r14/result.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · [Phản biện](SELF_REVIEW_R14.md)
