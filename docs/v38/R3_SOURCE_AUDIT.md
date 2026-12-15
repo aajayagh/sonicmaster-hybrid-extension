@@ -74,3 +74,23 @@ Không dùng gt_a0_manifest làm âm thanh tham chiếu sạch. Đây là đầu
 | Im lặng | 0 | 0 | 0 | 0,0000 [0,0000 … 0,0000] |
 
 Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phản biện](SELF_REVIEW_SCREEN01.md) ghi các giới hạn. Đây là phép đo kỹ thuật, không thay bất kỳ ước lượng phục hồi nào. [Giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json)
+
+## Screen02 · Kiểm chéo trên 120 truy vấn phát triển khác
+
+[Phản biện](SELF_REVIEW_SCREEN02.md). Truy vấn không trùng 80 ID trước và vẫn thuộc ngân hàng 500 crop. Mỗi ca có 120 truy vấn. Lưới dày gồm 17 hệ số từ 192/200 tới 208/200. So khớp ở đầu, giữa và cuối bằng cửa sổ 40 frame, giữ cả mốc giữa 78 frame. Dùng cùng ngưỡng 0,8, 10.000 lượt bootstrap theo nguồn và seed 42. Ca kết hợp giữ ba giây giữa, đổi kênh và mức, mã hóa Vorbis và đổi tốc độ lệch lưới. Bảng đếm số nguồn được phát hiện đúng. Với im lặng, kết quả đúng là không có cờ.
+
+| Phép thử | Grid78 | Hợp 40 | Lưới dày ở giữa | Lưới dày nhiều vị trí | Chênh tỷ lệ với Grid78 [KTC 95%] |
+|---|---:|---:|---:|---:|---:|
+| Sao nguyên | 120 | 120 | 120 | 120 | 0,0000 [0,0000 … 0,0000] |
+| Chỉ dời thời gian | 120 | 120 | 120 | 120 | 0,0000 [0,0000 … 0,0000] |
+| Nhanh hơn giữa hai nút | 12 | 93 | 120 | 120 | 0,9000 [0,8417 … 0,9500] |
+| Chậm hơn giữa hai nút | 120 | 120 | 120 | 120 | 0,0000 [0,0000 … 0,0000] |
+| Ba giây đầu | 0 | 2 | 2 | 120 | 1,0000 [1,0000 … 1,0000] |
+| Ba giây giữa | 0 | 120 | 120 | 120 | 1,0000 [1,0000 … 1,0000] |
+| Ba giây cuối | 0 | 2 | 2 | 120 | 1,0000 [1,0000 … 1,0000] |
+| Tổ hợp biến đổi | 0 | 71 | 120 | 120 | 1,0000 [1,0000 … 1,0000] |
+| Im lặng | 0 | 0 | 0 | 0 | 0,0000 [0,0000 … 0,0000] |
+
+Không có cờ khác mã trong thí nghiệm. Công cụ này không thay kiểm giấy phép, đầy đủ đoạn đối chiếu hay xác minh tính độc lập của cả bản thu. Dừng khảo sát lưới.
+
+[Đăng ký](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen02/receipt.json)

@@ -9,4 +9,4 @@
 
 7. Screen01 đã thu, kiểm, không gửi lại. Xem SELF_REVIEW_SCREEN01 và R3_SOURCE_AUDIT. Không dùng crop hoặc điểm này làm xác nhận.
 
-8. Screen02 dùng riêng 120 mã truy vấn từ tập huấn luyện phát triển. Trước thao tác kiểm đăng ký SHA 04cc2883be64f7d3687ba35c3c3d7645cb7a7f3f1f53091ea474f389c8bdd2e6 bằng scripts.v38.screen02_dispatch.protocol(True), mọi tệp ở $K/screen02 và API. Nếu chưa có commit đăng ký thì đẩy cùng bằng chứng screen01 sau khi hết cửa sổ ba commit. Không gửi nếu còn intent chưa rõ. Dùng scripts.v38.screen02_dispatch cho build, submit, collect. Kiểm bằng scripts.v38.screen02_audit. Một phiên riêng sc203-v38-screen02-r1, không cấp quyền. Dừng hướng dày lưới sau phép này.
+8. Screen02 đã thu và rà soát. Dừng khảo sát bộ lọc trên các crop. Không gửi lại. Chỉ sau kết luận R12 mới quyết định có mở hướng mới theo learn/v38_16_crossfit_filter.md hoặc chuẩn bị R3.

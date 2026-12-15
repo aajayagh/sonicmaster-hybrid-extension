@@ -1,0 +1,1435 @@
+{
+  "protocol": "04cc2883be64f7d3687ba35c3c3d7645cb7a7f3f1f53091ea474f389c8bdd2e6",
+  "reference_count": 500,
+  "query_count": 120,
+  "transforms": {
+    "copy": {
+      "grid78": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9999997615814209,
+        "maximum_other": 0.5900408625602722
+      },
+      "union40": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9999997615814209,
+        "maximum_other": 0.5971054434776306
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9999997615814209,
+        "maximum_other": 0.6268712282180786
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9999999403953552,
+        "maximum_other": 0.6551332473754883
+      }
+    },
+    "delay": {
+      "grid78": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9348047971725464,
+        "maximum_other": 0.592687726020813
+      },
+      "union40": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9348047971725464,
+        "maximum_other": 0.6725313663482666
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9348047971725464,
+        "maximum_other": 0.6775243282318115
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9477611780166626,
+        "maximum_other": 0.677971601486206
+      }
+    },
+    "fast_between": {
+      "grid78": {
+        "hit": {
+          "count": 12,
+          "n": 120,
+          "rate": 0.1,
+          "percentile95": [
+            0.05,
+            0.15833333333333333
+          ],
+          "leave_one_range": [
+            0.09243697478991597,
+            0.10084033613445378
+          ],
+          "lower95_one_sided": 0.05872096267462788,
+          "upper95_one_sided": 0.15698351392816026
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.5623171925544739,
+        "maximum_other": 0.529528021812439
+      },
+      "union40": {
+        "hit": {
+          "count": 93,
+          "n": 120,
+          "rate": 0.775,
+          "percentile95": [
+            0.7,
+            0.8416666666666667
+          ],
+          "leave_one_range": [
+            0.773109243697479,
+            0.7815126050420168
+          ],
+          "lower95_one_sided": 0.7033225092349789,
+          "upper95_one_sided": 0.8361786873911585
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.675,
+        "paired95": [
+          0.5916666666666667,
+          0.7583333333333333
+        ],
+        "minimum_own": 0.6915152668952942,
+        "maximum_other": 0.6757490038871765
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.9,
+        "paired95": [
+          0.8416666666666667,
+          0.95
+        ],
+        "minimum_own": 0.9189867973327637,
+        "maximum_other": 0.6768280267715454
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.9,
+        "paired95": [
+          0.8416666666666667,
+          0.95
+        ],
+        "minimum_own": 0.9287682771682739,
+        "maximum_other": 0.6768280267715454
+      }
+    },
+    "slow_between": {
+      "grid78": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.892690896987915,
+        "maximum_other": 0.628854513168335
+      },
+      "union40": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9039444923400879,
+        "maximum_other": 0.6749464273452759
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.9055553674697876,
+        "maximum_other": 0.6771605014801025
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.939888596534729,
+        "maximum_other": 0.7117027044296265
+      }
+    },
+    "prefix": {
+      "grid78": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.1863536685705185,
+        "maximum_other": 0.4366419017314911
+      },
+      "union40": {
+        "hit": {
+          "count": 2,
+          "n": 120,
+          "rate": 0.016666666666666666,
+          "percentile95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "leave_one_range": [
+            0.008403361344537815,
+            0.01680672268907563
+          ],
+          "lower95_one_sided": 0.002969348343917377,
+          "upper95_one_sided": 0.05153371368637799
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.016666666666666666,
+        "paired95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "minimum_own": 0.20229272544384003,
+        "maximum_other": 0.6725313663482666
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 2,
+          "n": 120,
+          "rate": 0.016666666666666666,
+          "percentile95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "leave_one_range": [
+            0.008403361344537815,
+            0.01680672268907563
+          ],
+          "lower95_one_sided": 0.002969348343917377,
+          "upper95_one_sided": 0.05153371368637799
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.016666666666666666,
+        "paired95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "minimum_own": 0.2074156105518341,
+        "maximum_other": 0.6775243282318115
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.9477611780166626,
+        "maximum_other": 0.677971601486206
+      }
+    },
+    "middle": {
+      "grid78": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.12304361164569855,
+        "maximum_other": 0.5361849069595337
+      },
+      "union40": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.933734655380249,
+        "maximum_other": 0.6291327476501465
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.933734655380249,
+        "maximum_other": 0.6407968997955322
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.933734655380249,
+        "maximum_other": 0.7030593156814575
+      }
+    },
+    "suffix": {
+      "grid78": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.16388940811157227,
+        "maximum_other": 0.5304923057556152
+      },
+      "union40": {
+        "hit": {
+          "count": 2,
+          "n": 120,
+          "rate": 0.016666666666666666,
+          "percentile95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "leave_one_range": [
+            0.008403361344537815,
+            0.01680672268907563
+          ],
+          "lower95_one_sided": 0.002969348343917377,
+          "upper95_one_sided": 0.05153371368637799
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.016666666666666666,
+        "paired95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "minimum_own": 0.16388940811157227,
+        "maximum_other": 0.635841965675354
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 2,
+          "n": 120,
+          "rate": 0.016666666666666666,
+          "percentile95": [
+            0.0,
+            0.041666666666666664
+          ],
+          "leave_one_range": [
+            0.008403361344537815,
+            0.01680672268907563
+          ],
+          "lower95_one_sided": 0.002969348343917377,
+          "upper95_one_sided": 0.05153371368637799
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.016666666666666666,
+        "paired95": [
+          0.0,
+          0.041666666666666664
+        ],
+        "minimum_own": 0.16388940811157227,
+        "maximum_other": 0.6432864665985107
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.9346985220909119,
+        "maximum_other": 0.7165332436561584
+      }
+    },
+    "compound": {
+      "grid78": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.09456992149353027,
+        "maximum_other": 0.5504744052886963
+      },
+      "union40": {
+        "hit": {
+          "count": 71,
+          "n": 120,
+          "rate": 0.5916666666666667,
+          "percentile95": [
+            0.5,
+            0.6833333333333333
+          ],
+          "leave_one_range": [
+            0.5882352941176471,
+            0.5966386554621849
+          ],
+          "lower95_one_sided": 0.5125955823454038,
+          "upper95_one_sided": 0.6672770809952209
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.5916666666666667,
+        "paired95": [
+          0.5,
+          0.6833333333333333
+        ],
+        "minimum_own": 0.6279385089874268,
+        "maximum_other": 0.6439468860626221
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.807496190071106,
+        "maximum_other": 0.6467691659927368
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 120,
+          "n": 120,
+          "rate": 1.0,
+          "percentile95": [
+            1.0,
+            1.0
+          ],
+          "leave_one_range": [
+            1.0,
+            1.0
+          ],
+          "lower95_one_sided": 0.9753445989443437,
+          "upper95_one_sided": 1.0
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 1.0,
+        "paired95": [
+          1.0,
+          1.0
+        ],
+        "minimum_own": 0.807496190071106,
+        "maximum_other": 0.7017173767089844
+      }
+    },
+    "silence": {
+      "grid78": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.0,
+        "maximum_other": 0.0
+      },
+      "union40": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.0,
+        "maximum_other": 0.0
+      },
+      "dense_mid": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.0,
+        "maximum_other": 0.0
+      },
+      "dense_multi": {
+        "hit": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "other_id": {
+          "count": 0,
+          "n": 120,
+          "rate": 0.0,
+          "percentile95": [
+            0.0,
+            0.0
+          ],
+          "leave_one_range": [
+            0.0,
+            0.0
+          ],
+          "lower95_one_sided": 0.0,
+          "upper95_one_sided": 0.024655401055656376
+        },
+        "delta_hit": 0.0,
+        "paired95": [
+          0.0,
+          0.0
+        ],
+        "minimum_own": 0.0,
+        "maximum_other": 0.0
+      }
+    }
+  },
+  "draws": 10000,
+  "seed": 42,
+  "primary": "dense_multi",
+  "integrity": true,
+  "technical_target_met": true,
+  "scope": "Internal detector development only, triggered by screen01 off-grid and short-overlap misses. No new tracks, R2 model selection, measured quality, listener data or confirmation cohort."
+}

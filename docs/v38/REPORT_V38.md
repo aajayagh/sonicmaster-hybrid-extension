@@ -150,3 +150,5 @@ Vòng này thêm 15 biến thể, gồm 4 ứng viên và 11 đối chứng. V38
 ## Kiểm kỹ thuật song song với R12
 
 [Bộ lọc phát hiện trùng](R3_SOURCE_AUDIT.md) nhận đúng 80/80 bản ở từng ca bắt buộc. Khi đổi tốc độ lệch lưới chỉ còn 3/80, khi chỉ trùng ba giây giữa còn 0/80. Không dùng bộ lọc này một mình để xác nhận nguồn mới. Chỉ số này thuộc kiểm kỹ thuật phát triển, không phải điểm của V5.
+
+Screen02 thử lại với các mã truy vấn phát triển khác, giữ ngưỡng, tăng số vị trí và hệ số tốc độ. Bộ lọc chính đạt 120/120 ở cả tám ca, không có cờ khác mã. Chưa kiểm toàn bộ bài nhạc hay biến đổi tùy ý. [Giới hạn](SELF_REVIEW_SCREEN02.md). Không tính vào số ứng viên. Chưa có dữ liệu xác nhận độc lập mới.

@@ -127,3 +127,8 @@ hpss-fmpbib,https://www.audiolabs-erlangen.de/resources/MIR/FMP/data/bibtex/FMP_
 iut-berger,https://api.crossref.org/works/10.1214/ss/1032280304,99bc0ad735f974c6148933be186f7302d7b78e227890d3c09e182122c336c956,3326,2026-12-15
 iut-oa,https://api.openalex.org/works?search=Bioequivalence%20Trials%20Intersection%20Union%20Tests%20Equivalence%20Confidence%20Sets%20Berger&per_page=4,19d6e94c5d81727749b829c196d441b5d1957f44ae282ce2738a6a13e3e9665a,76796,2026-12-15
 moment-inequality,https://arxiv.org/abs/1312.7614,3af45848411eb46e98aa9d5b2655aa8c362674b4f184f3d5437e47529f7a68f1,43586,2026-12-15
+dfnet-a,https://arxiv.org/abs/2110.05588,973532b7c9a816244899574056df8d8c4171cadbd08b467a3b6f99be4071e4da,42004,2026-12-15
+dfnet-pdf,https://arxiv.org/pdf/2110.05588,384053ce02cc2e71a46cbcc6c34cfcad8ee1d587f610cf0747a348d589a59719,568045,2026-12-15
+dcomplex,https://arxiv.org/abs/2008.00264,58f6f9fba7dd6766ca3876180012014e4c6054adff433cbeea6dd37600329d71,43254,2026-12-15
+bs-music,https://arxiv.org/abs/2209.15174,2f5cc98405b836aaba06b3a2d1e5b10b144fa1eb8d17ab4864a1f9bfd745e490,40561,2026-12-15
+mp-music,https://arxiv.org/pdf/2610.16416,cff5bb5fe04983a509464e8db81e95de219d7a6a36d9a54cb4b342601ae9294c,1351630,2026-12-15
