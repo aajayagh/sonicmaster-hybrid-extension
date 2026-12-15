@@ -11,6 +11,9 @@ def concurrent_cpu(api, ref, other):
         allowed=(*m.RENDERS,'summary')
     elif other=='r17':
         from . import round17 as m
+        allowed=(*m.RENDERS,'summary')
+    elif other=='r18':
+        from . import round18 as m
         allowed=m.RENDERS
     elif other=='r15':
         from . import round15 as m

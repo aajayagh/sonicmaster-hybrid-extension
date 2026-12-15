@@ -74,3 +74,7 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 ## Hoàn tất kiểm kỹ thuật M3 và thống kê
 
 [screen04](SELF_REVIEW_SCREEN04.md) đã kiểm đầu ra từ tín hiệu phát triển. [screen05](SELF_REVIEW_SCREEN05.md) đã kiểm phép so phụ trên các trường hợp dựng. Cần khóa trước và kiểm nguồn mới khi có ứng viên đủ điều kiện. Không suy ra tính khái quát từ các phép kiểm công cụ này. [Các công trình về không gian](../../learn/v38_21_spatial_priors.md) đòi hỏi phân biệt đóng góp của cách ra quyết định với nhận xét đã có về độ trung thực không gian.
+
+## Công việc song song với phép so R16 và R17
+
+Giữ thứ tự xem xét ứng viên theo vòng. [R18](SELF_REVIEW_R18_DESIGN.md) học trực tiếp tổ hợp phức của hai quan sát. Các mạng chỉ dùng train SonicMaster. Đối chứng R17 bắt buộc trước khi gộp. Nếu R18 không đạt, đóng hướng mà không thay mức trộn hay chọn lại đối chứng. Nếu đạt, kiểm R6 trước khi quyết định xác nhận. Không dùng vòng mới để thay thế bằng chứng sai lệch stereo của R15.

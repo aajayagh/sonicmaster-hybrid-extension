@@ -92,3 +92,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Lỗi không gian có thể bị che khuất khi đánh giá mono
 
 [Đối chiếu R15](SELF_REVIEW_R15.md) cho thấy cùng điểm PQ và cận SSIM dương vẫn chưa loại trừ vi phạm thuộc tính stereo. [Tài liệu về tổng, hiệu và hướng trái phải](../../learn/v38_20_spatial.md) cho thấy không thể tách vấn đề này chỉ bằng tỷ số RMS. [Thiết kế R17](SELF_REVIEW_R17_DESIGN.md) kiểm theo từng thành phần, giữ nguyên toàn bộ phép so cũ, thêm phép đo mô tả quan hệ pha và phân bố năng lượng giữa hai kênh. Chi phí ước 7–19 giờ CPU cộng dồn. Nếu chỉ sửa được stereo mà không vượt mốc SSIM ở cùng PQ thì không chọn. Không có kết quả trong ghi chú thiết kế này.
+
+### Chia sẻ hệ số lọc giữa hai kênh
+
+[Đối chiếu gần nhất](../../learn/v38_21_spatial_priors.md) và [cơ sở bộ lọc](../../learn/v38_22_shared_filter.md). Ước lượng hai hệ số phức dựa trên quan hệ pha và mức phổ. Vì hai đầu vào có thể có ảnh không gian khác nhau, dùng chung hệ số không bảo đảm an toàn stereo. Thử trên 420 nguồn học, đánh giá 80 nguồn phát triển, giữ 173 đối chứng và toàn bộ cổng. Chi phí dự kiến 1–6 giờ GPU, 7–20 giờ CPU cộng dồn. Dừng thiết kế nếu f100k5 không vượt tiêu chí chính. Chưa kết luận lợi ích của pha nếu thiếu tương phản trực tiếp đã đăng ký.

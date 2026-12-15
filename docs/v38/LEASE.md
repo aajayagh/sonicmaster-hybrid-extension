@@ -316,3 +316,7 @@ R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi
 
 - [screen05](../../artifacts/10_extension/v5/post_c3b/screen05/receipt.json) đã đối chiếu biên nhận CPU, 4.575485 giây trong worker. Không gắn tập dữ liệu hoặc cấp quyền.
 - [screen04](../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) đã đối chiếu biên nhận GPU, 334.640394 giây trong worker. Trước gửi API trả 0.352701 giờ GPU khả dụng. Chỉ dùng nguồn của chủ gốc. Không có cấp quyền tạm.
+
+- 2026-12-16T01:19:38+07:00 maitvng/sc203-v38-r17-reverse17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 502bef059beff413137d0a7bf74cebe68efd17cd2c10c563d94c180245ef26e5.
+
+- 2026-12-16T01:23:14+07:00 maitvng/sc203-v38-r17-power17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 e32fc91fdc4afc963ae2eb3b82fbd321702dfd3c541f226b61bb99001ee01fec.
