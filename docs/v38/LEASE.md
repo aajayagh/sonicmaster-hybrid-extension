@@ -155,3 +155,11 @@
 ## Đã khép R11
 
 [12 biên nhận](../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) · Ba phiên tạo sóng và một bộ gộp trên chủ gốc. Tám phần FAD trên ba hồ sơ đúng đăng ký. Tổng 13978,826740 giây đồng hồ trong worker, không GPU. Không tính xếp hàng, khởi động máy hay tải gói. [Bằng chứng cấp và đóng quyền](ACCESS.jsonl) có đủ ba lần xác nhận 403. Không còn quyền cần thu ở R11.
+
+- 2026-12-15T15:26:07+07:00 maitvng/sc203-v38-r12-joint-r1 · CPU · 0 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.65355 giờ GPU. SHA-256 2215443fa95dc13ad56924d631da3c928cf24c1a710a6079291e884a6d455e3b.
+
+- 2026-12-15T15:26:37+07:00 maitvng/sc203-v38-r12-uncertain-r1 · CPU · 1 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.64524 giờ GPU. SHA-256 7d7cebdfae538d75ef8c4d49bd335c53c5335e9efffe346582a55cb3bf896bc5.
+
+- 2026-12-15T15:27:06+07:00 maitvng/sc203-v38-r12-oriented-r1 · CPU · 2 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.63696 giờ GPU. SHA-256 f1485038dd8ad6e58a6e416aa2f40423e19c5e9f3c71ae4b54d279399ba62ac2.
+
+- 2026-12-15T15:29:16+07:00 maitvng/sc203-v38-r12-uniform-r1 · CPU · 3 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.60105 giờ GPU. SHA-256 3d61cc42526a0281fd1f02038d768ec8a0a3f018f6b776c0529b561c62ea92a0.

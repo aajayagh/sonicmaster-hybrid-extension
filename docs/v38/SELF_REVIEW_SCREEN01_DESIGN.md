@@ -1,0 +1,9 @@
+# Kiểm kỹ thuật lồng ghép nguồn · Phản biện thiết kế
+
+**Chỉ kiểm bộ lọc trên dữ liệu phát triển sẵn có.** [Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Căn cứ](../../learn/v38_13_overlap.md) · [Giới hạn nguồn](R3_SOURCE_AUDIT.md). Không chọn, tạo hay xem bản thu xác nhận độc lập. Không can thiệp R12.
+
+- Tập tham chiếu gồm 500 crop sạch 5 giây trong đăng ký cũ. Truy vấn là bản biến đổi xác định từ 80 crop Val đang có. Chỉ đọc đúng đường dẫn clean của từng ID đã băm, không dùng đặc trưng mô hình, nhãn hay chỉ số phục hồi. Không phát âm thanh hoặc dấu vân tay. Một máy CPU của chủ gốc khi có chỗ.
+- center78 dùng cửa sổ giữa như phép kiểm crop V37. V37 còn dùng một số cửa sổ trên đoạn tham chiếu dài hơn. Không gọi đây là so với toàn bộ bộ lọc V37. grid78 thêm vị trí và tốc độ. union40 thêm cửa sổ ngắn để chẩn đoán. Đánh dấu từ hệ số 0,8 gốc. Thêm cửa sổ có thể làm tăng cả số trúng lẫn số khớp khác mã.
+- Nguy cơ lạc quan nhất là hai phép thay tốc độ nằm đúng trên lưới. Phải báo ca lệch lưới, ca chỉ trùng ba giây và kết quả âm. Với từng biến đổi, ghi riêng trúng mã nguồn và có ít nhất một mã khác bị đánh dấu. Không giả định mọi trùng khác mã là dương tính giả. Đối chiếu 80 nguồn không bảo đảm độc lập nghệ sĩ.
+- Dùng 10.000 lượt theo nguồn seed 42 và phân tích bỏ từng nguồn. Khi mọi nguồn đều trúng thì bootstrap suy biến. Điều kiện kỹ thuật dùng cận nhị thức một phía, kiểm đồng thời tất cả trường hợp bắt buộc. Bảo lưu khoảng ngay cả khi một thử nghiệm trượt. Chỉ kiểm grid78 theo tiêu chí định trước. Không lấy biến thể thuận lợi sau phép đo.
+- Nếu một bản nhạc ngoài có phần trùng ở nơi không có dữ liệu đối chiếu, kết quả âm không cung cấp bằng chứng. Không cấp xác nhận tự động. Tập R3 vẫn cần đăng ký riêng, đối chiếu mọi nguồn, quyền và quan hệ giữa bản ghi. Đây là kiểm kỹ thuật riêng, không có A0, M0 hoặc điểm âm thanh và không tính thêm ứng viên cho R2.

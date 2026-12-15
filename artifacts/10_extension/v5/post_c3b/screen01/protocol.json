@@ -1,0 +1,58 @@
+{
+  "id": "screen01",
+  "stage": "Technical development check of a future exclusion filter. This is not an R2 restoration trial or an R3 confirmation. No candidate outputs, no quality scores or new cohort.",
+  "registered_vn": "2026-12-15T15:37:17+07:00",
+  "base_revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+  "hypothesis": "A denser time-alignment and fixed speed grid increases true ID flagging under controlled changes. Check cross-ID flags separately and expose unknown transformations. This does not show that the screen covers full songs.",
+  "clean_manifest": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "worker": "9aff8d47cb270b5178f9004c94f469b9fa476e11284cb76f7b680b4478ed162c",
+  "reference": "ee9c30d531e5908818ac8b2b71cc5332824de87047fecdbddb7074bc3df2c2dc",
+  "source": "Only the 500 C3 clean 5 s crops from official validation, 44100 Hz stereo. Query each of the 80 internal validation IDs once per fixed transform against all 500 references. The other 420 are previously used C3 fitting recordings. Keep every source and every cross-ID flag. Never access any other corpus, official test or locked partition.",
+  "dataset": "maitvng/sc203-v5-c3-clean-5s",
+  "transforms": [
+    "copy",
+    "delay",
+    "swap_gain",
+    "vorbis",
+    "slow",
+    "fast",
+    "offgrid",
+    "partial",
+    "silence"
+  ],
+  "transformations": "copy unchanged. For delay, channel swap at gain .3, Ogg Vorbis round trip using libsndfile default, slow by 100/97, fast by 100/103, off-grid by 200/203 and middle three seconds with zeroed ends, pad 18213 samples before and 23791 after at 44100 Hz. Resampling changes speed and pitch jointly. Last control is silence without padding. No generated performance or audio is released.",
+  "detectors": [
+    "center78",
+    "grid78",
+    "union40"
+  ],
+  "threshold": 0.8,
+  "algorithm": "Reuse V37 crop-side center template. Average stereo, decimate by 10, use a 441-point Hann window and a 220-sample step. Use log increments of 36 bands of six bins, bins 3 through 218, floor 1e-6. Cosine similarity. center78 uses 78 frames and scores every query window. grid78 adds phases 0,55,110,165 at rates 1, .97, 1.03 via polyphase resampling at 4410 Hz. union40 adds a separate center 40-frame template at all the same clocks. Test every method on every transform, no condition labels available to the detector. This comparison isolates the old crop search, not the entire V37 filter.",
+  "seed": 42,
+  "draws": 10000,
+  "confidence": 0.95,
+  "statistics": "One source is a unit. Same 10000 resamples at seed 42 for paired flag-rate differences versus center78 and for each rate, report 95 percentiles, full source omissions and one-sided 95% Clopper-Pearson diagnostics. Other-ID flag = any of 499 unrelated IDs at or above threshold, a review burden and not a verified false positive. Unknown artist dependence. All-true bootstrap intervals are degenerate, report the binomial bounds. No confirmatory population inference.",
+  "primary": "grid78",
+  "required": [
+    "copy",
+    "delay",
+    "swap_gain",
+    "vorbis",
+    "slow",
+    "fast"
+  ],
+  "rule": "Require a hit on every unmodified identity and zero flags on silence for all three detectors as integrity checks. Primary target per required transform: one-sided lower bound at least .95 on own ID and upper bound at most .05 on any different-ID flag. Require all six. Off-grid, partial and union40 are stress diagnostics only. No threshold adaptation, no automatic screening clearance. On failure do not certify this grid. Even on success require licensed metadata and coverage outside these windows, plus a new R3 registration before any external audio or cohort.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "cpu_hours_max": 4,
+    "gpu_hours_max": 0,
+    "jobs": 1,
+    "private": true,
+    "internet": false,
+    "temporary_grants": 0,
+    "slot": "one private CPU only if current inventory including other SC203 work has room. Preserve all active leases. Never submit a duplicate."
+  }
+}
