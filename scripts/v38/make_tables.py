@@ -136,6 +136,37 @@ def section(run, macros):
             assert proof['jobs'][0]['proof']['additional_passes']==len(spec['views'])
             macros.update(VPasses=len(spec['views'])+1,VExtra=counts['intermediate_clips'],
                           VCuts=', '.join(map(str,spec['cutoffs'])))
+            extraction=committed(run,'extraction')
+            assert extraction['jobs']==jobs[:1] and SOURCES[run,'extraction'][2]==proof['extraction']
+            assert not proposal and macros['VAbsolute']==macros['VSelected']==0
+            assert all(result['gates'][a]['violations']==['stereo'] and
+                       all(result['gates'][a][k] for k in ('pq','ssim','kl')) for a in names)
+            assert all(all('stereo' in flags['violations'] for flags in result['leave_source_out'][a].values())
+                       for a in names)
+            focus=result['matched']['g100k5']['simple']
+            assert all((result['matched'][a]['simple']['conservative_lower']>0)==(a=='g100k5') for a in names)
+            assert all(v>0 for v in focus['leave_source_out'].values()) and focus['undefined']==0
+            assert {focus['mixture'][k] for k in ('left','right')}=={'neglr','x40k5'}
+            assert all(result['guards'][a]['stereo']['violated'] for a in ('neglr','x40k5'))
+            stereo=result['guards']['g100k5']['stereo']
+            assert stereo['flips']==stereo['undefined']==stereo['loo_undefined']==0
+            assert stereo['ci95'][0]>spec['metrics']['absolute_gate']['guard_ratio_max']
+            assert all(len(result['guards'][a])==15 and all(v['eligible'] for v in result['guards'][a].values())
+                       for a in names)
+            macros.update(VGap=fmt(focus['estimate'],6),VGapCI=interval_item(focus,'conditional_ci95',6),
+                          VLower=fmt(focus['conservative_lower'],6),VRatio=fmt(stereo['guard'],6),
+                          VRatioCI=interval_item(stereo,'ci95',6),VTagged=stereo['n'],VTagSources=stereo['sources'],
+                          VMinOmit=fmt(min(focus['leave_source_out'].values()),6),
+                          VMaxOmit=fmt(max(focus['leave_source_out'].values()),6),
+                          VStereoMin=fmt(min(stereo['leave_source_out'].values()),6),
+                          VStereoMax=fmt(max(stereo['leave_source_out'].values()),6),
+                          VGridPairs=sum(len(row)-1 for row in result['importance']['arms']))
+            for arm,code in [('paired','Y'),('neg','Neg'),('lr','Swap'),('neglr','Both'),('anchor','Anchor')]:
+                macros['VStereo'+code]=fmt(result['guards'][arm]['stereo']['guard'],6)
+                for metric,tag in [('ssim','SSIM'),('pq','PQ')]:
+                    pair=result['paired_contrasts']['g100k5_minus_'+arm][metric]
+                    macros['VD'+tag+code]=fmt(pair['estimate'],6)
+                    macros['VD'+tag+code+'CI']=interval_item(pair,'ci95',6)
         else:
             assert jobs[-1]['source']['r15_result']==SOURCES['r15','result'][2]
             assert jobs[-1]['source']['r15_receipts']==SOURCES['r15','receipts'][2]
@@ -340,8 +371,8 @@ def section(run, macros):
             yield b
             for key in ('ssim','pq'):
                 assert row[key]['valid_draws']==spec['stats']['draws']
-                yield fmt(row[key]['estimate'],5)
-                yield interval_item(row[key],'ci95',5)
+                yield fmt(row[key]['estimate'],6)
+                yield interval_item(row[key],'ci95',6)
         def sensitivity(a):
             m=result['matched'][a]['simple']
             valid=[x for x in m['leave_source_out'].values() if x is not None]
@@ -358,9 +389,31 @@ def section(run, macros):
             grid=result['importance']['arms']
             assert [row[-1] for row in grid]==names and all(len(row)==9 for row in grid)
             pairs=[(row[-1],c) for row in grid for c in row[:-1]]
+            def study(a):
+                q=result['matched'][a]['simple']
+                guard=result['guards'][a]['stereo']
+                yield a
+                yield fmt(result['systems'][a]['pq'],5)
+                yield fmt(result['systems'][a]['ssim'],5)
+                yield fmt(q['estimate'],6)
+                yield interval_item(q,'conditional_ci95',6)
+                yield str(q['valid_draws'])
+                yield fmt(q['conservative_lower'],6)
+                yield fmt(guard['guard'],5)
+                yield interval_item(guard,'ci95',5)
+            extra['r15_stereo.tex']=table(study,names)
+            def projection(arm):
+                yield arm
+                for k in ('pq','ssim','kl1000','fad_clap'):
+                    yield fmt(result['systems'][arm][k],5)
+                for k in ('clip','bright','stereo'):
+                    yield fmt(result['guards'][arm][k]['guard'],5)
+                yield interval_item(result['guards'][arm]['stereo'],'ci95',5)
+            extra['r15_absolute.tex']=table(projection,['paired','neg','lr','neglr','anchor','g100k5'])
         else:
             pairs=[(a,b) for a in names for b in ['k05','paired','g100k5',*spec['renders']] if a!=b]
-        extra[run+'_controls.tex']=table(fixed,pairs)
+        extra[run+'_controls.tex']=('\\midrule\n'.join(
+            table(fixed,[pair for pair in pairs if pair[0]==a]) for a in names))
         extra[run+'_sensitivity.tex']=table(sensitivity,names)
     if run=='r13':
         def effect(pair):
@@ -714,8 +767,8 @@ def generate(runs):
               'of restrictions, support and omission limits read F geometry.anchors. F created no additional '
               'deployment policy and does not change earlier selections.']
     if 'r15' in runs:
-        log+=['','V denotes the polarity and channel projection study. Its paired and matched tables '
-              'use V result. V protocol and receipts supply the roster, compute and historical binding. '
+        log+=['','V denotes the polarity and channel projection study. The stereo, paired and matched tables '
+              'use V result. V protocol, extraction and receipts supply the roster, compute and historical binding. '
               'The figure retains the earlier routing comparison. V and subsequent unconditional '
               'processors are tabulated separately.']
     if 'r16' in runs:

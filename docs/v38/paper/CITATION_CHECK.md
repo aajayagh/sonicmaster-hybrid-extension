@@ -23,5 +23,6 @@ Verified on 2026-12-15 using the linked records and the local [source ledger](..
 | wolpert | [Wolpert, Stacked generalization](https://doi.org/10.1016/S0893-6080(05)80023-1) · Precedent for the two-stage approach. |
 | style | [arXiv 2207.08759v1](https://arxiv.org/abs/2207.08759v1) · Title and authors from the first page. Sections 3.1 and 3.3 establish reference effects transfer, including EQ and dynamics. No claim about performance on this cohort. |
 | stft | [Yamamoto, Song and Kim](https://arxiv.org/abs/1910.11480v2) · Precedent for multi-resolution STFT terms. This study uses its own stereo implementation. |
+| frame | [Puny et al., arXiv 2110.03336v4](https://arxiv.org/abs/2110.03336v4) · The abstract motivates averaging under transformations. The inspected v4 is dated 15 March 2022. No audio experiment attributed to this source. |
 
 The source manifest also records the [dataset card](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/raw/main/README.md) and [SSIM implementation reference](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity). The class used for the local layout check came from a versioned copy and is kept outside the distribution. No comparison to a published system is inferred from scores on other corpora.

@@ -25,13 +25,17 @@ def run(where,env,*cmd):
 def pdf_check(tmp,env,name,limit):
     pdf=name+'.pdf'
     details=run(tmp,env,'pdfinfo',pdf)
+    title=re.search(r'^\\title\{(.*)\}$',(tmp/(name+'.tex')).read_text(),re.M)[1]
+    title=title.replace(r'\texorpdfstring{\\}{ }',' ')
+    assert re.search(r'^Title:\s+(.+)$',details,re.M)[1].strip()==title, 'PDF title'
+    assert re.search(r'^Author:\s+Author names withheld for review$',details,re.M), 'PDF author'
     n=int(re.search(r'Pages:\s+(\d+)',details).group(1))
-    assert 0<n<=limit and '612 x 792 pts' in details
+    assert n>0 and (limit is None or n<=limit) and '612 x 792 pts' in details
     fonts=run(tmp,env,'pdffonts',pdf).splitlines()[2:]
     assert fonts and all(row.split()[-5]=='yes' and 'Type 3' not in row for row in fonts)
     content=run(tmp,env,'pdftotext',pdf,'-')
     assert 'Anonymous ICME Submission' in content
-    reject=r'(?i)(?:/users/|@|github\.com/|maitvng|doanemily|hoangan269|nthkhanh|aajayagh|ntbaoheyhey|codex/|sc203|[0-9a-f]{40})'
+    reject=r'(?i)(?:/users/|@|github\.com/|maitvng|doanemily|hoangan269|nthkhanh|aajayagh|ntbaoheyhey|vyonle|hngnguynqucc|gianghuongtruong|codex/|sc203|[0-9a-f]{40})'
     assert not re.search(reject,details+content), 'Identifying string'
     log=(tmp/(name+'.log')).read_text(errors='replace')
     assert not re.search(r'Overfull \\[hv]box|undefined references|Citation .* undefined|multiply defined',log,re.I)
@@ -79,7 +83,8 @@ def main():
                 break
         else:
             raise ValueError('Unstable TeX references or line numbering')
-        stats[name]=pdf_check(tmp,env,name,6)
+        # Regular papers have a six-page cap. Supplemental files have a combined ZIP size limit.
+        stats[name]=pdf_check(tmp,env,name,6 if name=='main' else None)
     target=tmp/'supplement.zip'
     paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
     allowed={name+'_policies.csv' for name in 'UDMQ'}|{'supplement.pdf'}
@@ -103,7 +108,11 @@ def main():
     for round_id,prefix in [('r15','V'),('r16','L')]:
         if int(args.through[1:])>=int(round_id[1:]):
             allowed.add(prefix+'_policies.csv')
-            assert round_id+'_matched' in (tmp/'main.tex').read_text()
+            primary='r15_stereo' if round_id=='r15' else round_id+'_matched'
+            assert primary in (tmp/'main.tex').read_text()
+            if round_id=='r15':
+                assert 'r15_matched' in (tmp/'supplement.tex').read_text()
+                assert 'r15_absolute' in (tmp/'supplement.tex').read_text()
             assert round_id+'_controls' in (tmp/'supplement.tex').read_text()
             assert round_id+'_sensitivity' in (tmp/'supplement.tex').read_text()
     assert {p.name for p in paths}==allowed

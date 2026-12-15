@@ -35,6 +35,10 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | F | [r14/protocol](../../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) | 78d9353584d07e7923a673aca25cfa7118a325fd | 6e2c2bfa13c69e2a0cfbb62f3d5c015e411d8d4b5e09492f3dac6bf6f52d1733 |
 | F | [r14/result](../../../artifacts/10_extension/v5/post_c3b/r14/result.json) | fc6ab67a94f78aa809c3c7eb84777ec3ceb983a1 | b08f14e5cd6133960db63bc8310f68a6c5535ff902661e0eb179655e849576c6 |
 | F | [r14/receipts](../../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) | fc6ab67a94f78aa809c3c7eb84777ec3ceb983a1 | d039de071f5495bd959fe2f04c6d4af6312bfdc855741341d48c3b86da67d8f0 |
+| V | [r15/protocol](../../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) | 5e14b4a5a05895bc13331097c71cbbc5354c05c6 | 9f7fe4cba08414d0dfdea75841dc0631c9e27b5c3676c237c21da7061361d8fa |
+| V | [r15/result](../../../artifacts/10_extension/v5/post_c3b/r15/result.json) | c98f24dea73b2e63f734997b328397821d6975ae | b61e466021ee30e6f0fa0345794ae54d9a632e8e4aa603b57726244dd50df8f5 |
+| V | [r15/receipts](../../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) | c98f24dea73b2e63f734997b328397821d6975ae | ecefb479e1d26aa4a72493284ce9422a6552a25600387e75f1cae2dda8739030 |
+| V | [r15/extraction](../../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) | fa079cda19cd351b51a5ee5c78ab9d73a8f6ecd7 | bef6259b21c51d36208d3f715255e4ef974038700b35ecd80e63745349d9f352 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 
@@ -47,3 +51,5 @@ J was stopped at the technical gate. Counts and the intervention error refer to 
 Y denotes the cross-fitted band correction. Its protocol and training record supply settings and sample counts. The waveform comparison, local correction table, paired ablations and FAD intervals use Y result and receipts. The exploration ledger includes the incomplete J study.
 
 F uses G targets and the W panel. It has no Y measurements. The constrained optima, costs of restrictions, support and omission limits read F geometry.anchors. F created no additional deployment policy and does not change earlier selections.
+
+V denotes the polarity and channel projection study. The stereo, paired and matched tables use V result. V protocol, extraction and receipts supply the roster, compute and historical binding. The figure retains the earlier routing comparison. V and subsequent unconditional processors are tabulated separately.

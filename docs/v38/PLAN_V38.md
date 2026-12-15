@@ -59,3 +59,7 @@ Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức c
 ## Sau R15
 
 [Phản biện](SELF_REVIEW_R15.md) xác định một phản ví dụ quan trọng. Lợi thế SSIM trung bình hai kênh có thể tồn tại ở cùng PQ đồng thời với vi phạm stereo. Giữ nguyên phương pháp và kết quả này trong nhóm đối chứng. Đổi cấu trúc bài để phân biệt thay đổi dạng sóng, lợi ích chọn đoạn và ràng buộc bị mất khi chấm mono. Ưu tiên hoàn tất R16 đang chạy. Tìm tiền lệ về tính nhất quán pha và ảnh stereo. Nếu thử xử lý riêng hai thành phần, đặt đối chứng giữ nguyên duy nhất một thành phần và đối chứng giữ cả hai. Không đổi trực tiếp một tỷ số mục tiêu theo nhãn. Đăng ký trước, đánh giá bằng cả điểm cùng PQ và tất cả cổng trên nguồn đầy đủ.
+
+## Kiểm bản qua R15
+
+[Đánh giá riêng](SELF_REVIEW_V_DRAFT.md) còn reject. Tách giả thuyết về tính nhất quán không gian khỏi giả thuyết cải thiện chỉ số mono. Nếu R16 đạt cả hai, ưu tiên kiểm ứng viên đã đăng ký cho R3. Nếu chưa đạt, chuẩn bị sẵn thiết kế can thiệp tính tổng và hiệu, đối chứng cùng số lượt suy luận, sai số có dấu cùng nguồn và đánh giá chi phí riêng. Chỉ chuyển sang R3 sau kiểm độc lập về lựa chọn, quyền và nguồn.

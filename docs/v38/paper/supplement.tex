@@ -15,11 +15,11 @@
 }{}
 \makeatother
 \input{generated/values}
-\title{Supplementary Material for Matched-Quality Music Restoration}
+\title{Supplementary Material for Stereo Errors in Music Restoration\texorpdfstring{\\}{ }at Matched Predicted Quality}
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -286,6 +286,79 @@ This follows by adding the weighted constraint residuals and minimizing over the
 
 At t35k5 the constrained headroom is \scFFocus{} with conditional interval $\scFFocusInterval$. Although \scFFocusSupport{} draws remain feasible, the unsupported draws cover both adjusted tails. The extreme bounds reflect this missing support. They do not estimate the quality of a particular system. We keep the registered allocation screen inconclusive.
 
+\begin{table*}[t]\centering
+\caption{Local correction study (Y). Paired differences from A0 and nominal \scConfidence\% intervals. The first block applies each processor to every clip. The second gates the paired correction at different utility cutoffs. $G_{\max}$ is the largest eligible error ratio.}
+\label{tab:yabs}
+\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrrrc}
+\toprule
+Policy & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $K$ & $G_{\max}$ & Pass\\
+\midrule
+\datarows{r13_absolute}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Polarity and channel operations (V)}
+We use the original floating-point hybrid waveform and compute \scVExtra{} additional inverse-transformed predictions across the cohort. For each clip we transform both inputs, run the same checkpoint, undo the transformation and then average. The operation is equivariant in exact arithmetic before subsequent processing. It gives no guarantee that the average improves on the identity prediction.
+
+The neg, lr and neglr controls average the identity prediction with the restored sign, exchange or combined view, respectively. Anchor averages the identity with the full group mean. Each output receives the same static and learned post-processing. Prefixes j, o, x and z denote the respective controls at utility cutoffs of $\{\scVCuts\}$ percent. The corresponding g policies use the full mean. The g100k5 output is unconditional.
+
+\begin{table*}[!t]\centering
+\caption{V. Absolute scores for the unconditional outputs. The last column gives the paired interval for the stereo ratio. The paired row is the learned Y correction with no transformed view.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Processor & PQ & SSIM & $K$ & FAD & $G_{\rm clip}$ & $G_{\rm bright}$ & $G_{\rm stereo}$ & Stereo interval \\
+\midrule
+\datarows{r15_absolute}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{V. Matched SSIM gaps. Support, conditional intervals and lower bounds refer to all \scVControls{} controls. M1 alone is descriptive.}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & M1 gap & Full gap & Conditional interval & Valid draws & Lower bound\\
+\midrule
+\datarows{r15_matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{V. Sensitivity of the matched gap to omitting one recording. Missing indicates no matching mixture. Fail counts omissions that violate an absolute criterion. The final columns give pooled FAD differences from A0 and paired percentile intervals.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Percentile interval\\
+\midrule
+\datarows{r15_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{V. All \scVGridPairs{} comparisons at identical routing decisions. The last block compares unconditional outputs. Each difference is the candidate minus the listed comparator and is accompanied by a nominal paired \scConfidence\% interval.}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Policy & Comparator & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r15_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Interpreting V}
+Compared with anchor at equal inference cost, the full average gains \scVDSSIMAnchor{} in SSIM with interval $\scVDSSIMAnchorCI$ and \scVDPQAnchor{} in PQ with interval $\scVDPQAnchorCI$. Both violate the stereo limit. On the original sample g100k5 is bracketed by neglr and x40k5. All matched draws for g100k5 are defined. The paired stereo interval $\scVRatioCI$ lies above the limit. No V candidate qualifies under both criteria.
+
 \section{Exploration and inference costs}
-The complete ledger through F contains \scYRegistered{} distinct registered rules. At least one measurement exists for \scYTried{}, and \scYAnalyzed{} were analyzed fully, counting controls once. The repeated development cohort makes historical multiplicity a limitation even with within-study adjustment. The cost of offline reference evaluation and repeated optimization is separate from inference. At deployment, a routing decision still requires the hybrid and its teacher.
+The ledger through V contains \scVRegistered{} registered rules. We measured at least part of \scVTried{} and fully analyzed \scVAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. CPU worker times include scoring and cannot estimate deployment latency. No measurements here include listening responses or a new confirmation cohort.
 \end{document}
