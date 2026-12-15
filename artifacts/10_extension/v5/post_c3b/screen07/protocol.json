@@ -1,0 +1,83 @@
+{
+  "id": "screen07",
+  "stage": "panel_parity",
+  "registered_vn": "2026-12-16T03:07:58+07:00",
+  "base_revision": "b8f942a16cb8d6fb53a924dc389aa996280e8bb2",
+  "seed": 42,
+  "draws": 10000,
+  "sizes": [
+    12,
+    40
+  ],
+  "width": 8,
+  "tolerance": 1e-07,
+  "paired_route": "R1_train_k0",
+  "invalid_cases": [
+    "duplicate",
+    "foreign_assembly",
+    "ids",
+    "mask_digest",
+    "missing_direct",
+    "missing_route",
+    "nan",
+    "non_boolean",
+    "recipient",
+    "registry",
+    "row_shift",
+    "source",
+    "swapped",
+    "wrong_width"
+  ],
+  "split": "constructed",
+  "clean_manifest": "31f2505a50ab1eb911a8edc7d6dfe235d63bb99d7e2f76c84d2573e784a8457c",
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "plans.json": "31f2505a50ab1eb911a8edc7d6dfe235d63bb99d7e2f76c84d2573e784a8457c",
+    "scripts/v38/panel_join.py": "8763d44b2f1561f05dbd4b1dee33c82e20ab96ed917c969b7f7e01ea2d6f3015",
+    "scripts/v38/screen07_worker.py": "b062291aafded2e36b919ff0ffb311f0902cdb153d99f7603b4f441adf2231f4",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236"
+  },
+  "panel_digests": {
+    "b100k5": "07535b8aff4db79fc816a77379cfe59df4fc043ac989517113747a700b37d403",
+    "e100k5": "fd4f549ecc0e94c8d7453ff22f61d2e6a36750351ed01b2eeb5bda4652c9e6b3",
+    "f100k5": "e5cd0ab950d18b2f5a8f8b9df7b7c22bed1769f31970fe00f3eb99640379736a",
+    "time20": "891d9c20d99159788b92693334864e5c06b7a2a9c2e8bfa3d8fa183dfd6564cd"
+  },
+  "dimensions": {
+    "b100k5": [
+      168,
+      29,
+      139
+    ],
+    "e100k5": [
+      168,
+      29,
+      139
+    ],
+    "f100k5": [
+      174,
+      35,
+      139
+    ],
+    "time20": [
+      179,
+      40,
+      139
+    ]
+  },
+  "question": "Can a future one-proposal comparison align separately permuted per-clip records, apply frozen decisions consistently to every field, and reproduce paired pooled FAD after explicit repetition of the same source draws?",
+  "scope": "Implementation check only. Constructed vectors and masks. Use four control rosters identified by committed R17, R18 and R20 protocols. These names supply a schema only. Do not use recorded model outputs, weights, tags, audio or cohort data. No candidate may be selected and no quality is evaluated.",
+  "procedure": "For each registry and size use seven keys per recording in interleaved order. Shuffle each direct block independently. Include all-kept and all-returned cases. Compare each joined row of eight synthetic features and three scalar proxies against an independent per-key loop. Reject every malformed binding before use. For the first size include an exactly dependent column. Compare the last direct system and the named routed system to the same clean rows repeated within source. Evaluate the point, all 10000 paired resamples, all single-source and group deletions. Cross-check the existing pooled FAD against the nuclear norm formula applied to reduced QR factors of centered, explicitly repeated observations. Orientation is direct minus routed. Report only maximum discrepancies and checks.",
+  "pass_rule": "All 8 cases must pass. Exact selected rows and explicit rejection of all 14 invalid inputs in each case. No missing resamples, wrong source grouping or unsupported draws. Maximum absolute difference between versions of either statistic or their paired difference must be <=1e-7. No rerun after success, at most three separately documented technical repairs. Never use these checks for selection or as independent replication.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen07-r1",
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "kernel_sources": [],
+    "dataset_sources": [],
+    "platform": "One private offline CPU session, no mounts or access grants. Verify denial from R20 and live inventory. All queued and unrelated work counts toward limits of five CPU and two GPU. Lease and verify revision on origin before submission."
+  }
+}

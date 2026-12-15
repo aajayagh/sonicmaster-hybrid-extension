@@ -94,3 +94,7 @@ Bảo toàn mọi dữ liệu và công bố [độ nhạy](SELF_REVIEW_R19.md).
 ## Hợp nhất bản thảo, rà dữ liệu xác nhận
 
 [Đánh giá bản có R19](SELF_REVIEW_INFLUENCE_DRAFT.md) vẫn dự đoán reject. Khảo sát các trường metadata giọng hát trước khi chọn bộ xác nhận, xem [kiểm nguồn](R3_SOURCE_AUDIT.md). Kiểm hai tín hiệu quan sát bằng [screen06](SELF_REVIEW_SCREEN06_DESIGN.md) khi có chỗ. Giữ ưu tiên gộp R17 trước. Khi có kết quả, kiểm cả chi phí và ba điều kiện về không gian. Dùng chỗ CPU mới cho R18 rồi R20, không dùng xác nhận làm phương tiện so chọn.
+
+## Kiểm chuỗi đo cho một tập mới
+
+[screen07](SELF_REVIEW_SCREEN07_DESIGN.md) kiểm đối chiếu lô theo khóa và công thức FAD trên dữ liệu dựng. Đã đóng gói screen06. Giữ chỗ gộp R17, chưa tính lại các đặc trưng bị thiếu trên dữ liệu thật. Nếu có ứng viên R2 đạt, đọc lại phép so và lập biên bản R6 trước quyết định xác nhận. Nếu chưa đạt, giữ thứ tự R18 và R20. Không thay đổi các cánh sau khi đã có kết quả R17.

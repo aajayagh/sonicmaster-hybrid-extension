@@ -40,3 +40,7 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 ## Kiểm hai đặc trưng từ tín hiệu gốc
 
 [Thiết kế screen06](SELF_REVIEW_SCREEN06_DESIGN.md) tách S đã căn của khối utility khỏi S chưa căn của hai đặc trưng so với tín hiệu đầu vào. [Mô đun mới](../../scripts/v38/observed06.py) dùng chung một phổ Mel cho mỗi dạng sóng, còn [bộ chọn](../../scripts/v38/frozen_routes.py) nhận các giá trị phù hợp. Chỉ kiểm sự đồng nhất của 133 luật cục bộ trên dữ liệu phát triển, không suy ra xác nhận toàn tuyến. Không mang hai cột đã đo hoặc mặt nạ Val sang cohort mới.
+
+## Ghép hồ sơ sau khi có quyết định
+
+[Thiết kế screen07](SELF_REVIEW_SCREEN07_DESIGN.md) kiểm việc xáo độc lập thứ tự bảng của từng đầu ra. Bản đăng ký tương lai cần giữ mã băm của thứ tự, ánh xạ nguồn, danh sách cánh và quyết định trước khi ghép điểm. Dùng cùng mặt nạ cho các trường của một đoạn, kể cả embedding. Tính FAD trên các hàng đã chọn và cùng bội số nguồn trước khi lấy hiệu hai hệ. Hồ sơ màu phổ theo thuộc tính cần chỉ rõ miền hợp lệ của từng chỉ số riêng. Cấm xem giá trị thiếu là sai số bằng không. Chưa có tập xác nhận mới.

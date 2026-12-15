@@ -103,6 +103,8 @@ def entries(through=None):
             kind='linear_parity'
         if name=='screen06':
             kind='spectral_parity'
+        if name=='screen07':
+            kind='panel_parity'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -192,6 +194,15 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen07':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and len(result['cases'])==8 and not rec['remote']['gpu']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and not rec['proof']['gpu']
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json'],
+                  'constructed panel scope')
+            check({row['panel'] for row in result['cases']}==set(cfg['panel_digests'].values()) and
+                  all(row['draws']==10000 and row['routed']==139 and row['rejected']==cfg['invalid_cases']
+                      for row in result['cases']),'panel parity coverage')
         if name=='screen06':
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and (result['clips'],result['recordings'],result['local_rules'])==(560,80,133)

@@ -214,3 +214,7 @@ Ba mạng R20 đã qua [kiểm riêng](SELF_REVIEW_R20_TRAINING.md). [Biên nh�
 
 - [Kiểm metadata giọng hát](R3_SOURCE_AUDIT.md) bằng `"$P" -B -m scripts.v38.fma_voice_fields`. Cần snapshot metadata đã ghim và bản mã nguồn SonicMaster đúng commit. Không đọc tệp audio. Chạy kiểm thử riêng bằng `"$P" -B -m unittest scripts.v38.test_fma`.
 - [Gói screen06](SELF_REVIEW_SCREEN06_DESIGN.md) kiểm cấu trúc bằng `"$P" -B -m unittest scripts.v38.test_screen06`. Dùng tín hiệu Val ở kho gốc. Không chạy thuật toán trên Mac, không sinh kết quả xác nhận từ thí nghiệm công cụ.
+
+### Kiểm bảng ghép screen07
+
+[Danh sách kiểm](SELF_REVIEW_SCREEN07_DESIGN.md) dẫn tới giao thức, mã ghép và phép kiểm FAD. `"$P" -B -m unittest scripts.v38.test_screen07` kiểm cấu trúc với mã nguồn đã commit mà không cần mở audio hoặc chạy lại phép đo. Phiên tính toán thuộc CPU riêng trên Kaggle. Không gắn kho dữ liệu, mô hình hoặc kết quả của hệ thống thật.
