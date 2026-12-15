@@ -1,0 +1,95 @@
+{
+  "id": "screen08",
+  "stage": "marginal_parity",
+  "registered_vn": "2026-12-16T04:06:06+07:00",
+  "base_revision": "3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f",
+  "seed": 42,
+  "draws": 10000,
+  "sizes": [
+    12,
+    40
+  ],
+  "width": 8,
+  "tolerance": 1e-07,
+  "paired_route": "R1_train_k0",
+  "invalid_cases": [
+    "duplicate",
+    "foreign_assembly",
+    "ids",
+    "mask_digest",
+    "missing_direct",
+    "missing_route",
+    "nan",
+    "non_boolean",
+    "recipient",
+    "registry",
+    "row_shift",
+    "source",
+    "swapped",
+    "wrong_width"
+  ],
+  "split": "constructed",
+  "clean_manifest": "053f2bbef39e9abeedaaced04f3262ef3d80a193f76700a257d5356c15efc935",
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "plans.json": "053f2bbef39e9abeedaaced04f3262ef3d80a193f76700a257d5356c15efc935",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/screen07_worker.py": "b062291aafded2e36b919ff0ffb311f0902cdb153d99f7603b4f441adf2231f4",
+    "scripts/v38/screen08_worker.py": "fcc6800d0a0d0d83d39be0910f069352137b38337600fed5ff08c5cee6cf22fa",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v38/matrix21.py": "5cfa4bcc7439c2f4e148d3b3667ea929798891857a0193f08e7b84e7ae838bd8"
+  },
+  "panel_digests": {
+    "balance21": "69876060eeb196dc727b86e04650605b8369236de686fd3850b4e2fbeac071f6"
+  },
+  "dimensions": {
+    "balance21": [
+      184,
+      45,
+      139
+    ]
+  },
+  "question": "Can the R21 roster and both margins be reconstructed independently on constructed arrays, and is nonconvergence rejected?",
+  "scope": "Constructed arithmetic only. A previously untested R21 panel topology, random arrays and no audio, model weights, quality scores, tags or held-out sources. The earlier four panel topologies are excluded. The test has no authority to rank candidates.",
+  "procedure": "For each registry and size use seven keys per recording in interleaved order. Shuffle each direct block independently. Include all-kept and all-returned cases. Compare each joined row of eight synthetic features and three scalar proxies against an independent per-key loop. Reject every malformed binding before use. For the first size include an exactly dependent column. Compare the last direct system and the named routed system to the same clean rows repeated within source. Evaluate the point, all 10000 paired resamples, all single-source and group deletions. Cross-check the existing pooled FAD against the nuclear norm formula applied to reduced QR factors of centered, explicitly repeated observations. Orientation is direct minus routed. Report only maximum discrepancies and checks.",
+  "pass_rule": "Both panel cases must pass. Exact selected rows and explicit rejection of all 14 invalid inputs in each case. No missing resamples, wrong source grouping or unsupported draws. Maximum absolute difference between versions of either statistic or their paired difference must be <=1e-7. No rerun after success, at most three separately documented technical repairs. Never use these checks for selection or as independent replication. All nine scaling cases must preserve support and meet each applicable tolerance. Require the independent two-by-two relative L1 error at most 1e-6. A numerical failure remains technical and must be retained.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen08-r1",
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "kernel_sources": [],
+    "dataset_sources": [],
+    "platform": "One private offline CPU session, no mounts or access grants. Verify denial from R20 and live inventory. All queued and unrelated work counts toward limits of five CPU and two GPU. Lease and verify revision on origin before submission."
+  },
+  "r21_protocol": "a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d",
+  "prior_panel": "1dacdeed79f00cbf5dbfca650d3192f09ecba56637183559d2e2b46ead5acee0",
+  "matrix": {
+    "steps": 1024,
+    "solver": 2e-07,
+    "required": 1e-06,
+    "stereo": 1e-06,
+    "shapes": {
+      "blocks": [
+        64,
+        97
+      ],
+      "range": [
+        64,
+        259
+      ],
+      "full": [
+        1025,
+        2581
+      ]
+    },
+    "roles": [
+      "balance21",
+      "band21",
+      "frame21"
+    ],
+    "procedure": "Run the registered R21 analytic smoke cases. Independently check the positive two-by-two solution with uniform margins by the cross ratio. Require a deliberate near-disconnected case to stop at the fixed iteration limit. For three synthetic complex64 stereo arrays and random bounded proposals test the two-axis and both one-axis solvers. Zero rows, zero columns and disconnected blocks in the first, wide dynamic range in the second, full coefficient shape in the third. Recompute normed L1 errors and normalized stereo cross products after float32 multiplication. Require exact zero support. No time, accuracy or iteration tuning."
+  }
+}

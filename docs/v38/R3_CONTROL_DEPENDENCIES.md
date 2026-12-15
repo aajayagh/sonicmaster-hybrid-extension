@@ -50,3 +50,7 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 ## Lược đồ R21
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) thêm năm dạng sóng trực tiếp vào 40 dạng sóng của R20. Nếu balance21 đủ điều kiện, cần đúng 183 đối chứng, 184 hệ tính cả ứng viên, 45 đầu ra trực tiếp và 139 chính sách dùng quyết định. Không phát sinh mạng mới. Cần kiểm riêng lược đồ này trên dữ liệu dựng trước xác nhận vì screen07 không có R21.
+
+## Sai số chỉ tồn tại ở một số đoạn
+
+[screen09](SELF_REVIEW_SCREEN09_DESIGN.md) tách miền áp dụng khỏi giá trị sai số thật. Không lấy nhãn từ các hàng còn lại sau khi chấm. Khóa quyết định và thứ tự đoạn trước khi đọc các trường đánh giá. Loại bỏ cách điền 0 cho ô trống. Nhóm thiếu sai số hợp lệ cần kiểm kỹ thuật riêng, không tự giảm số mẫu. Không cấp quyền chấm trên dữ liệu thật.

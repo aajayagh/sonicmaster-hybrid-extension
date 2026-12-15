@@ -119,6 +119,10 @@ def entries(through=None):
             kind='spectral_parity'
         if name=='screen07':
             kind='panel_parity'
+        if name=='screen08':
+            kind='marginal_parity'
+        if name=='screen09':
+            kind='sparse_guard_parity'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -208,6 +212,27 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen09':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and not rec['remote']['gpu'] and not rec['proof']['gpu']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['meta']==cfg['clean_manifest'],
+                  'sparse guard scope')
+            check(len(result['cases'])==6 and all(v['draws']==10000 and v['routes']==139 and
+                  v['rejected']==cfg['invalid_cases'] and v['sizes']==[0,9,10,14,7] for v in result['cases']),
+                  'sparse guard coverage')
+            for run,sha256 in cfg['registrations'].items():
+                check(sha256==record(BASE+'/'+run+'/protocol.json')[2],'sparse guard panel')
+        if name=='screen08':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and not rec['remote']['gpu'] and not rec['proof']['gpu']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['meta']==cfg['clean_manifest'],
+                  'marginal arithmetic scope')
+            check(cfg['prior_panel']==record(BASE+'/screen07/result.json')[2] and
+                  cfg['r21_protocol']==record(BASE+'/r21/protocol.json')[2],'marginal reference')
+            check(len(result['cases'])==2 and len(result['scaling'])==9 and
+                  all(v['systems']==184 and v['direct']==45 and v['routed']==139 and
+                      v['draws']==10000 and v['rejected']==cfg['invalid_cases'] for v in result['cases']),
+                  'marginal coverage')
         if name=='screen07':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and len(result['cases'])==8 and not rec['remote']['gpu']

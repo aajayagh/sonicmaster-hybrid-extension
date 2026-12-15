@@ -228,3 +228,11 @@ Từ bộ đệm riêng đã thu đủ, dùng `scripts.v38.audit17` và `scripts
 ### Kiểm đăng ký R21
 
 [Định nghĩa](../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) ghim mã nguồn của [bộ giải](../../scripts/v38/matrix21.py), [xử lý](../../scripts/v38/method21.py), [kết xuất](../../scripts/v38/render21.py), [FAD](../../scripts/v38/worker21.py) và [gộp](../../scripts/v38/summary21.py). Mạng fitboth đã lưu trong [biên nhận R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json), SHA-256 f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737. Không cần luyện lại. Từ Git có thể chạy `python3 -B -S -m scripts.v38.control_roster r21`. Tại máy điều phối có bộ đệm, `"$P" -B -m unittest scripts.v38.test_r21_contract` kiểm cấu trúc còn `--verify-cache` của control_roster kiểm SHA mạng. Không dùng kiểm cấu trúc thay phép chạy Kaggle. Chỉ dùng [kiểm gộp](../../scripts/v38/audit21.py) và [bảng](../../scripts/v38/report21.py) khi có đầy đủ biên nhận.
+
+### Kiểm trước screen08
+
+Một lược đồ mới và phép đổi tỷ lệ ma trận, xem [phản biện](SELF_REVIEW_SCREEN08_DESIGN.md). Tại máy điều phối, dùng `"$P" -B -m unittest scripts.v38.test_screen08` kiểm việc đóng gói và xử lý các biên nhận giả định. Việc kiểm số chỉ trên Kaggle sau khi có đăng ký ở origin. Các số dựng không được đưa vào bảng kết quả phát triển.
+
+### Kiểm miền sai số của screen09
+
+[Thiết kế](SELF_REVIEW_SCREEN09_DESIGN.md) và [mô đun](../../scripts/v38/attribute_panel.py) chỉ đọc trường lỗi ở từng đoạn sau khi có bản ghi khóa quyết định. Dùng `"$P" -B -m unittest scripts.v38.test_screen09` để kiểm kiểu trường, khóa và biên nhận giả định. Không mở nhạc hoặc đo ở máy điều phối.
