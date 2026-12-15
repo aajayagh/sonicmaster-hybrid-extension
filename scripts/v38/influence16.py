@@ -1,4 +1,8 @@
-"""Copy the already scored clip records for every R16 single-source pass reversal. No new metrics."""
+"""Reproduce the historical illustration exactly. Never use its c3b M0 as PCM24.
+
+See influence_correction.json for the panel0 field that supersedes the historical
+one. The original R16 reducer already uses panel0. No new metrics.
+"""
 import json
 
 from .audit import hold,require

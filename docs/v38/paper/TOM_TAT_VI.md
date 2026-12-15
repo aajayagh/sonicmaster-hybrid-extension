@@ -1,21 +1,26 @@
-# Điểm cấu trúc tăng nhưng sai số stereo vẫn vượt ngưỡng
+# Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trong 31 ứng viên đã phân tích đầy đủ, 26 đạt ngưỡng điểm của nhóm. Chỉ g100k5 có cận dưới dương sau hiệu chỉnh khi so ở cùng chất lượng sản xuất dự đoán (PQ). Hệ này trượt yêu cầu stereo. Chưa ứng viên nào đạt cả hai điều kiện để chuyển sang xác nhận độc lập.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 26 trong 33 ứng viên qua ngưỡng điểm, ba ứng viên vượt cận dưới cho độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so ở cùng chất lượng sản xuất dự đoán (PQ). Không có ứng viên qua cả hai yêu cầu.
 
-## Vì sao hai kết quả đi cùng nhau?
+## Vì sao chưa chọn?
 
-Trong R15, g100k5 chạy lõi hybrid bốn lần trên cặp tín hiệu gốc, đảo dấu, đổi kênh trái phải và kết hợp cả hai. Sau khi hoàn tác từng biến đổi, hệ lấy trung bình rồi chỉnh phổ trên mọi đoạn. So với đường biên từ 154 đối chứng ở cùng PQ, độ tương đồng cấu trúc trên phổ log-Mel (SSIM) tăng 0,000657. Khoảng 95% theo bản thu là [0,000185, 0,001128]. Cận dưới sau hiệu chỉnh là 0,000138. Mức tăng nhỏ và chưa cho biết người nghe thích bản nào.
+A0 là SonicMaster dùng prompt mô tả suy hao. Lõi hybrid M0 kết hợp đầu vào và teacher. Bước sau có thể sửa dạng sóng trên mọi đoạn hoặc quyết định đoạn nào giữ bản đã sửa. Khi chỉ thay cách sửa phổ, R13 tăng PQ và SSIM trong 24 phép so có cùng quyết định theo đoạn. Chính bộ sửa áp dụng trên mọi đoạn đã là đối chứng mạnh.
 
-SSIM ở đây được tính sau khi lấy trung bình hai kênh. Bước này loại phần chênh lệch giữa trái và phải. Chỉ số stereo lại so tỷ số RMS của kênh hiệu và kênh tổng với bản sạch. Trên 81 đoạn của 47 bản thu mang nhãn stereo, phần sai số vượt A0 chia cho tổng sai số đầu vào là **0,331704** [0,269781, 0,393919]. Ngưỡng là 0,05. Bỏ lần lượt từng nguồn vẫn trượt. Tỷ số này không cho biết âm hình rộng hơn hay hẹp hơn.
+Trong R15, g100k5 lấy trung bình bốn dự đoán sau khi hoàn tác biến đổi dấu và đổi kênh. Hiệu SSIM cùng PQ là +0,000657 [0,000185, 0,001128]. Tuy nhiên tỷ số sai số stereo vượt A0 là 0,331704 so với ngưỡng 0,05. SSIM được tính trên trung bình hai kênh và không giữ phần chênh lệch trái phải.
 
-## Bộ chọn đóng góp gì?
+R16 học ba phân vị của mức phổ sạch. n100k5 chỉnh về trung vị. h100k5 chỉ thay đổi khi mức phổ nằm ngoài khoảng dự báo. So với 162 đối chứng, cả hai có cận dưới SSIM dương sau hiệu chỉnh. Có đối chứng ở cùng PQ trong cả 10.000 lượt lấy mẫu lại theo nguồn.
 
-R13 cải thiện cả PQ và SSIM trong 24 phép so giữ nguyên quyết định chọn đoạn. Các phép so dùng chung dữ liệu. Khi áp dụng bộ chỉnh trên mọi đoạn, chính đầu ra này trở thành đối chứng mạnh. R14 khảo sát giới hạn của một bộ chọn biết trước bản sạch. Một số lượt lấy mẫu lại có mục tiêu PQ dưới sàn cho phép nên kết quả chưa phân định. R15 cho thấy lợi ích về SSIM có thể xuất hiện ngay cả khi bỏ bước chọn đoạn.
+| Phương án | ΔPQ so A0 | ΔSSIM cùng PQ [KTC 95%] | Cận dưới điều chỉnh | Điều kiện trượt |
+|---|---:|---|---:|---|
+| n100k5 | −0,054183 | 0,005483 [0,004150 … 0,006935] | 0,003961 | PQ, airy, boom |
+| h100k5 | −0,034331 | 0,002747 [0,001687 … 0,004633] | 0,001557 | clip |
 
-## Giới hạn và bước tiếp
+Riêng h100k5, tỷ số clip bằng 0,105700 [−0,038448 … 0,122794] ở 96 đoạn thuộc 63 bản thu. Chỉ một lần bỏ nguồn làm thay đổi kết luận, tỷ số khi đó bằng −0,025396. Vẫn giữ đầy đủ dữ liệu. Cổng này xét sai số độ phẳng phổ trên nhóm mang nhãn clip. Nó không đếm số mẫu bị cắt đỉnh.
 
-- R06–R15 có 169 biến thể đăng ký, 153 được đo ít nhất một phần và 149 được phân tích đủ. [R12](../SELF_REVIEW_R12.md) gặp lỗi kỹ thuật. R16 đã đăng ký riêng, chưa đưa vào bài này.
-- Cả mười vòng dùng chung 560 đoạn từ 80 bản thu phát triển. Phần học gồm 420 bản thu khác của SonicMaster. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa thể suy rộng sang nghệ sĩ mới.
-- A0 dùng prompt biết suy hao. Bộ chọn phía sau không đọc nhãn suy hao. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test.
+## Độ chắc chắn và phần chưa có
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_V_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+Có 174 phương án đăng ký trong 11 vòng qua R16. Đã đo ít nhất một phần 158 phương án, phân tích đầy đủ 154. Cả 11 vòng dùng lại cùng tập phát triển của phần validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh tổng quát sang nghệ sĩ mới hay người nghe thích hơn.
+
+R17 và R18 đã đăng ký riêng, chưa đưa vào bản này. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_L_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

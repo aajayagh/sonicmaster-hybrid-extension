@@ -82,3 +82,7 @@ Giữ thứ tự xem xét ứng viên theo vòng. [R18](SELF_REVIEW_R18_DESIGN.m
 ## Sau R16
 
 [Hai cận dương và hai lỗi](SELF_REVIEW_R16.md) tách rõ phép so ở cùng điểm dự đoán khỏi mức an toàn từng thuộc tính. [Chẩn đoán mẫu số](SELF_REVIEW_R19_DESIGN.md) kiểm riêng vai trò nguồn ảnh hưởng mà không thay cách đánh giá. Chốt bằng chứng trong Git rồi sửa bài qua L. Không dùng nhóm xác nhận để chỉnh phương pháp. R17, R18 giữ nguyên phép so đã đăng ký. Nếu chưa có ứng viên, tiếp tục tìm cơ chế mới có lợi ích trên nhiều nguồn, không thiết kế theo một mã bài.
+
+## Sau phản biện bản L
+
+[Phản biện](SELF_REVIEW_L_DRAFT.md) đặt ưu tiên kiểm trực tiếp cơ chế trên R17 và R18. [R19](../../artifacts/10_extension/v5/post_c3b/r19/repair.json) chỉ kiểm giải thích về mức ảnh hưởng, với bản PCM24 đúng nguồn. Kết quả chẩn đoán không cấp quyền chọn. Chuẩn bị hướng kế tiếp dùng sai số trên train và kiểm từng thành phần độc lập, giữ nguyên rào cản stereo, PQ và thuộc tính. Không điều chỉnh theo đoạn đã xác định. Đích vẫn là một phép xác nhận đã đăng ký trên dữ liệu hoàn toàn mới.

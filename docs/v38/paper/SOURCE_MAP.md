@@ -39,6 +39,13 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | V | [r15/result](../../../artifacts/10_extension/v5/post_c3b/r15/result.json) | c98f24dea73b2e63f734997b328397821d6975ae | b61e466021ee30e6f0fa0345794ae54d9a632e8e4aa603b57726244dd50df8f5 |
 | V | [r15/receipts](../../../artifacts/10_extension/v5/post_c3b/r15/receipts.json) | c98f24dea73b2e63f734997b328397821d6975ae | ecefb479e1d26aa4a72493284ce9422a6552a25600387e75f1cae2dda8739030 |
 | V | [r15/extraction](../../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) | fa079cda19cd351b51a5ee5c78ab9d73a8f6ecd7 | bef6259b21c51d36208d3f715255e4ef974038700b35ecd80e63745349d9f352 |
+| L | [r16/protocol](../../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) | cfe79cea54eeccd77f36ffe2c51e781db607ee51 | b79dd1537457ff03ed005f6cee8860d79facae95d33b2396cdf8b3a4c86f8eff |
+| L | [r16/result](../../../artifacts/10_extension/v5/post_c3b/r16/result.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 797e857cca182234c4afe1cd84382f4b1c51e9337363723b8b591a871eb14610 |
+| L | [r16/receipts](../../../artifacts/10_extension/v5/post_c3b/r16/receipts.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 75e57a0ea3768a0bef6ee914547c278ee5cf8a4b6a6ceb6ededa5f0190304b03 |
+| L | [r16/training](../../../artifacts/10_extension/v5/post_c3b/r16/training.json) | fa079cda19cd351b51a5ee5c78ab9d73a8f6ecd7 | 9fdbb506791545768226460d4ba01efada10745226cf6140194ec5060333836d |
+| L | [r16/failure_onlyx16](../../../artifacts/10_extension/v5/post_c3b/r16/failure_onlyx16.json) | 54ec9ff6343420719e2ac492ed0a56b2f4c57a46 | 2fb2010ab932a0faaa4ef82100c2c4b4fafb0f0753a5da65dfb3e103fc8d27a9 |
+| L | [r16/repair_onlyx16](../../../artifacts/10_extension/v5/post_c3b/r16/repair_onlyx16.json) | 54ec9ff6343420719e2ac492ed0a56b2f4c57a46 | f180cc07f80be4be2f3da7524ba5ce8003cffad55c3c95e8d92cbcbe921299b5 |
+| L | [r16/influence](../../../artifacts/10_extension/v5/post_c3b/r16/influence.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 787c8b7f072f98c8e48b13ed28aee10a048b7d1f7c40d1e999af60d890fd2bab |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 
@@ -53,3 +60,5 @@ Y denotes the cross-fitted band correction. Its protocol and training record sup
 F uses G targets and the W panel. It has no Y measurements. The constrained optima, costs of restrictions, support and omission limits read F geometry.anchors. F created no additional deployment policy and does not change earlier selections.
 
 V denotes the polarity and channel projection study. The stereo, paired and matched tables use V result. V protocol, extraction and receipts supply the roster, compute and historical binding. The figure retains the earlier routing comparison. V and subsequent unconditional processors are tabulated separately.
+
+L denotes predicted clean levels. Training settings and identities use L protocol and receipts. L result supplies the matched contrasts, local width comparison and sensitivity. L influence preserves the recorded single-source reversal. L failure and repair document the interrupted control.

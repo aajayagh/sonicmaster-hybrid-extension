@@ -350,3 +350,7 @@ R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi
 - 2026-12-16T01:47:05+07:00 maitvng/sc203-v38-r17-teacher17-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 6ce01bd20fef850c2634f35d0d726d62ddd09823eb41c1453bc2f403f736168c.
 
 R16 đã [kiểm đủ 17 phiên](../../artifacts/10_extension/v5/post_c3b/r16/receipts.json), 27038.019513 giây CPU, 1586.686952 giây GPU. Ghi một lần cho ba mạng, không cộng thêm bản ghi huấn luyện. Giữ riêng r1 lỗi trước chấm và một giờ dự phòng, không coi là CPU đã đo. R17 đã gửi đủ năm phiên kết xuất, không gửi lại. R18 đã đóng gói năm phiên CPU nhưng chưa gửi.
+
+- 2026-12-16T02:03:51+07:00 gianghuongtruong/sc203-v38-r19-denominator-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.73028 giờ GPU. SHA-256 f22e4de37b12609a47f057d8e54b4bb6f16e531bc6649b18dfcd5204848bae24.
+
+[Phiên R19 r1](../../artifacts/10_extension/v5/post_c3b/r19/failure.json) đã được Kaggle xác nhận cấp lúc 02:03:54 VN, kết thúc ERROR tại phép kiểm sai lệch. Kiểm riêng tư, không mạng, CPU, phiên bản 1, mã nguồn khớp, không có tệp đầu ra. Chưa biết thời gian worker. Dự phòng toàn bộ một giờ cho phiên này. Không có quyền tạm. Không gửi lại r1. Chỉ cho phép một lần r2 theo [bản sửa](../../artifacts/10_extension/v5/post_c3b/r19/repair.json) đã kiểm trên origin.

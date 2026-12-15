@@ -2,6 +2,7 @@
 import ast
 import base64
 import contextlib
+import copy
 import fcntl
 import io
 import json
@@ -16,7 +17,7 @@ from pathlib import Path
 import requests
 from scripts.v37.remote import authenticate, check, now, output_pages, state
 from . import round18 as old
-from .influence19_inputs import payload as dependency_files
+from .influence19_inputs import payload as dependency_files, check_repair
 from .audit import hold, require
 from .common import D, ROOT, digest, git, read, save
 from .dispatch import encode, inventory, sha
@@ -24,9 +25,13 @@ from .round07 import verify_remote
 
 OWNER='gianghuongtruong'
 RUN=old.RUN.parent/'r19'
-PROOF='ef9345da341d4b7c91ee512d9c78470932249e83596785882c8ee413ae03a697'
-LOCAL=old.LOCAL.parent/'r19'
-SLUG='sc203-v38-r19-denominator-r1'
+PARENT='ef9345da341d4b7c91ee512d9c78470932249e83596785882c8ee413ae03a697'
+PROOF='0f03292fbdcde9df2b78c238651e9976bee238eec75c7b8aa9ba07a67069aedc'
+FILE=RUN/'repair.json'
+FIRST=old.LOCAL.parent/'r19'
+PANEL=FIRST/'panel0-spectral.json'
+LOCAL=old.LOCAL.parent/'r19-repair1'
+SLUG='sc203-v38-r19-denominator-r2'
 REF=OWNER+'/'+SLUG
 PKG=LOCAL/'packages'/SLUG
 OUT=LOCAL/'collected'
@@ -35,9 +40,31 @@ TICKET=LOCAL/'intent.json'
 ACK=LOCAL/'ack.json'
 
 
+def verify_repair(spec):
+    initial=read(RUN/'protocol.json')
+    failed=read(RUN/'failure.json')
+    fix=spec['repair']
+    assert fix['attempt']==1 and fix['protocol']==failed['protocol']==digest(RUN/'protocol.json')==PARENT
+    assert fix['registration']==failed['protocol_commit'] and fix['failure']==digest(RUN/'failure.json')
+    assert failed['remote']['ref']==fix['old_ref']==initial['compute']['ref']
+    assert failed['status']=='ERROR' and not failed['output_files'] and failed['worker_seconds'] is None
+    assert failed['checked']<=spec['registered_vn']
+    assert fix['old_table']==initial['data']['anonymous_table']==failed['table']
+    assert digest(old.R/'export0/receipt.json')==fix['panel_receipt']
+    assert fix['panel_spectral']==digest(PANEL)==read(old.R/'export0/receipt.json')['scores']['spectral.json']
+    assert fix['correction']==digest(RUN.parent/'r16/influence_correction.json')
+    restored=copy.deepcopy(spec)
+    del restored['repair']
+    restored['registered_vn']=initial['registered_vn']
+    restored['compute']['ref']=fix['old_ref']
+    restored['data']['anonymous_table']=restored['payload']['errors19.json']=fix['old_table']
+    assert restored==initial
+    return failed
+
+
 def protocol(remote=True):
     check()
-    path=RUN/'protocol.json'
+    path=FILE
     assert digest(path)==PROOF
     rel=str(path.relative_to(ROOT))
     rev=git('log','-1','--format=%H','--',rel)
@@ -46,6 +73,10 @@ def protocol(remote=True):
         tip=git('ls-remote','origin','refs/heads/codex/v5-plan').split()[0]
         subprocess.run(['git','merge-base','--is-ancestor',rev,tip],check=True)
     spec=read(path)
+    verify_repair(spec)
+    for evidence in (RUN/'failure.json',RUN/'protocol.json',RUN.parent/'r16/influence_correction.json',
+                     ROOT/'scripts/v38/influence19_inputs.py'):
+        assert git('rev-parse',rev+':'+str(evidence.relative_to(ROOT)))==git('hash-object',str(evidence))
     assert spec['run_id']=='r19' and spec['compute']['owners']==[OWNER] and OWNER!='aajayagh'
     assert spec['compute']['ref']==REF
     account=read(old.PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts'][OWNER]
@@ -68,11 +99,14 @@ def unpack(code):
 
 
 def package(rev,spec):
-    files=dependency_files()
+    files=dependency_files(PANEL)
+    legacy=dependency_files()['errors19.json']
+    assert sha(legacy)==spec['repair']['old_table']
+    check_repair(legacy,files['errors19.json'])
     assert {k:sha(v) for k,v in files.items()}==spec['payload']
     for k in ('scripts/v38/worker19.py','scripts/v36/summarize_scores.py'):
         assert files[k]==subprocess.check_output(['git','show',rev+':'+k])
-    files['screen.json']=(RUN/'protocol.json').read_bytes()
+    files['screen.json']=FILE.read_bytes()
     meta=dict(id=REF,title=SLUG,code_file='kernel.py',language='python',kernel_type='script',is_private=True,
               enable_gpu=False,enable_internet=False,enable_tpu=False,competition_sources=[],
               dataset_sources=spec['compute']['dataset_sources'],kernel_sources=spec['compute']['kernel_sources'])
@@ -132,6 +166,13 @@ def submit():
         api=authenticate(OWNER)
         current,live,snap=inventory(api,OWNER,folder=LOCAL)
         assert REF not in current
+        failed=verify_repair(spec)
+        prior=failed['remote']
+        assert current[prior['ref']][1]=='ERROR'
+        assert verify_remote(api,prior['ref'],prior['sha256'],cpu=True)==prior
+        assert not any(page.files for page in output_pages(api,prior['ref']))
+        assert read(FIRST/'ack.json')['job_sha']==prior['sha256']
+        assert (D/'LEASE.md').read_text().count(prior['ref']+' · CPU')==1
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','STARTING','SUBMITTED','PENDING'}
@@ -191,7 +232,7 @@ def collect():
     proof=read(OUT/'proof.json')
     require(proof['payload']==digest(OUT/'result.json') and p['build']==proof['build'],'payload')
     require(proof['revision']==p['binding']['revision'] and proof['protocol']==PROOF,'protocol')
-    require(proof['table']==read(RUN/'protocol.json')['data']['anonymous_table'],'input')
+    require(proof['table']==read(FILE)['data']['anonymous_table'],'input')
     require(0<proof['elapsed']<=3600,'budget')
     hold(OUT/'remote.json',encode(remote))
     print('verified',proof['payload'],proof['elapsed'])

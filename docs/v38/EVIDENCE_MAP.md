@@ -232,3 +232,10 @@ Cùng 80 nguồn Val, 560 đoạn, năm đầu ra trực tiếp và 20 luật th
 ### R18 · Chỉ phần huấn luyện
 
 [Biên nhận ba mạng](../../artifacts/10_extension/v5/post_c3b/r18/training.json) · [đối chiếu](SELF_REVIEW_R18_TRAINING.md). 420 nguồn train cũ, 2.940 đoạn. Không thêm dữ liệu mới, không có điểm chất lượng, không có KTC hoặc quyết định về V5. Quyền tạm đã đóng. R17 đang triển khai độc lập.
+
+## Đính chính nguồn của ô M0 và lần kiểm R19 đầu
+
+| Câu hỏi | Dữ liệu | Kết quả, độ bất định | Kết luận và dữ liệu đã chạm |
+|---|---|---|---|
+| Sai số M0 ở ví dụ thay đổi quyết định | Val R16, một đoạn trong nhóm clip 63 nguồn và 96 đoạn | [Số của panel0](../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) là 0,00097698. Trích dẫn cũ dùng c3b 0,00240076. Đây là một ô đã ghi, không có CI riêng. | [R16](SELF_REVIEW_R16.md) dùng panel0 khi gộp. Giữ toàn bộ nguồn. |
+| Có thể phân rã theo mẫu số chưa | Val R16, 80 nguồn và 560 đoạn, 15 thuộc tính | [r1 lỗi](../../artifacts/10_extension/v5/post_c3b/r19/failure.json), không có tệp trả về hoặc CI mới | Chưa kết luận. [Sửa riêng dãy M0](../../artifacts/10_extension/v5/post_c3b/r19/repair.json). Không thêm nguồn hoặc biến thể. |

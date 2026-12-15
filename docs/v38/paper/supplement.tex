@@ -15,11 +15,11 @@
 }{}
 \makeatother
 \input{generated/values}
-\title{Supplementary Material for Stereo Errors in Music Restoration\texorpdfstring{\\}{ }at Matched Predicted Quality}
+\title{Supplementary Material for\texorpdfstring{\\}{ }What Matched Quality Comparisons Miss\texorpdfstring{\\}{ }in Stereo Music Restoration}
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -359,6 +359,80 @@ Policy & Comparator & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
 \section{Interpreting V}
 Compared with anchor at equal inference cost, the full average gains \scVDSSIMAnchor{} in SSIM with interval $\scVDSSIMAnchorCI$ and \scVDPQAnchor{} in PQ with interval $\scVDPQAnchorCI$. Both violate the stereo limit. On the original sample g100k5 is bracketed by neglr and x40k5. All matched draws for g100k5 are defined. The paired stereo interval $\scVRatioCI$ lies above the limit. No V candidate qualifies under both criteria.
 
+\section{Predicting clean band levels (L)}
+We keep the Y processor fixed. Its output supplies the level being corrected. The prediction network itself uses the observed pair. For each of $\scLBands$ frequency bands we sum stereo power and take means over $\scLShort$ and $\scLMedium$ frames. We express them in dB relative to a $\scLRef$-frame mean of broadband power from the same recording. The target uses the short window of the clean recording and its own broadband level.
+
+The network receives the two levels for each input, the signed and absolute short-window difference and a band coordinate. A convolutional head predicts a median offset from the average short-window input level and nonnegative distances to the lower and upper quartiles. The quantile levels are $\{\scLQuantiles\}$. No coverage guarantee is implied.
+
+We trained $\scLNetworks$ networks with $\scLParams$ parameters each on $\scTrainClips$ crops from $\scTrainSources$ recordings. Each fit uses AdamW with initial learning rate $\scLRate$, cosine decay, batch size $\scLBatch$, seed $\scLSeed$ and $\scLSteps$ updates over $\scLEpochs$ epochs. We use only the final weights. The predictors for onlyx16 and onlys16 duplicate the named input before feature extraction. Both still correct the same Y signal, so these controls test the predictor alone.
+
+The fixed16 control retains the local median and replaces each predicted half-width by its temporal mean for that clip and band. We smooth the clipped gain commands over $\scLSmooth$ frames, interpolate on log frequency and match RMS to the aligned teacher after inversion. For h100k5, a level within the predicted interval triggers no change before smoothing. Overlap, interpolation and level matching can change the measured output.
+
+An input-only control initially stopped at the archived Y waveform hash check, before scoring. The replacement retained the check and the entire numerical payload. Only diagnostic reporting changed. The interrupted attempt supplied no measurements.
+
+\begin{table*}[!t]\centering
+\caption{L. Absolute results for the matched predictor ablations. The PQ columns show the paired difference from A0 and its nominal interval. All systems process the full clip roster.}
+\small
+\begin{tabular}{lrrrrrl}
+\toprule
+System & Retained & $\Delta$PQ & Interval & SSIM & $G_{\rm bright}$ & Pass\\
+\midrule
+\datarows{r16_detail}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{L. Paired differences from the named processor on the same recordings. Positive values favor the candidate. Intervals are nominal.}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Candidate & Processor & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r16_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{L. Matched gaps under individual omissions, missing matches and absolute failures. The final columns give pooled FAD differences from A0 and their paired percentile intervals.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Percentile interval\\
+\midrule
+\datarows{r16_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{L. Selected attribute errors with paired recording-level intervals. Flips count individual omissions that change the attribute decision. Extremes refer to those same omissions.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+System & Attribute & Sources & Clips & Ratio & Interval & Flips & Minimum & Maximum\\
+\midrule
+\datarows{r16_attributes}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Sensitivity of the L comparison}
+For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control family supports both candidates in all resamples. The clipping interval for h100k5 is $\scLGuardCI$. The check concerns absolute spectral flatness error on tagged clips. It does not count saturated samples. Omitting the same recording reverses the clipping check for M0. M0 still fails the brightness check.
+
+Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
+
 \section{Exploration and inference costs}
-The ledger through V contains \scVRegistered{} registered rules. We measured at least part of \scVTried{} and fully analyzed \scVAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. CPU worker times include scoring and cannot estimate deployment latency. No measurements here include listening responses or a new confirmation cohort.
+The ledger through L contains \scLRegistered{} registered rules. We measured at least part of \scLTried{} and fully analyzed \scLAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. CPU worker times include scoring and cannot estimate deployment latency.
+\section{Auditing an attribute reversal}
+Keep every tagged variant of a recording together. For recording $i$, let $d_i$ sum the input errors and let $a_i$ sum the candidate errors minus the teacher errors. Write $D=\sum_i d_i$ and $G=\sum_i a_i/D$. When $D>d_i$, omission gives
+\[
+  G-G_{-i}=\frac{a_i-Gd_i}{D-d_i}.
+\]
+Thus a large change can reflect excess error on that recording, a small remaining denominator, or both. A change of sign alone cannot distinguish these explanations. A zero input error does not remove the corresponding excess error from the numerator.
+
+Use the same exported audio for every comparison. The M0 column uses the archived PCM export throughout. A similarly named pre-export prediction cannot substitute for that column. None of these comparisons includes listening responses or an independent confirmation cohort.
 \end{document}

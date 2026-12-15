@@ -259,3 +259,7 @@ Chi phí của 17 phiên có đầu ra là 1586.6870 giây GPU và 27038.0195 gi
 Qua R06–R16 có 11 vòng, 174 biến thể đăng ký, 158 được đo một phần trở lên và 154 được phân tích đầy đủ. Trong đó có 33 ứng viên, 119 đối chứng và hai luật chẩn đoán. R17 và R18 đã đăng ký thêm mười biến thể trước khi có kết quả gộp R16. Tổng đăng ký qua R18 là 184. [Phần học R18](SELF_REVIEW_R18_TRAINING.md) đã kiểm, chưa đo hiệu quả. Không tính kiểm công cụ hoặc chẩn đoán mẫu số là phương pháp mới.
 
 [Giao thức R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r16/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r16/receipts.json) · [Toàn bộ 164 hệ](../../artifacts/10_extension/v5/post_c3b/r16/policies.csv) · [Phản biện](SELF_REVIEW_R16.md).
+
+## Kiểm dữ liệu sau R16
+
+[Đính chính](../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) thay một ô minh họa trong [phản biện R16](SELF_REVIEW_R16.md). Sai số M0-PCM24 của đoạn 1458848_deg7 là 0,00097698. Tệp trích ban đầu đọc trường cùng tên từ c3b. Bộ gộp gốc đã dùng đúng panel0 cho M0 nên giữ nguyên mọi tỷ số, khoảng và quyết định. [R19 r1](../../artifacts/10_extension/v5/post_c3b/r19/failure.json) dừng tại kiểm tra sai lệch, không có số liệu chẩn đoán đủ điều kiện. [Giao thức sửa](../../artifacts/10_extension/v5/post_c3b/r19/repair.json) giữ nguyên 15 thuộc tính và sai số kỹ thuật tối đa. [Bản thảo qua R16](SELF_REVIEW_L_DRAFT.md) chưa đủ điều kiện R6.

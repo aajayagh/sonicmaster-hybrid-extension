@@ -1,6 +1,6 @@
 # Citation checks for the working draft
 
-Verified on 2026-12-15 using the linked records and the local [source ledger](../source_checks.csv). Preprint citations use the version inspected. Numerical comparisons in the paper use our own measurements.
+Verified on 2026-12-15 and 2026-12-16 using the linked records and the local [source ledger](../source_checks.csv). Preprint citations use the version inspected. Numerical comparisons in the paper use our own measurements.
 
 | Key | Record and scope |
 |---|---|
@@ -24,5 +24,8 @@ Verified on 2026-12-15 using the linked records and the local [source ledger](..
 | style | [arXiv 2207.08759v1](https://arxiv.org/abs/2207.08759v1) · Title and authors from the first page. Sections 3.1 and 3.3 establish reference effects transfer, including EQ and dynamics. No claim about performance on this cohort. |
 | stft | [Yamamoto, Song and Kim](https://arxiv.org/abs/1910.11480v2) · Precedent for multi-resolution STFT terms. This study uses its own stereo implementation. |
 | frame | [Puny et al., arXiv 2110.03336v4](https://arxiv.org/abs/2110.03336v4) · The abstract motivates averaging under transformations. The inspected v4 is dated 15 March 2022. No audio experiment attributed to this source. |
+| msr | [IEEE DOI](https://doi.org/10.1109/MMSP64401.2025.11324269) · [Zang et al., v1, Sec. 5](https://arxiv.org/abs/2505.21827v1) discusses the difference between waveform fidelity and Mel-SSIM on source restoration. No transfer of scores to the mix. |
+| spatialmask | [Hendel, Rafaely and Kolossa, v1, Secs. 3 and 6](https://arxiv.org/abs/2611.32910v1) · The 24 November 2026 preprint compares common and channel-specific masking in spatial speech enhancement. It does not study SonicMaster. |
+| quantiles | [Koenker and Bassett, Regression Quantiles](https://doi.org/10.2307/1913643) · Title, year and venue checked in the DOI record. Used for the statistical method only. |
 
 The source manifest also records the [dataset card](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/raw/main/README.md) and [SSIM implementation reference](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity). The class used for the local layout check came from a versioned copy and is kept outside the distribution. No comparison to a published system is inferred from scores on other corpora.

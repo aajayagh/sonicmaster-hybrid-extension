@@ -1,0 +1,27 @@
+{
+  "role": "diagnostic",
+  "remote": {
+    "ref": "gianghuongtruong/sc203-v38-r19-denominator-r1",
+    "version": 1,
+    "sha256": "f22e4de37b12609a47f057d8e54b4bb6f16e531bc6649b18dfcd5204848bae24",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "protocol_commit": "edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80",
+  "protocol": "ef9345da341d4b7c91ee512d9c78470932249e83596785882c8ee413ae03a697",
+  "metadata": "1a4fe03d7344a008f1230e1f512ff54973768743ea2bf9c1e1fdc4c0d116c649",
+  "build": "a6b9e45f0b4fa1bd8cb65b58a0d778d89d29f51fbf81e0b1feeebff5246d9b7e",
+  "owner": "gianghuongtruong",
+  "lease": "2026-12-16T02:03:51+07:00",
+  "acknowledged": "2026-12-16T02:03:54+07:00",
+  "cpu_active": 0,
+  "gpu_active": 0,
+  "log_sha256": "1b74bc6ee2f49a5083dc57053fc4eb5451c20756e98c56d0e27f37c9bb44279c",
+  "status": "ERROR",
+  "table": "8fe8705d31e4c0c8c12b48044f457154d1b1911e6d9384d55a55a9df4ae9c301",
+  "output_files": 0,
+  "worker_seconds": null,
+  "summary": "worker19.py:98 failed the registered absolute 1e-9 drift bound. Computation began, but no diagnostic result or timing receipt was emitted. No rescoring or policy selection.",
+  "checked": "2026-12-16T02:07:58+07:00"
+}

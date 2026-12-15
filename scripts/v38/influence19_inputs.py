@@ -11,7 +11,7 @@ from .dispatch import encode,sha
 SYSTEMS=['A0','M0','paired','g100k5',*base.RENDERS]
 
 
-def tables():
+def tables(panel=None):
     config=read(base.RUN/'protocol.json')
     result=read(base.RUN/'result.json')
     rec=read(base.RUN/'receipts.json')
@@ -25,6 +25,13 @@ def tables():
     assert len(ids)==560
     lookup={name:[full[sid][field]['guard_errors'] for sid in ids] for name,field in
             [('X','input'),('A0','A0'),('M0',config['model']['arm'])]}
+    if panel is not None:
+        ref=read(R/'export0/receipt.json')
+        assert digest(panel)==ref['scores']['spectral.json']
+        pcm=read(panel)
+        assert sorted(pcm)==ids
+        # Match summary.score_inputs. The identical model name in c3b predates the PCM export.
+        lookup['M0']=[pcm[sid][config['model']['arm']]['guard_errors'] for sid in ids]
     for module,keys in [(base.previous,['paired']),(base.views,['g100k5']),(base,base.RENDERS)]:
         receipt=read(module.RUN/'receipts.json')
         if module is not base:
@@ -62,9 +69,21 @@ def tables():
     return blob
 
 
-def payload():
+def check_repair(original,corrected):
+    before,after=map(json.loads,(original,corrected))
+    assert set(before)==set(after) and len(before)==15
+    changed=False
+    for tag,record in before.items():
+        new=after[tag]['errors']['M0']
+        assert len(new)==len(record['index'])
+        changed |= new!=record['errors']['M0']
+        record['errors']['M0']=new
+    assert changed and encode(before)==corrected
+
+
+def payload(panel=None):
     files=stats()
-    files['errors19.json']=tables()
+    files['errors19.json']=tables(panel)
     for name in ('scripts/v36/summarize_scores.py','scripts/v38/worker19.py'):
         files[name]=Path(name).read_bytes()
     for p,b in files.items():

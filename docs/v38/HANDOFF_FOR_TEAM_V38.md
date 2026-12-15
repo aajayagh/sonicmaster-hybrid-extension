@@ -1,8 +1,8 @@
-# SC203 · Bàn giao giữa kỳ V38 đến R15
+# SC203 · Bàn giao giữa kỳ V38 qua R16
 
-**Chưa chốt V5.** Trong 31 ứng viên đã phân tích đủ, 26 vượt ngưỡng điểm và chỉ một có cận dưới dương khi so ở cùng chất lượng sản xuất dự đoán (PQ). Không ứng viên nào đạt đồng thời cả hai. Tập phát triển gồm 560 đoạn của 80 bản thu.
+**Chưa có cấu hình V5 đủ điều kiện xác nhận.** Trong 33 ứng viên có 26 qua ngưỡng điểm. Ba ứng viên có cận SSIM dương khi so ở cùng chất lượng dự đoán (PQ). Không ứng viên nào đạt đồng thời. Đánh giá trên 560 đoạn của 80 bản thu.
 
-A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng băng. Bộ chọn giữ đầu ra hybrid hoặc trả về A0. R13 học chỉnh phổ từ dự đoán ngoài fold. R15 trung bình các dự đoán sau khi hoàn tác đổi kênh hoặc đổi dấu, rồi chỉnh phổ.
+A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng băng. Sau khi chỉnh phổ, một số phương án chọn giữ bản đã chỉnh hoặc quay về A0. Các phương án thắng biên đều áp dụng cho mọi đoạn.
 
 | Vòng | Phép thử | Luật mới | Qua điểm | Khoảng các hiệu SSIM ở cùng PQ | Đủ điều kiện |
 |---|---|---:|---:|---:|---:|
@@ -16,13 +16,14 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R13](SELF_REVIEW_R13.md) | Chỉnh phổ học ngoài fold | 20 | 4/4 | −0,003599 … +0,001295 | 0 |
 | [R14](SELF_REVIEW_R14.md) | Tối ưu có ràng buộc | 0 | — | Chẩn đoán | — |
 | [R15](SELF_REVIEW_R15.md) | Đổi dấu và kênh | 25 | 0/5 | −0,003578 … +0,000838 | 0 |
+| [R16](SELF_REVIEW_R16.md) | Dự báo phân vị mức sạch | 5 | 0/2 | +0,002747 … +0,005483 | 0 |
 
-Qua 10 vòng có 169 biến thể đăng ký, 153 đã đo ít nhất một phần và 149 được phân tích đầy đủ. Bảng ghi giá trị nhỏ nhất đến lớn nhất giữa các ứng viên. [Khoảng tin cậy theo nguồn](EVIDENCE_MAP.md) được tính trong từng vòng.
+Khoảng trong bảng là từ điểm thấp nhất tới cao nhất giữa các ứng viên. [Khoảng tin cậy theo nguồn](EVIDENCE_MAP.md) ghi riêng cho từng phép so. Qua 11 vòng, 174 phương án đăng ký, 158 đo một phần trở lên và 154 phân tích đủ.
 
-**Vì sao chưa chọn g100k5?** Hệ luôn dùng trung bình bốn dự đoán, tăng SSIM 0,000657 [0,000185, 0,001128] ở cùng PQ so với 154 đối chứng. Cận dưới sau hiệu chỉnh là 0,000138. Tuy vậy tỷ số sai số stereo vượt A0 là 0,331704 [0,269781, 0,393919] so với ngưỡng 0,05. Bỏ từng bản thu vẫn trượt. Chỉ số SSIM tính trên tín hiệu mono nên mất thông tin chênh lệch hai kênh. R16 được đánh giá riêng.
+**Nguyên nhân chưa chọn.** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 tăng 0,002747 SSIM ở cùng PQ với cận sau hiệu chỉnh 0,001557, nhưng trượt clip 0,105700 [−0,038448 … 0,122794]. Chỉ khi bỏ một bản thu thì kết luận mới đảo. Điểm chính giữ nguyên mọi nguồn.
 
-**Giới hạn.** Dùng lại cùng nhóm phát triển của validation chính thức. [Có 15 bản Val](R3_SOURCE_AUDIT.md) cùng tên ghi công với train. Không suy rộng qua nghệ sĩ. Không tái sử dụng MAESTRO đã xem ở V37.
+**Giới hạn.** Các vòng dùng lại Val. [Có 15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. R17 và R18 được theo dõi riêng. Không dùng lại MAESTRO r05 để xác nhận.
 
-**Việc cần người.** Chưa có ba bản phối MedleyDB đầy đủ và phiếu nghe thật. [Danh sách còn thiếu](BLOCKED_FOR_BAO.md). Official Test chỉ được chấm sau xác nhận độc lập, khóa gói và có tin nhắn duyệt mới đúng gói. Locked Confirm tiếp tục đóng.
+**Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Nguồn từng số](paper/SOURCE_MAP.md) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_V_DRAFT.md). Bản hiện tại chưa đủ điều kiện nộp.
+[Bản thảo](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_L_DRAFT.md). Chưa đủ điều kiện nộp.

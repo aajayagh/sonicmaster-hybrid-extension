@@ -1,6 +1,7 @@
 """Metadata and package checks. No decomposition, resampling or numerical replay here."""
 import ast
 import base64
+import copy
 import json
 from pathlib import Path
 import unittest
@@ -18,12 +19,12 @@ class InfluencePreflight(unittest.TestCase):
 
     def test_bindings(self):
         s=self.spec
-        self.assertEqual(run.digest(run.RUN/'protocol.json'),run.PROOF)
+        self.assertEqual(run.digest(run.RUN/'protocol.json'),run.PARENT)
         self.assertEqual(s['payload'],{k:run.sha(v) for k,v in self.files.items()})
         self.assertEqual(s['data']['anonymous_table'],s['payload']['errors19.json'])
         self.assertEqual(s['compute']['kernel_sources']+s['compute']['dataset_sources'],[])
         self.assertEqual(s['compute']['owners'],[run.OWNER])
-        self.assertEqual(s['compute']['ref'],run.REF)
+        self.assertEqual(s['compute']['ref'],run.read(run.FILE)['repair']['old_ref'])
         old=run.read(run.RUN.parent/'r16/result.json')
         self.assertEqual(set(old['systems']),set(s['systems']))
         for name,h in s['parent_hashes'].items():
@@ -49,6 +50,25 @@ class InfluencePreflight(unittest.TestCase):
         compressed=base64.b64encode(zlib.compress(run.encode({k:base64.b64encode(v).decode()
                                                               for k,v in self.files.items()}),9))
         self.assertLess(len(compressed),800000)
+
+    def test_repair_seals_parent_and_uses_pcm_export(self):
+        spec=run.read(run.FILE)
+        self.assertEqual(run.digest(run.FILE),run.PROOF)
+        run.verify_repair(spec)
+        files=run.dependency_files(run.PANEL)
+        self.assertEqual({k:run.sha(v) for k,v in files.items()},spec['payload'])
+        run.check_repair(self.files['errors19.json'],files['errors19.json'])
+        self.assertEqual(spec['compute']['ref'],run.REF)
+        self.assertNotEqual(spec['compute']['ref'],self.spec['compute']['ref'])
+        self.assertEqual(run.digest(run.PANEL),spec['repair']['panel_spectral'])
+        wrong=json.loads(files['errors19.json'])
+        wrong['clip']['errors']['X'][0]=None
+        with self.assertRaises(AssertionError):
+            run.check_repair(self.files['errors19.json'],run.encode(wrong))
+        changed=copy.deepcopy(spec)
+        changed['tolerance']=1.
+        with self.assertRaises(AssertionError):
+            run.verify_repair(changed)
 
     def test_worker_fields(self):
         tree=ast.parse(self.files['scripts/v38/worker19.py'])

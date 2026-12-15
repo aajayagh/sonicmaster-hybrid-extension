@@ -1,0 +1,16 @@
+{
+  "stage": "provenance_correction_only",
+  "original": "787c8b7f072f98c8e48b13ed28aee10a048b7d1f7c40d1e999af60d890fd2bab",
+  "result": "797e857cca182234c4afe1cd84382f4b1c51e9337363723b8b591a871eb14610",
+  "field": "flips[0].recorded_errors.1458848_deg7.M0",
+  "source": "1458848",
+  "clip": "1458848_deg7",
+  "tag": "clip",
+  "arm": "c4_v3_learned_gamma1",
+  "obsolete_c3b": 0.002400761004537344,
+  "pcm24": 0.0009769806638360023,
+  "panel_receipt": "cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa",
+  "panel_spectral": "a6a2fa289278273daba81e974f28930800f897a231e1853ae8eea6445e7a44fb",
+  "reference": "maitvng/sc203-v37-export0-r1/panel0/spectral.json",
+  "scope": "This replaces one illustrative M0 field only. R16 summary already reads panel0 for M0. No ratio, omission, comparison, per-arm gate, or scientific decision is revised."
+}

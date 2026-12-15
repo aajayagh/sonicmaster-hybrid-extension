@@ -218,6 +218,9 @@ def section(run, macros):
             clip=result['guards']['h100k5']['clip']
             assert reversal['full']==clip['guard'] and reversal['omission']==clip['leave_source_out'][reversal['source']]
             assert clip['flips']==1 and reversal['omission']<spec['metrics']['absolute_gate']['guard_ratio_max']
+            held=result['leave_source_out']['M0'][reversal['source']]
+            assert result['guards']['M0']['clip']['violated'] and held['violations']==['bright']
+            assert not held['passed'] and result['guards']['M0']['clip']['leave_source_out'][reversal['source']]<=spec['metrics']['absolute_gate']['guard_ratio_max']
             assert all(result['matched'][k]['simple']['valid_draws']==spec['stats']['draws'] and
                        all(v is not None and v>0 for v in result['matched'][k]['simple']['leave_source_out'].values())
                        for k in names)

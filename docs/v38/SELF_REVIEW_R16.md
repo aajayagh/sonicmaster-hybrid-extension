@@ -20,7 +20,9 @@ h100k5 có tỷ số clip 0,105700 [−0,038448, 0,122794] trên 96 đoạn thu�
 
 | Sai số tuyệt đối đã ghi | Đầu vào | A0 | M0 | paired | n100k5 | h100k5 | fixed16 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Độ phẳng phổ | 0,00501524 | 0,00046733 | 0,00240076 | 0,00056344 | 0,00035769 | 0,00109680 | 0,00101238 |
+| Độ phẳng phổ | 0,00501524 | 0,00046733 | 0,00097698 | 0,00056344 | 0,00035769 | 0,00109680 | 0,00101238 |
+
+**Đính chính ngày 16/12.** Ô M0 ở trên dùng [bản PCM24](../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) từ panel0. Bản trích cũ dùng trường cùng tên của c3b, 0,00240076. Giữ nguyên tệp trích gốc để kiểm toán. Hàm score_inputs trong [bộ gộp](../../scripts/v38/summary.py) vốn đọc panel0 cho M0. Phép bỏ nguồn đổi kết luận riêng ở chỉ số clip của M0. M0 vẫn trượt bright.
 
 Nguồn này cũng từng đảo quyết định của M0 ở [V37](../v37/NO_C4_REPORT.md). Trên cùng mẫu, R13 paired và R15 g100k5 vẫn qua cổng clip, fixed16 cũng trượt và cũng đảo nếu bỏ riêng nguồn đó. Dữ liệu xác định tính nhạy với bản thu và phép xử lý. Không có bằng chứng bản thu sai, hỏng nhãn, hoặc số mẫu bão hòa tăng. [Bộ chấm](https://github.com/AMAAI-Lab/SonicMaster/blob/ab32b2d456e461b6bbc188d666caf2eabefa2f31/evaluation/evaluate_control_multiple_degs_mass.py#L389-L402) lấy sai số độ phẳng phổ. Không suy ra chiều sai lệch từ trị tuyệt đối. Không loại bản thu, không xây bộ nhận dạng đoạn này và không thay tỷ số bằng trung vị.
 
