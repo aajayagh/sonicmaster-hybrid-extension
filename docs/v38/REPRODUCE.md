@@ -1,0 +1,46 @@
+# Tái tạo bằng chứng V38
+
+## Phạm vi
+
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày r06 và r07. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. R08 là kết quả mới hơn trong [báo cáo](REPORT_V38.md) và cần đưa vào mốc giấy tiếp theo. Các vòng này không có phép chấm Official Test.
+
+## Đọc lại từ Git
+
+Ở thư mục gốc của bản checkout đầy đủ có lịch sử Git, chạy bằng Python 3.11 trở lên. Bộ sinh định dạng lại giá trị đã có. Không chạy mô hình, đo tín hiệu hay ước lượng lại thống kê ở máy điều phối.
+
+```sh
+python3 -B -m scripts.v38.make_tables --through r07 --check
+```
+
+Bỏ cờ cuối để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
+
+## Dựng bản nội bộ
+
+Dùng worktree điều phối SC203, môi trường v36-runtime có sẵn thư viện Kaggle, Git, TeX Live 2026 với pdflatex và bibtex, Poppler. Từ thư mục gốc, dùng một tên bản dựng chưa sử dụng. Không đưa thư mục làm việc vào phụ lục.
+
+```sh
+P="$HOME/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python"
+"$P" -B -m scripts.v38.paper_deps
+"$P" -B -m scripts.v38.build_paper --through r07 --tag verify-ud-01
+```
+
+Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
+
+Bản dựng nằm ngoài Git trong thư mục .git/v38/paper của clone điều phối, theo tên --tag. Có main.pdf, supplement.pdf, supplement.zip và checks.json. Hai lần kiểm check-d3 và check-d4 trên cùng hệ thống cho mã chính d542560d09bc511394b0771e0d02a6b142b9451555613170b25d0fb0802f4ab0, phụ lục a7efa9e0d0596ff8aea71cecc2ede82c76827f4698b1a27c60516a23db66a0e6 và ZIP c6a668c5135928ce5e95aa82c578258255e58a8e530676489f148c77630983c5. ZIP chỉ chứa phụ lục và hai bảng CSV. Không phát hành hay nộp.
+
+## Kiểm kết quả riêng trên máy điều phối
+
+```sh
+"$P" -B -m scripts.v38.audit
+"$P" -B -m scripts.v38.audit07
+"$P" -B -m scripts.v38.audit08
+```
+
+Các lệnh cần biên nhận gốc trong .git/v37 và .git/v38 của clone, metadata sẵn có trên nhánh research-v5-panel và quyền đọc Git. Chúng không gửi kernel. Tính lại từ đầu yêu cầu đầu vào riêng tư. Chỉ các bảng và kết luận đã lưu mới tái tạo được từ Git thuần. Không chạy lại các phiên đã hoàn tất.
+
+## Đường dẫn phép đo cho môi trường tái lập độc lập
+
+- [Cấu hình](../v37/CONFIG_CANDIDATE.md), [mốc A1](../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json), [cách xuất](../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) và [hướng dẫn gốc](../v37/REPRODUCE.md) xác định A0, M0 và các điều khiển cố định. Learned c4_v3_learned epoch 20, seed 20261201, gamma 1, F111, PCM24. Learned SHA-256 452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50. Radar SHA-256 91c7a769e27d51ff12e65715f0ee163c641369796c7956d4fd4eefa611a6ce09. Split SHA-256 3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669.
+- [R06](../../artifacts/10_extension/v5/post_c3b/r06/receipts.json) ghim quy tắc utility, điểm và embedding từng hệ. scripts/v38/worker.py dựng lại FAD bằng cùng ma trận trọng số. scripts/v38/summary.py ghép cặp rồi so tại cùng PQ. Giao thức đã đẩy ở 320ae32, worker dùng thực tế lưu tại 802c331. frozen_stats.py sinh từ mã đã ghim bằng scripts/v37/build_recovery.py.
+- [R07](../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) ở mốc đăng ký 802c331. capture07 chỉ đọc X, S và M0 đã xác minh, worker07 chọn hệ trước khi chấm, summary07 ghép các cột mới và cũ. [R08](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) ở mốc đăng ký ff855a9. capture08 chỉ đọc X, S, worker08 và summary08 làm tương tự. Phân công sửa sau lỗi hạ tầng được ghi trong receipts, không đổi byte worker.
+- Mọi phép tính số diễn ra trên Kaggle riêng tư. Đối soát ở [LEASE](LEASE.md) và [sổ quyền](ACCESS.jsonl). Tách 10.000 lượt theo nguồn thành tám phần, giữ đầy đủ mọi biến thể và các phép bỏ nguồn. Tái dùng cùng ma trận trọng số, kiểm SHA trước gộp. Nhãn chỉ vào bước chấm. Xem mỗi protocol.json để kiểm toàn bộ arm, ngưỡng, seed, công thức và luật chọn. Kết quả trước đây dùng nguồn Official Test chỉ được nhắc trong [bản đồ lịch sử](EVIDENCE_MAP.md) và không vào các luật này.

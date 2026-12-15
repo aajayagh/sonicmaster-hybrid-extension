@@ -1,0 +1,96 @@
+"""Build an internal anonymous draft with a supplied SPS v1.1 class and no shell escape."""
+from pathlib import Path
+import argparse
+import csv
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+
+from .make_tables import DOC, ROOT
+from scripts.v37.remote import BASE, check
+
+
+def run(where,env,*cmd):
+    res=subprocess.run(cmd,cwd=where,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,encoding='utf-8',errors='replace')
+    if res.returncode:
+        raise RuntimeError(str(cmd[0])+' failed\n'+'\n'.join(res.stdout.splitlines()[-12:]))
+    return res.stdout
+
+
+def pdf_check(tmp,env,name,limit):
+    pdf=name+'.pdf'
+    details=run(tmp,env,'pdfinfo',pdf)
+    n=int(re.search(r'Pages:\s+(\d+)',details).group(1))
+    assert 0<n<=limit and '612 x 792 pts' in details
+    fonts=run(tmp,env,'pdffonts',pdf).splitlines()[2:]
+    assert fonts and all(row.split()[-5]=='yes' and 'Type 3' not in row for row in fonts)
+    content=run(tmp,env,'pdftotext',pdf,'-')
+    assert 'Anonymous ICME Submission' in content
+    reject=r'(?i)(?:/users/|@|github\.com/|maitvng|doanemily|hoangan269|nthkhanh|aajayagh|ntbaoheyhey|codex/|sc203|[0-9a-f]{40})'
+    assert not re.search(reject,details+content), 'Identifying string'
+    log=(tmp/(name+'.log')).read_text(errors='replace')
+    assert not re.search(r'Overfull \\[hv]box|undefined references|Citation .* undefined|multiply defined',log,re.I)
+    return dict(pages=n,fonts=len(fonts),sha256=hashlib.sha256((tmp/pdf).read_bytes()).hexdigest())
+
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--through',choices=['r06','r07'],required=True)
+    p.add_argument('--tag',required=True)
+    p.add_argument('--tex',type=Path,default=BASE/'.git/v38/paper/tex')
+    args=p.parse_args()
+    check()
+    assert re.fullmatch('[a-zA-Z0-9-]+',args.tag)
+    tex=args.tex.resolve()
+    tmp=BASE/'.git/v38/paper'/args.tag
+    assert not tmp.exists()
+    deps={'ieeeconf.cls':'sps-pin-ieeeconf.cls','IEEEtran.cls':'ctan-ieeetran','comment.sty':'comment-sty','IEEEtran.bst':'ctan-bst'}
+    with (DOC.parent/'source_checks.csv').open() as f:
+        registry={r['id']:r['sha256'] for r in csv.DictReader(f)}
+    for name,key in deps.items():
+        assert hashlib.sha256((tex/name).read_bytes()).hexdigest()==registry[key], name
+    subprocess.run([sys.executable,'-B','-m','scripts.v38.make_tables','--through',args.through,'--check'],
+                   cwd=ROOT,check=True)
+    tmp.mkdir(mode=0o700)
+    for f in ('main.tex','references.bib','supplement.tex'):
+        shutil.copyfile(DOC/f,tmp/f)
+    shutil.copytree(DOC/'generated',tmp/'generated')
+    env=dict(os.environ,TEXMFHOME=str(tex),TEXINPUTS=str(tex)+':',BSTINPUTS=str(tex)+':',
+             SOURCE_DATE_EPOCH='1797307200',FORCE_SOURCE_DATE='1')
+    stats={}
+    for name in ('main','supplement'):
+        check()
+        latex=['pdflatex','-no-shell-escape','-interaction=nonstopmode','-halt-on-error',name+'.tex']
+        run(tmp,env,*latex)
+        if name=='main':
+            run(tmp,env,'bibtex',name)
+            run(tmp,env,*latex)
+        run(tmp,env,*latex)
+        stats[name]=pdf_check(tmp,env,name,6)
+    target=tmp/'supplement.zip'
+    paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
+    assert len(paths)==(3 if args.through=='r07' else 2)
+    with zipfile.ZipFile(target,'x') as z:
+        for f in paths:
+            assert f.name in ('U_policies.csv','D_policies.csv','supplement.pdf')
+            if f.suffix=='.csv':
+                assert not re.search(r'https?://|@|/Users/|[0-9a-f]{40}',f.read_text())
+            entry=zipfile.ZipInfo(f.name,(2026,12,15,0,0,0))
+            z.writestr(entry,f.read_bytes(),compress_type=zipfile.ZIP_DEFLATED)
+    with zipfile.ZipFile(target) as z:
+        assert z.testzip() is None and target.stat().st_size<=20_000_000
+    stats['zip_bytes']=target.stat().st_size
+    stats['zip_sha256']=hashlib.sha256(target.read_bytes()).hexdigest()
+    check()
+    with (tmp/'checks.json').open('x') as stream:
+        json.dump(stats,stream,indent=2)
+    print(tmp.name,stats)
+
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,15 @@
+# Internal mapping for the anonymous draft
+
+Keep this file separate from the blinded manuscript. Tables U and D denote the utility and structural rounds. Only the rounds listed below are represented in this build. All rounding is for display.
+
+| ID | Artifact | Revision | SHA-256 |
+|---|---|---|---|
+| U | [r06/protocol](../../../artifacts/10_extension/v5/post_c3b/r06/protocol.json) | 320ae3217b1050abc7a8288b086d5acb14f1adcf | 518da48e170ba0b95b93cc338a91fa3e3204a567f7015c594c035ec0453bd0e2 |
+| U | [r06/result](../../../artifacts/10_extension/v5/post_c3b/r06/result.json) | 802c33123973fc64e6fe4e824855f12fa1495c50 | ff9e9f596ed2c1f1a796020e8195f5c47df770e0459d9f5987c6e75ccd6f3047 |
+| U | [r06/receipts](../../../artifacts/10_extension/v5/post_c3b/r06/receipts.json) | 802c33123973fc64e6fe4e824855f12fa1495c50 | 1103c448df650ebc203dd5baf7161b64e3823257e9b1cd227eebed213efb7cae |
+| Setup | [r05/candidate](../../../artifacts/10_extension/v5/post_c3b/r05/candidate.json) | f098fb454d28167338c8aba5917ec832e9378a4d | f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40 |
+| Setup | [r05/protocol_A1](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_A1.json) | 6eed91ee3899dbb1f2599a128f3d1cb0ffc21c74 | b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7 |
+| Setup | [r05/protocol_envA0](../../../artifacts/10_extension/v5/post_c3b/r05/protocol_envA0.json) | 6eed91ee3899dbb1f2599a128f3d1cb0ffc21c74 | 9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12 |
+| D | [r07/protocol](../../../artifacts/10_extension/v5/post_c3b/r07/protocol.json) | 802c33123973fc64e6fe4e824855f12fa1495c50 | 9d7a29999fd2a3cbb4cefc07f9ca15cb43a9eae77a5df65fdea54049825c2897 |
+| D | [r07/result](../../../artifacts/10_extension/v5/post_c3b/r07/result.json) | ff855a95e8abae08e48a7c332fc8909a6545c183 | 16915a109d2a340a2ddfa6736ac19e0fe89d9b5cf6124d69f4b99fa8f93660ef |
+| D | [r07/receipts](../../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) | ff855a95e8abae08e48a7c332fc8909a6545c183 | 73b8b83a0d0f617c423d0a098bdf7ce859d30b5891db3fb188c2db4a29dcb3d3 |

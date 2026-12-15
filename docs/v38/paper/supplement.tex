@@ -1,0 +1,63 @@
+\documentclass[10pt,doubleanonymous]{ieeeconf}
+\usepackage{booktabs}
+\makeatletter
+\patchcmd{\ieeeconf@printanonymousauthors}{Anonymous submission}{Anonymous ICME Submission}{}{\errmessage{Check anonymous title}}
+\newcommand{\datarows}[1]{\@@input generated/#1.tex }
+% Recent LaTeX kernels put lineno's column tag after the lines it describes.
+% Prepend the correct tag without changing the text dimensions or the numbering.
+\IfFormatAtLeastTF{2025-06-01}{%
+  \RemoveFromHook{build/column/before}[lineno]
+  \AddToHook{build/column/after}{%
+    \setbox\@outputbox\vbox{%
+      \boxmaxdepth\@maxdepth
+      \protected@write\@auxout{}{\string\def\string\@LN@column{\if@firstcolumn1\else2\fi}}%
+      \box\@outputbox}}%
+}{}
+\makeatother
+\input{generated/values}
+\title{Supplementary Material for Matched-Quality Music Restoration}
+\begin{document}
+\maketitle
+\section{Scope}
+This supplement reports development results. U and D denote the utility and structure experiments described in the manuscript. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+
+\section{Reading the paired comparisons}
+The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. The intervals in these tables refer only to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
+
+\begin{table}[t]
+\centering
+\caption{U. Paired differences against the original teacher.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
+\midrule
+\datarows{r06_paired}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{D. Paired differences against the original teacher.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
+\midrule
+\datarows{r07_paired}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Reconstructing a decision}
+For a fixed cohort, take a candidate's mean PQ and enumerate all pairs of controls. Discard pairs whose PQ range excludes the target. Interpolate the expected SSIM on remaining segments. If both endpoints have identical PQ at the target, use the endpoint with larger SSIM. The largest expected SSIM gives the benchmark. An empty collection marks an unsupported point. Use the same procedure after resampling complete recordings. Count every unsupported replicate. The reported conditional interval excludes these replicates, while the decision quantile assigns them the prespecified worst-case value.
+
+\section{Interpreting omissions}
+Each deletion removes all variants of one recording. For an attribute that is absent from that recording, the ratio remains unchanged. For an attribute that is present, the ratio is recomputed. Eligibility is fixed from the full cohort. Source omissions diagnose influence. They cannot replace the full-cohort analysis or justify modifying a decision.
+
+\section{Limits on reproduction}
+The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
+\end{document}

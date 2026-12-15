@@ -18,7 +18,16 @@ def receipts(rev):
     for key in KEYS:
         pin = audit(key)
         plan = job(key)
+        from .round08 import recovered
         charge = read(receipt(key))
+        first = None
+        if recovered(key).exists():
+            first = read(LOCAL/'rate-limited'/plan['slug'])
+            require(first['http']==429 and first['job_sha']==charge['job_sha'] and
+                    first['ref']==charge['ref'], 'rejected intent binding')
+            charge = read(recovered(key))
+            require((D/'LEASE.md').read_text().count(plan['ref']+' · đối soát sau HTTP 429 · CPU')==1,
+                    'missing renewed lease')
         ack = read(LOCAL/'submitted'/plan['slug'])
         proof = read(collected(key)/'proof.json')
         remote = read(collected(key)/'remote.json')
@@ -46,17 +55,26 @@ def receipts(rev):
                 require(proof['count']==1250+int(i==0)+100*int(i==7), 'draw count')
                 require(proof['payload']==digest(collected(key)/'draws.bin'), 'worker payload')
         mapping[key]=proof['payload']
-        cards.append(dict(remote=remote,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
+        cards.append(dict(remote=remote,rejected=first,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
                           source=pin['source'],proof=proof))
     for owner in PROFILES[1:]:
-        events=[v for v in logs if v.get('reader')==owner and v.get('run_id')=='r08']
+        events=[v for v in logs if v.get('reader')==owner and v.get('run_id')=='r08' and v.get('scope')!='validation']
         require([x['action'] for x in events]==['grant-intent','grant','readback','revoke-intent','revoke','denied'],
                 'scope')
         require(all(v['protocol']==PROOF and v['role']=='READER' and v['private'] for v in events), 'privilege')
         require(events[-1]['http'] in (403,404) and not events[-1]['can_read'], 'live reader')
+    from .round08 import reassignment
+    changes=[reassignment(k) for k in KEYS if reassignment(k)]
+    if reassignment('capture3'):
+        events=[v for v in logs if v.get('scope')=='validation' and v.get('run_id')=='r08']
+        require([x['action'] for x in events]==['grant-intent','grant','readback','revoke-intent','revoke','denied'],
+                'temporary validation reader')
+        require(events[-1]['http'] in (403,404) and not events[-1]['can_read'],'validation still visible')
+        require(all(v['reader']==reassignment('capture3')['owner'] and v['role']=='READER'
+                    and v['private'] and v['protocol']==PROOF for v in events),'validation scope')
     elapsed=sum(card['proof']['elapsed'] for card in cards)
     require(0 < elapsed < LIMIT, 'time budget')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,cpu_worker_wall_seconds=elapsed,gpu_seconds=0,
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,allocations=changes,cpu_worker_wall_seconds=elapsed,gpu_seconds=0,
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')
 
 

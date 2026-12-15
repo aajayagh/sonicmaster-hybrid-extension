@@ -1,0 +1,18 @@
+# Citation checks for the working draft
+
+Verified on 2026-12-15 using the linked records and the local [source ledger](../source_checks.csv). Preprint citations use the version inspected. Numerical comparisons in the paper use our own measurements.
+
+| Key | Record and scope |
+|---|---|
+| sonic | [arXiv 2508.03448v5](https://arxiv.org/abs/2508.03448v5) · SonicMaster / text-conditioned restoration and the prompt setup, Sec. 3.1 and evaluation tables. |
+| restore | [arXiv 2609.28683v1](https://arxiv.org/abs/2609.28683v1) · Component control via source disentanglement. Different task and evaluation. Abstract and method. |
+| mpasc | [arXiv 2610.16416v1](https://arxiv.org/abs/2610.16416v1) · Compressed-music restoration only. Abstract. |
+| pq | [arXiv 2502.05139v1](https://arxiv.org/abs/2502.05139v1) · Audiobox defines production quality separately from enjoyment. Sec. 2.1. |
+| fadadapt | [arXiv 2311.01616v2](https://arxiv.org/abs/2311.01616v2) · Embedding choice, sample-size bias and reference choice. Secs. 3.2 and 3.3. |
+| selective | [International Conference on Machine Learning 2019](https://proceedings.mlr.press/v97/geifman19a.html) · Selective prediction and the option to reject. ICML proceedings. |
+| defer | [International Conference on Machine Learning 2020](https://proceedings.mlr.press/v119/mozannar20b.html) · Routing to a second decision maker. ICML proceedings. |
+| fad | [Proc. Interspeech 2019 2019](https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.html) · Distribution-level audio distance. Interspeech proceedings. |
+| ssim | [10.1109/tip.2003.819861](https://doi.org/10.1109/tip.2003.819861) · The original image similarity index. The Mel implementation is a local adaptation. |
+| bca | [10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410) · Bias-corrected and accelerated bootstrap intervals. The envelope uses a different percentile calculation. |
+
+The source manifest also records the [dataset card](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/raw/main/README.md) and [SSIM implementation reference](https://scikit-image.org/docs/stable/api/skimage.metrics.html#skimage.metrics.structural_similarity). The class used for the local layout check came from a versioned copy and is kept outside the distribution. No comparison to a published system is inferred from scores on other corpora.

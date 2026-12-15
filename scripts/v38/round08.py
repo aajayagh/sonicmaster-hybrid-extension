@@ -62,6 +62,21 @@ def protocol(remote=False):
     return rev,spec
 
 
+def reassignment(key):
+    path=LOCAL/'allocation'/(key+'.json')
+    if not path.exists():
+        return None
+    move=read(path)
+    assert move['key']==key and move['protocol']==PROOF and move['original_owner']==PRIMARY
+    assert (key,move['owner']) in [('capture3','hoangan269'),('part0','doanemily'),('part4','nthkhanh')]
+    return move
+
+
+def pin_file(key):
+    name=key+'-r2' if key=='capture3' and reassignment(key) else key
+    return LOCAL/'pins'/(name+'.json')
+
+
 def job(key):
     assert key in KEYS
     slug = 'sc203-v38-r08-'+key+'-r1'
@@ -75,6 +90,12 @@ def job(key):
         kernels = [PRIMARY+'/sc203-v5-c3-score-r1']+[PRIMARY+f'/sc203-v37-export{i}-r1' for i in (0,2,3)]
         datasets = [TRANSFER,previous.TRANSFER,target('reduction'),PRIMARY+'/'+SOURCE]
         entry = 'summary08'
+    move=reassignment(key)
+    if move:
+        assert owner==PRIMARY
+        owner=move['owner']
+        if key=='capture3':
+            slug=slug[:-1]+'2'
     return dict(key=key, slug=slug, owner=owner, ref=owner+'/'+slug, index=idx, kernels=kernels,
                 datasets=datasets, entry='scripts.v38.'+entry)
 
@@ -91,7 +112,7 @@ def receipt(key):
 def check_capture(key):
     p = collected(key)
     d = read(p/'proof.json')
-    meta = read(LOCAL/'pins'/(key+'.json'))
+    meta = read(pin_file(key))
     assert d['protocol']==PROOF and d['build']==meta['build'] and d['index']==job(key)['index']
     assert d['payload']==digest(p/'features.json') and d['versions']==meta['source']['versions']
     idx = job(key)['index']
@@ -187,7 +208,7 @@ runpy.run_module({j['entry']!r},run_name='__main__')
     save(folder/'kernel-metadata.json',dict(id=j['ref'],title=j['slug'],code_file='kernel.py',
         language='python',kernel_type='script',is_private=True,enable_gpu=False,enable_internet=False,
         enable_tpu=False,dataset_sources=j['datasets'],kernel_sources=j['kernels'],competition_sources=[]))
-    save(LOCAL/'pins'/(key+'.json'),dict(job=j,source=buildinfo,build=sha(files['build.json']),
+    save(pin_file(key),dict(job=j,source=buildinfo,build=sha(files['build.json']),
         sha=digest(folder/'kernel.py'),meta=digest(folder/'kernel-metadata.json')))
     print('PACKED',key,audit(key)['sha'],flush=True)
 
@@ -195,7 +216,9 @@ runpy.run_module({j['entry']!r},run_name='__main__')
 def audit(key):
     j=job(key)
     folder=LOCAL/'packages'/j['slug']
-    pin=read(LOCAL/'pins'/(key+'.json'))
+    pin=read(pin_file(key))
+    if key=='capture3' and reassignment(key):
+        assert pin['sha']==read(LOCAL/'pins/capture3.json')['sha']==reassignment(key)['sha']
     assert pin['job']==j and pin['sha']==digest(folder/'kernel.py') and pin['meta']==digest(folder/'kernel-metadata.json')
     blob,=[v.value for v in ast.walk(ast.parse((folder/'kernel.py').read_bytes()))
            if isinstance(v,ast.Constant) and isinstance(v.value,bytes)]
@@ -219,25 +242,49 @@ def audit(key):
     return pin
 
 
-def submit(key):
+def recovered(key):
+    return LOCAL/'retry'/job(key)['slug']
+
+
+def submit(key, *, retry=False):
     protocol(True)
     j=job(key)
     pin=audit(key)
     owner=j['owner']
     assert owner in PROFILES and owner!='aajayagh'
     if owner!=PRIMARY:
-        assert read(LOCAL/'access'/(owner+'-readback.json'))['can_read']
-        assert not (LOCAL/'access'/(owner+'-revoke-intent.json')).exists()
+        scope='val-access' if key=='capture3' else 'access'
+        assert read(LOCAL/scope/(owner+'-readback.json'))['can_read']
+        assert not (LOCAL/scope/(owner+'-revoke-intent.json')).exists()
     with (LOCAL.parent/'control.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         for name in ('WAKE_READS','STATE','NEXT_ACTIONS','PLAN_V38','LEASE','OWNERSHIP'):
             (D/(name+'.md')).read_text()
         api=authenticate(owner)
         current, live, snap=inventory(api,owner,folder=LOCAL)
-        assert j['ref'] not in current and not receipt(key).exists()
+        assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
+        assert not recovered(key).exists()
+        if retry:
+            failed=read(LOCAL/'rate-limited'/j['slug'])
+            assert failed['http']==429 and failed['ref']==j['ref']
+            assert failed['job_sha']==pin['sha']==read(receipt(key))['job_sha']
+            assert read(receipt(key))['owner']==owner and failed['attempt']==1
+            assert not collected(key).exists()
+            try:
+                state(api,j['ref'])
+            except requests.HTTPError as error:
+                assert error.response.status_code in (403,404)
+            else:
+                raise RuntimeError('Remote job exists')
+        else:
+            assert not receipt(key).exists()
         for p in (LOCAL/'jobs').glob('*'):
             req=read(p)
-            assert req['owner']!=owner or req['ref'] in current
+            action=reassignment('capture3')
+            if action and req['ref']==action['original_ref']:
+                assert req['ref'] not in current and req['job_sha']==action['sha']
+                continue
+            assert req['owner']!=owner or req['ref'] in current or (retry and p==receipt(key))
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','SUBMITTED','STARTING','PENDING'}
@@ -260,14 +307,22 @@ def submit(key):
         assert gpu<=2 and cpu<5
         assert sum(read(f)['elapsed'] for f in (LOCAL/'collected').glob('*/proof.json'))<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=False)
-        save(receipt(key),ticket)
+        save(recovered(key) if retry else receipt(key),ticket)
+        tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
         check()
         with (D/'LEASE.md').open('a') as f:
-            f.write(f"\n- {ticket['time']} {j['ref']} · CPU · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
+            f.write(f"\n- {ticket['time']} {j['ref']}{tag}CPU · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
                     f"Quota API còn {ticket['quota']['available_hours']:.5f} giờ GPU. SHA-256 {pin['sha']}.\n")
         check()
-        with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
-            res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+                res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
+        except requests.HTTPError as exc:
+            if exc.response.status_code==429:
+                rec=LOCAL/('rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=2 if retry else 1,
+                              retry_after=exc.response.headers.get('Retry-After'),time=now()))
+            raise
         assert not getattr(res,'error','')
         save(LOCAL/'submitted'/j['slug'],dict(**ticket,acknowledged=now()))
         print('SUBMITTED',j['ref'],flush=True)
@@ -332,8 +387,8 @@ if __name__=='__main__':
     try:
         if cmd=='build':
             build(key)
-        elif cmd=='submit':
-            submit(key)
+        elif cmd in ('submit','retry'):
+            submit(key,retry=cmd=='retry')
         elif cmd in ('status','collect'):
             collect(key,cmd=='collect')
         else:

@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong hai vòng phát triển, cả mười ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
+Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong ba vòng phát triển, cả 14 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -68,3 +68,22 @@ Không có lần bỏ nguồn nào làm bốn ứng viên trượt gate tuyệt 
 Khi tăng ngưỡng từ 25 đến 200, SSIM trung bình theo hai mức κ giảm từ 0,787736 xuống 0,757799, PQ tăng từ 7,606615 lên 7,639479. Trung bình theo ngưỡng, SSIM đi từ 0,776842 lên 0,777717 khi đổi κ từ 0 sang 0,5. Bốn biến thể bỏ hiệu chỉnh trượt bright. Bốn đối chứng D đơn với hiệu chỉnh vẫn qua gate điểm. Xem lưới và tương tác tại importance. Không suy ra quan hệ nhân quả.
 
 R07 có 36 biến thể mới gồm bốn ứng viên, 24 mốc utility và tám ablation. Tái sử dụng 17 hệ cũ. Cộng dồn hai vòng V38 có 44 cấu hình mới, gồm 10 ứng viên và 34 đối chứng. Có chín mốc lịch sử ngoài số mới. Không đếm mỗi seed bootstrap như một cấu hình. Chưa dùng dữ liệu xác nhận mới, không huấn luyện lại. Tổng thời gian trong worker r07 là 1.516,56 giây. Đã thu hồi ba quyền READER và xác minh 403 từng tài khoản.
+
+## R08 · Chênh lệch điều biến nhanh và chậm
+
+**Không có ứng viên nào hơn biên đối chứng cùng PQ.** [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r08/protocol.json) tại ff855a9, [73 hệ](../../artifacts/10_extension/v5/post_c3b/r08/policies.csv), [bảng thống kê](../../artifacts/10_extension/v5/post_c3b/r08/result.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) và [phản biện](SELF_REVIEW_R08.md).
+
+Cùng 80 bản thu, 560 clip Val. Tính mới chênh lệch q giữa A0 và X theo tỷ lệ công suất điều biến 20–40 Hz so với 2–12 Hz, tính theo dB từng dải rồi lấy trung vị của hiệu. Đặt z = 1 − 10^(−max(q,0)/10), r = 1 − (1−u)(1−z). mTk5 giữ EnvA0 κ=0,5 khi r < T/100, nếu không dùng A0. Không dùng nhãn hay PQ để tạo quyết định. Từ các đầu ra đã chọn, dùng lại phép đo từng clip và tính FAD gộp. Bootstrap ghép nguồn 10.000 lượt seed 42. KTC so khớp chỉ tính trong miền có giao. Phân vị quyết định 0,025/4 trên toàn bộ lượt, đặt −2 cho lượt không được bao.
+
+| Luật | Giữ | ΔPQ so A0 [KTC95] | ΔSSIM so M1 [KTC95] | Lượt M1 | ΔSSIM so đầy đủ [KTC95] | Lượt đầy đủ | Cận điều chỉnh |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| m35k5 | 0,6536 | −0,019739 [−0,053479, +0,006345] | +0,057993 [+0,006854, +0,146272] | 9200 | −0,000218 [−0,003811, +0,000556] | 10000 | −0,004753 |
+| m50k5 | 0,7196 | −0,033229 [−0,067569, −0,005704] | +0,008947 [+0,001335, +0,079064] | 9906 | −0,001436 [−0,003595, −0,000744] | 10000 | −0,004258 |
+| m65k5 | 0,7643 | −0,036930 [−0,072405, −0,008450] | +0,007185 [+0,001519, +0,051334] | 9942 | −0,000760 [−0,002387, −0,000330] | 10000 | −0,002757 |
+| m80k5 | 0,8446 | −0,042163 [−0,077726, −0,013233] | +0,004124 [+0,000687, +0,013128] | 9914 | −0,000260 [−0,001046, +0,000154] | 10000 | −0,001274 |
+
+Bốn ứng viên qua toàn bộ ngưỡng điểm cả khi bỏ từng nguồn. Hai lần bỏ nguồn đổi dấu hiệu so biên của m35k5 đã được chẩn đoán trong phản biện, vẫn giữ đủ các nguồn ở điểm chính. Với m35k5, số lượt có giao của M1 dưới 9.500. M1 riêng lẻ không thay cho biên đầy đủ. Khi bỏ hiệu chỉnh, m35k0 qua điểm nhưng có tám lần đảo bright, ba ngưỡng còn lại trượt bright. Cả bốn mốc chỉ dùng điều biến đều trượt clip. Dùng max hoặc đảo dấu cũng qua ngưỡng điểm. Không có bằng chứng cơ chế suy ra từ dấu điều biến.
+
+Khi tăng ngưỡng, trung bình theo hai giá trị κ, PQ đi từ 7,627675 xuống 7,605093, SSIM tăng từ 0,776175 lên 0,788238, tỷ lệ giữ từ 0,653571 lên 0,844643. Khi tăng κ từ 0 đến 0,5, SSIM trung bình theo ngưỡng từ 0,782445 lên 0,783528. Chi tiết các ô và tương tác ở importance. Chi phí 760,81 giây tính bên trong 13 phiên CPU. Không sử dụng GPU hoặc huấn luyện lại.
+
+Ba vòng V38 đã thử 64 cấu hình mới, gồm 14 ứng viên và 50 đối chứng, ngoài chín mốc lịch sử. Không tính mỗi tổ hợp nội suy thành một mô hình. Không có ứng viên đạt để sang R3. Bản PDF U+D là mốc đã khóa ở r07, phải thêm r08 sau khi kết quả đã nằm trong Git.

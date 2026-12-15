@@ -1,4 +1,4 @@
-"""Minimal, audited, temporary access. Only the preregistered embedding data may be shared."""
+"""Minimal, audited, temporary access. Default to the pinned embedding data. Other mounts require a validated private record."""
 import hashlib
 import json
 import os
@@ -41,15 +41,23 @@ def reader(user, want, *, marker=marker, record=record):
     print(user, '8 registered files visible')
 
 
-def change(user, grant, *, marker=marker, record=record):
+def change(user, grant, *, marker=marker, record=record, validation=False):
     op = 'grant' if grant else 'revoke'
     assert not marker(user, op).exists()
     assert marker(user, 'grant').exists() is (not grant)
     assert not marker(user, 'revoke').exists()
     api = authenticate(PRIMARY)
     meta = read(receipt('inputs'))
+    dataset = GROUPS['inputs']
+    if validation:
+        from scripts.v37.pool_contract import READER, DATASET
+        from .common import CACHE
+        assert user==READER and DATASET==PRIMARY+'/sc203-v37-val560-r1'
+        meta=read(CACHE/'val560-transfer/verified.json')
+        dataset=DATASET.split('/')[1]
+        assert meta['owner']==PRIMARY and meta['dataset']==dataset and meta['private']
     req = ApiGetDatasetMetadataRequest()
-    req.owner_slug, req.dataset_slug = PRIMARY, GROUPS['inputs']
+    req.owner_slug, req.dataset_slug = PRIMARY, dataset
     with api.build_kaggle_client() as client:
         svc = client.datasets.dataset_api_client
 
@@ -57,7 +65,7 @@ def change(user, grant, *, marker=marker, record=record):
             response = svc.get_dataset_metadata(req)
             m = response.info
             assert not response.error_message and m.is_private and m.dataset_id == meta['dataset_id']
-            assert (m.owner_user, m.dataset_slug) == (PRIMARY, GROUPS['inputs'])
+            assert (m.owner_user, m.dataset_slug) == (PRIMARY, dataset)
             people = list(m.collaborators or [])
             settings = DatasetSettings.from_dict(m.to_dict())
             settings.is_private = True
@@ -82,7 +90,7 @@ def change(user, grant, *, marker=marker, record=record):
             config.collaborators = [p for p in people if p.username != user]
             del expected[user]
         update = ApiUpdateDatasetMetadataRequest()
-        update.owner_slug, update.dataset_slug, update.settings = PRIMARY, GROUPS['inputs'], config
+        update.owner_slug, update.dataset_slug, update.settings = PRIMARY, dataset, config
         assert config.is_private
         record(user, op+'-intent', signature=signature, before=len(previous), after=len(expected))
         check()

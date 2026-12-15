@@ -57,3 +57,39 @@
 ## Đã khép R07
 
 [13 biên nhận](../../artifacts/10_extension/v5/post_c3b/r07/receipts.json) có 4 lượt cấu trúc trên chủ gốc, 8 phần FAD chia đều 4 tài khoản, 1 lượt gộp. Tổng đồng hồ trong worker 1.516,56 giây, 0 GPU. Không tính hàng đợi, khởi tạo và tải. [Sổ quyền](ACCESS.jsonl) ghi 3 lượt READER tạm đã thu hồi với 403. Đã kiểm lại SHA của 13 bản kernel v1 riêng tư, không có phiên cần gửi lại.
+
+- 2026-12-15T12:10:03+07:00 maitvng/sc203-v38-r08-capture0-r1 · CPU · 2 CPU và 1 GPU kể cả hàng đợi. Quota API còn 4.13373 giờ GPU. SHA-256 850f547bb32ae5866e12f75a92db8d1da79af03b4397f702656e31024b03ca88.
+
+- 2026-12-15T12:10:33+07:00 maitvng/sc203-v38-r08-capture1-r1 · CPU · 3 CPU và 1 GPU kể cả hàng đợi. Quota API còn 4.12544 giờ GPU. SHA-256 50e12b5e080409c663868a2f49b91099abb4a0355d2114cebfdedccd39664bd0.
+
+- 2026-12-15T12:11:02+07:00 maitvng/sc203-v38-r08-capture2-r1 · CPU · 4 CPU và 1 GPU kể cả hàng đợi. Quota API còn 4.11747 giờ GPU. SHA-256 df27923e482e1ac5775ed19fe37335ca1f8d45ce067b7edad17f1062566b74cd.
+
+- 2026-12-15T12:12:58+07:00 maitvng/sc203-v38-r08-capture3-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 7a3486f2a120a56fcf5bf0372486b7f5e67bb5be7ae6d7b4e1b4283acfdb3703.
+
+- 2026-12-15T12:14:54+07:00 · Ghi nhận lần gửi capture3 lúc 12:12:58 trả HTTP 429, không có xác nhận. Hai danh sách của chủ gốc không có slug này, kiểm trạng thái và metadata riêng đều trả 403. Job mới trên tài khoản là của V51. Giữ nguyên intent đầu. Chỉ thử lại đúng gói và SHA sau khi kiểm API lại, ghi riêng một biên nhận.
+
+- 2026-12-15T12:15:16+07:00 maitvng/sc203-v38-r08-capture3-r1 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 7a3486f2a120a56fcf5bf0372486b7f5e67bb5be7ae6d7b4e1b4283acfdb3703.
+
+- 2026-12-15T12:19:50+07:00 hoangan269/sc203-v38-r08-capture3-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 7a3486f2a120a56fcf5bf0372486b7f5e67bb5be7ae6d7b4e1b4283acfdb3703.
+
+- 2026-12-15T12:23:22+07:00 hoangan269/sc203-v38-r08-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 6c059d40ed9070bd68aad0895b4b82ce457d3e416cfc08208399f746663c16e2.
+
+- 2026-12-15T12:23:33+07:00 doanemily/sc203-v38-r08-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 e0a201b873079e3161cc146540d8b9cf514346a3cd21eb58be71b17701d7201e.
+
+- 2026-12-15T12:23:41+07:00 nthkhanh/sc203-v38-r08-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 2c4ee1b001c5e2e93851ff696d69417b8000595dfb08b34d810a57b13dfca4d5.
+
+- 2026-12-15T12:23:54+07:00 hoangan269/sc203-v38-r08-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 23.05807 giờ GPU. SHA-256 8497636dd103e20759095d7713e0578d2ff08d15f13bdce296442b0c1557145e.
+
+- 2026-12-15T12:24:05+07:00 doanemily/sc203-v38-r08-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 79c465cbf71dad0717bad54a85f338b775557f336c784334053c23a67ded3c58.
+
+- 2026-12-15T12:24:14+07:00 nthkhanh/sc203-v38-r08-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 d8d5f75252f0a737a022c5237671992e0badaa37537b864058aca45b060feb30.
+
+- 2026-12-15T12:24:24+07:00 doanemily/sc203-v38-r08-part0-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.81645 giờ GPU. SHA-256 a32a8f89b3b7bf15cbb0413015985577a76787ac954a9802a5d07304c30f346e.
+
+- 2026-12-15T12:24:34+07:00 nthkhanh/sc203-v38-r08-part4-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 6987ff26d80b620ba41e3af84870ac54be746773e908e660848ef905d27be105.
+
+- 2026-12-15T12:34:37+07:00 maitvng/sc203-v38-r08-summary-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 4.17304 giờ GPU. SHA-256 66743734d2a478332703029e1ffd1a01853c8856006fcac13457c5895c2c6724.
+
+## Đã khép R08
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r08/receipts.json) có 13 phiên CPU chạy thực sự, 760,81 giây đồng hồ trong worker, 0 GPU. Hai ý định capture3-r1 được API từ chối với HTTP 429, không có phiên từ xa hay kết quả. Capture3-r2 giữ nguyên SHA. Phân bổ ba phần chưa khởi chạy theo mục infra. Bốn phần đầu vào và tám phần FAD không trùng. Một reducer trên chủ gốc. [Quyền tạm](ACCESS.jsonl) gồm 1 quyền Val và 3 quyền embedding, đã thu toàn bộ và kiểm 403. Không đếm queue, setup, tải, phiên V51 hoặc mục bị từ chối vào thời gian worker.
