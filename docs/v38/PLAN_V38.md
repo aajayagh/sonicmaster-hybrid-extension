@@ -47,3 +47,7 @@ Không mở lại cặp A0 và k05 với nhiều ngưỡng hơn. Bằng chứng 
 ## Kiểm mốc bản thảo qua R14
 
 [Phản biện](SELF_REVIEW_YF_DRAFT.md) xác nhận cần tách lợi ích của xử lý tín hiệu khỏi quyết định giữ clip. Bài và bảng cố định theo chứng cứ đã cam kết. Trong khi thu R15, soát các hướng chưa dùng có đối chứng trực tiếp, dữ liệu học theo nguồn và chi phí phù hợp. Ưu tiên xác nhận nếu R15 qua đầy đủ, nếu trượt không điều chỉnh lại phép biến đổi dựa trên Val. Đánh giá lại hồ sơ venue và hình thức phản biện chính thức trước mọi quyết định cuối cùng.
+
+## Chạy phần học R16 độc lập trong thời gian R15
+
+Không chỉnh phép chiếu đối xứng. R16 thay đổi lệnh sửa mức cục bộ bằng [mạng phân vị](SELF_REVIEW_R16_DESIGN.md), chỉ có ba phiên GPU học mới trên phần train được phép. Tách hoàn toàn người đọc dữ liệu học khỏi người nhận embedding R15. R15 vẫn ưu tiên năm chỗ kết xuất tại chủ gốc. Chỉ gộp R16 sau khi kiểm toàn bộ biên nhận R15. Nếu R15 đã có ứng viên đủ điều kiện, giữ nguyên ưu tiên xác nhận của ứng viên đó, không dùng điểm xác nhận để so hạng hai vòng.

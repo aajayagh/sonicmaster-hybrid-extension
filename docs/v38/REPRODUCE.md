@@ -131,3 +131,13 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 ## R14 · Chẩn đoán khả thi
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) tại 78d9353 dùng đúng gói gộp R11, các điểm R09 và hai tệp [feasible14.py](../../scripts/v38/feasible14.py), [measure14.py](../../scripts/v38/measure14.py). Không chạy đồng thời một bản sao. Một lượt đo độc lập trong Kaggle dùng lại các mảng FAD gộp đã ghim. Đối chiếu [công thức](FEASIBLE_FRONTIER.md) và [bảng](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md). Dùng `"$P" -B -m scripts.v38.audit14` và `"$P" -B -m scripts.v38.report14` với bộ đệm riêng. Dùng `"$P" -B -m unittest scripts.v38.test_diagnostic14` để kiểm hợp đồng về miền, số lượt thiếu và quy tắc quyết định. Không đọc trọng số chọn ở từng đoạn. Dấu âm ở số làm tròn về không chỉ sai số dấu phẩy động.
+
+## Thiết kế đang thực hiện sau mốc tài liệu
+
+- [R15](../../artifacts/10_extension/v5/post_c3b/r15/protocol.json) ghép ba dự đoán mới đã đảo phép biến đổi với tín hiệu M0 gốc. Kiểm [mã chạy](../../scripts/v38/round15.py), [kiểm biên nhận](../../scripts/v38/audit15.py) và [bảng](../../scripts/v38/report15.py). Không chạy lại checkpoint đã có biên nhận.
+- [R16](../../artifacts/10_extension/v5/post_c3b/r16/protocol.json) học ba mạng tại epoch cố định, xác minh thứ tự, SHA checkpoint và quyền trước khi dùng đầu ra. [Bộ học](../../scripts/v38/train16.py) · [mạng](../../scripts/v38/method16.py) · [kết xuất](../../scripts/v38/render16.py) · [FAD](../../scripts/v38/worker16.py) · [gộp](../../scripts/v38/summary16.py). Các tệp trọng số NPZ chỉ ở kho riêng. Kiểm cả 159 hệ trước khi ra quyết định.
+- Với bộ đệm tại máy điều phối, lệnh "$P" -B -m unittest scripts.v38.test_r15_contract scripts.v38.test_r16_contract kiểm cấu trúc và biên nhận phụ thuộc. Không mở tín hiệu hoặc tính lại số. Chỉ chạy audit15, report15 rồi audit16, report16 khi có đủ đầu ra từng vòng. Các lệnh này nằm trong scripts.v38 và yêu cầu kho riêng, khác với việc dựng bản thảo ở trên.
+
+### Đối chiếu quyết định phát triển
+
+[Kiểm độc lập từ Git](../../scripts/v38/eligibility.py) bằng `python3 -B -S -m scripts.v38.eligibility --through r13`. Đọc sáu vòng có ứng viên đã gộp qua R14. Kiểm lại ngưỡng, thuộc tính đủ mẫu, tập đối chứng, miền giao, cận dưới và danh sách đề xuất bằng biên nhận gốc. R09 và R14 là chẩn đoán, R12 không có kết quả gộp. Cả 26 ứng viên trượt ít nhất cận dưới hiệu chỉnh. Không lấy đối chứng làm đề xuất. Lệnh kiểm lại quyết định từ số đã ghi, không chạy lại bootstrap. [Kiểm thử](../../scripts/v38/test_eligibility.py) chạy bằng `python3 -B -S -m unittest scripts.v38.test_eligibility`. Chỉ đổi sang r15 hoặc r16 khi đã có kết quả đầy đủ trong Git. Một đề xuất hợp lệ vẫn cần phản biện và xác nhận độc lập.

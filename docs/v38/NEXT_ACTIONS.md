@@ -1,4 +1,4 @@
-# V38 · R15 và bản thảo qua R14
+# V38 · R15, R16 và bản thảo qua R14
 
 1. Chỉ tác vụ chính làm toàn bộ. Không subagent, không Antigravity. Kiểm STOP, đĩa, WAKE_READS, STATE, PLAN_V38, DECISIONS, LEASE, OWNERSHIP, BLOCKED_FOR_BAO. Kiểm status và origin cả hai nhánh, cửa sổ 60 phút và API. Không tạo lịch hoặc goal thứ hai. R06–R11 đã hoàn thành, mọi quyền tạm đóng. Không lặp phiên.
 2. R12 giữ kỹ thuật, không FAD. R13 hoàn tất, 19 phiên đã thu, 6 quyền đóng 403. R14 hoàn tất, chẩn đoán chưa phân định. Không đo lại bất kỳ phần nào. Đọc SELF_REVIEW_R13, SELF_REVIEW_R14, DECISIONS, LEASE. Không nâng đối chứng thành ứng viên.
@@ -10,3 +10,6 @@
 7. Kiểm biên nhận và toàn bộ SHA kết xuất. Sau đó chạy 5 nhánh CPU neg, lr, neglr, anchor và g100k5 tại chủ gốc theo chỗ còn trống. Kế tiếp dùng share15 waves prepare, upload một lần và verify. Chỉ cấp access grant và readback cho 4 người đọc mới trong thời gian đo FAD. Thu đủ hai phần mỗi người thì thu quyền, xác minh denied ngay. stage prepare, upload, verify riêng tại chủ gốc. Cuối cùng dùng round15 build, submit, collect summary, audit và phản biện. Không xử lý lại phần đã hoàn tất.
 
 8. Kiểm trước gộp bằng scripts.v38.test_r15_contract. Mã audit15 và report15 đã có. Kiểm gói stage đúng 19 tệp từ API gồm một chỉ mục, 10 tệp điểm và 8 phần FAD. Sau khi thu summary, chạy bằng "$P" -B -m scripts.v38.audit15 rồi scripts.v38.report15. Tự phản biện riêng trước mọi kết luận. Chỉ cập nhật run_index.csv qua R15 khi kết quả và LEASE đủ trên Git.
+
+9. [R16](SELF_REVIEW_R16_DESIGN.md) có thể học song song với R15. Chỉ sau khi giao thức đã ở origin, kiểm round16.protocol(True), các thư mục $K/r16/{pins,jobs,submitted,collected,crops,access}, API và LEASE. Chỉ một dispatcher dưới caffeinate -i. Nhóm học dùng scripts.v38.round16 build/submit/collect. Quyền tạm scripts.v38.share16 crops grant/readback từng tài khoản trước lúc dùng, revoke/denied ngay sau khi thu đủ phiên của từng tài khoản. vyonle làm fitboth và fitx, gianghuongtruong làm fits. Không cấp quyền cho người ngoài danh sách. Không gửi lại phiên đã có intent.
+10. Kiểm predictors() và đóng đủ quyền crop trước năm nhánh CPU R16. Ưu tiên R15 tại chủ gốc. Các nhánh n100k5, h100k5, onlyx16, onlys16, fixed16 dùng trọng số và tín hiệu nền đã khóa. Chuẩn bị waves, tách READER của embedding tương tự R15 nhưng phải kiểm denied R15 trước. Thu và đóng quyền từng cặp rồi stage, summary. Cần đủ R15 để gộp R16. Xem scripts.v38.audit16, report16 và run_index. Không thay biên hoặc chọn đối chứng sau khi đo.

@@ -84,3 +84,7 @@ Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đ�
 ### Hướng dự phòng sau khi có kết quả R13
 
 [Biến đổi đồng thời cả hai đầu vào](../../learn/v38_18_symmetry.md) là hướng thay đổi đầu ra có kiểm soát. Có thể phân tích sai số trung bình theo phép biến đổi bằng đẳng thức bình phương, nhưng không bảo đảm tăng PQ hoặc SSIM. Chi phí tối đa bốn lần suy luận hybrid cho cùng cặp X, S và còn chi phí chấm. Chưa đo hoặc mở R2 tiếp theo bằng hướng này. Ưu tiên xác nhận nếu R13 tạo được ứng viên đủ điều kiện.
+
+### Chỉnh mức theo phân vị ở ô thời gian và tần số
+
+[Tiền lệ](../../learn/v38_19_quantile.md) và [phản biện R16](SELF_REVIEW_R16_DESIGN.md). R13 chỉ dùng mức điều chỉnh tuyến tính theo dải, chưa tách trường hợp cần sửa ở từng vùng khỏi vùng có dự báo bất định. Dùng hai tín hiệu để dự báo trực tiếp ba phân vị mức sạch cục bộ từ các nguồn train. So với mạng một tín hiệu, phép sửa trung vị, độ rộng trung bình theo thời gian và toàn bộ hệ R15. Ước tính 1–6 giờ GPU và 6–18 giờ CPU theo tổng thời gian worker. Có thể dịch phân phối từ crop tới bài dài, làm hỏng nền yếu hoặc độ rộng chỉ đóng vai trò giảm can thiệp. Đóng hướng nếu cả hai ứng viên không vượt cận. Không diễn giải độ rộng thành xác suất bao phủ hoặc ưu thế nghe.

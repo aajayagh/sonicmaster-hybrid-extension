@@ -144,3 +144,8 @@ stereo-equiv,https://proceedings.mlr.press/v139/elesedy21a.html,774bf0d7dffa33f7
 stereo-demucs,https://arxiv.org/abs/1911.13254,61a1efbfa74b63a23f7fc174b7e9dd03a4c1041608c34bcd28bdd60b9526e0ea,43320,2026-12-15
 stereo-augment.py,https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/augment.py,37b417127df087e226307d668d39a6795118a1181ebbe252fd1572025eaf8b68,3804,2026-12-15
 stereo-apply.py,https://raw.githubusercontent.com/facebookresearch/demucs/e976d93ecc3865e5757426930257e200846a520a/demucs/apply.py,b626af3b659a91aaa8386550690e0795c314e90ff64dee7a73deeaaee1275840,12944,2026-12-15
+quant16-cqr,https://arxiv.org/abs/1905.03222,baf2c09f9d1347aa13622be5ccebb021c533d150f4823950642db039c8c02cf1,39945,2026-12-15
+quant16-image,https://arxiv.org/abs/2202.05265,4278be53a3f6d0b9806e80849fd14416cd1cc0901050142acfaa322bf3aa5889,44330,2026-12-15
+quant16-audio,https://arxiv.org/abs/2212.04831,6c9843db4c1c4dac5a60b3dcd0981f5434dbe21e67a02e24a5a03cf63f40d097,41695,2026-12-15
+quant16-consistency,https://arxiv.org/abs/1811.08521,b1464ebbe8df146ce62b640429c68cd1c9a0c875500202676bf101d212359184,42730,2026-12-15
+quant16-music,https://arxiv.org/abs/2008.02027,8b76f0490435f2ffceb9f6806bcb16c4d4619a7b42749d3c532cbc77facc3a5b,39516,2026-12-15

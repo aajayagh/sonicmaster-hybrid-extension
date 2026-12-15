@@ -97,8 +97,18 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15')
+        mixed=name in ('r13','r15','r16')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
+        if name=='r16':
+            check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R16 allocation roster')
+            check([s['remote']['gpu'] for s in systems]==[True]*3+[False]*14,'R16 devices')
+            check(result['technical']['networks']==rec['networks']=={
+                  j['proof']['role']:j['proof']['payload'] for j in systems[:3]},'R16 predictor provenance')
+            check(result['technical']['model_sha']==cfg['inputs']['residual'],'R16 base correction')
+            check(0<rec['gpu_seconds']<cfg['compute']['gpu_hours_max']*3600 and
+                  rec['gpu_seconds']==sum(j['proof']['elapsed'] for j in systems[:3]),'R16 GPU budget')
+            check(systems[-1]['source']['r15_result']==record(BASE+'/r15/result.json')[2] and
+                  systems[-1]['source']['r15_receipts']==record(BASE+'/r15/receipts.json')[2],'R16 frozen panel')
         if name=='r15':
             check([s['proof']['role'] for s in systems]==cfg['compute']['jobs'],'R15 allocation roster')
             check([s['remote']['gpu'] for s in systems]==[True]+[False]*14,'R15 device roster')
@@ -136,7 +146,11 @@ def entries(through=None):
             check(ref not in seen and '/sc203-v38-'+name+'-' in ref,'Duplicate or wrong name '+ref)
             seen.add(ref)
             is_fold=name=='r13' and p['role'].startswith('fold')
-            on_gpu=is_fold or (name=='r15' and p['role']=='views')
+            quantile_fit=name=='r16' and p['role'] in cfg['train']['owners']
+            if quantile_fit:
+                check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
+                      'R16 training assignment')
+            on_gpu=quantile_fit or is_fold or (name=='r15' and p['role']=='views')
             check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')
             if is_fold:
                 row=cfg['train']['jobs'][p['index']]
@@ -158,17 +172,17 @@ def entries(through=None):
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
             new_fit=name=='r13' and (is_fold or p['role']=='fit')
-            scope='technical_repair' if is_repair else ('training' if new_fit else kind)
+            scope='technical_repair' if is_repair else ('training' if new_fit or quantile_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
                        protocol_path=root+('/repair.json' if is_repair else '/protocol.json'),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
-                       roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit else
+                       roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit or quantile_fit else
                             (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry']),
-                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else model.get('checkpoint_sha256',''),
-                       baseline_seed=model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
+                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if quantile_fit else model.get('checkpoint_sha256','')),
+                       baseline_seed=cfg['train']['seed'] if quantile_fit else model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
                        weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),
                        receipt_commit=train_rev if new_fit else proofrev,
                        receipt_sha256=train_sha if new_fit else proofsha,result_commit=revision,result_sha256=sha)
