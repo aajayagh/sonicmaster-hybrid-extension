@@ -1,0 +1,28 @@
+{
+  "id": "screen03",
+  "checked_vn": "2026-12-15T22:49:49+07:00",
+  "protocol_commit": "9965579b4faea9149c79c01da7c61a4ed29ed5cd",
+  "protocol": "acf0b8affd7d38db4ba1b751aa42be3c85be3f8b3db0ab0e75a9ef1e504471a6",
+  "remote": {
+    "ref": "gianghuongtruong/sc203-v38-screen03-r1",
+    "version": 1,
+    "sha256": "c86067ff58f6d9980d03ff7269ed29aa05b4e1a0cea32857fbfd79b3cc2e39b4",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "lease": "2026-12-15T22:48:01+07:00",
+  "acknowledged": "2026-12-15T22:48:03+07:00",
+  "cpu_active": 0,
+  "gpu_active": 0,
+  "quota": 29.866067777777776,
+  "build": "f50e39c23d5dc78ab4e06183e6af2abd513d13e3dba4c19d4a8fc5f50709479b",
+  "metadata": "2e432ea62c93bdd3aba3dc392977c8c08236cc4a157998b94d6d472e7c530b28",
+  "status": "ERROR",
+  "failure": "KeyError: clean_manifest at screen03_worker.py:61",
+  "log_sha256": "f3258ce70c2a9fedd265b629a5da41340dc59f18e1b7ea5cc82f6c2aecc74e44",
+  "output_files": 0,
+  "scored": 0,
+  "worker_seconds": null,
+  "note": "A precondition stopped the worker before any feature load. No elapsed timer was returned."
+}

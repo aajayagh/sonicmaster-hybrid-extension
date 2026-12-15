@@ -261,3 +261,7 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 [Trích xuất R15](../../artifacts/10_extension/v5/post_c3b/r15/extraction.json) v1 đúng SHA, 3568.36773898 giây trong worker. Không có chia sẻ tín hiệu. Năm phiên CPU đã có xác nhận riêng. Hai lần 429 xảy ra ở bước đọc trạng thái trước khi ghi vé của neglr và anchor. Không có phiên trùng.
 
 [Huấn luyện R16](../../artifacts/10_extension/v5/post_c3b/r16/training.json) gồm ba worker v1, tổng 1586.68695166 giây bên trong worker. Thời gian cộng qua các worker có chạy song song, không tính hàng đợi hoặc khởi tạo nền tảng. Quyền tạm trên bộ crop 14232926 đã thu hồi sau khi thu đủ phần từng người. gianghuongtruong bị từ chối 403 lúc 22:08:59 VN, vyonle bị từ chối 403 lúc 22:10:28 VN. API chủ gốc xác nhận còn riêng tư và 0 cộng tác viên lúc 22:10:52 VN. Đối chiếu [biên nhận quyền](ACCESS.jsonl). Không cộng chi phí lần nữa khi gộp kết quả.
+
+- 2026-12-15T22:48:01+07:00 gianghuongtruong/sc203-v38-screen03-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 c86067ff58f6d9980d03ff7269ed29aa05b4e1a0cea32857fbfd79b3cc2e39b4.
+
+[screen03-r1](../../artifacts/10_extension/v5/post_c3b/screen03/failure.json) xác nhận ERROR trước khi mở đặc trưng. Không có phép đo hoặc tệp do worker trả về. Không có thời gian bên trong worker. Không gắn thêm dataset hoặc quyền. Lưu mã ban đầu riêng với lần sửa.

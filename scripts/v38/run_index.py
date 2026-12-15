@@ -32,6 +32,31 @@ def record(path):
     return json.loads(data),rev,hashlib.sha256(data).hexdigest()
 
 
+def precheck_entry(root,lease):
+    cfg,reg,registration=record(root+'/protocol.json')
+    f,rev,digest=record(root+'/failure.json')
+    remote=f['remote']
+    ref=remote['ref']
+    check(f['protocol_commit']==reg and f['protocol']==registration and cfg['compute']['ref']==ref,
+          'Precheck binding')
+    check(f['status']=='ERROR' and f['worker_seconds'] is None and f['scored']==f['output_files']==0,
+          'Precheck was not an unscored failure')
+    check(remote['private'] and remote['version']==1 and not remote['gpu'] and not remote['internet'],
+          'Precheck device')
+    check(sum(ref+' · CPU' in line and f['lease'] in line and remote['sha256'] in line for line in lease)==1,
+          'Precheck lease')
+    registered=datetime.fromisoformat(git('log','-1','--format=%cI',reg).decode().strip())
+    check(registered<=datetime.fromisoformat(f['lease'])<=datetime.fromisoformat(f['acknowledged']),
+          'Precheck chronology')
+    return dict(run_id='screen03',scope='routing_precheck_error',owner=ref.split('/')[0],slug=ref.split('/')[1],
+                lease_vn=f['lease'],ack_vn=f['acknowledged'],cpu_worker_seconds='',gpu_seconds=0,
+                protocol_path=root+'/protocol.json',protocol_commit=reg,protocol_sha256=registration,
+                kernel_sha256=remote['sha256'],package_build_sha256=f['build'],split_sha256=cfg['split'],
+                roster_sha256=cfg['cue_sha256'],baseline_checkpoint_sha256='',baseline_seed='',bootstrap_seed='',
+                weights_sha256='',receipt_path=root+'/failure.json',receipt_commit=rev,receipt_sha256=digest,
+                result_commit='',result_sha256='')
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -56,7 +81,14 @@ def entries(through=None):
         if hold:
             kind = 'technical_hold'
         recname='parity.json' if hold else ('receipt.json' if screen else 'receipts.json')
-        cfg,reg,registration=record(root+'/protocol.json')
+        precheck=None
+        filename='protocol.json'
+        if name=='screen03':
+            precheck=precheck_entry(root,lease)
+            seen.add(precheck['owner']+'/'+precheck['slug'])
+            filename='repair.json'
+            yield precheck
+        cfg,reg,registration=record(root+'/'+filename)
         rec,proofrev,proofsha=record(root+'/'+recname)
         result,revision,sha=(rec,'','') if hold else record(root+'/result.json')
         check(rec['protocol_commit']==reg and result['protocol']==registration,name+' registration')
@@ -82,6 +114,10 @@ def entries(through=None):
                 systems=systems[:-1]+repairs+systems[-1:]
         # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
         refs={row.get('remote',row)['ref'] for row in systems}
+        if precheck:
+            refs.add(precheck['owner']+'/'+precheck['slug'])
+            check(cfg['repair']['failure']==rec['prior_error']==precheck['receipt_sha256']
+                  and cfg['repair']['protocol']==precheck['protocol_sha256'],'screen03 repair provenance')
         denied=set()
         for allocation in rec.get('allocations',[]):
             for refused in allocation.get('rejections',[]):
@@ -188,7 +224,7 @@ def entries(through=None):
             scope='technical_repair' if is_repair else ('training' if new_fit or quantile_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
-                       protocol_path=root+('/repair.json' if is_repair else '/protocol.json'),
+                       protocol_path=root+('/repair.json' if is_repair else '/'+filename),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
@@ -196,7 +232,7 @@ def entries(through=None):
                             (cfg['cue_sha256'] if name=='screen03' else
                              (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'])),
                        baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if quantile_fit else model.get('checkpoint_sha256','')),
-                       baseline_seed=cfg['train']['seed'] if quantile_fit else model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
+                       baseline_seed=cfg['train']['seed'] if quantile_fit else model.get('seed',''),bootstrap_seed='' if precheck else (cfg['seed'] if screen else cfg['stats']['seed']),
                        weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),
                        receipt_commit=train_rev if new_fit else proofrev,
                        receipt_sha256=train_sha if new_fit else proofsha,result_commit=revision,result_sha256=sha)

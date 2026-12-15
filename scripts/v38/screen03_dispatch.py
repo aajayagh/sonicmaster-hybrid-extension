@@ -23,10 +23,12 @@ from .dispatch import encode, inventory, sha
 from .round07 import verify_remote
 
 OWNER='gianghuongtruong'
-PROOF='acf0b8affd7d38db4ba1b751aa42be3c85be3f8b3db0ab0e75a9ef1e504471a6'
+PARENT='acf0b8affd7d38db4ba1b751aa42be3c85be3f8b3db0ab0e75a9ef1e504471a6'
 RUN=old.RUN.parent/'screen03'
-LOCAL=old.LOCAL.parent/'screen03'
-SLUG='sc203-v38-screen03-r1'
+PROOF='63f7511e0bcfed08731c9401f1e8c271adfc3635452f6915a854f09bb0f365bc'
+FIRST=old.LOCAL.parent/'screen03'
+LOCAL=FIRST/'repair'
+SLUG='sc203-v38-screen03-r2'
 REF=OWNER+'/'+SLUG
 PKG=LOCAL/'packages'/SLUG
 OUT=LOCAL/'collected'
@@ -35,9 +37,36 @@ TICKET=LOCAL/'intent.json'
 ACK=LOCAL/'ack.json'
 
 
+def verify_amendment():
+    spec=read(RUN/'repair.json')
+    parent=read(RUN/'protocol.json')
+    failure=read(RUN/'failure.json')
+    assert digest(RUN/'protocol.json')==PARENT==spec['repair']['protocol']==failure['protocol']
+    assert spec['repair']['failure']==digest(RUN/'failure.json')
+    assert failure['status']=='ERROR' and failure['output_files']==failure['scored']==0
+    assert failure['remote']['ref']==parent['compute']['ref']==spec['repair']['prior_ref']
+    assert failure['remote']['ref']!=REF and failure['remote']['sha256']==read(FIRST/'ack.json')['job_sha']
+    assert failure['log_sha256']==digest(FIRST/'failure-log.json')
+    assert spec['clean_manifest']==spec['cue_sha256']==spec['payload']['cues.json']
+    expected=read(RUN/'repair.json')
+    del expected['repair'],expected['clean_manifest']
+    expected['compute']['ref']=parent['compute']['ref']
+    expected['registered_vn']=parent['registered_vn']
+    assert expected==parent
+    # The entire worker and inputs must be byte-identical. Check the worker's
+    # literal config lookups before resubmitting the failed precondition.
+    files=dependency_files()
+    assert {k:sha(v) for k,v in files.items()}==parent['payload']
+    tree=ast.parse(files['scripts/v38/screen03_worker.py'])
+    fields={n.slice.value for n in ast.walk(tree) if isinstance(n,ast.Subscript)
+            and isinstance(n.value,ast.Name) and n.value.id=='cfg' and isinstance(n.slice,ast.Constant)}
+    assert fields-set(parent)=={'clean_manifest'} and fields<=set(spec)
+    return spec
+
+
 def protocol(remote=True):
     check()
-    path=RUN/'protocol.json'
+    path=RUN/'repair.json'
     assert digest(path)==PROOF
     rel=str(path.relative_to(ROOT))
     rev=git('log','-1','--format=%H','--',rel)
@@ -45,7 +74,7 @@ def protocol(remote=True):
     if remote:
         tip=git('ls-remote','origin','refs/heads/codex/v5-plan').split()[0]
         subprocess.run(['git','merge-base','--is-ancestor',rev,tip],check=True)
-    spec=read(path)
+    spec=verify_amendment()
     assert spec['id']=='screen03' and spec['compute']['owners']==[OWNER]
     assert spec['compute']['ref']==REF and OWNER in old.TRAINERS and OWNER!='aajayagh'
     account=read(old.PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts'][OWNER]
@@ -69,7 +98,7 @@ def package(rev,spec):
     assert {k:sha(v) for k,v in files.items()}==spec['payload']
     for k in ('scripts/v38/frozen_routes.py','scripts/v38/screen03_worker.py'):
         assert files[k]==subprocess.check_output(['git','show',rev+':'+k])
-    files['screen.json']=(RUN/'protocol.json').read_bytes()
+    files['screen.json']=(RUN/'repair.json').read_bytes()
     meta=dict(id=REF,title=SLUG,code_file='kernel.py',language='python',kernel_type='script',is_private=True,
               enable_gpu=False,enable_internet=False,enable_tpu=False,competition_sources=[],
               dataset_sources=[],kernel_sources=[])
@@ -122,13 +151,17 @@ def submit():
     protocol()
     p=audit()
     assert not TICKET.exists() and not ACK.exists()
-    with (LOCAL.parent/'control.lock').open('a') as lock:
+    with (FIRST.parent/'control.lock').open('a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         for name in ('WAKE_READS','STATE','NEXT_ACTIONS','PLAN_V38','LEASE','OWNERSHIP'):
             (D/(name+'.md')).read_text()
         api=authenticate(OWNER)
         current,live,snap=inventory(api,OWNER,folder=LOCAL)
         assert REF not in current
+        fail=read(RUN/'failure.json')
+        previous=fail['remote']['ref']
+        assert previous in current and current[previous][1]=='ERROR'
+        assert verify_remote(api,previous,fail['remote']['sha256'],cpu=True)==fail['remote']
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','STARTING','SUBMITTED','PENDING'}

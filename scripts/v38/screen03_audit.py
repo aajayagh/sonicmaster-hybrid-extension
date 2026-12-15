@@ -34,7 +34,7 @@ def main():
            all(item['pointwise']==item['ranked']==0 for item in data['cases'])
            and data['tie'] and all(data['invalid'].values()))
     require(data['passed'] is clear,'wrong conclusion')
-    receipt=dict(protocol_commit=rev,proof=proof,remote=remote,acknowledged=ack['acknowledged'],
+    receipt=dict(protocol_commit=rev,prior_error=digest(RUN/'failure.json'),proof=proof,remote=remote,acknowledged=ack['acknowledged'],
                  lease=ticket['time'],metadata=pin['metadata'])
     hold(RUN/'result.json',(OUT/'result.json').read_bytes())
     hold(RUN/'receipt.json',encode(receipt))
