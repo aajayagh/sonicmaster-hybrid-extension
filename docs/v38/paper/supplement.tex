@@ -19,10 +19,10 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M and Q denote the utility, structure, modulation and learned-risk experiments described in the manuscript. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
+This supplement reports development results. U, D, M, Q and W denote utility, structure, modulation, learned risk and time-varying correction. All policies are evaluated on the same \scSources{} recordings (\scClips{} clips). Each table uses a stable anonymous source identifier. The numerical appendix contains paired differences, controls and support diagnostics. It excludes audio, account details and source identities.
 
 \section{Reading the paired comparisons}
-The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. The intervals in these tables refer only to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
+The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
 
 \begin{table}[t]
 \centering
@@ -124,6 +124,64 @@ The fitting and evaluation sets share no source IDs. We checked the recording ti
 \section{Limits on reproduction}
 The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
 
+
+\begin{table*}[t]\centering
+\caption{W. Unconditional outputs and clip decisions. Prefix s permits symmetric changes, v uses a broadband gain and w applies bandwise attenuation. The interval is for $\Delta$PQ relative to the original teacher. Pass includes every eligible attribute.}
+\begin{tabular}{lrrrrrc}
+\toprule
+Policy & Retained & $\Delta$PQ & \scConfidence\% interval & SSIM & $G_{\rm bright}$ & Pass \\
+\midrule
+\datarows{r11_detail}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering
+\caption{W. Paired differences at identical clip decisions. Each cell pair reports the proposed bandwise attenuation minus the named control and its nominal paired source interval. These comparisons are descriptive.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Static & \scConfidence\% interval & Broadband & \scConfidence\% interval & Symmetric & \scConfidence\% interval\\
+\midrule
+\multicolumn{7}{l}{SSIM}\\
+\datarows{r11_controls}
+\midrule
+\multicolumn{7}{l}{Predicted production quality}\\
+\datarows{r11_pq}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{W. Paired differences against the original teacher.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & PQ & \scConfidence\% interval & SSIM & FAD\\
+\midrule
+\datarows{r11_paired}
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\begin{table}[t]\centering
+\caption{W. FAD differences from A0. The jackknife column gives the center used for each reported interval.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Direct & Jackknife & \scConfidence\% interval\\
+\midrule
+\datarows{r11_fad}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Limits of the fixed-strength comparison}
 M1-only gaps can be large near the edge of its attainable range. At q60k5 and q90k5 there are \scPredSuppLow{} and \scPredSuppHigh{} supported draws, respectively, below the \scSupport{} required for a supported comparison. The full control set includes the competing risk rules. We do not use the M1-only gaps for selection.
 
@@ -132,4 +190,14 @@ Each CSV lists the candidate and control policies in a single round. A blank mat
 
 \section{Definitions for Q}
 The prefix q denotes quantile regression, a denotes squared-error regression and l denotes the second logistic predictor. Prefix f removes the utility ceiling. Each numeric index identifies a training percentile. Suffix k0 removes the spectral correction while k5 applies it. Linear controls with suffix train use the training cutoff. The matched linear control uses a historical validation-wide rank with fixed coverage and is unsuitable for single-clip use.
+\section{Applying the time-varying treatment}
+Both moving averages use reflected boundaries. We interpolate the gains between arithmetic bin centers, hold the edge gains constant and convert the interpolated decibel values to linear amplitudes. The symmetric control uses the same cap of $\scWCap$ dB in either direction. The broadband control pools energy across frequencies before normalization. All variants use the same aligned teacher for final root mean square matching and the same export depth.
+
+
+
+\section{Interpreting the comparison}
+The broadband controls v40k5 and v75k5 bracket the first three observed settings and pass the engineering criteria. The final setting uses t90k5 as one endpoint. This endpoint violates the clipping constraint. The direct broadband comparison at that setting still favors the control on both reported axes. All unconditional time-varying controls violate the clipping constraint.
+
+For FAD, the table gives the difference of the pooled point estimates. When a bias-corrected bootstrap endpoint falls outside the stable range of the paired draws, the registered delete-group interval centers on the mean of the pseudovalues. The original difference can lie outside that interval. FAD does not determine the matched comparison.
+
 \end{document}

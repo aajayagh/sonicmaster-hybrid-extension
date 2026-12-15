@@ -1,6 +1,6 @@
-# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R10
+# Giá trị của bộ chọn khi giữ cùng PQ · bản làm việc qua R11
 
-**Chưa có cấu hình đủ điều kiện xác nhận độc lập.** Trên 560 đoạn từ 80 bản thu Val, cả 18 ứng viên qua ngưỡng điểm của nhóm. Khi so SSIM ở cùng mức chất lượng sản xuất dự báo (PQ), chưa ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ.
+**Chưa có cấu hình đủ điều kiện xác nhận độc lập.** Trên 560 đoạn từ 80 bản thu Val, cả 22 ứng viên qua ngưỡng điểm của nhóm. Khi so SSIM ở cùng mức chất lượng sản xuất dự báo (PQ), chưa ứng viên nào chứng minh được lợi thế trước tập đối chứng đầy đủ.
 
 Ví dụ t50k5 có hiệu SSIM +0,008913 khi chỉ so với thay đổi cường độ cố định. Khi thêm các phương án đơn giản khác ở cùng PQ, hiệu còn −0,000490. Biểu đồ ở trang 4 trình bày khoảng ước lượng cho toàn bộ ứng viên. Mỗi nhóm so với tập đối chứng đã đăng ký của chính vòng đó.
 
@@ -10,10 +10,12 @@ Từ kết quả đó, vòng Q học thêm một bộ chọn rủi ro trên 2.94
 
 Cả 420 nguồn dùng để học và 80 nguồn để đánh giá đều lấy từ phần validation chính thức, tách theo mã bản thu. [Kiểm lại tên nghệ sĩ](../R3_SOURCE_AUDIT.md) xác minh được 416 tên theo bản thu train và 78 theo bản thu Val. Trong số đó, 15 bản Val ghi tên cũng gặp ở train. Không suy ra trùng bản thu. Chưa thể kết luận mô hình khái quát sang nghệ sĩ mới.
 
-Qua năm vòng đã thử 89 luật mới gồm cả đối chứng và hai quy tắc chẩn đoán dựa trên bản sạch. Các vòng cùng dùng một tập phát triển. Chưa có xác nhận mới, phiếu nghe, kết quả Official Test hoặc bằng chứng khái quát qua teacher. Teacher có dùng thông tin suy hao trong prompt. Chỉ bộ chọn ở bước sau không cần nhãn.
+R11 đo trực tiếp 1.680 đầu ra. Cả bốn ứng viên giảm năng lượng theo dải có hiệu SSIM ở cùng PQ trong khoảng −0,002930 … −0,001270. Ở cùng quyết định giữ đoạn, hai cách đơn giản hơn là chỉnh tĩnh và chỉnh một dải đều có PQ và SSIM cao hơn. Giữ lại đủ 80 nguồn. [Phản biện R11](../SELF_REVIEW_R11.md).
+
+Qua sáu vòng đã thử 104 luật mới gồm cả đối chứng và hai quy tắc chẩn đoán dựa trên bản sạch. Các vòng cùng dùng một tập phát triển. Chưa có xác nhận mới, phiếu nghe, kết quả Official Test hoặc bằng chứng khái quát qua teacher. Teacher có dùng thông tin suy hao trong prompt. Chỉ bộ chọn ở bước sau không cần nhãn.
 
 - [Bản thảo tiếng Anh](main.pdf) và [phụ lục](supplement.pdf)
 - [Bản đồ số liệu và commit](SOURCE_MAP.md), [kiểm trích dẫn](CITATION_CHECK.md) và [báo cáo](../REPORT_V38.md)
-- [Phản biện nội bộ](../SELF_REVIEW_CREDIT_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
+- [Phản biện nội bộ](../SELF_REVIEW_W_DRAFT.md). Chưa đủ điều kiện nộp hoặc phát hành.
 
-Bản này dừng số liệu ở r10. R11 đang thử can thiệp lên dạng sóng và phải được báo riêng sau khi có chứng cứ.
+Bản thảo này chốt số liệu tới R11. Các thử nghiệm tiếp theo cần đăng ký và báo riêng.

@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A music restoration system can improve reference similarity simply by changing how often it preserves the degraded signal. We ask what adaptive routing adds at matched mean predicted production quality. We compare routing with the upper envelope of randomized control policies and rebuild the envelope in each paired source bootstrap. On \scClips{} clips from \scSources{} validation recordings, all \scTotalCandidates{} candidate policies meet the prespecified engineering thresholds. None demonstrates a structural advantage over the full controls under the registered decision rule. Some appear favorable against a narrower set of fixed intervention strengths. We bound the room for improvement by allowing reference-aware choices per clip, then test a risk model trained on \scTrainSources{} separate recordings. Its matched gaps remain negative. These development results show how comparator choice changes the interpretation of routing gains.
+Music restoration systems can improve reference similarity by preserving more of the degraded input. We ask what adaptive routing adds at matched mean predicted production quality. We compare policies with an upper envelope of randomized controls and rebuild it in each paired source bootstrap. On \scClips{} clips from \scSources{} validation recordings, all \scWTotalCandidates{} candidates meet the engineering thresholds. Some look favorable against fixed intervention strengths. None demonstrates a structural advantage over the full control set under the registered rule. We bound the opportunity for reference-aware routing, then test a risk model fitted on \scTrainSources{} separate recordings. Its matched gaps remain negative. At identical routing thresholds, bandwise attenuation yields lower similarity and predicted quality than broadband attenuation. These development results show how comparator choice affects the interpretation of routing gains.
 \end{abstract}
 
 \section{Introduction}
@@ -105,6 +105,14 @@ Following the diagnostic in Sec.~\ref{sec:bounds}, we tested whether a learned r
 Following stacked prediction~\cite{wolpert,stacking}, we fit separate logistic regressions on utility summaries and on normalized features of the utility network to predict the sign of that difference. We generate these predictions across \scFolds{} folds grouped by recording. A boosted tree model takes the two out-of-fold probabilities and mean effective utility as inputs and estimates conditional harm at quantile \scQuantile. A positive target favors the teacher.
 
 At validation time we use the base predictors trained on the full training partition. We keep the corrected output if $u<\scRiskCap$ and predicted harm does not exceed its training percentile threshold. We registered the percentiles $\{\scCoverages\}$. Controls include mean regression, one probability alone, removal of either correction or the utility cutoff, and earlier linear policies. These costs and benefits are measured on full clips, a potential distribution shift from the short training crops.
+
+\subsection{Time-varying correction (W)}
+Can the comparison change when we alter the waveforms themselves? Reference-based effects transfer can modify both timbre and dynamics~\cite{style}. We start from the float output $E_{\scDPosCap}$ and compute stereo power in the same \scBands{} bands for this signal and the aligned teacher. We smooth each power trace over \scWWindow{} frames and divide by its clip mean. For normalized traces $Y_b$ and $S_b$, the gain in dB is
+\begin{equation}
+ \operatorname{clip}_{[-\scWCap,0]}
+ \left(\scWFactor\log_{10}\frac{S_b+\scWEpsilon}{Y_b+\scWEpsilon}\right).
+\end{equation}
+We smooth the gains over \scWGainWindow{} frames, interpolate on log frequency and apply the same amplitude multiplier to both channels. Attenuation applies before level matching. Controls use a single broadband gain or allow symmetric gains. We measure all \scWTotalRenders{} outputs and apply the same utility cutoffs of $\{\scWCuts\}$ percent to each treatment.
 
 \section{Evaluation at matched quality}
 \subsection{An operational comparison}
@@ -199,8 +207,24 @@ None of the \scQCandidates{} operating points of the Q model establishes an impr
 
 The brightness ratio of q60k5 moves from \scQBright{} to \scQInfluential{} under the most influential omission for brightness. Its matched gap stays negative. The other Q candidates remain within the engineering thresholds under every omission. Matching PQ exposes a shortfall even when the point decision appears stable.
 
+\begin{table*}[t]
+\centering
+\caption{Waveform experiment (W). SSIM gaps at matched PQ. The interval and draw count refer to the full control set. The lower bound adjusts for the \scWCandidates{} candidates. M1 uses fixed intervention strengths.}
+\label{tab:wave}
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r11_matched}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Does a different waveform improve the result?}
+All W candidates pass the engineering checks in the full cohort and every source omission. Their gaps against the \scWControls{} controls remain negative in every omission (Table~\ref{tab:wave}). At identical cutoffs, broadband and static correction each yield higher mean PQ and SSIM than bandwise attenuation. The nominal paired intervals exclude zero for both metrics at every cutoff. Allowing symmetric changes instead reduces SSIM further. Thus the full-set finding also has a direct comparison that requires no interpolation.
+
 \subsection{Extent of exploration}
-U, D, M and Q added \scVariantsU, \scVariantsD, \scVariantsM{} and \scVariantsQ{} policies respectively, including controls. Including \scDiagCount{} reference-dependent assignments, the study covers \scHistory{} new rules. We count each reused rule once and exclude \scGeomQueries{} geometric queries. All rounds share the same validation recordings. Each subsequent study responds to a weakness exposed by the previous one. None provides independent replication. The multiplicity screen within a study cannot correct this history.
+U, D, M, Q and W added \scVariantsU, \scVariantsD, \scVariantsM, \scVariantsQ{} and \scWVariants{} policies, respectively. With \scDiagCount{} reference-dependent assignments, we tested \scWHistory{} new rules including controls. We count each reused rule once and exclude \scGeomQueries{} geometric queries. All rounds share the same validation recordings. Each subsequent study responds to a weakness exposed by the previous one. None provides independent replication. The multiplicity screen within a study cannot correct this history.
 
 \section{Limitations and responsible use}
 The control set is finite. The envelope can include controls that fail individual attribute requirements. A negative matched result therefore does not establish that an equally good feasible policy exists. Conversely, a positive difference against a weak control would say little about more competitive baselines. Matching mean PQ also leaves the distribution of losses across recordings unconstrained.
@@ -212,9 +236,9 @@ The teacher uses prompt information that may be unavailable in deployment. The p
 The SonicMaster dataset card lists a Creative Commons Attribution license. The supplement contains aggregate scores and a description of the calculations. Audio, model weights, access credentials and private listening materials are excluded. There has been no official test evaluation for this study.
 
 \section{Conclusion}
-A routing policy can meet structural, quality and attribute criteria and still lack a demonstrated advantage over simple controls at matched mean PQ. Here fixed intervention strength alone made some policies look favorable. The advantage did not survive the inclusion of threshold controls. The reference-aware relaxation indicates where better decisions could matter, while the clipping failures show why maximizing structural similarity alone would be unsafe as a selection rule.
+A routing policy can meet structural, quality and attribute criteria and still lack a demonstrated advantage over simple controls at matched mean PQ. Here fixed intervention strength alone made some policies look favorable. The advantage did not survive the inclusion of threshold controls. The reference-aware relaxation indicates where better decisions could matter. The waveform experiment shows the value of comparing actual signal treatments at identical routing decisions.
 
-\IEEEtriggeratref{5}
+\IEEEtriggeratref{2}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}

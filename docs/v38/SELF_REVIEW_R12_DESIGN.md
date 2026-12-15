@@ -1,0 +1,9 @@
+# R12 · Phản biện trước phép đo
+
+**Chỉ cho phép thử nghiệm phát triển khi giao thức đã có trên origin.** Không có kết quả R12 tại thời điểm soạn. [Cơ sở](../../learn/v38_14_harmonic.md) và [đăng ký](../../artifacts/10_extension/v5/post_c3b/r12/protocol.json).
+
+1. R11 có so cặp trực tiếp bất lợi ở cùng ngưỡng theo đoạn. Không thử thêm ngưỡng hay thời hằng của R11. R12 thay đổi cả biên độ và pha qua nội suy hệ số phức theo từng ô. Cùng trọng số hai kênh không bảo đảm bảo toàn ảnh stereo khi trộn hai phổ khác pha. Có thể triệt miền mong muốn hoặc chép thêm chi tiết giả.
+2. Chọn vùng có X mơ hồ và S rõ hướng có thể chỉ là dấu hiệu thay đổi mức. Đối chứng giữ bằng chuẩn thay đổi phức từng đoạn trước nghịch đảo. Các đối chứng vẫn phụ thuộc cả hai đầu vào qua vùng hoạt động và hệ số mức chung. Không gọi đây là hệ chỉ cần một đầu vào. Với h, p không âm, tử của phần dư là 15hp, mẫu là 4(h+p)²+9hp. Cực đại 0,6 khi h=p>0. Biểu thức trong mã đã chuẩn hóa cực đại thành 1. Nếu có ô không hợp lệ thì mọi nhánh đều giữ nguyên ô đó.
+3. Giữ đủ 114 hệ so trước, gồm cả đối chứng một dải. So trực tiếp với t, v, x, o và z cùng ngưỡng và so biên 130 đối chứng. Không nâng kiểm soát thành đề xuất. Không dùng lựa chọn oracle, PQ hay nhãn suy hao để đặt mặt nạ. Kết quả theo ngưỡng có phụ thuộc. Không suy diễn bảo đảm ngoài Val.
+4. Kiểm tĩnh mã đóng gói, đầu vào, SHA và 13 tên job riêng biệt. Bài thử hằng, vệt ngang, vệt dọc, im lặng, đổi kênh và đổi mức chỉ chạy trong worker Kaggle sau đăng ký. Kiểm 8 mã thử kỹ thuật đã chốt trước bằng đồng nhất S=E và kiểm sai số chuẩn ở cả 560 đoạn từng nhánh. Không gọi là đã qua trước khi có proof.
+5. Giữ toàn bộ dữ liệu nghe và checkpoint trên chủ gốc. Bốn người đọc tạm có quyền tối thiểu cho bộ embedding riêng. Mỗi lần thu đủ phần phải kiểm thu quyền. Nếu không đạt, đóng họ này. Không tái dùng tập đã mở để xác nhận.

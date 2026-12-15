@@ -225,6 +225,21 @@ def section(run, macros):
                 yield fmt(row['estimate'],5)
                 yield interval_item(row,'ci95',5)
         extra['r11_controls.tex']=table(comparisons,names)
+        def treatment_quality(a):
+            yield a
+            for key in ('t','v','s'):
+                value=result['paired_contrasts'][a+'_minus_'+key+a[1:]]['pq']
+                yield fmt(value['estimate'],5)
+                yield interval_item(value,'ci95',5)
+        def fad_center(a):
+            f=result['paired_contrasts'][a+'_minus_A0']['fad_clap']
+            assert f['method']=='paired delete-group jackknife t'
+            yield a
+            yield fmt(f['estimate'],5)
+            yield fmt(f['jackknife_estimate'],5)
+            yield interval_item(f,'ci95',5)
+        extra['r11_pq.tex']=table(treatment_quality,names)
+        extra['r11_fad.tex']=table(fad_center,names)
     import csv, io
     csv_data=io.StringIO()
     table_out=csv.writer(csv_data,lineterminator='\n')

@@ -24,6 +24,6 @@ Chỉ thử thêm một lần bộ chọn học trên dữ liệu ngoài fold v�
 
 Đo R11 trực tiếp trên 560 đoạn với dạng sóng mới. So với điều chỉnh mức chung mọi dải, điều chỉnh đối xứng, mốc tĩnh và mọi luật cũ. Giữ bộ chấm đã xác minh. Đóng hướng nếu không thắng như giao thức. Không huấn luyện trên dữ liệu ngoài. Chuẩn bị phép kiểm trùng bản ghi ngay cả khi có dịch cửa sổ. Nâng bản giấy để phản ánh đúng thứ tự thử và các kết quả âm khi từng vòng đã lưu trong Git.
 
-## Phương án dự phòng nếu R11 không đạt
+## Sau R11
 
-Trước khi đo phải phân tích cả điểm và độ nhạy R11, làm phản biện riêng. [Giả thuyết dự phòng](../../learn/v38_14_harmonic.md) tách ảnh hưởng của vị trí với độ lớn can thiệp bằng phép so ghép theo chuẩn. [Mã thử](../../scripts/v38/structure_transfer.py) chỉ được kiểm cú pháp. Chưa đăng ký, chưa chạy trên tín hiệu, chưa đủ điều kiện phát phiên. Nếu qua cửa R2, ưu tiên chuẩn bị R3 và bỏ qua hướng dự phòng. [Đối chiếu hệ số cố định](FIXED_SLOPE_CHECK.md) chỉ là đề xuất kiểm bổ sung ở cohort mới.
+[Phản biện R11](SELF_REVIEW_R11.md) cho thấy cả chỉnh tĩnh và chỉnh một dải đều hơn ở cùng ngưỡng. [Thiết kế R12](SELF_REVIEW_R12_DESIGN.md) thử thay đổi hệ số phức có giữ chuẩn để phân biệt vị trí với mức can thiệp. Tách cổng kỹ thuật và khoa học. Chỉ sau khi vượt đủ đối chứng mới xem xét R3. [Đối chiếu hệ số cố định](FIXED_SLOPE_CHECK.md) là đề xuất cho nghiên cứu sau.
