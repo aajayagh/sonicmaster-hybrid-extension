@@ -4,7 +4,7 @@ from . import repair12_dispatch as repair
 from .common import digest, read
 
 
-def selected():
+def checked_attempts():
     """First verified allocation only. An accepted subset is never evaluated again."""
     cfg=read(baseline.RUN/'repair.json')
     assert digest(baseline.RUN/'repair.json')==repair.PROOF and cfg['protocol']==baseline.PROOF
@@ -37,6 +37,13 @@ def selected():
             assert sum(a['proof']['elapsed'] for a in attempts)<cfg['compute']['additional_cpu_hours_max']*3600
             return site,attempts
         assert proof['scored']==0 and not proof['corrected']
+    return None,attempts
+
+
+def selected():
+    site,attempts=checked_attempts()
+    if site is not None:
+        return site,attempts
     raise RuntimeError('Unresolved target energy. Hold all paired comparisons.')
 
 

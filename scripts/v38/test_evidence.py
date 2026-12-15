@@ -42,5 +42,34 @@ class RunLedger(unittest.TestCase):
                 list(run_index.entries('r06'))
 
 
+class FoldInventory(unittest.TestCase):
+    def test_outer_and_inner_leakage(self):
+        import copy
+        import json
+        from .fold_inventory import CROPS, git_file, inventory, partition
+        split=json.loads(git_file(CROPS+'/clean_splits.json'))
+        train=set(split['train_sources'])
+        visited=set()
+        jobs=inventory()['jobs']
+        self.assertEqual(len(jobs),5)
+        for job in jobs:
+            fold=json.loads(git_file(job['receipt_path']))['fold']
+            held,_=partition(fold,train,visited)
+            cases=[('held_out_sources',split['val_sources'][0]),
+                   ('inner_validation_sources',fold['held_out_sources'][0]),
+                   ('inner_fit_sources',fold['inner_validation_sources'][0]),
+                   ('fit_sources',split['val_sources'][-1])]
+            for key,other in cases:
+                changed=copy.deepcopy(fold)
+                changed[key][0]=other
+                changed[key].sort()
+                with self.subTest(key=key,fold=job['fold']), self.assertRaises(ValueError):
+                    partition(changed,train,visited)
+            with self.assertRaises(ValueError):
+                partition(fold,train,visited|held)
+            visited.update(held)
+        self.assertEqual(visited,train)
+
+
 if __name__=='__main__':
     unittest.main()

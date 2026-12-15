@@ -1,0 +1,547 @@
+{
+  "version": "r12",
+  "protocol_commit": "74186685cbb498329e1f1f419c5ced1101a79db0",
+  "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+  "repair_commit": "299e3eb10d5f3627f342674b26969691b52dd082",
+  "repair": "25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3",
+  "jobs": [
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r12-joint-r1",
+        "version": 1,
+        "sha256": "2215443fa95dc13ad56924d631da3c928cf24c1a710a6079291e884a6d455e3b",
+        "private": true,
+        "gpu": false,
+        "internet": false
+      },
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "role": "joint",
+        "build": "80f6348f82f710e288f44c467561f2f819e5201b87e7d0337733abb5def578ff",
+        "revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+        "payload": {
+          "spectral.json": "3e33efe55229aeefe4e87270529c8ae21e1d0c90239445f29132fde9c13b883d",
+          "pq.json": "4c2e966ddb2c8374c1956155403e21849a619c1888a993fe8d8dfd3ecd55e1c6",
+          "embeddings.npz": "8f0b09876788e712dade14d71a94aa43768aa65e6b1736df5312f0f6b831ea2d"
+        },
+        "exports": "b03cb1142b6a0353941add89619f5a37fac29daedd2397b85a5bc87ced432985",
+        "clips": 560,
+        "sources": 80,
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "mass": "a46f65620ad6dae0a008bd3346704c3099961751a89e33dae18ed599f88c9d0b",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "identity": {
+          "1027377_deg6": 2.384185791015625e-07,
+          "1329630_deg7": 2.384185791015625e-07,
+          "1458848_deg7": 2.980232238769531e-07,
+          "1466090_deg4": 4.172325134277344e-07,
+          "1806770_deg3": 7.152557373046875e-07,
+          "1894567_deg7": 2.980232238769531e-07,
+          "261406_deg6": 3.5762786865234375e-07,
+          "751372_deg7": 4.76837158203125e-07
+        },
+        "render_elapsed": 1651.4120584309999,
+        "elapsed": 4537.710762016
+      },
+      "metadata": "6a3737885ef1adc1ed965b4ad8ce34e33a55755199ee30ea8f54a71fb0134485",
+      "time": "2026-12-15T15:26:07+07:00",
+      "ack": "2026-12-15T15:26:11+07:00"
+    },
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r12-uncertain-r1",
+        "version": 1,
+        "sha256": "7d7cebdfae538d75ef8c4d49bd335c53c5335e9efffe346582a55cb3bf896bc5",
+        "private": true,
+        "gpu": false,
+        "internet": false
+      },
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "role": "uncertain",
+        "build": "45f77b4a6ba89de613f3173a40be9af814e70398060347f121de756521ac7ff3",
+        "revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+        "payload": {
+          "spectral.json": "16570c1e5b15eca9ad16c0935251672e3c1c906038cf4f952d6ac0f82f63ec2e",
+          "pq.json": "ca60998a29c3357f9d751ec7b83e4d0f243e46838638dd5329899879d6ad6303",
+          "embeddings.npz": "b190513543feec5db1142aab0b2ecd4cbbc4697f0a1d9ef7bbd818659802a956"
+        },
+        "exports": "90286e41f5f7ea52f16e302eb541545c2eae540163dc7e5fc995b564381b6ca0",
+        "clips": 560,
+        "sources": 80,
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "mass": "4f7ef3d7a5282df3497c4425ba010072dbf9f92df2fe2ac87db786b6119875c5",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "identity": {
+          "1027377_deg6": 2.384185791015625e-07,
+          "1329630_deg7": 2.384185791015625e-07,
+          "1458848_deg7": 2.980232238769531e-07,
+          "1466090_deg4": 4.172325134277344e-07,
+          "1806770_deg3": 7.152557373046875e-07,
+          "1894567_deg7": 2.980232238769531e-07,
+          "261406_deg6": 3.5762786865234375e-07,
+          "751372_deg7": 4.76837158203125e-07
+        },
+        "render_elapsed": 1531.706456822,
+        "elapsed": 4253.069361899999
+      },
+      "metadata": "3e83191694def53710c3d000bbf3431dcfe5a3a88ae13f78855292f483f420de",
+      "time": "2026-12-15T15:26:37+07:00",
+      "ack": "2026-12-15T15:26:41+07:00"
+    },
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r12-oriented-r1",
+        "version": 1,
+        "sha256": "f1485038dd8ad6e58a6e416aa2f40423e19c5e9f3c71ae4b54d279399ba62ac2",
+        "private": true,
+        "gpu": false,
+        "internet": false
+      },
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "role": "oriented",
+        "build": "90d7f53ca6e0cbbfd04f61544a295c224cffdc69975f0b96e17e5c697d64fcfa",
+        "revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+        "payload": {
+          "spectral.json": "3f182bb7240f258fd97f812271dacb1b9580e654da796a6fcb4d4ebdb789a173",
+          "pq.json": "be1b18366c52bc3536ed76746b2810de3c209cd56d5a04f131da0c83dfb81f3d",
+          "embeddings.npz": "2eb3f22506091fbb56fb5d2f2c06a4d0ac7bae0252aa1a07083dad605c4bd054"
+        },
+        "exports": "02236c52ce88c91814365e7e43898563fbab41f5dbc3251b86f8523c43b9b8f0",
+        "clips": 560,
+        "sources": 80,
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "mass": "6f6d6e3991f7ec225a193b2aab220f857f7fe8ab0e5e4b0eec24888aba23c613",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "identity": {
+          "1027377_deg6": 2.980232238769531e-07,
+          "1329630_deg7": 2.384185791015625e-07,
+          "1458848_deg7": 3.5762786865234375e-07,
+          "1466090_deg4": 4.172325134277344e-07,
+          "1806770_deg3": 9.5367431640625e-07,
+          "1894567_deg7": 3.5762786865234375e-07,
+          "261406_deg6": 2.980232238769531e-07,
+          "751372_deg7": 4.76837158203125e-07
+        },
+        "render_elapsed": 2368.88642141,
+        "elapsed": 5985.714214879
+      },
+      "metadata": "afe652398db85f7dfa77abf2d801b017c13867a2137c95c9915fcfe92955b162",
+      "time": "2026-12-15T15:27:06+07:00",
+      "ack": "2026-12-15T15:27:11+07:00"
+    },
+    {
+      "remote": {
+        "ref": "maitvng/sc203-v38-r12-uniform-r1",
+        "version": 1,
+        "sha256": "3d61cc42526a0281fd1f02038d768ec8a0a3f018f6b776c0529b561c62ea92a0",
+        "private": true,
+        "gpu": false,
+        "internet": false
+      },
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "role": "uniform",
+        "build": "1364b0e4faf9e95ee6fc2de3214decb7fc020bb27f1a10985c11d4c7a1599740",
+        "revision": "74186685cbb498329e1f1f419c5ced1101a79db0",
+        "payload": {
+          "spectral.json": "4c0266b04b170ac92e340f0b3cbe31bf01b60ec6f98b1d986b2b6d7158a3b109",
+          "pq.json": "83d7e6a8a96d26c6c100e03f279588c578217b16aaada87aad3133470113710d",
+          "embeddings.npz": "27bb03622936a23f3812f3d5b52ce86528f1a5b3a194a4f6ab89bfed626e9260"
+        },
+        "exports": "fbb26b8fdddc9e41d3d74d165d80267d54d0c2425199d18b13d7029f0f90acfc",
+        "clips": 560,
+        "sources": 80,
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "mass": "9ee474dbbe19a159e3a866a356feb9e0819ad2b2ff63c4c30169ba314bc857e7",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "identity": {
+          "1027377_deg6": 2.980232238769531e-07,
+          "1329630_deg7": 2.384185791015625e-07,
+          "1458848_deg7": 3.5762786865234375e-07,
+          "1466090_deg4": 4.172325134277344e-07,
+          "1806770_deg3": 9.5367431640625e-07,
+          "1894567_deg7": 3.5762786865234375e-07,
+          "261406_deg6": 2.980232238769531e-07,
+          "751372_deg7": 4.76837158203125e-07
+        },
+        "render_elapsed": 2477.294854331,
+        "elapsed": 6245.274541932
+      },
+      "metadata": "5b9faa0a56b6fa418347a2e98b8366a9824c36d5b48d6fe8d2a5f146dbc4cc02",
+      "time": "2026-12-15T15:29:16+07:00",
+      "ack": "2026-12-15T15:29:20+07:00"
+    }
+  ],
+  "repairs": [
+    {
+      "remote": {
+        "gpu": false,
+        "internet": false,
+        "private": true,
+        "ref": "maitvng/sc203-v38-r12-parity-r1",
+        "sha256": "dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a",
+        "version": 1
+      },
+      "time": "2026-12-15T17:26:22+07:00",
+      "ack": "2026-12-15T17:26:27+07:00",
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "registration": "25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3",
+        "build": "2aa1a403a1ba9e1b004f9c574824682fd1a4916a19b331539b427538fa7f3a49",
+        "revision": "299e3eb10d5f3627f342674b26969691b52dd082",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "accepted": false,
+        "technical": "a1a7f9c59d9bc023a5418ce3fc64741a156b77fe743c9ef5f951fd0854fbbf84",
+        "scored": 0,
+        "corrected": {},
+        "elapsed": 141.722511833
+      },
+      "diagnostics": {
+        "original": {
+          "oriented": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          },
+          "uniform": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          }
+        },
+        "rerendered": {
+          "oriented/1131072_deg7": 1.0473182846930669e-05,
+          "uniform/1131072_deg7": 1.0473182846930669e-05,
+          "oriented/1297489_deg4": 2.34536421204209e-06,
+          "uniform/1297489_deg4": 2.34536421204209e-06,
+          "oriented/1297489_deg5": 3.666648223950866e-06,
+          "uniform/1297489_deg5": 3.666648223950866e-06,
+          "oriented/1458848_deg6": 1.1840635894331406e-06,
+          "uniform/1458848_deg6": 1.1840635894331406e-06,
+          "oriented/1689626_deg7": 0.0988866107659514,
+          "uniform/1689626_deg7": 0.0988866107659514,
+          "oriented/2058135_deg2": 2.784584324953741e-06,
+          "uniform/2058135_deg2": 2.784584324953741e-06,
+          "oriented/2092930_deg3": 0.03261176581507986,
+          "uniform/2092930_deg3": 0.03261176581507986
+        },
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "accepted": false,
+        "files": {
+          "oriented": {
+            "1131072_deg7": "80f5ae4dbc0e4e7e2cc8503fbbc412b3f23341ea42f5d5a3ec8ca71f34e92cbb",
+            "1297489_deg4": "66bcf65c68b7707fa7bdfd9b54d360985b0e192b2abfa37cd7c1d714361617e4",
+            "1297489_deg5": "bcac511a472b002bb0c4a13e412c089e3751ebed96f3e8cdcf2e1d0d72f55758",
+            "1458848_deg6": "e405eb59c002a90d659487cc76877d30f680b1e9dc5e9d56431f39ee57aa851c",
+            "1689626_deg7": "2fe5ff6b96bc5102aa517e74d4156428a852767c7dff0944ca20bc5b95d4bbd8",
+            "2058135_deg2": "6597a07df7359fef51c5462c8aefe084846f5b8927fc9134f2c58a9eff7d3d1d",
+            "2092930_deg3": "e68e10c0fb04ca48c8732ddda2c0749f7d6d7de8f7d4f62a5647a5197ee82e85"
+          },
+          "uniform": {
+            "1131072_deg7": "e4f24af733abd9d83967dffad7d657e918d5ab80339d273fce35ac5a34101635",
+            "1297489_deg4": "9c1853223ca14851ce6e9ed9268ec0c3a54e4ad9a3c0aaeccfb8925732b84096",
+            "1297489_deg5": "5723909e14be9ced959fecfc5c3c708fb1f6669ca49550c82fca996f025bd709",
+            "1458848_deg6": "791765bd105000c33e8ba79b17f06dd821b31355805374ad7f9c96b6cb8115ab",
+            "1689626_deg7": "80148d3eeb0e243ede51600785895d02892bc4cbfd8aa60ba647b88ebb6d184a",
+            "2058135_deg2": "43627fb19c01af01a93c2c6a95cd4bda622c0375c77b14c581fbe232a0a1366c",
+            "2092930_deg3": "995fa4a1c2a91b9c81df6c7130296ebef3666265d57cd4f41bbf47bdd74c5718"
+          }
+        }
+      },
+      "metadata": "97f8e4afd20595ff162867fec72427e85733dfecea81df090ac571c780892f59",
+      "receipt_sha256": "3cd9e279b4c351718d1aca3df5f132fae66fa32751d36991bcc57fcbd9697d4a"
+    },
+    {
+      "remote": {
+        "gpu": false,
+        "internet": false,
+        "private": true,
+        "ref": "maitvng/sc203-v38-r12-parity-r2",
+        "sha256": "dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a",
+        "version": 1
+      },
+      "time": "2026-12-15T17:32:48+07:00",
+      "ack": "2026-12-15T17:32:53+07:00",
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "registration": "25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3",
+        "build": "2aa1a403a1ba9e1b004f9c574824682fd1a4916a19b331539b427538fa7f3a49",
+        "revision": "299e3eb10d5f3627f342674b26969691b52dd082",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "accepted": false,
+        "technical": "a1a7f9c59d9bc023a5418ce3fc64741a156b77fe743c9ef5f951fd0854fbbf84",
+        "scored": 0,
+        "corrected": {},
+        "elapsed": 155.202537694
+      },
+      "diagnostics": {
+        "original": {
+          "oriented": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          },
+          "uniform": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          }
+        },
+        "rerendered": {
+          "oriented/1131072_deg7": 1.0473182846930669e-05,
+          "uniform/1131072_deg7": 1.0473182846930669e-05,
+          "oriented/1297489_deg4": 2.34536421204209e-06,
+          "uniform/1297489_deg4": 2.34536421204209e-06,
+          "oriented/1297489_deg5": 3.666648223950866e-06,
+          "uniform/1297489_deg5": 3.666648223950866e-06,
+          "oriented/1458848_deg6": 1.1840635894331406e-06,
+          "uniform/1458848_deg6": 1.1840635894331406e-06,
+          "oriented/1689626_deg7": 0.0988866107659514,
+          "uniform/1689626_deg7": 0.0988866107659514,
+          "oriented/2058135_deg2": 2.784584324953741e-06,
+          "uniform/2058135_deg2": 2.784584324953741e-06,
+          "oriented/2092930_deg3": 0.03261176581507986,
+          "uniform/2092930_deg3": 0.03261176581507986
+        },
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "accepted": false,
+        "files": {
+          "oriented": {
+            "1131072_deg7": "80f5ae4dbc0e4e7e2cc8503fbbc412b3f23341ea42f5d5a3ec8ca71f34e92cbb",
+            "1297489_deg4": "66bcf65c68b7707fa7bdfd9b54d360985b0e192b2abfa37cd7c1d714361617e4",
+            "1297489_deg5": "bcac511a472b002bb0c4a13e412c089e3751ebed96f3e8cdcf2e1d0d72f55758",
+            "1458848_deg6": "e405eb59c002a90d659487cc76877d30f680b1e9dc5e9d56431f39ee57aa851c",
+            "1689626_deg7": "2fe5ff6b96bc5102aa517e74d4156428a852767c7dff0944ca20bc5b95d4bbd8",
+            "2058135_deg2": "6597a07df7359fef51c5462c8aefe084846f5b8927fc9134f2c58a9eff7d3d1d",
+            "2092930_deg3": "e68e10c0fb04ca48c8732ddda2c0749f7d6d7de8f7d4f62a5647a5197ee82e85"
+          },
+          "uniform": {
+            "1131072_deg7": "e4f24af733abd9d83967dffad7d657e918d5ab80339d273fce35ac5a34101635",
+            "1297489_deg4": "9c1853223ca14851ce6e9ed9268ec0c3a54e4ad9a3c0aaeccfb8925732b84096",
+            "1297489_deg5": "5723909e14be9ced959fecfc5c3c708fb1f6669ca49550c82fca996f025bd709",
+            "1458848_deg6": "791765bd105000c33e8ba79b17f06dd821b31355805374ad7f9c96b6cb8115ab",
+            "1689626_deg7": "80148d3eeb0e243ede51600785895d02892bc4cbfd8aa60ba647b88ebb6d184a",
+            "2058135_deg2": "43627fb19c01af01a93c2c6a95cd4bda622c0375c77b14c581fbe232a0a1366c",
+            "2092930_deg3": "995fa4a1c2a91b9c81df6c7130296ebef3666265d57cd4f41bbf47bdd74c5718"
+          }
+        }
+      },
+      "metadata": "cfbcc0ffd84a994a88c730be7cffd739c39ee68b9966a1110a088860dbe05b79",
+      "receipt_sha256": "b73d3aedd46a82f74a97c4878265cc86af775a8d6e8c3b830bf2b2565c320fc7"
+    },
+    {
+      "remote": {
+        "gpu": false,
+        "internet": false,
+        "private": true,
+        "ref": "maitvng/sc203-v38-r12-parity-r3",
+        "sha256": "dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a",
+        "version": 1
+      },
+      "time": "2026-12-15T17:37:10+07:00",
+      "ack": "2026-12-15T17:37:15+07:00",
+      "proof": {
+        "protocol": "09d877fb08dab3e1379e7f1064d1c9a2868708b369a1faad2bd68565c00436e8",
+        "registration": "25bafc07440bc16fbf6eff177376fa47b1aa2c703b791c27712133c26401c9a3",
+        "build": "2aa1a403a1ba9e1b004f9c574824682fd1a4916a19b331539b427538fa7f3a49",
+        "revision": "299e3eb10d5f3627f342674b26969691b52dd082",
+        "versions": {
+          "torch": "2.11.0+cpu",
+          "numpy": "2.1.3",
+          "audiobox-aesthetics": "0.0.4",
+          "laion-clap": "1.1.7",
+          "librosa": "0.11.0",
+          "soundfile": "0.14.0",
+          "scikit-image": "0.25.2"
+        },
+        "accepted": false,
+        "technical": "a1a7f9c59d9bc023a5418ce3fc64741a156b77fe743c9ef5f951fd0854fbbf84",
+        "scored": 0,
+        "corrected": {},
+        "elapsed": 176.623504487
+      },
+      "diagnostics": {
+        "original": {
+          "oriented": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          },
+          "uniform": {
+            "1131072_deg7": 1.0473182846930669e-05,
+            "1297489_deg4": 2.34536421204209e-06,
+            "1297489_deg5": 3.666648223950866e-06,
+            "1458848_deg6": 1.1840635894331406e-06,
+            "1689626_deg7": 0.0988866107659514,
+            "2058135_deg2": 2.784584324953741e-06,
+            "2092930_deg3": 0.03261176581507986
+          }
+        },
+        "rerendered": {
+          "oriented/1131072_deg7": 1.0473182846930669e-05,
+          "uniform/1131072_deg7": 1.0473182846930669e-05,
+          "oriented/1297489_deg4": 2.34536421204209e-06,
+          "uniform/1297489_deg4": 2.34536421204209e-06,
+          "oriented/1297489_deg5": 3.666648223950866e-06,
+          "uniform/1297489_deg5": 3.666648223950866e-06,
+          "oriented/1458848_deg6": 1.1840635894331406e-06,
+          "uniform/1458848_deg6": 1.1840635894331406e-06,
+          "oriented/1689626_deg7": 0.0988866107659514,
+          "uniform/1689626_deg7": 0.0988866107659514,
+          "oriented/2058135_deg2": 2.784584324953741e-06,
+          "uniform/2058135_deg2": 2.784584324953741e-06,
+          "oriented/2092930_deg3": 0.03261176581507986,
+          "uniform/2092930_deg3": 0.03261176581507986
+        },
+        "tests": {
+          "joint": 0.0,
+          "uncertain": 1.077958030714996e-07,
+          "oriented": 0.0,
+          "uniform": 1.077958030714996e-07
+        },
+        "accepted": false,
+        "files": {
+          "oriented": {
+            "1131072_deg7": "80f5ae4dbc0e4e7e2cc8503fbbc412b3f23341ea42f5d5a3ec8ca71f34e92cbb",
+            "1297489_deg4": "66bcf65c68b7707fa7bdfd9b54d360985b0e192b2abfa37cd7c1d714361617e4",
+            "1297489_deg5": "bcac511a472b002bb0c4a13e412c089e3751ebed96f3e8cdcf2e1d0d72f55758",
+            "1458848_deg6": "e405eb59c002a90d659487cc76877d30f680b1e9dc5e9d56431f39ee57aa851c",
+            "1689626_deg7": "2fe5ff6b96bc5102aa517e74d4156428a852767c7dff0944ca20bc5b95d4bbd8",
+            "2058135_deg2": "6597a07df7359fef51c5462c8aefe084846f5b8927fc9134f2c58a9eff7d3d1d",
+            "2092930_deg3": "e68e10c0fb04ca48c8732ddda2c0749f7d6d7de8f7d4f62a5647a5197ee82e85"
+          },
+          "uniform": {
+            "1131072_deg7": "e4f24af733abd9d83967dffad7d657e918d5ab80339d273fce35ac5a34101635",
+            "1297489_deg4": "9c1853223ca14851ce6e9ed9268ec0c3a54e4ad9a3c0aaeccfb8925732b84096",
+            "1297489_deg5": "5723909e14be9ced959fecfc5c3c708fb1f6669ca49550c82fca996f025bd709",
+            "1458848_deg6": "791765bd105000c33e8ba79b17f06dd821b31355805374ad7f9c96b6cb8115ab",
+            "1689626_deg7": "80148d3eeb0e243ede51600785895d02892bc4cbfd8aa60ba647b88ebb6d184a",
+            "2058135_deg2": "43627fb19c01af01a93c2c6a95cd4bda622c0375c77b14c581fbe232a0a1366c",
+            "2092930_deg3": "995fa4a1c2a91b9c81df6c7130296ebef3666265d57cd4f41bbf47bdd74c5718"
+          }
+        }
+      },
+      "metadata": "23ab922c7a05497df8d17db8f32c716524ea9a8933a0b5813b976bad26003806",
+      "receipt_sha256": "fcf06b1b9ec01bbbe6c47df76626df9d32cfb36462918b402af642fca7b8aace"
+    }
+  ],
+  "cpu_worker_wall_seconds": 21495.317434741002,
+  "gpu_seconds": 0,
+  "status": "technical_hold",
+  "accepted_attempt": null,
+  "affected_controls": [
+    "oriented",
+    "uniform"
+  ],
+  "affected_ids": [
+    "1131072_deg7",
+    "1297489_deg4",
+    "1297489_deg5",
+    "1458848_deg6",
+    "1689626_deg7",
+    "2058135_deg2",
+    "2092930_deg3"
+  ],
+  "valid_original_rows": 2226,
+  "scope": "Original waveform and repair receipts only. No paired estimates or selection."
+}

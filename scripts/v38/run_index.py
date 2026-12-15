@@ -37,6 +37,10 @@ def entries(through=None):
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
     roots=sorted({p.rsplit('/',1)[0] for p in paths
                   if re.fullmatch(BASE+r'/(?:r0[6-9]|r[1-9]\d+|screen\d+)/result\.json',p)})
+    holds={p.rsplit('/',1)[0] for p in paths if p==BASE+'/r12/parity.json' and
+           record(p)[0]['status']=='technical_hold'}
+    check(not holds.intersection(roots),'Technical hold also reported as a scored round')
+    roots=sorted([*roots,*holds])
     if through:
         check(re.fullmatch(r'r[0-9]{2,}',through) and BASE+'/'+through in roots,'Missing completed round')
         roots=[r for r in roots if r.split('/')[-1].startswith('screen') or
@@ -46,10 +50,13 @@ def entries(through=None):
         name=root.split('/')[-1]
         kind='detector' if name.startswith('screen') else ('diagnostic' if name=='r09' else 'restoration')
         screen=kind=='detector'
-        recname='receipt.json' if screen else 'receipts.json'
+        hold = root in holds
+        if hold:
+            kind = 'technical_hold'
+        recname='parity.json' if hold else ('receipt.json' if screen else 'receipts.json')
         cfg,reg,registration=record(root+'/protocol.json')
         rec,proofrev,proofsha=record(root+'/'+recname)
-        result,revision,sha=record(root+'/result.json')
+        result,revision,sha=(rec,'','') if hold else record(root+'/result.json')
         check(rec['protocol_commit']==reg and result['protocol']==registration,name+' registration')
         check(cfg.get('id',cfg.get('run_id'))==name,name+' identifier')
         registered=datetime.fromisoformat(git('log','-1','--format=%cI',reg).decode().strip())
@@ -62,7 +69,15 @@ def entries(through=None):
             for report in repairs:
                 check(report['proof']['revision']==fix_rev and report['proof']['registration']==fix_hash,
                       'repair registration')
-            systems=systems[:-1]+repairs+systems[-1:]
+            if hold:
+                check(len(repairs)==3 and all(not j['proof']['accepted'] and j['proof']['scored']==0
+                      and not j['proof']['corrected'] for j in repairs),'Unresolved repair evidence')
+                check(rec['accepted_attempt'] is None and rec['repair']==fix_hash and
+                      rec['repair_commit']==fix_rev,'Hold binding')
+                check([j['proof']['role'] for j in systems]==cfg['renders'],'Missing original waveform')
+                systems=systems+repairs
+            else:
+                systems=systems[:-1]+repairs+systems[-1:]
         # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
         refs={row.get('remote',row)['ref'] for row in systems}
         denied=set()
@@ -75,8 +90,11 @@ def entries(through=None):
                 if (m:=re.match(r'^- [\dT:+-]+ ([\w-]+/sc203-v38-'+name+r'-[\w-]+) · ',line))}
         check(not refs&denied and listed==refs|denied,name+' lease coverage')
         check(systems and rec.get('gpu_seconds',0)==0,name+' unexpected GPU use')
-        final=systems[-1]['proof']
-        check(final.get('payload',final.get('result_sha256'))==sha,name+' result digest')
+        if hold:
+            check(len(repairs)==3 and len(systems)==7,name+' hold coverage')
+        else:
+            final=systems[-1]['proof']
+            check(final.get('payload',final.get('result_sha256'))==sha,name+' result digest')
         seconds=sum(j['proof']['elapsed'] for j in systems)
         check(math.isclose(seconds,rec.get('cpu_worker_wall_seconds',rec.get('worker_seconds',seconds)),
                            rel_tol=1e-10),name+' time mismatch')

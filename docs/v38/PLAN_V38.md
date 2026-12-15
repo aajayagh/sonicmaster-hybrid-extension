@@ -31,3 +31,7 @@ Chỉ thử thêm một lần bộ chọn học trên dữ liệu ngoài fold v�
 ## Kiểm công cụ nguồn trong thời gian R12
 
 Screen01 đạt các ca định trước nhưng thất bại khi lệch lưới tốc độ và trùng một phần. Screen02 kiểm một thay đổi có đối chứng lồng nhau trên các mã nội bộ khác. Không mở thêm nguồn xác nhận, không tính vòng kỹ thuật này thành một lần phát triển hệ phục hồi. Sau bước này ưu tiên tuyệt đối thu, xác minh và đánh giá R12. Không mở tiếp nhiều biến thể bộ lọc nếu chưa có ứng viên R3.
+
+## Sau R12
+
+[R12 chưa kết luận](SELF_REVIEW_R12.md). Không lặp sửa. Chuẩn bị R13 dùng năm mô hình ngoài fold, kiểm SHA và phân hoạch nguồn trước khi cho phép học. Học mức hiệu chỉnh có giới hạn theo thời gian và tần số. Đối chiếu các cách bỏ thông tin và tất cả chính sách đã kiểm qua R11 ở cùng PQ. Chỉ đăng ký và chạy phép so phát triển. Nếu không đạt, đánh giá lại cơ chế và giá trị khoa học của việc đổi mục tiêu nghiên cứu trước khi mở vòng mới.

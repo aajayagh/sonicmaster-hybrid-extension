@@ -165,3 +165,9 @@ Tập phát triển được dùng lại, 80 nguồn và 560 đoạn. Cả 4/4 q
 ## Screen02 · Kiểm công cụ sau screen01
 
 Truy vấn từ 120 nguồn khác trong 420 bản phát triển dùng cho huấn luyện. So với 500 crop cũ. Tám ca đã định trước đều 120/120. Chênh tỷ lệ khi tăng tốc giữa các nút so grid78 là 0,9000 [0,8417 … 0,9500]. Không có cờ khác ID. Dương trong phạm vi kiểm kỹ thuật, không chứng minh khả năng khái quát, không phải R3 hoặc vòng chấm phục hồi. [Chi tiết](R3_SOURCE_AUDIT.md). [Đăng ký](../../artifacts/10_extension/v5/post_c3b/screen02/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen02/result.json) · [Toàn bộ so sánh](../../artifacts/10_extension/v5/post_c3b/screen02/summary.csv) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json)
+
+## R12 · Phân bố cùng mức thay đổi trên phổ phức
+
+| Câu hỏi | Dữ liệu đã chạm | Kết quả | CI và kết luận | Nguồn |
+|---|---|---|---|---|
+| Đặt thay đổi tại vùng mơ hồ của X và rõ hướng của S có tăng SSIM ở cùng PQ? | Val phát triển cũ, 80 nguồn, 560 đoạn, bốn đầu ra gốc đã chấm riêng | 7 ID thuộc 6 nguồn trong mỗi đối chứng oriented và uniform vượt ngưỡng tương đối 10⁻⁶. Cả 3 lượt sửa cùng sai lệch, 0 hàng được chấm lại | Chưa có phép so cặp, chưa tính CI. Giữ vì lỗi kỹ thuật, không xét chọn. Không tái dùng làm xác nhận | [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r12/protocol.json) · [Sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json) · [Phản biện](SELF_REVIEW_R12.md) |

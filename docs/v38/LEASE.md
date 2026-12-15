@@ -175,3 +175,13 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 ## Đã thu screen02
 
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen02/receipt.json) · 1 phiên CPU riêng tư tại chủ gốc, 482,4213 giây trong worker. 0 GPU, không cấp quyền hoặc đưa dữ liệu ra ngoài. Đã kiểm đủ 36 hàng trong bảng. Không gửi lại.
+
+- 2026-12-15T17:26:22+07:00 maitvng/sc203-v38-r12-parity-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 2.86983 giờ GPU. SHA-256 dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a.
+
+- 2026-12-15T17:32:48+07:00 maitvng/sc203-v38-r12-parity-r2 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 2.86983 giờ GPU. SHA-256 dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a.
+
+- 2026-12-15T17:37:10+07:00 maitvng/sc203-v38-r12-parity-r3 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 2.86983 giờ GPU. SHA-256 dc2b2f2aeff39f3cf81f0017b15e54216d4d0e9d02998c47830bd09850af181a.
+
+## Đã kết thúc phần kỹ thuật R12
+
+[Bốn phiên gốc và ba lần sửa](../../artifacts/10_extension/v5/post_c3b/r12/parity.json) dùng tổng cộng 21.495,3174 giây tính theo đồng hồ worker CPU, không tính khởi động hoặc xếp hàng. Ba lượt sửa lần lượt 141,7225, 155,2025 và 176,6235 giây. Cả ba scored=0. Không dùng GPU. Không cấp quyền, chưa đưa embedding lên, không có phiên FAD hay gộp kết quả. Không gửi lại.

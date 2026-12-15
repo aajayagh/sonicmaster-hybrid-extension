@@ -152,3 +152,9 @@ Vòng này thêm 15 biến thể, gồm 4 ứng viên và 11 đối chứng. V38
 [Bộ lọc phát hiện trùng](R3_SOURCE_AUDIT.md) nhận đúng 80/80 bản ở từng ca bắt buộc. Khi đổi tốc độ lệch lưới chỉ còn 3/80, khi chỉ trùng ba giây giữa còn 0/80. Không dùng bộ lọc này một mình để xác nhận nguồn mới. Chỉ số này thuộc kiểm kỹ thuật phát triển, không phải điểm của V5.
 
 Screen02 thử lại với các mã truy vấn phát triển khác, giữ ngưỡng, tăng số vị trí và hệ số tốc độ. Bộ lọc chính đạt 120/120 ở cả tám ca, không có cờ khác mã. Chưa kiểm toàn bộ bài nhạc hay biến đổi tùy ý. [Giới hạn](SELF_REVIEW_SCREEN02.md). Không tính vào số ứng viên. Chưa có dữ liệu xác nhận độc lập mới.
+
+## R12 · Chênh lệch năng lượng đích giữa các phiên
+
+**Chưa thể kết luận tác dụng của mặt nạ phổ.** Trên 560 đoạn của 80 bản thu Val, có bảy đoạn thuộc sáu bản thu ở mỗi đối chứng oriented và uniform lệch quá ngưỡng 10⁻⁶ so với joint. Ba lần dựng lại có cùng sai lệch lớn nhất 0,09888661. Đây là tỷ lệ sai khác năng lượng đích trước tổng hợp. Không suy ra chênh lệch chất lượng nghe. Cả ba lần sửa dừng trước khi chấm. Giữ nguyên mọi nguồn và dừng phép so theo [đăng ký sửa](../../artifacts/10_extension/v5/post_c3b/r12/repair.json).
+
+Đến hết R12 có bảy vòng phát triển đã khởi động. Sáu vòng đầu đã phân tích 104 biến thể, gồm 22 ứng viên, 80 đối chứng và hai lựa chọn chẩn đoán. Trong 20 biến thể R12 đăng ký thêm, đã dựng và chấm riêng bốn đầu ra nền, 16 luật theo ngưỡng chưa đánh giá. Như vậy có tổng cộng 124 biến thể đăng ký, 108 đã thử ở ít nhất một bước đo và 104 đã phân tích đầy đủ. Không tính 14 hàng dựng lại thành biến thể. Chưa có ứng viên cho xác nhận độc lập. [Kiểm tra riêng](SELF_REVIEW_R12.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r12/parity.json).
