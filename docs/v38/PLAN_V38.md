@@ -39,3 +39,7 @@ Screen01 đạt các ca định trước nhưng thất bại khi lệch lưới 
 ## Phân tích song song với R13
 
 Giữ ưu tiên tuyệt đối cho việc thu kết xuất R13, kiểm đủ điều kiện rồi xử lý FAD, thu quyền và tự phản biện. R14 là bước chẩn đoán độc lập ở cấp phát triển với [các mốc đã có của R09 và R11](SELF_REVIEW_R14_DESIGN.md). Không cần kết quả R13 để xác định câu hỏi hoặc đo R14. Không thay biên đối chứng của bất kỳ ứng viên nào. Chỉ dùng R14 để phân biệt hạn chế do hai lựa chọn đầu ra với hạn chế do chi phí giữ các ngưỡng chung. Kết luận về một bộ chọn triển khai vẫn cần đủ R2 và R3.
+
+## Sau R13 và R14
+
+Không mở lại cặp A0 và k05 với nhiều ngưỡng hơn. Bằng chứng R13 đòi hỏi đối chứng có cùng bộ chỉnh mà không gắn bộ chọn. Bước tiếp theo nghiên cứu đổi dấu chung và hoán đổi kênh của cặp đã căn chỉnh, so với các phép trung bình riêng và cùng ngân sách dự đoán. Giữ bộ chỉnh đóng băng, kiểm thay đổi thực tế so với đúng đầu ra paired và các chính sách y. Không dùng kết quả R14 để xét phương pháp R13. Đăng ký R15 mới trước phép đo. Chỉ xét xác nhận mới sau khi qua phép so R2 và phản biện.

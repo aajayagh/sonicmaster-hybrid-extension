@@ -184,3 +184,16 @@ Tập phát triển Val đã dùng, 80 nguồn và 560 đoạn. Phép đo mới 
 | t75k5 | +0,001487 | [+0,000140 … +0,001803] | 7143 | 2857 | +0,001301 … +0,001522 |
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r14/result.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · [Phản biện](SELF_REVIEW_R14.md)
+
+## R13 · Tách lợi ích chỉnh phổ và lợi ích của quyết định giữ clip
+
+Dữ liệu đã chạm gồm 420 nguồn train, 2.940 đoạn ngoài fold và 80 nguồn Val, 560 đoạn đã dùng ở các vòng trước. Đo mới bốn nhánh gồm 2.240 kết xuất, 16 luật có ngưỡng và so với toàn bộ 114 hệ cũ. Không có dữ liệu mới để xác nhận. Kết quả dương mô tả ở 24 cặp cùng ngưỡng. Chưa xác lập vượt biên cùng PQ. Đủ 10.000 lượt bootstrap ghép theo nguồn, seed 42.
+
+| Ứng viên | ΔPQ so A0 [KTC 95%] | ΔSSIM so A0 [KTC 95%] | ΔSSIM cùng PQ [KTC 95%] | Cận dưới hiệu chỉnh |
+|---|---:|---:|---:|---:|
+| y40k5 | −0,014195 [−0,046684 … +0,011140] | +0,181540 [+0,167476 … +0,195406] | +0,001295 [−0,004512 … +0,003499] | −0,006933 |
+| y50k5 | −0,022760 [−0,056233 … +0,004004] | +0,185622 [+0,171627 … +0,199552] | −0,003599 [−0,007861 … −0,000652] | −0,008859 |
+| y65k5 | −0,025769 [−0,059701 … +0,002015] | +0,189486 [+0,175846 … +0,203112] | −0,002889 [−0,004514 … −0,000162] | −0,004836 |
+| y75k5 | −0,027375 [−0,061006 … +0,000559] | +0,191469 [+0,177844 … +0,205010] | −0,001853 [−0,002465 … +0,000365] | −0,002743 |
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) · [Huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r13/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r13/review_tables.md) · [Phản biện](SELF_REVIEW_R13.md)

@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có phương pháp V38 nào được xác nhận. [V37](../v37/NO_C4_REPORT.md) kết thúc với hai tiêu chí không đạt. Trong sáu vòng phát triển đã kiểm qua R11, cả 22 ứng viên đạt các ngưỡng điểm trên Val. Chưa ứng viên nào chứng minh được lợi thế tại cùng PQ.
+Chưa có cấu hình V5 đủ bằng chứng xác nhận độc lập. Qua R14, cả 26 ứng viên đã phân tích đầy đủ đều đạt ngưỡng điểm Val, nhưng chưa có ứng viên vượt đối chứng ở cùng PQ theo cận đã đăng ký. R12 dừng ở bước kỹ thuật. R14 là chẩn đoán. Xem [kết quả R13](SELF_REVIEW_R13.md) và [giới hạn của phép so](SELF_REVIEW_R14.md).
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -175,3 +175,22 @@ Tại điểm gốc, thêm cổng vào hỗn hợp đối chứng không làm gi
 R14 là vòng phát triển thứ chín theo thứ tự đăng ký. Vẫn 144 biến thể đăng ký mới tính từ R06 đến R14, gồm cả R13 đang đánh giá và R12 thiếu phép so. R14 không thêm hệ nào. Bốn truy vấn dùng lại các mức PQ R09 với tập đối chứng lớn hơn. Chưa có bằng chứng độc lập.
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r14/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r14/result.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r14/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · [Phản biện](SELF_REVIEW_R14.md)
+
+## R13 · Hiệu chỉnh học từ dự đoán ngoài fold
+
+**Học chỉnh phổ cải thiện cả PQ và SSIM so với sáu cách xử lý ở cùng quyết định giữ đoạn, nhưng chưa chứng minh giá trị tăng thêm của bộ chọn ở cùng PQ.** Không nâng đối chứng thành ứng viên. Dữ liệu chỉ dùng cho phát triển.
+
+Từ 420 bản thu train với 2.940 đoạn, mỗi mô hình cơ sở dự đoán trên 84 bản chưa dùng để học hoặc chọn epoch của chính nó. Hồi quy học phần dư log công suất cục bộ của bản sạch trên 24 dải. Giữ lõi M0, không đưa PQ hay nhãn suy hao vào bộ học. Chấm 2.240 đầu ra của bốn nhánh trên 560 đoạn của 80 bản thu Val, tạo thêm 16 luật trả về A0 theo ngưỡng. So với 130 đối chứng. KTC ghép theo nguồn, 10.000 lượt, seed 42.
+
+| Ứng viên | ΔPQ so A0 [KTC 95%] | ΔSSIM so A0 [KTC 95%] | ΔSSIM cùng PQ [KTC 95%] | Cận dưới hiệu chỉnh |
+|---|---:|---:|---:|---:|
+| y40k5 | −0,014195 [−0,046684 … +0,011140] | +0,181540 [+0,167476 … +0,195406] | +0,001295 [−0,004512 … +0,003499] | −0,006933 |
+| y50k5 | −0,022760 [−0,056233 … +0,004004] | +0,185622 [+0,171627 … +0,199552] | −0,003599 [−0,007861 … −0,000652] | −0,008859 |
+| y65k5 | −0,025769 [−0,059701 … +0,002015] | +0,189486 [+0,175846 … +0,203112] | −0,002889 [−0,004514 … −0,000162] | −0,004836 |
+| y75k5 | −0,027375 [−0,061006 … +0,000559] | +0,191469 [+0,177844 … +0,205010] | −0,001853 [−0,002465 … +0,000365] | −0,002743 |
+
+Tất cả 24 so sánh cùng ngưỡng với t, v, w, c, e và i có khoảng danh nghĩa dương cho PQ và SSIM. Đây là các phép so phụ có chung dữ liệu. Trung bình SSIM qua bốn mức là 0,785143 ở y và 0,784432 ở t. Không suy ra khác biệt nghe thấy. Đối chứng paired dùng bộ chỉnh trên mọi clip có ΔPQ +0,019057 và ΔSSIM +0,002391 so M0. Nó có mặt trong cả bốn đoạn thẳng tối ưu. Mốc y40k5 giữ hiệu dương qua 80 lần bỏ nguồn nhưng chưa đạt cận bootstrap. Ba mốc còn lại có hiệu âm qua mọi lần bỏ nguồn. Đủ 10.000 lượt có miền ở cả bốn so sánh chính. Mọi nguồn được giữ trong điểm gốc.
+
+Qua chín vòng R06–R14, 144 biến thể đã đăng ký, 128 được đo ít nhất một phần, 124 đã phân tích đầy đủ gồm 26 ứng viên, 96 đối chứng và hai lựa chọn chẩn đoán. R14 kết thúc trước R13 và không đưa các hệ mới của R13 vào tối ưu. Các kết quả R13 không thay quyết định của R14.
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r13/protocol.json) · [Huấn luyện](../../artifacts/10_extension/v5/post_c3b/r13/training.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r13/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r13/review_tables.md) · [Phản biện](SELF_REVIEW_R13.md)

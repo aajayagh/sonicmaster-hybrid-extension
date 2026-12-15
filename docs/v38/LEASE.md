@@ -215,3 +215,25 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 ## R14 · Đã thu
 
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r14/receipts.json) · một phiên CPU riêng tư, 241.1564 giây trong worker, 0 GPU. Không huấn luyện, không mở quyền hoặc tạo bộ dữ liệu mới. Không gửi lại.
+
+- 2026-12-15T20:16:50+07:00 hoangan269/sc203-v38-r13-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 f3106cfd8a453a9a8c26914c5b5d6c7e96d883d707b6a16f054ba83f30646041.
+
+- 2026-12-15T20:17:19+07:00 hoangan269/sc203-v38-r13-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 7d8d98e6d56ef3b45fa0ca9c4aa079f9035e588f36a562ca609693cff7f2626e.
+
+- 2026-12-15T20:18:13+07:00 doanemily/sc203-v38-r13-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 979c65cd92ed1a930c0b3ab760d0ef2895b20ede315a3bdbab683de854e3145d.
+
+- 2026-12-15T20:18:51+07:00 doanemily/sc203-v38-r13-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 83910f2baefd996e89c8c25dd158f3eede00bd55edeacea515a15da2806919c6.
+
+- 2026-12-15T20:20:49+07:00 nthkhanh/sc203-v38-r13-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 c26da6501ab49453fb96bb6486def4c6e129baf78fdd43c711e14c5f5648c5af.
+
+- 2026-12-15T20:21:05+07:00 nthkhanh/sc203-v38-r13-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 182731a22119e19e7ce4e1f0c9d8b6a9c4e70d8ff960ea3061d40e249560956b.
+
+- 2026-12-15T20:21:21+07:00 hngnguynqucc/sc203-v38-r13-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 4945ca6ff6078fd01c8a03d0048e898303f82070dde47d1d15a416552bb61a6f.
+
+- 2026-12-15T20:21:29+07:00 hngnguynqucc/sc203-v38-r13-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 75fcb6c10cd2425a36e803dc9144beebedf4cfc95bc4da0144ffc5be5f8f48ae.
+
+- 2026-12-15T20:39:34+07:00 maitvng/sc203-v38-r13-summary-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 1.55872 giờ GPU. SHA-256 1560397ea4c892832cb3bdc9c398240431dd8e5a160a4e3c20fd11bbe77e1523.
+
+## R13 · Khép đủ 19 phiên
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r13/receipts.json) gồm 5 phiên GPU dùng 1159.0962 giây và 14 phiên CPU dùng 20666.5313 giây trong worker. Bao gồm năm fold và fit trong biên nhận huấn luyện đã báo, không cộng hai lần. Tám phần FAD trên bốn tài khoản, gói riêng 14415871 và 14417074. Hai quyền crop và bốn quyền embedding được thu hồi, cả sáu lần đọc sau đó đều trả 403. Phiên gộp riêng v1 đã thu và kiểm. Không gửi lại.
