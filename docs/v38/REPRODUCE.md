@@ -49,7 +49,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách 87 phiên qua R14, gồm hai lần kiểm công cụ](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r14 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục.
+[Danh sách 89 phiên qua R14, gồm bốn phiên kiểm công cụ của screen01–03](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r14 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
 
 ## Kiểm kết quả riêng trên máy điều phối
 

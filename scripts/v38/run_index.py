@@ -114,6 +114,41 @@ def entries(through=None):
                 systems=systems[:-1]+repairs+systems[-1:]
         # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
         refs={row.get('remote',row)['ref'] for row in systems}
+        if name=='r16':
+            failed,failed_rev,failed_hash=record(root+'/failure_onlyx16.json')
+            fix,fix_rev,fix_hash=record(root+'/repair_onlyx16.json')
+            first=failed['remote']
+            old=first['ref']
+            check(failed['protocol']==fix['parent']==registration and failed['revision']==fix['registration']==reg,
+                  'R16 repair parent')
+            check(fix['old_ref']==old and fix['old_hash']==first['sha256'] and fix['build']==failed['build'],
+                  'R16 failed job')
+            check(failed['scored']==failed['output_files']==0 and failed['worker_seconds'] is None and
+                  failed['status']=='ERROR' and first['private'] and not first['gpu'] and not first['internet'] and
+                  first['version']==1 and old not in refs|seen,'R16 pre-scoring hold')
+            check(registered<=datetime.fromisoformat(failed['lease'])<=datetime.fromisoformat(failed['acknowledged'])
+                  <=datetime.fromisoformat(failed['checked'])<=datetime.fromisoformat(fix['registered_vn']),
+                  'R16 failure chronology')
+            check(sum(old+' · CPU' in x and failed['lease'] in x and first['sha256'] in x for x in lease)==1,
+                  'R16 first lease')
+            check(rec['failure']==fix['failure']==failed_hash and rec['amendment']==fix_hash and
+                  fix['ref'] in refs and rec['unmetered_reserve_seconds']==3600 and
+                  rec['cpu_worker_wall_seconds']+3600<cfg['compute']['cpu_hours_max']*3600,'R16 repair binding')
+            replacement,=[j for j in systems if j['remote']['ref']==fix['ref']]
+            check(replacement['proof']['role']==failed['role']==fix['role']=='onlyx16' and
+                  replacement['proof']['network_sha']==failed['network'] and
+                  replacement['remote']['sha256']==fix['new_hash'] and
+                  replacement['proof']['build']==failed['build'],'R16 model or package changed')
+            seen.add(old)
+            refs.add(old)
+            yield dict(run_id=name,scope='base_export_error',owner=failed['owner'],slug=old.split('/')[-1],
+                       lease_vn=failed['lease'],ack_vn=failed['acknowledged'],cpu_worker_seconds='',gpu_seconds=0,
+                       protocol_path=root+'/protocol.json',protocol_commit=reg,protocol_sha256=registration,
+                       kernel_sha256=first['sha256'],package_build_sha256=failed['build'],
+                       split_sha256=cfg['data']['split_sha'],roster_sha256=cfg['data']['metadata_registry'],
+                       baseline_checkpoint_sha256=cfg['model']['checkpoint_sha256'],baseline_seed=cfg['model']['seed'],
+                       bootstrap_seed='',weights_sha256='',receipt_path=root+'/failure_onlyx16.json',
+                       receipt_commit=failed_rev,receipt_sha256=failed_hash,result_commit='',result_sha256='')
         if precheck:
             refs.add(precheck['owner']+'/'+precheck['slug'])
             check(cfg['repair']['failure']==rec['prior_error']==precheck['receipt_sha256']
@@ -216,15 +251,16 @@ def entries(through=None):
             matches=[line for line in lease if ref+' · ' in line and when in line and kernel in line]
             check(len(matches)==1,ref+' lease mismatch')
             model=cfg.get('model',{})
-            is_repair=j in repairs
+            is_repair=j in repairs or (name=='r16' and ref==fix['ref'])
             if is_repair:
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
+            recovery_file='repair_onlyx16.json' if name=='r16' else 'repair.json'
             new_fit=name=='r13' and (is_fold or p['role']=='fit')
             scope='technical_repair' if is_repair else ('training' if new_fit or quantile_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
-                       protocol_path=root+('/repair.json' if is_repair else '/'+filename),
+                       protocol_path=root+'/'+(recovery_file if is_repair else filename),
                        protocol_commit=fix_rev if is_repair else reg,protocol_sha256=fix_hash if is_repair else registration,
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],

@@ -269,3 +269,35 @@ Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, khôn
 - 2026-12-15T23:01:40+07:00 gianghuongtruong/sc203-v38-screen03-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.86607 giờ GPU. SHA-256 6ea34b221566b4b854729cee751c0964ac80395912528281177219e40c7fdfeb.
 
 [screen03-r2](../../artifacts/10_extension/v5/post_c3b/screen03/receipt.json) đã kiểm v1 riêng tư, không kết nối mạng và không gắn dữ liệu ngoài. Thời gian trong worker 0.7217383700000255 giây CPU. Không mở quyền tạm. Cả r1 và r2 đã kết thúc. Chỉ r2 có tệp kết quả. Không chạy lại.
+
+- 2026-12-15T23:30:41+07:00 maitvng/sc203-v38-r16-n100k5-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 7f40cbfbe809163c7d57a3d7d3faa093ee08f8032e5ba8c3f6a30a0e3cc8f6c0.
+
+- 2026-12-15T23:41:01+07:00 maitvng/sc203-v38-r16-h100k5-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 089847b59dd3b03b9d5c9649fd360d1d2bee99f853b058ece6d3f2806364e2be.
+
+- 2026-12-15T23:42:18+07:00 maitvng/sc203-v38-r16-onlyx16-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 3cebf4ff619d8b8f46644efa74ebfc07f962b97a80afec6436d7e4601205e3f6.
+
+- 2026-12-15T23:44:13+07:00 maitvng/sc203-v38-r16-onlys16-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 7133d4b033b8af12730d5ae39276545b5f422db957e4a4ce99aa9b8ffe28c5c6.
+
+- 2026-12-15T23:48:19+07:00 maitvng/sc203-v38-r16-fixed16-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 0aa3f84fe1c181894b9c2feef165ef26174f3e1e698f6f56d6006182fc717016.
+
+[R16 onlyx16-r1](../../artifacts/10_extension/v5/post_c3b/r16/failure_onlyx16.json) có xác nhận gửi v1, API trả ERROR ở phép đối chiếu mã băm tệp nền, 0 đầu ra và chưa chấm. Không có bộ đếm của worker. Giữ riêng phiên lỗi, dự phòng 1 giờ trong ngân sách ban đầu. Không tính thời gian dự phòng là chi phí thực.
+
+- 2026-12-15T23:54:22+07:00 hoangan269/sc203-v38-r15-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 86521e2c71b7098dde2879c0e36149b1302f15e1a3307eeca0df7d00bfe8c29a.
+
+- 2026-12-15T23:54:42+07:00 hoangan269/sc203-v38-r15-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 a1eb36b13bf360783834950150dd07f8ed5216a674bac3c94c55e3574a871476.
+
+- 2026-12-15T23:55:14+07:00 doanemily/sc203-v38-r15-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 ee9d83d643452c7480e2e816b2db4bafb46a980d64879469daa18c5c23e28032.
+
+- 2026-12-15T23:55:35+07:00 doanemily/sc203-v38-r15-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 041a2c9a5c2e2af79773d71f95d320dd38242d36b03afdebcd220c5443fd251a.
+
+- 2026-12-15T23:56:03+07:00 nthkhanh/sc203-v38-r15-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 4d9acdc9ea697cc715baa070b1fff312a8284acb5fde3578b2ce129897b5e81d.
+
+- 2026-12-15T23:56:21+07:00 nthkhanh/sc203-v38-r15-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 2d4403d202133c56f79de51de8292e776cccbfc234e41759bdc353609f65e2e6.
+
+- 2026-12-15T23:57:16+07:00 hngnguynqucc/sc203-v38-r15-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 64da5d684eb4760862e313b6237a78ee64afc1394da6a3477ecd281ca40949c2.
+
+- 2026-12-15T23:57:27+07:00 hngnguynqucc/sc203-v38-r15-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 90a49b3c3e1488f023aa476c2adc2ebe4989d0578b6fde67623b29a666d7c6dc.
+
+- 2026-12-16T00:01:29+07:00 maitvng/sc203-v38-r15-summary-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.35270 giờ GPU. SHA-256 80f8c9ad8edbc39116985281d2c5b5cd5904a717f822fdd5d7186c2734f0e2ba.
+
+R15 đã đóng bốn quyền đọc embedding tạm. Lần đọc sau thu hồi đều trả 403. Một lần hỏi trạng thái part4 bị 403 trong lúc chuyển hồ sơ, đã xác minh thành công đúng phiên và SHA khi dùng lại đúng chủ, không gửi lại. Chủ gốc xác nhận riêng tư, 0 cộng tác viên. [Nhật ký cấp và thu hồi](ACCESS.jsonl).

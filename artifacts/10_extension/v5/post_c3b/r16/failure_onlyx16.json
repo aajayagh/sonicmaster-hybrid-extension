@@ -1,0 +1,29 @@
+{
+  "role": "onlyx16",
+  "remote": {
+    "ref": "maitvng/sc203-v38-r16-onlyx16-r1",
+    "version": 1,
+    "sha256": "3cebf4ff619d8b8f46644efa74ebfc07f962b97a80afec6436d7e4601205e3f6",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "revision": "cfe79cea54eeccd77f36ffe2c51e781db607ee51",
+  "protocol": "b79dd1537457ff03ed005f6cee8860d79facae95d33b2396cdf8b3a4c86f8eff",
+  "metadata": "84bfdd4213aac9c38ae19a0b4834f454ca01fa19c4173eab46205a82c8bb0670",
+  "build": "6a97e02f32d147d341822d3734ac6264cd42f0d259b31f6d77db7c86ebf7b8a6",
+  "owner": "maitvng",
+  "lease": "2026-12-15T23:42:18+07:00",
+  "acknowledged": "2026-12-15T23:42:25+07:00",
+  "cpu_active": 3,
+  "gpu_active": 0,
+  "log": "a229cb2b95807bb0af505e00b127dae4d064062d2d4e2997004598a9c4a17b25",
+  "status": "ERROR",
+  "summary": "Assertion on the original encoded baseline before scoring. The current log does not identify the first affected clip or magnitude.",
+  "scored": 0,
+  "output_files": 0,
+  "worker_seconds": null,
+  "checked": "2026-12-15T23:49:13+07:00",
+  "network": "6bd2389d3d22b06c348192e1f9f63a00bcafe5c8bd4156d9f2c12912e7c4633b",
+  "expected_manifest": "b612fba0cff9c6f8c8e01b33396ee6c037c3acddfa4635561933621623c19a3c"
+}

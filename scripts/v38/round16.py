@@ -86,9 +86,41 @@ def protocol(remote=False):
     return rev,spec
 
 
+RECOVERY_ROLE='onlyx16'
+RECOVERY_HASH='f180cc07f80be4be2f3da7524ba5ce8003cffad55c3c95e8d92cbcbe921299b5'
+
+
+def correction(remote=False):
+    path=RUN/'repair_onlyx16.json'
+    assert digest(path)==RECOVERY_HASH
+    plan=read(path)
+    failure=read(RUN/'failure_onlyx16.json')
+    first=LOCAL/'failed'/RECOVERY_ROLE
+    assert failure==read(first/'proof.json') and failure['log']==digest(first/'log.json')
+    assert failure['status']=='ERROR' and failure['scored']==failure['output_files']==0
+    assert plan['failure']==digest(RUN/'failure_onlyx16.json') and plan['parent']==PROOF
+    assert plan['role']==RECOVERY_ROLE==failure['role'] and plan['old_ref']==failure['remote']['ref']
+    assert plan['ref']==plan['old_ref'][:-1]+'2' and plan['attempt']==1
+    assert plan['old_hash']==failure['remote']['sha256'] and plan['build']==failure['build']
+    assert plan['diagnostic']==digest(ROOT/'scripts/v38/diagnostic16.py')
+    prior=read(LOCAL/'pins'/(RECOVERY_ROLE+'.json'))
+    assert prior['sha']==plan['old_hash'] and prior['source']['revision']==plan['registration']
+    old=LOCAL/'packages'/plan['old_ref'].split('/')[-1]
+    assert digest(old/'kernel.py')==plan['old_hash'] and digest(old/'kernel-metadata.json')==failure['metadata']
+    assert read(LOCAL/'submitted'/old.name)['job_sha']==read(LOCAL/'jobs'/old.name)['job_sha']==prior['sha']
+    if remote:
+        rel=str(path.relative_to(ROOT))
+        revision=git('log','-1','--format=%H','--',rel)
+        assert re.fullmatch('[0-9a-f]{40}',revision)
+        assert git('rev-parse',revision+':'+rel)==git('hash-object',str(path))
+        tip=git('ls-remote','origin','refs/heads/codex/v5-plan').split()[0]
+        subprocess.run(['git','merge-base','--is-ancestor',revision,tip],check=True)
+    return plan
+
+
 def job(key):
     assert key in KEYS
-    slug='sc203-v38-r16-'+key+'-r1'
+    slug='sc203-v38-r16-'+key+('-r2' if key==RECOVERY_ROLE else '-r1')
     owner=PRIMARY
     idx=None
     if key in FITS:
@@ -126,7 +158,7 @@ def receipt(key):
 
 
 def pin_file(key):
-    return LOCAL/'pins'/(key+'.json')
+    return LOCAL/'pins'/(key+('-r2' if key==RECOVERY_ROLE else '')+'.json')
 
 
 def original_files(spec):
@@ -287,6 +319,13 @@ os.chdir(base)
 sys.path.insert(0,str(base))
 runpy.run_module({j['entry']!r},run_name='__main__')
 """
+    if key==RECOVERY_ROLE:
+        from .diagnostic16 import diagnostic_wrapper
+        amend=correction(True)
+        assert not collected(key).exists() and j['ref']==amend['ref']
+        assert sha(code.encode())==amend['old_hash'] and sha(files['lock16.json'])==amend['build']
+        code=diagnostic_wrapper(code)
+        assert sha(code.encode())==amend['new_hash']
     assert len(code.encode()) < 900000
     compile(code,'kernel.py','exec')
     check()
@@ -307,6 +346,11 @@ def audit(key):
     pin=read(pin_file(key))
     assert pin['job']==j and pin['sha']==digest(folder/'kernel.py') and pin['meta']==digest(folder/'kernel-metadata.json')
     packed=unpack((folder/'kernel.py').read_bytes())
+    if key==RECOVERY_ROLE:
+        amend=correction()
+        assert pin['sha']==amend['new_hash'] and pin['build']==amend['build']
+        original=LOCAL/'packages'/amend['old_ref'].split('/')[-1]/'kernel.py'
+        assert unpack(original.read_bytes())==packed
     b=packed.pop('lock16.json')
     assert sha(b)==pin['build'] and json.loads(b)==pin['source'] and pin['source']['protocol']==PROOF
     assert {k:sha(v) for k,v in packed.items()}==pin['source']['files']
@@ -348,6 +392,12 @@ def submit(key, *, retry=False):
         if key in RENDERS:
             predictors()
         current, live, snap=inventory(api,owner,folder=LOCAL)
+        if key==RECOVERY_ROLE:
+            amend=correction(True)
+            prior=amend['old_ref']
+            assert not collected(key).exists() and current[prior][1]=='ERROR' and state(api,prior)=='ERROR'
+            assert verify_remote(api,prior,amend['old_hash'],cpu=True)==read(RUN/'failure_onlyx16.json')['remote']
+            assert not any(p.files for p in output_pages(api,prior))
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
         assert not recovered(key).exists()
         if retry:
@@ -402,7 +452,7 @@ def submit(key, *, retry=False):
             assert snap['owner']==owner
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
         assert sum(p['elapsed'] for p in proofs if p.get('gpu',False))<GPU_LIMIT
-        assert sum(p['elapsed'] for p in proofs if not p.get('gpu',False))<LIMIT
+        assert sum(p['elapsed'] for p in proofs if not p.get('gpu',False))+3600<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
         save(recovered(key) if retry else receipt(key),ticket)
         tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
@@ -437,7 +487,7 @@ def collect(key, fetch):
         page=next(output_pages(api,j['ref']))
         for row in json.loads(page.log):
             for line in row.get('data','').splitlines():
-                if re.search(r'File ".+py", line|^\w+(?:Error|Exception):|^AssertionError',line) and not re.search(
+                if re.search(r'File ".+py", line|^\w+(?:Error|Exception):|^AssertionError|^BASE_HASH ',line) and not re.search(
                         r'cred|access|[Tt]oken|secret|[Kk]ey=|https?:|KGAT|password',line):
                     print(line[:145])
     if not fetch or status!='COMPLETE':

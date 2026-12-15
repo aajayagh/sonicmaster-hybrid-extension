@@ -138,14 +138,19 @@ def receipts(rev):
         require(waves['time']<=events[0]['time']<=events[-1]['time']<=reduction['time'],'reader window')
     require([c['proof']['role'] for c in cards]==KEYS,'job order')
     elapsed=sum(card['proof']['elapsed'] for card in cards if not card['remote']['gpu'])
-    require(0 < elapsed < LIMIT, 'time budget')
+    require(0 < elapsed and elapsed+3600<LIMIT, 'time budget with one-hour unmetered reserve')
+    from .round16 import correction, RECOVERY_HASH
+    amendment=correction(True)
+    require(sum(c['remote']['ref']==amendment['ref'] for c in cards)==1,'one authorized repair')
+    require(not any(c['remote']['ref']==amendment['old_ref'] for c in cards),'failed run in measured panel')
     gpu=sum(c['proof']['elapsed'] for c in cards if c['remote']['gpu'])
     require(0<gpu<GPU_LIMIT and sum(c['remote']['gpu'] for c in cards)==3,'GPU budget')
     require(reduction['time']<=cards[-1]['time'], 'premature summary')
     from .training16 import inspect
     early=read(RUN/'training.json')
     require(early==inspect(rev,spec) and early['jobs']==cards[:len(FITS)],'original training')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,training=digest(RUN/'training.json'),
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,amendment=RECOVERY_HASH,
+                failure=amendment['failure'],unmetered_reserve_seconds=3600,training=digest(RUN/'training.json'),
                 prior_training=spec['inputs']['r13_training'],
                 waves=waves,stage=reduction,cpu_worker_wall_seconds=elapsed,gpu_seconds=gpu,networks=networks,
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')

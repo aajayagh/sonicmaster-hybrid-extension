@@ -1,0 +1,19 @@
+{
+  "run_id": "r16",
+  "stage": "technical_only",
+  "registered_vn": "2026-12-15T23:50:38+07:00",
+  "attempt": 1,
+  "parent": "b79dd1537457ff03ed005f6cee8860d79facae95d33b2396cdf8b3a4c86f8eff",
+  "registration": "cfe79cea54eeccd77f36ffe2c51e781db607ee51",
+  "role": "onlyx16",
+  "failure": "2fb2010ab932a0faaa4ef82100c2c4b4fafb0f0753a5da65dfb3e103fc8d27a9",
+  "old_ref": "maitvng/sc203-v38-r16-onlyx16-r1",
+  "ref": "maitvng/sc203-v38-r16-onlyx16-r2",
+  "old_hash": "3cebf4ff619d8b8f46644efa74ebfc07f962b97a80afec6436d7e4601205e3f6",
+  "new_hash": "171c6e4df0c1d9d6e6af87cb9036e35507249c5d06393a5dbe589aaab9ac21c9",
+  "build": "6a97e02f32d147d341822d3734ac6264cd42f0d259b31f6d77db7c86ebf7b8a6",
+  "diagnostic": "854f3ec50ce25948889b6b2bab3df92f35614ed81e9991d47dbf4ddf9416d925",
+  "reason": "The R13 paired FLAC check stopped the first CPU allocation before any scoring. An exact SHA mismatch does not quantify error or identify its source. No signal or score was returned. There is no evidence that numerical drift is negligible.",
+  "method": "Use one new private CPU allocation with the identical original payload, assets, software, thread settings, weights and assertions. Add an outer exception diagnostic only. It reports the first mismatching ordinal, observed and locked FLAC hashes, CPU capability and threads if the same assertion fires. Do not alter any computation or repeat a successful run.",
+  "requirement": "Before submit verify the original private v1 SHA, terminal error, no output, prior lease and failure receipt. Require byte identity of all embedded files and the same entry point. Accept only after 560/560 exact paired exports, all checks and full original decision criteria. No off-spec fallback, no other role or candidate receives this authorization. Preserve the 40 CPU worker-hour cap. Reserve 1 hour within it for original execution without a timer. Keep the planned R15 reduction slot."
+}

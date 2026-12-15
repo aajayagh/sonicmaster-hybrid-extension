@@ -130,6 +130,17 @@ class Roster(unittest.TestCase):
         self.assertEqual(extraction(vr),trial.read(trial.views.RUN/'extraction.json'))
         self.assertEqual(inspect(rev,spec),trial.read(trial.RUN/'training.json'))
 
+    def test_recovery_does_not_change_payload(self):
+        from .diagnostic16 import diagnostic_wrapper
+        plan=trial.correction()
+        self.assertEqual(trial.job('onlyx16')['ref'],plan['ref'])
+        first=trial.LOCAL/'packages'/plan['old_ref'].split('/')[-1]/'kernel.py'
+        adapter=diagnostic_wrapper(first.read_text()).encode()
+        self.assertEqual(trial.sha(adapter),plan['new_hash'])
+        self.assertEqual(trial.unpack(adapter),trial.unpack(first.read_bytes()))
+        self.assertNotEqual(trial.pin_file('onlyx16'),trial.LOCAL/'pins/onlyx16.json')
+        self.assertTrue(all(trial.job(k)['slug'].endswith('-r1') for k in trial.KEYS if k!='onlyx16'))
+
     def test_prior_package(self):
         old=trial.unpack((trial.PREV/'packages'/trial.previous.job('summary')['slug']/'kernel.py').read_bytes())
         names=set(old)|{'spec15.json','utility15.json','lock15.json','scripts/v38/worker15.py',
