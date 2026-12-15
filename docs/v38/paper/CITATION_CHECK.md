@@ -4,14 +4,14 @@ Verified on 2026-12-15 using the linked records and the local [source ledger](..
 
 | Key | Record and scope |
 |---|---|
-| sonic | [arXiv 2508.03448v5](https://arxiv.org/abs/2508.03448v5) · SonicMaster / text-conditioned restoration and the prompt setup, Sec. 3.1 and evaluation tables. |
+| sonic | [ICML poster record](https://icml.cc/virtual/2026/poster/63870) confirms the title, four authors and venue. [arXiv 2508.03448v5](https://arxiv.org/abs/2508.03448v5) provides the description of text conditioning, Sec. 3.1 and evaluation tables. No unverified proceedings pagination or DOI. |
 | restore | [arXiv 2609.28683v1](https://arxiv.org/abs/2609.28683v1) · Component control via source disentanglement. Different task and evaluation. Abstract and method. |
 | mpasc | [arXiv 2610.16416v1](https://arxiv.org/abs/2610.16416v1) · Compressed-music restoration only. Abstract. |
 | pq | [arXiv 2502.05139v1](https://arxiv.org/abs/2502.05139v1) · Audiobox defines production quality separately from enjoyment. Sec. 2.1. |
 | fadadapt | [arXiv 2311.01616v2](https://arxiv.org/abs/2311.01616v2) · Embedding choice, sample-size bias and reference choice. Secs. 3.2 and 3.3. |
 | selective | [International Conference on Machine Learning 2019](https://proceedings.mlr.press/v97/geifman19a.html) · Selective prediction and the option to reject. ICML proceedings. |
 | defer | [International Conference on Machine Learning 2020](https://proceedings.mlr.press/v119/mozannar20b.html) · Routing to a second decision maker. ICML proceedings. |
-| fad | [Proc. Interspeech 2019 2019](https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.html) · Distribution-level audio distance. Interspeech proceedings. |
+| fad | [Proc. Interspeech 2019](https://www.isca-archive.org/interspeech_2019/kilgour19_interspeech.html) · Distribution-level audio distance. Interspeech proceedings. |
 | ssim | [10.1109/tip.2003.819861](https://doi.org/10.1109/tip.2003.819861) · The original image similarity index. The Mel implementation is a local adaptation. |
 | bca | [10.1080/01621459.1987.10478410](https://doi.org/10.1080/01621459.1987.10478410) · Bias-corrected and accelerated bootstrap intervals. The envelope uses a different percentile calculation. |
 | nonSpeech | [Santos, Peters and Falk, JASA meeting abstract](https://doi.org/10.1121/1.4805886) · Temporal modulation on non-speech signals. Only the abstract is used. |

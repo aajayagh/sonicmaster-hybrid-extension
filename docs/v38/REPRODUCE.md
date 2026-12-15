@@ -56,3 +56,7 @@ Dùng `"$P" -B -m scripts.v38.audit10` để kiểm 10 biên nhận trên máy �
 ## Kiểm kho FMA
 
 Tải riêng tệp metadata theo [hồ sơ](fma_catalog.json) vào bộ đệm nguồn SC203 nếu cần kiểm độc lập, không dùng audio. Chạy `"$P" -B -m scripts.v38.fma_catalog` để kiểm SHA và số mã duy nhất có URL giấy phép đúng dạng. Không suy ra quyền hoặc độc lập mẫu từ số mục trong danh sách.
+
+## Đối chiếu credit của tập phát triển
+
+Từ thư mục gốc dùng `"$P" -B -m scripts.v38.reference_credits --verify` và `"$P" -B -m scripts.v38.catalog_recheck --verify`. Cả hai không gọi mạng. Cần có clone thứ hai tại revision trong [kiểm ban đầu](credit_audit.json), bộ đệm sources và các biên nhận riêng ở .git/v38/credits. Kết quả gộp [lần bổ sung](catalog_recheck.json) ràng buộc SHA của lần đầu. Kiểm lại từ catalog công khai có thể khác do trang và tên thay đổi. Không đưa biên nhận từng bài hay danh tính nghệ sĩ vào gói ẩn danh. [Phạm vi truy vấn](R3_SOURCE_AUDIT.md).

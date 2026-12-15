@@ -136,3 +136,9 @@ Năm fold train 420 nguồn, 2.940 crop và bộ Val 80 nguồn, 560 clip đã c
 | q70k5 | 0,6786 | −0,027481 [−0,062369, −0,000143] | +0,023042 [−0,005658, +0,115309] | 9698 | −0,005543 [−0,013882, −0,001094] | 10000 | −0,016872 |
 | q80k5 | 0,7589 | −0,037774 [−0,072376, −0,010098] | +0,002039 [−0,007826, +0,043417] | 9511 | −0,005350 [−0,012760, −0,000683] | 10000 | −0,015216 |
 | q90k5 | 0,7625 | −0,038303 [−0,072794, −0,010429] | +0,001558 [−0,007819, +0,040546] | 9404 | −0,005484 [−0,012763, −0,000777] | 10000 | −0,015051 |
+
+## R3 · Liệu tách mã bản thu đã tách nghệ sĩ chưa?
+
+| Câu hỏi | Tập và số lượng | Kết quả | KTC và phạm vi | Bằng chứng |
+|---|---|---|---|---|
+| Tên nghệ sĩ có xuất hiện ở cả hai nhóm không? | Train sạch 420 nguồn, Val sạch 80 nguồn, 3.500 hàng metadata từ phần validation chính thức | Có tên cho 416 và 78 bản. Có 15 chuỗi chung, ứng với 15 bản Val. Chỉ 51 và 11 bản có ID nghệ sĩ. Chưa kết luận khác nghệ sĩ | Kiểm kê tất định, không có KTC hiệu quả. Không đọc điểm mới hoặc loại mẫu. Các bản này đều thuộc nguồn phát triển cũ | [Lượt đầu](credit_audit.json), [bổ sung](catalog_recheck.json), [giới hạn](R3_SOURCE_AUDIT.md) |

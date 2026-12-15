@@ -1,0 +1,37 @@
+{
+  "train": {
+    "roster": 420,
+    "identified": 413,
+    "unresolved": 7
+  },
+  "validation": {
+    "roster": 80,
+    "identified": 77,
+    "unresolved": 3
+  },
+  "prior_sha": "7612e04ebb65b3f2c30264a5acc4891fb2832a4044d29c3af510bbacce3df63e",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "manifest": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "mtg": "bb1efa2876536cbe1a8b67db5dda15249ca144f0cff69e481b638803cbdc9aca",
+  "initial_gaps": 160,
+  "track_status": {
+    "verified": 150,
+    "404": 10
+  },
+  "multiple_names": 1,
+  "scope": "Credits only. No audio, outside cohort selection, signal processing, or quality labels.",
+  "catalog_flags": {
+    "shared_name_strings": 15,
+    "shared_nonempty_artist_ids": 0,
+    "train_sources_with_artist_id": 45,
+    "val_sources_with_artist_id": 10,
+    "validation_sources_sharing_name": 15,
+    "validation_sources_sharing_artist_id": 0,
+    "caution": "Shared names flag possible common artists. ID coverage is incomplete. All recordings retained."
+  },
+  "artist_lookup_sha256": "8b0e5235c41d6f6200baf39de9bcd0f3fa3599885841d5395ab5c27cdf5a7c35",
+  "catalog_revision": "e90618ce042b75077e7824a6f38ec5670efabf46",
+  "mtg_url": "https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/cafd8e20c265ed84f1e61f1c875327971f43a62f/data/raw.meta.tsv",
+  "retrieved_vn": "2026-12-15T14:08:03+07:00",
+  "protocol_note": "Full original source split preserved. Metadata inventory only, no stratified performance comparisons or model decisions."
+}

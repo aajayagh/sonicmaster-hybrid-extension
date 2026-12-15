@@ -55,3 +55,9 @@ R06–r08 trượt biên mạnh. [R09](SELF_REVIEW_R09.md) cho thấy một đi�
 ### Từ quyết định theo đoạn sang điều khiển năng lượng
 
 [Đối chiếu tài liệu và phép chấm](../../learn/v38_12_temporal.md). Các công trình trước đã nghiên cứu EQ và nén theo tham chiếu. Phép kiểm tiếp theo tách tác động của hướng đổi mức và độ phân giải theo tần số, ở cả ngưỡng cố định và cùng PQ. Giới hạn của R09 chỉ áp dụng cho hai đầu ra ban đầu. R11 thay đổi đầu ra nên phải đo thật, không nội suy điểm. Kết quả không được suy thành đánh giá chủ quan.
+
+### Kiểm toán nguồn trước xác nhận
+
+Trang [ICML 2026](https://icml.cc/virtual/2026/poster/63870) ghi SonicMaster đúng tiêu đề và bốn tác giả, có liên kết tới [OpenReview](https://openreview.net/forum?id=T0HjpdCPxU). Bản phân tích kỹ thuật đã đọc là arXiv v5. Chưa gán số trang hay DOI kỷ yếu.
+
+[Phân biệt bản thu và nghệ sĩ](R3_SOURCE_AUDIT.md). Ngay trong tập sạch đã có tên ghi công chung. Nên sàng lọc cả tên và mã, kiểm trường hợp đổi nghệ danh. Kết quả âm khi tra tiêu đề hoặc một cửa sổ ngắn không đủ để loại trừ trùng. [Đọc về vân tay và độ nhạy](../../learn/v38_13_overlap.md). Cần kiểm đối chứng có dịch thời gian, thay mã hóa, thay tốc độ trên nguồn được phép rồi mới dùng để sàng lọc ngoài mẫu. Giữ riêng hạn chế về vùng âm thanh có thể so sánh.

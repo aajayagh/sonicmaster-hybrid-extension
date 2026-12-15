@@ -1,0 +1,60 @@
+{
+  "initial": "e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "manifest": "ac207a3d740ec1bd94a3d44cec6859c805d5b983973f5b7cc4c7ed9a6b20ca2b",
+  "train": {
+    "roster": 420,
+    "identified": 416,
+    "unresolved": 4
+  },
+  "validation": {
+    "roster": 80,
+    "identified": 78,
+    "unresolved": 2
+  },
+  "catalog_flags": {
+    "shared_name_strings": 15,
+    "shared_nonempty_artist_ids": 0,
+    "train_sources_with_artist_id": 51,
+    "val_sources_with_artist_id": 11,
+    "validation_sources_sharing_name": 15,
+    "validation_sources_sharing_artist_id": 0,
+    "caution": "Shared names flag possible common artists. ID coverage is incomplete. All recordings retained."
+  },
+  "multiple_names": 2,
+  "maxcaps": {
+    "revision": "13090d785d071dcd617636deaa4a9775936ac995",
+    "files": {
+      "2016-11-09.jsonl": "0947de4832cf2815c1e18453fe58c36e57332968439001e4c4be2b93d3c85bc8",
+      "2016-11-14.jsonl": "42676ef3e33cd9396799e31b0ae81628315f1e0ab66227ee3d32182129b23824",
+      "2016-11-19.jsonl": "e5e48c31be8b831a55beb3b97b8375747d78bc2f7529a2f51e0fe7484c9db901",
+      "2018-07-02.jsonl": "0d62b7796e3f7dbdf4353e90b66dd7177253c9052d26ec7caa8cc8a2ce86a228",
+      "2018-07-07.jsonl": "993e1aac5ca0a7a27896f8bff408f5425f4177b6007b7fb5ecb0316675955038",
+      "2019-04-13.jsonl": "c0e49a3ffa189bc6b43f02e31de85239cfd3661b60b6d123b234f5af3208e510",
+      "2019-04-18.jsonl": "8abba72d13b73e074e254de4a629dd47fd13c3d1727b756e1cf1f6eafd200c9a",
+      "2019-04-23.jsonl": "215e98cadb74262b4b2fd3ac7c1df3aee854b530303e2f6ed6b172ae5563f408",
+      "2019-04-28.jsonl": "50626a375451dd258783c751e64f0e45a62a2bf9c2ce921566567dbf09015d69",
+      "2021-12-18.jsonl": "25226ba31fa1833235720f23f1436851be6732b8a5a1336de8e9397e26440c36",
+      "2021-12-23.jsonl": "12c28ae570fc2c764709867201180a61c6b37e1622924a4902261611465b920e",
+      "2021-12-28.jsonl": "d43fa0966cc1bc3caf797a08fb6e428eec274c2d8781755d0668ee3ee3444017",
+      "2022-01-02.jsonl": "c0118b944af7927de56422776df396f1d7d6a761c2f57c0ea5dca8c45ee64582",
+      "2022-03-23.jsonl": "b8262e0d2e0b1051b4254ed8a281d7dd31d16246de3136cbc92f8597940ddd14",
+      "2022-03-28.jsonl": "8fa87635ec3c25b89d972bb797c4695da67ed44ae7b88446a0a863c755d551f6",
+      "2022-04-02.jsonl": "f596ad2706105533b41913bc595f20fe1b6f9ad5ffa4292059ccb5f9b32e0861",
+      "2023-08-20.jsonl": "19f945bc5b85386569ee317500f8c18019c5a7002e5cbe0c99856f583d1ba1bc",
+      "2023-08-25.jsonl": "0b3b2b1dbb73f939acf9882905d79fb16d44a98cad2b02d2615cdd1dedef3546"
+    },
+    "records": 17,
+    "distinct": 5,
+    "recovered": 2
+  },
+  "openverse": {
+    "queries": 8,
+    "pages": 41,
+    "recovered": 2
+  },
+  "receipt_count": 205,
+  "private_receipts": "5ab4707ffe2ad11a8be23093065f879c624c577a43a3f7ca9fb4fe2e3860af83",
+  "lookup": "e74b56045e116d5410927f53dca132cee470deb2ec5ebb61d45231851cdd44e9",
+  "scope": "Bounded metadata cross-check. No audio, scores, removal, artist attribution of performance or confirmation selection."
+}
