@@ -50,6 +50,8 @@ def entries(through=None):
         name=root.split('/')[-1]
         kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14') else 'restoration')
         screen=kind=='detector'
+        if name=='screen03':
+            kind='routing_parity'
         hold = root in holds
         if hold:
             kind = 'technical_hold'
@@ -89,6 +91,10 @@ def entries(through=None):
         listed={m.group(1) for line in lease
                 if (m:=re.match(r'^- [\dT:+-]+ ([\w-]+/sc203-v38-'+name+r'-[\w-]+) · ',line))}
         check(not refs&denied and listed==refs|denied,name+' lease coverage')
+        if name=='screen03':
+            check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
+                  and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
+                  'screen03 is a decision-only check')
         if name=='r14':
             check(rec['source']['build']==rec['proof']['build'] and rec['proof']['revision']==reg,
                   'Diagnostic binding')
@@ -187,7 +193,8 @@ def entries(through=None):
                        kernel_sha256=kernel,package_build_sha256=p['build'],
                        split_sha256=cfg['split'] if screen else cfg['data']['split_sha'],
                        roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit or quantile_fit else
-                            (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry']),
+                            (cfg['cue_sha256'] if name=='screen03' else
+                             (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'])),
                        baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if quantile_fit else model.get('checkpoint_sha256','')),
                        baseline_seed=cfg['train']['seed'] if quantile_fit else model.get('seed',''),bootstrap_seed=cfg['seed'] if screen else cfg['stats']['seed'],
                        weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),

@@ -1,4 +1,4 @@
-# SC203 V38 · 2026-12-15T22:17:51+07:00
+# SC203 V38 · 2026-12-15T22:28:52+07:00
 Kiểm 22:17 VN. Goal ACTIVE. Đúng một lịch gốc 15 phút ACTIVE, đúng chat và §12.
 R0 main bffa588 là tổ tiên, nhánh Bảo e90618ce04 giữ nguyên 608 mục có trước.
 R1 ICME 2027 ICORE A. Khớp hai trang mẫu SPS 10pt. Chưa có SHA class gốc hay phiếu review 2027.
@@ -12,7 +12,7 @@ R13 đã thu đủ 19 phiên. Đóng cả 6 quyền với 403. Chưa thắng 130
 R14 có kết quả ở fc6ab67. Chưa phân định do PQ dưới sàn. Không chạy lại. Chưa có ứng viên R3.
 R15 views đã thu. Cả 5 phiên CPU đã gửi, RUNNING 22:16 VN. Chỉ thu, kiểm biên nhận rồi đến waves. Không gửi lại.
 R16 cfe79ce đã thu đủ ba mạng. Hai READER crop đóng 403. Đã dựng 5 gói CPU, chưa gửi ở mốc này.
-Screen01 và screen02 đã thu, không chạy lại. Chỉ kiểm crop 5 giây. Không cấp xác nhận từ kết quả âm.
+screen01 và screen02 đã thu, không lặp. screen03 đăng ký kiểm ghép quyết định, chưa gửi ở mốc này.
 R3 FMA mới kiểm metadata, 82 mã large có cờ. Chưa có cohort. Không dùng lại r05. Không chạm Official Test và Locked Confirm.
 Bảo yêu cầu chỉ tác vụ chính. Không dùng subagent, không Antigravity. Tự phản biện R6 riêng.
 AUTOMATION_ID=c70ff7c7-ee38-4e0c-913d-3c04c3e02ff7

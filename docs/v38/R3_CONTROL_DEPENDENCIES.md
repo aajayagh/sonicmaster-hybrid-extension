@@ -24,3 +24,7 @@ Một chính sách có thể chọn giữa hai tệp đã dựng từ cùng ngu�
 ## Việc còn thiếu trước khi xác nhận
 
 Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại các đối chứng áp dụng được theo giả thuyết, chuẩn bị mã suy luận độc lập với kích thước mẫu và kiểm parity trên dữ liệu phát triển được phép. Phải kiểm [lịch sử và nguồn](R3_SOURCE_AUDIT.md), quyền từng bản thu, trùng âm thanh, nghệ sĩ, tác phẩm và bằng chứng không giao. Giao thức R3 riêng cần khóa trước cách chọn và thay nguồn, kích thước mẫu, suy hao và prompt, các SHA, đối chứng, thống kê và điều kiện dừng trước khi sinh dữ liệu. Không tái dùng MAESTRO r05 hoặc C5, không truy cập hai tập khóa để đối chiếu. Nếu thiếu chứng cứ độc lập, không gọi kết quả là xác nhận.
+
+## Kiểm mã chọn trước khi suy luận trên nguồn mới
+
+[Hàm với số đoạn bất kỳ](../../scripts/v38/frozen_routes.py) và [phạm vi dự kiến kiểm](SELF_REVIEW_SCREEN03_DESIGN.md) tách khóa phá hòa khỏi thứ tự đọc tệp. Ứng dụng thực tế cần tạo khóa trước khi xem tín hiệu, tính quyết định một lần trên đầy đủ lô đã đăng ký rồi ghép chính sách. Không mang thứ tự mẫu cũ sang tập mới. Quy tắc theo lô cần báo riêng khi diễn giải kết quả cho từng bản nhạc.
