@@ -27,3 +27,7 @@ Chỉ thử thêm một lần bộ chọn học trên dữ liệu ngoài fold v�
 ## Sau R11
 
 [Phản biện R11](SELF_REVIEW_R11.md) cho thấy cả chỉnh tĩnh và chỉnh một dải đều hơn ở cùng ngưỡng. [Thiết kế R12](SELF_REVIEW_R12_DESIGN.md) thử thay đổi hệ số phức có giữ chuẩn để phân biệt vị trí với mức can thiệp. Tách cổng kỹ thuật và khoa học. Chỉ sau khi vượt đủ đối chứng mới xem xét R3. [Đối chiếu hệ số cố định](FIXED_SLOPE_CHECK.md) là đề xuất cho nghiên cứu sau.
+
+## Kiểm công cụ nguồn trong thời gian R12
+
+Screen01 đạt các ca định trước nhưng thất bại khi lệch lưới tốc độ và trùng một phần. Screen02 kiểm một thay đổi có đối chứng lồng nhau trên các mã nội bộ khác. Không mở thêm nguồn xác nhận, không tính vòng kỹ thuật này thành một lần phát triển hệ phục hồi. Sau bước này ưu tiên tuyệt đối thu, xác minh và đánh giá R12. Không mở tiếp nhiều biến thể bộ lọc nếu chưa có ứng viên R3.

@@ -163,3 +163,9 @@
 - 2026-12-15T15:27:06+07:00 maitvng/sc203-v38-r12-oriented-r1 · CPU · 2 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.63696 giờ GPU. SHA-256 f1485038dd8ad6e58a6e416aa2f40423e19c5e9f3c71ae4b54d279399ba62ac2.
 
 - 2026-12-15T15:29:16+07:00 maitvng/sc203-v38-r12-uniform-r1 · CPU · 3 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.60105 giờ GPU. SHA-256 3d61cc42526a0281fd1f02038d768ec8a0a3f018f6b776c0529b561c62ea92a0.
+
+- 2026-12-15T15:40:11+07:00 maitvng/sc203-v38-screen01-r1 · CPU · 4 CPU và 1 GPU kể cả hàng đợi. Quota API còn 3.41886 giờ GPU. SHA-256 1b99b781727bc8107f5573624120ff2a45c22b7a303701a36f3eaae22aeafa06.
+
+## Đã thu screen01
+
+Một phiên trên chủ gốc, 108.90 giây CPU trong worker, không GPU, không quyền mới. Đã kiểm bản riêng v1, SHA và biên nhận [screen01](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json). Giữ cả hai phép thử ngoài điều kiện chính có tỷ lệ trúng thấp.

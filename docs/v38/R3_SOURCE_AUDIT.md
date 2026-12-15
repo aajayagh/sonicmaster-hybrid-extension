@@ -56,3 +56,21 @@ Không dùng gt_a0_manifest làm âm thanh tham chiếu sạch. Đây là đầu
 2. Trước khi chạy trên Kaggle, đăng ký tập đối chứng dương dùng bản sao các đoạn được phép qua dịch vị trí không tròn frame, đảo kênh, đổi mức, chuyển mã, thay tốc độ và cắt chồng một phần. Đối chứng âm khác nguồn cần kiểm cả trường hợp artist trùng tên. Tách phép chọn ngưỡng khỏi phép kiểm độ nhạy. Báo dương giả và bỏ sót theo nguồn và biến đổi. Không dùng audio xác nhận để chỉnh bộ lọc.
 3. Khóa quy tắc gộp phiếu khớp theo độ lệch và độ co giãn thời gian, xác minh lại vùng khớp. Kiểm cả hai kênh và trường hợp im lặng. So với phép trượt của V37. Ghi rõ thời lượng có thể loại trừ trùng, lập biên nhận cả ca không phân loại. Không đưa ID nghi vấn vào cohort hay thay thế nguồn sau khi xem điểm.
 4. Kiểm quyền từng bài, nghệ sĩ, tên, biên nhận tải và độ phủ catalog đã chạm. Giữ bằng chứng nguồn sạch của mọi cửa sổ trước khi sinh suy hao. Sai khác SHA toàn đoạn không thay được kiểm âm học. Mọi quyết định sàng lọc và thay thế phải hoàn tất trước mở điểm. Đây là kế hoạch kiểm định, chưa đăng ký cohort.
+
+## Screen01 · Kiểm trên các crop đã biết
+
+**Không thể xác nhận độc lập chỉ từ kết quả âm của bộ lọc.** Tám mươi trích đoạn truy vấn là các bản biến đổi có kiểm soát từ tập phát triển. Một phép thử im lặng làm mốc kiểm âm tính. Đếm số truy vấn khớp được mã nguồn thật trong 500 ID. Cột cuối so grid78 với center78 theo cùng 10.000 lượt lấy mẫu nguồn, seed 42. Đối với im lặng, quy tắc đúng là không có cờ.
+
+| Biến đổi | Tâm 78 | Lưới 78 | Hợp thêm 40 | Δ tỷ lệ lưới so tâm [KTC 95%] |
+|---|---:|---:|---:|---:|
+| Bản gốc | 80 | 80 | 80 | 0,0000 [0,0000 … 0,0000] |
+| Dời thời gian | 44 | 80 | 80 | 0,4500 [0,3375 … 0,5625] |
+| Đổi kênh và mức | 44 | 80 | 80 | 0,4500 [0,3375 … 0,5625] |
+| Mã hóa Vorbis | 26 | 80 | 80 | 0,6750 [0,5750 … 0,7750] |
+| Tốc độ thấp đúng lưới | 0 | 80 | 80 | 1,0000 [1,0000 … 1,0000] |
+| Tốc độ cao đúng lưới | 0 | 80 | 80 | 1,0000 [1,0000 … 1,0000] |
+| Tốc độ ngoài lưới | 0 | 3 | 52 | 0,0375 [0,0000 … 0,0875] |
+| Trùng ba giây giữa | 0 | 0 | 80 | 0,0000 [0,0000 … 0,0000] |
+| Im lặng | 0 | 0 | 0 | 0,0000 [0,0000 … 0,0000] |
+
+Không có cảnh báo khác mã trên 80 nguồn cho bất kỳ ô nào. [Phản biện](SELF_REVIEW_SCREEN01.md) ghi các giới hạn. Đây là phép đo kỹ thuật, không thay bất kỳ ước lượng phục hồi nào. [Giao thức](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/protocol.json) · [Bảng](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/summary.csv) · [Kết quả](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/result.json) · [Biên nhận](../..//Users/bao/.codex/worktrees/v5-plan/sonicmaster-hybrid-extension/artifacts/10_extension/v5/post_c3b/screen01/receipt.json)

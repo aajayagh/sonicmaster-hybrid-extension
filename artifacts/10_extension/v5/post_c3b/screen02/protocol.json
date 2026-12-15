@@ -1,0 +1,64 @@
+{
+  "id": "screen02",
+  "stage": "Internal detector development only, triggered by screen01 off-grid and short-overlap misses. No new tracks, R2 model selection, measured quality, listener data or confirmation cohort.",
+  "registered_vn": "2026-12-15T15:48:44+07:00",
+  "base_revision": "7934d6a40106a20efe31177f5ca08b7d912958ee",
+  "hypothesis": "Denser time-scale search and short templates distributed across an excerpt can recover off-grid and three-second overlaps while limiting cross-ID review burden. Enforce a fixed threshold and report combinations that still fail.",
+  "clean_manifest": "f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "worker": "19846bb5850d067bf1235019652f468d56b99a0b9f9db0b6eed73c810034a9a6",
+  "reference": "ee9c30d531e5908818ac8b2b71cc5332824de87047fecdbddb7074bc3df2c2dc",
+  "source": "Same frozen 500 C3 5-second reference crops from official validation. Select 120 queries from the 420 internal fitting IDs by increasing hex SHA256 of the UTF-8 string screen02/ followed by decimal ID. This selection is independent of all scores. No query repeats among the earlier screen01 queries, but these IDs were in its reference bank. Internal development only. No test, locked or external source.",
+  "dataset": "maitvng/sc203-v5-c3-clean-5s",
+  "transforms": [
+    "copy",
+    "delay",
+    "fast_between",
+    "slow_between",
+    "prefix",
+    "middle",
+    "suffix",
+    "compound",
+    "silence"
+  ],
+  "transformations": "copy: original. silence: five seconds. Other cases pad with total 44100 zero samples using 16537 plus the first four SHA256 bytes of screen02-delay/<sid> interpreted big-endian modulo 4093 as leading samples. Delay only. Two resampling factors 400/407 or 400/389 (pitch and speed jointly, inverse values halfway between adjacent search ratios). Keep only prefix, middle or suffix 3 s of 5 s, replacing the rest with zero. Compound: middle 3 s, swap channels, gain .5, Ogg Vorbis at libsndfile default, then 400/407 and pad. No labels in detector.",
+  "detectors": [
+    "grid78",
+    "union40",
+    "dense_mid",
+    "dense_multi"
+  ],
+  "threshold": 0.8,
+  "algorithm": "Pinned screen01 features, patches and threshold .8. grid78 searches center 78-frame template and union40 adds center 40 with three polyphase factors 194,200,206 divided by 200 and hops at phases 0,55,110,165 at 4410 Hz. dense_mid takes maximum over grid78 and the center 40-frame template at rates 192 through 208 inclusive divided by 200. dense_multi adds first and last 40-frame templates at every dense rate. For every method take maximum across all permitted offsets and rates, never choose by transformation identity. Keep every source.",
+  "seed": 42,
+  "draws": 10000,
+  "confidence": 0.95,
+  "statistics": "Same 10000 source draws for every transform/method and difference against grid78, seed 42. Paired 95 percentiles and leave-one-source ranges. Report any of 499 different-ID flags per query as a review burden, not an adjudicated false positive rate. One-sided 95% Clopper-Pearson diagnostics assume independent sources; shared artists may invalidate that assumption. No formal population inference.",
+  "primary": "dense_multi",
+  "required": [
+    "copy",
+    "delay",
+    "fast_between",
+    "slow_between",
+    "prefix",
+    "middle",
+    "suffix",
+    "compound"
+  ],
+  "rule": "All methods must retrieve every exact copy and never flag silence. For dense_multi only, every one of eight required cases must have one-sided 95% lower bound at least .95 for hits and one-sided 95% upper bound at most .05 for any cross-ID flag. A miss of the rule ends this grid search design, with no further densification. Passing does not certify any record as disjoint. All other methods are controls. No model choices, data exclusions or threshold changes follow from this run.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "cpu_hours_max": 4,
+    "gpu_hours_max": 0,
+    "jobs": 1,
+    "private": true,
+    "internet": false,
+    "temporary_grants": 0,
+    "slot": "one private CPU if active and queued job counts allow, after current inventory and quota. No interference with other SC203 jobs."
+  },
+  "previous_worker": "9aff8d47cb270b5178f9004c94f469b9fa476e11284cb76f7b680b4478ed162c",
+  "previous_protocol": "25ffd426a83732a470c4f6581161b0e0891f73af72f0731d02c901a3697cd00d",
+  "previous_result": "58a3630cb110aa418e624e074e412c3f1b51e41cb5d8ad7123cef06020fe886d"
+}

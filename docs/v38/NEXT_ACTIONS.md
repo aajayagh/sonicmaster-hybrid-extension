@@ -7,4 +7,6 @@
 5. Phản biện R6 riêng, cập nhật REPORT, EVIDENCE_MAP, DECISIONS. Chưa có ứng viên R3. Không mở Official Test và Locked Confirm. Quay lại R2 nếu không đạt.
 6. Bản thảo và bàn giao qua R11. Chỉ sinh số R12 từ Git sau kiểm. Tiếp tục điều tra xác nhận độc lập, nguồn và phiếu ICME. Không nộp hoặc phát hành.
 
-7. Kiểm kỹ thuật screen01 tách riêng R12, chỉ dùng 500 crop C3 sạch có sẵn. SHA đăng ký 25ffd426a83732a470c4f6581161b0e0891f73af72f0731d02c901a3697cd00d. Kiểm $K/screen01/intent.json, ack.json, pins.json, collected, API và LEASE. Chỉ một phiên sc203-v38-screen01-r1 ở chủ gốc. Dùng scripts.v38.screen_dispatch build, submit nếu chưa gửi, collect khi COMPLETE, rồi scripts.v38.screen_audit. Ghi kết quả cả khi trượt. Không tuyển nguồn mới hoặc chạm tập khóa.
+7. Screen01 đã thu, kiểm, không gửi lại. Xem SELF_REVIEW_SCREEN01 và R3_SOURCE_AUDIT. Không dùng crop hoặc điểm này làm xác nhận.
+
+8. Screen02 dùng riêng 120 mã truy vấn từ tập huấn luyện phát triển. Trước thao tác kiểm đăng ký SHA 04cc2883be64f7d3687ba35c3c3d7645cb7a7f3f1f53091ea474f389c8bdd2e6 bằng scripts.v38.screen02_dispatch.protocol(True), mọi tệp ở $K/screen02 và API. Nếu chưa có commit đăng ký thì đẩy cùng bằng chứng screen01 sau khi hết cửa sổ ba commit. Không gửi nếu còn intent chưa rõ. Dùng scripts.v38.screen02_dispatch cho build, submit, collect. Kiểm bằng scripts.v38.screen02_audit. Một phiên riêng sc203-v38-screen02-r1, không cấp quyền. Dừng hướng dày lưới sau phép này.

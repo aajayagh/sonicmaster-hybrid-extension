@@ -146,3 +146,7 @@ Giữ cùng ngưỡng, phương án một dải và phương án chỉ chỉnh p
 Vòng này thêm 15 biến thể, gồm 4 ứng viên và 11 đối chứng. V38 qua 6 vòng đã xét 104 biến thể khác nhau gồm 22 ứng viên, 80 đối chứng và 2 luật chẩn đoán. R11 dùng 13978,826740 giây đồng hồ cộng dồn trong 12 worker CPU, không GPU. Không có ứng viên xác nhận. Bản thảo đã đưa [bảng W](paper/main.pdf) và [phân tích trực tiếp](paper/supplement.pdf) từ commit 92d79a7 vào bài.
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r11/protocol.json) · [Đo lường](../../artifacts/10_extension/v5/post_c3b/r11/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r11/receipts.json) · [Bảng đầy đủ](../../artifacts/10_extension/v5/post_c3b/r11/review_tables.md) · [Khoảng FAD](../../artifacts/10_extension/v5/post_c3b/r11/fad_intervals.csv) · [Phản biện](SELF_REVIEW_R11.md)
+
+## Kiểm kỹ thuật song song với R12
+
+[Bộ lọc phát hiện trùng](R3_SOURCE_AUDIT.md) nhận đúng 80/80 bản ở từng ca bắt buộc. Khi đổi tốc độ lệch lưới chỉ còn 3/80, khi chỉ trùng ba giây giữa còn 0/80. Không dùng bộ lọc này một mình để xác nhận nguồn mới. Chỉ số này thuộc kiểm kỹ thuật phát triển, không phải điểm của V5.
