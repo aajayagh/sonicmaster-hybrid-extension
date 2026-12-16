@@ -136,3 +136,7 @@ Giữ chỗ gộp T. Xử lý riêng [lỗi mean21](SELF_REVIEW_R21_REPAIR.md), 
 ## Sau T
 
 [Phản biện riêng](SELF_REVIEW_R20.md) bác đề cử. Giữ thứ tự P rồi R23 nếu đủ điều kiện. Xác minh lại các đối chứng chưa được cấp phiên. Bổ sung T và [đối chiếu trong bản thu](SELF_REVIEW_R24.md) vào bài. Không sửa trực tiếp theo bản có mẫu số lớn. Tới nay chưa mở xác nhận mới.
+
+## Đối chứng cho P và đối chiếu các vòng đã đo
+
+Không bỏ mean21 hoặc inverse21. Việc chấp nhận screen06 không dự báo được việc cấp phiên cho mean21. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json) giữ đủ các lần bị từ chối. Cần thay đổi thực từ phía dịch vụ trước lượt đối soát tiếp. Trong lúc đó, [R25](SELF_REVIEW_R25_DESIGN.md) và screen06 không chọn ứng viên. Tiếp tục kiểm đối chứng khác họ và nguồn R3. T và R24 đã vào bản dựng T.

@@ -514,3 +514,9 @@ mean21 r2 gặp HTTP 429 lúc 06:42:46, không ACK. Kiểm lại 06:43:29, khôn
 - 2026-12-16T07:12:11+07:00 maitvng/sc203-v38-r21-mean21-r2 · kiểm lại sau hai HTTP 429 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
 
 balance21 hoàn tất và kiểm đủ 560 đoạn. Đối chiếu sau khi giải phóng chỗ, còn hai CPU, không GPU. Yêu cầu mean21 r2 nhận HTTP 429 lần thứ ba, lúc 07:12:22. Kiểm 07:12:47–49 không có mean21 r2 hoặc inverse21 r1 trong danh mục 269 phiên, không có ACK và không có thông tin trạng thái hoặc metadata khả dụng cho hai tên. Không tính sáu yêu cầu không được chấp nhận là phiên. Hai CPU đang chạy là band21 và frame21. Không có quyền tạm mới.
+
+- 2026-12-16T07:29:27+07:00 maitvng/sc203-v38-screen06-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 ec13cfceb8908c04aba1e967f82bf9c09d63d7917d3ff42f6677de5393c8c0cd.
+
+- 2026-12-16T07:31:03+07:00 maitvng/sc203-v38-r21-mean21-r2 · cấp lại sau khi chủ nhận screen06 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
+
+Đã thu và kiểm band21, frame21, mỗi phiên 560 đoạn trên 80 bản. Cùng balance21 là ba trong năm kết xuất P. Chưa cấp quyền cho phần tính FAD. screen06 được chấp nhận lúc 07:29:30. Cùng chủ sau khi ba kết xuất đã xong, máy chủ vẫn từ chối mean21 r2 lúc 07:31:23, HTTP 429, không chỉ dẫn thời điểm thử lại. Không gọi inverse21 lần nữa. Đối chiếu 270 mục, trạng thái và metadata hai tên lúc 07:31:43–44, không có phiên hay ACK. [Lịch sử](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json) tách các ý định này khỏi các phiên thực.

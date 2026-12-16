@@ -37,9 +37,13 @@ def protocol(j,remote=True):
     account=read(old.PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts'][j.OWNER]
     assert account['status']=='READY' and account['bootstrap_pass'] is True
     assert spec['clean_manifest']==spec['payload']['plans.json']
-    assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
+    if j.NAME=='r25':
+        assert spec['compute']['dataset_sources']==[j.OWNER+'/sc203-v38-r25-values-v1']
+        assert spec['compute']['kernel_sources']==[]
+    else:
+        assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
     expected=set(j.CODE)|{'plans.json'}
-    if j.NAME in ('screen08','screen09','screen11','r22','r24'):
+    if j.NAME in ('screen08','screen09','screen11','r22','r24','r25'):
         expected.add('scripts/v37/frozen_stats.py')
     assert set(spec['payload'])==expected
     closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
@@ -119,6 +123,8 @@ def submit(j):
         api=authenticate(j.OWNER)
         current,live,snap=inventory(api,j.OWNER,folder=j.LOCAL)
         assert j.REF not in current
+        if j.NAME=='r25':
+            j.before_lease(api,current)
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','STARTING','SUBMITTED','PENDING'}
@@ -221,6 +227,10 @@ def preserve(j,verify_result):
     receipt=dict(protocol_commit=rev,proof=proof,remote=remote,acknowledged=ack['acknowledged'],
         lease=ticket['time'],metadata=pin['metadata'],gpu_seconds=0,gpu_free=ticket['quota']['available_hours'],
         cpu_worker_wall_seconds=proof['elapsed'])
+    if j.NAME=='r25':
+        j.check_record(j.inspect_store(authenticate(j.OWNER)))
+        receipt['stage']=read(j.VERIFIED)
+        require(receipt['stage']['time']<=ticket['time'],'stage must precede lease')
     hold(j.RUN/'result.json',(j.OUT/'result.json').read_bytes())
     hold(j.RUN/'receipt.json',encode(receipt))
     print('Audited',data['stage'],data['passed'],case_count(data),proof['payload'])

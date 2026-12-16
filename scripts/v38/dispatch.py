@@ -132,7 +132,7 @@ def verified_terminal(ref):
     # The catalog sometimes omits numeric IDs. In that case insist on our
     # exact immutable private v1 receipt as well as an unchanged run timestamp.
     match = re.fullmatch(r'[^/]+/sc203-v38-(r\d+)-([a-z0-9]+)-r[12]', ref)
-    single = re.fullmatch(r'[^/]+/sc203-v38-(screen\d+|r09|r14|r22|r24)(?:-[a-z0-9]+)?-r1', ref)
+    single = re.fullmatch(r'[^/]+/sc203-v38-(screen\d+|r09|r14|r22|r24|r25)(?:-[a-z0-9]+)?-r1', ref)
     if single:
         root = LOCAL.parent/single[1]
         folder, ack = root/'collected', root/'ack.json'

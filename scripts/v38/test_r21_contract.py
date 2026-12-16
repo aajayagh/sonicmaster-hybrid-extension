@@ -133,6 +133,30 @@ class MarginalContract(unittest.TestCase):
         with self.assertRaises(AssertionError):
             trial.verify_denied_inverse(None,{ref:['snapshot','RUNNING']})
 
+    def test_admission_history(self):
+        from .run_index import check_admission
+        ref='owner/sc203-v38-r21-mean21-r2'
+        signal=dict(ref='owner/sc203-v38-screen06-r1',job_sha='screen',acknowledged='2026-10')
+        original=['2026-01','2026-03','2026-05']
+        card=dict(remote=dict(ref=ref,sha256='frozen'),admission=signal,prior_leases=original,
+                  time='2026-11',ack='2026-12')
+        for i,name in enumerate(('rejected','rejected_again','rejected_third')):
+            card[name]=dict(http=429,ref=ref,job_sha='frozen',retry_after=None,attempt=i+1,
+                            time=f'2026-0{2*i+2}')
+        lease=[f'- {stamp} {ref} · CPU frozen' for stamp in original+[card['time']]]
+        check_admission(card,lease,signal)
+        for field,bad in [('ref','other'),('job_sha','other'),('attempt',2),('http',403),
+                          ('time','2026-11'),('retry_after',300)]:
+            altered=copy.deepcopy(card)
+            altered['rejected_third'][field]=bad
+            with self.assertRaises(ValueError):
+                check_admission(altered,lease,signal)
+        for bad in [lease[1:],lease+[lease[0]]]:
+            with self.assertRaises(ValueError):
+                check_admission(card,bad,signal)
+        with self.assertRaises(ValueError):
+            check_admission(card,lease,{**signal,'ref':'other/changed'})
+
     def test_lease_and_sources(self):
         self.assertEqual(self.spec['compute']['jobs'],trial.KEYS)
         self.assertEqual(len(set(trial.KEYS)),14)

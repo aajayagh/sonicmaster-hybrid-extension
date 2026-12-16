@@ -9,7 +9,7 @@ from .round20 import RUN as PRIOR
 from .round21 import (D, READERS, KEYS, LIMIT, LOCAL, PROOF, RUN,
                       RENDERS, TRANSFER, WAVES, audit, check_wave, predictors, previous,
                       collected, digest, job, protocol, read, receipt, recovered, correction,
-                      RECOVERY_HASH, UNMETERED_RESERVE, renewed, two_denials)
+                      RECOVERY_HASH, UNMETERED_RESERVE, renewed, two_denials, after_capacity, recovery_basis)
 
 
 def comparisons(spec,arm):
@@ -89,6 +89,13 @@ def receipts(rev):
             require(charge['time']>second['time'] and
                     (D/'LEASE.md').read_text().count(plan['ref']+' · kiểm lại sau hai HTTP 429 · CPU')==1,
                     'second refusal and active lease')
+        basis={}
+        if recovered(key)==after_capacity(key):
+            basis=recovery_basis(key)
+            require(all(charge[k]==v for k,v in basis.items()) and
+                    charge['time']>basis['admission']['acknowledged'] and
+                    (D/'LEASE.md').read_text().count(plan['ref']+' · cấp lại sau khi chủ nhận screen06 · CPU')==1,
+                    'new admission, order or third rejection')
         ack = read(LOCAL/'submitted'/plan['slug'])
         proof = read(collected(key)/'proof.json')
         remote = read(collected(key)/'remote.json')
@@ -130,7 +137,7 @@ def receipts(rev):
                 require(proof['count']==1250+int(i==0)+100*int(i==7), 'draw count')
                 require(proof['payload']==digest(collected(key)/'draws.bin'), 'worker payload')
         mapping[key]=proof['payload']
-        cards.append(dict(remote=remote,rejected=first,rejected_again=second,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
+        cards.append(dict(remote=remote,rejected=first,rejected_again=second,**basis,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
                           source=pin['source'],proof=proof))
     for owner in READERS:
         events=permissions(logs,'access',owner,WAVES,waves['manifest'],cards)

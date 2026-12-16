@@ -122,3 +122,11 @@ Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đ
 ### Đối chiếu các phiên bản trên cùng bản thu
 
 [Đại lượng so sánh](../../learn/v38_31_recording_contrast.md) giúp phân biệt chênh lệch do cấu trúc tập bản thu với liên hệ trong bản. [R24](SELF_REVIEW_R24_DESIGN.md) khóa một cặp và hai biên trước khi tính. Chi phí một CPU tối đa một giờ. Chấp nhận kết quả âm hoặc bất định. Không tách tác động nhân quả của các suy hao đi kèm. [Kiểm danh mục OpenMIC](SELF_REVIEW_OPENMIC.md) cho thấy cần đối chiếu trước khi lọc trường giấy phép và kiểm thêm sự trùng âm thanh khi có nguồn mới.
+
+## Sức mạnh của phép so với đầu vào
+
+[Đối chứng X](../../learn/v38_33_input_control.md) có thể làm đường biên cao hơn ngay cả khi đã có nhiều phép xử lý. [R25](SELF_REVIEW_R25_DESIGN.md) kiểm điều này trên từng tập đối chứng lịch sử. Dùng lại các cặp số và một lần tính FAD cho X trên CPU. Trần một giờ. Báo thay đổi trong phần giao và thay đổi về phạm vi hỗ trợ. Giữ nguyên điều kiện chọn trước đây.
+
+## Đối chứng trên dạng sóng
+
+[Ba tiền lệ và điều kiện khôi phục cặp train](../../learn/v38_34_waveform_comparator.md) gợi ý một đối chứng từ X không nhận teacher, không nhận nhãn, học từ đầu trên crop SonicMaster. Có thể tách ảnh hưởng của họ mô hình khỏi lựa chọn mức xử lý. Dự kiến 1–6 giờ GPU và 6–24 giờ CPU cho huấn luyện, kết xuất và chấm. Rủi ro gồm lệch mẫu, phụ thuộc vị trí, kém đa dạng đoạn huấn luyện và khó có hỗ trợ ở cùng PQ. Nếu không có khoảng so sánh hợp lệ thì chỉ báo các điểm riêng. Chưa đăng ký và chưa đo.

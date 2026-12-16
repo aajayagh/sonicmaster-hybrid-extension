@@ -381,6 +381,8 @@ def renewed(key):
 
 
 def recovered(key):
+    if after_capacity(key).exists() and not (LOCAL/'capacity-denied'/job(key)['slug']).exists():
+        return after_capacity(key)
     return renewed(key) if renewed(key).exists() else LOCAL/'retry'/job(key)['slug']
 
 
@@ -447,8 +449,65 @@ def verify_denied_inverse(api, current):
     verify_unassigned(api,j)
 
 
-def submit(key, *, retry=False, renew=False):
-    assert not (retry and renew)
+def after_capacity(key):
+    return LOCAL/'after-capacity'/job(key)['slug']
+
+
+def recovery_basis(key):
+    """A new admission on this same owner must postdate all three denied requests."""
+    from . import screen06_dispatch as s
+    j=job(key)
+    prev=two_denials(key)
+    ticket=read(renewed(key))
+    last=read(LOCAL/'renewal-denied'/j['slug'])
+    signal=read(s.ACK)
+    original=read(s.TICKET)
+    assert all(signal[k]==v for k,v in original.items())
+    assert signal['ref']==s.REF and signal['job_sha']==s.audit()['kernel']
+    assert s.OWNER==signal['owner']==ticket['owner']==j['owner']==PRIMARY
+    assert not signal['gpu'] and not ticket['gpu'] and not j['gpu']
+    assert signal['active']==signal['cpu_active']==signal['gpu_active']==0
+    assert ticket['ref']==last['ref']==prev['ref']==j['ref']
+    assert ticket['job_sha']==last['job_sha']==prev['job_sha']
+    assert last['http']==429 and last['retry_after'] is None and last['attempt']==3
+    assert prev['time']<ticket['time']<=last['time']<signal['time']<=signal['acknowledged']
+    lease=(D/'LEASE.md').read_text().splitlines()
+    for event in (ticket,signal):
+        assert sum(event['ref'] in line and event['time'] in line and event['job_sha'] in line
+                   for line in lease)==1
+    return dict(rejected_third=last,admission={k:signal[k] for k in ('ref','job_sha','acknowledged')},
+                prior_leases=[read(LOCAL/f/j['slug'])['time'] for f in ('jobs','retry','renewed')])
+
+
+def capacity_check(api,key,current):
+    from . import screen06_dispatch as s
+    from .shared_capacity import concurrent_cpu
+    assert key in (RECOVERY_ROLE,'inverse21')
+    order=(RECOVERY_ROLE,'inverse21')
+    j=job(key)
+    assert not after_capacity(key).exists() and not collected(key).exists()
+    assert not (LOCAL/'submitted'/j['slug']).exists() and j['ref'] not in current
+    assert not list((LOCAL/'capacity-denied').glob('*'))
+    basis=recovery_basis(key)
+    assert s.REF in current and current[s.REF][1] in ('RUNNING','COMPLETE')
+    assert concurrent_cpu(api,s.REF,'screen06')=='screen06'
+    for role in RENDERS[:3]:
+        assert current[job(role)['ref']][1]=='COMPLETE'
+        check_wave(role)
+    if key==order[1]:
+        prior=read(after_capacity(order[0]))
+        ack=read(LOCAL/'submitted'/job(order[0])['slug'])
+        assert all(ack[k]==v for k,v in prior.items())
+        assert current[prior['ref']][1] in ('RUNNING','QUEUED','COMPLETE','PENDING','STARTING','SUBMITTED')
+        assert prior['job_sha']==audit(order[0])['sha']
+    else:
+        assert not after_capacity(order[1]).exists()
+    verify_unassigned(api,j)
+    return basis
+
+
+def submit(key, *, retry=False, renew=False, admitted=False):
+    assert sum((retry,renew,admitted))<=1
     protocol(True)
     j=job(key)
     pin=audit(key)
@@ -476,7 +535,9 @@ def submit(key, *, retry=False, renew=False):
             assert verify_remote(api,prior,plan['old_hash'],cpu=True)==read(RUN/'failure_mean21.json')['remote']
             assert not any(page.files for page in output_pages(api,prior))
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
-        if renew:
+        if admitted:
+            basis=capacity_check(api,key,current)
+        elif renew:
             from datetime import datetime
             refusal=two_denials(key)
             assert not renewed(key).exists() and not collected(key).exists()
@@ -503,7 +564,7 @@ def submit(key, *, retry=False, renew=False):
                 assert req['ref']==job('inverse21')['ref']
                 verify_denied_inverse(api,current)
                 continue
-            assert req['owner']!=owner or req['ref'] in current or ((retry or renew) and p==receipt(key))
+            assert req['owner']!=owner or req['ref'] in current or ((retry or renew or admitted) and p==receipt(key))
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','SUBMITTED','STARTING','PENDING'}
@@ -541,8 +602,15 @@ def submit(key, *, retry=False, renew=False):
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
         assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)+UNMETERED_RESERVE<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
-        save(renewed(key) if renew else recovered(key) if retry else receipt(key),ticket)
+        if admitted:
+            ticket.update(basis)
+            assert basis['admission']['acknowledged']<ticket['time']
+            save(after_capacity(key),ticket)
+        else:
+            save(renewed(key) if renew else recovered(key) if retry else receipt(key),ticket)
         tag=' · kiểm lại sau hai HTTP 429 · ' if renew else ' · đối soát sau HTTP 429 · ' if retry else ' · '
+        if admitted:
+            tag=' · cấp lại sau khi chủ nhận screen06 · '
         check()
         with (D/'LEASE.md').open('a') as f:
             f.write(f"\n- {ticket['time']} {j['ref']}{tag}{'GPU' if j['gpu'] else 'CPU'} · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
@@ -553,8 +621,8 @@ def submit(key, *, retry=False, renew=False):
                 res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
         except requests.HTTPError as exc:
             if exc.response.status_code==429:
-                rec=LOCAL/('renewal-denied' if renew else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
-                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=3 if renew else 2 if retry else 1,
+                rec=LOCAL/('capacity-denied' if admitted else 'renewal-denied' if renew else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=4 if admitted else 3 if renew else 2 if retry else 1,
                               retry_after=exc.response.headers.get('Retry-After'),time=now()))
             raise
         assert not getattr(res,'error','')
@@ -629,6 +697,8 @@ if __name__=='__main__':
     try:
         if cmd=='build':
             build(key)
+        elif cmd=='capacity':
+            submit(key,admitted=True)
         elif cmd in ('submit','retry','renew'):
             submit(key,retry=cmd=='retry',renew=cmd=='renew')
         elif cmd in ('status','collect'):

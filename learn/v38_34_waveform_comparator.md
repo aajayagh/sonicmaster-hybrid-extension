@@ -1,0 +1,11 @@
+# Một đối chứng học trực tiếp trên dạng sóng stereo
+
+[Phản biện bản T](../docs/v38/SELF_REVIEW_T_DRAFT.md) đặt câu hỏi về hệ học khác họ. Các phương án cũ dùng lại M0, đầu ra SonicMaster hoặc thay đổi hệ số phổ. Một phép so độc lập có thể học trực tiếp hàm từ cặp kênh suy hao sang cặp kênh sạch mà không nhận teacher.
+
+- [Stoller, Ewert và Dixon, Wave-U-Net, 2018, §3.1, §3.2.2 và §3.2.3](https://arxiv.org/abs/1806.03185). Mạng tích chập đa mức có đường nối giữa các độ phân giải, ngữ cảnh ngoài vùng cần dự báo và cách xử lý kênh stereo. Cần kiểm đồng bộ sau lấy mẫu lại và đường nối khi suy luận theo cửa sổ. Không áp đặt các nguồn phải cộng lại thành X trong bài toán phục hồi.
+- [Défossez và cộng sự, bản v2 năm 2021, §4.1–4.4](https://arxiv.org/abs/1911.13254v2). Demucs xử lý nhạc stereo trên miền thời gian. Phần dịch đầu vào cho thấy cần đo độ nhạy vị trí. Một mô hình rút gọn tự huấn luyện có thể dùng làm đối chứng miền thời gian. Không gán cho nó tên hay kết quả của mô hình tách nguồn công bố.
+- [Défossez, Synnaeve và Adi, 2020, §2.2–2.3](https://arxiv.org/abs/2006.12847v3). Tổn thất L1 theo mẫu và sai số phổ ở nhiều độ phân giải cùng giám sát tín hiệu đầu ra. Bài gốc khử nhiễu giọng nói mono, không cung cấp bằng chứng về tác dụng trên hai kênh nhạc.
+
+[Script lưu crop](../scripts/extension/v4_stage_pilot_kaggle.py) dùng một đoạn có hoạt động chọn từ tham chiếu cho mỗi nguồn, sau đó giữ cùng khoảng cho các bản suy hao. Giới hạn này ảnh hưởng tới tính đại diện. Không dùng biên độ tham chiếu làm đầu vào mô hình. Khi học theo mẫu phải xem xét dịch thời gian sẵn có, vì bước căn chỉnh trong kho chỉ dịch teacher theo X. Giữ đúng cặp thời gian cố định, không tìm độ trễ bằng nhạc sạch khi suy luận. [Khâu kiểm tập train](../scripts/v38/train20.py) ràng buộc danh sách nguồn, mẫu và SHA. Đối chứng mới chỉ cần đọc X và đích sạch trong train.
+
+Đề xuất kiểm một mô hình hồi quy phần dư hai kênh dùng ngữ cảnh hai phía, đầu ra khởi tạo bằng X, với các lượng trộn cố định. So với X, A0, M0-PCM24 và tập đầy đủ ở cùng PQ. Tách rõ hiệu ứng mức tín hiệu, hoạt động của mô hình, độ nhạy ở mép đoạn và chi phí. Phải khóa kiến trúc và lịch học trước huấn luyện. Tách việc kiểm khả năng lặp của phân tích stereo khỏi việc chọn ứng viên. Hiện chưa có số mới hay quyền mới cho hướng này.

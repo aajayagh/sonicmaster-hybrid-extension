@@ -91,6 +91,35 @@ def precheck_entry(root,lease):
                 result_commit='',result_sha256='')
 
 
+def check_admission(card,lease,signal):
+    """Reject incomplete refusal histories or attempts made before demonstrated recovery."""
+    ref=card['remote']['ref']
+    digest=card['remote']['sha256']
+    admission=card['admission']
+    check(admission==signal and ref.split('/')[0]==signal['ref'].split('/')[0],'R21 owner')
+    old=card['prior_leases']
+    check(len(old)==3 and signal['acknowledged']<card['time'],'R21 admission chronology')
+    if card.get('rejected_fourth'):
+        denied=card['rejected_fourth']
+        check(card['ack'] is None and denied['http']==429 and denied['ref']==ref and
+              denied['job_sha']==digest and denied['attempt']==4 and card['time']<=denied['time'],
+              'R21 post-admission refusal')
+    else:
+        check(card['time']<=card['ack'],'R21 admission confirmation')
+    end=old[1:]+[signal['acknowledged']]
+    for i,key in enumerate(('rejected','rejected_again','rejected_third')):
+        item=card[key]
+        check(item['http']==429 and item['ref']==ref and item['attempt']==i+1 and
+              item['job_sha']==digest and item['retry_after'] is None and old[i]<=item['time']<end[i],
+              'R21 pre-admission refusal')
+        check(sum(ref+' · ' in line and old[i] in line and digest in line for line in lease)==1,
+              'R21 refusal lease')
+    check(sum(ref+' · ' in line and card['time'] in line and digest in line for line in lease)==1,
+          'R21 post-admission lease')
+    check(sum(ref+' · ' in line and line.split()[1]<=card['time'] for line in lease
+              if line.startswith('- 20'))==4,'R21 extra lease')
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -107,7 +136,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -132,7 +161,7 @@ def entries(through=None):
         hold = root in holds
         if hold:
             kind = 'technical_hold'
-        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24') else 'receipts.json')
+        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25') else 'receipts.json')
         precheck=None
         filename='protocol.json'
         if name in ('screen03','screen07','r19'):
@@ -185,6 +214,18 @@ def entries(through=None):
             check(sum(old+' · ' in x and failed['lease'] in x and first['sha256'] in x for x in lease)==1,
                   name+' original execution lease')
             if name=='r21':
+                spectral,_,_=record(BASE+'/screen06/receipt.json')
+                signal=dict(ref=spectral['remote']['ref'],job_sha=spectral['remote']['sha256'],
+                            acknowledged=spectral['acknowledged'])
+                paused,_,_=record(root+'/dispatch_hold.json')
+                check(paused['parent']==registration and paused['amendment']==fix_hash and
+                      paused['checked']<next(c['time'] for c in systems if c['proof']['role']=='mean21')
+                      and paused['mean21']['remote']==dict(ref=fix['ref'],sha256=fix['new_hash']),
+                      'R21 denial history')
+                check_admission(paused['mean21'],lease,signal)
+                for card in systems:
+                    if card.get('admission'):
+                        check_admission(card,lease,signal)
                 denial=failed['rejected']
                 check(denial['http']==429 and denial['ref']==old and denial['job_sha']==first['sha256']
                       and failed['rejected_lease']<=denial['time']<=failed['lease']
@@ -301,6 +342,21 @@ def entries(through=None):
             check(rec['gpu_seconds']==rec['proof']['elapsed']<=3600*cfg['compute']['gpu_hours_max']
                   and rec['gpu_free']>=cfg['compute']['minimum_quota'],'activation replay budget')
             check(rec['prior']==cfg['screen03_result']==record(BASE+'/screen03/result.json')[2],'prior check')
+        if name=='r25':
+            check(result['stage']==cfg['stage']=='input_reference_sensitivity' and result['passed']
+                  and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+                  and result['new_variants']==0 and result['parent']==cfg['parent']
+                  and result['draws']==10000 and result['seed']==42 and len(result['cases'])==37,'R25 scope')
+            stage=rec['stage']
+            check(stage['private'] and not stage['collaborators'] and stage['files']==30 and
+                  [stage['target']]==cfg['compute']['dataset_sources'] and stage['owner']==cfg['compute']['owners'][0]
+                  and stage['time']<=rec['lease'] and stage['protocol']==registration,'R25 private inputs')
+            check(stage['manifest']==rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['proof']['revision']==reg and rec['remote']['ref']==cfg['compute']['ref']
+                  and rec['proof']['weights']==result['weights']==cfg['weights'],'R25 binding')
+            for study,parents in cfg['parent'].items():
+                for key,digest in parents.items():
+                    check(record(BASE+'/'+study+'/'+key+'.json')[2]==digest,'R25 study parent')
         if name=='r24':
             check(result['stage']==cfg['stage']=='within_recording_stereo' and result['passed']
                   and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)

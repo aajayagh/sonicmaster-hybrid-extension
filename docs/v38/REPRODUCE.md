@@ -39,6 +39,8 @@ Ba lần dựng stereo-t-iso-01, 02 và 03 với HOME trống trên cùng máy c
 | supplement.pdf | 15 trang | 072d01b2d97cd93477f8d1ccc5f61ac97ecb6f3817c91e8b284ed95767b7443c |
 | supplement.zip | 324036 byte | 8eb4b8cfbd8ff556ee3c7d0699b9540d9e8433b0cf316e32aa2e4b073dacaf55 |
 
+[Biên nhận đầu vào T](paper/build_inputs_r20.json) dùng nguồn b8c9ebe. So cặp 01 và 02, sau đó kiểm lại cặp 02 và 03 bằng `python3 -B -S -m scripts.v38.paper_inputs stereo-t-iso-02 stereo-t-iso-03 --check-record r20`. Có 72 đầu vào tác giả, tám tệp ghim, 106 phụ thuộc hệ thống và ba tệp trung gian. Các tên thư mục trên chỉ hai lần dựng đã lưu. Khi tái lập hãy thay bằng tên hai thư mục mới đã dựng với cùng nguồn và bộ TeX.
+
 ### Bản lịch sử H tại 33013c1
 
 Ba lần dựng stereo-h-iso-03, stereo-h-iso-04 và stereo-h-iso-05 dùng HOME trống trên cùng máy, giống nhau từng byte. Tệp cấu hình ghi 137 từ trong abstract, 24 mục tài liệu tham khảo, 19 phông nhúng ở mỗi PDF. Đã ghim R18 và R22 tại 394b514. Bảng 34 trong phụ lục báo những hàng đã đối chiếu theo [screen11](SELF_REVIEW_SCREEN11.md). Không đưa cặp phụ có sai khác khi xếp lượt hòa vào bảng của cặp chính.

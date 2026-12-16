@@ -1,0 +1,94 @@
+{
+  "parent": "a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d",
+  "amendment": "ff1c6b735d4db2e957d099e7a8e6e4f4f883116c5d681974e770a4685cbbb976",
+  "checked": "2026-12-16T07:31:44+07:00",
+  "catalogue": 270,
+  "status": "unassigned",
+  "comment": "The remote fields identify intended names and hashes only. No version or scored run exists for either request. Full listing, status and metadata checked.",
+  "mean21": {
+    "rejected_third": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "job_sha": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+      "http": 429,
+      "attempt": 3,
+      "retry_after": null,
+      "time": "2026-12-16T07:12:22+07:00"
+    },
+    "admission": {
+      "ref": "maitvng/sc203-v38-screen06-r1",
+      "job_sha": "ec13cfceb8908c04aba1e967f82bf9c09d63d7917d3ff42f6677de5393c8c0cd",
+      "acknowledged": "2026-12-16T07:29:30+07:00"
+    },
+    "prior_leases": [
+      "2026-12-16T06:42:35+07:00",
+      "2026-12-16T07:01:45+07:00",
+      "2026-12-16T07:12:11+07:00"
+    ],
+    "remote": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "sha256": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f"
+    },
+    "rejected": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "job_sha": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+      "http": 429,
+      "attempt": 1,
+      "retry_after": null,
+      "time": "2026-12-16T06:42:46+07:00"
+    },
+    "rejected_again": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "job_sha": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+      "http": 429,
+      "attempt": 2,
+      "retry_after": null,
+      "time": "2026-12-16T07:01:56+07:00"
+    },
+    "ack": null,
+    "time": "2026-12-16T07:31:03+07:00",
+    "rejected_fourth": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "job_sha": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+      "http": 429,
+      "attempt": 4,
+      "retry_after": null,
+      "time": "2026-12-16T07:31:23+07:00"
+    }
+  },
+  "inverse21": {
+    "rejected_third": {
+      "ref": "maitvng/sc203-v38-r21-inverse21-r1",
+      "job_sha": "12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917",
+      "http": 429,
+      "attempt": 3,
+      "retry_after": null,
+      "time": "2026-12-16T06:37:35+07:00"
+    },
+    "prior_leases": [
+      "2026-12-16T06:30:27+07:00",
+      "2026-12-16T06:32:06+07:00",
+      "2026-12-16T06:37:29+07:00"
+    ],
+    "remote": {
+      "ref": "maitvng/sc203-v38-r21-inverse21-r1",
+      "sha256": "12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917"
+    },
+    "rejected": {
+      "ref": "maitvng/sc203-v38-r21-inverse21-r1",
+      "job_sha": "12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917",
+      "http": 429,
+      "attempt": 1,
+      "retry_after": null,
+      "time": "2026-12-16T06:30:30+07:00"
+    },
+    "rejected_again": {
+      "ref": "maitvng/sc203-v38-r21-inverse21-r1",
+      "job_sha": "12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917",
+      "http": 429,
+      "attempt": 2,
+      "retry_after": null,
+      "time": "2026-12-16T06:32:11+07:00"
+    },
+    "ack": null
+  }
+}
