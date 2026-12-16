@@ -1106,8 +1106,65 @@ Only shape23 could advance. It met every absolute criterion. Its largest attribu
 
 Against sum23 alone, the SSIM change was $\scShapeDirect$ with interval $\scShapeDirectCI$ (Table~\ref{tab:shapepairs}). The difference between this change and that of log23 relative to h100k5 was $\scShapeInteraction$ with interval $\scShapeInteractionCI$. This interaction leaves the direction uncertain.
 
-At matched PQ, the best mixture selected sum23 with probability $\scShapeMix$ and e100k5 otherwise. Both met the absolute criteria. The SSIM gain was $\scShapeMatch$ with interval $\scShapeMatchCI$ against \scShapeControls{} controls. Each individual omission retained a positive gap and all absolute checks. Resampling changes many recording weights together and reoptimizes the mixture. Its lower bound was negative despite full support. The lower endpoint of a direct contrast answers a different question. With a fixed opponent, no control can replace it when the order of the PQ scores changes. Even small changes in PQ can alter which controls bracket the target. We observed a positive lower bound with the fixed-strength family alone. Using that smaller family for the decision would exclude sum23, which accounts for almost the entire matched mixture in the original sample.
+At matched PQ, the best mixture selected sum23 with probability $\scShapeMix$ and e100k5 otherwise. Both met the absolute criteria. The SSIM gain was $\scShapeMatch$ with interval $\scShapeMatchCI$ against \scShapeControls{} controls. Each individual omission retained a positive gap and all absolute checks. The positive bound against fixed strengths alone excludes sum23, the dominant control in the full mixture.
 
 \subsection{Scope of the comparison}
 We registered the study conditionally on both earlier energy studies failing to nominate a candidate. The comparison includes all systems through P and the other power constraints, including systems that failed the absolute checks. Later registrations have separate rosters. Two workers stopped on a baseline file mismatch before scoring. Each replacement retained the original treatment and checked all baseline file hashes before scoring. We kept the failed attempts in the internal record. The complete roster is in \mbox{\emph{Shape\_policies.csv}}.
+
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{SSIM of shape23 minus control SSIM on the same recording resamples. Support counts draws with a defined gap. The next column counts nonpositive gaps among those draws. Both interval columns give nominal \scConfidence\% limits. The fixed-endpoint interval conditions on a feasible match. Only the percentile interval in the last row entered the original decision.}
+\label{tab:rematch}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Comparison & Estimate & Support & Gap $\leq 0$ & Percentile & BCa\\
+\midrule
+\datarows{r33_rematch}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{When can a control pair still match quality?}
+\subsection{Holding the resamples fixed}
+Omitting one recording scales the weights of all remaining recordings equally. A bootstrap draw can omit several recordings and give others extra weight. This moves the candidate and each control along both axes. We asked which comparisons still had a solution at the new candidate PQ.
+
+After seeing the shape23 result we registered a diagnostic using the same \scDraws{} paired draws of \scSources{} recordings. We repeated the calculation four ways (Table~\ref{tab:rematch}).
+\begin{itemize}
+\item \emph{Direct.} Compare shape23 with sum23 alone. The percentile interval for candidate PQ minus sum23 PQ is $\scRematchDirectPQ$.
+\item \emph{Frozen mixture.} Keep both systems and the probability $\scShapeMix$ of choosing sum23. The candidate and mixture agree in PQ on the original sample. Across draws the percentile interval for candidate PQ minus mixture PQ is $\scRematchFrozenPQ$.
+\item \emph{Fixed endpoints.} Keep sum23 and e100k5, but solve again for the probability that matches the new target. Leave the gap undefined when the target lies outside their PQ range.
+\item \emph{All controls.} Optimize over the original \scShapeControls{} controls at the new target. Every draw has a feasible match.
+\end{itemize}
+
+Freezing the mixture preserves a comparator at the cost of a possible difference in PQ. Freezing only the endpoints preserves equality of PQ where feasible, but loses \scRematchUnavailable{} draws. The remaining \scRematchFixedSupport{} draws define a conditional distribution. We omit the BCa interval for this restricted comparison.
+
+\subsection{Accounting for reversals}
+With all controls available, \scRematchLosses{} draws gave a nonpositive gap. The frozen mixture already gave a nonpositive gap in \scRematchAlready{} of them. We partitioned the other \scRematchReversals{} draws according to the fixed endpoints.
+
+In \scRematchOutside{} draws the original pair no longer bracketed the candidate. We cannot isolate a gain from optimizing over additional pairs when the original pair has no feasible weight. Changing the weight within a feasible pair accounted for \scRematchRetuned{} reversals. In the remaining \scRematchReplaced{} draws the gap stayed positive for the original endpoints at matched PQ and became nonpositive only when we allowed other controls.
+
+The optimizing pair changed in \scRematchChanged{} of all \scDraws{} draws. Counting switches alone combines changes in feasibility with changes in the best attainable SSIM. A switch need not reverse the sign of the gap.
+
+
+\subsection{The cost of matching again}
+On a given draw let $(p_f,s_f)$ denote the frozen mixture and $(p,s)$ the candidate. Let $(p_a,s_a)$ and $(p_b,s_b)$ denote the original endpoints, with all means recalculated on this draw. When they bracket $p$ and $p_a\ne p_b$, the unique matched weight gives
+\[
+ s_e=s_f+\frac{s_b-s_a}{p_b-p_a}(p-p_f).
+\]
+This follows by replacing the original weight on $b$ with $(p-p_a)/(p_b-p_a)$. Write $G_f=s-s_f$ and $G_m=s-H(p)$, using the full control envelope $H$. Subtracting and adding $s_e$ gives
+\[
+ G_m=G_f-\frac{s_b-s_a}{p_b-p_a}(p-p_f)
+           -\bigl[H(p)-s_e\bigr].
+\]
+The first adjustment can have either sign. The bracketed term is nonnegative because the original pair is a feasible choice. This separates a change of weight from any additional benefit to the controls of choosing a different pair.
+
+If both endpoints have the target PQ, we take the larger SSIM directly. Whenever $p$ lies outside the closed interval between $p_a$ and $p_b$, we leave $s_e$ undefined. No probability distribution on that pair attains the target.
+
+\subsection{Sensitivity to interval construction}
+For each comparison with full support, the two interval methods agree on the sign of the lower endpoint. Both give positive lower endpoints for the direct comparison and the frozen mixture. Both intervals include zero after rematching. The reversal counts use paired differences within draws. Differences between interval endpoints have no such interpretation.
+
+This diagnostic reuses the original recordings, systems and resamples. It explains why a fixed comparison can support a different conclusion in this example. It supplies no independent replication or estimate of population coverage. The original decision stands.
 \end{document}

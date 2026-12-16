@@ -48,7 +48,7 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 ## Độ chắc chắn và phần chưa có
 
-Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến đăng ký R31, nhóm đã phân tích đủ 184 trong 211 phương án. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Ba phương án R29 và bốn phương án R31 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 184 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 10 phương án ở R29, R31 và R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
 [R25](../SELF_REVIEW_R25.md) kiểm thêm lựa chọn trả lại âm thanh suy hao X. Cả bốn cận dương đều còn dương. Với n100k5, lợi thế ở cùng PQ giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Không có ứng viên nào đạt đồng thời. Bảng 45 và tệp Input_policies.csv kèm phụ lục ghi kết quả. [Kiểm thêm trên Val](../SELF_REVIEW_SCREEN06.md) cho thấy cả 133 quy tắc giữ nguyên quyết định khi tính lại sáu cột đầu vào từ nhạc.
 
@@ -69,6 +69,8 @@ Hệ này giữ trung bình cộng và trung bình nhân của công suất ph�
 
 Khi bỏ lần lượt từng bản thu, cả 80 lần đều cho chênh lệch SSIM dương ở cùng PQ. Khi lấy mẫu lại, nhiều bản có thể xuất hiện lặp lại hoặc vắng mặt cùng lúc. Nhóm tìm lại hỗn hợp đối chứng tốt nhất ở cùng PQ trong từng lượt. Cả 10.000 lượt đều có đối chứng phù hợp, nhưng cận dưới âm. Vì vậy chưa đủ bằng chứng về lợi thế của shape23. Xem Bảng 57 và 58 của phụ lục cùng tệp Shape_policies.csv.
 
+[Phân tích R33](../SELF_REVIEW_R33.md) ở Bảng 59 dùng lại cùng các mẫu. Có 2.284 lượt shape23 không hơn đối chứng sau khi ghép lại. Trong số đó, 2.224 lượt vẫn cho chênh dương nếu giữ cả hai hệ và tỷ lệ ban đầu. Nhưng ở 2.208 trong 2.224 lượt này, không thể phối hai hệ cũ theo bất kỳ tỷ lệ nào để đạt đúng PQ đích. Chỉ 16 lượt còn lợi thế khi thay tỷ lệ để khớp PQ và mất lợi thế khi xét thêm các hệ khác. Việc giữ nguyên hỗn hợp có thể làm lệch PQ. Không dùng kết quả đó để chọn lại shape23.
+
 Bốn ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_SHAPE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_REMATCH_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

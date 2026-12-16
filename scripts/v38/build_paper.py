@@ -44,7 +44,7 @@ def pdf_check(tmp,env,name,limit):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23'],required=True)
+    p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
     p.add_argument('--tag',required=True)
     p.add_argument('--isolated',action='store_true',
                    help='Run TeX with a new home, a minimal environment and file recording.')
@@ -151,6 +151,11 @@ def main():
         allowed.add('Shape_policies.csv')
         assert 'r23_matched' in (tmp/'main.tex').read_text()
         assert all(k in (tmp/'supplement.tex').read_text() for k in ('r23_absolute','r23_effects'))
+    if args.through=='r33':
+        supplement = (tmp/'supplement.tex').read_text()
+        assert r'\datarows{r33_rematch}' in supplement and r'\scRematchOutside' in supplement
+        assert r'\scRematchReversals' in (tmp/'main.tex').read_text()
+        assert len((tmp/'generated/r33_rematch.tex').read_text().splitlines())==4
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

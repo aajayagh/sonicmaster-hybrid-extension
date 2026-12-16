@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "primary": "maitvng",
+  "prior": {
+    "action": "private_stage",
+    "collaborators": 0,
+    "dataset_id": 14438153,
+    "files": 30,
+    "kind": "r25",
+    "manifest": "e9e53c11653d2a83eb26a1f67b15c8623c05e607b60a31f9b79ab9586343e15f",
+    "owner": "gianghuongtruong",
+    "phase": "verified",
+    "private": true,
+    "protocol": "c2b416c6c658c187afe6793d08627a0116ba469b93c2a5ed963b6b9b0dafefcd",
+    "target": "gianghuongtruong/sc203-v38-r25-values-v1",
+    "time": "2026-12-16T07:47:22+07:00"
+  },
+  "plans": {
+    "r29": {
+      "protocol": "76388879212bf80bd242dd4bf8286c9232d04f16a24be3bb31540e2a6e125377",
+      "old_ref": "gianghuongtruong/sc203-v38-r29-summary-r1",
+      "ref": "maitvng/sc203-v38-r29-summary-r1",
+      "original_datasets": [
+        "gianghuongtruong/sc203-v38-r25-values-v1",
+        "gianghuongtruong/sc203-v38-r29-values-v1"
+      ],
+      "datasets": [
+        "maitvng/sc203-v38-r25-values-v1",
+        "maitvng/sc203-v38-r29-values-v1"
+      ]
+    },
+    "r30": {
+      "protocol": "cb991fb51b38f6037dd11be0c917677d7ea69f31cff7de2b1355c742034635bf",
+      "old_ref": "gianghuongtruong/sc203-v38-r30-r1",
+      "ref": "maitvng/sc203-v38-r30-r1",
+      "original_datasets": [
+        "gianghuongtruong/sc203-v38-r25-values-v1"
+      ],
+      "datasets": [
+        "maitvng/sc203-v38-r25-values-v1"
+      ]
+    },
+    "r31": {
+      "protocol": "8109ae90d615a2514a8284a68e8b43224c281a05b4c8c481a61b54214f7314c5",
+      "old_ref": "gianghuongtruong/sc203-v38-r31-summary-r1",
+      "ref": "maitvng/sc203-v38-r31-summary-r1",
+      "original_datasets": [
+        "gianghuongtruong/sc203-v38-r25-values-v1",
+        "gianghuongtruong/sc203-v38-r31-values-v1"
+      ],
+      "datasets": [
+        "maitvng/sc203-v38-r25-values-v1",
+        "maitvng/sc203-v38-r31-values-v1"
+      ]
+    },
+    "r32": {
+      "protocol": "9d7b4cbe2a26689f0dbf7bf457801eb662ca066eb77e8eab9df360d4ac8f3c1c",
+      "old_ref": "gianghuongtruong/sc203-v38-r32-summary-r1",
+      "ref": "maitvng/sc203-v38-r32-summary-r1",
+      "original_datasets": [
+        "gianghuongtruong/sc203-v38-r25-values-v1",
+        "gianghuongtruong/sc203-v38-r32-values-v1"
+      ],
+      "datasets": [
+        "maitvng/sc203-v38-r25-values-v1",
+        "maitvng/sc203-v38-r32-values-v1"
+      ]
+    }
+  },
+  "reason": "One active account. Only local copies of previously pinned numerical inputs.",
+  "scope": "Unsubmitted CPU jobs only. Original code, roles, order, budgets, controls, statistics, data splits, decision rules and historical evidence stay fixed.",
+  "private": true,
+  "internet": false,
+  "readers": 0,
+  "gpu": false,
+  "repeat": false,
+  "terms": "https://www.kaggle.com/terms",
+  "effective": "2025-06-22",
+  "original_x_reference": "4cc5d26a66948de7e35ce1a3ecc8ead6585c733fcf523a4a462aa31453d97e4e",
+  "scripts": {
+    "primary_store": "4aa1534e3811048f1735fc07041900c391fd6af908602fdbc725fa84e7fe7b71",
+    "primary_summary": "2dbff06b53ac2184b5eb33cb4bc086e4af3c37a36d68517828f2a3f2e6d6ce46",
+    "primary_diagnostic": "dcb5f2cf28c998f5d2a028d4e04d1a7b4f98aab858d5804b629a7e6e7e219527",
+    "primary_phase": "1d8f8b62bc6b8dd47e04d02f784abd46bd2b61a292161cc46a0f8f09c7941a88",
+    "test_primary_reduction": "688231449e1e5e743921f60527c476ce13c18a0421cb8ea570687e58c49d1679"
+  },
+  "review": "174ec1901fd72d4abaa0beda8e2d1048078fdd9a322cbd3e1c0a9b494749968c",
+  "registered_vn": "2026-12-17T04:56:35+07:00"
+}

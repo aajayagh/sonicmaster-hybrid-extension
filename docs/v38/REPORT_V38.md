@@ -454,3 +454,7 @@ R33 r1 dừng tại kiểm tra PQ sau khi ước lượng. Không thu được k
 Trong 2.284 lượt chênh lệch không dương khi ghép lại, 60 lượt đã không dương khi giữ hỗn hợp. Còn 2.224 lượt dương khi giữ hỗn hợp, trong đó 2.208 không thể giữ cặp cũ để ghép PQ và 16 vẫn ghép được, còn dương nếu chỉ chỉnh tỷ lệ. Xem [phân nhóm](../../artifacts/10_extension/v5/post_c3b/r33/gap_partition.csv). Không quy toàn bộ cho việc đổi cặp. Tất cả 80 lượt bỏ từng bản vẫn có chênh lệch dương khi ghép lại.
 
 Phiên sửa r2 thành công sau lần lỗi kiểm PQ. Không đổi dữ liệu, ứng viên, ngưỡng hoặc quyết định. Đây là phân tích hồi cứu. Tổng số vòng có quyết định vẫn là 15, chưa đủ điều kiện R3.
+
+## Bản thảo có kiểm tra ghép lại
+
+[Trang 6](paper/main.pdf) và [Bảng 59](paper/supplement.pdf) thêm kết quả hậu kiểm R33. Giữ 41 ứng viên trong 15 vòng đã có kết quả. Toàn bộ 28 mã từ R06 đến R33 gồm chẩn đoán, đăng ký chưa có điểm và R12 dừng kỹ thuật. 184 phương án phân tích đầy đủ, 20 thuộc R12, 10 ở R29, R31 và R32. Không tính 10.000 mẫu lại như 10.000 bản độc lập. [Phản biện riêng](SELF_REVIEW_REMATCH_DRAFT.md) vẫn dự đoán reject. Chưa có xác nhận R3 trên nguồn mới. [Hướng dẫn dựng](REPRODUCE.md) có mã băm của bài, phụ lục và ZIP.

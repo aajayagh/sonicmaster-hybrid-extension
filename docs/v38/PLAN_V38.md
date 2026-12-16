@@ -232,3 +232,11 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Sau khi tách các bước ghép ở R33
 
 [Chẩn đoán](SELF_REVIEW_R33.md) cho thấy cần phân biệt trường hợp hỗn hợp cũ không còn giải được phương trình PQ với trường hợp vẫn có nghiệm nhưng một cặp khác làm đổi dấu. Tập trung hoàn thành R29, R31, R32 và kiểm nguồn R3. Không cần thêm vòng chỉnh phân vị cho R23. Sau khi đẩy bằng chứng, tích hợp bảng và đoạn diễn giải ngắn vào phụ lục cùng lần cập nhật bài tiếp theo, kiểm đếm lại các nhóm và đối chiếu bản dựng. Không xem số lượt lấy mẫu lại như số bản thu độc lập.
+
+## Sau bản có Bảng 59
+
+[Phản biện](SELF_REVIEW_REMATCH_DRAFT.md) giữ yêu cầu dữ liệu mới. Không cần đo thêm cùng một phép so ở R23. Ưu tiên kết thúc R29, khóa danh sách chung R30 rồi gộp R31 và R32 theo các điều kiện đã công bố. Trong khi đó kiểm khả năng dùng hợp lệ từng nguồn ghi âm và phạm vi đối chiếu những bản đã dùng. Quyết định ứng viên không được phụ thuộc vào việc kho nào dễ tiếp cận.
+
+## Điều phối một tài khoản
+
+[Điều chỉnh trước tổng hợp](SELF_REVIEW_PRIMARY_REDUCTION.md) chỉ áp dụng với các vai trò chưa gửi. Giữ 5 phiên đã cấp. Xác nhận URL trên origin rồi mới cấp các kho riêng và tổng hợp trên cùng chủ với đầu ra. Không dùng thêm tài khoản để xử lý quota. Dùng các điều kiện phụ thuộc cũ. Đối chiếu quyền lưu trữ ngay cả với dữ liệu xác nhận riêng tư ở R3. Không coi quyền được tải về là đủ để cấp phép cho hạ tầng lưu trữ.

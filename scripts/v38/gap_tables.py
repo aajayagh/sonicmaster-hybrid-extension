@@ -23,10 +23,28 @@ def format_gaps(data):
                   Already=partition['fixed_nonpositive'], Outside=partition['unsupported'],
                   Retuned=partition['retuned'], Replaced=partition['reoptimized'], Changed=info['switched'],
                   Strict=info['strict_gain'], FixedSupport=data['cases']['E']['support'],
+                  DirectPQ=interval_item(data['diagnostic']['D_pq'],'percentile95',6),
                   FrozenPQ=interval_item(data['diagnostic']['F_pq'],'percentile95',6),
                   FrozenInterval=interval_item(data['cases']['F'],'percentile95',6),
                   FixedInterval=interval_item(data['cases']['E'],'percentile95',6))
     return '\n'.join(rows)+'\n', {'scRematch'+k:str(v) for k,v in values.items()}
+
+
+def check_interpretation(data):
+    """Reject a manuscript whose fixed prose no longer matches the reviewed example."""
+    for k in ('F_pq','D_pq'):
+        delta = data['diagnostic'][k]
+        bounds = delta['percentile95']
+        require(delta['support']==data['draws'] and bounds is not None and
+                len(bounds)==2 and bounds[0]<0<bounds[1], 'incomplete PQ difference')
+    for k in 'DFM':
+        case = data['cases'][k]
+        for method in ('percentile95','bca95'):
+            ci = case[method]
+            require(ci is not None and len(ci)==2 and ci[0]<=ci[1] and
+                    (ci[0]<0<ci[1] if k=='M' else ci[0]>0), 'interval interpretation')
+    require(data['decomposition']['reasons']['retuned']==0 and
+            0<data['cases']['E']['support']<data['draws'], 'feasibility narrative')
 
 
 def reviewed(load=committed, ledger=SOURCES):
@@ -73,4 +91,5 @@ def reviewed(load=committed, ledger=SOURCES):
                  [old['estimate'], *old['conditional_ci95'], *old['leave_source_out'].values()]),
             'matched replication')
     require(same([cases[k]['point'] for k in 'FE'], [old['estimate']]*2), 'frozen points')
+    check_interpretation(data)
     return format_gaps(data)

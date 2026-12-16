@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 41 ứng viên qua 15 vòng đã xét, gồm R21, R23, R26 và R28 cùng các chẩn đoán R19, R22, R24, R25 và R27. Giao thức R29, R30 và R31 chỉ dùng để kiểm phạm vi đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 41 ứng viên qua 15 vòng đã xét, gồm R21, R23, R26 và R28 cùng các chẩn đoán R19, R22, R24, R25, R27 và R33. Giao thức R29, R30, R31 và R32 chỉ dùng để kiểm phạm vi đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,7 +11,7 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình 
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r23 --check
+python3 -B -S -m scripts.v38.make_tables --through r33 --check
 ```
 
 Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -22,32 +22,32 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r23 --tag verify-shape-01 --isolated
-python3 -B -S -m scripts.v38.build_paper --through r23 --tag verify-shape-02 --isolated
-python3 -B -S -m scripts.v38.verify_paper verify-shape-01 verify-shape-02 --check-pdfs
+python3 -B -S -m scripts.v38.build_paper --through r33 --tag verify-rematch-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r33 --tag verify-rematch-02 --isolated
+python3 -B -S -m scripts.v38.verify_paper verify-rematch-01 verify-rematch-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản 41 ứng viên
+### Bản có chẩn đoán ghép lại đối chứng
 
-Mốc `--through r23` đưa thêm các đối chứng giữ trung bình công suất vào bản đã có R21, R26 và R28. Dùng 118 tệp sinh. Dữ liệu R23 gồm [bảng điểm](paper/generated/Shape_policies.csv) của 189 hệ và ba bảng TeX. R25 và R27 vẫn giới hạn ở 37 ứng viên. Bảng 57 và 58 là kết quả R23. [Phản biện riêng](SELF_REVIEW_SHAPE_DRAFT.md) và [quyết định ứng viên](SELF_REVIEW_R23.md) tách biệt.
+Mốc `--through r33` đọc kết quả ở 85aa0fb. Kiểm 119 tệp sinh gồm [bản đồ](paper/SOURCE_MAP.md), 17 CSV và các tệp TeX. Bảng 57 và 58 dùng R23, [Bảng 59](paper/generated/r33_rematch.tex) trình bày bốn phép so từ R33. Dòng E có điều kiện. Chỉ hàng cuối dùng đủ đối chứng cùng PQ trong mọi mẫu lại. R25 và R27 giới hạn ở 37 ứng viên. Xem [phản biện](SELF_REVIEW_REMATCH_DRAFT.md) và [quyết định R23](SELF_REVIEW_R23.md).
 
-Hai bản shape-iso-04 và shape-iso-05 dùng HOME trống khác nhau trên cùng máy. Đối chiếu 137 từ trong abstract, 25 trích dẫn bằng dữ liệu nguồn lưu tại chỗ, hai PDF và ZIP có 17 CSV. Tên bản dựng trong lệnh phía trên là tên mới dành cho người kiểm lại.
+Đã kiểm ba bản rematch-iso-03, 04, 05 trên cùng máy, HOME trống khác nhau. Hai tên ở lệnh phía trên là ví dụ cho lần dựng mới. Abstract có 137 từ, 25 trích dẫn khớp danh mục. Để kiểm cả bộ đệm nguồn dùng thêm --cache tại máy điều phối. Không thay biên nhận các mốc trước.
 
 | Tệp | Nội dung | SHA-256 |
 |---|---|---|
-| [Bài](paper/main.pdf) | 6 trang, 18 phông | `d8669c9cca2e2913ff4b6b8b0dfd035b0a539b550b8d66536b2e5780312414e4` |
-| [Phụ lục](paper/supplement.pdf) | 22 trang, 20 phông | `90d4cbcc8946861b1b57cc2e341eee064440ce85469e028c035034de943005fc` |
-| supplement.zip | 395539 byte, tạo khi dựng | `8e920540ba695230a63ce3244248b4035f81add6ca50051d16cbc6e45f5b73bc` |
+| [Bài](paper/main.pdf) | 6 trang, 18 phông | `dfcd54688ef51a6cec2927b90ac49d286dbca9bc49b595e4a437037812498126` |
+| [Phụ lục](paper/supplement.pdf) | 23 trang, 20 phông | `590bc08fb2e5dbe4e1495a63f195c02366b9b21b77f044cfc3fd3faeb9b11e6a` |
+| supplement.zip | 403158 byte, tạo khi dựng | `3daa9c7deb305070fff6913389613907f72767aa102f5fdd0a6f49cf4efac738` |
 
 ```sh
 python3 -B -S -m scripts.v38.review_order
 python3 -B -S -m scripts.v38.eligibility --single r23
-python3 -B -S -m scripts.v38.run_index --through r28 --check
+python3 -B -S -m scripts.v38.run_index --through r33 --check
 ```
 
-Sổ 226 phiên gồm cả thử nghiệm kỹ thuật, hai phiên R23 dừng trước chấm và 14 phiên thành công. Mốc r28 là số vòng đã hoàn tất lớn nhất trong sổ. Bộ sinh bảng dùng thứ tự ghép đối chứng, nên đối số cuối là r23. Các phần dưới đây ghi lại mốc dựng cũ theo revision tương ứng.
+Sổ 230 phiên gồm cả thử nghiệm kỹ thuật, hai lần R23 dừng trước khi chấm và hai lần R33. Giữ 228 dòng đầu nguyên byte. R33 có một lỗi không tạo đầu ra và một lần đã kiểm. Các phần tiếp theo ghi lại mốc dựng cũ theo revision tương ứng.
 
 ### Bản 40 ứng viên tại 1bd800a
 
@@ -469,7 +469,7 @@ Kiểm [đăng ký screen17](../../artifacts/10_extension/v5/post_c3b/screen17/p
 
 ### Đối chiếu bản sau shape23
 
-Nguồn tại bc90962. Sau khi dựng theo phần đầu, chạy `python3 -B -S -m scripts.v38.paper_inputs verify-shape-01 verify-shape-02 --check-record r23`. Biên nhận build_inputs_r23.json được tạo bằng shape-iso-04 và 05, kiểm lại bằng 05 và 06, cùng máy. So 95 tệp nguồn, 8 phụ thuộc đã ghim và 106 tệp hệ thống. Không thay biên nhận để khớp môi trường khác.
+Nguồn tại bc90962. Ở revision này dùng --through r23 và hai tên verify-shape-01, verify-shape-02. Sau đó chạy `python3 -B -S -m scripts.v38.paper_inputs verify-shape-01 verify-shape-02 --check-record r23`. Biên nhận build_inputs_r23.json được tạo bằng shape-iso-04 và 05, kiểm lại bằng 05 và 06, cùng máy. So 95 tệp nguồn, 8 phụ thuộc đã ghim và 106 tệp hệ thống. Không thay biên nhận để khớp môi trường khác.
 
 ### Chỉ mục SMD v2.1
 
@@ -546,3 +546,7 @@ Sau khi có biên nhận và kết quả r2, kiểm bảng từ Git bằng `caff
 Đã thu xong r2. [Phản biện R33](SELF_REVIEW_R33.md) đối chiếu năm bảng với kết quả. Để kiểm dạng bảng cho bản thảo sau khi đã lưu phản biện trong Git, dùng `"$P" -B -S -c 'from scripts.v38.gap_tables import reviewed; print(reviewed())'`. [Mã](../../scripts/v38/gap_tables.py) chỉ dùng thư viện chuẩn và kiểm phiên bản nguồn. Nếu gọi từ chương trình tạo bảng chạy bằng -m, truyền vào hàm đọc committed và sổ SOURCES của chương trình đang chạy. Chưa thay đổi PDF ở mốc này.
 
 [Kiểm SMD theo năm](SELF_REVIEW_SMD_CHRONOLOGY.md) dùng cùng bộ đệm như smd_repertoire và chỉ mục thư mục đã ghim. Chạy `python -B -m scripts.v38.smd_chronology --check` trên môi trường điều phối. [Biên nhận](smd_chronology.json) có SHA-256 37d6c4d4b89d31af3e883b0755707a68ee5eedc7c51d15eb1207dc074a21f42a. Hai cách nối tên và năm đều giữ mục không đọc được mã. Không yêu cầu tệp thành viên ZIP.
+
+## Nơi chạy các phiên CPU còn mở
+
+[Phụ lục vận hành](../../artifacts/10_extension/v5/post_c3b/primary_reduction/transport.json) thay địa chỉ cho bốn phiên chưa cấp. Xem [phản biện](SELF_REVIEW_PRIMARY_REDUCTION.md). Đối chiếu mã điều phối bằng primary_store.declaration và bản đã đẩy bằng primary_store.released. Chỉ bản sao của các tệp số đã khóa được gắn lên tài khoản đang dựng. Không dùng các lệnh gửi hoặc tải lên theo địa chỉ cũ. Các tệp protocol.json, mã xử lý và gói đầu vào trong kernel vẫn giữ nguyên. Giữ tất cả biên nhận đã phát hành. Chỉ đánh giá kết quả mới sau khi có đủ kiểm tra nguồn và đầu ra.

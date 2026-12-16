@@ -1650,10 +1650,31 @@ def shape_comparison(macros):
     return out
 
 
-def crosscheck_scope(macros, include_shape=False):
+def rematching_comparison(macros):
+    """Include the R33 diagnostic and the preceding R32 registration without a new decision."""
+    from .gap_tables import reviewed
+    phase = committed('r32','protocol')['counting']
+    audit = committed('r33','protocol')
+    assert phase['prior_registered'] == macros['LedgerRegistered']
+    assert phase['registered'] == phase['prior_registered'] + phase['new_variants']
+    assert phase['new_candidates'] + phase['new_controls'] == phase['new_variants']
+    assert phase['prior_adjudicated_candidates'] == macros['FullCount']
+    assert audit['counting']['new_variants'] == 0 and audit['alternatives'] == []
+    assert audit['counting']['controls'] == macros['ShapeControls']
+    rows, values = reviewed(load=committed, ledger=SOURCES)
+    assert all(key.startswith('scRematch') and key[2:] not in macros for key in values)
+    macros.update({key[2:]:val for key,val in values.items()})
+    macros['LedgerRegistered'] = phase['registered']
+    macros['LedgerOpen'] += phase['new_variants']
+    return {'r33_rematch.tex':rows}
+
+
+def crosscheck_scope(macros, include_shape=False, include_rematch=False):
     """Count protocol IDs, decisions and eligible arms separately from all new variants."""
     ids=sorted(r for r,k in SOURCES if k=='protocol' and re.fullmatch('r[0-9]{2}',r))
-    assert ids==[f'r{i:02d}' for i in range(6,32 if include_shape else 29)]
+    assert not include_rematch or include_shape
+    last = 33 if include_rematch else (31 if include_shape else 28)
+    assert ids==[f'r{i:02d}' for i in range(6,last+1)]
     panels={}
     for run in ids:
         protocol=committed(run,'protocol')
@@ -1661,7 +1682,7 @@ def crosscheck_scope(macros, include_shape=False):
         candidates=protocol.get('alternatives',[])
         if not candidates:
             continue
-        if run in ({'r12','r29','r31'} if include_shape else {'r12','r23'}):
+        if run in ({'r12','r29','r31','r32'} if include_shape else {'r12','r23'}):
             assert (run,'result') not in SOURCES
             continue
         assert (run,'result') in SOURCES
@@ -1682,7 +1703,11 @@ def crosscheck_scope(macros, include_shape=False):
     if include_shape:
         assert macros['LedgerRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['LedgerOpen']
         assert macros['SwitchRegistered']==macros['FullAnalyzed']+macros['JPlanned']
-        assert len(ids)==committed('r31','protocol')['counting']['study_ids']
+        if include_rematch:
+            assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
+            assert ('r33','result') in SOURCES
+        else:
+            assert len(ids)==committed('r31','protocol')['counting']['study_ids']
     else:
         assert macros['SwitchRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['PlannedShape']
     assert macros['FullAnalyzed']+macros['JMethods']==(macros['PTried']+macros['PlannedWave']+
@@ -1694,7 +1719,7 @@ def generate(runs):
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
-        if r in ('r22','r23'):
+        if r in ('r22','r23','r33'):
             continue
         if r=='r12':
             held_round(macros)
@@ -1731,14 +1756,16 @@ def generate(runs):
         files.update(closing_panels(macros))
         if 'r23' in runs:
             files.update(shape_comparison(macros))
-        crosscheck_scope(macros,'r23' in runs)
+        if 'r33' in runs:
+            files.update(rematching_comparison(macros))
+        crosscheck_scope(macros,'r23' in runs,'r33' in runs)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1796,16 +1823,28 @@ def generate(runs):
     if 'r23' in runs:
         log=[row.replace('R23 contributes a conditional registration only. ', '').replace('R06 through R28.', 'R06 through R31.') for row in log]
         log+=['','Shape uses the R23 protocol, result and receipts for the main matched row, supplement, and Shape_policies.csv. Both stopped jobs preceded scoring. Their failure records and diagnostic amendments are bound to the same original protocol. The matched comparison used the controls available through P and four new ablations. R29 and R31 contribute registration counts only. R30 is a diagnostic registration with no new policy.']
+    if 'r33' in runs:
+        log=[line.replace('R06 through R31.', 'R06 through R33.').replace(
+            'R29 and R31 contribute', 'R29, R31 and R32 contribute') for line in log]
+        log+=['','Rematching is a retrospective analysis of R23. The source ledger binds the R33 protocol, '
+              'failed execution, repair, receipt and result. The supplement table reads the four cases in '
+              'result.json. Its sign counts come from decomposition.reasons. The fixed-endpoint interval '
+              'is conditional on a feasible mixture. R33 introduces no new policy or candidate.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23'],required=True)
+    p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
-    files=generate([f'r{i:02d}' for i in range(6,int(opt.through[1:])+1) if i!=19])
+    # Follow-ups have dedicated formatters, independent of the chronological protocol IDs.
+    last = min(23, int(opt.through[1:]))
+    panels = [f'r{i:02d}' for i in range(6,last+1) if i!=19]
+    if opt.through=='r33':
+        panels.append('r33')
+    files=generate(panels)
     directory=DOC/'generated'
     if not opt.check:
         from .paper_env import check

@@ -45,3 +45,20 @@ class Fragments(unittest.TestCase):
         self.data['cases']['E']['bca95'] = [-1,1]
         with self.assertRaises(ValueError):
             tables.format_gaps(self.data)
+
+    def test_prose(self):
+        for k in 'DF':
+            self.data['cases'][k].update(percentile95=[.01,1],bca95=[.02,1])
+        self.data['decomposition']['reasons'].update(retuned=0,reoptimized=70)
+        tables.check_interpretation(self.data)
+        for section,code,k,v,why in [('diagnostic','D_pq','support',9999,'PQ difference'),
+                                    ('diagnostic','F_pq','percentile95',None,'PQ difference'),
+                                    ('cases','D','bca95',None,'interval interpretation'),
+                                    ('cases','F','percentile95',[-1,1],'interval interpretation'),
+                                    ('cases','M','bca95',[.1,1],'interval interpretation'),
+                                    ('decomposition','reasons','retuned',1,'feasibility narrative')]:
+            with self.subTest(code=code,k=k):
+                data = deepcopy(self.data)
+                data[section][code][k] = v
+                with self.assertRaisesRegex(ValueError,why):
+                    tables.check_interpretation(data)
