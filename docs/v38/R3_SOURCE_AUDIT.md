@@ -210,3 +210,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Phạm vi trùng theo tiêu đề
 
 [Kiểm SMD và MAESTRO](SELF_REVIEW_SMD_REPERTOIRE.md) cho 19 cặp gồm 13 tên SMD và tám mục đã dùng. Hai quy tắc rút gọn cho 30 và 28 nhóm. Chỉ đọc được mã từ 65 trong 110 mục cũ. Thiếu dữ kiện về 45 mục còn lại và các kho khác. Không coi những tên không khớp là sạch. Chưa xác minh định danh buổi diễn hoặc quyền dùng. Chưa chọn nguồn.
+
+## Kiểm bổ sung theo năm và tác giả
+
+[Đối chiếu 5.500 cặp](SELF_REVIEW_SMD_CHRONOLOGY.md) trên văn bản cho 556 cặp cùng năm, 19 cặp cùng năm và họ, gồm ba cặp có một đầu thiếu mã. Không cặp nào trong 19 cặp đó thuộc nhóm 19 cặp trùng mã tác phẩm đã kiểm. Không xác nhận hay bác bỏ trùng bản diễn. Không sàng bỏ hoặc chọn bản nào để tạo tập xác nhận. Kho lưu vẫn chỉ có thư mục ZIP và metadata.

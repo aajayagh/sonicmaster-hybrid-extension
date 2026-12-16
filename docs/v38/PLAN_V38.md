@@ -228,3 +228,7 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Khi đang chấm ba hướng
 
 Ưu tiên R29, khóa R30, rồi R31 và R32 theo các điều kiện đã ghi. Trong lúc R29 đang chạy, [R33](SELF_REVIEW_R33_DESIGN.md) dùng lại số cũ để trả lời điểm yếu của [bản thảo](SELF_REVIEW_SHAPE_DRAFT.md) về khác biệt giữa hai phép so R23. Chỉ dùng đúng kho riêng của chủ đã đăng ký. Không gán cho việc thay cặp một hiệu ứng khi cặp cũ không còn bao quanh PQ đích. Không ghép các phân vị thành một đẳng thức. Giữ nguyên thứ tự xét và yêu cầu xác nhận độc lập.
+
+## Sau khi tách các bước ghép ở R33
+
+[Chẩn đoán](SELF_REVIEW_R33.md) cho thấy cần phân biệt trường hợp hỗn hợp cũ không còn giải được phương trình PQ với trường hợp vẫn có nghiệm nhưng một cặp khác làm đổi dấu. Tập trung hoàn thành R29, R31, R32 và kiểm nguồn R3. Không cần thêm vòng chỉnh phân vị cho R23. Sau khi đẩy bằng chứng, tích hợp bảng và đoạn diễn giải ngắn vào phụ lục cùng lần cập nhật bài tiếp theo, kiểm đếm lại các nhóm và đối chiếu bản dựng. Không xem số lượt lấy mẫu lại như số bản thu độc lập.

@@ -1,0 +1,12 @@
+D,F,E,M,draws
+nonpositive,nonpositive,missing,nonpositive,58
+nonpositive,nonpositive,nonpositive,nonpositive,1
+nonpositive,nonpositive,positive,nonpositive,1
+nonpositive,nonpositive,positive,positive,36
+nonpositive,positive,missing,nonpositive,31
+nonpositive,positive,positive,nonpositive,1
+nonpositive,positive,positive,positive,27
+positive,positive,missing,nonpositive,2177
+positive,positive,missing,positive,2614
+positive,positive,positive,nonpositive,15
+positive,positive,positive,positive,5039

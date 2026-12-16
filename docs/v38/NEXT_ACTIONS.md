@@ -37,4 +37,6 @@
 
 32. [Kiểm tiêu đề SMD](SELF_REVIEW_SMD_REPERTOIRE.md) đã tính từ văn bản và kiểm riêng bằng tần số. Không chọn 37 tên không gắn cờ. Còn thiếu quyền, lịch sử ngoài MAESTRO, định danh lần diễn và chống trùng bản ghi. [Danh sách R32](R3_CONTROL_DEPENDENCIES.md) mới kiểm gói điều phối. Không dùng lại chữ ký R31.
 
-33. [R33](SELF_REVIEW_R33_DESIGN.md) chỉ chẩn đoán. R1 đã ERROR sau ước lượng, không tệp, không gửi lại. Xem [điều kiện khôi phục](SELF_REVIEW_R33_REPAIR.md). Chỉ dùng repair33 r2 sau khi xác minh đăng ký sửa, origin, SHA, LEASE, chủ, API, quota và kho riêng. Kiểm biên nhận trước mọi thao tác, không gửi lại nếu đã có ACK. Nếu R29 đã sẵn sàng, gộp R29 trước. Khi r2 COMPLETE dùng repair33 collect, audit33, report33, report33 --check và phản biện riêng, sau đó nối sổ hai phiên. Không chạy lần thứ ba hoặc thay đổi R23.
+33. [R33](SELF_REVIEW_R33.md) đã thu r2, audit33, report33 và --check đạt. Đã giữ [lần lỗi r1](SELF_REVIEW_R33_REPAIR.md). Không gửi lại. Kiểm mã kết quả, biên nhận cùng phản biện trên origin/codex/v5-plan. Khi có đủ ba tệp, dùng gap_tables.reviewed() lúc chạy Python -B -S, nối sổ r1 và r2 qua run_index --through r33 rồi --check, giữ tiền tố 228 phiên. Đưa kết quả vào bài khi có đủ nguồn trên Git. Ưu tiên R29 ngay khi có đầu ra.
+
+34. [Năm và tác giả SMD](SELF_REVIEW_SMD_CHRONOLOGY.md) đã kiểm bằng hai cách nối và đếm riêng theo từng năm. Không lọc theo dấu hiệu này hoặc chạy lại. Chưa giải quyết quyền, lịch sử các kho khác và nhận dạng bản thu. Ưu tiên kiểm quyền cùng khả năng đối chiếu trùng trước khi khóa bất kỳ danh sách nào.

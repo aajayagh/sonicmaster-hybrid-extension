@@ -166,3 +166,5 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 [Kết quả đối chiếu tác phẩm](../../learn/v38_47_piano_repertoire.md) cho thấy một mã mục lục có thể gắn với nhiều tên tệp ở cả hai kho. Chọn theo điều kiện không trùng tên sẽ vừa bỏ sót vừa có thể làm lệch danh sách tác phẩm. Giữ riêng ba trường khi lập hồ sơ xác nhận gồm tác phẩm, lần diễn và bản thu hoặc bản sao.
 
 [R33](SELF_REVIEW_R33_DESIGN.md) kiểm xem việc tính lại đối chứng có liên quan đến đảo dấu so với hỗn hợp cố định trong đa số lần chênh lệch tối ưu không dương hay không. Dùng hai đầu mút giữ nguyên làm trung gian khi có nghiệm. Một CPU tối đa một giờ. Phép so chỉ mô tả R23 đã biết. Nếu không tái hiện được cận và các lần bỏ nguồn, không diễn giải cơ chế.
+
+[Đã kiểm R33](SELF_REVIEW_R33.md). Trong các lần F dương và M không dương, cặp cũ mất khả năng khớp ở 2.208 trên 2.224 lần. Không thay cặp tối ưu bằng đối chứng cố định hoặc bỏ các lần không thể giữ hai đầu mút. Hai cách tính khoảng giữ cùng dấu cận dưới cho ba phép so có đủ hỗ trợ. Chưa giải quyết thiên lệch do chọn mô hình trên cùng dữ liệu.

@@ -358,3 +358,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [R33](SELF_REVIEW_R33_DESIGN.md) · [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r33/protocol.json). Chẩn đoán hồi cứu D, F, E, M trên đúng 189 hệ R23. Không thêm biến thể, không sửa quyết định và chưa có kết quả.
 
 - [R33 r1](SELF_REVIEW_R33_REPAIR.md) · [Lỗi](../../artifacts/10_extension/v5/post_c3b/r33/failure.json) sau ước lượng, không tệp. [Sửa](../../artifacts/10_extension/v5/post_c3b/r33/repair.json) chỉ thay một chỉ số khi kiểm PQ. Giữ cùng bảng, không tăng số hệ.
+
+- [R33 đã kiểm](SELF_REVIEW_R33.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r33/result.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r33/receipt.json), [khoảng](../../artifacts/10_extension/v5/post_c3b/r33/gap_intervals.csv), [phân nhóm](../../artifacts/10_extension/v5/post_c3b/r33/gap_partition.csv). Trong 2.284 lần M không dương có 2.224 lần F dương. Trong đó 2.208 lần mất miền E. R23 không được mở lại.

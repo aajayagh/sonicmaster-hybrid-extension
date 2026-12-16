@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R23](SELF_REVIEW_R23.md), 29/41 ứng viên đạt điểm, 4/41 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. shape23 qua mọi ngưỡng điểm và cả 80 lần bỏ một bản, nhưng cận dưới của chênh SSIM so với 188 đối chứng ở cùng PQ là −0,000212. R29 và R31 đang chạy.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R23](SELF_REVIEW_R23.md), 29/41 ứng viên đạt điểm, 4/41 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. shape23 qua mọi ngưỡng điểm và cả 80 lần bỏ một bản, nhưng cận dưới của chênh SSIM so với 188 đối chứng ở cùng PQ là −0,000212. R29, R31 và R32 đang chạy. [Chẩn đoán R33](SELF_REVIEW_R33.md) đã giải thích giới hạn của đối chứng giữ nguyên trên các mẫu lại.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -446,3 +446,11 @@ Khi tính cả [đăng ký R32](../../artifacts/10_extension/v5/post_c3b/r32/pro
 [Chẩn đoán R33](SELF_REVIEW_R33_DESIGN.md) đăng ký sau khi biết kết quả R23. Tổng qua R33 là 28 mã vòng từ R06, vẫn 214 biến thể phát triển. Không thêm cấu hình, chấm âm thanh mới hoặc đổi quyết định. [SMD](SELF_REVIEW_SMD_REPERTOIRE.md) có dấu hiệu trùng tiêu đề với một phần danh mục cũ, chưa xác minh độc lập.
 
 R33 r1 dừng tại kiểm tra PQ sau khi ước lượng. Không thu được kết quả xác thực. Giữ [biên nhận và điều kiện khôi phục](SELF_REVIEW_R33_REPAIR.md). Chưa diễn giải nguyên nhân đảo dấu.
+
+## R33 · Khi nào đối chứng ban đầu không còn ghép được cùng PQ?
+
+[Phản biện](SELF_REVIEW_R33.md) đối chiếu 10.000 mẫu dùng chung 80 bản, seed 42. Cả khoảng phân vị lẫn BCa đều nằm phía dương nếu cố định hỗn hợp. Khi ghép lại bằng đủ 188 hệ, cả hai khoảng đều chứa không. Khoảng phân vị có cùng hai cận với R23, từ −0,000212 đến +0,001042. Không thể dùng kết quả cố định làm tiêu chí vì PQ lúc đó có thể khác đích.
+
+Trong 2.284 lượt chênh lệch không dương khi ghép lại, 60 lượt đã không dương khi giữ hỗn hợp. Còn 2.224 lượt dương khi giữ hỗn hợp, trong đó 2.208 không thể giữ cặp cũ để ghép PQ và 16 vẫn ghép được, còn dương nếu chỉ chỉnh tỷ lệ. Xem [phân nhóm](../../artifacts/10_extension/v5/post_c3b/r33/gap_partition.csv). Không quy toàn bộ cho việc đổi cặp. Tất cả 80 lượt bỏ từng bản vẫn có chênh lệch dương khi ghép lại.
+
+Phiên sửa r2 thành công sau lần lỗi kiểm PQ. Không đổi dữ liệu, ứng viên, ngưỡng hoặc quyết định. Đây là phân tích hồi cứu. Tổng số vòng có quyết định vẫn là 15, chưa đủ điều kiện R3.

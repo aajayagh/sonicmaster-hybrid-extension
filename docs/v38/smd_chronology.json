@@ -1,0 +1,125 @@
+{
+  "previous_sha256": "3ec117d60126be5c58998ab5ce08dcc33434aa769f97bf8aac82eed6436e6088",
+  "previous_revision": "db42aed8f1f976c3c6a85d85b8a99ea89067f59c",
+  "inputs": {
+    "smd": "8abc6ce21ade8b666402d767cb7406e163e5198983e578b5222a4c8f816866ec",
+    "manifest": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+    "protocol": "dae883744ca8c66d2d957444e2397d68d146c1ebfbede0c6c6504dc181159d1f",
+    "metadata": "cb88a64a12971a995dd41852aa3a33879501cf70d01b9a6feb637f4ad8d8ddff",
+    "documents": {
+      "r3-works-maestro.html": "a6c8cb83208a7f5d64547f6e4e9fd0a44895e3e182a5a2aca190ee871bd2f378",
+      "r3-works-maestro-paper.html": "2564d9e713f00bf52c49045d54a783d33c2358bb0240352be16f45ce644b2ebc",
+      "r3-works-work.html": "73046c151851b36b847205a9bca63e37ba6d34941c9fb0272576432b458abb87",
+      "r3-works-recording.html": "56b362abe1cc7a0c5aab10e7d4832c2abd4473944476adc490b53ec321eb4c6b"
+    }
+  },
+  "smd_names": 50,
+  "comparisons": {
+    "confirm": {
+      "history": 60,
+      "all_pairs": 3000,
+      "same_year": 337,
+      "same_year_and_composer": {
+        "pairs": 11,
+        "smd_names": 11,
+        "historical_entries": 3
+      },
+      "by_year": {
+        "2009": 6,
+        "2011": 5
+      },
+      "by_marker": {
+        "different_number": 11
+      },
+      "prior_work_rule": {
+        "pairs": 14,
+        "smd_names": 12,
+        "historical_entries": 5
+      },
+      "both": {
+        "pairs": 0,
+        "smd_names": 0,
+        "historical_entries": 0
+      },
+      "either": {
+        "pairs": 25,
+        "smd_names": 23,
+        "historical_entries": 8
+      }
+    },
+    "C5": {
+      "history": 50,
+      "all_pairs": 2500,
+      "same_year": 219,
+      "same_year_and_composer": {
+        "pairs": 8,
+        "smd_names": 8,
+        "historical_entries": 4
+      },
+      "by_year": {
+        "2008": 1,
+        "2011": 7
+      },
+      "by_marker": {
+        "different_number": 4,
+        "missing_marker": 3,
+        "no_common_numbering": 1
+      },
+      "prior_work_rule": {
+        "pairs": 5,
+        "smd_names": 3,
+        "historical_entries": 3
+      },
+      "both": {
+        "pairs": 0,
+        "smd_names": 0,
+        "historical_entries": 0
+      },
+      "either": {
+        "pairs": 13,
+        "smd_names": 11,
+        "historical_entries": 7
+      }
+    },
+    "union": {
+      "history": 110,
+      "all_pairs": 5500,
+      "same_year": 556,
+      "same_year_and_composer": {
+        "pairs": 19,
+        "smd_names": 14,
+        "historical_entries": 7
+      },
+      "by_year": {
+        "2008": 1,
+        "2009": 6,
+        "2011": 12
+      },
+      "by_marker": {
+        "different_number": 15,
+        "missing_marker": 3,
+        "no_common_numbering": 1
+      },
+      "prior_work_rule": {
+        "pairs": 19,
+        "smd_names": 13,
+        "historical_entries": 8
+      },
+      "both": {
+        "pairs": 0,
+        "smd_names": 0,
+        "historical_entries": 0
+      },
+      "either": {
+        "pairs": 38,
+        "smd_names": 27,
+        "historical_entries": 15
+      }
+    }
+  },
+  "scope": "Text and catalog fields only. Each pair is counted once even for multiple credits. Neither a match nor its absence identifies a performance or a recording.",
+  "audio_checked": false,
+  "cohort_selected": false,
+  "rights_cleared": false,
+  "performance_scores_used": false
+}
