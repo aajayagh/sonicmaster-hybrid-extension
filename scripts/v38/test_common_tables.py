@@ -36,6 +36,9 @@ class CommonControls(unittest.TestCase):
         self.assertEqual([values['Common'+k] for k in ('Positive','Negative','Matched','Uncertain')],
                          [3,22,30,12])
         self.assertEqual(values['CommonCandidates'],values['CommonMatched']+values['CommonUncertain'])
+        self.assertEqual([values['Common'+k] for k in
+                         ('IntervalPrior','IntervalAll','MedianPrior','MedianAll')],
+                         ['0.002747','-0.001233','0.003340','-0.002426'])
 
     def test_stale_claims_and_unsupported_rows(self):
         for field in ('support','reason','omission','controls','missing','decision','upper'):

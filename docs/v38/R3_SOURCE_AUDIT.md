@@ -220,3 +220,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 [SMD Western](SELF_REVIEW_SMD_WESTERN.md) có 200 hàng, 190 liên kết và 10 ô chỉ có chữ. 61 trong 22.000 cặp với lịch sử MAESTRO có dấu hiệu trùng theo tên và năm hoặc mã tác phẩm. Đây là cờ tra cứu. Không suy ra 139 hay 190 bản thu độc lập.
 
 [Ba trang FMA](SELF_REVIEW_FMA_CC0.md) khớp ID, tên bài, tên nghệ sĩ và liên kết CC0. Hai trường album khác bảng cũ, một đường dẫn ghi công có thêm /contact. Bản large gồm 1.014 mã gắn nhãn CC0, 205 nghệ sĩ theo mã, ba mã có tiêu đề trùng danh mục nội bộ. Chưa kiểm hết từng trang và chưa có đối chiếu tín hiệu. Không suy ra quyền từ nhãn. Chưa chọn tập, không đọc nhạc hoặc sinh dữ liệu.
+
+## Kiểm cơ chế cấp quyền FMA
+
+[Đọc ba văn bản FMA và CC0](../../learn/v38_50_fma_permissions.md) ngày 17/12/2026. Không tự động khai thác website FMA hoặc suy quyền ở cấp bản từ tên kho. Chỉ dùng dữ liệu có đường cấp quyền và phương thức tiếp cận đã kiểm, xác minh điều kiện lưu và xử lý riêng trước khi chọn bất kỳ tập nào. Chưa có danh sách, không truy cập âm thanh.

@@ -101,7 +101,8 @@ def main():
         # Regular papers have a six-page cap. Supplemental files have a combined ZIP size limit.
         stats[name]=pdf_check(tmp,env,name,6 if name=='main' else None)
     target=tmp/'supplement.zip'
-    paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*_policies.csv'))]
+    # The allowlist below also checks diagnostics whose filenames do not end in _policies.
+    paths=[tmp/'supplement.pdf',*sorted((tmp/'generated').glob('*.csv'))]
     allowed={name+'_policies.csv' for name in 'UDMQ'}|{'supplement.pdf'}
     if int(args.through[1:])>=11:
         allowed.add('W_policies.csv')

@@ -337,3 +337,6 @@ higham-polar,https://nhigham.com/2020/07/28/what-is-the-polar-decomposition/,03d
 ortho-proc,https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.orthogonal_procrustes.html,09ba6d49ea52b471f4c37fc8e14bfe714f173232f4991636433feb20ebeeaf76,35803,2026-12-17
 polar-scipy,https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.polar.html,7497b5c1b619c957cff5e343a86fb64a67f3739d6cf45538be49d0b3860fe74b,34166,2026-12-17
 lap-cross,https://api.crossref.org/works?query.title=Lapped%20transform%20via%20time-domain%20pre-%20and%20post-filtering&rows=3,e53b22e56ae58216c8944ec120969c6074cc3a5ed8500a9f77d4de46432442a5,12310,2026-12-17
+fma-terms-17.html,https://freemusicarchive.org/terms_of_use,0facb65e47526efe7aa17443adc0ebcf4a823e78c6c2a4279bf0587e48af9877,44730,2026-12-17
+fma-education-17.html,https://freemusicarchive.org/FAQ_For_Educators/,4fcde5a36e3b14ac311f1cd5d31e96eb524911edd24d65e332810b59e93c068e,35513,2026-12-17
+fma-artists-17.html,https://freemusicarchive.org/FAQ_For_Musicians/,bc351bdf1a253e1dcb6814f6965dff1034b3c1ffa0e1409b37536c8be7de01df,63777,2026-12-17

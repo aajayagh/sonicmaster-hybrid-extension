@@ -1,6 +1,6 @@
 # Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 42 ứng viên thuộc 16 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 43 ứng viên thuộc 17 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
 
 ## Vì sao chưa chọn?
 
@@ -48,13 +48,15 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 ## Độ chắc chắn và phần chưa có
 
-Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 187 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 7 phương án ở R31 và R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 191 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 3 phương án ở R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
 [R25](../SELF_REVIEW_R25.md) kiểm thêm lựa chọn trả lại âm thanh suy hao X. Cả bốn cận dương đều còn dương. Với n100k5, lợi thế ở cùng PQ giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Không có ứng viên nào đạt đồng thời. Bảng 45 và tệp Input_policies.csv kèm phụ lục ghi kết quả. [Kiểm thêm trên Val](../SELF_REVIEW_SCREEN06.md) cho thấy cả 133 quy tắc giữ nguyên quyết định khi tính lại sáu cột đầu vào từ nhạc.
 
 [R27](../SELF_REVIEW_R27.md) kiểm độ nhạy khi cả PQ và SSIM có sai số. Với X, 18/37 ứng viên luôn có hỗn hợp cùng PQ trong miền đã dựng. Trong bốn trường hợp ở Bảng 45, chỉ n100k5 và h100k5 còn cận dương. g100k5 có thể mất đối chứng cùng PQ, còn f100k5 có miền chênh đi qua 0. Xem Bảng 46 và Projection_policies.csv. Đây là phân tích bổ sung sau khi đã biết R25. Không thay luật chọn hoặc coi là xác nhận mới.
 
-## Bốn ứng viên ngoài nhóm đã kiểm độ nhạy ở R27
+[R30](../SELF_REVIEW_R30.md) so từng ứng viên trong 42 ứng viên đầu với 197 hệ còn lại. Giữ độ rộng khoảng theo danh sách lớn hơn mà vẫn dùng đối chứng cũ thì hai cận dưới vẫn dương. Khi mở rộng đối chứng, chênh SSIM của n100k5 chuyển từ +0,003340 xuống −0,002426, còn h100k5 từ +0,002747 xuống −0,001233. Cả hai vẫn ghép được PQ. Bảng 63 và 64 cho thấy danh sách đối chứng có thể đổi kết luận ngay cả khi vẫn so ở cùng mức chất lượng dự đoán.
+
+## Sáu ứng viên ngoài nhóm đã kiểm độ nhạy ở R27
 
 | Ứng viên | Chênh SSIM ở cùng PQ [KTC 95%] | Vì sao chưa chọn |
 |---|---|---|
@@ -62,7 +64,8 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 | [blend26](../SELF_REVIEW_R26.md) | −0,104811 [−0,112040, −0,097870] | Mạng dạng sóng đã huấn luyện đủ 16 epoch. Phép phối trượt PQ, SSIM, KL và 12 thuộc tính |
 | [rise28](../SELF_REVIEW_R28.md) | +0,000261 [−0,000267, +0,000583] | Tỷ số clip 0,106087. Cận dưới SSIM âm |
 | [shape23](../SELF_REVIEW_R23.md) | +0,000136 [−0,000212, +0,001042] | Qua mọi ngưỡng tuyệt đối. Khoảng tin cậy vẫn chứa 0 khi so với 188 đối chứng |
-| [project29](../SELF_REVIEW_R29.md) | +0,001639 [+0,000311, +0,002902] | Trượt clip 0,189428 so với ngưỡng 0,05. |
+| [project29](../SELF_REVIEW_R29.md) | +0,001639 [+0,000311, +0,002902] | Trượt clip 0,189428 so với ngưỡng 0,05 |
+| [joint31](../SELF_REVIEW_R31.md) | −0,001817 [−0,002783, −0,001111] | Trượt clip 0,376946 và có chênh âm ở cả 80 lần bỏ từng bản |
 
 Phép chiếu của project29 làm ma trận stereo gần tín hiệu nền hơn so với free29, nhưng sai số hiệp phương sai và độ rộng so với bản sạch đều tăng. Độ gần với tín hiệu nền có thể giữ cả sai số sẵn có. Tỷ số clip ở đây dùng sai số độ phẳng phổ. Chỉ khi bỏ bản có đóng góp lớn nhất vào mẫu số thì tỷ số mới đạt. Giữ đủ 80 bản trong đánh giá.
 
@@ -74,6 +77,10 @@ Khi bỏ lần lượt từng bản thu, cả 80 lần đều cho chênh lệch 
 
 [Phân tích R33](../SELF_REVIEW_R33.md) ở Bảng 59 dùng lại cùng các mẫu. Có 2.284 lượt shape23 không hơn đối chứng sau khi ghép lại. Trong số đó, 2.224 lượt vẫn cho chênh dương nếu giữ cả hai hệ và tỷ lệ ban đầu. Nhưng ở 2.208 trong 2.224 lượt này, không thể phối hai hệ cũ theo bất kỳ tỷ lệ nào để đạt đúng PQ đích. Chỉ 16 lượt còn lợi thế khi thay tỷ lệ để khớp PQ và mất lợi thế khi xét thêm các hệ khác. Việc giữ nguyên hỗn hợp có thể làm lệch PQ. Không dùng kết quả đó để chọn lại shape23.
 
-Bốn ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+## Mạng đã huấn luyện có giúp chốt V5?
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_REMATCH_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+R31 đã học trên 2.940 đoạn của 420 bản SonicMaster trong 10 epoch. Mạng dự báo mức và sai phân theo cả thời gian lẫn tần số. Cách kết hợp cho SSIM cao hơn và PQ thấp hơn từng cách chỉ dùng một phần thông tin. Khi so cùng PQ, 198 hệ lịch sử và 201 hệ đầy đủ đều cho cùng kết luận bất lợi ở Bảng 66. Không chọn một nhánh đối chứng làm ứng viên sau khi thấy điểm. Chưa huấn luyện lại V5 cuối.
+
+Sáu ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_SIGNED_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

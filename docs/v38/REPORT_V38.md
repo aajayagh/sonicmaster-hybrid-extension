@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R31](SELF_REVIEW_R31.md), trong 43 ứng viên có 29 đạt ngưỡng điểm, 5 có cận SSIM dương ở cùng mức PQ và không ứng viên nào đạt cả hai. [R30](SELF_REVIEW_R30.md) xét lại 42 ứng viên trước R31. Khi so từng hệ với tất cả 197 hệ còn lại, hai cận dương ở R27 đều mất. R32 đã thu nhánh separate, còn nhánh shared. [Bài đã dựng](paper/main.pdf) tới R29. [Tự phản biện](SELF_REVIEW_BAND_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R31](SELF_REVIEW_R31.md), trong 43 ứng viên có 29 đạt ngưỡng điểm, 5 có cận SSIM dương ở cùng mức PQ và không ứng viên nào đạt cả hai. [R30](SELF_REVIEW_R30.md) xét lại 42 ứng viên trước R31. Khi so từng hệ với tất cả 197 hệ còn lại, hai cận dương ở R27 đều mất. R32 đã thu nhánh separate, còn nhánh shared. [Bài đã dựng](paper/main.pdf) gồm R30 và R31. [Tự phản biện](SELF_REVIEW_SIGNED_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -478,3 +478,7 @@ Qua 16 vòng có quyết định, 42 ứng viên. Trong 214 phương án đăng 
 [Phản biện](SELF_REVIEW_R31.md) · [Dữ liệu](../../artifacts/10_extension/v5/post_c3b/r31/review_tables.md). Huấn luyện một mạng trên 420 bản SonicMaster với 2.940 đoạn, không dùng PQ trong loss. Bốn đầu ra trên 560 đoạn từ 80 nguồn Val có vai trò cố định. Khi so joint31 với damp31 cùng mức làm trơn, SSIM tăng 0,007406 nhưng PQ giảm 0,021705. So với A0, ΔPQ −0,046608 [−0,080845, −0,016464], ΔSSIM +0,204285 [0,191138, 0,217268], ΔKL × 1.000 −0,128632 và ΔFAD gộp −0,053483 [−0,074079, −0,051881].
 
 Chỉ joint31 được xét. Đủ 10.000 lượt hỗ trợ với 201 đối chứng. Chênh SSIM −0,001817 [−0,002783, −0,001111] và âm ở cả 80 lần bỏ bản. Tỷ số clip +0,376946 [−0,038918, +0,429507] trên 96 đoạn, 63 nguồn. Giữ bản 1458848 trong phép so chính. Không đề cử. Sau 17 vòng có ứng viên đã xét, 191 trong 214 phương án đăng ký qua R33 có phân tích đầy đủ, 20 giữ kỹ thuật ở R12 và ba phương án thuộc R32. Chưa huấn luyện lại bản cuối, chưa mở R3 hoặc hai tập khóa.
+
+## Giới hạn kỹ thuật khi giữ mômen stereo
+
+[screen20](SELF_REVIEW_SCREEN20.md) qua 36/36 ô và năm ca riêng. Ma trận trên hai kênh ở toàn sóng có sai số tương đối dưới 2,18 × 10⁻¹⁵ trước ghi khi giữ Gram, song sai số sau ghi ở ca quá tải vượt 0,0148. Tín hiệu dựng không cho biết tác động lên bản thu. [Điều kiện truy cập FMA](../../learn/v38_50_fma_permissions.md) chưa cho phép xác nhận một tập ghi âm mới.

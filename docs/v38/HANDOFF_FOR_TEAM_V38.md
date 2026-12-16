@@ -35,4 +35,4 @@ Bảng ghi khoảng điểm của các ứng viên. [R25](SELF_REVIEW_R25.md) gi
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_BAND_DRAFT.md). PDF hiện tại đến R29. Kết quả R30 và R31 ở liên kết trên. Có khai báo AI. Chưa nộp.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_SIGNED_DRAFT.md). PDF gồm R30 và R31 ở Bảng 63 đến 67 của phụ lục. Có khai báo AI. Chưa nộp.

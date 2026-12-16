@@ -256,3 +256,11 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Tính khả thi trước khi thử trên dữ liệu phát triển
 
 [screen20](SELF_REVIEW_SCREEN20_DESIGN.md) chỉ kiểm đại số và đường ghi PCM24. So năng lượng, Gram không quay và Gram sau quay trong cùng điều kiện. Không dùng 36 ô này để chọn biến thể. Nếu sai, giữ lại kết quả và dừng cơ chế. Nếu đạt, đánh giá lý do khoa học và đối chứng trước mọi vòng mới. Tiếp tục xét common32 và quyền nguồn xác nhận độc lập.
+
+## Sau bản thảo có R30 và R31
+
+Ưu tiên kiểm xong [R32](SELF_REVIEW_R32_DESIGN.md). Đã xác minh điều kiện về chứng cứ của R29, R31 tại 2414b46. Chỉ nối các điểm theo mã sau khi hai bảng xuất khớp từng đoạn với free29. Nếu thất bại, giữ nguyên thứ tự và ngưỡng. Không đổi vai trò của hai đối chứng. Nếu qua, phản biện riêng trước R3.
+
+[screen20](SELF_REVIEW_SCREEN20.md) chứng minh phép chiếu gần nhất có thể giữ mômen trên tín hiệu dựng trước PCM24. Phép chiếu đó không giải thích trực tiếp tỷ số clip ở R29. Chỉ mở hướng mới nếu phân biệt được tác động của chuẩn hóa năng lượng, ràng buộc stereo và cách chia khối bằng các đối chứng dùng cùng đề xuất. Cần kiểm riêng thay đổi sau ghi và so với bản sạch. Không coi đồng nhất về mômen là điều kiện đủ cho V5.
+
+[Phản biện bản 43 ứng viên](SELF_REVIEW_SIGNED_DRAFT.md) còn yêu cầu kiểm độc lập. Song song với R2, ưu tiên nguồn có bản kê chính thức và quyền lưu, xử lý riêng rõ ràng. Không thu thập tự động từng trang FMA. Chưa chọn nguồn, chưa sinh hoặc chấm R3. Nếu dùng kết luận về đổi tập đối chứng làm đóng góp chính, phải khóa cả hai đối chiếu trước khi đo ở miền mới.

@@ -70,7 +70,9 @@ def verify(left,right,*,cache=None,public=False):
             require(buf==(DOC/filename).read_bytes(), 'stale manuscript '+filename)
     with zipfile.ZipFile(left/'supplement.zip') as package:
         files={'supplement.pdf':left/'supplement.pdf'}
-        files.update({f.name:f for f in (DOC/'generated').glob('*_policies.csv')})
+        files.update({f.name:f for f in (DOC/'generated').glob('*.csv')})
+        require(('r30_projection.csv' in files) == (r'\datarows{r30_summary}' in
+                (left/'supplement.tex').read_text()), 'projection table and CSV must travel together')
         require(sorted(package.namelist())==sorted(files) and package.testzip() is None,'supplement roster')
         for name,path in files.items():
             require(package.read(name)==path.read_bytes(), 'archive mismatch '+name)

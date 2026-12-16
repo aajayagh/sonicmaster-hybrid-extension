@@ -69,6 +69,9 @@ def summarize(spec, data):
                   Increased=format(cal['increased'],','), Coordinates=format(counts['coordinates'],','),
                   Fixed=summary[1][4], Matched=summary[-1][3], Positive=summary[-1][2],
                   Negative=summary[-1][5], Uncertain=len(arms)-summary[-1][3])
+    for arm, label in [('h100k5','Interval'),('n100k5','Median')]:
+        for panel, suffix in [('expanded','Prior'),('common','All')]:
+            macros[label+suffix] = fmt(by[arm][panel]['point'],6)
     files = {'r30_summary.tex':table(summary),'r30_focus.tex':table(focal)}
     return files, {'Common'+k:v for k,v in macros.items()}
 

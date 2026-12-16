@@ -1061,7 +1061,7 @@ The clipping ratio was $\scSwitchClip$ with interval $\scSwitchClipRange$. Only 
 \subsection{Checks and scope}
 The two policies always choose opposite processors. Consequently the sum of their PQ scores must equal the sum for the two processors in every paired resample. We checked this identity also for SSIM, $K$ and the full-sample attribute ratios. It does not hold in general for FAD. We selected embeddings by clip and recomputed the pooled distance within each resample.
 
-The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. The joint sensitivity analysis in Table~\ref{tab:projected} covers the first \scProjectCases{} candidates only.
+The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. Table~\ref{tab:projected} covers the first \scProjectCases{} candidates. Table~\ref{tab:common} expands both the candidate set and the control roster.
 
 \clearpage
 \raggedbottom
@@ -1224,4 +1224,99 @@ We fixed \scBandPrevious{} historical controls before the shape23 result. The fu
 
 \subsection{Reproducibility}
 The CPU workers used \scBandSeconds{} seconds. Before aggregation we supplied the missing check value for the input FAD from an earlier verified table. We also moved aggregation to the account used for rendering. We recomputed all distances from pooled embeddings with unchanged metric code and decision rules. The full roster is in \emph{r29\_policies.csv}.
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{How the control roster affects the first \scCommonCandidates{} candidates. Pairs count directed comparisons. The remaining columns count candidates. A bracket guarantees a PQ match throughout the box. We count endpoint signs only with such a guarantee.}
+\label{tab:common}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Roster & Pairs & Positive gap & Bracket & Lower $>0$ & Upper $<0$\\
+\midrule
+\datarows{r30_summary}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{The two candidates with positive lower endpoints in Table~\ref{tab:projected}. Widths use the expanded family throughout. The final column counts omissions with a positive lower endpoint and a guaranteed match after recentering at fixed widths.}
+\label{tab:focuscommon}
+\begin{tabular}{llrrrrr}
+\toprule
+Candidate & Roster & Controls & Gap & Lower & Upper & Omissions\\
+\midrule
+\datarows{r30_focus}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{How much does the roster matter?}
+\subsection{Separating two changes}
+The original studies used different control sets. A new control can improve the attainable SSIM at a given PQ. Adding comparisons can also widen a simultaneous uncertainty region. To separate these effects, we froze a single family of \scCommonPolicies{} systems and evaluated each of \scCommonCandidates{} candidates against every other system. This retrospective study introduced no new audio. It did not change any earlier decision.
+
+For calibration, we first reproduced the critical value $\scCommonFirst$ for the \scProjectPairs{} original pairs including $X$. We then maximized over \scCommonCoordinates{} PQ and SSIM coordinates on the same recording resamples. The maximum increased in \scCommonIncreased{} draws. The new critical value was $\scCommonCritical$. Reversed pairs contribute identical absolute deviations.
+
+We used this larger critical value throughout Tables~\ref{tab:common} and~\ref{tab:focuscommon}. We restricted the same coordinate box first to the original controls, then to those controls plus $X$. Finally we included all \scCommonControls{} alternatives to each candidate. A mixture can include systems introduced after the candidate was evaluated. This last comparison asks whether a gain survives stronger alternatives on the same data.
+
+\newpage
+\subsection{What changed the conclusion?}
+The larger critical value left \scCommonFixed{} lower endpoints positive with the original controls. Adding $X$ decreased the gap for n100k5, yet both lower endpoints remained positive. Under the full roster the observed gaps changed sign even though a PQ match remained possible throughout the box. For h100k5 even the upper endpoint fell below zero. The range for n100k5 included zero. This comparison cannot isolate one control as the cause.
+
+Across the full roster, \scCommonPositive{} point estimates were positive. A PQ match was guaranteed for \scCommonMatched{} candidates. None of these had a positive lower endpoint, and \scCommonNegative{} had a negative upper endpoint. For the other \scCommonUncertain{} without a guaranteed bracket, the upper endpoint is absent from \emph{r30\_projection.csv}. Missing endpoints are distinct from zero. Neither candidate recovered a positive lower endpoint when we recentered the full-roster box after each recording omission.
+
+\subsection{Limits of this comparison}
+The roster is fixed for this calculation but accumulated through repeated development on the same recordings. Shared outputs constrain the joint differences more than the box allows. These projections quantify sensitivity to the comparison set. They cannot establish equivalence or replace confirmation on unseen recordings.
+
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Predicted levels and signed differences. Failures count attribute violations. Pass includes all engineering checks. Only joint31 was eligible for selection.}
+\label{tab:signedabs}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Failures & Pass\\
+\midrule
+\datarows{r31_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Matched SSIM differences for joint31. A dash indicates no match at the observed means. The conditional interval uses supported draws. The decision bound includes the penalty for unsupported draws.}
+\label{tab:signedmatch}
+\begin{tabular}{lrrrr}
+\toprule
+Controls & Gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r31_matched}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Paired differences between joint31 and fixed controls. Intervals at \scConfidence\% use percentiles of paired differences for pooled FAD and BCa for the remaining metrics.}
+\label{tab:signedpairs}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Control & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r31_effects}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Integrating signed differences}
+\subsection{Why learn differences?}
+Marginal quartiles of neighboring levels do not determine the quartiles of their difference. From the inputs of L we predict clean levels and forward differences in frequency and time. We replace the last layer of L with a shared pointwise convolution producing ordered quartiles for each field. Each field receives equal weight in the mean pinball loss. The network with \scSignedParameters{} parameters trains for \scSignedEpochs{} epochs on \scSignedExamples{} crops from \scTrainSources{} recordings (\scSignedSteps{} updates, seed \scSignedSeed). The teacher uses prompts.
+
+We project each field of unconditional Y onto its predicted interquartile interval. The required changes are $b$ for levels and $f,t$ for the respective differences. We cap their magnitudes at \scSignedLevel{} and \scSignedEdge{} dB, respectively. Predicted increments need not agree along different paths. For each clip we computed the RMS difference between increments along the two shortest paths across a cell. The mean across clips was $\scSignedCycle$ dB.
+
+For forward differences $D_f,D_t$, joint31 minimizes
+\[
+ \|u-b\|_F^2+\|D_f u-f\|_F^2+\|D_t u-t\|_F^2.
+\]
+We solve on a $\scSignedBands\times\scSignedFrames$ grid with free boundaries using a cosine transform. The level term ensures uniqueness. We limit $u$ to $\pm\scSignedLevel$ dB, smooth, interpolate and apply the same gain to both channels before matching the teacher's RMS. The limit affected \scSignedLimited{} of \scSignedCells{} cells.
+
+\newpage
+\subsection{Which component helps?}
+The local31 control uses $b$ directly. Solving with zero target differences gives damp31. Using a zero level target gives edge31. By linearity, the last two solutions sum to the joint solution before limiting. All variants share one network, so their differences cannot identify the effect of training separate networks.
+
+The combined correction raised mean SSIM and lowered mean PQ relative to each ablation (Table~\ref{tab:signedpairs}). At matched PQ the gap was $\scSignedGap$ with interval $\scSignedCI$ for both the \scSignedHistory{} earlier controls and the full set of \scSignedControls{}. The best mixture used median23 with probability $\scSignedWeight$ and free29 otherwise. The gap ranged from $\scSignedLow$ to $\scSignedHigh$ across omissions. M1 lacked an observed match, so its positive conditional interval cannot support selection.
+
+Only the clipping check failed among the engineering criteria. Its ratio was $\scSignedClip$ with interval $\scSignedClipCI$. Removing the recording with the largest denominator share changed it to $\scSignedOmitted$ but left the matched gap negative. We retained all recordings. Training took \scSignedGPU{} GPU seconds and rendering and analysis used \scSignedCPU{} CPU seconds in total. We moved aggregation to the rendering account without changing the scoring program. The full comparison is in \emph{r31\_policies.csv}.
 \end{document}
