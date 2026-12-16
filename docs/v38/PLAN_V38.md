@@ -168,3 +168,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Sau R28
 
 Đóng phép chọn dấu điều biến. Tăng SSIM thô so với nhánh khoảng không đủ khi PQ cũng giảm. [Phân tích nguồn và biên](SELF_REVIEW_R28.md) còn cho thấy sự khác biệt giữa dấu của điểm bỏ từng bản và cận khi lấy mẫu lại. Đợi đủ kết quả P và R26 bằng cách tiếp tục kiểm dữ liệu, thủ tục và bản thảo. Nếu P trượt, thực hiện R23 theo đúng điều kiện. Xem xét liệu hai tác động đã nghiên cứu riêng ở R16 và R17 có kết hợp được trên tín hiệu liên tục hay không. Không mở vòng tiếp theo bằng cách đổi thêm ngưỡng trên R28.
+
+## Sau khi P và R26 có kết quả
+
+[P](SELF_REVIEW_R21.md) và [mạng từ dạng sóng](SELF_REVIEW_R26.md) đều không đề cử. Đủ điều kiện R23 từ T và P. Ưu tiên khôi phục [đối chứng giữ tổng](SELF_REVIEW_R23_REPAIR.md) theo bằng chứng, giám sát các phiên đã cấp và cập nhật bản thảo từ Git. Không chọn đối chứng khi trượt. Không khai báo xác nhận trước khi đủ bằng chứng.

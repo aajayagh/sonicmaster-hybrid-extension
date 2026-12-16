@@ -1,0 +1,32 @@
+{
+  "role": "sum23",
+  "remote": {
+    "ref": "maitvng/sc203-v38-r23-sum23-r1",
+    "version": 1,
+    "sha256": "c69cbe35bea754f952712f25b21024934d05f7977b3d482b0e352e7a8b9bb341",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "revision": "33013c1a3ecef11fc330b2de0cb6091a4ceda3e7",
+  "protocol": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+  "metadata": "1dd7ebe16f9594232403fdae091b85f2fc1685e4c3b02a9d5c9956434c990998",
+  "build": "cda30ccec80f86073067ad1786ad5babf1ec02c2abfb0d624a861786e5895b41",
+  "owner": "maitvng",
+  "lease": "2026-12-16T11:26:13+07:00",
+  "acknowledged": "2026-12-16T11:26:19+07:00",
+  "cpu_active": 3,
+  "gpu_active": 0,
+  "log": "09aeaa8897952158e068552867571a7925983e78e2df92444386d731f1b44e87",
+  "status": "ERROR",
+  "summary": "First R13 paired FLAC export differs at index zero. No R23 correction or scoring. Same observed and expected digests as the earlier R21 technical interruption. Numerical cause unknown.",
+  "first_index": 0,
+  "observed": "273650ee5e297ae134eae7fd8fd6e21637375a0c3071a8550fe20419dd48e5ba",
+  "expected": "71f79c63c812dfa8032365f788449009efafd61631133571c0d54db18f64f2f8",
+  "expected_manifest": "b612fba0cff9c6f8c8e01b33396ee6c037c3acddfa4635561933621623c19a3c",
+  "network": "f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737",
+  "scored": 0,
+  "output_files": 0,
+  "worker_seconds": null,
+  "checked": "2026-12-16T11:31:38+07:00"
+}

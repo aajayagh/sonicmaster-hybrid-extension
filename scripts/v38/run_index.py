@@ -229,8 +229,8 @@ def entries(through=None):
                 systems=systems[:-1]+repairs+systems[-1:]
         # Reconcile actual jobs and rejected intents without counting HTTP failures as runs.
         refs={row.get('remote',row)['ref'] for row in systems}
-        if name in ('r16','r21'):
-            role='onlyx16' if name=='r16' else 'mean21'
+        if name in ('r16','r21','r23'):
+            role={'r16':'onlyx16','r21':'mean21','r23':'sum23'}[name]
             failed,failed_rev,failed_hash=record(root+'/failure_'+role+'.json')
             fix,fix_rev,fix_hash=record(root+'/repair_'+role+'.json')
             first=failed['remote']
@@ -269,12 +269,41 @@ def entries(through=None):
                               for x in lease)==1,'R21 original request denial')
                 check(failed['first_index']==0 and failed['observed']!=failed['expected']
                       and failed['expected_manifest']==cfg['inputs']['paired_exports'],'R21 stop before scoring')
+            if name=='r23':
+                paused,_,hold_hash=record(root+'/dispatch_hold.json')
+                check(fix['hold']==hold_hash and paused['protocol']==registration
+                      and failed['first_index']==0 and failed['expected_manifest']==cfg['inputs']['paired_exports']
+                      and failed['network']==fix['network']==cfg['inputs']['fitboth']
+                      and failed['observed']!=failed['expected'],'R23 pre-score failure')
+                original=record(BASE+'/r21/failure_mean21.json')[0]
+                check(all(failed[k]==original[k] for k in ('observed','expected','first_index','expected_manifest')),
+                      'R23 earlier failure comparison')
+                logjob,=[c for c in systems if c['proof']['role']=='log23']
+                event=logjob['capacity']
+                check(logjob['remote']['ref']==paused['ref'] and event['denials']==hold_hash and
+                      event['prior_requests']==len(paused['requests'])==2 and
+                      paused['job_sha']==logjob['remote']['sha256'] and paused['checked']<logjob['time'],
+                      'R23 rejection binding')
+                for retry,request in enumerate(paused['requests'],1):
+                    reject=request['refused']
+                    check(reject['attempt']==retry and reject['http']==429 and reject['ref']==paused['ref']
+                          and reject['job_sha']==paused['job_sha'] and request['lease']<=reject['time']<=paused['checked']
+                          and sum(request['lease'] in line and paused['ref'] in line and paused['job_sha'] in line
+                                  for line in lease)==1,'R23 rejected request')
+                if event['basis']=='reduced_occupancy':
+                    check(event['cpu_active']<min(c['cpu'] for c in paused['requests']),'R23 lower occupancy')
+                else:
+                    admitted,=[c for c in systems if c['remote']['ref']==event['admission']]
+                    check(event['basis']=='admitted_identical_inputs'
+                          and admitted['proof']['role'] in cfg['renders'] and admitted is not logjob
+                          and paused['checked']<admitted['ack']==event['admitted_at']<=logjob['time'],
+                          'R23 fresh admission')
             check(rec['failure']==fix['failure']==failed_hash and rec['amendment']==fix_hash and
                   fix['ref'] in refs and rec['unmetered_reserve_seconds']==3600 and
                   rec['cpu_worker_wall_seconds']+3600<cfg['compute']['cpu_hours_max']*3600,name+' repair binding')
             replacement,=[j for j in systems if j['remote']['ref']==fix['ref']]
             check(replacement['proof']['role']==failed['role']==fix['role']==role and
-                  replacement['proof']['network_sha']==(failed['network'] if name=='r16' else None) and
+                  replacement['proof']['network_sha']==(failed['network'] if name in ('r16','r23') else None) and
                   replacement['remote']['sha256']==fix['new_hash'] and
                   replacement['proof']['build']==failed['build'],name+' model or package changed')
             seen.add(old)
@@ -663,7 +692,7 @@ def entries(through=None):
             matches=[line for line in lease if ref+' · ' in line and when in line and kernel in line]
             check(len(matches)==1,ref+' lease mismatch')
             model=cfg.get('model',{})
-            is_repair=j in repairs or (name in ('r16','r21') and ref==fix['ref'])
+            is_repair=j in repairs or (name in ('r16','r21','r23') and ref==fix['ref'])
             if is_repair:
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')

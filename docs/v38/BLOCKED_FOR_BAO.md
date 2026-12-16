@@ -13,3 +13,7 @@
 - 09:11 VN ngày 16/12 · [Chứng cứ mới](SELF_REVIEW_R21_INPUTS.md) xác nhận cùng chủ đã nhận phiên R26 với toàn bộ tập nguồn trùng hai đối chứng còn thiếu của P. Đối chiếu lại trên đúng chủ sau khi biên nhận có trên origin. Hai tên vẫn phải được xác minh chưa có phiên trước bất kỳ ý định mới nào. Không cần Bảo xử lý.
 
 - ĐÃ GỠ VƯỚNG CẤP PHIÊN P lúc 09:19 VN ngày 16/12. Cùng chủ đã nhận cả hai tên gốc sau [kiểm nguồn](SELF_REVIEW_R21_INPUTS.md). API xác minh hai phiên v1 riêng tư, cùng SHA, đang chạy. Chỉ kết luận về việc cấp phiên. Không sửa lịch sử bảy yêu cầu bị từ chối, không gửi trùng. Chưa có quyết định khoa học, không cần Bảo thao tác.
+
+- Ngày 16/12 lúc 11:07 VN, hai lần đọc goal cho thấy BLOCKED sau lần ACTIVE 11:04. Công cụ quản lý goal không thể khôi phục, chỉ người dùng hoặc hệ thống thay đổi trạng thái đó. Đã thông báo cho Bảo. Lịch 15 phút vẫn ACTIVE ở đúng chat và vừa chạy. Không có lệnh dừng công việc. Vẫn tiếp tục P và R26 theo lịch hiện có, không tạo thêm lịch hoặc goal.
+
+- ĐÃ KHÔI PHỤC ngày 16/12. Sau khi Bảo bật lại, API xác nhận goal ACTIVE lúc 11:16:53 và 11:19:48. Đúng một lịch 15 phút khớp nội dung và chat. Không cần Bảo làm gì thêm.

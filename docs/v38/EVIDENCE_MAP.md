@@ -321,3 +321,8 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R28 · Quyết định giữa hai đầu ra R16
 
 [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r28/receipts.json) · [Đoạn và bảng gộp](../../artifacts/10_extension/v5/post_c3b/r28/result.json) · [Kiểm riêng](SELF_REVIEW_R28.md). Val đã xem, 80 bản và 560 đoạn. rise28 có chênh SSIM so 181 đối chứng +0,000261 [−0,000267, 0,000583], trượt clip. Kết quả âm, hai luật mới trên các tín hiệu đã có, không mở R3.
+
+## Hai phép so trên Val đã hoàn thành sau R28
+
+- [R21](SELF_REVIEW_R21.md) · 80 bản, 560 đoạn. [Số gốc](../../artifacts/10_extension/v5/post_c3b/r21/result.json). Giữ hai tổng công suất. Chênh SSIM ở cùng PQ −0,000677 [−0,001564, +0,000191]. Trượt clip và cận. Âm. Năm phương án.
+- [R26](SELF_REVIEW_R26.md) · 420 bản train, 2.940 crop, cùng 80 bản Val và 560 đoạn. [Số gốc](../../artifacts/10_extension/v5/post_c3b/r26/result.json). Phối mạng dạng sóng với teacher. Chênh SSIM ở cùng PQ −0,104811 [−0,112040, −0,097870]. Âm. Ba phương án. Không dùng cho R3.

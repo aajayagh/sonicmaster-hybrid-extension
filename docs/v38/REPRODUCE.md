@@ -406,3 +406,9 @@ Xem [phản biện thiết kế](SELF_REVIEW_R28_DESIGN.md) và [giao thức](..
 [screen14](SELF_REVIEW_SCREEN14_DESIGN.md) kiểm 182 hệ dựng, không đọc điểm phát triển. Dùng `"$P" -B -m unittest scripts.v38.test_screen14` để kiểm sơ đồ, quyền, chữ ký và lỗi cấu trúc. Trình tự cho duy nhất một phiên hợp lệ là screen14_dispatch build, submit, collect, sau đó screen14_audit. Có ý định hoặc ACK thì kiểm biên nhận trước, không gửi lại.
 
 Đối chiếu [biên nhận dựng có R27](paper/build_inputs_r27.json) trên mã 4b8a8c9. Hai bản projection-iso-03 và 04 tạo biên nhận, bản 04 và 05 kiểm lại. 76 tệp nguồn, tám phụ thuộc ghim, 106 tệp TeX hệ thống và ba tệp trung gian. Sau hai lần dựng mới trên cùng hệ thống, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-t-01 verify-t-02 --check-record r27` trên đúng revision của bản giấy. [screen14](SELF_REVIEW_SCREEN14.md) đã hoàn tất, không gửi lại.
+
+### R21, R26 và bước kỹ thuật R23
+
+- [R21](SELF_REVIEW_R21.md) đủ dữ liệu và biên nhận, đã chạy audit21 và report21. Giữ một lần gián đoạn ở mã băm đầu tiên cùng toàn bộ lịch sử các yêu cầu không được cấp phiên. Bốn quyền đều thu hồi và kiểm ở cả hai phía. Không tạo lại quyền.
+- [R26](SELF_REVIEW_R26.md) đã chạy audit26 final, report26 và report26 --check. Thời gian huấn luyện tách khỏi kết xuất và phân tích. Dùng `python3 -B -S -m scripts.v38.eligibility --single r26` sau commit. Không dùng --through r26 khi R23 chưa có kết quả.
+- [R23](SELF_REVIEW_R23_REPAIR.md) có một phiên sum23 dừng trước xử lý và hai lần log23 chưa được cấp. Chỉ tiếp tục theo đúng biên nhận sau khi kiểm xác thực. Dùng `"$P" -B -m unittest scripts.v38.test_recovery23 scripts.v38.test_r23_contract`. Không đưa ghi chép máy chủ vào Git. Không thay điều kiện trước khi ước lượng.

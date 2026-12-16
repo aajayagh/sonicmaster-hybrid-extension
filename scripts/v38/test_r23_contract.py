@@ -90,7 +90,8 @@ class PowerContract(unittest.TestCase):
         for role in run.KEYS:
             plan=run.job(role)
             self.assertFalse(plan['gpu'])
-            self.assertEqual(plan['ref'],plan['owner']+'/sc203-v38-r23-'+role+'-r1')
+            self.assertEqual(plan['ref'],plan['owner']+'/sc203-v38-r23-'+role+
+                             ('-r2' if role=='sum23' else '-r1'))
             self.assertNotEqual(plan['owner'],'aajayagh')
             if role.startswith('part'):
                 self.assertEqual(plan['owner'],run.READERS[plan['index']%4])

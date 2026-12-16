@@ -6,6 +6,7 @@ import math
 
 from .audit import hold, require, rows, validate_results
 from .round21 import RUN as PRIOR
+from . import recovery23 as recovery
 from .round23 import (D, READERS, KEYS, LIMIT, LOCAL, PROOF, RUN,
                       RENDERS, TRANSFER, WAVES, audit, check_wave, predictors, previous,
                       collected, digest, job, protocol, read, receipt, recovered)
@@ -83,6 +84,20 @@ def receipts(rev):
             charge = read(recovered(key))
             require((D/'LEASE.md').read_text().count(plan['ref']+' · đối soát sau HTTP 429 · '+('GPU' if plan['gpu'] else 'CPU'))==1,
                     'missing renewed lease')
+        basis=None
+        if key==recovery.REFUSED:
+            trail=recovery.denials()
+            require(charge['time']==trail['requests'][1]['lease'],'prior refused lease')
+            charge=read(recovery.pending())
+            require(charge['denials']==digest(RUN/'dispatch_hold.json') and charge['prior_requests']==2
+                    and charge['time']>=trail['checked'],'admission chronology')
+            require(charge['basis'] in ('reduced_occupancy','admitted_identical_inputs'),'basis')
+            if charge['basis']=='reduced_occupancy':
+                require(charge['cpu_active']<min(x['cpu'] for x in trail['requests']),'capacity')
+            else:
+                require(trail['checked']<charge['admitted_at']<=charge['time'],'admission order')
+            basis={k:charge[k] for k in ('denials','basis','prior_requests','cpu_active','admission','admitted_at')
+                   if k in charge}
         ack = read(LOCAL/'submitted'/plan['slug'])
         proof = read(collected(key)/'proof.json')
         remote = read(collected(key)/'remote.json')
@@ -124,18 +139,24 @@ def receipts(rev):
                 require(proof['count']==1250+int(i==0)+100*int(i==7), 'draw count')
                 require(proof['payload']==digest(collected(key)/'draws.bin'), 'worker payload')
         mapping[key]=proof['payload']
-        cards.append(dict(remote=remote,rejected=first,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
+        cards.append(dict(remote=remote,rejected=first,capacity=basis,time=charge['time'],ack=ack['acknowledged'],metadata=pin['meta'],
                           source=pin['source'],proof=proof))
     for owner in READERS:
         events=permissions(logs,'access',owner,WAVES,waves['manifest'],cards)
         require(waves['time']<=events[0]['time']<=events[-1]['time']<=reduction['time'],'reader window')
     require([c['proof']['role'] for c in cards]==KEYS,'job order')
     elapsed=sum(card['proof']['elapsed'] for card in cards if not card['remote']['gpu'])
-    require(0 < elapsed < LIMIT,'CPU budget')
+    amendment=recovery.verify_fix(True)
+    require(0 < elapsed+recovery.RESERVE < LIMIT,'CPU budget')
+    repaired,=[card for card in cards if card['remote']['ref']==amendment['ref']]
+    require(repaired['remote']['sha256']==amendment['new_hash'] and
+            repaired['proof']['build']==amendment['build'],'unchanged recovery payload')
     gpu=sum(c['proof']['elapsed'] for c in cards if c['remote']['gpu'])
     require(gpu==0 and reduction['time']<=cards[-1]['time'],'GPU or premature summary')
     require(networks=={'fitboth':spec['inputs']['fitboth']},'frozen quantiles')
-    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,level_training=spec['inputs']['r16_training'],
+    return dict(protocol_commit=rev,protocol=PROOF,jobs=cards,amendment=recovery.FIX,
+                failure=amendment['failure'],unmetered_reserve_seconds=recovery.RESERVE,
+                level_training=spec['inputs']['r16_training'],
                 prior_training=spec['inputs']['r13_training'],
                 waves=waves,stage=reduction,cpu_worker_wall_seconds=elapsed,gpu_seconds=gpu,networks=networks,
                 cost_definition='Sum of worker timers excluding queue and setup, not CPU core hours.')

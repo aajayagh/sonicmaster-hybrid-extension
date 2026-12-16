@@ -1,0 +1,23 @@
+{
+  "run_id": "r23",
+  "stage": "technical_only",
+  "registered_vn": "2026-12-16T11:34:22+07:00",
+  "attempt": 1,
+  "parent": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+  "registration": "33013c1a3ecef11fc330b2de0cb6091a4ceda3e7",
+  "role": "sum23",
+  "failure": "4e6a741d7160ff9fd5d306d36ac75a252a9595ea3f8e083af0775e8f4fe1e06b",
+  "old_ref": "maitvng/sc203-v38-r23-sum23-r1",
+  "ref": "maitvng/sc203-v38-r23-sum23-r2",
+  "old_hash": "c69cbe35bea754f952712f25b21024934d05f7977b3d482b0e352e7a8b9bb341",
+  "new_hash": "f9b05a7e85dccf812683b524ac9261e7d46cd1e5a451dc57e96d1116425362a5",
+  "build": "cda30ccec80f86073067ad1786ad5babf1ec02c2abfb0d624a861786e5895b41",
+  "network": "f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737",
+  "diagnostic": "58faf92de6fdf9879b0d9449108eaba6369ad26a3574f975baf52165af0813d4",
+  "hold": "35a03f06e851a8ef9a11473ef5c3fe63ec28b9928ca25aabc1afa60d74dd8c54",
+  "reserve_seconds": 3600,
+  "reason": "Verified terminal private CPU error with no output, on the first paired R13 FLAC hash before any R23 processing. Matches both digests in failure_mean21. A separate allocation restored all 560 hashes for mean21 without changing its payload. The hash alone cannot identify the numerical cause or magnitude.",
+  "method": "One fresh same-owner private CPU execution of sum23 with all packed files and entry call unchanged. Only on a further baseline failure, log capability, thread settings, codec version and digests of the three intermediate arrays. Preserve every prior check. Require the original 560 reference digests before scoring. No automatic replacement if this execution fails.",
+  "service": "For log23, after the two verified refusals only one more request on the same account with the original slug and bytes. First require lower occupancy than both rejected requests, or a subsequently accepted private R23 render on the same inputs and a free slot. Verify absence by catalog, status and metadata, teacher and network hashes, quota and original receipt chain. No account substitution. Retain any further refusal and stop automatic attempts for that role.",
+  "accounting": "Preserve the 40 CPU-hour limit. Reserve 3600 seconds for the interruption of unknown worker time. HTTP refusals are not executions. No new scientific variants or rule changes."
+}

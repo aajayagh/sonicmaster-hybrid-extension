@@ -1,0 +1,36 @@
+{
+  "protocol": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+  "role": "log23",
+  "ref": "maitvng/sc203-v38-r23-log23-r1",
+  "job_sha": "a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652",
+  "requests": [
+    {
+      "lease": "2026-12-16T11:26:50+07:00",
+      "cpu": 4,
+      "gpu": 0,
+      "refused": {
+        "ref": "maitvng/sc203-v38-r23-log23-r1",
+        "job_sha": "a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652",
+        "http": 429,
+        "attempt": 1,
+        "retry_after": null,
+        "time": "2026-12-16T11:26:56+07:00"
+      }
+    },
+    {
+      "lease": "2026-12-16T11:29:55+07:00",
+      "cpu": 3,
+      "gpu": 0,
+      "refused": {
+        "ref": "maitvng/sc203-v38-r23-log23-r1",
+        "job_sha": "a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652",
+        "http": 429,
+        "attempt": 2,
+        "retry_after": null,
+        "time": "2026-12-16T11:30:02+07:00"
+      }
+    }
+  ],
+  "checked": "2026-12-16T11:34:22+07:00",
+  "authority": "Neither catalog, status nor kernel metadata identified a session after either HTTP 429. Neither request is a worker. The registered inputs and owner remain unchanged."
+}

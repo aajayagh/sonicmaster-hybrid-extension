@@ -20,6 +20,7 @@ from .common import CACHE, D, PANEL, R, ROOT, checked_index, digest, git, read, 
 from .dispatch import encode, inventory, sha
 from .round07 import verify_remote
 from .round09 import unpack
+from . import recovery23 as recovery
 from . import round13 as previous, round21 as prior_round, round16 as levels, round20
 
 
@@ -94,7 +95,7 @@ def protocol(remote=False):
 
 def job(key):
     assert key in KEYS
-    slug='sc203-v38-r23-'+key+'-r1'
+    slug='sc203-v38-r23-'+key+('-r2' if key==recovery.ROLE else '-r1')
     owner=PRIMARY
     idx=None
     if key in RENDERS:
@@ -127,7 +128,7 @@ def receipt(key):
 
 
 def pin_file(key):
-    return LOCAL/'pins'/(key+'.json')
+    return LOCAL/'pins'/(key+('-r2' if key==recovery.ROLE else '')+'.json')
 
 
 def original_files(spec):
@@ -283,6 +284,11 @@ os.chdir(base)
 sys.path.insert(0,str(base))
 runpy.run_module({j['entry']!r},run_name='__main__')
 """
+    if key==recovery.ROLE:
+        plan=recovery.verify_fix(True)
+        assert sha(code.encode())==plan['old_hash'] and buildinfo==read(LOCAL/'pins/sum23.json')['source']
+        code=recovery.wrap(code)
+        assert sha(code.encode())==plan['new_hash']
     assert len(code.encode()) < 900000
     compile(code,'kernel.py','exec')
     check()
@@ -303,6 +309,11 @@ def audit(key):
     pin=read(pin_file(key))
     assert pin['job']==j and pin['sha']==digest(folder/'kernel.py') and pin['meta']==digest(folder/'kernel-metadata.json')
     packed=unpack((folder/'kernel.py').read_bytes())
+    if key==recovery.ROLE:
+        plan=recovery.verify_fix()
+        old=LOCAL/'packages'/plan['old_ref'].split('/')[1]/'kernel.py'
+        assert pin['sha']==plan['new_hash'] and pin['build']==plan['build']
+        assert unpack(old.read_bytes())==packed
     b=packed.pop('lock23.json')
     assert sha(b)==pin['build'] and json.loads(b)==pin['source'] and pin['source']['protocol']==PROOF
     assert {k:sha(v) for k,v in packed.items()}==pin['source']['files']
@@ -339,7 +350,8 @@ def prior_clearance():
         assert not proposed and all(failed.values()), 'Earlier candidate takes priority'
 
 
-def submit(key, *, retry=False):
+def submit(key, *, retry=False, capacity=False):
+    assert not capacity or (not retry and key==recovery.REFUSED)
     protocol(True)
     prior_clearance()
     j=job(key)
@@ -362,8 +374,15 @@ def submit(key, *, retry=False):
                        for k in prior_round.RENDERS)
         current, live, snap=inventory(api,owner,folder=LOCAL)
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
-        assert not recovered(key).exists()
-        if retry:
+        if key==recovery.ROLE:
+            recovery.old_session(api,current)
+        if capacity:
+            assert not recovery.pending().exists() and recovered(key).is_file()
+        else:
+            assert not recovered(key).exists()
+        if capacity:
+            recovery.verify_pending(api,current)
+        elif retry:
             failed=read(LOCAL/'rate-limited'/j['slug'])
             assert failed['http']==429 and failed['ref']==j['ref']
             assert failed['job_sha']==pin['sha']==read(receipt(key))['job_sha']
@@ -379,6 +398,10 @@ def submit(key, *, retry=False):
             assert not receipt(key).exists()
         for p in (LOCAL/'jobs').glob('*'):
             req=read(p)
+            if owner==PRIMARY and p==receipt(recovery.REFUSED) and req['ref'] not in current:
+                assert key!=recovery.REFUSED or capacity
+                recovery.verify_pending(api,current)
+                continue
             assert req['owner']!=owner or req['ref'] in current or (retry and p==receipt(key))
         cpu=gpu=0
         for ref,status in live.items():
@@ -413,10 +436,15 @@ def submit(key, *, retry=False):
         assert gpu+int(j['gpu'])<=2 and cpu+int(not j['gpu'])<=5
         assert not j['gpu'] and snap['owner']==owner
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
-        assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)<LIMIT
+        assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)+recovery.RESERVE<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
-        save(recovered(key) if retry else receipt(key),ticket)
-        tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
+        if capacity:
+            ticket.update(recovery.basis(api,current,cpu))
+            save(recovery.pending(),ticket)
+            tag=' · sau kiểm khả năng cấp phiên · '
+        else:
+            save(recovered(key) if retry else receipt(key),ticket)
+            tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
         check()
         with (D/'LEASE.md').open('a') as f:
             f.write(f"\n- {ticket['time']} {j['ref']}{tag}{'GPU' if j['gpu'] else 'CPU'} · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
@@ -427,8 +455,8 @@ def submit(key, *, retry=False):
                 res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
         except requests.HTTPError as exc:
             if exc.response.status_code==429:
-                rec=LOCAL/('rate-limited-again' if retry else 'rate-limited')/j['slug']
-                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=2 if retry else 1,
+                rec=LOCAL/('capacity-denied' if capacity else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=3 if capacity else 2 if retry else 1,
                               retry_after=exc.response.headers.get('Retry-After'),time=now()))
             raise
         assert not getattr(res,'error','')
@@ -503,8 +531,8 @@ if __name__=='__main__':
     try:
         if cmd=='build':
             build(key)
-        elif cmd in ('submit','retry'):
-            submit(key,retry=cmd=='retry')
+        elif cmd in ('submit','retry','capacity'):
+            submit(key,retry=cmd=='retry',capacity=cmd=='capacity')
         elif cmd in ('status','collect'):
             collect(key,cmd=='collect')
         else:

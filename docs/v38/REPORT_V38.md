@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R28](SELF_REVIEW_R28.md), 28/38 ứng viên đã xét đạt điểm, 4/38 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R21 và R26 chưa có kết quả gộp.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R23 đang chạy, chưa có kết quả gộp.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -382,3 +382,11 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## R28 · Hai mức hiệu chỉnh cùng một mạng
 
 [Đăng ký](SELF_REVIEW_R28_DESIGN.md) trước đo. [Phản biện riêng](SELF_REVIEW_R28.md) bác đề cử. rise28 trả trung vị 98/560 đoạn và khoảng ở 462 đoạn. So với A0, PQ giảm 0,037041, SSIM tăng 0,202836. So với 181 đối chứng ở cùng PQ, chênh SSIM chỉ +0,000261 [−0,000267, 0,000583], đủ 10.000 lượt có giao. Tỷ số clip 0,106087 vượt 0,05. Giữ đủ 80 bản, không dùng lần bỏ nguồn 1458848 để thay kết luận. Luật đảo trượt PQ, airy và boom. [Toàn bộ số](../../artifacts/10_extension/v5/post_c3b/r28/review_tables.md) có cả hiệu FAD gộp và tâm jackknife. Ghi hai chính sách mới, không có lần huấn luyện hoặc kết xuất mới.
+
+## P · Hai tổng năng lượng R21
+
+[Phản biện R21](SELF_REVIEW_R21.md) không đề cử balance21. Tại cùng PQ với 183 đối chứng, hiệu SSIM −0,000677 [−0,001564, +0,000191], đủ 10.000 lượt có giao. PQ so A0 −0,049992 chỉ vừa đạt theo điểm. Tỷ số clip 0,170597 vượt ngưỡng. Khi bỏ bản chi phối mẫu số clip, PQ lại trượt. Không lần bỏ nào đủ mọi cổng. [Đã lưu 184 hệ](../../artifacts/10_extension/v5/post_c3b/r21/policies.csv) và đối chiếu bốn lần 403. T và P trượt nên R23 được kích hoạt theo đăng ký.
+
+## R26 · Đối chứng học độc lập từ dạng sóng
+
+[Phản biện R26](SELF_REVIEW_R26.md) không đề cử blend26. So với linear26, hệ phối đầu ra mạng tăng SSIM nhưng giảm PQ và tăng KL, FAD. So 182 đối chứng ở cùng PQ, chênh SSIM −0,104811 [−0,112040, −0,097870]. Trượt PQ, SSIM, KL và 12 thuộc tính. [Bảng 10 cặp](../../artifacts/10_extension/v5/post_c3b/r26/review_tables.md) tách hai đầu ra đối chứng. Chưa thể khái quát kết quả sang toàn bộ mô hình từ dạng sóng.
