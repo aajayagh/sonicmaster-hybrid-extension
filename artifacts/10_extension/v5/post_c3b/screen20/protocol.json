@@ -1,0 +1,101 @@
+{
+  "id": "screen20",
+  "stage": "lapped_stereo",
+  "split": "constructed",
+  "seed": 42,
+  "block": 512,
+  "plans": [
+    [
+      "silent",
+      44100
+    ],
+    [
+      "identity",
+      44100
+    ],
+    [
+      "left",
+      44100
+    ],
+    [
+      "mono",
+      44100
+    ],
+    [
+      "antiphase",
+      44100
+    ],
+    [
+      "delayed",
+      44100
+    ],
+    [
+      "moving",
+      44100
+    ],
+    [
+      "bursts",
+      44100
+    ],
+    [
+      "tones",
+      44100
+    ],
+    [
+      "noise",
+      44100
+    ],
+    [
+      "overload",
+      44100
+    ],
+    [
+      "wide",
+      1320960
+    ]
+  ],
+  "modes": [
+    "energy",
+    "direct",
+    "lapped"
+  ],
+  "parent": {
+    "protocol": "8c6ff8b83384b2c1740018de229ca0f164f9e63746da2c1631914d6779c5f1ba",
+    "result": "634d6ed3023208c6842462e411dd02cc433f00153429492f5dc90877833aa0a9",
+    "receipt": "464b85f6c7df0e9e8f9fb20af57a8cf4a3ad6c6ae3dbc76cf0c7ad7964ad3a53"
+  },
+  "review": "5f289334a7729439f717c1e77f5c394b31b11f1907255df5ebb02fd73cf38af3",
+  "derivation": "e040cc99cc6c7b27f69142e821912cf920411561b29eb583dc1db773a6052b50",
+  "clean_manifest": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+  "payload": {
+    "plans.json": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+    "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607",
+    "scripts/v38/lapped_stereo.py": "6cc512c6961500a2572ac1fadd8600f5b538089375c86fe996160ec5186fadec",
+    "scripts/v38/screen20_worker.py": "cf16f22248f56ef357012d908b40da55c9d747209a7dba5a8bfcb5fbee91753c"
+  },
+  "pre": 1e-06,
+  "wave": 1e-05,
+  "pcm": 2.384185791015625e-07,
+  "hypothesis": "An orthogonal rotation at block boundaries permits exact inversion and global stereo Gram preservation before export. Local Gram preservation is tested after reapplying the same analysis. Neither claim extends to PCM export or to the energy-only control.",
+  "design": "Apply the screen16 free proposal to each fixture. Use one 512 sample hop. Merge the remainder into the last complete block. Pair reflected adjacent half-blocks with linearly decreasing rotation from pi/4 to zero at half-sample centers. Compare scalar energy matching in rotated blocks, matrix matching without rotation and matrix matching with rotation. No clipping or level change before the inverse. Simulate PCM24 FLAC in memory only.",
+  "tests": "Five probes for polar orientation, silence, unavailable target, mono and deficient cross-moment. For each mode verify the best inner product by the scalar energy bound or the two-dimensional trace and determinant formula. For Gram modes use source rank cutoff 1e-12 of its largest singular value. If a required singular value of T B^T does not exceed 1e-12 times source and target norms, retain the input, count and exempt that block from the objective. Also retain the input for a silent target. Use denominator floors of 1e-10 times mean source block energy floored at 1e-24, and 1e-24 for global energy.",
+  "decision": "Require five probes and all 36 cells. Inversion, objective and block energy at most 1e-6. Local and global Gram errors at most 1e-6 except scalar energy mode. Swap and identity errors at most 1e-5. PCM error at most 2^-22 relative to clipped float32. No movement on silence. Every overload must clip. For noise and wide require movement above 1e-5 and no fallback. Record deviations after export, no ranking. Hold this mechanism if any check fails.",
+  "scope": "Constructed signal tests only. No data sources, scores, candidate, training, confirmation, change to R32 or use of either closed split.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "ref": "maitvng/sc203-v38-screen20-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T05:58:47+07:00"
+}

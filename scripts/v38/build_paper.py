@@ -11,7 +11,7 @@ import subprocess
 import sys
 import zipfile
 
-from .make_tables import DOC, ROOT
+from .make_tables import DOC, ROOT, FOLLOWUPS
 from .paper_env import PAPER, check
 
 
@@ -45,7 +45,7 @@ def pdf_check(tmp,env,name,limit):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
-    p.add_argument('--followups-through',choices=['r29'])
+    p.add_argument('--followups-through',choices=[key for key in FOLLOWUPS if key])
     p.add_argument('--tag',required=True)
     p.add_argument('--isolated',action='store_true',
                    help='Run TeX with a new home, a minimal environment and file recording.')
@@ -158,11 +158,19 @@ def main():
         assert r'\datarows{r33_rematch}' in supplement and r'\scRematchOutside' in supplement
         assert r'\scRematchReversals' in (tmp/'main.tex').read_text()
         assert len((tmp/'generated/r33_rematch.tex').read_text().splitlines())==4
-    if args.followups_through=='r29':
+    if 'r29' in FOLLOWUPS[args.followups_through]:
         assert args.through=='r33'
         allowed.add('r29_policies.csv')
         assert all(r'\datarows{r29_'+k+'}' in supplement for k in ('absolute','effects','matched'))
         assert r'\scBandBound' in (tmp/'main.tex').read_text()
+    if 'r31' in FOLLOWUPS[args.followups_through]:
+        allowed.update(('r30_projection.csv','r31_policies.csv'))
+        for f,lines in [('r30_summary',3),('r30_focus',6),('r31_absolute',8),
+                        ('r31_effects',7),('r31_matched',3)]:
+            assert r'\datarows{'+f+'}' in supplement
+            assert len((tmp/'generated'/(f+'.tex')).read_text().splitlines())==lines
+        main = (tmp/'main.tex').read_text()
+        assert r'\scCommonControls' in main and r'\scSignedGap' in main
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R29](SELF_REVIEW_R29.md), 29/42 ứng viên đạt điểm, 5/42 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. project29 vượt biên so với 192 đối chứng nhưng tỷ số clip là 0,189428, vượt 0,05. Hai nhánh R31 đã thu, chưa gộp. R32 đang chạy. [Bản thảo](paper/main.pdf) đã có R29. [Tự phản biện](SELF_REVIEW_BAND_DRAFT.md) còn dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R31](SELF_REVIEW_R31.md), trong 43 ứng viên có 29 đạt ngưỡng điểm, 5 có cận SSIM dương ở cùng mức PQ và không ứng viên nào đạt cả hai. [R30](SELF_REVIEW_R30.md) xét lại 42 ứng viên trước R31. Khi so từng hệ với tất cả 197 hệ còn lại, hai cận dương ở R27 đều mất. R32 đã thu nhánh separate, còn nhánh shared. [Bài đã dựng](paper/main.pdf) tới R29. [Tự phản biện](SELF_REVIEW_BAND_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -468,3 +468,13 @@ Trên 560 đoạn từ 80 bản Val, project29 trừ A0 có ΔPQ −0,027495 [�
 Tỷ số clip +0,189428 [−0,038500, +0,217440] trên 96 đoạn của 63 bản. Chỉ lần bỏ 1458848 làm thay đổi quyết định điểm. Bỏ 632410 làm bright cũng trượt. Giữ cả hai. Đây là tỷ số lỗi độ phẳng phổ đã định trước, tách khỏi số mẫu tín hiệu vượt biên. Phép chiếu làm đầu ra gần nền hơn free29 về ma trận chuẩn hóa nhưng vẫn xa tham chiếu sạch hơn free29 về hiệp phương sai và độ rộng. Không đề cử, không chọn lại flat29.
 
 Qua 16 vòng có quyết định, 42 ứng viên. Trong 214 phương án đăng ký đến R33, 187 phân tích đủ, 20 thuộc R12 dừng kỹ thuật, bảy ở R31 và R32 đang mở. R30 giữ nguyên vai trò chẩn đoán. R31 đã thu hai đầu ra khớp 560 bộ chẩn đoán. Không đọc điểm riêng để chọn. Chưa mở R3 hoặc hai tập khóa.
+
+## R30 · Cùng 197 đối chứng cho từng ứng viên
+
+[Kiểm riêng](SELF_REVIEW_R30.md) · [126 hàng](../../artifacts/10_extension/v5/post_c3b/r30/projection.csv). Val đã dùng, 80 bản, 560 đoạn. Khóa các kết quả trước khi đọc chẩn đoán. Khi hiệu chỉnh chung 16.548 tọa độ trên 10.000 lượt lấy mẫu lại, hai cận R16 vẫn dương với danh sách gốc và với X. Chuyển sang mọi hệ còn lại, chênh SSIM của h100k5 là −0,001233 [−0,004445, −0,000345], n100k5 là −0,002426 [−0,006399, +0,001371]. Cả hai vẫn bảo đảm khớp. Chỉ 3/42 điểm dương và không có cận dưới dương kèm bảo đảm. Phép chiếu chỉ xét tập đã khóa, không thay quyết định chọn hay CI riêng của bất kỳ vòng nào.
+
+## R31 · Tích hợp mức và sai phân dự báo trên lưới phổ
+
+[Phản biện](SELF_REVIEW_R31.md) · [Dữ liệu](../../artifacts/10_extension/v5/post_c3b/r31/review_tables.md). Huấn luyện một mạng trên 420 bản SonicMaster với 2.940 đoạn, không dùng PQ trong loss. Bốn đầu ra trên 560 đoạn từ 80 nguồn Val có vai trò cố định. Khi so joint31 với damp31 cùng mức làm trơn, SSIM tăng 0,007406 nhưng PQ giảm 0,021705. So với A0, ΔPQ −0,046608 [−0,080845, −0,016464], ΔSSIM +0,204285 [0,191138, 0,217268], ΔKL × 1.000 −0,128632 và ΔFAD gộp −0,053483 [−0,074079, −0,051881].
+
+Chỉ joint31 được xét. Đủ 10.000 lượt hỗ trợ với 201 đối chứng. Chênh SSIM −0,001817 [−0,002783, −0,001111] và âm ở cả 80 lần bỏ bản. Tỷ số clip +0,376946 [−0,038918, +0,429507] trên 96 đoạn, 63 nguồn. Giữ bản 1458848 trong phép so chính. Không đề cử. Sau 17 vòng có ứng viên đã xét, 191 trong 214 phương án đăng ký qua R33 có phân tích đầy đủ, 20 giữ kỹ thuật ở R12 và ba phương án thuộc R32. Chưa huấn luyện lại bản cuối, chưa mở R3 hoặc hai tập khóa.

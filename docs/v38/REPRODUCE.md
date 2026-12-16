@@ -558,3 +558,18 @@ Sau khi có biên nhận và kết quả r2, kiểm bảng từ Git bằng `caff
 Từ Git, kiểm SHA kết quả với [biên nhận](../../artifacts/10_extension/v5/post_c3b/r29/receipts.json), dùng môi trường điều phối với Python -B để chạy các mô-đun scripts.v38.report29 --check, scripts.v38.eligibility --single r29 và scripts.v38.review_order. Với bộ đệm đã xác minh, scripts.v38.guard_changes r29 --check đối chiếu thứ tự 560 đoạn, mã băm tệp và trích toàn bộ trường hợp đảo cờ thuộc tính. [Bảng](../../artifacts/10_extension/v5/post_c3b/r29/guard_changes.json) chỉ chứa sai số đã đo. [Thay đổi nơi gộp](SELF_REVIEW_PRIMARY_REDUCTION.md) áp dụng cho phiên thứ hai. Hai kho số có bảng kê đã kiểm từ chương trình trên Kaggle. Không cấp lại phiên, quyền đọc hay tạo lại kho.
 
 Với kho cục bộ đã ghim, scripts.v38.smd_western --check kiểm lại [200 hàng](smd_western.json). scripts.v38.fma_cc0_pages kiểm [ba trang](fma_cc0_pages.json) từ [danh mục nguồn](source_checks.csv), metadata, checksum, ghi công. Đòi đúng phiên bản tệp HTML và URL kèm theo, không tải lại. [Biên nhận bản thảo R33](paper/build_inputs_r33.json) tại e34d188 trỏ tới các đầu vào trước R29. Không dùng lại mã của bản cũ để chứng nhận bản sau.
+
+## Kiểm độ nhạy R30
+
+Chạy trên nhánh có [bản khóa](../../artifacts/10_extension/v5/post_c3b/r30/bindings.json) tại 4cc7f9e, [biên nhận](../../artifacts/10_extension/v5/post_c3b/r30/receipt.json), phản biện và kết quả. Giữ nguyên thứ tự nguồn và kho R25. Các lệnh sau chỉ đọc trên máy điều phối.
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.report30 --check
+caffeinate -i "$P" -B -m unittest scripts.v38.test_primary_ledger scripts.v38.test_r30_release scripts.v38.test_common_tables
+```
+
+Đối chiếu [tệp CSV](../../artifacts/10_extension/v5/post_c3b/r30/projection.csv) theo bộ ba vòng, hệ và danh sách đối chứng. Cột upper trống khi không bảo đảm khớp. Nguồn số là đầu ra CPU đã lưu. Các cận cùng dùng hệ số hiệu chỉnh trên 8.274 cặp. Bản sao của R25 gắn trên chủ mới khớp prior_stage đã khóa trong biên nhận R29. Đối chiếu cả lệnh cấp và SHA bảng kê gốc trước khi đọc số. [Biên nhận đầu vào bản có R29](paper/build_inputs_r29.json) được tạo từ hai bản dựng rồi kiểm lại với bản thứ ba. Không lấy đó làm biên nhận cho kết quả R30.
+
+## Kiểm R31
+
+Đối chiếu [mạng và quyền](../../artifacts/10_extension/v5/post_c3b/r31/training.json) với lần học ở đầu [biên nhận](../../artifacts/10_extension/v5/post_c3b/r31/receipts.json). Dùng Python -B chạy scripts.v38.report31 --check, scripts.v38.eligibility --single r31 và scripts.v38.review_order sau khi có kết quả trên nhánh. Lệnh scripts.v38.guard_changes r31 --check cần bộ đệm có mã băm khớp, chỉ đọc lại hàng có cờ thay đổi. Kiểm ba bảng và CSV từ hàm format_panel trong scripts.v38.followup_tables. Chỉ dựng bản có kết quả mới từ commit có cả hai phản biện R30 và R31. Không chạy lại bất kỳ phiên huấn luyện, chấm, tổng hợp hay cấp quyền nào.

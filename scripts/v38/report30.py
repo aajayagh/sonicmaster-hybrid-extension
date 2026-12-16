@@ -1,12 +1,23 @@
 """Emit unrounded matched gaps with explicit feasibility flags for all 126 rows."""
 import argparse
-import csv
-import io
 
 from . import round30 as run
 from .audit import hold,require
-from .audit30 import verify_result,PANELS
-from .common import check,digest,read
+from .audit30 import verify_result
+from .common_tables import export
+from .common import D,check,digest,read
+from .run_index import BASE,record,reduction_refs
+
+
+def verify_anchor(cfg, receipt, lease):
+    """The R30 binding pins R29, including the exact verified R25 copy it mounted."""
+    parent, _, signature = record(BASE+'/r29/receipts.json')
+    require(signature==read(run.BIND)['parent']['r29']['receipts'], 'R29 copy source')
+    require(receipt['stage']==parent['prior_stage'], 'R25 copy identity')
+    require(reduction_refs('r30',cfg,receipt,run.PROOF,lease)==[receipt['remote']['ref']],
+            'R30 transport')
+    require(receipt['stage']['manifest']==cfg['clean_manifest']==cfg['payload']['plans.json']
+            ==receipt['proof']['meta'], 'private anchor')
 
 
 def checked():
@@ -19,34 +30,12 @@ def checked():
             ==binding['design_revision'],'design revision')
     require(receipt['bindings_commit']==run.revision(run.BIND) and proof['plan']==digest(run.BIND)
             and proof['extra']==binding['extra'] and proof['payload']==digest(run.RUN/'result.json'),'result')
-    require(receipt['stage']==read(run.RUN.parent/'r25/receipt.json')['stage'] and
-            receipt['stage']['manifest']==cfg['clean_manifest']==proof['meta'],'private anchor')
+    verify_anchor(cfg,receipt,(D/'LEASE.md').read_text().splitlines())
     for tag,group in {**cfg['history'],**cfg['studies_parent'],**binding['parent']}.items():
         for field,h in group.items():
             require(digest(run.RUN.parent/tag/(field+'.json'))==h,'parent changed')
     verify_result(result,cfg)
     return result
-
-
-def export(result):
-    stream=io.StringIO()
-    writer=None
-    for row in sorted(result['cases'],key=lambda c:(c['study'],c['arm'])):
-        for panel,n in zip(PANELS,row['counts'],strict=True):
-            v=row[panel]
-            r=v['region']
-            fields=dict(study=row['study'],candidate=row['arm'],panel=panel,controls=n,
-                        point=v['point'],possible=r['possible'],guaranteed=r['guaranteed'],
-                        lower=r['lower'],upper=r['upper'],positive=v['positive'],
-                        undefined_omissions=v['omit'].count(None),
-                        positive_omissions_fixed_width=len(v['omit_positive_fixed_width']),
-                        lp_error=v['lp_error'],critical=result['calibration']['critical'],
-                        loss_reason=result['reasons'].get(row['arm'],'') if panel=='common' else '')
-            if writer is None:
-                writer=csv.DictWriter(stream,fieldnames=list(fields),lineterminator='\n')
-                writer.writeheader()
-            writer.writerow(fields)
-    return stream.getvalue().encode()
 
 
 if __name__=='__main__':

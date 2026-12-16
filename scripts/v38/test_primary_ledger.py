@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 
-from . import primary_store as store, run_index as ledger
+from . import primary_store as store, run_index as ledger, report30
 from .common import digest, read
 
 
@@ -54,3 +54,20 @@ class ReductionEvidence(unittest.TestCase):
         copy['jobs'][0]['remote']['ref'] = plan['old_ref']
         with self.assertRaises(ValueError):
             verify(copy,lines)
+
+    def test_diagnostic_mount_matches_bound_parent(self):
+        cfg,rec,_,plan = self.example('r30')
+        rec['stage'] = ledger.record(ledger.BASE+'/r29/receipts.json')[0]['prior_stage']
+        rec['proof'] = dict(meta=cfg['clean_manifest'])
+        rec['lease'] = '2026-12-17T05:30:31+07:00'
+        lines = [f"- {rec['lease']} {plan['ref']} · CPU · {rec['transport']}"]
+        report30.verify_anchor(cfg,rec,lines)
+        original = ledger.record(ledger.BASE+'/r25/receipt.json')[0]['stage']
+        self.assertEqual(original['manifest'],rec['stage']['manifest'])
+        for bad in (dict(stage=original),dict(stage=dict(rec['stage'],dataset_id=1)),
+                    dict(proof=dict(meta='0'*64)),dict(transport='0'*64),
+                    dict(remote=dict(rec['remote'],internet=True))):
+            with self.assertRaises(ValueError):
+                report30.verify_anchor(cfg,dict(rec,**bad),lines)
+        with self.assertRaises(ValueError):
+            report30.verify_anchor(cfg,rec,[])

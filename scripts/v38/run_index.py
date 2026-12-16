@@ -252,6 +252,8 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen19':
             kind='output_binding'
+        if name=='screen20':
+            kind='lapped_stereo'
         if name=='screen18':
             kind='shared_phase'
         if name=='screen17':
@@ -424,6 +426,24 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen20':
+            check(result['stage']==cfg['stage']==kind and result['constructed_only'] is True
+                  and result['performance_scored'] is False and result['proposed'] is None
+                  and cfg['split']=='constructed' and cfg['compute']['jobs']==1
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref']=='maitvng/sc203-v38-screen20-r1'
+                  and rec['proof']['revision']==reg and cfg['seed']==42,'screen20 scope')
+            for key in ('protocol','result','receipt'):
+                check(cfg['parent'][key]==record(BASE+'/screen16/'+key+'.json')[2],'screen20 parent')
+            check([[c['kind'],c['n']] for c in result['cases']]==cfg['plans']
+                  and len(result['cases'])==12 and cfg['modes']==['energy','direct','lapped']
+                  and len(result['probes'])==5 and cfg['block']==512,'screen20 coverage')
+            for c in result['cases']:
+                check(set(c['rows'])==set(cfg['modes']) and all(q['blocks']==c['n']//512 for q in
+                      c['rows'].values()),'screen20 complete blocks')
+            check(result['passed'] is (all(result['probes'].values()) and
+                  all(row['passed'] for row in result['cases'])),'screen20 decision')
         if name=='screen19':
             check(result['stage']==cfg['stage']==kind and result['constructed_only'] is True
                   and result['performance_scored'] is False and result['proposed'] is None

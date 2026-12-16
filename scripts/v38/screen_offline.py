@@ -50,8 +50,15 @@ def protocol(j,remote=True):
     if j.NAME in ('screen08','screen09','screen11','screen13','screen14','r22','r24','r25','r27','r28','r30','r33'):
         expected.add('scripts/v37/frozen_stats.py')
     assert set(spec['payload'])==expected
-    closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
-    assert closed['protocol']==old.PROOF and not closed['can_read'] and closed['http'] in (403,404)
+    if j.NAME=='screen20':
+        # The primary owner was never an R20 temporary reader. No data may be mounted.
+        from .common import PRIMARY
+        assert j.OWNER==PRIMARY and spec['split']=='constructed' and not spec['compute']['dataset_sources']
+        assert not spec['compute']['kernel_sources'] and j.REF==PRIMARY+'/sc203-v38-screen20-r1'
+        j.verify_release(rev,tip if remote else 'HEAD')
+    else:
+        closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
+        assert closed['protocol']==old.PROOF and not closed['can_read'] and closed['http'] in (403,404)
     j.verify_sources(spec)
     if j.NAME=='r33':
         j.verified_attachment(spec,remote)
@@ -130,6 +137,8 @@ runpy.run_module('scripts.v38.{j.NAME}_worker',run_name='__main__')
 
 def submit(j):
     from kagglesdk.kernels.types.kernels_api_service import ApiGetKernelRequest
+    if j.NAME=='screen20':
+        raise ValueError('Use the locked screen20 dispatcher')
     _,spec=protocol(j)
     p=audit(j)
     assert not j.TICKET.exists() and not j.ACK.exists() and not j.OUT.exists()

@@ -168,3 +168,7 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 [R33](SELF_REVIEW_R33_DESIGN.md) kiểm xem việc tính lại đối chứng có liên quan đến đảo dấu so với hỗn hợp cố định trong đa số lần chênh lệch tối ưu không dương hay không. Dùng hai đầu mút giữ nguyên làm trung gian khi có nghiệm. Một CPU tối đa một giờ. Phép so chỉ mô tả R23 đã biết. Nếu không tái hiện được cận và các lần bỏ nguồn, không diễn giải cơ chế.
 
 [Đã kiểm R33](SELF_REVIEW_R33.md). Trong các lần F dương và M không dương, cặp cũ mất khả năng khớp ở 2.208 trên 2.224 lần. Không thay cặp tối ưu bằng đối chứng cố định hoặc bỏ các lần không thể giữ hai đầu mút. Hai cách tính khoảng giữ cùng dấu cận dưới cho ba phép so có đủ hỗ trợ. Chưa giải quyết thiên lệch do chọn mô hình trên cùng dữ liệu.
+
+[R30](SELF_REVIEW_R30.md) tách thay đổi độ rộng hiệu chỉnh khỏi thay đổi danh sách đối chứng. Cùng độ rộng, cả hai cận R16 vẫn dương khi có X, đều mất khi so với mọi hệ khác. Các ứng viên tiếp theo phải xét toàn bộ danh sách đã biết theo thiết kế. Giữ đối chứng đơn giản cùng cơ chế để có thể bác bỏ vai trò của thành phần bổ sung.
+
+[Suy ra từ phân tích cực](../../learn/v38_49_local_stereo.md), có thể chiếu một đề xuất về cùng Gram thực của hai kênh ngay trong miền thời gian. Điều kiện này không kiểm soát độ phẳng phổ, đỉnh hay chất lượng nghe. [screen20](SELF_REVIEW_SCREEN20_DESIGN.md) chỉ kiểm 12 tín hiệu dựng trên một CPU tối đa một giờ trước khi cân nhắc giả thuyết thực nghiệm.

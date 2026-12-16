@@ -11,6 +11,7 @@ DATA = Path('artifacts/10_extension/v5/post_c3b')
 DOC = ROOT/'docs/v38/paper'
 LINE = r' \\'
 SOURCES = {}
+FOLLOWUPS = {None: (), 'r29': ('r29',), 'r31': ('r29','r30','r31')}
 
 
 def git(*args):
@@ -1673,7 +1674,7 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
     """Count protocol IDs, decisions and eligible arms separately from all new variants."""
     ids=sorted(r for r,k in SOURCES if k=='protocol' and re.fullmatch('r[0-9]{2}',r))
     assert not include_rematch or include_shape
-    assert followups in ((),('r29',)) and (not followups or include_rematch)
+    assert followups in FOLLOWUPS.values() and (not followups or include_rematch)
     added = sum(committed(k,'protocol')['counting']['new_variants'] for k in followups)
     last = 33 if include_rematch else (31 if include_shape else 28)
     assert ids==[f'r{i:02d}' for i in range(6,last+1)]
@@ -1718,7 +1719,7 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
 
 
 def generate(runs, followups=()):
-    assert followups in ((),('r29',)) and (not followups or 'r33' in runs)
+    assert followups in FOLLOWUPS.values() and (not followups or 'r33' in runs)
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
@@ -1764,6 +1765,14 @@ def generate(runs, followups=()):
         if 'r29' in followups:
             from .band_tables import append as band_tables
             files.update(band_tables(macros, committed, SOURCES))
+        if 'r30' in followups:
+            from .common_tables import append as common_tables
+            files.update(common_tables(macros, committed, SOURCES))
+            assert macros['CommonCandidates']==macros['FullCount']
+        if 'r31' in followups:
+            from .signed_tables import append as signed_tables
+            files.update(signed_tables(macros, committed, SOURCES))
+            assert macros['SignedHistory']==macros['CommonPolicies']
         crosscheck_scope(macros,'r23' in runs,'r33' in runs,followups)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -1844,6 +1853,14 @@ def generate(runs, followups=()):
               'The guard_changes record matches each attribution to an omission. The X reference '
               'and the CPU transport amendment are bound separately. The latter changed the owner '
               'of the pending reduction without changing its scoring program.']
+    if 'r31' in followups:
+        log=[row.replace('R31 and R32 contribute registration counts only. R30 is a diagnostic registration with no new policy.',
+                         'R32 contributes registration counts only.') for row in log]
+        log+=['','Common controls uses the R30 binding, result and receipt for both projected tables '
+              'and r30_projection.csv. The bound family ends with R29. This analysis adds no candidates. '
+              'The Signed differences tables and r31_policies.csv include every R31 comparison with the '
+              'historical family and three same-network controls. The fit, omission changes, prior table '
+              'and CPU transport are recorded separately.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
@@ -1851,7 +1868,7 @@ def generate(runs, followups=()):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
-    p.add_argument('--followups-through',choices=['r29'])
+    p.add_argument('--followups-through',choices=[key for key in FOLLOWUPS if key])
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     # Follow-ups have dedicated formatters, independent of the chronological protocol IDs.
@@ -1859,7 +1876,7 @@ def main():
     panels = [f'r{i:02d}' for i in range(6,last+1) if i!=19]
     if opt.through=='r33':
         panels.append('r33')
-    files=generate(panels,(opt.followups_through,) if opt.followups_through else ())
+    files=generate(panels,FOLLOWUPS[opt.followups_through])
     directory=DOC/'generated'
     if not opt.check:
         from .paper_env import check

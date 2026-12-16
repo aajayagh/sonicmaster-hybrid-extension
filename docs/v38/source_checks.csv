@@ -333,3 +333,7 @@ r3cc-smd-western.html,https://www.audiolabs-erlangen.de/resources/MIR/SMD/wester
 fma-cc0-20086.html,https://freemusicarchive.org/music/Alice_Lloyd/Antique_Phonograph_Music_Program_03231999/Young_Men_Lodgers,5cdfc719ea78e31c0317a59546d51cbb5d782693264d74caceac752cee582ea5,44297,2026-12-17
 fma-cc0-115684.html,https://freemusicarchive.org/music/ZAIRE/zaire/ENSAYO_DE_LO_POR_VENIR,5b7815f0ad8a48b663583296233d3ebd20cd2cb4c2367b48df56773156ae343c,43994,2026-12-17
 fma-cc0-155277.html,https://freemusicarchive.org/music/Demoiselle_Dner/Dog_Wave/Demoiselle_Dner_-_Dog_Wave_-_03_Fetch_for_your_Life,6ad73625268483d2308da555ee055e66630748e32c79d2b512a417d07d78f500,44536,2026-12-17
+higham-polar,https://nhigham.com/2020/07/28/what-is-the-polar-decomposition/,03da32d20dbb73caa18e187b28bb5c65459908101a524c461227fa84b81cf98b,184602,2026-12-17
+ortho-proc,https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.orthogonal_procrustes.html,09ba6d49ea52b471f4c37fc8e14bfe714f173232f4991636433feb20ebeeaf76,35803,2026-12-17
+polar-scipy,https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.polar.html,7497b5c1b619c957cff5e343a86fb64a67f3739d6cf45538be49d0b3860fe74b,34166,2026-12-17
+lap-cross,https://api.crossref.org/works?query.title=Lapped%20transform%20via%20time-domain%20pre-%20and%20post-filtering&rows=3,e53b22e56ae58216c8944ec120969c6074cc3a5ed8500a9f77d4de46432442a5,12310,2026-12-17

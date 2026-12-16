@@ -371,3 +371,9 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 | Bỏ từng bản có thay đổi kết luận? | [80 lần](../../artifacts/10_extension/v5/post_c3b/r29/omissions.csv) cùng Val | 79 lần còn trượt điểm, một lần qua. Đây là kiểm độ nhạy, không gán CI. | [Hai thuộc tính đổi phía](../../artifacts/10_extension/v5/post_c3b/r29/guard_changes.json). Không loại nguồn. |
 
 [R31](SELF_REVIEW_R31_DESIGN.md) đã chấm cả hai nhánh trên cùng Val, chờ tổng hợp theo thứ tự đã đăng ký. [Western](SELF_REVIEW_SMD_WESTERN.md) và [FMA](SELF_REVIEW_FMA_CC0.md) chỉ kiểm danh mục. Không truy cập âm thanh mới, không có ứng viên R3.
+
+## Sau khi đủ 198 hệ
+
+[R30](SELF_REVIEW_R30.md) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r30/projection.csv) · Trên Val đã dùng, 80 nguồn và 560 đoạn, hệ số 4,224399 cho 42 ứng viên qua 16 vòng. Khi so với 197 hệ khác, h100k5 −0,001233 [−0,004445, −0,000345], n100k5 −0,002426 [−0,006399, +0,001371]. Miền chiếu đồng thời, không thay các CI gốc. Không còn cận dương có bảo đảm ghép. Không có biến thể mới hay lượt xác nhận.
+
+[R31](SELF_REVIEW_R31.md) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r31/review_tables.md) · 420 bản học, 80 bản Val đã dùng và 560 đoạn. joint31 có chênh SSIM −0,001817 [−0,002783, −0,001111] ở cùng PQ, 201 đối chứng. clip +0,376946 [−0,038918, +0,429507]. Hai điều kiện trượt. [Bỏ từng nguồn](../../artifacts/10_extension/v5/post_c3b/r31/omissions.csv) không thay dấu chênh SSIM. Không đề cử. Không có dữ liệu xác nhận mới.

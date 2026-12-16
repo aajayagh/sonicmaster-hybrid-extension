@@ -248,3 +248,11 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Sau khi ghim đủ năm vòng
 
 Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [điều phối một chủ](SELF_REVIEW_PRIMARY_REDUCTION.md). Không dùng R30 để đổi đề cử. [Bản 42 ứng viên](SELF_REVIEW_BAND_DRAFT.md) vẫn thiếu phép thử độc lập. Nếu cả joint31 và common32 đều trượt, cần giả thuyết khác có thể kiểm ngoài Val. Không tăng số lần thử dựa vào một nguồn đã biết.
+
+## Sau khi xét joint31
+
+[Phép so chung](SELF_REVIEW_R30.md) đảo dấu cả hai chênh lệch của R16 khi thêm đối chứng. [R31](SELF_REVIEW_R31.md) không có lợi thế ngay cả với danh sách 198 hệ. Dừng hướng tích hợp ba trường. Ưu tiên common32 theo đúng thứ tự. Cần đối chiếu đủ 560 SHA free29 của từng phiên trước khi gộp, cùng các bằng chứng R29 và R31 đã đẩy. Giữ riêng dữ liệu đã dùng và tập xác nhận. Tích hợp kết quả R30 và R31 vào bài sau khi kiểm Git. Trên cùng Val, ưu tiên phép thử cơ chế có đối chứng ngang mức can thiệp, không quét lại siêu tham số đã trượt.
+
+## Tính khả thi trước khi thử trên dữ liệu phát triển
+
+[screen20](SELF_REVIEW_SCREEN20_DESIGN.md) chỉ kiểm đại số và đường ghi PCM24. So năng lượng, Gram không quay và Gram sau quay trong cùng điều kiện. Không dùng 36 ô này để chọn biến thể. Nếu sai, giữ lại kết quả và dừng cơ chế. Nếu đạt, đánh giá lý do khoa học và đối chứng trước mọi vòng mới. Tiếp tục xét common32 và quyền nguồn xác nhận độc lập.
