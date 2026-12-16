@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. H combines the input and teacher with complex weights shared across channels. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. H combines the input and teacher with complex weights shared across channels. T redistributes energy across frames within frequency bins. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -448,7 +448,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through H contains \scHRegistered{} registered rules. We measured at least part of \scHTried{} and fully analyzed \scHAnalyzed{}, counting controls once. The repeated development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. H used \scHGpuSeconds{} GPU worker seconds for training. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. The wider registration ledger contains \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants and a conditional study of \scPlannedShape{} power-shape variants. Neither contributes outcomes to this analysis. The two post hoc comparisons of joint spatial events add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -622,6 +622,27 @@ Scope & Clips & Recordings & Joint & Clip rate & Interval & Recording rate & Int
 
 We compared e100k5 with power17 after observing their mean changes. Among \scCConflictSources{} recordings with a stereo tag, \scCConflictAny{} had at least one tagged clip with the joint event and \scCConflictAll{} had it on every tagged clip. Both errors decreased on \scCConflictBetter{} tagged clips. The margin row requires both change magnitudes to exceed \scCConflictTolerance{}. The scorer row substitutes the archived stereo error for the width diagnostic. Ties remain in the denominator. The margin interval for the recording rate includes one half. These descriptive counts reuse C and have no role in selection.
 
+\subsection{Comparing versions of the same recording}
+The tagged subset and the full set in the preceding analysis overlap. We therefore compared versions carrying the stereo tag with other versions of the same recording. Both groups contain two-channel audio. We registered this secondary analysis after observing the pooled counts.
+
+For tag state $t$ of recording $i$, let $h_{it}$ be its joint event count and $n_{it}$ the number of versions. Among the \scCConflictSources{} recordings with both states (\scCWithinClips{} clips), we averaged $h_{i1}/n_{i1}-h_{i0}/n_{i0}$ with equal recording weights. Weighting instead by $n_{i1}n_{i0}$ gives the slope of a regression on the tag with a separate intercept for each recording because all recordings have the same number of versions. We did not treat the \scCWithinPairs{} pairs as independent. The \scCUnmarkedOnly{} recordings without a stereo tag contributed only to the pooled comparison. Every draw resampled complete recordings from the full set. For the interval ranks we compared integer cross products to preserve ties.
+
+\begin{table*}[!t]\centering
+\caption{C. Changes in the joint event rate between tagged and other versions. Gap is the tagged rate minus the other rate. The signs rule counts strict improvements in width error with strict deterioration in covariance error. The margin rule requires both magnitudes to exceed \scCConflictTolerance{}. The pairs rows show only the weighted contrast. The last columns omit one recording at a time.}
+\label{tab:within}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Rule & Weighting & Tagged & Other & Gap & \scConfidence\% interval & Omit min & Omit max\\
+\midrule
+\datarows{r24_within}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We observed \scCUnmarkedHits{} events among \scCUnmarked{} other versions and \scCUnmarkedMarginHits{} with the margin. The within-recording gap persisted with the margin (\scCWithinMargin{}, interval \scCWithinMarginCI{}). This contrast addresses differences in recording composition. Other effects can co-occur with the stereo tag, so the gap does not isolate the effect of applying a stereo degradation.
+
 \section{Shared complex filtering (H)}
 We compute the same band partition as in L. For a band, let $G_{AB}$ denote the mean over its bins of $A^*B$ summed over stereo components, divided by the energy of the analysis window summed over channels. The network sees $P_X=G_{XX}$ and $P_S=G_{SS}$ on short and smoothed scales, normalized real and imaginary parts of $G_{XS}$ and the band coordinate. The weights have the form $a=g w e^{i\theta_X}$ and $b=g(1-w)e^{i\theta_S}$ with sigmoid $w$, bounded log gain and bounded phases. The edge bands retain real coefficients. Swapping channels in both inputs preserves the moments. This symmetry is compatible with changes to individual channel relationships.
 
@@ -682,4 +703,69 @@ System & Timed clips & Filter & Scoring & Total\\
 \end{table*}
 
 The probability assigned to real18 by the full mixture was \scHRight\%. Fixed strengths alone had no support at the observed quality or in any bootstrap draw. Both direct SSIM intervals against real18 and level18 were positive. We required the primary comparison and all engineering checks to pass before attributing a gain to rotation or cross features. Neither attribution met that rule.
+\section{Redistributing energy over time (T)}
+We smooth each band power over the short and long windows of L and divide each track by its temporal mean before taking logs. The network receives both tracks for both observations, the signed and absolute short-track differences, and a frequency coordinate. It predicts a residual about the average of the short tracks. A softmax over frames produces a separate probability distribution in each band. The loss averages the squared Hellinger distance from the normalized short clean track.
+
+Let $Z_{ft}$ be the stereo vector in the Y spectrum and $g_{ft}$ the interpolated amplitude derived from the difference of predicted and current log probabilities. We bound this initial change and smooth it in time. We apply the multiplier
+\[
+ h_{ft}=g_{ft}\sqrt{\frac{\sum_{\tau}\|Z_{f\tau}\|^2}{\sum_{\tau}g_{f\tau}^2\|Z_{f\tau}\|^2}}.
+\]
+A silent bin remains silent. The identity for bin energy holds before inversion. The control free20 omits normalization, input20 and teacher20 duplicate one observation during fitting and inference, and mean20 uses the normalized geometric mean of the short tracks without a predictor.
+
+For each trained setting we use the final weights after \scTSteps{} updates in \scTEpochs{} epochs, batch size \scTBatch{}, seed \scTSeed{} and initial learning rate \scTRate{}. Each predictor has \scTParams{} parameters.
+
+\begin{table*}[!t]\centering
+\caption{T. Absolute scores and selected error ratios. The last column includes every eligible engineering requirement.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrc}
+\toprule
+System & PQ & SSIM & $K$ & FAD & $G_{\rm stereo}$ & $G_{\rm bright}$ & $G_{\rm clip}$ & Pass\\
+\midrule
+\datarows{r20_absolute}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{T. Paired contrasts with nominal recording-level intervals.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Candidate & Control & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r20_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{T. Omission ranges, missing matches and absolute failures. The final interval uses paired differences in pooled FAD from A0.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r20_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{T. Worker seconds. The filter column excludes technical cases. Scoring and total worker time include all clips.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+System & Timed clips & Filter & Scoring & Total\\
+\midrule
+\datarows{r20_costs}
+\bottomrule
+\end{tabular}
+\end{table*}
+The matched mixture interpolates the median and interval rules from L. Relative to the teacher, time20 changes PQ by $\scTPQChange$ (interval $\scTPQInterval$). Its clipping ratio is $\scTClip$ (interval $\scTClipCI$), falling to $\scTClipOmit$ only when the recording dominating the clipping denominator is omitted. All primary results retain this recording.
+
+Against free20 the direct SSIM change is $\scTAgainstFree$ (interval $\scTAgainstFreeCI$). Against mean20 it is $\scTAgainstMean$ (interval $\scTAgainstMeanCI$). We required a primary pass as well as a positive direct lower endpoint to attribute a benefit to conservation or learning. Neither claim qualifies.
 \end{document}

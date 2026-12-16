@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở mốc này trình bày R06–R18 và chẩn đoán hậu kiểm R19, R22, giữ riêng phần kiểm kỹ thuật R12. [Bản đồ nguồn](paper/SOURCE_MAP.md) ghim từng tệp Git, commit và SHA-256. Xem [báo cáo](REPORT_V38.md) để đối chiếu lịch sử. Các vòng này không có phép chấm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày đến R20 cùng các chẩn đoán R19, R22 và R24. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,7 +11,7 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) ở m�
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r18 --check
+python3 -B -S -m scripts.v38.make_tables --through r20 --check
 ```
 
 Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -22,14 +22,24 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r18 --tag verify-h-01 --isolated
-python3 -B -S -m scripts.v38.build_paper --through r18 --tag verify-h-02 --isolated
-python3 -B -S -m scripts.v38.verify_paper verify-h-01 verify-h-02 --check-pdfs
+python3 -B -S -m scripts.v38.build_paper --through r20 --tag verify-t-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r20 --tag verify-t-02 --isolated
+python3 -B -S -m scripts.v38.verify_paper verify-t-01 verify-t-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản dựng H có R18 và hai chẩn đoán
+### Bản dựng T có đối chiếu R24
+
+Ba lần dựng stereo-t-iso-01, 02 và 03 với HOME trống trên cùng máy cho cùng SHA-256. 92 tệp sinh từ số Git. Tóm tắt 129 từ, 24 trích dẫn, 19 phông nhúng ở mỗi PDF. [Kiểm bản thảo T](SELF_REVIEW_T_DRAFT.md). Dữ liệu của T và R24 tại 6e5571a. Bảng 35 của phụ lục phân biệt ba cách tính chênh lệch. ZIP có PDF phụ lục và 11 CSV ẩn danh, ở thư mục dựng riêng.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| main.pdf | 6 trang | 45802bde0cef8c42305d55680e23cbcc40e2f7b48608665460448a36069c9b37 |
+| supplement.pdf | 15 trang | 072d01b2d97cd93477f8d1ccc5f61ac97ecb6f3817c91e8b284ed95767b7443c |
+| supplement.zip | 324036 byte | 8eb4b8cfbd8ff556ee3c7d0699b9540d9e8433b0cf316e32aa2e4b073dacaf55 |
+
+### Bản lịch sử H tại 33013c1
 
 Ba lần dựng stereo-h-iso-03, stereo-h-iso-04 và stereo-h-iso-05 dùng HOME trống trên cùng máy, giống nhau từng byte. Tệp cấu hình ghi 137 từ trong abstract, 24 mục tài liệu tham khảo, 19 phông nhúng ở mỗi PDF. Đã ghim R18 và R22 tại 394b514. Bảng 34 trong phụ lục báo những hàng đã đối chiếu theo [screen11](SELF_REVIEW_SCREEN11.md). Không đưa cặp phụ có sai khác khi xếp lượt hòa vào bảng của cặp chính.
 
@@ -39,13 +49,13 @@ Ba lần dựng stereo-h-iso-03, stereo-h-iso-04 và stereo-h-iso-05 dùng HOME 
 | supplement.pdf | 13 trang | 300ff7b7835321cb923aebe90c910481b7d3221199c105fa6c8b711904216c34 |
 | supplement.zip | 308317 byte, PDF phụ lục và mười CSV | 076091e40fb97f3306d94c49f707f2c5204a90463642768f6bca80fb31ff0dd2 |
 
-Đã đối chiếu [biên nhận đầu vào H](paper/build_inputs_r18.json) từ mã nguồn bài tại 33013c1. Sau khi dựng hai bản trong môi trường tách biệt như trên, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-h-01 verify-h-02 --check-record r18`. Có 65 đầu vào tác giả, tám tệp đã ghim, 106 phụ thuộc hệ thống và ba tệp trung gian. Sự khớp này chỉ áp dụng cho cùng bộ TeX và môi trường.
+Đã đối chiếu [biên nhận đầu vào H](paper/build_inputs_r18.json) từ nguồn 33013c1. Muốn kiểm H cần dùng nguồn và PDF đúng mốc cùng bộ công cụ kiểm đầu vào ở e6e9857, không so với PDF của T. Có 65 đầu vào tác giả, tám tệp đã ghim, 106 phụ thuộc hệ thống và ba tệp trung gian.
 
 ### Bản lịch sử qua R17 với chẩn đoán R19
 
 Các lệnh và mã băm riêng của bản C trong tài liệu này áp dụng cho Git ba1a3b6, trước khi có bản H.
 
-Cờ --through r17 chốt các nghiên cứu phương pháp đến C. Từ bản này, bộ sinh còn đối chiếu chẩn đoán hậu kiểm R19 trên chính dữ liệu R16 và tự động đưa vào. Không đưa kết quả R18 hoặc R20 còn thiếu vào bài. [Phản biện bản C](SELF_REVIEW_C_DRAFT.md) ghi phạm vi. Bản có khai báo AI qua R16 ở Git 64d6299. Để dựng bản trước R19 dùng đúng Git bb76313. Xem [phản biện bản có chẩn đoán](SELF_REVIEW_INFLUENCE_DRAFT.md) ở b8f942a và [bổ sung ghi nhận sử dụng AI](SELF_REVIEW_DISCLOSURE_DRAFT.md).
+Cờ --through r17 chốt các nghiên cứu phương pháp đến C. Từ bản này, bộ sinh còn đối chiếu chẩn đoán hậu kiểm R19 trên chính dữ liệu R16 và tự động đưa vào. Tại mốc C chưa có kết quả H hay T. [Phản biện bản C](SELF_REVIEW_C_DRAFT.md) ghi phạm vi. Bản có khai báo AI qua R16 ở Git 64d6299. Để dựng bản trước R19 dùng đúng Git bb76313. Xem [phản biện bản có chẩn đoán](SELF_REVIEW_INFLUENCE_DRAFT.md) ở b8f942a và [bổ sung ghi nhận sử dụng AI](SELF_REVIEW_DISCLOSURE_DRAFT.md).
 
 Hai lượt cross-05 và cross-06 tạo tệp trùng từng byte trên cùng máy. [Kiểm bản dựng](../../scripts/v38/verify_paper.py) đối chiếu PDF, mã nguồn, khóa trích dẫn, URL, số từ tóm tắt và từng thành viên ZIP. Đối chiếu URL chuẩn hóa ghép arXiv với phiên bản ghi trong BibTeX và DOI với Crossref. Đọc riêng [bảng trích dẫn](paper/CITATION_CHECK.md) để kiểm nội dung. Cờ --cache yêu cầu bản lưu nguồn tại máy điều phối. Kiểm máy khác có thể bỏ --check-pdfs để đối chiếu hai bản dựng với nhau nếu môi trường TeX khác. Nêu mọi khác biệt khi báo kết quả.
 
@@ -67,7 +77,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách phiên qua R18, R19 và R22, gồm các phiên kiểm công cụ đã ghi sổ](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r22 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
+[Danh sách 183 phiên qua R20 và các chẩn đoán đến R24](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r24 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -158,7 +168,7 @@ Bước đầu đối chiếu [thư mục](fma_directory.json), bước sau ki�
 
 ### Đối chiếu quyết định phát triển
 
-[Kiểm độc lập từ Git](../../scripts/v38/eligibility.py) bằng `python3 -B -S -m scripts.v38.eligibility --through r18`. Mười vòng có ứng viên đã gộp. R09 và R14 là chẩn đoán, R12 thiếu kết quả gộp. Bộ kiểm đọc các ngưỡng, thuộc tính đủ mẫu, danh sách đối chứng, miền giao và cận từ kết quả đã ghi. Trong 36 ứng viên, 28 qua điểm nhưng trượt cận, bốn trượt cả hai, bốn vượt cận và trượt điểm. Danh sách đủ điều kiện phải trống. Đối chiếu với [phản biện](SELF_REVIEW_R15.md) và chạy `python3 -B -S -m unittest scripts.v38.test_eligibility`. Xem thêm [R16](SELF_REVIEW_R16.md). Không chạy lại bootstrap hoặc nâng đối chứng thành đề xuất.
+[Kiểm độc lập từ Git](../../scripts/v38/eligibility.py) bằng `python3 -B -S -m scripts.v38.eligibility --through r20`. Mười một vòng có ứng viên đã gộp. R09, R14, R19, R22 và R24 chỉ chẩn đoán. R12 thiếu kết quả gộp. Từ 37 ứng viên, 28 qua điểm và trượt cận, năm trượt cả hai, bốn vượt cận và trượt điểm. Danh sách đủ điều kiện phải trống. Xem [phản biện T](SELF_REVIEW_R20.md).
 
 ### Kiểm phụ thuộc nếu cần xác nhận
 

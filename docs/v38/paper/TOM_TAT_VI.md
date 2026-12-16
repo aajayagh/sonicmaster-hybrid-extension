@@ -1,6 +1,6 @@
 # Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28 trong 36 ứng viên đạt ngưỡng tuyệt đối. Có 4 ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28 trong 37 ứng viên đạt ngưỡng tuyệt đối. Bốn ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
 
 ## Vì sao chưa chọn?
 
@@ -38,10 +38,18 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 [R18](../SELF_REVIEW_R18.md) kết hợp đầu vào và đầu ra SonicMaster bằng bộ lọc phức, rồi trộn với hệ chỉnh phổ R13. So với 173 đối chứng cùng PQ, f100k5 tăng SSIM +0,000600 [0,000300 … 0,000816]. Tuy nhiên PQ so với A0 thay đổi −0,173290 [−0,220672 … −0,131996]. Ngay cả đầu trên vẫn thấp hơn sàn của nhóm. Ứng viên cũng trượt 6 kiểm tra thuộc tính, trong đó có stereo. Cả hai đầu mút so khớp đều trượt ngưỡng tuyệt đối.
 
+## Nếu giữ cố định bản thu thì kết quả có đổi không?
+
+[R24](../SELF_REVIEW_R24.md) đối chiếu các phiên bản của 47 bản thu có cả hai nhóm. So với power17, e100k5 giảm sai số độ rộng đồng thời tăng sai số ma trận ở 64,36% phiên bản gắn nhãn stereo và 31,81% phiên bản còn lại khi lấy trung bình theo bản thu. Hiệu 32,55 điểm phần trăm [18,25, 45,73]. Cả hai nhóm đều có hai kênh. Không thể tách ảnh hưởng của các suy hao đi kèm từ phép so này.
+
+## Giữ năng lượng theo tần số có đủ không?
+
+[R20](../SELF_REVIEW_R20.md) dùng mạng dự đoán cách chia năng lượng theo thời gian trong từng dải. time20 giữ tổng năng lượng mỗi bin trước khi tổng hợp. ΔPQ so với A0 bằng −0,045944 [−0,081210, −0,016368], qua ngưỡng điểm. Khi khớp PQ với 178 đối chứng, ΔSSIM +0,000263 [−0,000899, 0,000640]. Dù cả 80 lần bỏ một nguồn đều cho hiệu dương, cận vẫn âm và tỷ số clip 0,579400 vượt trần 0,05. Giữ mọi nguồn.
+
 ## Độ chắc chắn và phần chưa có
 
-Đến R18 có 184 phương án đăng ký trong 13 vòng. Đã đo ít nhất một phần 168 phương án và phân tích đủ 164. Các vòng này đều dùng lại tập phát triển thuộc validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh tổng quát sang nghệ sĩ mới hay người nghe thích hơn.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22 và R24 chỉ chẩn đoán. Kể cả R21 đang chạy và R23 dự phòng, tổng đăng ký là 199. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
-R20 và R21 đã đăng ký riêng. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+R21 chưa đủ đối chứng, R23 chưa khởi chạy. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_H_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_T_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

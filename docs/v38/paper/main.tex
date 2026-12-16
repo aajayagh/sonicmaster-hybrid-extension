@@ -19,13 +19,13 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare candidates with control mixtures at the same expected quality, recomputing the strongest mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scHAbsoluteAll{} of \scHTotalCandidates{} candidates met the engineering criteria. All \scHAbove{} candidates with positive adjusted lower bounds on the similarity gain failed at least one criterion. Averaging channel-swapped predictions attenuated the stereo difference signal. With a fixed mid-channel construction, changing the side channel reduced width error and increased covariance error jointly on \scCConflict{} of \scCConflictDen{} stereo-tagged clips. One recording contributed \scDenShare\% of the input error on clipping. Omitting it reversed that check for \scDenFlips{} of \scDenPanel{} systems. These exploratory results motivate checking both spatial structure and recording influence when comparing restoration systems.
+Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare each candidate with the strongest control mixture at the same expected quality, recomputing the mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scTAbsoluteAll{} of \scTTotalCandidates{} candidates met the engineering criteria. All \scTAbove{} candidates with positive adjusted lower bounds on similarity gains failed at least one criterion. Averaging channel-swapped predictions attenuated the stereo difference signal. Changing the side channel reduced width error but increased covariance error on the same clips. This joint event was more frequent in stereo-tagged versions of the same recordings. One recording contributed \scDenShare\% of the input error for clipping. These exploratory results motivate checking spatial structure and individual recording influence.
 \end{abstract}
 
 \section{Introduction}
-A restoration pipeline can improve by changing its waveform processor or by learning when to use it. We compare processors with identical routing decisions and compare policies at matched predicted production quality (PQ). The distinction matters when returning a teacher output can itself avoid an error.
+Music restoration can improve by changing the waveform processor or deciding when to use it. We compare processors at fixed routing decisions and policies at matched predicted production quality (PQ). Returning the teacher output can itself avoid an error.
 
-Matching mean PQ still leaves open which properties of the recording were preserved. We study two ways a comparison can mislead. Averaging predictions can cancel spatial information that the similarity score discards. A single recording can dominate a normalized attribute error. We registered each restoration comparison before measurement. We investigated recording influence and co-occurring spatial errors post hoc.
+Matching PQ leaves open which properties survived. Averaging can cancel spatial information that a mono similarity score discards. A single recording can dominate a normalized error. We registered each restoration comparison before measurement and investigated spatial errors and recording influence post hoc.
 
 \section{Related work}
 SonicMaster conditions music restoration on text~\cite{sonic}. RESTORE controls individual sources~\cite{restore}, while MPASCNet targets compression artifacts~\cite{mpasc}. Mel-SSIM and waveform fidelity can disagree in music source restoration~\cite{msr}. Spatial speech enhancement also exposes trade-offs between signal quality and spatial cues~\cite{spatialmask}. We ask whether a stereo condition reverses a decision after matching predicted quality on a restored music mix.
@@ -107,6 +107,9 @@ of mean input energy, with zero loss for joint silence. We measure width as side
 \subsection{Shared complex filtering (H)}
 We normalize $X$ and aligned $S$ by their stereo RMS. Band powers and cross moments predict shared complex weights for $aX+bS$ per band and frame. We average its reconstruction with unconditional Y and match teacher level (f100k5).
 
+\subsection{Redistributing energy over time (T)}
+For each band, we predict the distribution of clean energy over frames with a squared Hellinger loss. The time20 processor adjusts the unconditional Y spectrum toward this distribution. For every frequency bin we normalize its gains to preserve total stereo energy across frames before synthesis.
+
 \section{Evaluation at matched quality}
 \subsection{An operational comparison}
 For control $j$, let $p_j$ and $s_j$ be its mean PQ and mean reference SSIM on the same clips. A policy that selects control $j$ independently of the signal with probability $\lambda_j$ has expected scores $\sum_j \lambda_j(p_j,s_j)$. At a candidate's observed quality $p$, the best expected SSIM in this family is
@@ -185,7 +188,7 @@ We therefore tested Q. Its gaps range from $\scPredMax$ to $\scPredMin$ against 
 
 \begin{table*}[t]
 \centering
-\caption{SSIM gaps at matched PQ against fixed strengths (M1) and all registered controls. W, Y, L, C and H use \scWControls{}, \scYControls{}, \scLControls{}, \scCControls{} and \scHControls{} controls, respectively. Intervals and counts use all controls. A dash indicates no match.}
+\caption{SSIM gaps at matched PQ against fixed strengths (M1) and all registered controls. W, Y, L, C, H and T use \scWControls{}, \scYControls{}, \scLControls{}, \scCControls{}, \scHControls{} and \scTControls{} controls, respectively. Intervals and counts use all controls. A dash indicates no match.}
 \label{tab:wave}
 \small
 \begin{tabular}{lrrrrr}
@@ -201,6 +204,8 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported dr
 \datarows{r17_matched}
 \midrule
 \datarows{r18_matched}
+\midrule
+\datarows{r20_matched}
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -250,7 +255,7 @@ The channel mean used for SSIM discards the side signal. In C, the fraction of e
 
 Both C candidates pass the engineering checks. Their stereo ratios are \scCStereoA{} and \scCStereoB{}. Neither clears the matched bound (Table~\ref{tab:wave}). Both mixtures favor teacher17, which combines the mid of $F$ with the teacher side.
 
-At fixed power-pooled mid, replacing the side of $F$ with that of $P$ changed absolute width error by $\scCFixedRms$ but increased spectral covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). In a post hoc count, both changes occurred together on \scCConflict{} of \scCConflictDen{} stereo-tagged clips, versus \scCConflictFull{} of \scClips{} overall (supplement).
+With the same power-pooled mid, substituting the side of $P$ for that of $F$ changed width error by $\scCFixedRms$ and covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). Width improved while covariance worsened on \scCConflict{} of \scCConflictDen{} stereo-tagged clips. Across \scCConflictSources{} recordings with both tag states, the mean within-recording difference in joint event rates was $\scCWithin$ (interval $\scCWithinCI$). Other effects may co-occur.
 
 \subsection{When does one recording matter?}
 Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its observed PQ.
@@ -259,16 +264,18 @@ The interval rule gains $\scLIntervalGap$ in matched SSIM. Against fixed width i
 
 In a post hoc analysis, one recording accounts for \scDenShare\% of the denominator. Omitting it changes the ratio to $\scLOmit$. The check fails in every bootstrap draw containing that recording and passes in every draw without it. Its omission changes the clipping decision for \scDenFlips{} of \scDenPanel{} systems. Shared predictions make these decisions dependent.
 
-\subsection{A gain below the quality floor}
+\subsection{Operating points and temporal gains}
 In H, f100k5 cleared the matched bound using direct18 and real18. Both controls failed the engineering checks. Relative to the teacher, f100k5 lost PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and failed \scHGuardFailures{} attribute checks. PQ, clarity and stereo still failed after every single-recording omission.
 
+In T, conserving energy within frequency bins left the clipping ratio at $\scTClip$. The matched SSIM gap was $\scTMatched$ (interval $\scTMatchedCI$). The gap was positive in every single-recording omission, yet its lower bound was negative.
+
 \section{Limitations and responsible use}
-In the first \scHTotalRounds{} development studies, we registered \scHRegistered{} rules and fully analyzed \scHAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
+In the first \scTTotalRounds{} development studies, we registered \scTRegistered{} rules and fully analyzed \scTAnalyzed{}. Of \scJPlanned{} rules in an incomplete study, we rendered \scJMethods{} before a technical check failed (supplement). Repeated use of the same recordings limits inference. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} evaluation recordings with artist credits, \scCreditShared{} share a credited name with training. Resampling recordings may miss artist dependence.
 
 We study one hybrid, a prompt-informed teacher and whole-clip routing. Transfer to long recordings, new distortions and other teachers remains open. Expected feasibility can fail in a realized assignment. Listening, independent replication and official test evaluation are pending. The dataset card lists Creative Commons Attribution. We exclude audio, weights and identifiers.
 
 \section{Conclusion}
-Every adjusted SSIM gain at matched PQ coincided with an engineering failure. The control mixture can itself fall below the quality floor, and better width estimates can accompany larger spatial errors on the same clips.
+All candidates with positive adjusted bounds at matched PQ failed an engineering check. Better stereo width can accompany larger covariance error on the same clips. We recommend reporting the operating point, both spatial errors and sensitivity to individual recordings.
 
 \section*{Acknowledgments}
 OpenAI Codex (GPT-6) drafted the abstract, all sections and the supplement. It designed the follow-up studies, wrote experiment and analysis code, produced the figure and tables from recorded outputs, and interpreted the results.

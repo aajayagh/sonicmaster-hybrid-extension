@@ -336,3 +336,11 @@ Cho mỗi bản thu có cả hai trạng thái trọng số ngang nhau, tần su
 **Không đề cử time20.** [Phản biện](SELF_REVIEW_R20.md) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r20/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json). Trên 80 bản thu, 560 đoạn, giữ đủ 178 đối chứng gồm A0, M0-PCM24 và các biến thể không bảo toàn hoặc không học. Ghép 10.000 lượt theo nguồn, seed 42. ΔPQ so A0 −0,045944 [−0,081210, −0,016368]. Điểm qua PQ, SSIM và KL. Tỷ số clip 0,579400 [−0,044603, 0,659103] trượt trần 0,05. Bỏ riêng 1458848 đảo quyết định tuyệt đối, không sửa điểm chính.
 
 Tại cùng mức PQ, ΔSSIM +0,000263 [−0,000899, 0,000640], đủ miền cả 10.000 lượt. Dấu dương khi lần lượt bỏ một nguồn không thay cận chính. M1 không có miền tại điểm gốc. Không quy lợi ích riêng cho cơ chế bảo toàn hoặc bộ học. [FAD](../../artifacts/10_extension/v5/post_c3b/r20/fad_intervals.csv) so A0 có khoảng phân vị của hiệu gộp [−0,071011, −0,048262]. Tổng 15 vòng qua R20 có 189 phương án đăng ký, 173 đo ít nhất một phần, 169 phân tích đầy đủ. Chưa tính P đang chạy hoặc R23 dự phòng. R22 và R24 không thêm phương án.
+
+### Bản thảo có T và đối chiếu trong bản thu
+
+[Phản biện T](SELF_REVIEW_T_DRAFT.md) vẫn dự đoán reject. Sáu trang chính, 15 trang phụ lục và một ZIP ẩn danh khớp byte từ ba bản dựng cùng máy. [Bảng 35](paper/supplement.pdf) phân biệt chênh lệch theo bản thu và theo cặp. Ghi riêng 189 phương án trong sổ qua R20 và 199 nếu tính cả R21 và R23 đã đăng ký. Thiếu R3, đối chứng khác họ và phiếu review 2027. Chưa nộp hoặc phát hành.
+
+### Tình trạng P sau khi thu balance21
+
+Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và frame21 còn chạy lúc 07:12. [Phiên lỗi mean21](SELF_REVIEW_R21_REPAIR.md) không có điểm. Gói thay thế và inverse21 chưa được cấp phiên. Đây là trở ngại hạ tầng, chưa kết luận hiệu quả P và không mở R23.

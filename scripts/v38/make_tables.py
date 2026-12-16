@@ -357,7 +357,14 @@ def section(run, macros):
                 macros.update(TPQChange=fmt(delta['estimate'],5),TPQInterval=interval_item(delta,'ci95',5),
                               TMatched=fmt(match['estimate'],6),TBound=fmt(match['conservative_lower'],6),
                               TMatchedCI=interval_item(match,'conditional_ci95',6),
-                              TGuardFailures=len(violations),TDirectSSIM=fmt(result['systems'][c]['ssim'],5))
+                              TGuardFailures=len(violations),TDirectSSIM=fmt(result['systems'][c]['ssim'],5),
+                              TClip=fmt(result['guards'][c]['clip']['guard'],5),
+                              TClipCI=interval_item(result['guards'][c]['clip'],'ci95',5),
+                              TClipOmit=fmt(result['guards'][c]['clip']['leave_source_out']['1458848'],5))
+                assert violations==['clip'] and not proposal
+                assert result['guards'][c]['clip']['flips']==1 and result['leave_source_out'][c]['1458848']['passed']
+                assert match['conservative_lower']<0 and match['supported']
+                assert match['mixture']['left']=='n100k5' and match['mixture']['right']=='h100k5'
                 for code,baseline in [('Free','free20'),('Mean','mean20')]:
                     comparison=result['paired_contrasts'][c+'_minus_'+baseline]['ssim']
                     macros['TAgainst'+code]=fmt(comparison['estimate'],6)

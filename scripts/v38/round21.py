@@ -386,8 +386,10 @@ def recovered(key):
 
 def two_denials(key):
     """An HTTP refusal is not a Kaggle execution. Preserve both leases and require the same package."""
-    assert key=='inverse21'
+    assert key in ('inverse21',RECOVERY_ROLE)
     j=job(key)
+    if key==RECOVERY_ROLE:
+        assert j['ref']==correction()['ref']
     slug=j['slug']
     pin=audit(key)
     a,b=[read(LOCAL/folder/slug) for folder in ('jobs','retry')]
@@ -397,7 +399,8 @@ def two_denials(key):
 
 
 def check_denials(j,pin,a,b,one,two,lease):
-    assert j['key']=='inverse21' and j['owner']==PRIMARY and not j['gpu']
+    assert j['key'] in ('inverse21',RECOVERY_ROLE) and j['owner']==PRIMARY and not j['gpu']
+    assert j['ref']==job(j['key'])['ref'] and j['slug']==job(j['key'])['slug']
     assert one['attempt']==1 and two['attempt']==2
     assert a['time']<=one['time']<b['time']<=two['time']
     for ticket,err in ((a,one),(b,two)):

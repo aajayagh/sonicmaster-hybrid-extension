@@ -112,6 +112,14 @@ class MarginalContract(unittest.TestCase):
                   for n,t in enumerate(('T02','T04'),1)]
         lines=[job['ref']+' signed '+v['time'] for v in tickets]
         trial.check_denials(job,pin,*tickets,*refusals,lines)
+        repaired=trial.job('mean21')
+        bound=[dict(v,ref=repaired['ref']) for v in tickets+refusals]
+        amended=[x.replace(job['ref'],repaired['ref']) for x in lines]
+        trial.check_denials(repaired,pin,*bound,amended)
+        with self.assertRaises(AssertionError):
+            trial.check_denials(repaired,pin,*tickets,*refusals,lines)
+        with self.assertRaises(AssertionError):
+            trial.check_denials({**repaired,'ref':repaired['ref'][:-1]+'1'},pin,*bound,amended)
         for change in (dict(http=503),dict(ref='another/job'),dict(attempt=1),
                        dict(job_sha='other'),dict(retry_after='3600'),dict(time='T02')):
             with self.assertRaises(AssertionError):

@@ -1,6 +1,6 @@
-# SC203 · Bàn giao giữa kỳ V38 qua R18 và chẩn đoán R22
+# SC203 · Bàn giao giữa kỳ V38 qua R20 và chẩn đoán R24
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28/36 ứng viên qua ngưỡng tuyệt đối và 4/36 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Không ứng viên nào qua cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28/37 ứng viên qua ngưỡng tuyệt đối và 4/37 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
 
 A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng băng. Sau khi chỉnh phổ, một số phương án chọn giữ bản đã chỉnh hoặc quay về A0. Các phương án thắng biên đều áp dụng cho mọi đoạn.
 
@@ -19,13 +19,14 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R16](SELF_REVIEW_R16.md) | Dự báo phân vị mức sạch | 5 | 0/2 | +0,002747 … +0,005483 | 0 |
 | [R17](SELF_REVIEW_R17.md) | Tách kênh tổng và hiệu | 5 | 2/2 | +0,000124 … +0,000231 | 0 |
 | [R18](SELF_REVIEW_R18.md) | Bộ lọc phức chung | 5 | 0/1 | +0,000600 | 0 |
+| [R20](SELF_REVIEW_R20.md) | Phân bổ năng lượng theo thời gian | 5 | 0/1 | +0,000263 | 0 |
 
-Bảng ghi miền điểm giữa các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). Qua R18 có 184 phương án đăng ký trong 13 vòng, 168 đã đo ít nhất một phần, 164 phân tích đủ. R19 và R22 chỉ chẩn đoán.
+Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). Qua R20 có 189 phương án đăng ký trong 15 vòng, 173 đã đo một phần hoặc toàn bộ, 169 phân tích đủ. R19, R22 và R24 chỉ chẩn đoán.
 
-**Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip 0,105700. [R19](SELF_REVIEW_R19.md) cho thấy một bản thu chiếm 86,87% mẫu số clip. Giữ mọi bản thu. f100k5 đạt cận SSIM nhưng giảm 0,173290 PQ so với A0 và trượt sáu thuộc tính.
+**Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. f100k5 trượt PQ và sáu thuộc tính. time20 trượt clip 0,579400 và cận SSIM −0,000899.
 
-**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R22](SELF_REVIEW_R22.md) cho thấy lỗi độ rộng giảm cùng lúc lỗi ma trận phổ tăng trên 53/81 đoạn có nhãn stereo ở một cặp R17. Chưa có kiểm chứng độc lập. Tiếp tục R20 rồi R21. Không dùng lại MAESTRO r05.
+**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. Tiếp tục R21, giữ R23 dự phòng.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bản thảo qua R18, R19 và R22](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_H_DRAFT.md). Có khai báo sử dụng AI, nhóm chưa duyệt hoặc nộp bài.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_T_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.

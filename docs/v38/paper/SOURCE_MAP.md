@@ -53,6 +53,10 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | H | [r18/result](../../../artifacts/10_extension/v5/post_c3b/r18/result.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 9a71134e1a97a56f3e00b1826b80ade9f4e1331eac7587fd6da556db85e37e08 |
 | H | [r18/receipts](../../../artifacts/10_extension/v5/post_c3b/r18/receipts.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 619881c1c632fa19d4e2c7726718d047ff73216aba1766dea372f4b44e3bb845 |
 | H | [r18/training](../../../artifacts/10_extension/v5/post_c3b/r18/training.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | 8f1084cf4ae4fc229f970dc6b0c659ed2b692a53a44d8c85ebcd2efe6484bc3e |
+| T | [r20/protocol](../../../artifacts/10_extension/v5/post_c3b/r20/protocol.json) | db98b4ba354bab2a52057561e144779a031404b3 | 7cecdaa60465e7456a7b9f9dd33fc1c6d7404c4caea4366c485b6f86b205220b |
+| T | [r20/result](../../../artifacts/10_extension/v5/post_c3b/r20/result.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | c88c9bce01de164a0ba42abba6bbea39740f360d72677a6a77eae7c4c9a6dbc8 |
+| T | [r20/receipts](../../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | a94fce70d710da7c11459311f229e183a0bb5495e1b8186cd4e8e123c6490049 |
+| T | [r20/training](../../../artifacts/10_extension/v5/post_c3b/r20/training.json) | b8f942a16cb8d6fb53a924dc389aa996280e8bb2 | f42523496796e1918a6ad8602c41290b38e78cd7d6359f503c41b7bd5493e3c5 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
 | L | [r16/influence_correction](../../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) | bb763133236396336023603b1e9ae44319dc2121 | ce02d20b86dad228486dfdc1e9fe84b2a908b08e3dd41f0e544ac427defe0529 |
@@ -64,6 +68,11 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Within clip | [r22/protocol](../../../artifacts/10_extension/v5/post_c3b/r22/protocol.json) | ba1a3b6cec72eb8ea3a2457e127dfcb1707ace37 | 6f7ea75835fa6ac45dd5275d46c7c899261751fd3f23bb3b8e3ab075ddfed628 |
 | Within clip | [r22/receipt](../../../artifacts/10_extension/v5/post_c3b/r22/receipt.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | 9121c2fa504235307fe1a08993cd573f6db9bd50d19a13b0c74f83a0986d7376 |
 | Within clip | [r22/result](../../../artifacts/10_extension/v5/post_c3b/r22/result.json) | 394b5144cc6ca5e0bd1b306857be78a2a4859d17 | a5aa095cedad42ae9a5cc603b6b97ea8136c7683a4033e10624e9c302ceef898 |
+| Within recording | [r24/protocol](../../../artifacts/10_extension/v5/post_c3b/r24/protocol.json) | d6ef4b2060eb43063025a833e90b78770d17e550 | 7a4862e17b2672c331cefe0c757dad882e5d745b33ad754cf5786ff4ba06fba7 |
+| Within recording | [r24/receipt](../../../artifacts/10_extension/v5/post_c3b/r24/receipt.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | 2909c075d4e3e1375202683238b7ba700846a89a58a47f86e8f5dab9e3bd564c |
+| Within recording | [r24/result](../../../artifacts/10_extension/v5/post_c3b/r24/result.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | e007e87ebc152bcf5d552ec5c78ca497d2310e7935d49aa91ec98bfc4d1f61ff |
+| P | [r21/protocol](../../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) | 3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f | a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d |
+| Shape | [r23/protocol](../../../artifacts/10_extension/v5/post_c3b/r23/protocol.json) | 33013c1a3ecef11fc330b2de0cb6091a4ceda3e7 | 1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00 |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -84,5 +93,11 @@ C denotes the crossed mid and side interventions. C result supplies the control 
 H denotes the shared two-input complex filter. H protocol, training and receipts provide the fixed architecture, component definitions, steps, costs and exact checkpoint hashes. H result supplies the comparisons against the entire C panel and the four new controls.
 
 Within clip refers to the post hoc C joint sign analysis, using the same clips as C. The joint event counts and the two weighting conventions come from R22. No candidate was added.
+
+T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.
+
+Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.
+
+R21 and R23 protocol counts disclose later registrations in the snapshot through T. These are distinct from the measured comparisons.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.

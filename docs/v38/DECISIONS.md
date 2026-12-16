@@ -347,3 +347,9 @@
 
 - 2026-12-16T07:02:20+07:00 · [Phản biện R20](SELF_REVIEW_R20.md) xác định hai lý do độc lập. Bỏ 1458848 chỉ đảo cổng điểm trong chẩn đoán. Giữ mọi nguồn. Đóng T, không thay bằng free20 hoặc mean20. Chuyển sang P. Giữ R23 có điều kiện và các tập khóa đóng. Goal và lịch khớp §12.
 - Summary T đã thu. Khi kiểm 269 phiên, ba CPU đang chạy, yêu cầu mean21 r2 tiếp tục bị từ chối 429 lúc 07:01:56. 07:02:15–19 xác minh không có mean21 r2 hoặc inverse21 trong danh mục, trạng thái và metadata không trả kernel. Ba phiên P còn chạy. Không suy ra nguyên nhân từ thông báo chung.
+
+- 2026-12-16T07:09:37+07:00 · Đã xác minh 6e5571a58887714f0ce2ebe46aef853eeee69a3a trên origin. T và R24 đã vào sổ 183 phiên sau khi kiểm tiền tố. [Phản biện bản T](SELF_REVIEW_T_DRAFT.md) chưa đạt. Đã rà ảnh 21 trang và đối chiếu PDF, ZIP từ ba HOME trống, đủ 92 tệp sinh, 24 trích dẫn. Tên nguồn và tài khoản nằm ngoài gói ẩn danh. Chưa xác minh phiếu gốc 2027. Không chốt cấu hình. Ba phiên P ban đầu vẫn RUNNING. Mở rộng xác minh hai biên nhận 429 cho mean21 r2 bằng đúng định danh và toàn bộ SHA, không sửa gói đã ghim.
+
+- 2026-12-16T07:11:42+07:00 · Gói balance21 trên chủ gốc đã hoàn tất, đủ 560 đoạn, 80 nguồn, 45 lần lặp ở trường hợp dài nhất. Sai lệch nội bộ cao nhất 1,9971712 × 10⁻⁷ so giới hạn 2 × 10⁻⁷. Sai lệch trên hệ số đầu ra 2,0023363 × 10⁻⁷ so với 10⁻⁶. Qua bước kỹ thuật này, chưa xem điểm để quyết định. Đợt kiểm bản thảo T có 179 ca qua, xác minh ba bản dựng trùng từng byte. Đã đối chiếu lại mục tiêu và đúng một lịch 15 phút.
+
+- 2026-12-16T07:12:49+07:00 · Ghi [trở ngại hạ tầng](BLOCKED_FOR_BAO.md) cho cả hai tên. Lần bổ sung sau khi balance21 kết thúc vẫn bị từ chối dù chỉ hai CPU đang chạy. Đã đối chiếu danh mục 269 phiên và tra từng tên. Không gửi lặp hoặc quy nguyên nhân cụ thể khi chưa có bằng chứng. Giữ các gói và lịch sử. Hai kết xuất còn lại vẫn chạy, không thay đổi điều kiện P hoặc khởi động R23.

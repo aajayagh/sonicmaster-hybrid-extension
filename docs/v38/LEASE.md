@@ -510,3 +510,7 @@ mean21 r2 gặp HTTP 429 lúc 06:42:46, không ACK. Kiểm lại 06:43:29, khôn
 - 2026-12-16T07:01:45+07:00 maitvng/sc203-v38-r21-mean21-r2 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
 
 [Chốt T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) đủ 17 phiên, sáu lần 403 và ba kho riêng trống quyền. Lúc 07:01:56 yêu cầu mean21 r2 sau đối chiếu vẫn nhận HTTP 429. Không tính là phiên. Chưa có ACK cho mean21 r2 hoặc inverse21.
+
+- 2026-12-16T07:12:11+07:00 maitvng/sc203-v38-r21-mean21-r2 · kiểm lại sau hai HTTP 429 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
+
+balance21 hoàn tất và kiểm đủ 560 đoạn. Đối chiếu sau khi giải phóng chỗ, còn hai CPU, không GPU. Yêu cầu mean21 r2 nhận HTTP 429 lần thứ ba, lúc 07:12:22. Kiểm 07:12:47–49 không có mean21 r2 hoặc inverse21 r1 trong danh mục 269 phiên, không có ACK và không có thông tin trạng thái hoặc metadata khả dụng cho hai tên. Không tính sáu yêu cầu không được chấp nhận là phiên. Hai CPU đang chạy là band21 và frame21. Không có quyền tạm mới.
