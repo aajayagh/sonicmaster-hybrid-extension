@@ -61,7 +61,7 @@ python3 -B -S -m scripts.v38.eligibility --single r23
 python3 -B -S -m scripts.v38.run_index --through r33 --check
 ```
 
-Sổ 237 phiên sau R31 đã nối một phiên R30 và bốn phiên R31, giữ 232 dòng cũ nguyên byte. Khi đã có biên nhận screen20 trong Git cần nối thêm một phiên bằng run_index --through r33 trước khi kiểm bản mới. R33 có một lỗi không tạo đầu ra và một lần đã kiểm. Các phần tiếp theo ghi lại mốc dựng cũ theo revision tương ứng.
+Sổ 237 phiên sau R31 đã nối một phiên R30 và bốn phiên R31, giữ 232 dòng cũ nguyên byte. Sổ 238 phiên nối thêm screen20 sau khi có bằng chứng tại 7b91c9c. [Biên nhận bản dựng 43 ứng viên](paper/build_inputs_r31.json) đã kiểm lại với hai bản 03 và 04. R33 có một lỗi không tạo đầu ra và một lần đã kiểm. Các phần tiếp theo ghi lại mốc dựng cũ theo revision tương ứng.
 
 ### Bản 40 ứng viên tại 1bd800a
 
@@ -589,3 +589,7 @@ caffeinate -i "$P" -B -m unittest scripts.v38.test_primary_ledger scripts.v38.te
 ## Kiểm screen20 và quyền nguồn
 
 Đối chiếu [kết quả](../../artifacts/10_extension/v5/post_c3b/screen20/result.json) với payload của [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen20/receipt.json), rồi kiểm protocol_commit, thời gian, mã phiên và [dòng cấp](LEASE.md). Các mô-đun unittest scripts.v38.test_screen20 và scripts.v38.test_common_tables chỉ kiểm tính nhất quán hợp đồng và đầu vào bảng. Không chạy lại tín hiệu. Xem [giới hạn sau xuất](SELF_REVIEW_SCREEN20.md). Bộ đệm 341 bản ghi nguồn gồm [các trang điều khoản FMA](../../learn/v38_50_fma_permissions.md). Kiểm SHA tài liệu không xác nhận quyền sử dụng bản thu.
+
+## Kiểm thiết kế R34
+
+Dùng môi trường điều phối với caffeinate -i và Python -B để chạy unittest scripts.v38.test_r34_contract. Bộ kiểm chỉ xét mã băm, gói, nhánh quyền và các bản ghi giả. [Mã điều phối](../../scripts/v38/round34.py) dùng bộ giải đã đối chiếu byte với screen20 ngoài điều kiện đường dẫn, [bộ dựng](../../scripts/v38/render34.py) cần 560 mã đã đo của từng hệ b100k5 và free29. Không chấm lại hai hệ đó. [Bộ gộp](../../scripts/v38/summary34.py) dùng bộ số R25 và R32 có kiểm SHA, ba đầu ra Kernel riêng và chữ ký của từng phép đo. Gói chỉ sẵn sàng khi đủ các bằng chứng đã khóa trước đó. Không tạo lại giao thức, cấp phiên hoặc mở dữ liệu từ các bước kiểm trên máy này.

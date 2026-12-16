@@ -482,3 +482,7 @@ Chỉ joint31 được xét. Đủ 10.000 lượt hỗ trợ với 201 đối ch
 ## Giới hạn kỹ thuật khi giữ mômen stereo
 
 [screen20](SELF_REVIEW_SCREEN20.md) qua 36/36 ô và năm ca riêng. Ma trận trên hai kênh ở toàn sóng có sai số tương đối dưới 2,18 × 10⁻¹⁵ trước ghi khi giữ Gram, song sai số sau ghi ở ca quá tải vượt 0,0148. Tín hiệu dựng không cho biết tác động lên bản thu. [Điều kiện truy cập FMA](../../learn/v38_50_fma_permissions.md) chưa cho phép xác nhận một tập ghi âm mới.
+
+## Đăng ký R34 trong khi R32 đang chạy
+
+[Thiết kế](SELF_REVIEW_R34_DESIGN.md) thay cách giữ mômen trên cùng đề xuất sau tổng hợp. Qua R34 có 217 phương án đăng ký, gồm 191 đã phân tích, 20 thuộc R12 và sáu ở R32, R34 chưa xét xong. Bài tại 7b91c9c báo phạm vi qua R33. Không cộng kiểm thử dựng vào số phương án phát triển. Chưa có điểm hoặc đề cử mới.

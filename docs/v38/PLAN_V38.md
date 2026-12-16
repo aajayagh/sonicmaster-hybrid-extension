@@ -264,3 +264,7 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 [screen20](SELF_REVIEW_SCREEN20.md) chứng minh phép chiếu gần nhất có thể giữ mômen trên tín hiệu dựng trước PCM24. Phép chiếu đó không giải thích trực tiếp tỷ số clip ở R29. Chỉ mở hướng mới nếu phân biệt được tác động của chuẩn hóa năng lượng, ràng buộc stereo và cách chia khối bằng các đối chứng dùng cùng đề xuất. Cần kiểm riêng thay đổi sau ghi và so với bản sạch. Không coi đồng nhất về mômen là điều kiện đủ cho V5.
 
 [Phản biện bản 43 ứng viên](SELF_REVIEW_SIGNED_DRAFT.md) còn yêu cầu kiểm độc lập. Song song với R2, ưu tiên nguồn có bản kê chính thức và quyền lưu, xử lý riêng rõ ràng. Không thu thập tự động từng trang FMA. Chưa chọn nguồn, chưa sinh hoặc chấm R3. Nếu dùng kết luận về đổi tập đối chứng làm đóng góp chính, phải khóa cả hai đối chiếu trước khi đo ở miền mới.
+
+## R34 song song với phần cuối R32
+
+[Thiết kế](SELF_REVIEW_R34_DESIGN.md) dùng ba phiên dựng CPU và một lần gộp khi đã đủ chứng cứ của R32. Giữ danh sách đối chứng gồm toàn bộ các hệ R32 bất kể kết quả. Lợi ích cần đo trên bản thu ở cùng PQ. Giữ mômen của nền có thể làm sai lệch bản sạch, vì thế báo riêng hai khoảng cách. Nếu trượt, đóng hướng này. Không thử thêm kích thước khối. Nếu qua cả hai điều kiện, xét ưu tiên của R32 rồi mới đánh giá khả năng xác nhận trên nguồn mới.
