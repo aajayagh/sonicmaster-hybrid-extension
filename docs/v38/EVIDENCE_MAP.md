@@ -335,3 +335,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [screen16](SELF_REVIEW_SCREEN16.md) · 12 tín hiệu dựng và ba cách phân bổ, đủ 36 ô kỹ thuật. [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen16/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen16/receipt.json). Chỉ số sau tổng hợp là mô tả. Không bản thu, không CI, không chạm dữ liệu.
 
 - [R23 log23 r1](SELF_REVIEW_R23_LOG.md) · Val, nguồn thứ nhất chưa chấm, 0/560 đoạn được chấm, không có CI. [Lỗi](../../artifacts/10_extension/v5/post_c3b/r23/failure_log23.json) tại phép so SHA của FLAC nền. Không phát sinh biến thể hoặc nguồn mới. [Phạm vi sửa](../../artifacts/10_extension/v5/post_c3b/r23/repair_log23.json).
+
+- [R29](../../artifacts/10_extension/v5/post_c3b/r29/protocol.json) · Giữ ma trận phổ theo dải khi sửa mức có vượt biên ở cùng PQ không? Val sạch đã dùng, 80 bản, 560 đoạn, ba phương án, 192 đối chứng cho project29. [Kiểm thiết kế](SELF_REVIEW_R29_DESIGN.md). Chưa có kết quả hoặc CI, không thêm nguồn xác nhận.

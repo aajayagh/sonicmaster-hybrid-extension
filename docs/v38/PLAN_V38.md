@@ -184,3 +184,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Sau kiểm đầu ra và đối chứng R23
 
 [screen16](SELF_REVIEW_SCREEN16.md) đạt kiểm kỹ thuật. Không suy ra hiệu quả trên nhạc. Bốn trong năm vai trò R23 đã qua kiểm đầu ra. Ưu tiên [log23](SELF_REVIEW_R23_LOG.md) và giữ nguyên số đối chứng. Chỉ cho phép R29 chạy sau khi xác minh trạng thái năm vai trò R23 theo đăng ký. Không đọc điểm riêng hoặc chọn lại khi thiếu đối chứng.
+
+## Phép so R29
+
+[Đánh giá thiết kế](SELF_REVIEW_R29_DESIGN.md) cho phép thực hiện song song sau khi cả năm vai trò R23 đã được cấp. Một CPU nguồn và một CPU tổng hợp nối tiếp, 12 giờ cộng dồn. Bảo toàn biên nhận từng phiên. Không dùng điểm riêng, không mở R3 trước khi R23 được giải quyết và ứng viên được phản biện. Nếu giả thuyết thất bại thì đóng hướng phân bổ này, không thử thêm ngưỡng co trên Val. Tiếp tục kiểm trùng và quyền cho R3 độc lập với các phiên đang chạy.

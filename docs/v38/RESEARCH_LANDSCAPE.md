@@ -144,3 +144,5 @@ Kiểm 10:36 VN ngày 16/12. [Trang chủ](https://2027.ieeeicme.org/), [FAQ](ht
 ## Thay đổi tương quan stereo khi hiệu chỉnh phổ
 
 [Phân tích ba tọa độ của ma trận chuẩn hóa](../../learn/v38_41_covariance_gain.md) dựa trên [R16](SELF_REVIEW_R16.md) và [R17](SELF_REVIEW_R17.md). Kiểm trước khả năng giữ cấu trúc kênh của tín hiệu nền trong mỗi dải mà vẫn thay đổi phân bố công suất. [screen15](SELF_REVIEW_SCREEN15_DESIGN.md) dùng một CPU riêng tối đa một giờ. Đóng hướng nếu nghiệm phụ thuộc hoán vị kênh, không giữ ràng buộc hoặc chỉ trả được hệ số hằng trong các ca bắt buộc. Không tuyên bố tính nhất quán sau phép nghịch.
+
+[Đăng ký R29](SELF_REVIEW_R29_DESIGN.md) chuyển giả thuyết từ tín hiệu dựng sang ba phân bổ cùng công suất dải trên nền b100k5. Hai đối chứng trực tiếp cho phép tách tác động của phép chiếu khỏi tác động trung bình dải. Mức thay đổi so với nền và sai số so với tham chiếu sạch là hai đại lượng khác nhau. Thiết kế này chưa cung cấp bằng chứng về ưa thích của người nghe hoặc khả năng khái quát.

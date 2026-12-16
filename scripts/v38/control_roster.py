@@ -42,11 +42,18 @@ def frozen_weights(last):
         spec=committed(last,'protocol')
         require(all(spec['exports'][arm]['network']==weights['fitboth'] for arm in spec['fixed']),
                 'shared interval and median predictor')
-    if last=='r26':
+    if last=='r29':
         spec=committed(last,'protocol')
-        training=committed(last,'training')
-        require(training['protocol_commit']==SOURCES[last,'protocol'][1] and
-                training['protocol']==SOURCES[last,'protocol'][2],'waveform registration')
+        require(spec['inputs']['fitboth']==weights['fitboth'] and
+                spec['inputs']['residual']==weights['paired'],'R29 frozen predictors')
+        committed('r26','protocol')
+        require(spec['parent']['r16']['training']==SOURCES['r16','training'][2] and
+                spec['parent']['r26']['protocol']==SOURCES['r26','protocol'][2],'R29 prior bindings')
+    if last in ('r26','r29'):
+        spec=committed('r26','protocol')
+        training=committed('r26','training')
+        require(training['protocol_commit']==SOURCES['r26','protocol'][1] and
+                training['protocol']==SOURCES['r26','protocol'][2],'waveform registration')
         job,=training['jobs']
         require(job['proof']['role']=='fit' and job['proof']['payload']==training['network'] and
                 job['proof']['samples_sha']==spec['train']['samples_sha'] and training['permissions'][-1]['http']==403,
@@ -73,6 +80,20 @@ def verify_cache(last='r15'):
 
 
 def registry(last):
+    if last=='r29':
+        direct,routes,prior=registry('r21')
+        nets,other,net=registry('r26')
+        frozen,choices,policy=registry('r28')
+        spec=committed('r29','protocol')
+        require(all(routes[k]==v for k,v in other.items()) and
+                all(choices[k]==v for k,v in routes.items()),'R29 inconsistent decisions')
+        direct=direct|nets|frozen|set(spec['renders'])
+        require(spec['alternatives']==['project29'] and spec['renders']==['free29','flat29','project29']
+                and spec['control_names']==prior['control_names']+prior['alternatives']+
+                ['X',*net['renders'],*policy['alternatives'],'reverse28','free29','flat29'],'R29 scope')
+        require(len(direct)==52 and len(choices)==141 and direct.isdisjoint(choices)
+                and direct|set(choices)==set(spec['control_names']+spec['alternatives']),'R29 panel')
+        return direct,choices,spec
     if last=='r28':
         direct,routes,old=registry('r20')
         spec=committed('r28','protocol')
@@ -163,7 +184,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

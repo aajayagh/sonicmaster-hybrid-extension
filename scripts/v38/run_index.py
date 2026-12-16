@@ -500,6 +500,30 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r29':
+            check([j['proof']['role'] for j in systems]==['render','summary'] and
+                  [j['remote']['ref'] for j in systems]==[j['ref'] for j in cfg['compute']['jobs']],
+                  'R29 private roles')
+            front,back=systems
+            check(rec['gpu_seconds']==0 and 0<rec['cpu_worker_wall_seconds']<cfg['compute']['cpu_hours_max']*3600
+                  and rec['cpu_worker_wall_seconds']==sum(j['proof']['elapsed'] for j in systems),
+                  'R29 CPU accounting')
+            check(all(not j['remote']['gpu'] and j['remote']['private'] and not j['remote']['internet']
+                      and j['proof']['revision']==reg for j in systems),'R29 private CPU boundary')
+            check(front['proof']['anchor']==cfg['inputs']['anchor']
+                  and front['proof']['network_sha']==cfg['inputs']['fitboth']
+                  and front['proof']['views_sha']==cfg['inputs']['views']
+                  and front['proof']['model_sha']==cfg['inputs']['residual'],'R29 frozen models')
+            check(front['proof']['payload']==result['technical']['render']==back['source']['render']
+                  and front['ack']<=rec['stage']['time']<=back['time']
+                  and rec['stage']['manifest']==result['technical']['manifest']==back['source']['manifest']
+                  and rec['stage']['private'] and rec['stage']['collaborators']==0,'R29 transfer')
+            check(result['technical']['passed'] and result['technical']['weights']==cfg['weights']==back['proof']['weights']
+                  and set(result['matched'])=={'project29'} and cfg['alternatives']==['project29']
+                  and len(cfg['control_names'])==192 and len(result['systems'])==193,'R29 roster')
+            for parent,fields in cfg['parent'].items():
+                for field,h in fields.items():
+                    check(record(BASE+'/'+parent+'/'+field+'.json')[2]==h,'R29 historical binding')
         if name=='r28':
             stage,prior=rec['stage'],rec['prior_stage']
             check(len(systems)==1 and result['version']==name and result['stage']==cfg['stage']=='modulation_switch'

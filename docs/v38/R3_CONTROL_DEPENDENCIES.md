@@ -79,3 +79,7 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 Chỉ là kiểm phụ thuộc tại 12:41 ngày 16/12. Chưa đăng ký phép đo mới, chưa chọn ứng viên hoặc nguồn. Đã kiểm lại tập đầu vào của [b100k5](SELF_REVIEW_R17.md) qua API cho phiên CPU v1 riêng tư, một kho và bảy phiên nguồn. Phiên tạo ba phép biến đổi của [R15](SELF_REVIEW_R15.md) vẫn COMPLETE, riêng tư, đúng mã đã kiểm. Biên nhận tệp đầu ra b100k5 gồm 560 mục và khớp SHA của bảng kê. Mạng fitboth của [R16](SELF_REVIEW_R16.md) khớp mã băm. Điều này xác minh liên kết, không khẳng định một phiên mới có thể tái tạo đúng các byte.
 
 Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuyển về A0. Hợp với X, ba đầu ra R26 và hai chính sách R28 cho 190 tên khác nhau. 49 đầu ra trực tiếp kể cả X, 139 quy tắc chọn với A0, hai quy tắc chọn giữa hai bộ xử lý. Trong đó có A0, M0, h100k5, n100k5, b100k5, teacher17 và rise28. Tập này tính các phép so đã hoàn tất. Nếu R23 có kết quả hợp lệ trước mốc khóa tiếp theo, phải ghi rõ cách xử lý các đầu ra R23 và thứ tự ưu tiên trong giao thức mới. Không thay tập đối chứng của R23.
+
+## Kế hoạch đối chứng R29
+
+[Thiết kế](SELF_REVIEW_R29_DESIGN.md) dùng 192 đối chứng và một ứng viên. [Sổ phụ thuộc](../../scripts/v38/control_roster.py) ghép 52 đầu ra trực tiếp, 139 luật có nhánh A0 và hai luật R28. Gồm mạng từ dạng sóng R26 và các mạng tới R20. Các đầu ra của R23 chưa được đo gộp lúc đăng ký nên không nằm trong biên cố định này. Không được dùng thứ tự, mã bản, mặt nạ hoặc thống kê Val để dựng lại dữ liệu R3. Chưa có đề cử.

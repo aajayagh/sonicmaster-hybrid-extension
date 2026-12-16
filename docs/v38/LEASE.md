@@ -618,3 +618,7 @@ screen16 COMPLETE, một phiên v1 CPU độc lập không mạng. [Biên nhận
 - 2026-12-16T13:20:38+07:00 maitvng/sc203-v38-r23-median23-r1 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 050da3f7aba5fa21dc7b04c41c47dcf0cc3e1c910ea01b63c344c60f472cd740.
 
 Đối soát 23:47 VN ngày 16/12. Đã kiểm đủ biên nhận và tệp của shape23 r1, sum23 r2, median23 r1 và plain23 r1. log23 r1 đã được cấp sau hai lần từ chối nhưng dừng trước điểm, không có tệp đầu ra. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r23/failure_log23.json). Hai lượt chạy lỗi không báo thời lượng, dự phòng tổng 7.200 giây. Không có quyền R23 tạm thời.
+
+- 2026-12-16T23:53:03+07:00 maitvng/sc203-v38-r23-log23-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b64dca333bc3c369697db792482a0e469e02a882a78787066f095d88ff70abb7.
+
+log23 r2 ACK 23:53:21 ngày 16/12. Đã xác minh qua API lúc 23:53:48 và 00:00:50, RUNNING, CPU v1 riêng tư, đúng SHA, không Internet, không cấp READER. Không gửi lại.

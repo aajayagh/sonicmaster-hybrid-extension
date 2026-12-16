@@ -419,6 +419,15 @@ def submit(key, *, retry=False, capacity=False):
                 else:
                     cpu+=1
             else:
+                if ref==PRIMARY+'/sc203-v38-r29-render-r1':
+                    from . import round29 as follow
+                    details=follow.audit('render')
+                    receipt29=read(follow.paths('render')[3])
+                    assert details['job']['ref']==receipt29['ref']==ref and owner==PRIMARY
+                    assert receipt29['job_sha']==details['sha'] and not receipt29['gpu']
+                    verify_remote(api,ref,details['sha'],cpu=True)
+                    cpu+=1
+                    continue
                 other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(screen06)-.+',ref)
                 if other:
                     from .shared_capacity import concurrent_cpu

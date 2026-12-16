@@ -406,3 +406,7 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## Kiểm kỹ thuật R23 trước khi so đủ năm hệ
 
 Đã thu bốn vai trò. [log23](SELF_REVIEW_R23_LOG.md) gặp cùng cặp SHA như lần chạy đầu của sum23, trước bước sửa và chấm. Không có điểm hoặc tệp kết quả của lần lỗi. Giữ đủ 188 đối chứng, chưa kiểm giả thuyết, chưa đề cử.
+
+## Đăng ký phép so R29
+
+[Thiết kế](SELF_REVIEW_R29_DESIGN.md) bổ sung ba cách phân bổ cùng công suất. Chỉ project29 có thể được xét. Khi giao thức đã có trên origin, tổng là 207 phương án đăng ký qua 24 mã vòng R06–R29. 179 đã phân tích đủ, 20 thuộc R12 dừng kỹ thuật, năm thuộc R23 chưa quyết định và ba thuộc R29. Giữ 40 ứng viên đã có quyết định. Chưa có kết luận mới về chất lượng.
