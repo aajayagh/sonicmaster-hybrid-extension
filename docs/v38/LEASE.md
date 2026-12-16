@@ -520,3 +520,9 @@ balance21 hoàn tất và kiểm đủ 560 đoạn. Đối chiếu sau khi giả
 - 2026-12-16T07:31:03+07:00 maitvng/sc203-v38-r21-mean21-r2 · cấp lại sau khi chủ nhận screen06 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
 
 Đã thu và kiểm band21, frame21, mỗi phiên 560 đoạn trên 80 bản. Cùng balance21 là ba trong năm kết xuất P. Chưa cấp quyền cho phần tính FAD. screen06 được chấp nhận lúc 07:29:30. Cùng chủ sau khi ba kết xuất đã xong, máy chủ vẫn từ chối mean21 r2 lúc 07:31:23, HTTP 429, không chỉ dẫn thời điểm thử lại. Không gọi inverse21 lần nữa. Đối chiếu 270 mục, trạng thái và metadata hai tên lúc 07:31:43–44, không có phiên hay ACK. [Lịch sử](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json) tách các ý định này khỏi các phiên thực.
+
+- 2026-12-16T07:47:33+07:00 gianghuongtruong/sc203-v38-r25-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 3c2b58a5cf27951b10f6fcf61d967c62719e253b143a190e84f3582d5d83a16b.
+
+screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen06/receipt.json). CPU 570,399 giây trong worker. Không có quyền cấp thêm. R25 đã xác minh kho số riêng tư, 30 tệp kể cả bản kê, không có cộng tác viên, xác nhận tiếp nhận phiên lúc 07:47:38.
+
+[R25 đã thu](../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) đúng phiên riêng v1 trên CPU, 59,943 giây trong worker, không sử dụng GPU. Kho số cùng chủ, 30 tệp, không có cộng tác viên khi kiểm lại sau phiên. Không cấp quyền tạm.

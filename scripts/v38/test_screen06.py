@@ -32,6 +32,24 @@ class ObservedControlChecks(unittest.TestCase):
         raw=trial.encode({k:base64.b64encode(v).decode() for k,v in self.files.items()})
         self.assertLess(len(base64.b64encode(zlib.compress(raw,9))),800000)
 
+    def test_compatible_manifests(self):
+        from . import screen04_dispatch as first
+        from .screen06_bindings import compare
+        left=first.unpack((first.PKG/'kernel.py').read_bytes())
+        right=self.files
+        self.assertEqual(compare(left,right)['rows'],560)
+        for name in ('settings.json','models.json','scripts/v38/frozen_routes.py','conditioning.json'):
+            with self.assertRaises(ValueError):
+                compare(left,{**right,name:b'{}'})
+        for name in ('roster06.json','archived06.json'):
+            rows=json.loads(right[name])
+            if name.startswith('roster'):
+                rows[0]['s_sha']='wrong'
+            else:
+                rows[0][2]='wrong'
+            with self.assertRaises(ValueError):
+                compare(left,{**right,name:json.dumps(rows).encode()})
+
     def test_names_paths_and_observation_boundary(self):
         rows=json.loads(self.files['roster06.json'])
         self.assertEqual(len(rows),560)

@@ -344,3 +344,11 @@ Tại cùng mức PQ, ΔSSIM +0,000263 [−0,000899, 0,000640], đủ miền c�
 ### Tình trạng P sau khi thu balance21
 
 Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và frame21 còn chạy lúc 07:12. [Phiên lỗi mean21](SELF_REVIEW_R21_REPAIR.md) không có điểm. Gói thay thế và inverse21 chưa được cấp phiên. Đây là trở ngại hạ tầng, chưa kết luận hiệu quả P và không mở R23.
+
+### Hoàn tất kiểm kỹ thuật hai đặc trưng trên Val
+
+[screen06](SELF_REVIEW_SCREEN06.md) đã dựng lại sáu cột, sai lệch tối đa bằng 0 ở từng cột. Cả 133 luật cục bộ giữ nguyên quyết định trên 560 đoạn của 80 bản. Không chấm chất lượng hoặc chọn cấu hình. Với R21, đã thu thêm band21 và frame21. Hai đối chứng khác chưa có phiên, xem [biên nhận hạ tầng](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json).
+
+## R25 · Thêm X không làm mất cận dương
+
+[Phản biện](SELF_REVIEW_R25.md) · [Đủ 37 trường hợp](../../artifacts/10_extension/v5/post_c3b/r25/sensitivity.csv). Ở Val 80 bản, 560 đoạn đã xem, bốn cận vẫn dương khi cho phép trả X trong hỗn hợp ở cùng PQ. Hiệu SSIM của n100k5 giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Thay đổi −0,002143 [−0,003576, −0,001053]. Các thuộc tính và ngưỡng tuyệt đối giữ nguyên. Không có trường hợp nào đạt cả hai. Đây là kiểm độ nhạy hồi cứu trên các hệ cũ. Chưa có ứng viên R3.

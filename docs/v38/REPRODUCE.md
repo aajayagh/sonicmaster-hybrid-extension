@@ -334,3 +334,13 @@ Kiểm `"$P" -B -m scripts.v38.openmic_collisions` với bộ đệm metadata ng
 ### R20 và R24 sau khi kiểm biên nhận
 
 [Biên nhận T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) có năm kết xuất, ba mạng, tám phần và một lượt gộp. `scripts.v38.audit20` và `scripts.v38.report20` kiểm với kho riêng. Sau khi Git có số và sổ đã nối, dùng `python3 -B -S -m scripts.v38.eligibility --through r20` và `python3 -B -S -m scripts.v38.run_index --through r24 --check`. [R24](../../artifacts/10_extension/v5/post_c3b/r24/result.json) bổ sung bảng trong bản thu cho bài qua T. [Kiểm stem](SELF_REVIEW_R3_STEMS.md) cần kho metadata đã ghim và đúng Git của nhánh Bảo.
+
+### Truy vết hai phép kiểm quyết định
+
+[screen06](SELF_REVIEW_SCREEN06.md) tại b8f942a. Kiểm đăng ký và giá trị băm bằng `"$P" -B -m unittest scripts.v38.test_screen06` ở máy có đủ cache riêng. [Hai cột và các thành phần dùng chung](../../artifacts/10_extension/v5/post_c3b/screen06/bindings.json) đã đối chiếu bằng `"$P" -B -m scripts.v38.screen06_bindings`. Bước này cần các gói riêng của hai lần chạy, chỉ kiểm định danh, cột và SHA. Không chạy lại phiên Kaggle. Có thể kiểm độc lập SHA, biên nhận và sổ phiên từ Git sau khi đã lưu.
+
+### R25 · Phép thêm X
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r25/protocol.json) tại 9684526. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r25/result.json) SHA-256 `3d41afed19c6da5b59c9d9facde77c5d5b5c982c2931051638b4b943c87b1aef`. [CSV](../../artifacts/10_extension/v5/post_c3b/r25/sensitivity.csv) có 37 dòng dữ liệu, giá trị rỗng biểu diễn không xác định. Dùng `"$P" -B -m scripts.v38.report25 --check` kiểm 11 nhóm cũ, từng lần bỏ nguồn, điểm, dấu hiệu và bytes bảng. Lệnh này chỉ đọc số đã lưu. Để so FAD, dùng trường estimate cho hiệu gộp trực tiếp và jackknife_estimate cho tâm dự phòng khi có. Xem [cách đọc](SELF_REVIEW_R25.md).
+
+Phép đo gốc chỉ trên Kaggle. [Ghép đầu vào](../../scripts/v38/r25_inputs.py) yêu cầu kho riêng R06, các điểm panel0 và panel2 đúng biên nhận V37, đầu ra R11 tới R20 và gói gộp R20. Không chứa nhạc. [Worker](../../scripts/v38/r25_worker.py) ràng buộc r25-index.json bằng SHA của plans.json rồi xác minh 29 tệp. [Điều phối](../../scripts/v38/round25.py) chỉ cấp một phiên CPU riêng sau khi xác minh Git, tài khoản, dung lượng, quyền và LEASE. [Kiểm](../../scripts/v38/audit25.py) đối chiếu bằng chứng sau khi thu. Không tải lại hoặc chạy lại các phiên đã xong.

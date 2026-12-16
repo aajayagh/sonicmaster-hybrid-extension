@@ -1,4 +1,4 @@
-# SC203 · Bàn giao giữa kỳ V38 qua R20 và chẩn đoán R24
+# SC203 · Bàn giao giữa kỳ V38 qua R20 và chẩn đoán R25
 
 **Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28/37 ứng viên qua ngưỡng tuyệt đối và 4/37 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
 
@@ -21,7 +21,7 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R18](SELF_REVIEW_R18.md) | Bộ lọc phức chung | 5 | 0/1 | +0,000600 | 0 |
 | [R20](SELF_REVIEW_R20.md) | Phân bổ năng lượng theo thời gian | 5 | 0/1 | +0,000263 | 0 |
 
-Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). Qua R20 có 189 phương án đăng ký trong 15 vòng, 173 đã đo một phần hoặc toàn bộ, 169 phân tích đủ. R19, R22 và R24 chỉ chẩn đoán.
+Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). Qua R20 có 189 phương án đăng ký trong 15 vòng, 173 đã đo một phần hoặc toàn bộ, 169 phân tích đủ. [R25](SELF_REVIEW_R25.md) thêm X vào từng nhóm đối chứng. Bốn cận vẫn dương, hiệu n100k5 giảm từ 0,005483 xuống 0,003340. Không thay quyết định.
 
 **Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. f100k5 trượt PQ và sáu thuộc tính. time20 trượt clip 0,579400 và cận SSIM −0,000899.
 

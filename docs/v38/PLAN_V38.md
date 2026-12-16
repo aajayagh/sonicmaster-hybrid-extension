@@ -140,3 +140,11 @@ Giữ chỗ gộp T. Xử lý riêng [lỗi mean21](SELF_REVIEW_R21_REPAIR.md), 
 ## Đối chứng cho P và đối chiếu các vòng đã đo
 
 Không bỏ mean21 hoặc inverse21. Việc chấp nhận screen06 không dự báo được việc cấp phiên cho mean21. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json) giữ đủ các lần bị từ chối. Cần thay đổi thực từ phía dịch vụ trước lượt đối soát tiếp. Trong lúc đó, [R25](SELF_REVIEW_R25_DESIGN.md) và screen06 không chọn ứng viên. Tiếp tục kiểm đối chứng khác họ và nguồn R3. T và R24 đã vào bản dựng T.
+
+## Sau R25
+
+Giữ [phép so với X](SELF_REVIEW_R25.md) là kiểm độ nhạy trên dữ liệu phát triển. Không thêm lại cơ hội chọn trong các vòng đã đăng ký. Ưu tiên xử lý P khi có bằng chứng dịch vụ phục hồi. Tiếp tục chuẩn bị đối chứng độc lập miền thời gian, kiểm giấy phép nguồn và cập nhật bản thảo từ các biên nhận đã lưu. Tách nguy cơ trùng tập xác nhận khỏi vấn đề chọn phương pháp.
+
+## Đối chứng khác họ và phép phối
+
+[R26](SELF_REVIEW_R26_DESIGN.md) kiểm một mô hình phục hồi hai kênh trực tiếp từ dạng sóng. Ưu tiên phần học độc lập, không để quyền tạm qua bước kết xuất. Cùng một phiên CPU trên chủ gốc cho ba đầu ra đã khóa khi chủ đủ điều kiện. So với tập R20, đầu vào X và hai đối chứng nội bộ. Giữ thứ tự đề cử đã chốt, không thêm đối chứng mới vào các giao thức cũ. Không mở R3 trước phản biện riêng.

@@ -285,3 +285,11 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R20 · Phân bổ năng lượng theo thời gian
 
 [Val sạch](../../artifacts/10_extension/v5/post_c3b/r20/result.json) · 80 bản, 560 đoạn đã chạm ở các vòng trước. [Kết quả](SELF_REVIEW_R20.md) âm. time20 so 178 đối chứng có ΔSSIM +0,000263 [−0,000899, 0,000640] ở cùng PQ. Clip 0,579400 [−0,044603, 0,659103] với 63 bản, 96 đoạn. [Đủ 179 hệ](../../artifacts/10_extension/v5/post_c3b/r20/policies.csv). Không dùng làm xác nhận.
+
+## screen06 · Khôi phục đặc trưng của các quy tắc cục bộ
+
+[Val sạch đã chạm](../../artifacts/10_extension/v5/post_c3b/screen06/result.json) · 80 nguồn, 560 đoạn. [Kết luận kỹ thuật](SELF_REVIEW_SCREEN06.md) đạt, sáu sai lệch cực đại bằng 0, không đổi quyết định ở 133 luật. Không chấm hiệu quả, không ước lượng CI cho tiêu chí so khớp từng phần tử. Đã kiểm [liên kết với screen04](../../artifacts/10_extension/v5/post_c3b/screen06/bindings.json).
+
+## R25 · Có mất cận dương khi đối chứng có thể chọn X?
+
+[Phân tích hồi cứu trên Val đã xem](../../artifacts/10_extension/v5/post_c3b/r25/result.json) · 80 bản, 560 đoạn. Giả thuyết âm. Không mất cận trong bốn cận dương, không có cận dương mới. n100k5 thay đổi −0,002143 [−0,003576, −0,001053]. [Giới hạn](SELF_REVIEW_R25.md). Không dùng làm xác nhận. Không có biến thể mới.
