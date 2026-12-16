@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày đến R20 cùng các chẩn đoán R19, R22 và R24. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày đến R20 cùng các chẩn đoán R19, R22, R24 và R25. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -29,7 +29,17 @@ python3 -B -S -m scripts.v38.verify_paper verify-t-01 verify-t-02 --check-pdfs
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản dựng T có đối chiếu R24
+### Bản dựng có R25 và kiểm quyết định
+
+Vẫn dùng --through r20 cho vòng phục hồi cuối có đủ kết quả. Bộ sinh đọc thêm [R25](SELF_REVIEW_R25.md) và [hai kiểm tra](SELF_REVIEW_SCREEN06.md) từ Git. Ba thư mục input-x-iso-04, 05 và 06 dùng HOME trống trên cùng máy. Khớp từng byte. Có 94 tệp sinh, 129 từ abstract và 24 trích dẫn. [Phản biện bản cập nhật](SELF_REVIEW_X_DRAFT.md). Số liệu R25 và screen06 tại 53849a5. Kết quả R21, R23 và R26 chưa nằm trong bài.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| main.pdf | 6 trang | 98bbc66f2af73d7f4a4fa449b158db0101732eb5adec29e4ddc67eb3975b19b4 |
+| supplement.pdf | 16 trang | 626c7495429d34e76707316627b0f65fe9db8ddbc030bd99fbcb174b6fc8d985 |
+| supplement.zip | 333975 byte, PDF và 12 CSV | 29fb86a24b26f15058b4b4689b891cdf8cee05699aeb8a06f5c5b72289deddf0 |
+
+### Bản dựng T lịch sử tại b8c9ebe có đối chiếu R24
 
 Ba lần dựng stereo-t-iso-01, 02 và 03 với HOME trống trên cùng máy cho cùng SHA-256. 92 tệp sinh từ số Git. Tóm tắt 129 từ, 24 trích dẫn, 19 phông nhúng ở mỗi PDF. [Kiểm bản thảo T](SELF_REVIEW_T_DRAFT.md). Dữ liệu của T và R24 tại 6e5571a. Bảng 35 của phụ lục phân biệt ba cách tính chênh lệch. ZIP có PDF phụ lục và 11 CSV ẩn danh, ở thư mục dựng riêng.
 
@@ -79,7 +89,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách 183 phiên qua R20 và các chẩn đoán đến R24](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r24 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
+[Danh sách 185 phiên qua R20 và các chẩn đoán đến R25](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r25 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -333,7 +343,7 @@ Kiểm `"$P" -B -m scripts.v38.openmic_collisions` với bộ đệm metadata ng
 
 ### R20 và R24 sau khi kiểm biên nhận
 
-[Biên nhận T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) có năm kết xuất, ba mạng, tám phần và một lượt gộp. `scripts.v38.audit20` và `scripts.v38.report20` kiểm với kho riêng. Sau khi Git có số và sổ đã nối, dùng `python3 -B -S -m scripts.v38.eligibility --through r20` và `python3 -B -S -m scripts.v38.run_index --through r24 --check`. [R24](../../artifacts/10_extension/v5/post_c3b/r24/result.json) bổ sung bảng trong bản thu cho bài qua T. [Kiểm stem](SELF_REVIEW_R3_STEMS.md) cần kho metadata đã ghim và đúng Git của nhánh Bảo.
+[Biên nhận T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) có năm kết xuất, ba mạng, tám phần và một lượt gộp. `scripts.v38.audit20` và `scripts.v38.report20` kiểm với kho riêng. Sau khi Git có số và sổ đã nối, dùng `python3 -B -S -m scripts.v38.eligibility --through r20` và `python3 -B -S -m scripts.v38.run_index --through r25 --check`. [R24](../../artifacts/10_extension/v5/post_c3b/r24/result.json) bổ sung bảng trong bản thu cho bài qua T. [Kiểm stem](SELF_REVIEW_R3_STEMS.md) cần kho metadata đã ghim và đúng Git của nhánh Bảo.
 
 ### Truy vết hai phép kiểm quyết định
 

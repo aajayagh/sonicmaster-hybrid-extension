@@ -258,7 +258,7 @@ Both C candidates pass the engineering checks. Their stereo ratios are \scCStere
 With the same power-pooled mid, substituting the side of $P$ for that of $F$ changed width error by $\scCFixedRms$ and covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). Width improved while covariance worsened on \scCConflict{} of \scCConflictDen{} stereo-tagged clips. Across \scCConflictSources{} recordings with both tag states, the mean within-recording difference in joint event rates was $\scCWithin$ (interval $\scCWithinCI$). Other effects may co-occur.
 
 \subsection{When does one recording matter?}
-Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its observed PQ.
+Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its PQ. Adding the degraded input to the controls reduces its matched gap from $\scInputBaselineGap$ to $\scInputNewGap$ (supplement).
 
 The interval rule gains $\scLIntervalGap$ in matched SSIM. Against fixed width its direct SSIM interval $\scLDSSIMFixedCI$ includes zero. Only the clipping check fails, with ratio $\scLGuard$ on \scLClipsTag{} clips from \scLTagSources{} recordings.
 

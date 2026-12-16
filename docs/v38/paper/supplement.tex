@@ -448,7 +448,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. The wider registration ledger contains \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants and a conditional study of \scPlannedShape{} power-shape variants. Neither contributes outcomes to this analysis. The two post hoc comparisons of joint spatial events add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. The wider registration ledger contains \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants, a conditional study of \scPlannedShape{} power-shape variants and \scPlannedWave{} waveform variants. These studies contribute no outcomes here. The post hoc spatial and input comparisons add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -768,4 +768,42 @@ System & Timed clips & Filter & Scoring & Total\\
 The matched mixture interpolates the median and interval rules from L. Relative to the teacher, time20 changes PQ by $\scTPQChange$ (interval $\scTPQInterval$). Its clipping ratio is $\scTClip$ (interval $\scTClipCI$), falling to $\scTClipOmit$ only when the recording dominating the clipping denominator is omitted. All primary results retain this recording.
 
 Against free20 the direct SSIM change is $\scTAgainstFree$ (interval $\scTAgainstFreeCI$). Against mean20 it is $\scTAgainstMean$ (interval $\scTAgainstMeanCI$). We required a primary pass as well as a positive direct lower endpoint to attribute a benefit to conservation or learning. Neither claim qualifies.
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Adding the degraded input to each historical control panel. Rows include every candidate with a positive adjusted lower bound in the original comparison. Gaps are candidate minus matched control in Mel-SSIM. The interval uses paired draws where a match exists. The last column counts draws in which the expanded control panel strictly improves the matched control score.}
+\label{tab:inputcheck}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Original gap & Expanded gap & Expanded \scConfidence\% interval & Original bound & New bound & Tighter draws\\
+\midrule
+\datarows{r25_input}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Sensitivity to returning the input}
+\label{sec:inputcheck}
+
+\subsection{What if the system can abstain?}
+A controller can return the degraded input $X$ without attempting restoration. We added this option to each historical set of controls. The original comparisons and the aggregate scores of $X$ were known when we registered this analysis. We asked whether any previously positive adjusted lower bound would cease to be positive. The comparison adds no candidates and leaves the original decisions intact.
+
+We retained each study's control roster and appended $X$. In each paired resample, we recomputed the mixture at the candidate's mean PQ. As before, its probabilities are independent of the clip. On a draw that already admits a match, enlarging the set can only raise or preserve the attainable SSIM. A newly feasible draw would instead replace a missing match. We therefore recorded new matches separately from changes on the common support. At the full-sample operating point we also checked the pairwise search against an independently constructed upper hull.
+
+\subsection{Effect size and decision}
+Across \scTTotalCandidates{} candidates, no resample or recording omission gained support. All \scInputPassed{} positive bounds stayed positive (Table~\ref{tab:inputcheck}). No candidate passed both the matched comparison and the absolute checks. The accompanying file \emph{Input\_policies.csv} includes every candidate. Blank cells mark undefined quantities. The right endpoint is selected with probability \emph{prob\_right}.
+
+\newpage
+The median rule in L illustrates how the gap can change even when the screening decision does not. The new mixture selects $X$ with probability $\scInputProbability$ and the fixed-width control otherwise. The gap shrank in every draw. Its change was $\scInputChange$ with paired interval $\scInputChangeCI$. This example was identified after inspecting the results. The rule still fails the PQ floor and the airy and boom checks.
+
+\subsection{The input as a reference}
+Compared with A0, $X$ improves Mel-SSIM by $\scInputDeltaSSIM$ (interval $\scInputDeltaSSIMCI$) while changing PQ by $\scInputDeltaPQ$ (interval $\scInputDeltaPQCI$). It fails the KL check and all \scInputViolations{} attribute checks. A policy can strengthen the comparison at a given mean PQ even when its own operating point fails the absolute criteria.
+
+The direct difference in pooled FAD for $X$ minus M0 was $\scInputFAD$, with a paired percentile interval of $\scInputFADCI$. The registered fallback used \scInputFADGroups{} deletion groups. Its pseudovalue mean was $\scInputFADJack$ with interval $\scInputFADJackCI$. These intervals use different centers. The matched comparison depends only on mean PQ and Mel-SSIM. We never interpolate FAD between endpoints.
+
+\subsection{Checking the decisions behind the panels}
+Two separate replays checked how the comparison policies choose their outputs. On the same \scReplayN{} clips, one replay recomputed network activations with fixed spectral cues. Decisions agreed for \scReplayAll{} rules. The other recomputed \scReplayValues{} signal measurements while holding the activation inputs fixed. The measurements matched the archived values exactly and the decisions agreed for all \scReplayLocal{} local rules. We verified that the two replays used the same ordered input and teacher files and shared decision code. These checks cannot detect an error common to both implementations. They do not test the full pipeline on new recordings.
 \end{document}

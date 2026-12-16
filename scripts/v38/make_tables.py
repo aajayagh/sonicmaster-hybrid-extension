@@ -1198,6 +1198,82 @@ def within_recording(macros):
     return {'r24_within.tex':'\n'.join(rows)+'\n'}
 
 
+def input_comparison(macros):
+    """Use only released Git records for the retrospective input comparison."""
+    import csv
+    import io
+    spec,receipt,result=(committed('r25',k) for k in ('protocol','receipt','result'))
+    assert receipt['protocol_commit']==receipt['proof']['revision']==SOURCES['r25','protocol'][1]
+    assert result['protocol']==receipt['proof']['protocol']==SOURCES['r25','protocol'][2]
+    assert receipt['proof']['payload']==SOURCES['r25','result'][2]
+    assert spec['decision']==result['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+    assert result['old_reference_added']=='X' and result['new_variants']==0
+    assert not result['lost'] and not result['gained'] and not result['sensitivity']
+    assert not result['counterfactual_joint'] and len(result['cases'])==macros['TTotalCandidates']
+    assert result['draws']==10000 and result['sources']==80 and result['clips']==560
+    assert result['weights']==receipt['proof']['weights']==spec['weights']
+    for study,binding in result['parent'].items():
+        assert binding==spec['parent'][study]
+        for k,h in binding.items():
+            if (study,k) not in SOURCES:
+                committed(study,k)
+            assert h==SOURCES[study,k][2]
+    codes=dict(r06='U',r07='D',r08='M',r10='Q',r11='W',r13='Y',r15='V',r16='L',r17='C',r18='H',r20='T')
+    rows=[]
+    export=io.StringIO()
+    out=csv.writer(export,lineterminator='\n')
+    out.writerow(['study','candidate','historical_controls','target_pq','old_gap','old_lower','new_gap',
+                  'new_lo95','new_hi95','new_lower','common_draws','additional_draws','change','change_lo95',
+                  'change_hi95','tighter_draws','left','right','prob_right','engineering','joint'])
+    for v in result['cases']:
+        a,b=v['base'],v['expanded']
+        assert v['extra_support']==v['extra_omissions']==0 and a['valid_draws']==b['valid_draws']
+        assert v['cleared_before']==v['cleared_after'] and not v['joint_before'] and not v['joint_after']
+        assert v['change'] is None or v['change']<=0
+        mix=b['mixture'] or {}
+        out.writerow([codes[v['study']],v['arm'],v['controls'],a['pq'],a['estimate'],a['conservative_lower'],
+                      b['estimate'],*(b['conditional_ci95'] or [None,None]),b['conservative_lower'],
+                      v['common_draws'],v['extra_support'],v['change'],*(v['change_ci95'] or [None,None]),
+                      v['tightened'],mix.get('left'),mix.get('right'),mix.get('prob_right'),v['engineering'],v['joint_after']])
+        if v['cleared_before']:
+            assert b['supported'] and 0<b['conservative_lower']<=a['conservative_lower'] and not v['engineering']
+            rows.append(' & '.join([v['arm'],fmt(a['estimate'],6),fmt(b['estimate'],6),
+                 interval_item(b,'conditional_ci95',6),fmt(a['conservative_lower'],6),
+                 fmt(b['conservative_lower'],6),str(v['tightened'])])+LINE)
+    assert len(rows)==len(spec['original_positive'])==4
+    median,=[v for v in result['cases'] if v['arm']=='n100k5']
+    x=median['expanded']
+    assert median['tightened']==result['draws'] and x['mixture']['right']=='X'
+    assert x['mixture']['left']=='fixed16' and not median['engineering']
+    a=result['contrasts']['A0']
+    fad=result['contrasts']['M0']['fad_clap']
+    assert fad['method']=='paired delete-group jackknife t' and fad['ci95'][0]<=fad['jackknife_estimate']<=fad['ci95'][1]
+    assert len(result['gates']['X']['violations'])==len(spec['guard_order'])==15
+    bindings=committed('screen06','bindings')
+    for name in ('screen04','screen06'):
+        saved=committed(name,'result')
+        ticket=committed(name,'receipt')
+        assert bindings[name]['protocol']==saved['protocol']==ticket['proof']['protocol']
+        assert bindings[name]['result']==SOURCES[name,'result'][2]==ticket['proof']['payload']
+        assert bindings[name]['kernel']==ticket['remote']['sha256']
+        assert saved['passed'] and not saved['performance_scored'] and saved['clips']==bindings['identity']['rows']
+        if name=='screen04':
+            macros.update(ReplayAll=saved['rules'])
+        else:
+            assert not saved['mismatches'] and saved['max_abs']==[0.]*6
+            macros.update(ReplayLocal=saved['local_rules'],ReplayValues=len(saved['max_abs']),ReplayN=saved['clips'])
+    macros.update(InputPassed=len(rows),InputBaselineGap=fmt(median['base']['estimate'],5),
+                  InputNewGap=fmt(x['estimate'],5),InputProbability=fmt(x['mixture']['prob_right'],5),
+                  InputChange=fmt(median['change'],6),InputChangeCI=interval_item(median,'change_ci95',6),
+                  InputDeltaPQ=fmt(a['pq']['estimate'],5),InputDeltaPQCI=interval_item(a['pq'],'ci95',5),
+                  InputDeltaSSIM=fmt(a['ssim']['estimate'],5),InputDeltaSSIMCI=interval_item(a['ssim'],'ci95',5),
+                  InputViolations=len(result['gates']['X']['violations']),
+                  InputFAD=fmt(fad['estimate'],5),InputFADCI=interval_item(fad,'paired_percentile_ci95',5),
+                  InputFADGroups=fad['groups'],InputFADJack=fmt(fad['jackknife_estimate'],5),
+                  InputFADJackCI=interval_item(fad,'ci95',5))
+    return {'r25_input.tex':'\n'.join(rows)+'\n','Input_policies.csv':export.getvalue()}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -1219,13 +1295,17 @@ def generate(runs):
         files.update(paired_stereo_counts(macros))
     if 'r20' in runs:
         files.update(within_recording(macros))
+        files.update(input_comparison(macros))
         # Disclose other registrations made before the R20 outcome without assigning them scores.
         p_count=committed('r21','protocol')['counting']
         pending=committed('r23','protocol')['counting']
         assert p_count['previous_registered']==macros['TRegistered']
         assert pending['previous_registered']==p_count['registered_through_r21']
         assert committed('r24','result')['new_variants']==0
-        macros.update(RegisteredToDate=pending['registered_through_r23'],
+        direct=committed('r26','protocol')['counting']
+        assert direct['prior_registered_including_conditional']==pending['registered_through_r23']
+        macros.update(RegisteredToDate=direct['total_registered_including_conditional'],
+                      PlannedWave=direct['new_variants'],
                       PlannedP=p_count['new_variants'],PlannedShape=pending['new_variants'])
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -1233,7 +1313,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform registration','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1281,7 +1361,7 @@ def generate(runs):
     if 'r20' in runs:
         log+=['','T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.', '',
               'Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.', '',
-              'R21 and R23 protocol counts disclose later registrations in the snapshot through T. These are distinct from the measured comparisons.']
+              'R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R21, R23 and R26 protocols supply later registrations only. The two replay results and the shared-input receipt support the scope of the decision checks.']
     if 'r16' in runs:
         log+=['','Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'

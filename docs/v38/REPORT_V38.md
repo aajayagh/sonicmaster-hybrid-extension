@@ -352,3 +352,7 @@ Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và f
 ## R25 · Thêm X không làm mất cận dương
 
 [Phản biện](SELF_REVIEW_R25.md) · [Đủ 37 trường hợp](../../artifacts/10_extension/v5/post_c3b/r25/sensitivity.csv). Ở Val 80 bản, 560 đoạn đã xem, bốn cận vẫn dương khi cho phép trả X trong hỗn hợp ở cùng PQ. Hiệu SSIM của n100k5 giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Thay đổi −0,002143 [−0,003576, −0,001053]. Các thuộc tính và ngưỡng tuyệt đối giữ nguyên. Không có trường hợp nào đạt cả hai. Đây là kiểm độ nhạy hồi cứu trên các hệ cũ. Chưa có ứng viên R3.
+
+## Bản thảo sau kiểm X
+
+[Bản chính](paper/main.pdf) bổ sung độ lớn thay đổi của n100k5. Bảng 44 trong [phụ lục](paper/supplement.pdf) ghi cả bốn cận. ZIP có thêm Input_policies.csv gồm 37 dòng. Đã kiểm 185 phiên trong [sổ](run_index.csv) và ba bản dựng trùng byte trên cùng máy. [Dự đoán vẫn reject](SELF_REVIEW_X_DRAFT.md). R26 đã có phiên học sau khi xác minh đăng ký, chưa có kết quả trong bản thảo này.

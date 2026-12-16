@@ -526,3 +526,5 @@ balance21 hoàn tất và kiểm đủ 560 đoạn. Đối chiếu sau khi giả
 screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen06/receipt.json). CPU 570,399 giây trong worker. Không có quyền cấp thêm. R25 đã xác minh kho số riêng tư, 30 tệp kể cả bản kê, không có cộng tác viên, xác nhận tiếp nhận phiên lúc 07:47:38.
 
 [R25 đã thu](../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) đúng phiên riêng v1 trên CPU, 59,943 giây trong worker, không sử dụng GPU. Kho số cùng chủ, 30 tệp, không có cộng tác viên khi kiểm lại sau phiên. Không cấp quyền tạm.
+
+- 2026-12-16T08:05:00+07:00 vyonle/sc203-v38-r26-fit-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 fe8bf3d42bb2cac149d4c0e9966088a7faf23a919250e99d31b0334fda9a03e2.

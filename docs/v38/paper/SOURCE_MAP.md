@@ -71,8 +71,17 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Within recording | [r24/protocol](../../../artifacts/10_extension/v5/post_c3b/r24/protocol.json) | d6ef4b2060eb43063025a833e90b78770d17e550 | 7a4862e17b2672c331cefe0c757dad882e5d745b33ad754cf5786ff4ba06fba7 |
 | Within recording | [r24/receipt](../../../artifacts/10_extension/v5/post_c3b/r24/receipt.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | 2909c075d4e3e1375202683238b7ba700846a89a58a47f86e8f5dab9e3bd564c |
 | Within recording | [r24/result](../../../artifacts/10_extension/v5/post_c3b/r24/result.json) | 6e5571a58887714f0ce2ebe46aef853eeee69a3a | e007e87ebc152bcf5d552ec5c78ca497d2310e7935d49aa91ec98bfc4d1f61ff |
+| Input sensitivity | [r25/protocol](../../../artifacts/10_extension/v5/post_c3b/r25/protocol.json) | 9684526f06843e2d98231dbd8f26dda8e2bbff71 | c2b416c6c658c187afe6793d08627a0116ba469b93c2a5ed963b6b9b0dafefcd |
+| Input sensitivity | [r25/receipt](../../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | e49d1cf079256e7a803a7005a7311f57711f8bb6744db019239d44b3f0842baf |
+| Input sensitivity | [r25/result](../../../artifacts/10_extension/v5/post_c3b/r25/result.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | 3d41afed19c6da5b59c9d9facde77c5d5b5c982c2931051638b4b943c87b1aef |
+| Spectral replay | [screen06/bindings](../../../artifacts/10_extension/v5/post_c3b/screen06/bindings.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | 022fa7d773ce508012ec4769527be17de13317733688a2ff1701a2a0175a4db8 |
+| Activation replay | [screen04/result](../../../artifacts/10_extension/v5/post_c3b/screen04/result.json) | 37130e5bcf1ca40e864baf7234c8fd242f13b116 | 2a2645a0e9d6ad7b4b82d21e1a5164a0089e84067be22bdaae746bb8d45a057e |
+| Activation replay | [screen04/receipt](../../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) | 37130e5bcf1ca40e864baf7234c8fd242f13b116 | 1f606309efff844e490695c1988d4cd095e9ea88f90ed8807fc6f218e3ac074c |
+| Spectral replay | [screen06/result](../../../artifacts/10_extension/v5/post_c3b/screen06/result.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | aadf7133b93cfadaeed88c1aa9cabe318f6da6627cfa1d2510e0aebe68649e01 |
+| Spectral replay | [screen06/receipt](../../../artifacts/10_extension/v5/post_c3b/screen06/receipt.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | 292db22ab4d239fa6c4c44ae17e4f4eecc00ae8451800432723595dc95d34b4b |
 | P | [r21/protocol](../../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) | 3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f | a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d |
 | Shape | [r23/protocol](../../../artifacts/10_extension/v5/post_c3b/r23/protocol.json) | 33013c1a3ecef11fc330b2de0cb6091a4ceda3e7 | 1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00 |
+| Waveform registration | [r26/protocol](../../../artifacts/10_extension/v5/post_c3b/r26/protocol.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | f6bc89140304210d2327e2f9b0a8769e4110125362890dcdea47fca68f16b63a |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -98,6 +107,6 @@ T denotes within-band temporal allocation. The full panel is H and the four addi
 
 Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.
 
-R21 and R23 protocol counts disclose later registrations in the snapshot through T. These are distinct from the measured comparisons.
+R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R21, R23 and R26 protocols supply later registrations only. The two replay results and the shared-input receipt support the scope of the decision checks.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.

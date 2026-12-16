@@ -25,8 +25,8 @@ Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo
 
 **Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. f100k5 trượt PQ và sáu thuộc tính. time20 trượt clip 0,579400 và cận SSIM −0,000899.
 
-**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. Tiếp tục R21, giữ R23 dự phòng.
+**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. R21 còn thiếu hai đối chứng, R23 dự phòng. R26 đã đăng ký, chưa có điểm.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_T_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_X_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.

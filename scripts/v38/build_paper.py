@@ -134,6 +134,8 @@ def main():
                     assert file in (tmp/'supplement.tex').read_text()
             if round_id=='r20':
                 assert 'r24_within' in (tmp/'supplement.tex').read_text()
+                assert 'r25_input' in (tmp/'supplement.tex').read_text()
+                allowed.add('Input_policies.csv')
             if round_id=='r21':
                 for file in ('r21_scaling','r21_interaction'):
                     assert file in (tmp/'supplement.tex').read_text()

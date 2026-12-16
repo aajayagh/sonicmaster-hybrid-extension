@@ -254,3 +254,8 @@ sps-icasspkit-r24,https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php,9567f
 sps-overclass-r24,https://api.github.com/search/repositories?q=%22IEEE+Signal+Processing+Society%22+%22Template%22+in%3Areadme+created%3A%3E2026-11-01&per_page=30,bed4568169d1390103ae8e2f01851c867b82e9d5516ebfdbd26d6704a67c4c47,26758,2026-12-16
 sps-resources-r24,https://signalprocessingsociety.org/events/conference-resources,e12e211aa803c4fcf6cb63d55c14d16620aee022f27ba87caba15ec3dca10bfc,121568,2026-12-16
 sps-review-r24,https://signalprocessingsociety.org/events/how-be-good-reviewer,1c7908b2b20310c57292601c6ef4b176581f4bb2f47fd93bcc41eeaad5a3c9b0,117689,2026-12-16
+r25-http.txt,https://www.rfc-editor.org/rfc/rfc6585.txt,f6d55d1b491cd515c35827cf9181753b23b2a68c4df14e56d83dc445b3876e58,17164,2026-12-16
+r25-perception.pdf,https://openaccess.thecvf.com/content_cvpr_2018/papers/Blau_The_Perception-Distortion_Tradeoff_CVPR_2018_paper.pdf,db120c6c9a750ccc1e33f8e435493c6e2dcb6257b53814298a197c23872a318e,4576063,2026-12-16
+r26-demucs.pdf,https://arxiv.org/pdf/1911.13254,f6c38eb24213aec96a4380eb48b2e5e6a8fb0225d51cdb7cf4496cc8da9bf528,462314,2026-12-16
+r26-denoiser.pdf,https://arxiv.org/pdf/2006.12847,e494fd2478a8749439c229e6acb9fd5fc53b1d14d996083822e7595cbbf1375f,155049,2026-12-16
+r26-waveunet.pdf,https://arxiv.org/pdf/1806.03185,9504c7d890d0e56ba0fcc38d66179ebdf51811c09d2cdbcebc65c120ba385a25,610783,2026-12-16
