@@ -484,3 +484,30 @@ Chạy `"$P" -B -m unittest scripts.v38.test_screen18 scripts.v38.test_followup_
 ### Ghép đầu ra R31 cho tập có mã mới
 
 Chạy `"$P" -B -m unittest scripts.v38.test_screen19` để đối chiếu [đăng ký](../../artifacts/10_extension/v5/post_c3b/screen19/protocol.json), mã gói và kiểm biên nhận giả. [Bộ kiểm](../../scripts/v38/screen19_worker.py) chỉ chạy trên Kaggle. Nguồn của thứ tự hệ là fresh_panel31.from_git tại bản có biên nhận học. Chỉ sử dụng mã trường tự tạo. Không chạy trên tập thật.
+
+### Đối chiếu kết quả screen18 và screen19 mà không cấp lại phiên
+
+Từ gốc kho, chạy đoạn sau bằng Python của môi trường điều phối. Đọc trực tiếp các tệp đã lưu trong Git. Hàm verify_result kiểm điều kiện trong giao thức, không chạy lại mã xử lý tín hiệu hoặc tái tạo ma trận.
+
+```python
+import hashlib, json, subprocess
+from scripts.v38 import screen18_audit, screen19_audit
+
+for name, module in [('screen18', screen18_audit), ('screen19', screen19_audit)]:
+    root = 'artifacts/10_extension/v5/post_c3b/' + name + '/'
+    def saved(k):
+        return subprocess.check_output(['git', 'show', 'HEAD:' + root + k + '.json'])
+    spec, data, rec = (saved(k) for k in ['protocol', 'result', 'receipt'])
+    receipt = json.loads(rec)
+    proof = receipt['proof']
+    assert hashlib.sha256(spec).hexdigest() == proof['protocol']
+    assert hashlib.sha256(data).hexdigest() == proof['payload']
+    assert proof['revision'] == receipt['protocol_commit']
+    assert spec == subprocess.check_output(['git', 'show', proof['revision'] + ':' + root + 'protocol.json'])
+    result = json.loads(data)
+    module.verify_result(result, json.loads(spec))
+    assert result['passed'] is True
+    print(name, len(result['cases']), proof['payload'])
+```
+
+Kỳ vọng 12 và 3 trường hợp. Xem [kiểm pha](SELF_REVIEW_SCREEN18.md) và [kiểm ghép cột](SELF_REVIEW_SCREEN19.md). Không gọi lệnh submit hoặc collect. Sau khi có biên nhận trong Git, nối sổ theo thứ tự LEASE cuối của từng vòng và kiểm toàn bộ bằng run_index --through r28 --check tại mốc này.

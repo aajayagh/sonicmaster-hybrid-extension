@@ -216,3 +216,7 @@ Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp d�
 Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R29_DESIGN.md), [R30](SELF_REVIEW_R30_DESIGN.md) rồi gộp [R31](SELF_REVIEW_R31_DESIGN.md) sau khi đã xác minh liên kết R30 trên origin. Không để việc kiểm tín hiệu dựng cản phiên gộp. Chỉ xuất bảng từ kết quả có biên nhận và lượt tự phản biện riêng trong Git. Sau khi có chứng cứ, cập nhật bộ đếm thành công hay thất bại theo cùng quy tắc, không chọn điểm tốt nhất giữa hai vòng.
 
 [screen18](SELF_REVIEW_SCREEN18_DESIGN.md) kiểm bước xoay chung, không dùng Val. Ưu tiên xác nhận ứng viên hợp lệ đến trước. Chưa chọn SMD, chưa mở nhạc. Phải phân biệt kiểm danh mục với kiểm quyền và trùng tín hiệu. Với [phương án R31 cho dữ liệu mới](R3_CONTROL_DEPENDENCIES.md), cần bảo đảm tệp số liệu ứng với chính sách và bản ghi đã khóa, kể cả khi hai cột khác nhau có cùng tập khóa và số hàng.
+
+## Sau hai kiểm kỹ thuật
+
+[screen18](SELF_REVIEW_SCREEN18.md) đủ để loại bỏ giả thuyết rằng thay đổi chỉ là sai số tái tạo. Trước khi dùng thêm Val phải xác định đối chứng gần nhất trong tài liệu và trong các vòng cũ. Chỉ xét thí nghiệm phân biệt được tác động pha với thay đổi độ lớn, mức và cắt đỉnh. [screen19](SELF_REVIEW_SCREEN19.md) yêu cầu tách biên nhận xuất khỏi bên đọc và kiểm đủ mọi cột. Cả hai kết quả không làm thay đổi thứ tự R29, R30 và R31. Khi có ứng viên qua đủ cổng, ưu tiên xác nhận trên nguồn mới đã xác minh quyền và không trùng.

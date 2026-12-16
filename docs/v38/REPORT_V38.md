@@ -430,3 +430,9 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 [Biên nhận học](../../artifacts/10_extension/v5/post_c3b/r31/training.json) khớp [thiết kế](SELF_REVIEW_R31_DESIGN.md). Mạng 26.457 tham số đã học đủ 10 epoch, 2.100 bước với seed 42 trên 2.940 đoạn của 420 bản train. Thời gian trong worker GPU là 514,362 giây. Đã kiểm nạp lại đúng từng tham số, thu hồi quyền đọc tạm và xác minh HTTP 403. Mã băm checkpoint là `6f414380ede39d457d14d69acd6d71cfba1e0051b0af12858f76af1b4242970e`.
 
 Hai phiên CPU riêng tư đã được xác minh đúng mã, phiên bản 1 và không có Internet. Nhánh local dựng local31 và damp31. Nhánh joint dựng edge31 và joint31. Chỉ joint31 được xét với 201 đối chứng. Chưa có ước lượng chất lượng gộp hoặc quyết định. Xem [phản biện bản 41 ứng viên](SELF_REVIEW_SHAPE_DRAFT.md).
+
+## Kiểm pha chung và ghép ma trận trên dữ liệu dựng
+
+[screen18](SELF_REVIEW_SCREEN18.md) đạt đủ 48 trường hợp. Xoay chung bảo toàn tích chéo tới sai số 5,922 × 10⁻⁸ trước tổng hợp. Tín hiệu đã đổi sau khi khớp mức ở mười ca ngoài im lặng và đồng nhất. Cả bốn cách xử lý vẫn vượt biên hai lần ở ca quá tải. Chưa có cơ sở nói giữ được ảnh stereo sau khi ghi tệp hoặc tăng chất lượng nghe.
+
+[screen19](SELF_REVIEW_SCREEN19.md) dùng ba bảng mã nhân tạo thay cho điểm, kiểm đủ 61 hệ trực tiếp và 141 luật chọn. Cả ba cỡ đều phát hiện trường hợp tráo hệ dù đúng toàn bộ mã đoạn. Cần giữ biên nhận độc lập ở bên xuất. Hai phép kiểm dùng lần lượt 17,620 và 1,154 giây trên CPU riêng tư. Không có thêm ứng viên hoặc bản thu. Tổng số ứng viên đã xét vẫn là 41.
