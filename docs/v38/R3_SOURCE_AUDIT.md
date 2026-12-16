@@ -206,3 +206,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cuối và 30.691 byte chỉ mục. SHA-256 hai khối ghép theo thứ tự tệp là `c5aea2452ffd6e03ad18d27d7939d31d63684b67f50a5c3ff26c835c391e9a7e`. Đã đối chiếu 255 mục bằng zipfile và giải cấu trúc từng trường. Có năm thư mục và 50 tên cơ sở chung giữa WAV stereo, hai phiên bản WAV mono, MIDI và CSV. Thư mục wav_44100_stereo có 50 trường CRC32 khác nhau. Máy chủ không trả ETag trong hai phản hồi. Chưa kiểm checksum toàn kho hoặc bất kỳ tệp thành viên nào. Đây là số mục lưu trữ, chưa xác định số bản độc lập có thể dùng.
 
 [Đối chiếu SMD với trang tác giả](SELF_REVIEW_SMD_DIRECTORY.md) khôi phục đủ 50 tên kể cả ba hàng bị tách bằng thẻ HTML. Chỉ có tám mã người chơi và bốn ngày, gồm 13 cặp. Cả hai trang cùng ghi BY-NC-SA 3.0 ở cấp bộ. Không xác nhận quyền cho lần sử dụng cụ thể, không chọn nguồn và không mở nhạc.
+
+## Phạm vi trùng theo tiêu đề
+
+[Kiểm SMD và MAESTRO](SELF_REVIEW_SMD_REPERTOIRE.md) cho 19 cặp gồm 13 tên SMD và tám mục đã dùng. Hai quy tắc rút gọn cho 30 và 28 nhóm. Chỉ đọc được mã từ 65 trong 110 mục cũ. Thiếu dữ kiện về 45 mục còn lại và các kho khác. Không coi những tên không khớp là sạch. Chưa xác minh định danh buổi diễn hoặc quyền dùng. Chưa chọn nguồn.

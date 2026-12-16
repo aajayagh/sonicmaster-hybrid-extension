@@ -101,3 +101,9 @@ Dùng `"$P" -B -m scripts.v38.fresh_panel31` để kiểm danh sách từ Git, S
 ### Kiểm bảng có cùng mã đoạn
 
 [screen19](SELF_REVIEW_SCREEN19_DESIGN.md) bổ sung kiểm danh mục dữ liệu và từng cột cho 202 chính sách trước ghép. Mã cột tính ở bên xuất gồm nhãn hệ, khóa có thứ tự, kiểu phần tử, hình dạng và byte. [Mã kiểm](../../scripts/v38/sealed_outputs.py) nối thêm trường và chữ ký chính sách. Phải giữ mã danh mục gốc riêng với dữ liệu truyền. Các thử nghiệm này dùng số nguyên dựng, chưa có thủ tục xác nhận thực.
+
+## Thêm đối chứng pha của R32
+
+[Danh sách R32](../../scripts/v38/fresh_panel32.py) giữ 202 chính sách trước đó, thêm mirror32, separate32 và common32. Chỉ common32 được xét. Trong 205 hệ có 64 đầu ra trực tiếp, 141 luật chọn. free29 xuất hiện một lần. Dấu kiểm R31 hết hiệu lực với danh sách mới. SHA-256 của kế hoạch là `8f3750148ecaccd1b007b5e604f86a31613ca125ccb06e46a283ea00bbbf2794`.
+
+Bốn [kiểm thử](../../scripts/v38/test_fresh_panel32.py) kiểm thành phần, phụ thuộc, lỗi sửa hai lớp và từ chối chữ ký cũ. Chưa áp dụng cho âm thanh. Không chuyển công nhận kiểm số của screen19 sang 205 hệ. Khi có ứng viên, khóa đúng danh sách của ứng viên ấy, tính lại quyết định từ toàn bộ đặc trưng của tập mới và kiểm riêng chữ ký xuất của từng cột.

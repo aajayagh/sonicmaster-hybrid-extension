@@ -519,3 +519,20 @@ Kỳ vọng 12 và 3 trường hợp. Xem [kiểm pha](SELF_REVIEW_SCREEN18.md) 
 [Điều phối](../../scripts/v38/round32.py) chỉ nhận đầu ra khớp định danh, mã và phiên bản riêng tư đã cấp. [Ghép](../../scripts/v38/stage32.py) kiểm riêng từng bảng SHA free29 với R29 và cả hai bộ biên nhận cũ trên origin. Gói đo gồm sáu khối embedding, một bảng điểm và một bảng chẩn đoán, cộng danh mục. [Tổng hợp](../../scripts/v38/summary32.py) chỉ chạy trên CPU Kaggle riêng. Sau khi thu đủ, dùng audit32 rồi report32 và report32 --check. Sau khi đã lưu kết quả, biên nhận và phản biện trong Git, đối chiếu bằng eligibility --single r32 và review_order. Chưa có kết quả tại mốc đăng ký. Không chạy lại lệnh gửi khi tái lập các bảng.
 
 [Chỉ mục](run_index.csv) đã có thêm hai dòng screen18 và screen19 từ e0e5fba và giữ nguyên tiền tố 226 dòng phiên. Lệnh run_index --through r28 --check tại mốc đó đối chiếu đủ 228 phiên.
+
+### Kiểm danh mục piano và danh sách hệ của R32
+
+Trong môi trường điều phối đã lưu bản CSV MAESTRO và các bản mô tả ở [bảng nguồn](source_checks.csv), dùng các lệnh sau. Phần SMD cần hai khối chỉ mục đã kiểm, không cần WAV hoặc điểm. Cờ --check đối chiếu với [bản lưu](smd_repertoire.json) và không ghi lại.
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.smd_repertoire --check
+caffeinate -i "$P" -B -m scripts.v38.fresh_panel32
+caffeinate -i "$P" -B -m scripts.v38.control_roster r32 --verify-cache
+caffeinate -i "$P" -B -m unittest scripts.v38.test_smd_repertoire scripts.v38.test_fresh_panel32 scripts.v38.test_followup_tables
+```
+
+Đối chiếu [số tên theo từng phần](SELF_REVIEW_SMD_REPERTOIRE.md) và [mã danh sách](R3_CONTROL_DEPENDENCIES.md). Các kiểm của [bảng kế tiếp](../../scripts/v38/followup_tables.py) dùng dữ liệu giả. Dữ liệu thật chỉ được xuất sau khi đủ gói chấm, gói đối chứng, phản biện riêng và lịch sử trên Git. R32 cần hai vòng trước, một mốc free29 và 15 hàng chẩn đoán.
+
+### R33 · Chẩn đoán sau kết luận R23
+
+[Thiết kế](SELF_REVIEW_R33_DESIGN.md) và [khóa](../../scripts/v38/r33_lock.py). Không chạy lệnh tạo lại giao thức. Với bộ đệm và biên nhận R21, R23, R25, R27 đã xác minh, dùng `caffeinate -i "$P" -B -m unittest scripts.v38.test_r33_contract`. Sau khi đã đẩy, kiểm `scripts.v38.round33.protocol(True)` và `scripts.v38.round33.audit()` sau khi dựng gói. Chỉ cho phép [worker](../../scripts/v38/r33_worker.py) đo trên Kaggle. Bảng ghép theo thứ tự R23 được tạo trong bộ nhớ từ 10 đầu ra đã có biên nhận. Không đưa tệp này vào Git. Chỉ thu một lần khi COMPLETE, kiểm lại bằng audit33 trước khi kết luận.

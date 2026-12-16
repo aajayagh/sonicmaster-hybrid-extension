@@ -162,3 +162,7 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 ## Kiểm pha bằng đối chứng cùng lệnh mức
 
 [Đối chiếu bốn toàn văn](../../learn/v38_46_spatial_phase_controls.md) cho thấy đã có tiền lệ tìm góc chung từ tích trong đa kênh. Không nhận công thức góc làm đóng góp mới. [R32](SELF_REVIEW_R32_DESIGN.md) dùng cùng độ lớn trước tổng hợp với free29, thêm góc liên hợp và góc riêng để kiểm vai trò của dấu và ràng buộc trái phải. Cần đo lại chênh pha với bản sạch sau ghi PCM24 và ghi cả đoạn có trọng số tham chiếu bằng không. Chỉ báo kết quả phụ nếu đủ điều kiện diễn giải. Không thay đối chứng ở cùng PQ bằng chỉ số pha. Hai CPU dựng trên chủ nguồn, một CPU tổng hợp sau bằng chứng của [R29](SELF_REVIEW_R29_DESIGN.md) và [R31](SELF_REVIEW_R31_DESIGN.md), tối đa 18 giờ cộng dồn. Nếu trượt, dừng hướng một bước và không chỉnh số lần lặp.
+
+[Kết quả đối chiếu tác phẩm](../../learn/v38_47_piano_repertoire.md) cho thấy một mã mục lục có thể gắn với nhiều tên tệp ở cả hai kho. Chọn theo điều kiện không trùng tên sẽ vừa bỏ sót vừa có thể làm lệch danh sách tác phẩm. Giữ riêng ba trường khi lập hồ sơ xác nhận gồm tác phẩm, lần diễn và bản thu hoặc bản sao.
+
+[R33](SELF_REVIEW_R33_DESIGN.md) kiểm xem việc tính lại đối chứng có liên quan đến đảo dấu so với hỗn hợp cố định trong đa số lần chênh lệch tối ưu không dương hay không. Dùng hai đầu mút giữ nguyên làm trung gian khi có nghiệm. Một CPU tối đa một giờ. Phép so chỉ mô tả R23 đã biết. Nếu không tái hiện được cận và các lần bỏ nguồn, không diễn giải cơ chế.

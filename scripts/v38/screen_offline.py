@@ -41,18 +41,20 @@ def protocol(j,remote=True):
         assert spec['compute']['dataset_sources']==[j.OWNER+'/sc203-v38-r25-values-v1',
                                                    j.OWNER+'/sc203-v38-r28-values-v1']
         assert spec['compute']['kernel_sources']==[]
-    elif j.NAME in ('r25','r27','r30'):
+    elif j.NAME in ('r25','r27','r30','r33'):
         assert spec['compute']['dataset_sources']==[j.OWNER+'/sc203-v38-r25-values-v1']
         assert spec['compute']['kernel_sources']==[]
     else:
         assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
     expected=set(j.CODE)|{'plans.json'}
-    if j.NAME in ('screen08','screen09','screen11','screen13','screen14','r22','r24','r25','r27','r28','r30'):
+    if j.NAME in ('screen08','screen09','screen11','screen13','screen14','r22','r24','r25','r27','r28','r30','r33'):
         expected.add('scripts/v37/frozen_stats.py')
     assert set(spec['payload'])==expected
     closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
     assert closed['protocol']==old.PROOF and not closed['can_read'] and closed['http'] in (403,404)
     j.verify_sources(spec)
+    if j.NAME=='r33':
+        j.verified_attachment(spec,remote)
     if j.NAME=='r30' and remote:
         j.bound_files(remote=True)
     return rev,spec
@@ -69,6 +71,9 @@ def package(j,rev,spec):
     for k in j.CODE:
         assert files[k]==subprocess.check_output(['git','show',rev+':'+k])
     files['screen.json']=(j.RUN/'protocol.json').read_bytes()
+    if j.NAME=='r33':
+        files['extra.json']=j.verified_attachment(spec,False)
+        assert sha(files['extra.json'])==spec['attachment']['sha']
     if j.NAME=='r30':
         attached=j.bound_files()
         assert set(attached)=={'extra.json','bindings.json'} and not set(files).intersection(attached)
@@ -133,7 +138,7 @@ def submit(j):
         api=authenticate(j.OWNER)
         current,live,snap=inventory(api,j.OWNER,folder=j.LOCAL)
         assert j.REF not in current
-        if j.NAME in ('r25','r27','r28','r30'):
+        if j.NAME in ('r25','r27','r28','r30','r33'):
             j.before_lease(api,current)
         cpu=gpu=0
         for ref,status in live.items():
@@ -237,10 +242,13 @@ def preserve(j,verify_result):
     receipt=dict(protocol_commit=rev,proof=proof,remote=remote,acknowledged=ack['acknowledged'],
         lease=ticket['time'],metadata=pin['metadata'],gpu_seconds=0,gpu_free=ticket['quota']['available_hours'],
         cpu_worker_wall_seconds=proof['elapsed'])
-    if j.NAME in ('r25','r27','r30'):
+    if j.NAME in ('r25','r27','r30','r33'):
         j.check_record(j.inspect_store(authenticate(j.OWNER)))
         receipt['stage']=read(j.VERIFIED)
         require(receipt['stage']['time']<=ticket['time'],'stage must precede lease')
+    if j.NAME=='r33':
+        require(proof['extra']==spec['attachment']['sha'] and proof['weights']==spec['weights'],
+                'R33 input and pairing')
     if j.NAME=='r30':
         bind=read(j.BIND)
         receipt['bindings_commit']=j.revision(j.BIND)

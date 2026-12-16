@@ -19,6 +19,20 @@ def bindings():
 
 
 def frozen_weights(last):
+    if last=='r32':
+        # The old controls still require the R31 network. The phase update has no fit.
+        required=frozen_weights('r31')
+        trial=committed('r32','protocol')
+        spatial=committed('r29','protocol')
+        require(all(trial['parent'][r][file]==SOURCES[r,file][2]
+                    for r,file in (('r29','protocol'),('r31','protocol'),('r31','training'))),
+                'R32 predecessor identity')
+        for key,name in (('fitboth','fitboth'),('residual','paired')):
+            require(trial['inputs'][key]==spatial['inputs'][key]==required[name],
+                    'R32 frozen predictor '+key)
+        require(all(trial['inputs'][k]==spatial['inputs'][k] for k in ('anchor','views')),
+                'R32 preparation history')
+        return required
     weights=bindings()
     for tag in ('r16','r18','r20'):
         if tag>last:
@@ -93,6 +107,20 @@ def verify_cache(last='r15'):
 
 
 def registry(last):
+    if last=='r32':
+        direct,routes,prior=registry('r31')
+        spec=committed(last,'protocol')
+        require(spec['renders']==['mirror32','separate32','common32'] and
+                spec['alternatives']==['common32'] and
+                spec['groups']=={'shared':['mirror32','common32'],'separate':['separate32']},
+                'R32 intervention and roles')
+        require(spec['control_names']==prior['control_names']+prior['alternatives']+spec['renders'][:-1]
+                and {'free29','project29','joint31'}<=direct,'R32 inherited controls')
+        # The exact free29 reproduction in both roles is one historical signal.
+        rendered=direct|set(spec['renders'])
+        require(len(rendered)==64 and len(routes)==141 and rendered.isdisjoint(routes) and
+                rendered|set(routes)==set(spec['control_names']+spec['alternatives']),'R32 panel coverage')
+        return rendered,routes,spec
     if last=='r31':
         direct,routes,_=registry('r29')
         prior,rules,_=registry('r23')
@@ -211,7 +239,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31','r32'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

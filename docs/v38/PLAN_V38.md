@@ -224,3 +224,7 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Tận dụng các phiên trong lúc chấm PQ
 
 [Đăng ký R32](SELF_REVIEW_R32_DESIGN.md) tách hoàn toàn việc dựng khỏi điểm R29 và R31. Có thể dùng hai chỗ CPU còn lại khi danh mục của chủ cho phép. Không cấp quyền hoặc thay đổi các phiên trước. Xét project29 trước, khóa liên kết R30 sau khi có phản biện R29, rồi gộp R31. Chỉ gộp R32 sau khi đã kiểm cả hai vòng và đối chiếu đúng free29. Nếu một ứng viên đạt và được phản biện, ưu tiên đăng ký xác nhận độc lập. Giữ riêng sàng lọc nguồn và quyền. Không coi việc có thêm một vòng là giải quyết hạn chế dữ liệu.
+
+## Khi đang chấm ba hướng
+
+Ưu tiên R29, khóa R30, rồi R31 và R32 theo các điều kiện đã ghi. Trong lúc R29 đang chạy, [R33](SELF_REVIEW_R33_DESIGN.md) dùng lại số cũ để trả lời điểm yếu của [bản thảo](SELF_REVIEW_SHAPE_DRAFT.md) về khác biệt giữa hai phép so R23. Chỉ dùng đúng kho riêng của chủ đã đăng ký. Không gán cho việc thay cặp một hiệu ứng khi cặp cũ không còn bao quanh PQ đích. Không ghép các phân vị thành một đẳng thức. Giữ nguyên thứ tự xét và yêu cầu xác nhận độc lập.

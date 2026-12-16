@@ -166,7 +166,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25','r27','r30') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25','r27','r30','r33') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -205,7 +205,7 @@ def entries(through=None):
         hold = root in holds
         if hold:
             kind = 'technical_hold'
-        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27','r30') else 'receipts.json')
+        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27','r30','r33') else 'receipts.json')
         precheck=None
         filename='protocol.json'
         if name in ('screen03','screen07','r19'):
@@ -723,6 +723,23 @@ def entries(through=None):
                   {(k,a) for k,t in cfg['studies'].items() for a in t['candidates']}
                   and sum(v['counts'][1] for v in result['cases'])==4622
                   and all(v['counts'][2]==197 for v in result['cases']),'R30 panels')
+        if name=='r33':
+            check(result['stage']==cfg['stage']=='matched_gap_decomposition' and result['passed']
+                  and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+                  and result['new_variants']==0 and result['parent']==cfg['parent']
+                  and result['draws']==10000 and result['seed']==42 and set(result['cases'])==set('DFEM')
+                  and len(cfg['control_names'])==188 and cfg['target']=='shape23'
+                  and cfg['control_names']==record(BASE+'/r23/protocol.json')[0]['control_names'],'R33 scope')
+            check(rec['stage']==record(BASE+'/r25/receipt.json')[0]['stage'] and rec['stage']['private']
+                  and not rec['stage']['collaborators'] and rec['stage']['time']<=rec['lease']
+                  and [rec['stage']['target']]==cfg['compute']['dataset_sources']
+                  and rec['stage']['manifest']==rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['proof']['revision']==reg and rec['remote']['ref']==cfg['compute']['ref']
+                  and rec['proof']['extra']==cfg['attachment']['sha']
+                  and rec['proof']['weights']==result['weights']==cfg['weights'],'R33 inputs')
+            for tag,items in cfg['parent'].items():
+                for key,h in items.items():
+                    check(record(BASE+'/'+tag+'/'+key+'.json')[2]==h,'R33 source')
         if name=='r27':
             prior,_,_=record(BASE+'/r25/receipt.json')
             stage=rec['stage']

@@ -320,3 +320,7 @@ phase32-phase-cr.json,https://api.crossref.org/works/10.1109/TASLP.2017.2678166,
 phase32-subspace.pdf,https://arxiv.org/pdf/1410.2430,ecdcf0bdd44c98b180905cf69677be34a66104a39d37f3936b652719b2f591cd,122915,2026-12-17
 phase32-spectrogram.pdf,https://arxiv.org/pdf/2303.01864,ca453767d39588f81024dfa3e86f2fef2966403c644aa7f79abd22bf048acbfb,192861,2026-12-17
 phase32-phase.pdf,https://arxiv.org/pdf/1609.00291,03564eb993d88230bd365d57f9c9dd401e22a8ba18d6d7ab9a5d8d95c440347a,2933366,2026-12-17
+r3-works-maestro.html,https://magenta.tensorflow.org/datasets/maestro,a6c8cb83208a7f5d64547f6e4e9fd0a44895e3e182a5a2aca190ee871bd2f378,36160,2026-12-17
+r3-works-maestro-paper.html,https://arxiv.org/abs/1810.12247,2564d9e713f00bf52c49045d54a783d33c2358bb0240352be16f45ce644b2ebc,44695,2026-12-17
+r3-works-recording.html,https://musicbrainz.org/doc/Recording,56b362abe1cc7a0c5aab10e7d4832c2abd4473944476adc490b53ec321eb4c6b,18929,2026-12-17
+r3-works-work.html,https://musicbrainz.org/doc/Work,73046c151851b36b847205a9bca63e37ba6d34941c9fb0272576432b458abb87,41101,2026-12-17

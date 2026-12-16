@@ -442,3 +442,5 @@ Hai phiên CPU riêng tư đã được xác minh đúng mã, phiên bản 1 và
 [Thiết kế](SELF_REVIEW_R32_DESIGN.md) dùng lại điểm của free29. Ba đầu ra mới giữ cùng lệnh độ lớn trước tổng hợp. Chỉ common32 được xét so với 204 đối chứng ở cùng PQ. Kiểm thêm hướng ngược và thay pha từng kênh, đối chiếu quan hệ hai kênh sau khi xuất. Chưa có số đo. Không dùng phép kiểm kỹ thuật làm bằng chứng hiệu quả.
 
 Khi tính cả [đăng ký R32](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json), có 214 biến thể phát triển qua 27 mã vòng từ R06 đến R32. Trong đó 184 biến thể đã phân tích, 20 giữ kỹ thuật ở R12 và 10 còn mở gồm ba tại R29, bốn tại R31, ba tại R32. Số biến thể có cả đối chứng. Chưa thay tổng 41 ứng viên được xét trong 15 vòng có quyết định.
+
+[Chẩn đoán R33](SELF_REVIEW_R33_DESIGN.md) đăng ký sau khi biết kết quả R23. Tổng qua R33 là 28 mã vòng từ R06, vẫn 214 biến thể phát triển. Không thêm cấu hình, chấm âm thanh mới hoặc đổi quyết định. [SMD](SELF_REVIEW_SMD_REPERTOIRE.md) có dấu hiệu trùng tiêu đề với một phần danh mục cũ, chưa xác minh độc lập.

@@ -1,0 +1,122 @@
+{
+  "inputs": {
+    "smd": "8abc6ce21ade8b666402d767cb7406e163e5198983e578b5222a4c8f816866ec",
+    "manifest": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+    "protocol": "dae883744ca8c66d2d957444e2397d68d146c1ebfbede0c6c6504dc181159d1f",
+    "metadata": "cb88a64a12971a995dd41852aa3a33879501cf70d01b9a6feb637f4ad8d8ddff",
+    "documents": {
+      "r3-works-maestro.html": "a6c8cb83208a7f5d64547f6e4e9fd0a44895e3e182a5a2aca190ee871bd2f378",
+      "r3-works-maestro-paper.html": "2564d9e713f00bf52c49045d54a783d33c2358bb0240352be16f45ce644b2ebc",
+      "r3-works-work.html": "73046c151851b36b847205a9bca63e37ba6d34941c9fb0272576432b458abb87",
+      "r3-works-recording.html": "56b362abe1cc7a0c5aab10e7d4832c2abd4473944476adc490b53ec321eb4c6b"
+    }
+  },
+  "file_stems": 50,
+  "without_final_dash_number": 30,
+  "suffix_group_sizes": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "composer_marker_groups": 28,
+  "marker_group_sizes": [
+    6,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "markers_with_multiple_player_codes": 2,
+  "overlap": {
+    "confirm": {
+      "history_entries": 60,
+      "history_with_marker": 41,
+      "smd_names": 12,
+      "history_names": 5,
+      "pairs": 14,
+      "pairs_same_year": 0,
+      "by_marker_type": {
+        "op": 11,
+        "text": 1
+      }
+    },
+    "C5": {
+      "history_entries": 50,
+      "history_with_marker": 24,
+      "smd_names": 3,
+      "history_names": 3,
+      "pairs": 5,
+      "pairs_same_year": 0,
+      "by_marker_type": {
+        "op": 3
+      }
+    },
+    "union": {
+      "history_entries": 110,
+      "history_with_marker": 65,
+      "smd_names": 13,
+      "history_names": 8,
+      "pairs": 19,
+      "pairs_same_year": 0,
+      "by_marker_type": {
+        "op": 12,
+        "text": 1
+      }
+    }
+  },
+  "scope": "Catalog text only. A marker can cover different pieces. Unmatched entries remain unresolved.",
+  "audio_checked": false,
+  "cohort_selected": false,
+  "rights_cleared": false,
+  "performance_scores_used": false
+}

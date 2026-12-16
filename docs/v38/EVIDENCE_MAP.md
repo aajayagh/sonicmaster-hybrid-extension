@@ -352,3 +352,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [screen19](SELF_REVIEW_SCREEN19.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen19/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen19/receipt.json). Ghép 202 hệ trên ba bảng dựng 77, 567 và 133 đoạn. Kiểm đúng 15.848.112 giá trị. Từ chối đủ 15 ca sai ở mỗi cỡ. Không chạm nguồn xác nhận, không CI hay điểm hiệu năng.
 
 - [R32](SELF_REVIEW_R32_DESIGN.md) · [Giao thức](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json). Kiểm tác động của một bước pha trên cùng độ lớn với free29. Val đã chạm 80 bản và 560 đoạn, một ứng viên, 204 đối chứng, chưa có kết quả hoặc CI. Không học thêm hoặc mở nguồn xác nhận.
+
+- [Kiểm tiêu đề SMD](SELF_REVIEW_SMD_REPERTOIRE.md) · [Biên nhận](smd_repertoire.json). 13 tên SMD và tám mục MAESTRO có chung dấu hiệu văn bản. 19 cặp, chưa xác nhận trùng bản thu. Không có phép đo âm thanh hoặc lựa chọn R3.
+
+- [R33](SELF_REVIEW_R33_DESIGN.md) · [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r33/protocol.json). Chẩn đoán hồi cứu D, F, E, M trên đúng 189 hệ R23. Không thêm biến thể, không sửa quyết định và chưa có kết quả.

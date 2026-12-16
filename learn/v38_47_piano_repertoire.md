@@ -1,0 +1,8 @@
+# Một tiêu đề trùng nói gì về bản thu piano?
+
+- [MAESTRO, Dataset và Metadata, phiên bản 3.0.0, kiểm tháng 12/2026](https://magenta.tensorflow.org/datasets/maestro) tách các phần theo sáng tác và cho biết tác giả, tiêu đề chuẩn hóa, năm biểu diễn. Tên một sáng tác có thể gắn với nhiều người chơi. Bản chia của MAESTRO không kiểm hộ việc ghép với kho khác.
+- [Hawthorne và cộng sự, 2019, tóm tắt và lịch sử v5](https://arxiv.org/abs/1810.12247) mô tả việc ghép âm thanh với MIDI trong MAESTRO. Hai biểu diễn dữ liệu của cùng một lần đàn không tăng số lần biểu diễn.
+- [MusicBrainz, Work, phần mở đầu và Relationships, kiểm năm 2026](https://musicbrainz.org/doc/Work) tách sáng tác khỏi các bản thu thể hiện sáng tác đó. [Recording, phần mở đầu, kiểm năm 2026](https://musicbrainz.org/doc/Recording) còn tách bản thu khỏi các track dùng chung bản thu. Dùng phân biệt này để đặt câu hỏi kiểm trùng, chưa gán mã MusicBrainz cho mục nào.
+- [Saarland Music Data v2.1, Description và Files, 2026](https://zenodo.org/records/24585449) mô tả nhiều định dạng cho một lần đàn. [Đối chiếu thư mục](../docs/v38/SELF_REVIEW_SMD_DIRECTORY.md) đã ghép theo tên cơ sở.
+
+Trong [kiểm văn bản](../docs/v38/SELF_REVIEW_SMD_REPERTOIRE.md), hai tên Chopin Op. 10 phía SMD và bốn mục lịch sử tạo tám cặp cần xem dù có thể khác số bài. Bỏ số thứ tự che mất khác biệt ấy. Giữ số thứ tự cũng có thể bỏ sót khi một kho chứa cả tập bài. Cần truy nguyên lần diễn, bản ghi và đoạn cắt trước khi xác nhận tính độc lập. Không dùng độ giống của tên để chọn một nhóm thuận lợi. [Bảng nguồn](../docs/v38/source_checks.csv) có bốn mục r3-works-.
