@@ -343,3 +343,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [R30](../../artifacts/10_extension/v5/post_c3b/r30/protocol.json) · Độ nhạy của cận so cùng PQ khi thay danh sách đối chứng và hiệu chỉnh sai số. Val đã dùng, 80 bản và 560 đoạn, dự kiến 42 ứng viên trong 198 hệ. [Khóa thiết kế](SELF_REVIEW_R30_DESIGN.md). Không thêm biến thể, chưa chạy hoặc có CI mới.
 
 - [R31](SELF_REVIEW_R31_DESIGN.md) · Học phân vị của mức và sai phân có dấu. SonicMaster train 420 bản, 2.940 đoạn. Val đã chạm 80 bản, 560 đoạn. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) có 201 đối chứng cho joint31, chưa đo, chưa có CI. Không dùng tập xác nhận.
+
+- [R23](SELF_REVIEW_R23.md) · Phép giữ hai trung bình công suất. Val 80 bản đã chạm, 560 đoạn. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r23/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r23/receipts.json). shape23 đạt điểm. So 188 đối chứng tại cùng PQ, ΔSSIM +0,000136 [−0,000212, +0,001042] với 10.000 lượt. Không đạt cận. Đóng hướng, không mở xác nhận.

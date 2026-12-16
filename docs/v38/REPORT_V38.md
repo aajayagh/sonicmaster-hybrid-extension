@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. Trong 37 ứng viên đầu, [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời. Cả hai đều trượt điểm. R23 và [R29](SELF_REVIEW_R29_DESIGN.md) đang chạy, chưa có kết quả gộp.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R23](SELF_REVIEW_R23.md), 29/41 ứng viên đạt điểm, 4/41 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. shape23 qua mọi ngưỡng điểm và cả 80 lần bỏ một bản, nhưng cận dưới của chênh SSIM so với 188 đối chứng ở cùng PQ là −0,000212. R29 và R31 đang chạy.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -418,3 +418,9 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## Thiết kế R31 và kiểm dữ liệu tham chiếu
 
 [Phép ghép X](SELF_REVIEW_R29_REFERENCE.md) giữ phép đo gốc. [R31](SELF_REVIEW_R31_DESIGN.md) có bốn phương án và một ứng viên. Khi đẩy giao thức sẽ có 211 phương án đã đăng ký từ R06 đến R31, trong đó 179 đã phân tích, 20 thuộc R12, 12 còn mở ở R23, R29 và R31. R30 là chẩn đoán. Chưa có quyết định mới cho V5.
+
+## R23 · Đạt mọi điều kiện điểm nhưng chưa đủ bằng chứng thắng ở cùng PQ
+
+[Phản biện](SELF_REVIEW_R23.md) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r23/review_tables.md). Trên 560 đoạn Val từ 80 bản, shape23 so với A0 có ΔPQ −0,031705 và ΔSSIM +0,202503. Tỷ số clip −0,019968, cao nhất trong 15 thuộc tính là airy +0,032678. So với riêng sum23, khoảng SSIM dương. Cho phép toàn bộ 188 đối chứng ở cùng PQ cho chênh +0,000136 với khoảng 95% [−0,000212, +0,001042] trên 10.000 lượt có hỗ trợ. Không thể thay phép so đầy đủ bằng tương phản trực tiếp hoặc M1. Giữ cả kết quả bất lợi trên 214 đoạn có vang. Không đề cử và không chỉnh lại theo kết quả này.
+
+Đủ 15 vòng có quyết định cho 41 ứng viên. 211 phương án đăng ký từ R06 qua R31 gồm 184 phương án phân tích đủ, 20 ở R12 giữ kỹ thuật, ba ở R29 và bốn ở R31 chưa kết luận. Số phương án gồm cả đối chứng. Phiên học R31 đã được cấp, không phải lần học cấu hình V5 cuối.

@@ -200,3 +200,7 @@ Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp d�
 ## Kiểm mức và sai phân trong lúc tổng hợp R23
 
 [Đăng ký R31](SELF_REVIEW_R31_DESIGN.md) tận dụng GPU độc lập khi CPU tổng hợp R23 và dựng R29. Không xem điểm riêng để chỉnh mạng. Kiểm đầu vào X đúng bằng [biên nhận](SELF_REVIEW_R29_REFERENCE.md) rồi mới tổng hợp. Ưu tiên xác nhận ứng viên đủ điều kiện đầu tiên. Nếu không đạt, không thử lại hệ số của bộ giải. Đánh giá giới hạn của dự báo sai phân và phạm vi kết luận mà đối chứng cho phép.
+
+## Sau xét shape23
+
+[Phản biện](SELF_REVIEW_R23.md) phát hiện chênh dương khi bỏ riêng từng bản nhưng chưa đủ cận khi lấy mẫu lại và tối ưu lại đối chứng. Đưa cả hai kết quả vào bản thảo, phân biệt phép so trực tiếp với ước lượng tại cùng PQ. Không mở lại họ ràng buộc này. Tiếp tục đúng đăng ký R29 và R31, ưu tiên xác nhận nếu đủ điều kiện. Còn thiếu R29 trước khi khóa gói R30.
