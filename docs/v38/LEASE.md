@@ -554,3 +554,11 @@ screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifact
 R27 nhận 10:05:28, chủ gianghuongtruong. V1 CPU riêng tư không Internet. Kiểm lại kho số R25 đúng chủ, đủ 30 tệp và không cộng tác viên trước gửi và khi giữ [biên nhận](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json). Đã xác minh COMPLETE. Thời gian chương trình 12,167 giây. Không cấp READER hoặc gửi lại. Không cộng thành một biến thể phục hồi.
 
 10:43:11–29 VN. mean21 và inverse21 đã có mốc PQ 363/560 và 423/560. R26 tới blend26 243/560. Đây là tiến độ đã thấy trước khi ngắt luồng. Cả ba vẫn RUNNING khi kiểm API. Tên hai phiên R28 và screen14 chưa có ở hai chủ. Kiểm lại trên từng chủ trước khi lập phiếu.
+
+- 2026-12-16T10:49:34+07:00 vyonle/sc203-v38-screen14-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 28.81460 giờ GPU. SHA-256 56b0d6664cd8a2c1e577b814fd2dc56d89c2e4c99cefc64793959acf104ddb0f.
+
+- 2026-12-16T10:50:01+07:00 gianghuongtruong/sc203-v38-r28-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 8d424455de739962f9395110c2702b341d48480d11310139d7131af531d7b1cb.
+
+screen14 nhận 10:49:36 và R28 nhận 10:50:10 VN. Đã xác minh trực tiếp cả hai phiên riêng tư, v1, CPU, không Internet, không nguồn kernel hoặc cuộc thi. screen14 không gắn dữ liệu. R28 có đúng hai kho gianghuongtruong, một kho R25 ID 14438153 và kho R28 ID 14447960, không cộng tác viên. Kiểm SHA và tải hai gói kết quả đúng một lần. [screen14](../../artifacts/10_extension/v5/post_c3b/screen14/receipt.json) và [R28](../../artifacts/10_extension/v5/post_c3b/r28/receipts.json) đã COMPLETE, lần lượt 4,033 và 65,044 giây trong chương trình. Không có READER tạm.
+
+11:01 VN · inverse21 đã COMPLETE, kiểm đủ 560 đoạn, SHA gói và ba đầu ra. Thời gian trong chương trình 6.051,246 giây. P đủ bốn kết xuất. mean21 r2 đang chạy tại lần kiểm 11:01:25. Chưa cấp quyền cho bốn tài khoản tính khoảng cách.

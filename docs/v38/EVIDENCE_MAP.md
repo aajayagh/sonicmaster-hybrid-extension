@@ -313,3 +313,11 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R3 · Tiêu đề kỹ thuật
 
 [145 khối STREAMINFO](musopen_format.json) · 42 byte metadata mỗi tệp, chưa chạm điểm. Hai kênh khai báo, không kết luận stereo thực, chưa đo âm thanh. [Phản biện](SELF_REVIEW_MUSOPEN_HEADERS.md).
+
+## screen14 · Hai lựa chọn khác teacher
+
+[Biên nhận riêng](../../artifacts/10_extension/v5/post_c3b/screen14/receipt.json) · [Đầu ra](../../artifacts/10_extension/v5/post_c3b/screen14/result.json) · [Phản biện](SELF_REVIEW_SCREEN14.md). 84, 280, 560 dòng dựng ở 12, 40 và 80 nhóm, giữ hai đầu ra trên cả trường thuộc tính. Chưa chạm dữ liệu mới.
+
+## R28 · Quyết định giữa hai đầu ra R16
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r28/receipts.json) · [Đoạn và bảng gộp](../../artifacts/10_extension/v5/post_c3b/r28/result.json) · [Kiểm riêng](SELF_REVIEW_R28.md). Val đã xem, 80 bản và 560 đoạn. rise28 có chênh SSIM so 181 đối chứng +0,000261 [−0,000267, 0,000583], trượt clip. Kết quả âm, hai luật mới trên các tín hiệu đã có, không mở R3.

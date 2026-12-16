@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R20, 28/37 ứng viên đạt điểm, 4/37 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R21 và R26 chưa có kết quả gộp.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R28](SELF_REVIEW_R28.md), 28/38 ứng viên đã xét đạt điểm, 4/38 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R21 và R26 chưa có kết quả gộp.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -374,3 +374,11 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 [Phép chiếu đã đăng ký](SELF_REVIEW_R27_DESIGN.md) dùng lại điểm của 37 ứng viên trên 80 bản, 560 đoạn. Đối chiếu 3.694 cặp gồm X, A0 và M0-PCM24 trong từng tập tương ứng. [Bảng 37 dòng](../../artifacts/10_extension/v5/post_c3b/r27/projection.csv) đã kiểm với [biên nhận](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json). Mỗi nguồn mang đủ bảy đoạn trong 10.000 lần lấy mẫu ghép, seed 42. Không thêm biến thể hoặc huấn luyện.
 
 [Phản biện sau đo](SELF_REVIEW_R27.md) xác nhận hai trong bốn trường hợp giữ cận dưới SSIM dương và bảo đảm có đối chứng cùng PQ trong miền sai số chung. Khi xét thêm X, n100k5 có hai đầu +0,000829 và +0,006629, h100k5 có +0,000067 và +0,024723. g100k5 mất bảo đảm khớp, f100k5 có miền chứa 0. Đã biết các điểm trước khi lập R27. Giữ nguyên cận gốc và kết luận chính. Cả hai hệ giữ cận đều trượt tiêu chí điểm, chưa có đề cử.
+
+## screen14 · Hai đầu mút cố định
+
+[Đã đạt](SELF_REVIEW_SCREEN14.md) trên ma trận dựng cho ba cỡ 12, 40 và 80 nhóm. Mỗi cỡ đủ 182 hệ, 2.730 cặp hệ và thuộc tính, 30 tỷ số được đối chiếu sâu. Sai lệch tối đa bằng 0. Mỗi cỡ bác đủ 14 lỗi dựng. Chỉ kiểm kỹ thuật.
+
+## R28 · Hai mức hiệu chỉnh cùng một mạng
+
+[Đăng ký](SELF_REVIEW_R28_DESIGN.md) trước đo. [Phản biện riêng](SELF_REVIEW_R28.md) bác đề cử. rise28 trả trung vị 98/560 đoạn và khoảng ở 462 đoạn. So với A0, PQ giảm 0,037041, SSIM tăng 0,202836. So với 181 đối chứng ở cùng PQ, chênh SSIM chỉ +0,000261 [−0,000267, 0,000583], đủ 10.000 lượt có giao. Tỷ số clip 0,106087 vượt 0,05. Giữ đủ 80 bản, không dùng lần bỏ nguồn 1458848 để thay kết luận. Luật đảo trượt PQ, airy và boom. [Toàn bộ số](../../artifacts/10_extension/v5/post_c3b/r28/review_tables.md) có cả hiệu FAD gộp và tâm jackknife. Ghi hai chính sách mới, không có lần huấn luyện hoặc kết xuất mới.

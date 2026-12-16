@@ -1,0 +1,119 @@
+{
+  "stage": "two_endpoint_parity",
+  "protocol": "7abf5a2ef7704782353dc19e7793d7d2552061b8ffdcb251f10b5c8b6d4e6b5b",
+  "seed": 42,
+  "cases": [
+    {
+      "panel": "cd843bba7548838c2e49e46cb6c5b5e53f79e6c481490ea1b69d72616301b562",
+      "sources": 12,
+      "clips": 84,
+      "systems": 182,
+      "routes": 141,
+      "direct": 41,
+      "fields": 2730,
+      "ratios": 30,
+      "draws": 10000,
+      "immutable": true,
+      "sparse": [
+        0,
+        9,
+        10,
+        14
+      ],
+      "rejected": [
+        "cross_panel",
+        "cue_change",
+        "cue_invalid",
+        "decision",
+        "duplicate",
+        "error_change",
+        "fallback",
+        "legacy",
+        "mask_injection",
+        "missing_error",
+        "reopen",
+        "reversed",
+        "row_alias",
+        "wrong_block"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "cd843bba7548838c2e49e46cb6c5b5e53f79e6c481490ea1b69d72616301b562",
+      "sources": 40,
+      "clips": 280,
+      "systems": 182,
+      "routes": 141,
+      "direct": 41,
+      "fields": 2730,
+      "ratios": 30,
+      "draws": 10000,
+      "immutable": true,
+      "sparse": [
+        0,
+        9,
+        10,
+        14
+      ],
+      "rejected": [
+        "cross_panel",
+        "cue_change",
+        "cue_invalid",
+        "decision",
+        "duplicate",
+        "error_change",
+        "fallback",
+        "legacy",
+        "mask_injection",
+        "missing_error",
+        "reopen",
+        "reversed",
+        "row_alias",
+        "wrong_block"
+      ],
+      "worst": 0.0,
+      "passed": true
+    },
+    {
+      "panel": "cd843bba7548838c2e49e46cb6c5b5e53f79e6c481490ea1b69d72616301b562",
+      "sources": 80,
+      "clips": 560,
+      "systems": 182,
+      "routes": 141,
+      "direct": 41,
+      "fields": 2730,
+      "ratios": 30,
+      "draws": 10000,
+      "immutable": true,
+      "sparse": [
+        0,
+        9,
+        10,
+        14
+      ],
+      "rejected": [
+        "cross_panel",
+        "cue_change",
+        "cue_invalid",
+        "decision",
+        "duplicate",
+        "error_change",
+        "fallback",
+        "legacy",
+        "mask_injection",
+        "missing_error",
+        "reopen",
+        "reversed",
+        "row_alias",
+        "wrong_block"
+      ],
+      "worst": 0.0,
+      "passed": true
+    }
+  ],
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

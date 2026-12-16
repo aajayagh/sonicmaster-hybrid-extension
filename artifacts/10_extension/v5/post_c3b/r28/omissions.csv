@@ -1,0 +1,161 @@
+candidate,panel,omitted_recording,matched_gap,pq_gate,ssim_gate,kl_gate,failed_attributes,passed
+rise28,full,0,0.0002351832621336758,True,True,True,clip,False
+rise28,full,1,0.0002464465447328257,True,True,True,clip,False
+rise28,full,2,0.00025664976940198425,True,True,True,clip,False
+rise28,full,3,0.00023876700800429251,True,True,True,clip,False
+rise28,full,4,0.000253503842079561,True,True,True,clip,False
+rise28,full,5,0.0002957061404108563,True,True,True,clip,False
+rise28,full,6,0.0002440956745402012,True,True,True,clip,False
+rise28,full,7,0.0002312636015979752,True,True,True,clip,False
+rise28,full,8,0.00018469560945733043,True,True,True,clip,False
+rise28,full,9,0.00020999277861877275,True,True,True,clip,False
+rise28,full,10,0.000274006372531832,True,True,True,clip,False
+rise28,full,11,0.00023161504503388386,True,True,True,clip,False
+rise28,full,12,0.00025379193977637104,True,True,True,clip,False
+rise28,full,13,0.0002447335843155374,True,True,True,clip,False
+rise28,full,14,0.0002837882447793705,True,True,True,clip,False
+rise28,full,15,0.00024822508637833973,True,True,True,clip,False
+rise28,full,16,0.0002521673348151454,True,True,True,clip,False
+rise28,full,17,0.0002718249248795379,True,True,True,clip,False
+rise28,full,18,0.00025585071228695355,True,True,True,clip,False
+rise28,full,19,0.0003150355046664943,True,True,True,clip,False
+rise28,full,20,0.00025836979766846735,True,True,True,clip,False
+rise28,full,21,0.0002563460554347863,True,True,True,clip,False
+rise28,full,22,0.00023676594744026502,True,True,True,clip,False
+rise28,full,23,0.0002954971838762255,True,True,True,clip,False
+rise28,full,24,0.0002837838266903647,True,True,True,clip,False
+rise28,full,25,0.0002695357108942753,True,True,True,clip,False
+rise28,full,26,0.0002524727738227872,True,True,True,,True
+rise28,full,27,0.000309228728615496,True,True,True,clip,False
+rise28,full,28,0.00027335769306191526,True,True,True,clip,False
+rise28,full,29,0.0002378762680816937,True,True,True,clip,False
+rise28,full,30,0.000279605385254289,True,True,True,clip,False
+rise28,full,31,0.0002498228442793238,True,True,True,clip,False
+rise28,full,32,0.0002878613338901381,True,True,True,clip,False
+rise28,full,33,0.0002625266612468202,True,True,True,clip,False
+rise28,full,34,0.00027244527884640046,True,True,True,clip,False
+rise28,full,35,0.0002766320307900916,True,True,True,clip,False
+rise28,full,36,0.0002776025783208791,True,True,True,clip,False
+rise28,full,37,0.00023454159580238443,True,True,True,clip,False
+rise28,full,38,0.0002735577456128846,True,True,True,clip,False
+rise28,full,39,0.0002790898467699421,True,True,True,clip,False
+rise28,full,40,0.0002701461098868485,True,True,True,clip,False
+rise28,full,41,0.00024274520796996324,True,True,True,clip,False
+rise28,full,42,0.00025419249129410293,True,True,True,clip,False
+rise28,full,43,0.00022105450555631734,True,True,True,clip,False
+rise28,full,44,0.00027862192872551983,True,True,True,clip,False
+rise28,full,45,0.0002888960257719786,True,True,True,clip,False
+rise28,full,46,0.00023961449099163534,True,True,True,clip,False
+rise28,full,47,0.00023825910236496828,True,True,True,clip,False
+rise28,full,48,0.00026702774230369375,True,True,True,clip,False
+rise28,full,49,0.00022352080886933745,True,True,True,clip,False
+rise28,full,50,0.00030136411653169937,True,True,True,clip,False
+rise28,full,51,0.00027387983482307643,True,True,True,clip,False
+rise28,full,52,0.0002564123374314553,True,True,True,clip,False
+rise28,full,53,0.0002544199699514582,True,True,True,clip,False
+rise28,full,54,0.0002902723904186777,True,True,True,clip,False
+rise28,full,55,0.00023454759062757624,True,True,True,clip,False
+rise28,full,56,0.00022035039201273587,True,True,True,clip,False
+rise28,full,57,0.00028534230492516244,True,True,True,clip,False
+rise28,full,58,0.0002827745272219184,True,True,True,clip,False
+rise28,full,59,0.00026727962423178653,True,True,True,clip,False
+rise28,full,60,0.0002677321272075428,True,True,True,clip,False
+rise28,full,61,0.0002533537003747144,True,True,True,clip,False
+rise28,full,62,0.00026740241414757726,True,True,True,clip,False
+rise28,full,63,0.0002727091638536905,True,True,True,clip,False
+rise28,full,64,0.00026023943450570464,True,True,True,clip,False
+rise28,full,65,0.00026359150695498546,True,True,True,clip,False
+rise28,full,66,0.0002724812536709642,True,True,True,clip,False
+rise28,full,67,0.0002649687000558787,True,True,True,clip,False
+rise28,full,68,0.00025193696263237086,True,True,True,clip,False
+rise28,full,69,0.0002522205272473821,True,True,True,clip,False
+rise28,full,70,0.000301301282087052,True,True,True,clip,False
+rise28,full,71,0.0002781166497277665,True,True,True,clip,False
+rise28,full,72,0.00026652826755790837,True,True,True,clip,False
+rise28,full,73,0.0002325536443630316,True,True,True,clip,False
+rise28,full,74,0.0002766971700348675,True,True,True,clip,False
+rise28,full,75,0.00025221949391440734,True,True,True,bright clip,False
+rise28,full,76,0.0002622619461531972,True,True,True,clip,False
+rise28,full,77,0.0002563781090514361,True,True,True,clip,False
+rise28,full,78,0.0002705098968562858,True,True,True,clip,False
+rise28,full,79,0.00026890357307784996,True,True,True,clip,False
+reverse28,historical,0,-0.0004126266137546297,False,True,True,airy boom,False
+reverse28,historical,1,-0.0005052623185372029,False,True,True,airy boom,False
+reverse28,historical,2,-0.0004649973890782366,False,True,True,airy boom,False
+reverse28,historical,3,-0.0003655469820625923,False,True,True,airy boom,False
+reverse28,historical,4,-0.00047917830439159204,False,True,True,airy boom,False
+reverse28,historical,5,-0.00046386851743485114,False,True,True,airy boom,False
+reverse28,historical,6,-0.00046677576133624665,False,True,True,airy boom,False
+reverse28,historical,7,-0.000518728253280254,False,True,True,airy boom,False
+reverse28,historical,8,-0.0005177421105009294,False,True,True,airy boom,False
+reverse28,historical,9,-0.000492745729932631,False,True,True,airy boom,False
+reverse28,historical,10,-0.0003769235356727574,False,True,True,airy boom,False
+reverse28,historical,11,-0.0006353694982230707,True,True,True,airy boom,False
+reverse28,historical,12,-0.00046931162418650807,False,True,True,airy boom,False
+reverse28,historical,13,-0.0005216243854514468,False,True,True,airy boom,False
+reverse28,historical,14,-0.00048312390166360686,False,True,True,airy boom bright,False
+reverse28,historical,15,-0.0004428803094534972,False,True,True,airy boom,False
+reverse28,historical,16,-0.0004713797276443277,True,True,True,airy boom,False
+reverse28,historical,17,-0.0005354281569003305,False,True,True,airy boom,False
+reverse28,historical,18,-0.0003911724798989491,False,True,True,airy boom,False
+reverse28,historical,19,-0.00038511111903571926,False,True,True,airy boom,False
+reverse28,historical,20,-0.000504173278042308,False,True,True,airy boom bright,False
+reverse28,historical,21,-0.0005749898576479229,True,True,True,airy boom,False
+reverse28,historical,22,-0.00035258625457468273,True,True,True,airy boom,False
+reverse28,historical,23,-0.0005167980141217443,False,True,True,airy boom,False
+reverse28,historical,24,-0.0003885522621950299,False,True,True,airy boom,False
+reverse28,historical,25,-0.00040561568266317405,False,True,True,airy boom,False
+reverse28,historical,26,-0.00039037780783868214,False,True,True,airy boom,False
+reverse28,historical,27,-0.0004159209811029907,True,True,True,airy boom,False
+reverse28,historical,28,-0.0004301181696005907,False,True,True,airy boom,False
+reverse28,historical,29,-0.0004590224947701449,False,True,True,airy boom,False
+reverse28,historical,30,-0.00039098258336656144,False,True,True,airy boom,False
+reverse28,historical,31,-0.0003563941998906417,True,True,True,airy boom,False
+reverse28,historical,32,-0.0004202746536158264,True,True,True,airy boom,False
+reverse28,historical,33,-0.0004063804266459803,True,True,True,airy boom,False
+reverse28,historical,34,-0.00040889444436009725,True,True,True,airy boom,False
+reverse28,historical,35,-0.0004649998018331214,False,True,True,airy boom,False
+reverse28,historical,36,-0.0004469928366458431,False,True,True,airy boom,False
+reverse28,historical,37,-0.00041549000654073076,False,True,True,airy boom,False
+reverse28,historical,38,-0.0004532322349908302,False,True,True,airy boom,False
+reverse28,historical,39,-0.0004779571475587163,False,True,True,airy boom,False
+reverse28,historical,40,-0.0004398733408096378,False,True,True,airy boom,False
+reverse28,historical,41,-0.0005329648110163898,False,True,True,airy boom,False
+reverse28,historical,42,-0.0004414923943419913,False,True,True,airy boom,False
+reverse28,historical,43,-0.00038130280814996365,False,True,True,airy boom,False
+reverse28,historical,44,-0.0004411634986267732,False,True,True,airy boom,False
+reverse28,historical,45,-0.0004755110960293907,False,True,True,airy boom,False
+reverse28,historical,46,-0.000553394740821278,False,True,True,airy boom,False
+reverse28,historical,47,-0.0004430489974618368,False,True,True,airy boom,False
+reverse28,historical,48,-0.00036364588327275627,False,True,True,airy,False
+reverse28,historical,49,-0.0004372377246310011,False,True,True,airy boom,False
+reverse28,historical,50,-0.0004541798772188521,False,True,True,airy boom,False
+reverse28,historical,51,-0.0005219211498299625,False,True,True,airy boom,False
+reverse28,historical,52,-0.0004371693246018049,False,True,True,airy boom,False
+reverse28,historical,53,-0.00048493820589579073,False,True,True,airy boom,False
+reverse28,historical,54,-0.00044689043703283193,False,True,True,airy boom,False
+reverse28,historical,55,-0.0006417724011170689,False,True,True,airy boom,False
+reverse28,historical,56,-0.0004837644216826309,False,True,True,airy boom,False
+reverse28,historical,57,-0.0004725150688457136,False,True,True,airy boom,False
+reverse28,historical,58,-0.0004695585912983802,False,True,True,airy boom,False
+reverse28,historical,59,-0.00041282633965622484,True,True,True,airy boom bright,False
+reverse28,historical,60,-0.0004899195515384314,False,True,True,airy boom,False
+reverse28,historical,61,-0.00046928255570155564,True,True,True,airy boom,False
+reverse28,historical,62,-0.00039767450104433166,False,True,True,airy boom,False
+reverse28,historical,63,-0.0004089891094651854,False,True,True,airy boom,False
+reverse28,historical,64,-0.0004071603074938812,False,True,True,airy boom,False
+reverse28,historical,65,-0.0005174595639424462,False,True,True,airy boom,False
+reverse28,historical,66,-0.0004499882748805195,False,True,True,airy boom,False
+reverse28,historical,67,-0.00040348035526482917,False,True,True,airy boom,False
+reverse28,historical,68,-0.00043831730585797146,False,True,True,airy boom,False
+reverse28,historical,69,-0.0004796783885242517,False,True,True,airy boom,False
+reverse28,historical,70,-0.0004886616961617962,False,True,True,airy boom,False
+reverse28,historical,71,-0.0005066600117021869,False,True,True,airy boom,False
+reverse28,historical,72,-0.000478451916495537,False,True,True,airy boom,False
+reverse28,historical,73,-0.0005928537018599078,True,True,True,airy boom,False
+reverse28,historical,74,-0.0004539714410186635,False,True,True,airy boom,False
+reverse28,historical,75,-0.00041081070762460925,False,True,True,airy boom bright,False
+reverse28,historical,76,-0.000492315081824235,False,True,True,airy boom,False
+reverse28,historical,77,-0.00042189052963947926,False,True,True,airy boom,False
+reverse28,historical,78,-0.00043861236818987237,True,True,True,airy boom,False
+reverse28,historical,79,-0.000504962207687365,False,True,True,airy boom,False

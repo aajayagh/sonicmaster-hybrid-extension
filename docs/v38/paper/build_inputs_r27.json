@@ -1,0 +1,62 @@
+{
+  "method": "Two fresh homes and minimal TeX environments on one system. Final pdfTeX pass traced for each PDF, BibTeX names checked from the log and pinned style, paper inputs compared with Git. Not a cross-platform reproduction.",
+  "source_revision": "4b8a8c95d5e05890c1296b5a402f8e675b12491a",
+  "versions": {
+    "pdflatex": "pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+    "bibtex": "BibTeX 0.99e (TeX Live 2026)"
+  },
+  "receipt": {
+    "words": 142,
+    "citations": 25,
+    "main": {
+      "pages": 6,
+      "fonts": 19,
+      "sha256": "731c2c37880702d90cb7881b866ec05532b6650104a27971c255db33bd4a2761"
+    },
+    "supplement": {
+      "pages": 17,
+      "fonts": 19,
+      "sha256": "6d5698e6e05021d3c1c1905502c9c1ba9bfec04995d252c080d13b153fd69316"
+    },
+    "zip_bytes": 343167,
+    "zip_sha256": "3a0cefb2813b11c0a417efb6f414d4a3e11cfe1710a94903af752892378d0aba"
+  },
+  "usage": {
+    "main": {
+      "unique": 127,
+      "generated_tables_and_macros": 13
+    },
+    "supplement": {
+      "unique": 161,
+      "generated_tables_and_macros": 48
+    }
+  },
+  "groups": {
+    "source": {
+      "count": 76,
+      "sha256": "9d9d05b800c498510eb6669b614acc19fff7aefe5e4548604ced6f9df447dcb7"
+    },
+    "pinned": {
+      "count": 8,
+      "sha256": "453892059049dc983eb3c5f43a491124b8a65ddea8b4d2d4341e411fa0a2e2df"
+    },
+    "system": {
+      "count": 106,
+      "sha256": "553feaa74241fe247de0359931cb306093c14d8db10e5e7315ac9163f4171676"
+    },
+    "intermediate": {
+      "count": 3,
+      "sha256": "b302435202cbab8f19059dc51c2022a538ecb5aebee4a8d00bd092b25ea0c31c"
+    }
+  },
+  "dependencies": {
+    "ieeeconf.cls": "77950d4bb10945d218da497a94db5c880545ee5f0d9358f1cf0fbeac2d74ddc8",
+    "IEEEtran.cls": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+    "comment.sty": "27b76432648ff0c428cc0f435d9caa015880fb7d7fc02fbce45f284451a7e7ab",
+    "fonts/tfm/adobe/helvetic/phvr7t.tfm": "e89c14dfbc36a5cc623b83825876d6cdbd9c35263428fc397e27b3c4fa92a45c",
+    "fonts/vf/adobe/helvetic/phvr7t.vf": "f8441fd2119eb21953c2606b3de61b0326b615563e26d10e214abf816c6ae952",
+    "fonts/tfm/adobe/helvetic/phvr8r.tfm": "e05972adb91cb4c2abd829084aa5a08ab3f4b368c50f25aeb7df7d86ffe1f54f",
+    "fonts/type1/urw/helvetic/uhvr8a.pfb": "bb553b044d70f86c879229d4f9b6ae191176d21775f6746921165c877f4748d9",
+    "IEEEtran.bst": "314f0ece704568faf827011bac498650691b2b5ee06320720830e782416d5a5f"
+  }
+}

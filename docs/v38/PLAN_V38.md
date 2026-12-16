@@ -164,3 +164,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Hai mức can thiệp sau kiểm độ nhạy
 
 [R28](SELF_REVIEW_R28_DESIGN.md) có hai chính sách mới trên hai đầu ra R16 đã đo. So với nhóm đã hoàn tất qua T, X và luật đảo. Chỉ rise28 có thể được xét sau P, R23 có điều kiện và R26. [screen14](SELF_REVIEW_SCREEN14_DESIGN.md) dùng dữ liệu dựng độc lập để kiểm nhánh còn lại của quyết định. Trường hợp này không thể dùng đường mặc định trả A0 của screen13. Mỗi tài khoản có một việc riêng, điều phối nối tiếp. Không cần cấp quyền. [Bản thảo có R27](SELF_REVIEW_PROJECTION_DRAFT.md) vẫn thiếu bằng chứng xác nhận.
+
+## Sau R28
+
+Đóng phép chọn dấu điều biến. Tăng SSIM thô so với nhánh khoảng không đủ khi PQ cũng giảm. [Phân tích nguồn và biên](SELF_REVIEW_R28.md) còn cho thấy sự khác biệt giữa dấu của điểm bỏ từng bản và cận khi lấy mẫu lại. Đợi đủ kết quả P và R26 bằng cách tiếp tục kiểm dữ liệu, thủ tục và bản thảo. Nếu P trượt, thực hiện R23 theo đúng điều kiện. Xem xét liệu hai tác động đã nghiên cứu riêng ở R16 và R17 có kết hợp được trên tín hiệu liên tục hay không. Không mở vòng tiếp theo bằng cách đổi thêm ngưỡng trên R28.

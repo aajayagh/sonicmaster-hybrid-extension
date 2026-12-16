@@ -71,3 +71,5 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 [Thiết kế R28](SELF_REVIEW_R28_DESIGN.md) dùng 181 đối chứng, 182 chính sách khi tính ứng viên. Cần 41 đầu ra trực tiếp gồm X và 40 đầu qua T. Có 139 chính sách cũ và hai chính sách chọn giữa n100k5 và h100k5. Không mặc định đầu còn lại là A0. Tính lại dấu từ từng cặp X và A0 gốc khi được phép trên một tập mới. Không mang quyết định 560 đoạn, thứ tự hay mã đoạn Val sang xác nhận. Kiểm `scripts.v38.control_roster r28 --verify-cache` sau khi giao thức có trong Git. [Mô đun quyết định](../../scripts/v38/method28.py) chỉ nhận một vectơ thay đổi điều biến.
 
 [screen14](SELF_REVIEW_SCREEN14_DESIGN.md) khóa hai đầu theo thứ tự và dùng một vectơ điều biến mới theo mã đoạn. Chỉ cho phép đưa từ ngoài 139 mặt nạ của các luật cũ được tạo cho danh sách tương ứng. Không nhận mặt nạ của hai chính sách R28, không dùng X làm đầu trả về. Dữ liệu dựng chỉ kiểm việc gắn hàng và phép cộng, không mở R3.
+
+[Đối chiếu screen14](SELF_REVIEW_SCREEN14.md) đã đạt. Không coi việc ghép đúng hàng giả như xác minh thời điểm, nguồn, đặc trưng thực hay nhãn trên dữ liệu mới.
