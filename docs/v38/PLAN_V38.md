@@ -130,3 +130,9 @@ Lợi thế SSIM ở R18 xuất hiện tại mức PQ ngoài phạm vi M1. [Ph�
 ## Đối chiếu bên trong bản thu và lỗi trước chấm
 
 Giữ chỗ gộp T. Xử lý riêng [lỗi mean21](SELF_REVIEW_R21_REPAIR.md), không sửa bất kỳ phương án hay tiêu chí nào. Giữ R23 sau kết luận T và P. [R24](SELF_REVIEW_R24_DESIGN.md) là chẩn đoán phụ chỉ dùng bảng ẩn danh của R17 đã kiểm qua R22, không thêm phương án hoặc điều kiện chọn. Dùng CPU khác, không gắn kho, không cấp quyền. Ưu tiên xác nhận nếu có ứng viên.
+
+[Phản biện R24](SELF_REVIEW_R24.md) ủng hộ báo chênh lệch theo bản thu. Cần giữ tách biệt tần suất trong nhóm và chênh giữa hai nhóm. Trong bản chính thay câu so với tỷ lệ toàn bộ có chứa chính nhóm đó bằng so sánh giữa các phiên bản cùng bản thu. Giữ hai cách trọng số và hai mức biên ở phụ lục.
+
+## Sau T
+
+[Phản biện riêng](SELF_REVIEW_R20.md) bác đề cử. Giữ thứ tự P rồi R23 nếu đủ điều kiện. Xác minh lại các đối chứng chưa được cấp phiên. Bổ sung T và [đối chiếu trong bản thu](SELF_REVIEW_R24.md) vào bài. Không sửa trực tiếp theo bản có mẫu số lớn. Tới nay chưa mở xác nhận mới.

@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R18, 28/36 ứng viên đạt ngưỡng tuyệt đối, 4/36 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R18](SELF_REVIEW_R18.md) cho thấy lợi thế SSIM có thể nằm ở một mức PQ thấp hơn nhiều so với sàn của nhóm. R20 đã thu bốn trong năm kết xuất. R21 còn thiếu đối chứng.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R20, 28/37 ứng viên đạt điểm, 4/37 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R20](SELF_REVIEW_R20.md) trượt cả clip và cận SSIM. R21 còn thiếu đối chứng.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -324,3 +324,15 @@ Khi khớp cùng PQ trên 173 đối chứng, lợi thế SSIM +0,000600 [0,0003
 ### Cập nhật kỹ thuật trước khi gộp T
 
 Đã kiểm bốn kết xuất T, mỗi kết xuất đủ 560 đoạn. [Đối chứng mean21](SELF_REVIEW_R21_REPAIR.md) dừng trước bước chấm vì tệp nền không khớp SHA ở đoạn đầu. Không xem kết quả chưa gộp để ra quyết định. Đăng ký [R24](SELF_REVIEW_R24_DESIGN.md) để so các phiên bản của cùng bản thu, không thêm ứng viên. Tới R24 có 199 phương án đăng ký trong 19 vòng kể cả chẩn đoán và dự phòng. Số đã phân tích đầy đủ qua R18 vẫn là 164.
+
+## R24 · So trong cùng một bản thu
+
+[Kết quả](../../artifacts/10_extension/v5/post_c3b/r24/result.json) và [lượt phản biện](SELF_REVIEW_R24.md) cho thấy khi so e100k5 với power17, việc giảm sai số độ rộng đồng thời tăng sai số hiệp phương sai xuất hiện ở 53/81 phiên bản gắn nhãn stereo và 145/479 phiên bản còn lại. Tất cả đều là âm thanh hai kênh.
+
+Cho mỗi bản thu có cả hai trạng thái trọng số ngang nhau, tần suất là 0,6436 so với 0,3181. Trên 47 bản có đủ hai nhóm, hiệu +0,3255 [0,1825, 0,4573]. Yêu cầu cả hai thay đổi vượt 0,00001 thì hiệu +0,3450 [0,2048, 0,4831]. Không lần bỏ một trong 80 nguồn nào đảo dấu. Có 33 nguồn chỉ góp vào so sánh gộp. Giữ nguyên tất cả nguồn, 10.000 lượt ghép với seed 42. Đây là phân tích hậu kiểm sau R22, không tách tác động nhân quả, không bổ sung ứng viên hoặc làm bằng chứng xác nhận.
+
+## R20 · Đóng hướng phân bổ năng lượng theo thời gian
+
+**Không đề cử time20.** [Phản biện](SELF_REVIEW_R20.md) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r20/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json). Trên 80 bản thu, 560 đoạn, giữ đủ 178 đối chứng gồm A0, M0-PCM24 và các biến thể không bảo toàn hoặc không học. Ghép 10.000 lượt theo nguồn, seed 42. ΔPQ so A0 −0,045944 [−0,081210, −0,016368]. Điểm qua PQ, SSIM và KL. Tỷ số clip 0,579400 [−0,044603, 0,659103] trượt trần 0,05. Bỏ riêng 1458848 đảo quyết định tuyệt đối, không sửa điểm chính.
+
+Tại cùng mức PQ, ΔSSIM +0,000263 [−0,000899, 0,000640], đủ miền cả 10.000 lượt. Dấu dương khi lần lượt bỏ một nguồn không thay cận chính. M1 không có miền tại điểm gốc. Không quy lợi ích riêng cho cơ chế bảo toàn hoặc bộ học. [FAD](../../artifacts/10_extension/v5/post_c3b/r20/fad_intervals.csv) so A0 có khoảng phân vị của hiệu gộp [−0,071011, −0,048262]. Tổng 15 vòng qua R20 có 189 phương án đăng ký, 173 đo ít nhất một phần, 169 phân tích đầy đủ. Chưa tính P đang chạy hoặc R23 dự phòng. R22 và R24 không thêm phương án.

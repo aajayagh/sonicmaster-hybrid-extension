@@ -480,3 +480,33 @@ T đã thu và kiểm teacher20. mean21 có một yêu cầu HTTP 429 trước k
 - 2026-12-16T06:37:29+07:00 maitvng/sc203-v38-r21-inverse21-r1 · kiểm lại sau hai HTTP 429 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917.
 
 06:37:35 inverse21 nhận HTTP 429 lần thứ ba. Kiểm 06:37:52 với 268 phiên không có phiên mang tên này, tra trực tiếp trạng thái và metadata không trả kernel. Không có ACK hoặc tệp điểm. Giữ đủ ba ý định trong sổ. Không tự gửi lại cùng đợt.
+
+- 2026-12-16T06:39:44+07:00 gianghuongtruong/sc203-v38-r24-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 413853bbc4be3e40ea7869177f9ab1b38e3692932ea827be800f6ef324a3e46b.
+
+[R24](../../artifacts/10_extension/v5/post_c3b/r24/receipt.json) gửi lúc 06:39:46 sau xác minh d6ef4b2. Đã thu, kiểm v1 riêng tư, không Internet, không gắn kho, không cấp quyền. Thời gian đo trong worker 0,2430 giây, không có phiên lỗi. Không chấm thêm âm thanh.
+
+- 2026-12-16T06:42:35+07:00 maitvng/sc203-v38-r21-mean21-r2 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
+
+- 2026-12-16T06:51:45+07:00 hoangan269/sc203-v38-r20-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 37084fb3d5106607d973f14d9f7a168915e43dbb16c904149ce030c446c16956.
+
+- 2026-12-16T06:51:55+07:00 hoangan269/sc203-v38-r20-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 ea60b08b4f5e670699fac3a1aed207607ecabb1b876033299c9e0c3d9ac30d52.
+
+- 2026-12-16T06:52:28+07:00 doanemily/sc203-v38-r20-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 705e7e87175c490db8b161568de92fbd4d0c9b1ae360fb7638ccc3907023da01.
+
+- 2026-12-16T06:52:38+07:00 doanemily/sc203-v38-r20-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 6d81d4abc6873949eb96223a012ea9aa105ae91a46b71e933eb48e85fa16e5f2.
+
+- 2026-12-16T06:53:25+07:00 nthkhanh/sc203-v38-r20-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 c90ab6b5e8d38f2b7fee4c16a3b6074a841300be771ade276bdb5713e52747c6.
+
+- 2026-12-16T06:53:36+07:00 nthkhanh/sc203-v38-r20-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 bd2cde110960750a4d7bae3108222107461d543b021797b5a5049f789194a4ce.
+
+- 2026-12-16T06:54:06+07:00 hngnguynqucc/sc203-v38-r20-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 8bd6f30a8746d243325ccfca338e6ac8019613c2c1b2533c5dca399d42183d05.
+
+- 2026-12-16T06:54:13+07:00 hngnguynqucc/sc203-v38-r20-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 abd2c58680e7f64ea34384480ca39f9080efe6ad6976d80a417cbc6b1e2e48ab.
+
+mean21 r2 gặp HTTP 429 lúc 06:42:46, không ACK. Kiểm lại 06:43:29, không có trong danh mục 268 phiên, trạng thái và metadata không trả kernel. R20 đã kiểm đủ tám phần, SHA khác nhau và trọng số đúng thiết kế. [Biên nhận quyền](ACCESS.jsonl) ghi đủ bốn lần thu hồi và 403. Kiểm ở phía chủ sau khi thu phần 7, kho học và kho embedding riêng tư, không còn cộng tác viên.
+
+- 2026-12-16T06:57:01+07:00 maitvng/sc203-v38-r20-summary-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 0ae1073073e3d8e78e2aed3ce6b1a9ffbea983af751e4e9d044ff92791a133e3.
+
+- 2026-12-16T07:01:45+07:00 maitvng/sc203-v38-r21-mean21-r2 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
+
+[Chốt T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) đủ 17 phiên, sáu lần 403 và ba kho riêng trống quyền. Lúc 07:01:56 yêu cầu mean21 r2 sau đối chiếu vẫn nhận HTTP 429. Không tính là phiên. Chưa có ACK cho mean21 r2 hoặc inverse21.

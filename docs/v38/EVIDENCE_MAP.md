@@ -275,5 +275,13 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R21 lỗi trước chấm và câu hỏi R24
 
 - [Đối chứng mean21](SELF_REVIEW_R21_REPAIR.md) · Val phát triển 80 nguồn, 560 đoạn dự kiến. Đã kiểm kết xuất nền đầu tiên và dừng trước xử lý. Số đoạn chấm bằng 0. Không có khoảng, không thay kết quả từng hệ. [Dấu kiểm](../../artifacts/10_extension/v5/post_c3b/r21/failure_mean21.json).
-- [R24](SELF_REVIEW_R24_DESIGN.md) dùng bảng R17 đã chạm, giữ toàn bộ 80 nguồn và 560 đoạn. Câu hỏi là khác biệt trong bản thu. Chưa có số hoặc đề cử. Không phải dữ liệu xác nhận.
+- [R24](SELF_REVIEW_R24.md) · cùng 80 nguồn, 560 đoạn của R17. Trên 47 nguồn có cả hai nhóm, hiệu tần suất trong bản +0,3255 [0,1825, 0,4573], biên phụ +0,3450 [0,2048, 0,4831]. Mô tả dương sau R22, không thêm phương án. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r24/result.json).
 - [OpenMIC](SELF_REVIEW_OPENMIC.md) · siêu dữ liệu 20.000 khóa có sáu cặp cùng MD5 tệp đặc trưng, 0 cặp cùng MD5 Ogg. Kiểm kê toàn danh sách, không lấy mẫu, không tính KTC. Không dùng âm thanh hay chọn bản.
+
+## Đối chiếu bổ sung nguồn có giọng tách riêng
+
+[Biên nhận lịch sử EXT](r3_stems.json) · 100 tên, 94 bản được chuẩn bị, 6 ngắn, 0 lần chấm trong khâu chuẩn bị. Không tính thay cho phép chấm 40 bản MedleyDB ở bước sau. Cả 54 bản DSD cần làm rõ quyền. [MoisesDB](SELF_REVIEW_R3_STEMS.md) mới kiểm danh mục, không thống kê điểm, chưa có tập xác nhận.
+
+## R20 · Phân bổ năng lượng theo thời gian
+
+[Val sạch](../../artifacts/10_extension/v5/post_c3b/r20/result.json) · 80 bản, 560 đoạn đã chạm ở các vòng trước. [Kết quả](SELF_REVIEW_R20.md) âm. time20 so 178 đối chứng có ΔSSIM +0,000263 [−0,000899, 0,000640] ở cùng PQ. Clip 0,579400 [−0,044603, 0,659103] với 63 bản, 96 đoạn. [Đủ 179 hệ](../../artifacts/10_extension/v5/post_c3b/r20/policies.csv). Không dùng làm xác nhận.

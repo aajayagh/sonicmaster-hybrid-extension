@@ -132,6 +132,8 @@ def main():
             if round_id=='r17':
                 for file in ('r17_spatial','r17_costs','r17_components','r17_attribution','r17_width'):
                     assert file in (tmp/'supplement.tex').read_text()
+            if round_id=='r20':
+                assert 'r24_within' in (tmp/'supplement.tex').read_text()
             if round_id=='r21':
                 for file in ('r21_scaling','r21_interaction'):
                     assert file in (tmp/'supplement.tex').read_text()

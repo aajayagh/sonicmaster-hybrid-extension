@@ -349,6 +349,19 @@ def section(run, macros):
                               HStereo=fmt(result['guards'][expected]['stereo']['guard'],4),
                               HRight=fmt(100*full['mixture']['prob_right'],2),
                               HMatched=fmt(full['estimate'],6), HBound=fmt(full['conservative_lower'],6))
+            if run=='r20':
+                c=names[0]
+                delta=result['paired_contrasts'][c+'_minus_A0']['pq']
+                match=result['matched'][c]['simple']
+                violations=result['gates'][c]['violations']
+                macros.update(TPQChange=fmt(delta['estimate'],5),TPQInterval=interval_item(delta,'ci95',5),
+                              TMatched=fmt(match['estimate'],6),TBound=fmt(match['conservative_lower'],6),
+                              TMatchedCI=interval_item(match,'conditional_ci95',6),
+                              TGuardFailures=len(violations),TDirectSSIM=fmt(result['systems'][c]['ssim'],5))
+                for code,baseline in [('Free','free20'),('Mean','mean20')]:
+                    comparison=result['paired_contrasts'][c+'_minus_'+baseline]['ssim']
+                    macros['TAgainst'+code]=fmt(comparison['estimate'],6)
+                    macros['TAgainst'+code+'CI']=interval_item(comparison,'ci95',6)
             train=spec['train']
             for suffix,value in dict(Params=f"{train['parameters']:,}",Epochs=train['epochs'],Seed=train['seed'],
                                      Batch=train['batch'],Rate=train['lr'],Steps=jobs[0]['proof']['steps']).items():
@@ -1123,6 +1136,61 @@ def paired_stereo_counts(macros):
     return {'r22_events.tex':'\n'.join(values)+'\n'}
 
 
+def within_recording(macros):
+    """Add only a descriptive comparison from the committed R24 table."""
+    spec,rec,out=(committed('r24',stem) for stem in ('protocol','receipt','result'))
+    assert rec['protocol_commit']==rec['proof']['revision']==SOURCES['r24','protocol'][1]
+    assert rec['proof']['protocol']==out['protocol']==SOURCES['r24','protocol'][2]
+    assert rec['proof']['payload']==SOURCES['r24','result'][2]
+    assert rec['proof']['meta']==spec['clean_manifest']==spec['payload']['plans.json']
+    assert rec['remote']['private'] and not rec['remote']['internet'] and not rec['remote']['gpu']
+    assert rec['remote']['ref']==spec['compute']['ref'] and rec['remote']['version']==1
+    assert spec['parent']==out['parent']=={k:SOURCES['r22',k][2] for k in ('protocol','result','receipt')}
+    assert out['weights']==spec['weights']==rec['proof']['weights']==committed('r22','result')['weights']['all']
+    assert out['decision']==spec['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+    assert out['passed'] and out['constructed'] and out['new_variants']==0 and spec['alternatives']==[]
+    assert out['stage']==spec['stage']=='within_recording_stereo'
+    assert out['pair']==spec['pair']==['e100k5','power17']
+    assert out['draws']==spec['stats']['draws']==10000 and out['seed']==spec['stats']['seed']==42
+    domain=out['domain']
+    assert (domain['sources'],domain['clips'])==(macros['Sources'],macros['Clips'])
+    assert domain['both']==macros['CConflictSources'] and domain['only_tagged']==0
+    assert domain['tagged']==macros['CConflictDen'] and domain['other']+domain['tagged']==domain['clips']
+    assert out['primary_supported'] and out['stable_at_margin']
+    base,strict=out['cases']
+    assert base['total_hits']==macros['CConflictFull'] and base['tagged_hits']==macros['CConflict']
+    assert strict['tagged_hits']==macros['CConflictMargin']
+    assert [base['margin'],strict['margin']]==spec['margins']==[0.,1e-5]
+    rows=[]
+    for label,row in [('Signs',base),('Margin',strict)]:
+        stats=row['estimates']
+        assert row['max_drift']<=1e-12
+        for name,s in stats.items():
+            assert s['valid_draws']==out['draws'] and s['omissions']==domain['sources']
+            assert s['method']=='paired source BCa' and not s['constant'] and s['ci95'] is not None
+        main=stats['paired_gap']
+        assert main['ci95'][0]>0 and main['omit_min']>0 and main['omit_nonpositive']==0
+        for what,policy in [('Pooled','pooled_gap'),('Recording','paired_gap'),('Pairs','pair_weighted_gap')]:
+            values=[label,what]
+            if policy=='pair_weighted_gap':
+                values.extend([r'\textemdash',r'\textemdash'])
+            else:
+                for tag in ('tagged','other'):
+                    values.append(fmt(stats[policy.replace('gap',tag)]['estimate'],4))
+            effect=stats[policy]
+            values.extend([fmt(effect['estimate'],4),interval_item(effect,'ci95',4),
+                           fmt(effect['omit_min'],4),fmt(effect['omit_max'],4)])
+            rows.append(' & '.join(values)+LINE)
+    primary=base['estimates']['paired_gap']
+    sensitivity=strict['estimates']['paired_gap']
+    macros.update(CWithin=fmt(primary['estimate'],4), CWithinCI=interval_item(primary,'ci95',4),
+                  CWithinMargin=fmt(sensitivity['estimate'],4), CWithinMarginCI=interval_item(sensitivity,'ci95',4),
+                  CWithinClips=domain['paired_clips'],CWithinPairs=domain['discordant_pairs'],
+                  CUnmarked=domain['other'], CUnmarkedHits=base['other_hits'],
+                  CUnmarkedOnly=domain['only_other'], CUnmarkedMarginHits=strict['other_hits'])
+    return {'r24_within.tex':'\n'.join(rows)+'\n'}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -1142,13 +1210,23 @@ def generate(runs):
         files.update(concentration(macros))
     if 'r18' in runs:
         files.update(paired_stereo_counts(macros))
+    if 'r20' in runs:
+        files.update(within_recording(macros))
+        # Disclose other registrations made before the R20 outcome without assigning them scores.
+        p_count=committed('r21','protocol')['counting']
+        pending=committed('r23','protocol')['counting']
+        assert p_count['previous_registered']==macros['TRegistered']
+        assert pending['previous_registered']==p_count['registered_through_r21']
+        assert committed('r24','result')['new_variants']==0
+        macros.update(RegisteredToDate=pending['registered_through_r23'],
+                      PlannedP=p_count['new_variants'],PlannedShape=pending['new_variants'])
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1192,9 +1270,11 @@ def generate(runs):
     if 'r21' in runs:
         log+=['','P denotes two constrained power marginals. P uses the registered L level estimator. '
               'Interaction intervals use paired P resamples including the unconstrained L processor. '
-              'Residual and gain extrema refer to coefficient arrays before synthesis.']
+              'Residual and gain extrema refer to coefficient arrays before synthesis. The first unscored mean21 session and its registered replacement are recorded separately.']
     if 'r20' in runs:
-        log+=['','T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.']
+        log+=['','T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.', '',
+              'Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.', '',
+              'R21 and R23 protocol counts disclose later registrations in the snapshot through T. These are distinct from the measured comparisons.']
     if 'r16' in runs:
         log+=['','Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'

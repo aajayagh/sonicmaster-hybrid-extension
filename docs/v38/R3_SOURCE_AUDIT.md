@@ -178,3 +178,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Mã băm tệp và trường hợp bỏ sót khi so trùng
 
 [Kiểm riêng OpenMIC](SELF_REVIEW_OPENMIC.md) tái lập sáu cặp có cùng mã băm JSON đặc trưng trong khi không cặp nào có cùng mã băm Ogg. Chỉ một trong mười hai mã có trường giấy phép đang khảo sát. Kiểm trùng trên toàn danh mục trước khi xét từng điều khoản. Cần xác minh bằng phép so tín hiệu theo đoạn khi có giao thức. Giữ trạng thái chưa biết cho cửa sổ và giọng hát. Không mở nhạc, không xem nhãn từng bài, không chọn nguồn.
+
+## Bổ sung lịch sử 100 bản EXT và đối chiếu MoisesDB
+
+[Kiểm danh mục gốc](SELF_REVIEW_R3_STEMS.md) đã tìm ra sáu tên MedleyDB còn lại trong trường ineligible của biên nhận chuẩn bị. Cả sáu đều ngắn theo số khung đã lưu. 40 bản khác đã đo, 54 bản DSD có cờ chưa xác nhận quyền. MoisesDB có 47 nghệ sĩ theo mô tả, kho công khai đã kiểm chỉ liệt kê tài liệu, mã và bảng. Chưa mở nhạc, xác định cửa sổ, gửi biểu mẫu hoặc chọn đoàn hệ.

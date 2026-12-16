@@ -1,0 +1,9 @@
+# Bản phối và phần giọng bên ngoài
+
+- [SigSep, DSD100, mục Description và Download, kiểm năm 2026](https://sigsep.github.io/datasets/dsd100.html) và [SiSEC 2016](https://sisec.inria.fr/sisec-2016/2016-professionally-produced-music-recordings/) cùng nêu nguồn Mixing Secrets. [Hồ sơ MUSDB18-HQ năm 2019](https://zenodo.org/records/3338373) cung cấp mã MD5 của kho cụ thể. Mục tải xuống không thay xác nhận điều khoản của từng nguồn. Đọc riêng bảng ghi công và cờ quyền tại lần chuẩn bị EXT trước.
+- [Pereira và cộng sự, MoisesDB, 2023, §3 và §3.2](https://arxiv.org/abs/2307.15913v1) mô tả thu stereo, tách stem, phối cộng và không mastering. Các stem có thể lẫn tín hiệu từ nguồn khác. [Trang tác giả](https://music.ai/research/) nêu 240 bài của 47 nghệ sĩ và giới hạn mục đích nghiên cứu phi thương mại. [Tệp mô tả](https://github.com/moises-ai/moises-db/blob/1fbc5c784e24c6f0eb826d7ee782b53a5964b9b6/README.md) có mã băm riêng, phân biệt với hai kho SDX.
+- [Mã nguồn đã ghim, kiểm năm 2026](https://github.com/moises-ai/moises-db/blob/1fbc5c784e24c6f0eb826d7ee782b53a5964b9b6/moisesdb/track.py#L76-L160) cắt về độ dài nhỏ nhất trong stem và đệm không trước khi cộng giữa các stem. [Danh mục](https://github.com/moises-ai/moises-db/blob/1fbc5c784e24c6f0eb826d7ee782b53a5964b9b6/moisesdb/defaults.py#L8-L17) có cả bè và hợp xướng. Thiếu năng lượng cuối phần giọng có thể do đệm. Có stem giọng không có nghĩa là cả đoạn đều có hát.
+
+## Hệ quả
+
+[Đối chiếu của SC203](../docs/v38/SELF_REVIEW_R3_STEMS.md) giới hạn ở danh mục và biên nhận. Trước khi có ứng viên, không mở bài, đo năng lượng hoặc tải bảng bên thứ ba có cột điểm. Nếu có quyền và dữ liệu, cần khóa quy tắc xử lý độ dài không khớp, loại nguồn ngoài phạm vi, giới hạn mastering của bản phối đích, phép định danh giọng và thời điểm chọn cửa sổ trước khi sinh.

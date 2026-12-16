@@ -318,3 +318,7 @@ Kiểm hai nguồn đính chính riêng bằng `"$P" -B -m scripts.v38.fma_id3_c
 Kiểm `"$P" -B -m scripts.v38.openmic_collisions` với bộ đệm metadata nguyên gốc, so [biên nhận](openmic_collisions.json). Danh sách MD5 và SHA-1 chỉ được so trong cùng loại tệp. [R24](SELF_REVIEW_R24_DESIGN.md) ghim hàm tạo bảng R17 qua SHA đầu vào R22. Kiểm đăng ký bằng `"$P" -B -m unittest scripts.v38.test_r24_contract`. Chỉ chạy worker trong Kaggle theo quy tắc chủ duy nhất và biên nhận. Sau khi có kết quả, `scripts.v38.audit24` đối chiếu phạm vi, dấu, mức biên và SHA.
 
 [Khắc phục mean21](SELF_REVIEW_R21_REPAIR.md) chỉ cho phép phiên r2 sau khi xác minh Git và phiên r1 không có tệp đầu ra. `scripts.v38.test_r21_contract` kiểm gói gốc, SHA gói có chẩn đoán và định danh. Mọi số trong bài chỉ được lấy sau khi kết quả và biên nhận vào Git. Yêu cầu HTTP 429 không được tính là lần chạy.
+
+### R20 và R24 sau khi kiểm biên nhận
+
+[Biên nhận T](../../artifacts/10_extension/v5/post_c3b/r20/receipts.json) có năm kết xuất, ba mạng, tám phần và một lượt gộp. `scripts.v38.audit20` và `scripts.v38.report20` kiểm với kho riêng. Sau khi Git có số và sổ đã nối, dùng `python3 -B -S -m scripts.v38.eligibility --through r20` và `python3 -B -S -m scripts.v38.run_index --through r24 --check`. [R24](../../artifacts/10_extension/v5/post_c3b/r24/result.json) bổ sung bảng trong bản thu cho bài qua T. [Kiểm stem](SELF_REVIEW_R3_STEMS.md) cần kho metadata đã ghim và đúng Git của nhánh Bảo.
