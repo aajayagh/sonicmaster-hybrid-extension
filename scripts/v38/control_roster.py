@@ -49,7 +49,7 @@ def frozen_weights(last):
         committed('r26','protocol')
         require(spec['parent']['r16']['training']==SOURCES['r16','training'][2] and
                 spec['parent']['r26']['protocol']==SOURCES['r26','protocol'][2],'R29 prior bindings')
-    if last in ('r26','r29'):
+    if last in ('r26','r29','r31'):
         spec=committed('r26','protocol')
         training=committed('r26','training')
         require(training['protocol_commit']==SOURCES['r26','protocol'][1] and
@@ -59,6 +59,18 @@ def frozen_weights(last):
                 job['proof']['samples_sha']==spec['train']['samples_sha'] and training['permissions'][-1]['http']==403,
                 'waveform binding')
         weights['waveform26']=training['network']
+    if last=='r31':
+        spec=committed('r31','protocol')
+        early=committed('r31','training')
+        job,=early['jobs']
+        require(early['protocol']==SOURCES[last,'protocol'][2] and
+                early['protocol_commit']==SOURCES[last,'protocol'][1] and
+                early['permissions'][-1]['http']==403 and not early['permissions'][-1]['can_read'] and
+                early['network']==job['proof']['payload'] and job['proof']['exact_reload'] and
+                job['proof']['permutation_sha']==spec['train']['permutation_sha'] and
+                job['proof']['samples_sha']==spec['train']['samples_sha'] and
+                spec['inputs']['residual']==weights['paired'],'R31 training history')
+        weights['edges31']=early['network']
     return weights
 
 
@@ -74,12 +86,27 @@ def verify_cache(last='r15'):
     for role in ('fitpair','fitinput','fitteacher'):
         paths[role]=root/'r20/collected'/role/'network.npz'
     paths['waveform26']=root/'r26/collected/fit/network.npz'
+    paths['edges31']=root/'r31/collected/fit/network.npz'
     for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
+    if last=='r31':
+        direct,routes,_=registry('r29')
+        prior,rules,_=registry('r23')
+        spec=committed(last,'protocol')
+        fixed=committed('r30','protocol')
+        require(all(routes[k]==v for k,v in rules.items()),'R31 incompatible route')
+        historical=direct|prior|set(routes)
+        require(len(historical)==198 and sorted(historical)==fixed['universe'] and
+                spec['renders']==['local31','damp31','edge31','joint31'] and
+                spec['alternatives']==['joint31'] and spec['control_names']==fixed['universe']+spec['renders'][:-1],
+                'R31 full matched roster')
+        rendered=direct|prior|set(spec['renders'])
+        require(len(rendered)==61 and len(routes)==141 and rendered.isdisjoint(routes),'R31 panel coverage')
+        return rendered,routes,spec
     if last=='r29':
         direct,routes,prior=registry('r21')
         nets,other,net=registry('r26')
@@ -184,7 +211,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

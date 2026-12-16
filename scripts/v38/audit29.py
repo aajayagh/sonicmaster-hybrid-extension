@@ -7,7 +7,8 @@ from .audit26 import gate,interval_bounds,matched,validate_omissions
 from .common import D,read,digest,git,check
 from .dispatch import encode
 from .eligibility import evaluate
-from .history29 import BASE,INTERVAL,prior
+from .history29 import BASE,INTERVAL
+from .x_reference29 import verified_prior
 
 ARMS=trial.ARMS
 P=ARMS[-1]
@@ -159,7 +160,7 @@ def final():
     require(front['proof']['network_sha']==tech['network'] and
             stage['manifest']==tech['manifest']==back['source']['manifest'] and
             front['proof']['payload']==tech['render']==back['source']['render'],'payload handoff')
-    old,_,_=prior(cfg['inputs']['history'])
+    old,_,_=verified_prior(cfg)
     for arm,row in old['points'].items():
         fields=('pq','ssim','kl1000','fad_clap') if arm in (*FOCUS[:4],'X') else ('pq','ssim')
         require(all(abs(row[k]-data['systems'][arm][k])<=cfg['tolerances'][k] for k in fields),'point drift')

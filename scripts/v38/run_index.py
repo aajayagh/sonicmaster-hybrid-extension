@@ -520,6 +520,46 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r31':
+            early,_,early_hash=record(root+'/training.json')
+            check(len(systems)==4 and [x['proof']['role'] for x in systems]==['fit','local','joint','summary']
+                  and [x['remote']['ref'] for x in systems]==[t['ref'] for t in cfg['compute']['jobs']]
+                  and [x['remote']['gpu'] for x in systems]==[True,False,False,False]
+                  and all(j['proof']['revision']==reg for j in systems),'R31 assignment')
+            fit,left,right,summary=systems
+            check(early['jobs']==[fit] and early['protocol_commit']==reg and rec['training']==early_hash
+                  and early['protocol']==registration and early['gpu_seconds']==rec['gpu_seconds']==fit['proof']['elapsed']
+                  and 0<rec['gpu_seconds']<3600*cfg['compute']['gpu_hours_max'],'R31 training provenance')
+            check(fit['proof']['exact_reload'] and fit['proof']['parameters']==26457 and
+                  all(fit['proof'][k]==cfg['train'][k] for k in ('parameters','seed','samples_sha','train_sha',
+                      'epochs','steps','clips','permutation_sha')),'R31 training identity')
+            tech=result['technical']
+            check(early['network']==rec['network']==fit['proof']['payload']==tech['network']==summary['source']['network']
+                  and tech['passed'] and tech['weights']==cfg['weights']==summary['proof']['weights'],'R31 model and draws')
+            acl=rec['permissions']
+            check(acl==early['permissions'] and acl[2]['time']<=fit['time']<=fit['ack']<=acl[3]['time']
+                  and acl[-1]['http']==403 and not acl[-1]['can_read'] and acl[-2]['readers']==0
+                  and acl[1]['signature']==acl[-2]['signature'],'R31 access')
+            for j in (left,right):
+                role=j['proof']['role']
+                check(j['proof']['network_sha']==rec['network'] and j['proof']['arms']==cfg['groups'][role]
+                      and j['proof']['prior_sha']==cfg['inputs']['paired_exports']
+                      and j['proof']['model_sha']==cfg['inputs']['residual'] and 0<=j['proof']['dense_error']<=1e-10
+                      and j['proof']['payload']==tech['render'][role]==summary['source']['render'][role]
+                      and acl[-1]['time']<=j['time']<=j['ack']<=rec['stage']['time'],'R31 rendering')
+            lock,_,lock_sha=record(BASE+'/r30/bindings.json')
+            check(lock['protocol']==cfg['parent']['r30']['protocol'] and lock['weights']==cfg['weights']
+                  and lock['order']==cfg['inputs']['order'] and lock_sha==tech['prior']==summary['source']['prior']
+                  and rec['stage']['manifest']==summary['source']['manifest']==tech['manifest']
+                  and rec['stage']['private'] and rec['stage']['collaborators']==0 and rec['stage']['files']==9
+                  and rec['stage']['time']<=summary['time'],'R31 transfer')
+            check(cfg['alternatives']==['joint31'] and set(result['matched'])=={'joint31'} and
+                  cfg['control_names']==record(BASE+'/r30/protocol.json')[0]['universe']+cfg['renders'][:-1]
+                  and len(cfg['control_names'])==201 and set(result['systems'])==set(cfg['control_names'])|{'joint31'}
+                  and result['coverage']=={k:560 for k in cfg['renders']},'R31 panel')
+            for parent,binding in {**cfg['parent'],**lock['parent']}.items():
+                for key,value in binding.items():
+                    check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R31 parent binding')
         if name=='r29':
             check([j['proof']['role'] for j in systems]==['render','summary'] and
                   [j['remote']['ref'] for j in systems]==[j['ref'] for j in cfg['compute']['jobs']],
@@ -671,7 +711,7 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15','r16','r18','r20','r26','screen04')
+        mixed=name in ('r13','r15','r16','r18','r20','r26','r31','screen04')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
         if name in ('r15','r16','r18','r20'):
             stage='extraction' if name=='r15' else 'training'
@@ -792,9 +832,9 @@ def entries(through=None):
             if network_fit:
                 check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
                       name+' training assignment')
-            if name=='r26' and p['role']=='fit':
+            if name in ('r26','r31') and p['role']=='fit':
                 check(owner==cfg['train']['owner'] and p['samples_sha']==cfg['train']['samples_sha'],
-                      'R26 training identity')
+                      name+' training identity')
                 network_fit=True
             on_gpu=name=='screen04' or network_fit or is_fold or (name=='r15' and p['role']=='views')
             check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')

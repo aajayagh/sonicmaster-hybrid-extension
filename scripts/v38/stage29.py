@@ -12,7 +12,8 @@ from .common import D,R,read,save,digest,log
 from .dispatch import encode,sha
 from .round29 import ARMS,PROOF,TRANSFER,REDUCER,LOCAL,validate,paths,protocol
 from .r25_inputs import select_blobs
-from .history29 import BASE,index,prior
+from .history29 import BASE,index
+from .x_reference29 import verified_prior
 
 FOLDER=LOCAL/'stage'/TRANSFER.split('/')[1]
 INTENT=LOCAL/'values-intent.json'
@@ -22,7 +23,7 @@ VERIFIED=LOCAL/'values-verified.json'
 def frozen():
     proof=validate('render')
     cfg=read(R.parent/'r29/protocol.json')
-    scores,files,history=prior(cfg['inputs']['history'])
+    scores,files,history=verified_prior(cfg)
     path=paths('render')[-1]
     pq=read(path/'pq.json')
     measured=read(path/'spectral.json')

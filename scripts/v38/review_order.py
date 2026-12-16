@@ -3,8 +3,8 @@ import json
 from .eligibility import ROUNDS,require,trace
 from .make_tables import DATA,SOURCES,committed,git
 
-ORDER=('r20','r21','r23','r26','r28','r29')
-CANDIDATES=dict(r20='time20',r21='balance21',r23='shape23',r26='blend26',r28='rise28',r29='project29')
+ORDER=('r20','r21','r23','r26','r28','r29','r31')
+CANDIDATES=dict(r20='time20',r21='balance21',r23='shape23',r26='blend26',r28='rise28',r29='project29',r31='joint31')
 
 
 def classify(rows):

@@ -120,8 +120,15 @@ def protocol(remote=False):
            ('history29','round29','stage29','audit29','report29','test_r29_contract'))]
     for name,items in spec['parent'].items():
         paths.extend(str((RUN.parent/name/(field+'.json')).relative_to(ROOT)) for field in items)
+    # The release retains the original worker and input hashes, including the raw history.
+    from .x_reference29 import verify_release
+    updated=verify_release(rev,spec,tip if remote else None)
+    assert updated<=set(paths)
     for key in paths:
-        assert git('rev-parse',rev+':'+key)==git('hash-object',key)
+        if key not in updated:
+            assert git('rev-parse',rev+':'+key)==git('hash-object',key)
+            if remote:
+                assert git('rev-parse',tip+':'+key)==git('hash-object',key)
     pool=read(PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts']
     assert all(owner!='aajayagh' and pool[owner]['status']=='READY' and
                pool[owner]['bootstrap_pass'] is True for owner in OWNERS.values())

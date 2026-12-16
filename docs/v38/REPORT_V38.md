@@ -414,3 +414,7 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## screen17 · Thứ hạng khi chia lô
 
 [Kiểm trên bảng dựng](SELF_REVIEW_SCREEN17.md) với 12, 80 và 114 nguồn cho mỗi danh sách R23 và R29. Khi rủi ro bằng nhau, xếp hạng sai trên từng nửa có thể làm đổi mọi quyết định của hai luật R1_matched mà tổng số lần dùng hệ không đổi. Sáu ca qua kiểm, không có âm thanh hoặc kết luận chất lượng mới.
+
+## Thiết kế R31 và kiểm dữ liệu tham chiếu
+
+[Phép ghép X](SELF_REVIEW_R29_REFERENCE.md) giữ phép đo gốc. [R31](SELF_REVIEW_R31_DESIGN.md) có bốn phương án và một ứng viên. Khi đẩy giao thức sẽ có 211 phương án đã đăng ký từ R06 đến R31, trong đó 179 đã phân tích, 20 thuộc R12, 12 còn mở ở R23, R29 và R31. R30 là chẩn đoán. Chưa có quyết định mới cho V5.

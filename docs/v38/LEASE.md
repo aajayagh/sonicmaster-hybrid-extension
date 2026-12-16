@@ -630,3 +630,21 @@ R29 render r1 ACK 00:13:37 VN ngày 17/12. API xác minh v1 CPU riêng tư, khô
 - 2026-12-17T00:29:27+07:00 gianghuongtruong/sc203-v38-screen17-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 676c753c211c3be43e299f4cd569cc4f0874c609ad88cb1e6c7b0943881bf779.
 
 screen17 ACK 00:29:30 VN, COMPLETE. Đã kiểm [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen17/receipt.json) và [kết quả](../../artifacts/10_extension/v5/post_c3b/screen17/result.json). Một CPU riêng tư, không nguồn gắn kèm, không Internet, không quyền tạm. Không gửi lại.
+
+- 2026-12-17T01:44:34+07:00 hoangan269/sc203-v38-r23-part0-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 532f7f3b2fcd58dbc0e2407a2c8c3b5cea80869a46da75fa915a3dbcd4040f8c.
+
+- 2026-12-17T01:44:46+07:00 hoangan269/sc203-v38-r23-part4-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 22.99391 giờ GPU. SHA-256 bb6a56525d9551299adc11977170667e0cc41348470046bf53265d09a8445996.
+
+- 2026-12-17T01:45:35+07:00 doanemily/sc203-v38-r23-part1-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 426ed0ab94e142648d2284058066b3428f9e73adb8b73855121adfe73dbc15ef.
+
+- 2026-12-17T01:45:47+07:00 doanemily/sc203-v38-r23-part5-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 25.68390 giờ GPU. SHA-256 a20ade9d9114c922a9d9f53885d7e422d22f1ffa29ea2c702a6eb576da10cc3c.
+
+- 2026-12-17T01:47:47+07:00 nthkhanh/sc203-v38-r23-part2-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 c984f31f6bac7669efde9eb9d4d061caf3e42be72191da3499706262c94e41fa.
+
+- 2026-12-17T01:47:58+07:00 nthkhanh/sc203-v38-r23-part6-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 26.86586 giờ GPU. SHA-256 c730773dbf3c9c47171f7724e19de0de695c91f4f786ed3ed711f9babb7e5d2e.
+
+- 2026-12-17T01:48:40+07:00 hngnguynqucc/sc203-v38-r23-part3-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 704af03871ed62d5a637ba60022c0a80fec77350cf4ca46f47618ce6a20dc85a.
+
+- 2026-12-17T01:48:49+07:00 hngnguynqucc/sc203-v38-r23-part7-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 30.00000 giờ GPU. SHA-256 58a659e0e3eb320af474bbc8db9105e8b4e298e07fd5736e469dbe01d8debb96.
+
+- 2026-12-17T01:54:34+07:00 maitvng/sc203-v38-r23-summary-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 5eddae3119b79cbf50afa6f73531d5bf5013d9edb2903515fc8d800f7bb47d10.

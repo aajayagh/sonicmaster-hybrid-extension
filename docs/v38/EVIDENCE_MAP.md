@@ -341,3 +341,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [screen17](SELF_REVIEW_SCREEN17.md) · Kiểm chia lô có làm sai các quyết định phụ thuộc thứ hạng không. Bảng dựng 12, 80, 114 nguồn × 7, không nhạc. [Sáu ca](../../artifacts/10_extension/v5/post_c3b/screen17/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen17/receipt.json). Dấu hiệu nhận diện đúng cả hai luật khi cố ý chia sai. Chỉ kiểm kỹ thuật xác định, không CI hoặc nguồn xác nhận.
 
 - [R30](../../artifacts/10_extension/v5/post_c3b/r30/protocol.json) · Độ nhạy của cận so cùng PQ khi thay danh sách đối chứng và hiệu chỉnh sai số. Val đã dùng, 80 bản và 560 đoạn, dự kiến 42 ứng viên trong 198 hệ. [Khóa thiết kế](SELF_REVIEW_R30_DESIGN.md). Không thêm biến thể, chưa chạy hoặc có CI mới.
+
+- [R31](SELF_REVIEW_R31_DESIGN.md) · Học phân vị của mức và sai phân có dấu. SonicMaster train 420 bản, 2.940 đoạn. Val đã chạm 80 bản, 560 đoạn. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) có 201 đối chứng cho joint31, chưa đo, chưa có CI. Không dùng tập xác nhận.

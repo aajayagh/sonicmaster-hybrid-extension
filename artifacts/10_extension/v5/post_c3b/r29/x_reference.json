@@ -1,0 +1,29 @@
+{
+  "run_id": "r29",
+  "protocol_commit": "71329684d0ffed02493fdbbf984c94787e995c73",
+  "registration": "76388879212bf80bd242dd4bf8286c9232d04f16a24be3bb31540e2a6e125377",
+  "registered_vn": "2026-12-17T01:55:46+07:00",
+  "reason": "The archived X point in R26 has only three fields. Bind only its missing fad_clap from the previously registered R25 result after checking all shared values for exact equality.",
+  "scope": "Packaging and independent verification only. No change to the render or reduction programs, measurements, weights, decision, controls, budget or order.",
+  "render_job": "8f8c1286052005d2f5d4c0ae045edf908b1cd3d39e1115d7378c06530b37653b",
+  "r25": {
+    "protocol": "c2b416c6c658c187afe6793d08627a0116ba469b93c2a5ed963b6b9b0dafefcd",
+    "result": "3d41afed19c6da5b59c9d9facde77c5d5b5c982c2931051638b4b943c87b1aef",
+    "receipt": "e49d1cf079256e7a803a7005a7311f57711f8bb6744db019239d44b3f0842baf"
+  },
+  "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+  "before": "b66cff57917450d7b377de4d49b47434bd3335e018b1c916dd3636fdcf9c6465",
+  "after": "2d92685ee5df4eefd7da366672601b14d06e6aa5bc8a422fb75d23ff6fdf514c",
+  "original": {
+    "scripts/v38/round29.py": "4413721de7c6e48af4b8168c52d9bd5d9b278c6df5b5130ae6e9ff2be9e0470b",
+    "scripts/v38/stage29.py": "040b3e750508a3c75fe7cc1eb8c383284473f3a40a9286f3574d2850c389001d",
+    "scripts/v38/audit29.py": "7081b9d5243d6448fa8a796093d9ebce43209f22435e93a92701edea2c0c415c"
+  },
+  "implementation": {
+    "scripts/v38/round29.py": "261383412ec9a862d2fb38dcb149b3c0809b781ac38d8da7f1205dbc167f6dc0",
+    "scripts/v38/stage29.py": "3612ab2d0d8c7decff6e1f70b6481eea5c9156ba5c8df9df4a1e86697d002824",
+    "scripts/v38/audit29.py": "d675154a436947a8ae37bb6c5798efd24865bf7891305ac8d0d67b68eed775f3",
+    "scripts/v38/x_reference29.py": "34d0f5d5d5ca69e1edd5180dd30f57aa8620082901e4b9f6855bb9f94f71262a",
+    "scripts/v38/test_x_reference29.py": "0d4acc898476fde5b6fc8c6be6044c7a821cae61a858dd05dd526075499057b9"
+  }
+}
