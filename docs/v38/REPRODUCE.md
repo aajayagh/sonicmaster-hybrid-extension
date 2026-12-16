@@ -434,3 +434,11 @@ Xem [phản biện thiết kế](SELF_REVIEW_R28_DESIGN.md) và [giao thức](..
 ### Kiểm kỹ thuật bảo toàn quan hệ giữa hai kênh
 
 [screen15](SELF_REVIEW_SCREEN15.md) kiểm ma trận của từng dải. [screen16](SELF_REVIEW_SCREEN16_DESIGN.md) kiểm đường tổng hợp và PCM24. Dùng `"$P" -B -m unittest scripts.v38.test_screen15 scripts.v38.test_screen16` để kiểm liên kết, phân quyền, gói nguồn và biên nhận giả lập. Không thực thi hàm xử lý tín hiệu trên máy điều phối. Các mô đun screen15_dispatch và screen16_dispatch chỉ dùng qua ba thao tác build, submit, collect trong thư mục riêng, một phiên mỗi bản đăng ký. Sau khi COMPLETE, đọc hai tệp JSON bằng mô đun audit tương ứng. Không chạy lại phiên đã có.
+
+### Kiểm cập nhật mẫu ICME ngày 17/12
+
+Với bộ đệm riêng đã có, chạy `"$P" -B -c 'from scripts.v38.catalog_recheck import validate_sources; print(validate_sources())'` để đối chiếu URL, kích thước và SHA với [sổ nguồn](source_checks.csv). So các đoạn hướng dẫn trong r29-author.html với check28-icme-author.html. So nội dung thẻ pre sau khi bỏ khoảng trống hai đầu giữa r29-sps-template.html và icme27-kit. SHA của r29-sps-paper.pdf phải khớp trường inputs.conferencekit của [biên nhận](paper/template_comparison.json). Ở bản dựng forty-iso-09, main.log xác nhận ieeeconf v1.1, 10pt và chế độ ẩn danh. Các bước này không xác minh được từng byte của tệp lớp gốc.
+
+### Kiểm ghép đối chứng theo thứ hạng
+
+Kiểm [đăng ký screen17](../../artifacts/10_extension/v5/post_c3b/screen17/protocol.json) với `"$P" -B -m unittest scripts.v38.test_screen17`. Đối chiếu danh sách bằng control_roster riêng cho r23 và r29. Trên Kaggle, [mã thử](../../scripts/v38/screen17_worker.py) dùng các tham số và trường quan sát dựng. Kiểm [biên nhận](../../scripts/v38/screen17_audit.py) sau khi phiên đã hoàn tất. Không chạy lại hoặc ghép tệp của một ứng viên vào tập đối chứng của ứng viên khác.

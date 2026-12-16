@@ -83,3 +83,7 @@ Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuy
 ## Kế hoạch đối chứng R29
 
 [Thiết kế](SELF_REVIEW_R29_DESIGN.md) dùng 192 đối chứng và một ứng viên. [Sổ phụ thuộc](../../scripts/v38/control_roster.py) ghép 52 đầu ra trực tiếp, 139 luật có nhánh A0 và hai luật R28. Gồm mạng từ dạng sóng R26 và các mạng tới R20. Các đầu ra của R23 chưa được đo gộp lúc đăng ký nên không nằm trong biên cố định này. Không được dùng thứ tự, mã bản, mặt nạ hoặc thống kê Val để dựng lại dữ liệu R3. Chưa có đề cử.
+
+## Đối chứng phụ thuộc thứ hạng toàn tập
+
+[Kiểm thiết kế](SELF_REVIEW_SCREEN17_DESIGN.md) ghép danh sách riêng của R23 và R29 với [quy tắc tính mới](../../scripts/v38/fresh_panel.py). Trong mỗi lần áp dụng, ghim danh sách mã, thứ tự phá hòa, nguồn, tham số và bảng đặc trưng trước khi ghép điểm. Tính quyết định của cả tập một lần. Chỉ sau đó mới chia công việc theo đoạn. Hai luật R1_matched dùng thứ hạng chung. Tổng số đoạn giữ đúng chưa chứng minh từng đoạn được gắn đúng. X chỉ làm mẫu số ở R23, trong R29 còn là đối chứng. Phép thử không dùng nhạc và không thay đổi giao thức của hai vòng.

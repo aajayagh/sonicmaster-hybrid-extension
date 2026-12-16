@@ -24,3 +24,5 @@
 - 16/12 lúc 12:50:56 VN, goal chuyển từ ACTIVE về BLOCKED. Đã xác minh hai lần lúc 12:52, còn BLOCKED lúc 13:07. Công cụ chỉ cho người dùng hoặc hệ thống khôi phục. Đã báo Bảo. Đúng một lịch 15 phút còn ACTIVE, đã nhận lượt 12:51 và 13:06. Không tạo bản sao hoặc tự đổi trạng thái. Vẫn tiếp tục Kaggle và nghiên cứu.
 
 - ĐÃ KHÔI PHỤC ngày 16/12. API goal ACTIVE khi đối soát 23:45. Phát hiện lịch cũ PAUSED và bật lại đúng lịch đó lúc 23:46 theo §8, xác minh ACTIVE, một lịch, đúng chat và §12. Không cần Bảo thao tác. Các từ chối 429 của R23 đã có phiên tiếp theo. Lỗi mới ở log23 xảy ra trước khi chấm, đang xử lý riêng.
+
+- 17/12 lúc 00:10:48 VN, API goal chuyển về BLOCKED. Kiểm lại lúc 00:16 và 00:19 vẫn cùng trạng thái. Chưa có thông tin về nguyên nhân. Chỉ Bảo hoặc hệ thống có thể khôi phục goal hiện có. Đã báo Bảo. Lịch 15 phút vẫn ACTIVE ở đúng chat và đã có lượt 00:12. Giữ lịch này và làm tiếp R23, R29, kiểm đối chứng và yêu cầu trình bày.

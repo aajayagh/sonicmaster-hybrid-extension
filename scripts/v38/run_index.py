@@ -180,6 +180,8 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen17':
+            kind='cohort_routing'
         if name=='screen16':
             kind='stereo_roundtrip'
         if name=='screen15':
@@ -348,6 +350,24 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen17':
+            check(result['stage']==kind and result['constructed_only'] is True and
+                  result['performance_scored'] is False and result['proposed'] is None and
+                  cfg['split']=='constructed' and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg
+                  and cfg['registration']=={t:record(BASE+'/'+t+'/protocol.json')[2] for t in ('r23','r29')},
+                  'fresh routing scope')
+            check([(c['run'],c['sources']) for c in result['cases']]==
+                  [(t,n) for t in ('r23','r29') for n in (12,80,114)] and result['passed'] is True,
+                  'fresh routing coverage')
+            for c in result['cases']:
+                size=c['sources']*7
+                counts=(50,139,189) if c['run']=='r23' else (52,141,193)
+                check((c['direct'],c['routes'],c['policies'])==counts and c['clips']==size
+                      and c['plan']==cfg['panels'][c['run']] and c['checked']==2*size*counts[2]
+                      and c['split_disagreements']=={'R1_matched_k0':size,'R1_matched_k5':size}
+                      and c['rejected']==cfg['invalid_cases'] and c['passed'] is True,'key and shard checks')
         if name=='screen16':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and cfg['split']=='constructed'

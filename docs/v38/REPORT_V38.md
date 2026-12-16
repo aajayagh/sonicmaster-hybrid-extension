@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. Trong 37 ứng viên đầu, [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời. Cả hai đều trượt điểm. R23 đang chạy, chưa có kết quả gộp.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. Trong 37 ứng viên đầu, [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời. Cả hai đều trượt điểm. R23 và [R29](SELF_REVIEW_R29_DESIGN.md) đang chạy, chưa có kết quả gộp.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 

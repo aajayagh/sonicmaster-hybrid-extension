@@ -188,3 +188,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Phép so R29
 
 [Đánh giá thiết kế](SELF_REVIEW_R29_DESIGN.md) cho phép thực hiện song song sau khi cả năm vai trò R23 đã được cấp. Một CPU nguồn và một CPU tổng hợp nối tiếp, 12 giờ cộng dồn. Bảo toàn biên nhận từng phiên. Không dùng điểm riêng, không mở R3 trước khi R23 được giải quyết và ứng viên được phản biện. Nếu giả thuyết thất bại thì đóng hướng phân bổ này, không thử thêm ngưỡng co trên Val. Tiếp tục kiểm trùng và quyền cho R3 độc lập với các phiên đang chạy.
+
+## Điều phối phép so cho tập mới
+
+Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp dụng các đối chứng R1_matched cho dữ liệu mới. Ưu tiên thu các phiên R23 và R29, kiểm SHA trước điểm gộp và tách quyết định theo từng vòng. Phép thử dựng dùng một CPU riêng tư, không có điểm hoặc dữ liệu xác nhận. Không lấy thứ tự hay mặt nạ từ Val làm đầu vào xác nhận.

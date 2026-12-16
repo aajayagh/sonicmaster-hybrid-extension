@@ -622,3 +622,7 @@ screen16 COMPLETE, một phiên v1 CPU độc lập không mạng. [Biên nhận
 - 2026-12-16T23:53:03+07:00 maitvng/sc203-v38-r23-log23-r2 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b64dca333bc3c369697db792482a0e469e02a882a78787066f095d88ff70abb7.
 
 log23 r2 ACK 23:53:21 ngày 16/12. Đã xác minh qua API lúc 23:53:48 và 00:00:50, RUNNING, CPU v1 riêng tư, đúng SHA, không Internet, không cấp READER. Không gửi lại.
+
+- 2026-12-17T00:13:06+07:00 maitvng/sc203-v38-r29-render-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 8f8c1286052005d2f5d4c0ae045edf908b1cd3d39e1115d7378c06530b37653b.
+
+R29 render r1 ACK 00:13:37 VN ngày 17/12. API xác minh v1 CPU riêng tư, không Internet, đúng SHA và đầu vào. Kiểm kê 00:18:57–00:19:23 ghi nhận R23 log23 r2 và R29 render r1 RUNNING. Bốn chủ các phần FAD của R23 và chủ tổng hợp R29 đều trống lúc kiểm. Không cấp READER, không gửi trùng. Phải lấy lại kiểm kê và quota trước khi cấp phiên.

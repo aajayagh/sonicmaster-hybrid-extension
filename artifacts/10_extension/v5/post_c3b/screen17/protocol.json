@@ -1,0 +1,63 @@
+{
+  "id": "screen17",
+  "stage": "cohort_routing",
+  "split": "constructed",
+  "seed": 42,
+  "sizes": [
+    12,
+    80,
+    114
+  ],
+  "registration": {
+    "r23": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+    "r29": "76388879212bf80bd242dd4bf8286c9232d04f16a24be3bb31540e2a6e125377"
+  },
+  "panels": {
+    "r23": "c915df56a5266412e5d395f98d1726f531c58ac6e8d1e9598b9b69c97c754f35",
+    "r29": "3665229312ef9757ce328ab7e396d2db1930347a91517b23ea911f52143e566e"
+  },
+  "payload": {
+    "plans.json": "9350c02004213db6593c10ee292738b060dce128cff4e60f97dcd2ee17739794",
+    "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+    "scripts/v38/method10.py": "abaa628dc78a1ccf8d5fbe35aa495364beb77151d118a93def7f53759a15994f",
+    "scripts/v38/frozen_routes.py": "403018d27c25107bdc68f9b1515b116b5bea5e4b66f09ac9c14e8eacec30ac14",
+    "scripts/v38/method28.py": "040520bc5085d2d70c18233a6c72244930fcd6a1d2302c8fbbce7c9dc09baf13",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/fresh_panel.py": "d9d267ecc67cf807d9478d0c32187a1b43b5ad6d17c7dcc2f6d7aeea5d209125",
+    "scripts/v38/screen17_worker.py": "8c75c0424db33bc1d7d42d70ac826d77d4fae5b94819482dbf754ef597255f43"
+  },
+  "clean_manifest": "9350c02004213db6593c10ee292738b060dce128cff4e60f97dcd2ee17739794",
+  "invalid_cases": [
+    "boolean",
+    "candidate",
+    "duplicate",
+    "foreign_binding",
+    "foreign_parameters",
+    "label",
+    "mask",
+    "missing_direct",
+    "moved_features",
+    "mutation",
+    "nonfinite",
+    "partial",
+    "unknown",
+    "wrong_roster"
+  ],
+  "purpose": "Test fresh feature binding and global rank ties on the distinct R23 and R29 policy sets. No score, real model, music, input identity, previous decision or confirmation.",
+  "design": "Seven artificial observations per source. The first half has utility at least 0.5, the other half below 0.5. Dummy R1 scores tie. Bind the complete roster before score shards. Verify the full set twice, after input and per-output permutations. Compare a deliberately incorrect per-half rank to the whole-roster calculation.",
+  "pass_rule": "Exact keyed assignment in each cell. Only R1_matched_k0 and R1_matched_k5 must disagree in every row with the incorrect shortcut. Reject all invalid cases. Fail closed on discrepancy. This check grants no selection or permission to access a new cohort.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen17-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T00:25:56+07:00"
+}
