@@ -1,0 +1,105 @@
+{
+  "id": "screen15",
+  "stage": "covariance_parity",
+  "split": "constructed",
+  "seed": 42,
+  "plans": [
+    [
+      "silence",
+      73
+    ],
+    [
+      "singleton",
+      73
+    ],
+    [
+      "mono",
+      73
+    ],
+    [
+      "antiphase",
+      73
+    ],
+    [
+      "quadrature",
+      73
+    ],
+    [
+      "one_channel",
+      73
+    ],
+    [
+      "real_pair",
+      73
+    ],
+    [
+      "nearly_mono",
+      73
+    ],
+    [
+      "sparse",
+      73
+    ],
+    [
+      "unchanged",
+      73
+    ],
+    [
+      "constant",
+      73
+    ],
+    [
+      "tonal",
+      73
+    ],
+    [
+      "diffuse",
+      73
+    ],
+    [
+      "saturating",
+      4
+    ],
+    [
+      "wide",
+      32768
+    ]
+  ],
+  "invalid": [
+    "shape",
+    "length",
+    "empty",
+    "real",
+    "complex",
+    "range",
+    "nan",
+    "infinite"
+  ],
+  "payload": {
+    "plans.json": "46f92046ab8f72f44377f669a04d931d5220ef515ece94a232853e4e19383bda",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/screen15_worker.py": "563cf913fda46d9ca05d83879a3c96dda4e056c4ecde7afc9e876fe9a056be72"
+  },
+  "clean_manifest": "46f92046ab8f72f44377f669a04d931d5220ef515ece94a232853e4e19383bda",
+  "hypothesis": "A common power change can match the proposed band energy and preserve the initial trace-normalized complex stereo covariance before synthesis, without forcing constant gains on nondegenerate inputs.",
+  "method": "Energy-weighted projection in centered coordinates by thin SVD at absolute cutoff 1e-10. Contract along the ray from the desired average power gain until all gains are inside +/-4 dB. Identity on silence. No claim of optimality after contraction.",
+  "reference": "Independent uncentered real Hermitian entries, pivoted QR via gelsy at 1e-10 and 54 bisections for the scalar bound. Check reapplication in complex coordinates and the float32 amplitude cast.",
+  "tolerance": 1e-08,
+  "cast_tolerance": 1e-06,
+  "decision": "All 15 constructed cases at tolerance for energy, unit covariance Frobenius discrepancy, reference, exchange, level, permutation, replay and silence. Check expected gains on degenerate cases and contraction 0.75 on the four-bin case. Diffuse, wide and saturating panels require range >1e-4 and correction >1e-6. All 8 malformed fixtures must be rejected. Any failure prevents use pending review.",
+  "scope": "No recordings, datasets, old scores, models, closed splits, candidate, training, inverse synthesis or performance claims. No change to ongoing R23. No confirmation or selection.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen15-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-16T12:25:53+07:00"
+}

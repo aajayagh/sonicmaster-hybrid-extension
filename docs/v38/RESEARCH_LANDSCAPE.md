@@ -140,3 +140,7 @@ Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đ
 [Động cơ](../../learn/v38_40_modulation_switch.md) và [phản biện R28](SELF_REVIEW_R28_DESIGN.md) xét hai phép sửa cùng mạng, không học thêm. Cặp quy tắc bù nhau có thể cải thiện một chỉ số bằng cách tập trung vi phạm ở ít bản. Cần so cả hai hướng với hai đầu cố định, biên đầy đủ và bỏ từng bản. Một CPU tối đa một giờ từ dữ liệu số đã có. Chỉ chiều đăng ký trước được xét, trượt thì không đổi dấu.
 
 Kiểm 10:36 VN ngày 16/12. [Trang chủ](https://2027.ieeeicme.org/), [FAQ](https://2027.ieeeicme.org/about/general-faq) và [hướng dẫn tác giả](https://2027.ieeeicme.org/authors/initial-author-instructions) khớp mã băm đã lưu. Chưa xác minh phiếu review 2027. [Mẫu của ICASSP 2027](https://cmsworkshops.com/ICASSP2027/papers/PaperFormat/Template.tex) gọi article và spconf. Gói ZIP của kỳ đó không xác minh được lớp ieeeconf của ICME. Không thay mẫu ICME. Xem [danh mục](source_checks.csv).
+
+## Thay đổi tương quan stereo khi hiệu chỉnh phổ
+
+[Phân tích ba tọa độ của ma trận chuẩn hóa](../../learn/v38_41_covariance_gain.md) dựa trên [R16](SELF_REVIEW_R16.md) và [R17](SELF_REVIEW_R17.md). Kiểm trước khả năng giữ cấu trúc kênh của tín hiệu nền trong mỗi dải mà vẫn thay đổi phân bố công suất. [screen15](SELF_REVIEW_SCREEN15_DESIGN.md) dùng một CPU riêng tối đa một giờ. Đóng hướng nếu nghiệm phụ thuộc hoán vị kênh, không giữ ràng buộc hoặc chỉ trả được hệ số hằng trong các ca bắt buộc. Không tuyên bố tính nhất quán sau phép nghịch.

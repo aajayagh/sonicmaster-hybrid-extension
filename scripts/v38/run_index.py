@@ -180,6 +180,8 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen15':
+            kind='covariance_parity'
         if name=='screen14':
             kind='two_endpoint_parity'
         if name=='screen13':
@@ -333,6 +335,20 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen15':
+            check(result['stage']==kind and result['constructed_only'] is True
+                  and result['performance_scored'] is False and result['proposed'] is None
+                  and cfg['split']=='constructed' and cfg['compute']['jobs']==1
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg
+                  and rec['proof']['gpu'] is False,'covariance scope')
+            cases=result['cases']
+            check([[c['kind'],c['count']] for c in cases]==cfg['plans'] and len(cases)==15
+                  and result['passed'] is (all(c['ok'] for c in cases) and result['rejected']==cfg['invalid']),
+                  'covariance fixture ledger')
+            check(all(max(c['errors'].values())<=cfg['tolerance'] and c['cast']<=cfg['cast_tolerance']
+                      for c in cases if c['ok']),'covariance errors')
         if name=='screen12':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and rec['proof']['meta']==cfg['clean_manifest']

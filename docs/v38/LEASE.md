@@ -600,3 +600,7 @@ R21 summary đủ SHA. R26 xác minh render và summary COMPLETE, dùng hai kho 
 - 2026-12-16T11:47:46+07:00 maitvng/sc203-v38-r23-median23-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 050da3f7aba5fa21dc7b04c41c47dcf0cc3e1c910ea01b63c344c60f472cd740.
 
 Đối soát 12:15 VN ngày 16/12. sum23 r2 nhận lúc 11:45:40, phiên CPU riêng tư v1, trùng nguồn của log23, đã qua điểm lỗi cũ. shape23 r1 và sum23 r2 đều đã ghi 560 đoạn và còn chạy. median23 r1 nhận HTTP 429 lúc 11:47:55, không có Retry-After. Xác minh riêng danh mục, trạng thái và metadata. Không có phiên cho log23, median23 hay plain23. Tổng bốn CPU hoạt động trên chủ, bao gồm hai công việc SC203 khác. Chưa cấp READER. Bốn tài khoản dự kiến cho phần FAD đều không có công việc hoạt động ở lần kiểm 12:02–12:03. Phải kiểm lại từng lần trước khi cấp.
+
+- 2026-12-16T12:28:49+07:00 maitvng/sc203-v38-r23-plain23-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 105f6cfb49af9df8344636ce77895a1086cb7c76298655ce7afdbfaea9b76a8d.
+
+Đã xác minh plain23 r1 nhận lúc 12:29:01, RUNNING lúc 12:29:27, v1 riêng tư đúng SHA và cùng tập đầu vào với log23. Lúc 12:29:43 có năm CPU hoạt động, ba của R23 và hai công việc SC203 khác. Không còn chỗ trống, không gửi tiếp trên chủ này khi chưa giảm tải. Hai phiên đầu đã dựng và đo phổ đủ 560 đoạn, còn chạy PQ. Không có điểm của R23 trong bài.

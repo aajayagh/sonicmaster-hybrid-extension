@@ -426,3 +426,7 @@ Xem [phản biện thiết kế](SELF_REVIEW_R28_DESIGN.md) và [giao thức](..
 - [R21](SELF_REVIEW_R21.md) đủ dữ liệu và biên nhận, đã chạy audit21 và report21. Giữ một lần gián đoạn ở mã băm đầu tiên cùng toàn bộ lịch sử các yêu cầu không được cấp phiên. Bốn quyền đều thu hồi và kiểm ở cả hai phía. Không tạo lại quyền.
 - [R26](SELF_REVIEW_R26.md) đã chạy audit26 final, report26 và report26 --check. Thời gian huấn luyện tách khỏi kết xuất và phân tích. Dùng `python3 -B -S -m scripts.v38.eligibility --single r26` sau commit. Không dùng --through r26 khi R23 chưa có kết quả.
 - [R23](SELF_REVIEW_R23_REPAIR.md) có một phiên sum23 dừng trước xử lý và hai lần log23 chưa được cấp. Chỉ tiếp tục theo đúng biên nhận sau khi kiểm xác thực. Dùng `"$P" -B -m unittest scripts.v38.test_recovery23 scripts.v38.test_r23_contract`. Không đưa ghi chép máy chủ vào Git. Không thay điều kiện trước khi ước lượng.
+
+### Đối chiếu đầu vào của bản 40 ứng viên
+
+[Biên nhận của 1bd800a](paper/build_inputs_r28.json) được tạo bằng `python3 -B -S -m scripts.v38.paper_inputs forty-iso-07 forty-iso-08 --new-record r28` sau khi đã lưu mã. Không tạo lại biên nhận đó. Với hai bản vừa dựng ở phần đầu, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-forty-01 verify-forty-02 --check-record r28`. Đã đối chiếu trên 08 và 09. Trên cùng hệ thống có 91 tệp nguồn, 8 phụ thuộc ghim và 106 tệp hệ thống. Không suy ra khả năng tái lập trên máy khác.
