@@ -608,3 +608,13 @@ R21 summary đủ SHA. R26 xác minh render và summary COMPLETE, dùng hai kho 
 - 2026-12-16T12:31:13+07:00 gianghuongtruong/sc203-v38-screen15-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 90da6c926f4a4069f69d74039b6f0f711306315b724b8db9ae437e82739af827.
 
 screen15 COMPLETE, v1 CPU riêng tư, không mạng, không kho hoặc phiên gắn kèm. Đã kiểm mã băm và lưu [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen15/receipt.json) cùng [kết quả](../../artifacts/10_extension/v5/post_c3b/screen15/result.json). Không phát sinh quyền. Không gửi lại.
+
+- 2026-12-16T12:42:58+07:00 gianghuongtruong/sc203-v38-screen16-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 ebc7fedcf9ada85213eb4798a82789fee96203449988720efc97211f7f95e20d.
+
+screen16 COMPLETE, một phiên v1 CPU độc lập không mạng. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen16/receipt.json) và [số liệu dựng](../../artifacts/10_extension/v5/post_c3b/screen16/result.json) đã khớp. Không quyền đọc hay kết nối dữ liệu. Không gửi lại.
+
+- 2026-12-16T13:08:12+07:00 maitvng/sc203-v38-r23-log23-r1 · sau kiểm khả năng cấp phiên · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652.
+
+- 2026-12-16T13:20:38+07:00 maitvng/sc203-v38-r23-median23-r1 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 050da3f7aba5fa21dc7b04c41c47dcf0cc3e1c910ea01b63c344c60f472cd740.
+
+Đối soát 23:47 VN ngày 16/12. Đã kiểm đủ biên nhận và tệp của shape23 r1, sum23 r2, median23 r1 và plain23 r1. log23 r1 đã được cấp sau hai lần từ chối nhưng dừng trước điểm, không có tệp đầu ra. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r23/failure_log23.json). Hai lượt chạy lỗi không báo thời lượng, dự phòng tổng 7.200 giây. Không có quyền R23 tạm thời.

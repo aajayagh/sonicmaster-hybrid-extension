@@ -180,3 +180,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Phân biệt miền hệ số và đầu ra
 
 [Phép chiếu](SELF_REVIEW_SCREEN15.md) đã qua kiểm số học trên mảng dựng. [Kiểm đường biến đổi](SELF_REVIEW_SCREEN16_DESIGN.md) thử trên dạng sóng dựng bằng FFT và FLAC trong bộ nhớ. Các giới hạn kỹ thuật bất biến. Không xếp hạng các cách chỉnh theo các hệ số dựng. Trước khi thử trên nhạc cần kiểm nguồn R15, tái tạo b100k5 của R17, dùng mạng R16 đã đóng băng và đặt giả thuyết riêng về tác động sau tổng hợp. So trực tiếp với cùng đề xuất chưa ràng buộc và hệ số hằng, cùng các đối chứng qua đường biên. Không làm chậm việc cấp hai phiên còn lại của R23.
+
+## Sau kiểm đầu ra và đối chứng R23
+
+[screen16](SELF_REVIEW_SCREEN16.md) đạt kiểm kỹ thuật. Không suy ra hiệu quả trên nhạc. Bốn trong năm vai trò R23 đã qua kiểm đầu ra. Ưu tiên [log23](SELF_REVIEW_R23_LOG.md) và giữ nguyên số đối chứng. Chỉ cho phép R29 chạy sau khi xác minh trạng thái năm vai trò R23 theo đăng ký. Không đọc điểm riêng hoặc chọn lại khi thiếu đối chứng.

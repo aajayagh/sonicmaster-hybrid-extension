@@ -95,7 +95,7 @@ def protocol(remote=False):
 
 def job(key):
     assert key in KEYS
-    slug='sc203-v38-r23-'+key+('-r2' if key==recovery.ROLE else '-r1')
+    slug='sc203-v38-r23-'+key+('-r2' if key in recovery.FIXES else '-r1')
     owner=PRIMARY
     idx=None
     if key in RENDERS:
@@ -128,7 +128,7 @@ def receipt(key):
 
 
 def pin_file(key):
-    return LOCAL/'pins'/(key+('-r2' if key==recovery.ROLE else '')+'.json')
+    return LOCAL/'pins'/(key+('-r2' if key in recovery.FIXES else '')+'.json')
 
 
 def original_files(spec):
@@ -284,9 +284,9 @@ os.chdir(base)
 sys.path.insert(0,str(base))
 runpy.run_module({j['entry']!r},run_name='__main__')
 """
-    if key==recovery.ROLE:
-        plan=recovery.verify_fix(True)
-        assert sha(code.encode())==plan['old_hash'] and buildinfo==read(LOCAL/'pins/sum23.json')['source']
+    if key in recovery.FIXES:
+        plan=recovery.verify_fix(True,key)
+        assert sha(code.encode())==plan['old_hash'] and buildinfo==read(LOCAL/'pins'/(key+'.json'))['source']
         code=recovery.wrap(code)
         assert sha(code.encode())==plan['new_hash']
     assert len(code.encode()) < 900000
@@ -309,8 +309,8 @@ def audit(key):
     pin=read(pin_file(key))
     assert pin['job']==j and pin['sha']==digest(folder/'kernel.py') and pin['meta']==digest(folder/'kernel-metadata.json')
     packed=unpack((folder/'kernel.py').read_bytes())
-    if key==recovery.ROLE:
-        plan=recovery.verify_fix()
+    if key in recovery.FIXES:
+        plan=recovery.verify_fix(role=key)
         old=LOCAL/'packages'/plan['old_ref'].split('/')[1]/'kernel.py'
         assert pin['sha']==plan['new_hash'] and pin['build']==plan['build']
         assert unpack(old.read_bytes())==packed
@@ -351,7 +351,8 @@ def prior_clearance():
 
 
 def submit(key, *, retry=False, capacity=False):
-    assert not capacity or (not retry and key==recovery.REFUSED)
+    assert not capacity, 'The only capacity request was admitted under the original log23 reference'
+    assert not retry or key not in recovery.FIXES, 'A repair is a single submission'
     protocol(True)
     prior_clearance()
     j=job(key)
@@ -374,15 +375,10 @@ def submit(key, *, retry=False, capacity=False):
                        for k in prior_round.RENDERS)
         current, live, snap=inventory(api,owner,folder=LOCAL)
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
-        if key==recovery.ROLE:
-            recovery.old_session(api,current)
-        if capacity:
-            assert not recovery.pending().exists() and recovered(key).is_file()
-        else:
-            assert not recovered(key).exists()
-        if capacity:
-            recovery.verify_pending(api,current)
-        elif retry and key in ('median23','plain23'):
+        if key in recovery.FIXES:
+            recovery.old_session(api,current,key)
+        assert not recovered(key).exists()
+        if retry and key in ('median23','plain23'):
             assert recovery.verify_control_refusal(api,current,key)==1
         elif retry:
             failed=read(LOCAL/'rate-limited'/j['slug'])
@@ -402,10 +398,6 @@ def submit(key, *, retry=False, capacity=False):
                 recovery.verify_unassigned(api,j)
         for p in (LOCAL/'jobs').glob('*'):
             req=read(p)
-            if owner==PRIMARY and p==receipt(recovery.REFUSED) and req['ref'] not in current:
-                assert key!=recovery.REFUSED or capacity
-                recovery.verify_pending(api,current)
-                continue
             if owner==PRIMARY and req['owner']==owner and req['ref'] not in current and p!=receipt(key):
                 for other in ('median23','plain23'):
                     if p==receipt(other):
@@ -450,13 +442,8 @@ def submit(key, *, retry=False, capacity=False):
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
         assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)+recovery.RESERVE<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
-        if capacity:
-            ticket.update(recovery.basis(api,current,cpu))
-            save(recovery.pending(),ticket)
-            tag=' · sau kiểm khả năng cấp phiên · '
-        else:
-            save(recovered(key) if retry else receipt(key),ticket)
-            tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
+        save(recovered(key) if retry else receipt(key),ticket)
+        tag=' · đối soát sau HTTP 429 · ' if retry else ' · '
         check()
         with (D/'LEASE.md').open('a') as f:
             f.write(f"\n- {ticket['time']} {j['ref']}{tag}{'GPU' if j['gpu'] else 'CPU'} · {cpu} CPU và {gpu} GPU kể cả hàng đợi. "
@@ -467,8 +454,8 @@ def submit(key, *, retry=False, capacity=False):
                 res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
         except requests.HTTPError as exc:
             if exc.response.status_code==429:
-                rec=LOCAL/('capacity-denied' if capacity else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
-                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=3 if capacity else 2 if retry else 1,
+                rec=LOCAL/('rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=2 if retry else 1,
                               retry_after=exc.response.headers.get('Retry-After'),time=now()))
             raise
         assert not getattr(res,'error','')

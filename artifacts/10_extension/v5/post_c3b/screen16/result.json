@@ -1,0 +1,550 @@
+{
+  "protocol": "8c6ff8b83384b2c1740018de229ca0f164f9e63746da2c1631914d6779c5f1ba",
+  "stage": "stereo_roundtrip",
+  "cases": [
+    {
+      "kind": "silent",
+      "n": 44100,
+      "min_alpha": 1.0,
+      "contracted": 0,
+      "modes": {
+        "free": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": 0.0,
+          "clip_count": 0,
+          "pcm_error": 0.0,
+          "after_inverse": 0.0,
+          "after_export": 0.0,
+          "passed": true
+        },
+        "constant": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 0.0,
+          "exchange": 0.0,
+          "identity": 0.0,
+          "clip_count": 0,
+          "pcm_error": 0.0,
+          "after_inverse": 0.0,
+          "after_export": 0.0,
+          "passed": true
+        },
+        "projected": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 0.0,
+          "exchange": 0.0,
+          "identity": 0.0,
+          "clip_count": 0,
+          "pcm_error": 0.0,
+          "after_inverse": 0.0,
+          "after_export": 0.0,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "n": 44100,
+      "min_alpha": 1.0,
+      "contracted": 0,
+      "modes": {
+        "free": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 0.0,
+          "exchange": 0.0,
+          "identity": 1.4901161193847656e-07,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.5734073357788823e-09,
+          "after_export": 5.316626022741659e-09,
+          "passed": true
+        },
+        "constant": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 0.0,
+          "exchange": 0.0,
+          "identity": 1.4901161193847656e-07,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.5734073357788823e-09,
+          "after_export": 5.316626022741659e-09,
+          "passed": true
+        },
+        "projected": {
+          "energy": 0.0,
+          "covariance": 0.0,
+          "peak_db": 0.0,
+          "exchange": 0.0,
+          "identity": 1.4901161193847656e-07,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.5734073357788823e-09,
+          "after_export": 5.316626022741659e-09,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "left",
+      "n": 44100,
+      "min_alpha": 1.0,
+      "contracted": 0,
+      "modes": {
+        "free": {
+          "energy": 1.5487947066477358e-08,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 7.300283287581684e-18,
+          "after_export": 1.2853247803416209e-17,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.1195885054256974e-07,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 1.1636473541814638,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 1.6898734452906076e-17,
+          "after_export": 8.156552547755559e-18,
+          "passed": true
+        },
+        "projected": {
+          "energy": 1.5487947066477358e-08,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 7.300283287581684e-18,
+          "after_export": 1.2853247803416209e-17,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "mono",
+      "n": 44100,
+      "min_alpha": 1.0,
+      "contracted": 0,
+      "modes": {
+        "free": {
+          "energy": 7.416263902571342e-09,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 4.189992439151579e-18,
+          "after_export": 1.6963426169709773e-17,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.1442548753923151e-07,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 1.0554924395920202,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 1.585981863105492e-17,
+          "after_export": 9.0276791153954e-18,
+          "passed": true
+        },
+        "projected": {
+          "energy": 7.416263902571342e-09,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 4.189992439151579e-18,
+          "after_export": 1.6963426169709773e-17,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "antiphase",
+      "n": 44100,
+      "min_alpha": 1.0,
+      "contracted": 0,
+      "modes": {
+        "free": {
+          "energy": 4.178084076517762e-09,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.3027268278730215e-17,
+          "after_export": 5.9475972838760886e-18,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.0009721761839246e-07,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 1.0027505544916462,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 1.3391733667424795e-17,
+          "after_export": 2.406738587862416e-17,
+          "passed": true
+        },
+        "projected": {
+          "energy": 4.178084076517762e-09,
+          "covariance": 7.850462293418875e-17,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.3027268278730215e-17,
+          "after_export": 5.9475972838760886e-18,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "delayed",
+      "n": 44100,
+      "min_alpha": 0.3676217094023263,
+      "contracted": 17,
+      "modes": {
+        "free": {
+          "energy": 5.82153033020635e-09,
+          "covariance": 0.021221078465002166,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.010566901880475182,
+          "after_export": 0.010566901516498289,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.1295556060310437e-07,
+          "covariance": 1.8219433832705036e-09,
+          "peak_db": 1.0848368438826392,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.00018456873092696067,
+          "after_export": 0.0001845699265158743,
+          "passed": true
+        },
+        "projected": {
+          "energy": 7.60714421928315e-09,
+          "covariance": 1.4836393439364314e-09,
+          "peak_db": 4.000000187224617,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.0002786262468668967,
+          "after_export": 0.0002786259963087918,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "moving",
+      "n": 44100,
+      "min_alpha": 0.8276882604428328,
+      "contracted": 23,
+      "modes": {
+        "free": {
+          "energy": 9.845763420736966e-09,
+          "covariance": 0.04068059227116249,
+          "peak_db": 3.90000030233674,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.007359083711389974,
+          "after_export": 0.007359083532840007,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.1069236221987433e-07,
+          "covariance": 2.2392006859879187e-09,
+          "peak_db": 1.0751472022007027,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 4.531808549838369e-05,
+          "after_export": 4.532051526433976e-05,
+          "passed": true
+        },
+        "projected": {
+          "energy": 7.489595598665412e-09,
+          "covariance": 3.965452094511975e-09,
+          "peak_db": 3.9999997170243584,
+          "exchange": 1.1920928955078125e-07,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.0001713414322941686,
+          "after_export": 0.0001713396901217525,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "bursts",
+      "n": 44100,
+      "min_alpha": 0.7595241279954548,
+      "contracted": 13,
+      "modes": {
+        "free": {
+          "energy": 1.983351709907988e-08,
+          "covariance": 0.05694616986549768,
+          "peak_db": 3.90000030233674,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.01421799988936482,
+          "after_export": 0.01421799806073259,
+          "passed": true
+        },
+        "constant": {
+          "energy": 9.431885481766491e-08,
+          "covariance": 5.582399165135371e-09,
+          "peak_db": 1.7889435847564763,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.00041149360677611343,
+          "after_export": 0.00041149455601320194,
+          "passed": true
+        },
+        "projected": {
+          "energy": 1.434122327265145e-08,
+          "covariance": 9.102255050519027e-09,
+          "peak_db": 4.000000187224617,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.0006491816884706137,
+          "after_export": 0.0006491817194842311,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "tones",
+      "n": 44100,
+      "min_alpha": 0.021609093066644235,
+      "contracted": 23,
+      "modes": {
+        "free": {
+          "energy": 1.9917772970372287e-08,
+          "covariance": 0.03872000272627154,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.03893832422381615,
+          "after_export": 0.03893832570897148,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.0986139592790438e-07,
+          "covariance": 1.310627077894016e-09,
+          "peak_db": 1.6722520870431232,
+          "exchange": 1.1920928955078125e-07,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 2.422485986848608e-05,
+          "after_export": 2.4221796441630956e-05,
+          "passed": true
+        },
+        "projected": {
+          "energy": 3.296922366281533e-08,
+          "covariance": 2.6764281898920947e-09,
+          "peak_db": 4.000000187224617,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.0006409869068879725,
+          "after_export": 0.0006409851657251318,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "noise",
+      "n": 44100,
+      "min_alpha": 0.8206890012433115,
+      "contracted": 19,
+      "modes": {
+        "free": {
+          "energy": 7.97299648033006e-09,
+          "covariance": 0.03904971634738601,
+          "peak_db": 3.90000030233674,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.006130617602522385,
+          "after_export": 0.006130617581019321,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.146676257479997e-07,
+          "covariance": 1.920125026027553e-09,
+          "peak_db": 0.948874245878049,
+          "exchange": 5.960464477539063e-08,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 4.114292803980581e-05,
+          "after_export": 4.1144116100105486e-05,
+          "passed": true
+        },
+        "projected": {
+          "energy": 4.400993077870193e-09,
+          "covariance": 3.816920805123574e-09,
+          "peak_db": 3.9999997170243584,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.00019671403753442374,
+          "after_export": 0.00019671337043108088,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "overload",
+      "n": 44100,
+      "min_alpha": 0.8287211955843012,
+      "contracted": 20,
+      "modes": {
+        "free": {
+          "energy": 6.390243681181134e-09,
+          "covariance": 0.030012223762880066,
+          "peak_db": 3.90000030233674,
+          "exchange": 2.384185791015625e-07,
+          "identity": null,
+          "clip_count": 2,
+          "pcm_error": 1.1920928955078125e-07,
+          "after_inverse": 0.009232645734536554,
+          "after_export": 0.009293390724327543,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.0753594627565926e-07,
+          "covariance": 2.2977461013976286e-09,
+          "peak_db": 0.988510498717392,
+          "exchange": 1.1920928955078125e-07,
+          "identity": null,
+          "clip_count": 2,
+          "pcm_error": 1.1920928955078125e-07,
+          "after_inverse": 5.013400501061693e-05,
+          "after_export": 0.006684797481481471,
+          "passed": true
+        },
+        "projected": {
+          "energy": 6.216800577735608e-09,
+          "covariance": 3.5374026603685008e-09,
+          "peak_db": 3.9999997170243584,
+          "exchange": 1.1920928955078125e-07,
+          "identity": null,
+          "clip_count": 2,
+          "pcm_error": 1.1920928955078125e-07,
+          "after_inverse": 0.0002062456169084124,
+          "after_export": 0.007429594449557453,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "wide",
+      "n": 1320960,
+      "min_alpha": 0.996881448337317,
+      "contracted": 2,
+      "modes": {
+        "free": {
+          "energy": 1.7028326112698567e-09,
+          "covariance": 0.0058659700508976445,
+          "peak_db": 3.90000030233674,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 0.0010838936060309755,
+          "after_export": 0.0010838936254545,
+          "passed": true
+        },
+        "constant": {
+          "energy": 1.1270731815183917e-07,
+          "covariance": 3.664328513230935e-10,
+          "peak_db": 0.9291313677061805,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 6.941421787049394e-06,
+          "after_export": 6.9411256581824365e-06,
+          "passed": true
+        },
+        "projected": {
+          "energy": 1.6746844627023501e-09,
+          "covariance": 6.138615705966271e-10,
+          "peak_db": 3.9999997170243584,
+          "exchange": 0.0,
+          "identity": null,
+          "clip_count": 0,
+          "pcm_error": 5.960464477539063e-08,
+          "after_inverse": 3.389725601817649e-05,
+          "after_export": 3.389706238316894e-05,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

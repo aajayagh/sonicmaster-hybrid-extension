@@ -398,3 +398,11 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## screen15 · Điều chỉnh mức chung cho hai kênh
 
 [Đã kiểm](SELF_REVIEW_SCREEN15.md) trên 15 trường hợp hệ số phức dựng, bác 8 đầu vào lỗi. Trong miền trước tổng hợp, sai lệch ma trận chuẩn hóa nhiều nhất dưới 5,46 × 10⁻¹⁶ ở độ chính xác kép. Mức sai lệch lớn nhất sau khi đổi hệ số biên độ sang float32 dưới 4,87 × 10⁻⁸. Không chấm nhạc và không đổi tổng số ứng viên.
+
+## screen16 · Từ phổ đến tệp PCM24
+
+[Phản biện](SELF_REVIEW_SCREEN16.md) xác nhận 36 ô qua kiểm kỹ thuật trên tín hiệu dựng. Khi cố ý gây quá tải, chế độ chiếu có hai mẫu vượt biên. Khoảng cách ma trận đến nền sau khớp mức là 0,000206246 và sau xuất 0,007429594. Chỉ số này khác sai số lượng tử, guard clip và khoảng cách đến âm thanh sạch. Bảo toàn trước tổng hợp không đủ để khẳng định bảo toàn trên tệp. Chưa có điểm nhạc mới.
+
+## Kiểm kỹ thuật R23 trước khi so đủ năm hệ
+
+Đã thu bốn vai trò. [log23](SELF_REVIEW_R23_LOG.md) gặp cùng cặp SHA như lần chạy đầu của sum23, trước bước sửa và chấm. Không có điểm hoặc tệp kết quả của lần lỗi. Giữ đủ 188 đối chứng, chưa kiểm giả thuyết, chưa đề cử.

@@ -20,3 +20,7 @@
 
 - ĐÃ KHÔI PHỤC ngày 16/12. Goal mang trạng thái BLOCKED lúc kiểm 12:08. Bảo đã bật lại và API trả ACTIVE lúc 12:13 và 12:15. Giữ đúng một lịch 15 phút. Không cần thêm thao tác.
 - R23 có hai yêu cầu log23 và một yêu cầu median23 bị từ chối HTTP 429. Không có phiên cho ba yêu cầu này. Đây là vấn đề cấp tài nguyên do tác vụ chính xử lý. Hai phiên khác của R23 đang chạy. Không cần duyệt, không đổi chủ, không cấp quyền tạm ở bước này.
+
+- 16/12 lúc 12:50:56 VN, goal chuyển từ ACTIVE về BLOCKED. Đã xác minh hai lần lúc 12:52, còn BLOCKED lúc 13:07. Công cụ chỉ cho người dùng hoặc hệ thống khôi phục. Đã báo Bảo. Đúng một lịch 15 phút còn ACTIVE, đã nhận lượt 12:51 và 13:06. Không tạo bản sao hoặc tự đổi trạng thái. Vẫn tiếp tục Kaggle và nghiên cứu.
+
+- ĐÃ KHÔI PHỤC ngày 16/12. API goal ACTIVE khi đối soát 23:45. Phát hiện lịch cũ PAUSED và bật lại đúng lịch đó lúc 23:46 theo §8, xác minh ACTIVE, một lịch, đúng chat và §12. Không cần Bảo thao tác. Các từ chối 429 của R23 đã có phiên tiếp theo. Lỗi mới ở log23 xảy ra trước khi chấm, đang xử lý riêng.

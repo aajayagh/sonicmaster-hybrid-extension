@@ -46,8 +46,28 @@ class Recovery(unittest.TestCase):
             verify.assert_not_called()
         denied=recovery.denials()
         self.assertEqual([x['refused']['http'] for x in denied['requests']],[429,429])
-        self.assertEqual(denied['job_sha'],r.audit('log23')['sha'])
-        self.assertEqual(denied['ref'],r.job('log23')['ref'])
+        self.assertEqual(denied['job_sha'],read(r.LOCAL/'pins/log23.json')['sha'])
+        self.assertEqual(denied['ref'],r.PRIMARY+'/'+recovery.ORIGINAL_LOG)
+        self.assertNotEqual(denied['ref'],r.job('log23')['ref'])
+
+    def test_separate_log_repair(self):
+        plan=recovery.verify_fix(role='log23')
+        self.assertEqual(plan['ref'],r.job('log23')['ref'])
+        self.assertEqual(plan['old_ref'],recovery.denials()['ref'])
+        self.assertEqual(r.pin_file('log23').name,'log23-r2.json')
+        self.assertEqual(recovery.RESERVE,7200)
+        code=(r.LOCAL/'packages'/recovery.ORIGINAL_LOG/'kernel.py').read_bytes()
+        self.assertEqual(sha(code),plan['old_hash'])
+        self.assertEqual(sha(recovery.wrap(code.decode()).encode()),plan['new_hash'])
+        for mode in ({'capacity':True},{'retry':True}):
+            with self.assertRaises(AssertionError):
+                r.submit('log23',**mode)
+        for field,value in [('scored',1),('output_files',1),('first_index',1),('status','COMPLETE')]:
+            def changed(path):
+                data=read(path)
+                return {**data,field:value} if path.name=='failure_log23.json' else data
+            with patch.object(recovery,'read',side_effect=changed),self.assertRaises(AssertionError):
+                recovery.verify_fix(role='log23')
 
     def test_no_third_request_without_evidence(self):
         record=read(r.RUN/'dispatch_hold.json')

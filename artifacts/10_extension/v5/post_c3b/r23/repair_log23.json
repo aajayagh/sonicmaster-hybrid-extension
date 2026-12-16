@@ -1,0 +1,23 @@
+{
+  "run_id": "r23",
+  "stage": "technical_only",
+  "registered_vn": "2026-12-16T23:47:46+07:00",
+  "attempt": 1,
+  "parent": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+  "registration": "33013c1a3ecef11fc330b2de0cb6091a4ceda3e7",
+  "role": "log23",
+  "failure": "f25c0c55b6962a93d5773180ef22d1e2abf891891337db2ba41fae69538a18a0",
+  "old_ref": "maitvng/sc203-v38-r23-log23-r1",
+  "ref": "maitvng/sc203-v38-r23-log23-r2",
+  "old_hash": "a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652",
+  "new_hash": "b64dca333bc3c369697db792482a0e469e02a882a78787066f095d88ff70abb7",
+  "build": "cf058a81b16e343e2bdb5e6cf823955f1aa403f5d974db259cbe07db441c6b33",
+  "network": "f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737",
+  "diagnostic": "58faf92de6fdf9879b0d9449108eaba6369ad26a3574f975baf52165af0813d4",
+  "hold": "35a03f06e851a8ef9a11473ef5c3fe63ec28b9928ca25aabc1afa60d74dd8c54",
+  "earlier_repair": "b58d19a07f895e813850e0245b52bf5b88bdcc65a2b4ba9cebb689771ed7fb57",
+  "reserve_seconds": 3600,
+  "reason": "Admitted only after two HTTP 429 responses, then failed at paired export zero. Same digest pair as sum23. Four independent renders including the repaired sum23 have since passed the full original byte check. No arm scores used in this decision.",
+  "method": "One new same-owner private CPU execution, no internet, exact original payload under the failure-only diagnostic used for sum23. Require all 560 baseline digests unchanged before scoring. Confirm terminal old reference, zero output and no new session before launch. No further automatic dispatch on failure or refusal. Keep all controls and thresholds.",
+  "accounting": "No change to the 40 CPU-hour cap. Reserve 3600 seconds for each of the two unmetered interruptions, 7200 seconds total. HTTP refusals are not executions."
+}
