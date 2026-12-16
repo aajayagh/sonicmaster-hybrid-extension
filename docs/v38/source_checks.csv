@@ -298,3 +298,14 @@ r3-orchestra-kraisler.json,https://zenodo.org/api/records/21082251,15ba5f6e33f35
 r3-orchestra-spheres.json,https://zenodo.org/api/records/17347681,3cb09f72ebba6ae973e7b51608c5f1f8a4193c8f59ef8a859bedbe27dad7d02d,7625,2026-12-17
 r3-orchestra-synthsod.json,https://zenodo.org/api/records/13759492,7c3b7b3108b9f151726e69f6ee6d2c29ce22299773f465833fb2650dfee52d46,6875,2026-12-17
 r3-orchestra-ensembleset.json,https://zenodo.org/api/records/7327175,7b99518c5709d832b7f5e4fe8bf21d9d4f39680fb7f43cdad890d52e62a841e7,8735,2026-12-17
+smd-piano-site.html,https://www.audiolabs-erlangen.de/resources/MIR/SMD/midi,1963a708d9d4d821a5ac87fdd4138c773407f4325715c312b546dd96b126c78f,54698,2026-12-17
+smd-piano-publication.pdf,https://www.audiolabs-erlangen.de/media/pages/resources/MIR/SMD/69c355c93f-1448546332/2011_MuellerKonzBoglerArifi_SaarlandMusicData_ISMIR-LateBreaking.pdf,cdb459c268d1c53528577d75cd635078426f6cb8302e00c1ebf953305f569c14,849446,2026-12-17
+smd-license-v3.html,https://creativecommons.org/licenses/by-nc-sa/3.0/,4fd5adfbbaf59c5b7e26c5f319cdb508aba4103fc0da2825e8bfa0cf4a67fdc1,37831,2026-12-17
+smd-legal-v3.html,https://creativecommons.org/licenses/by-nc-sa/3.0/legalcode.en,5956e7e3508cbbe6e4b9f618e8d2b77e56ebc0f17d708da2b86949419056b278,56813,2026-12-17
+pre32-wiener-cr.json,https://api.crossref.org/works/10.1109/LSP.2012.2225617,2078867e74b7ea5b9aac68dea1158f35a2da0112d6424797caa07943adde97b8,3606,2026-12-17
+pre32-griffin-cr.json,https://api.crossref.org/works/10.1109/TASSP.1984.1164317,44b1dc4a869671293e6f2d2d5e9809202ac2eda2fe191819e427541a5b06a461,3592,2026-12-17
+pre32-consistency.pdf,https://arxiv.org/pdf/1811.08521,522372d679ffed9dd06a5c86b9b337776dbe84d75dc534333c0cb035b0f4053d,2611330,2026-12-17
+pre32-wiener-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/LSP.2012.2225617,bc4390fc13c2d9bc2e1d8da1169604f8823f1b6bca888934519dba3879d4bf82,19290,2026-12-17
+pre32-griffin-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/TASSP.1984.1164317,b3be1ba512f2f004c7089842207104930c1f8f8c0de54a038bf0a621971f072f,14025,2026-12-17
+pre32-informed-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/TASL.2012.2215597,2bb2285f03b0a16d37621a1be094572359881c354d3576c6e402ffbf4906eaea,18391,2026-12-17
+pre32-informed-cr.json,https://api.crossref.org/works/10.1109/TASL.2012.2215597,a7d3343364655052f01d0ea8ef1b8b8315fd7ffbdf6bbe1bec27c6ba36daf7fc,5091,2026-12-17

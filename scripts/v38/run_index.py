@@ -180,6 +180,10 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen19':
+            kind='output_binding'
+        if name=='screen18':
+            kind='shared_phase'
         if name=='screen17':
             kind='cohort_routing'
         if name=='screen16':
@@ -350,6 +354,42 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen19':
+            check(result['stage']==cfg['stage']==kind and result['constructed_only'] is True
+                  and result['performance_scored'] is False and result['proposed'] is None
+                  and cfg['split']=='constructed' and cfg['compute']['jobs']==1
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['plan']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg
+                  and cfg['trial']==record(BASE+'/r31/protocol.json')[2], 'output binding scope')
+            for key in ('protocol','result','receipt'):
+                check(cfg['parent'][key]==record(BASE+'/screen17/'+key+'.json')[2],'routing checks')
+            check([[c['sources'],c['fields']] for c in result['cases']]==cfg['fixtures']==[[11,2],[81,18],[19,512]]
+                  and result['passed'] is True and len(set(cfg['invalid_cases']))==15,'output coverage')
+            for c in result['cases']:
+                size=c['sources']*7
+                check((c['direct'],c['routes'],c['policies'])==(61,141,202) and c['clips']==size
+                      and c['low']==size-size//3 and c['checked']==size*c['fields']*202
+                      and c['rejected']==cfg['invalid_cases'] and c['passed'] is True,'column checks')
+        if name=='screen18':
+            check(result['stage']==cfg['stage']==kind and result['constructed_only'] is True
+                  and result['performance_scored'] is False and result['proposed'] is None
+                  and cfg['split']=='constructed' and cfg['compute']['jobs']==1
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg,
+                  'shared phase scope')
+            for key in ('protocol','result','receipt'):
+                check(cfg['parent'][key]==record(BASE+'/screen16/'+key+'.json')[2],'phase fixture binding')
+            modes=['fixed','joint','mirror','independent']
+            cases=result['cases']
+            check([[c['kind'],c['n']] for c in cases]==cfg['plans'] and len(cases)==12
+                  and list(result['probes'])==cfg['modes']==modes
+                  and all(list(c['modes'])==modes for c in cases)
+                  and all(c['passed'] is (c['chord']<=cfg['pre'] and c['replay']<=cfg['wave']
+                          and all(v['passed'] for v in c['modes'].values())) for c in cases)
+                  and result['passed'] is (all(result['probes'].values()) and all(c['passed'] for c in cases)),
+                  'phase coverage')
         if name=='screen17':
             check(result['stage']==kind and result['constructed_only'] is True and
                   result['performance_scored'] is False and result['proposed'] is None and

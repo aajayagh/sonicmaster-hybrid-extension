@@ -152,3 +152,9 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 ## Dự đoán riêng phân vị của sai phân theo dải và thời gian
 
 [Ghi chú về sai phân có dấu](../../learn/v38_42_signed_contrasts.md) nêu phản ví dụ về phân vị biên và đề xuất bốn phép tổng hợp dùng chung một mạng. So sánh chỉnh mức, làm trơn, chỉ dùng cạnh và dùng cả hai để tách ảnh hưởng ở bước suy luận. Dự kiến một phiên học GPU và ba phiên CPU gồm hai phiên dựng và một phiên gộp. Kiểm nghiệm lưới nhỏ với hệ tuyến tính trực tiếp. Nếu hệ kết hợp trượt ngưỡng hoặc cận cùng PQ, không chuyển sang chọn đối chứng. Chưa có đăng ký hoặc kết quả.
+
+## Pha chung của hai kênh sau khi thay mức
+
+[Điều kiện tối ưu từng ô](../../learn/v38_45_shared_phase.md) cho thấy chỉ áp phép chiếu nhất quán một lần trước STFT nghịch không làm thay dạng sóng trong số học lý tưởng. Cần một bước phi tuyến. [Thiết kế kiểm kỹ thuật](SELF_REVIEW_SCREEN18_DESIGN.md) tách giữ mức, xoay pha chung, xoay ngược và thay độc lập. Một CPU tối đa một giờ, không dữ liệu. Nếu sai số vượt trần, chưa thử trên nhạc. Nếu đạt, vẫn phải đánh giá liệu có thay đổi thực, có gì mới so với khôi phục pha quen thuộc và cách bác bỏ bằng đối chứng ở cùng PQ. Không dùng kết quả dựng để chọn bộ dự báo hoặc tham số.
+
+[Đối chiếu tên tệp piano](SELF_REVIEW_SMD_DIRECTORY.md) cho thấy nhiều định dạng có thể chỉ là một bản, và các bản khác tên có thể cùng người đàn. Giữ mã bản thu làm đơn vị bắt buộc khi đăng ký. Phải báo riêng mức tập trung theo nghệ sĩ và giới hạn của dữ liệu không lời.

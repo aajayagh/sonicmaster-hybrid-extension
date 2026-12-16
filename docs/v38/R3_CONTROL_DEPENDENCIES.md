@@ -97,3 +97,7 @@ Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuy
 [Mã ghép](../../scripts/v38/fresh_panel31.py) kiểm hai SHA của screen17, thứ tự danh sách và các hệ đích. Trên Kaggle, tính lại các quyết định một lần từ bảng đặc trưng của toàn tập mới rồi gắn chữ ký với đúng danh sách 202 hệ. Chữ ký của riêng danh sách 193 hệ không dùng được ở đây. Mã không nhận trường nhập mặt nạ cũ. Mỗi nguồn phải có đủ bảy phiên bản. Phải xác minh độc lập mã nguồn, thứ tự, tham số và bảng đặc trưng trước khi dùng.
 
 Dùng `"$P" -B -m scripts.v38.fresh_panel31` để kiểm danh sách từ Git, SHA-256 `9291c46541b817f735c455a386e9ca1939276518d56a49cb712cb1ce03e9ac6a`. [Bốn kiểm thử](../../scripts/v38/test_fresh_panel31.py) chỉ kiểm metadata và tra cứu mã với phần tính quyết định được thay bằng đối tượng kiểm thử. Không chuyển công nhận sáu ca dựng của screen17 sang R31, chưa có thử số hoặc dữ liệu xác nhận mới.
+
+### Kiểm bảng có cùng mã đoạn
+
+[screen19](SELF_REVIEW_SCREEN19_DESIGN.md) bổ sung kiểm danh mục dữ liệu và từng cột cho 202 chính sách trước ghép. Mã cột tính ở bên xuất gồm nhãn hệ, khóa có thứ tự, kiểu phần tử, hình dạng và byte. [Mã kiểm](../../scripts/v38/sealed_outputs.py) nối thêm trường và chữ ký chính sách. Phải giữ mã danh mục gốc riêng với dữ liệu truyền. Các thử nghiệm này dùng số nguyên dựng, chưa có thủ tục xác nhận thực.

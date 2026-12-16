@@ -202,3 +202,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Thông tin về bản phối thay vì số kênh của từng nhạc cụ
 
 [Đối chiếu năm hồ sơ](../../learn/v38_43_piano_ensemble.md) ưu tiên kiểm danh mục SMD v2.1 có bản piano 44,1 kHz stereo theo mô tả. Cần xác minh phiên bản, định dạng, thời lượng, quyền, tác phẩm, buổi diễn và lịch sử dùng trước khi khóa nguồn. KRAISLER có piano stereo nhưng hỗn hợp mono. Chưa mở tệp âm thanh, không đếm các stem hoặc cấu hình micro thành các bản độc lập.
+
+Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cuối và 30.691 byte chỉ mục. SHA-256 hai khối ghép theo thứ tự tệp là `c5aea2452ffd6e03ad18d27d7939d31d63684b67f50a5c3ff26c835c391e9a7e`. Đã đối chiếu 255 mục bằng zipfile và giải cấu trúc từng trường. Có năm thư mục và 50 tên cơ sở chung giữa WAV stereo, hai phiên bản WAV mono, MIDI và CSV. Thư mục wav_44100_stereo có 50 trường CRC32 khác nhau. Máy chủ không trả ETag trong hai phản hồi. Chưa kiểm checksum toàn kho hoặc bất kỳ tệp thành viên nào. Đây là số mục lưu trữ, chưa xác định số bản độc lập có thể dùng.
+
+[Đối chiếu SMD với trang tác giả](SELF_REVIEW_SMD_DIRECTORY.md) khôi phục đủ 50 tên kể cả ba hàng bị tách bằng thẻ HTML. Chỉ có tám mã người chơi và bốn ngày, gồm 13 cặp. Cả hai trang cùng ghi BY-NC-SA 3.0 ở cấp bộ. Không xác nhận quyền cho lần sử dụng cụ thể, không chọn nguồn và không mở nhạc.

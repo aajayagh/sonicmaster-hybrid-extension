@@ -1,0 +1,99 @@
+{
+  "id": "screen18",
+  "stage": "shared_phase",
+  "split": "constructed",
+  "seed": 42,
+  "plans": [
+    [
+      "silent",
+      44100
+    ],
+    [
+      "identity",
+      44100
+    ],
+    [
+      "left",
+      44100
+    ],
+    [
+      "mono",
+      44100
+    ],
+    [
+      "antiphase",
+      44100
+    ],
+    [
+      "delayed",
+      44100
+    ],
+    [
+      "moving",
+      44100
+    ],
+    [
+      "bursts",
+      44100
+    ],
+    [
+      "tones",
+      44100
+    ],
+    [
+      "noise",
+      44100
+    ],
+    [
+      "overload",
+      44100
+    ],
+    [
+      "wide",
+      1320960
+    ]
+  ],
+  "modes": [
+    "fixed",
+    "joint",
+    "mirror",
+    "independent"
+  ],
+  "parent": {
+    "protocol": "8c6ff8b83384b2c1740018de229ca0f164f9e63746da2c1631914d6779c5f1ba",
+    "receipt": "464b85f6c7df0e9e8f9fb20af57a8cf4a3ad6c6ae3dbc76cf0c7ad7964ad3a53",
+    "result": "634d6ed3023208c6842462e411dd02cc433f00153429492f5dc90877833aa0a9"
+  },
+  "payload": {
+    "plans.json": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+    "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607",
+    "scripts/v38/phase_step.py": "d0cac5ce84f8160d3d37791fa4e3c3f80f18272583e703243d5dc65814174a50",
+    "scripts/v38/screen18_worker.py": "0302d1aeffc4e16bf1e6e1df52184635264ea434d53dd103b63ec057f2287bd2"
+  },
+  "clean_manifest": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+  "pre": 1e-06,
+  "wave": 1e-05,
+  "pcm": 2.384185791015625e-07,
+  "hypothesis": "Plain synthesis after reanalysis leaves the waveform unchanged. A shared unit phase minimizes stereo squared distance to the fixed replay under a common rotation and preserves the requested complex cross term before inversion.",
+  "design": "Use the exact screen16 stereo fixtures and dB proposal on the left and right spectra. Analyze with periodic Hann, FFT 2048 and hop 512. Invert once, analyze once, then synthesize each of four outputs. No rotation, joint phase from the complex inner product, its conjugate, and separate phases. At zero correlation keep phase. Restore source RMS, clip, round trip FLAC PCM24 in memory. No iteration or learning.",
+  "tests": "Check four exact probe vectors of five bins covering a quarter turn, cancellation, negative correlation, zero target and zero replay. For every cell check the objective by a separate real-coordinate formula. Use per-bin summed target and replay power as denominator for the objective and ordering. Use summed target power for the channel powers and complex cross term. Floor powers at 1e-30 and chord amplitude at 1e-15.",
+  "decision": "Require all probes and all 48 cells. Normalized objective error, minima ordering error, power errors and mirror chord mismatch <= 1e-6. Same bound on cross terms except independent. Pure replay, fixed waveform, channel exchange and identity including silence <= 1e-5. PCM error vs clipped <= 2^-22. Silence unchanged, deliberate overload clips in every mode. Report post-inverse and decoded covariance drift relative to the target, waveform movement and residuals descriptively. No selection. Hold on failure.",
+  "scope": "Technical only. No recording, data attachment, model, label, performance score, candidate, deployment, confirmation or change to existing experiments.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen18-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T02:45:30+07:00"
+}

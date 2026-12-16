@@ -466,3 +466,21 @@ Kiểm [đăng ký screen17](../../artifacts/10_extension/v5/post_c3b/screen17/p
 ### Nguồn bằng chứng R31 trước khi gộp
 
 [Giao thức](../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) tại 6798e8b và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r31/training.json) ghi seed, thứ tự crop, đầu vào, môi trường, lịch sử hàm mất mát và cửa sổ đọc. Dùng `"$P" -B -m scripts.v38.audit31 training` khi đã có đủ bộ đệm riêng. Mã băm SHA-256 của network.npz là `6f414380ede39d457d14d69acd6d71cfba1e0051b0af12858f76af1b4242970e`. Chỉ kiểm tệp đã thu. Không cấp lại quyền. Sau khi biên nhận đã có trong Git, `"$P" -B -m scripts.v38.control_roster r31 --verify-cache` đối chiếu các mạng phụ thuộc, không chạy suy luận.
+
+### Đối chiếu bản sau shape23
+
+Nguồn tại bc90962. Sau khi dựng theo phần đầu, chạy `python3 -B -S -m scripts.v38.paper_inputs verify-shape-01 verify-shape-02 --check-record r23`. Biên nhận build_inputs_r23.json được tạo bằng shape-iso-04 và 05, kiểm lại bằng 05 và 06, cùng máy. So 95 tệp nguồn, 8 phụ thuộc đã ghim và 106 tệp hệ thống. Không thay biên nhận để khớp môi trường khác.
+
+### Chỉ mục SMD v2.1
+
+Trên máy điều phối có bộ đệm riêng, chạy `"$P" -B -m scripts.v38.smd_directory --check` để đối chiếu [biên nhận](smd_directory.json). Hai tệp trong thư mục `$K/screening/smd-v21` là meta.json và central-directory.bin. Tệp thứ hai gồm chỉ mục 30.691 byte tại 3.225.258.111 và 22 byte cuối. Chỉ dùng hai phần đã lưu. Mã không giải nén tệp thành viên. Dùng `"$P" -B -m unittest scripts.v38.test_smd_directory` để kiểm các trường hợp sai trên tiêu đề dựng. Đối chiếu SHA các tài liệu qua source_checks.csv. Không có dữ liệu xác nhận trong Git.
+
+### Kiểm thiết kế chỉnh pha và chuẩn bị bảng kết quả
+
+Chạy `"$P" -B -m unittest scripts.v38.test_screen18 scripts.v38.test_followup_tables` cho các hợp đồng, không tạo đầu ra nghiên cứu. [screen18](../../artifacts/10_extension/v5/post_c3b/screen18/protocol.json) ghim thư viện và bộ dựng của screen16, cộng [phép xoay](../../scripts/v38/phase_step.py) và [bộ kiểm](../../scripts/v38/screen18_worker.py). Chỉ thực thi số học trên Kaggle riêng. [Bộ đối chiếu](../../scripts/v38/screen18_audit.py) chỉ đọc biên nhận đã thu.
+
+[Phần định dạng bảng](../../scripts/v38/followup_tables.py) lấy dữ liệu từ Git qua committed_panel sau khi có phản biện và đủ biên nhận. Phần này chưa được đưa vào bản dựng bc90962. Dữ liệu giả trong kiểm thử không phải ước lượng. Cột khoảng có điều kiện bỏ lượt thiếu hỗ trợ. Cận quyết định dùng toàn bộ lượt theo giao thức. Khoảng FAD của hiệu ghép theo lượt lấy từ paired_percentile_ci95. Các số đo ngoài PQ và SSIM có thể trống với hệ lịch sử. Không thay chỗ trống bằng 0.
+
+### Ghép đầu ra R31 cho tập có mã mới
+
+Chạy `"$P" -B -m unittest scripts.v38.test_screen19` để đối chiếu [đăng ký](../../artifacts/10_extension/v5/post_c3b/screen19/protocol.json), mã gói và kiểm biên nhận giả. [Bộ kiểm](../../scripts/v38/screen19_worker.py) chỉ chạy trên Kaggle. Nguồn của thứ tự hệ là fresh_panel31.from_git tại bản có biên nhận học. Chỉ sử dụng mã trường tự tạo. Không chạy trên tập thật.

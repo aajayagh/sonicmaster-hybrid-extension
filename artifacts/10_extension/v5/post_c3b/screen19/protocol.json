@@ -1,0 +1,75 @@
+{
+  "id": "screen19",
+  "stage": "output_binding",
+  "split": "constructed",
+  "seed": 42,
+  "parent": {
+    "protocol": "aee143c5c609ec5e34033403dea8f8796982e29dc30af9c34854978a5fff29af",
+    "receipt": "f7bd9abeaf5bc98db27fb60e0b312c688aaf90c3b6b7c1ff99cd9909c41a2b7f",
+    "result": "b37e8c910fda688bf4a0a62d0d98ee5bdec28da083dcfee1a62dea16373b45c2"
+  },
+  "plan": "9291c46541b817f735c455a386e9ca1939276518d56a49cb712cb1ce03e9ac6a",
+  "trial": "8109ae90d615a2514a8284a68e8b43224c281a05b4c8c481a61b54214f7314c5",
+  "payload": {
+    "plans.json": "9291c46541b817f735c455a386e9ca1939276518d56a49cb712cb1ce03e9ac6a",
+    "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+    "scripts/v38/method10.py": "abaa628dc78a1ccf8d5fbe35aa495364beb77151d118a93def7f53759a15994f",
+    "scripts/v38/frozen_routes.py": "403018d27c25107bdc68f9b1515b116b5bea5e4b66f09ac9c14e8eacec30ac14",
+    "scripts/v38/method28.py": "040520bc5085d2d70c18233a6c72244930fcd6a1d2302c8fbbce7c9dc09baf13",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/fresh_panel.py": "d9d267ecc67cf807d9478d0c32187a1b43b5ad6d17c7dcc2f6d7aeea5d209125",
+    "scripts/v38/screen17_worker.py": "8c75c0424db33bc1d7d42d70ac826d77d4fae5b94819482dbf754ef597255f43",
+    "scripts/v38/fresh_panel31.py": "b1554c43cb7b212cfb04a603300e08c29ebbc66fdf511b3ef0dc1b22929a037c",
+    "scripts/v38/sealed_outputs.py": "a10cf88a57d4889a40955be3d7a855f645185909c074109f3972f3e7cb37c810",
+    "scripts/v38/screen19_worker.py": "dc3158a27c2c9f753f024ac57af62a0d9dab318e627ba1d6d4f3c728a00e34b9"
+  },
+  "clean_manifest": "9291c46541b817f735c455a386e9ca1939276518d56a49cb712cb1ce03e9ac6a",
+  "fixtures": [
+    [
+      11,
+      2
+    ],
+    [
+      81,
+      18
+    ],
+    [
+      19,
+      512
+    ]
+  ],
+  "invalid_cases": [
+    "absent_direct",
+    "changed_precision",
+    "duplicate_key",
+    "modified_after_export",
+    "moved_payload",
+    "old_manifest",
+    "old_roster",
+    "old_signature",
+    "rehash",
+    "reversed_fields",
+    "same_keys_wrong_arm",
+    "stale_arm",
+    "unknown",
+    "wrong_dtype",
+    "wrong_lookup"
+  ],
+  "purpose": "Check all 202 R31 policies including nine additional direct outputs against an independently retained column receipt. Validate that changed values can be detected even if every key and the number of rows remain valid.",
+  "design": "Seven artificial keys per source. Three odd source counts, two scalar fields, eighteen fields and 512 fields respectively. Shuffle the roster and permute each direct output independently. Encode arm, canonical index and field by unique exactly representable floats. Fixed tied R1 scores with low utilities in the final two thirds rounded up. Verify both switches including signed zeros and all legacy assignments.",
+  "decision": "Require exact agreement for every returned field, distinct R29 and R31 signatures, rejection of all fifteen invalid actions and an unchanged lookup after transport mutation. Stop use on any discrepancy. No measurement, recording, model, selection or confirmation.",
+  "compute": {
+    "owners": [
+      "vyonle"
+    ],
+    "ref": "vyonle/sc203-v38-screen19-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T02:56:51+07:00"
+}

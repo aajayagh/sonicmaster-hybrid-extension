@@ -210,3 +210,9 @@ Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp d�
 [Đánh giá bản có shape23](SELF_REVIEW_SHAPE_DRAFT.md) vẫn dự đoán reject. Đã có bằng chứng rằng bỏ từng bản và lấy mẫu lại theo bản cho tín hiệu khác nhau khi so ở cùng PQ. Chỉ mở rộng phép chiếu bằng R30 theo đúng thiết kế đã khóa. Giữ một phép xét ứng viên ở R29 rồi một ở R31. Không thêm đối chứng R23 vào tiêu chí quyết định R29.
 
 Ưu tiên thu các phiên R29, R31 hiện hữu. R31 dùng chung checkpoint đã kiểm, không huấn luyện lại theo điểm từng nhánh. Khi có phản biện R29 ở origin, nối đủ năm cặp cho R30 và kiểm trước khi cho phép gộp R31. [Kiểm danh sách cho R3](R3_CONTROL_DEPENDENCIES.md) tách khỏi việc chọn hoặc sử dụng bản ghi. Nếu qua R2 cần giải quyết nguồn, giấy phép và trùng lặp trước khi sinh dữ liệu. Không mở hai tập khóa.
+
+## Trong lúc chấm R29 và R31
+
+Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R29_DESIGN.md), [R30](SELF_REVIEW_R30_DESIGN.md) rồi gộp [R31](SELF_REVIEW_R31_DESIGN.md) sau khi đã xác minh liên kết R30 trên origin. Không để việc kiểm tín hiệu dựng cản phiên gộp. Chỉ xuất bảng từ kết quả có biên nhận và lượt tự phản biện riêng trong Git. Sau khi có chứng cứ, cập nhật bộ đếm thành công hay thất bại theo cùng quy tắc, không chọn điểm tốt nhất giữa hai vòng.
+
+[screen18](SELF_REVIEW_SCREEN18_DESIGN.md) kiểm bước xoay chung, không dùng Val. Ưu tiên xác nhận ứng viên hợp lệ đến trước. Chưa chọn SMD, chưa mở nhạc. Phải phân biệt kiểm danh mục với kiểm quyền và trùng tín hiệu. Với [phương án R31 cho dữ liệu mới](R3_CONTROL_DEPENDENCIES.md), cần bảo đảm tệp số liệu ứng với chính sách và bản ghi đã khóa, kể cả khi hai cột khác nhau có cùng tập khóa và số hàng.

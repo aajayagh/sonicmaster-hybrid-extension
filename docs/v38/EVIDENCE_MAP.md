@@ -345,3 +345,8 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [R31](SELF_REVIEW_R31_DESIGN.md) · Học phân vị của mức và sai phân có dấu. SonicMaster train 420 bản, 2.940 đoạn. Val đã chạm 80 bản, 560 đoạn. [Giao thức](../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) có 201 đối chứng cho joint31. [Phiên học](../../artifacts/10_extension/v5/post_c3b/r31/training.json) đủ 10 epoch, 2.100 bước, seed 42, nạp lại khớp. Hai phiên dựng đang chạy. Chưa có kết quả gộp hoặc CI. Không dùng tập xác nhận.
 
 - [R23](SELF_REVIEW_R23.md) · Phép giữ hai trung bình công suất. Val 80 bản đã chạm, 560 đoạn. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r23/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r23/receipts.json). shape23 đạt điểm. So 188 đối chứng tại cùng PQ, ΔSSIM +0,000136 [−0,000212, +0,001042] với 10.000 lượt. Không đạt cận. Đóng hướng, không mở xác nhận.
+
+- [SMD v2.1](SELF_REVIEW_SMD_DIRECTORY.md) · Thư mục ZIP và trang tác giả, 50 tên, tám mã người chơi. [Biên nhận](smd_directory.json). Không mở nhạc, không đo hiệu năng hay chọn nguồn. Chưa xác nhận quyền và không trùng bản.
+- [screen18](SELF_REVIEW_SCREEN18_DESIGN.md) · [Thiết kế](../../artifacts/10_extension/v5/post_c3b/screen18/protocol.json) có 12 tín hiệu dựng và bốn cách giữ độ lớn, không mô hình, không âm nhạc thật. Chưa có kết quả, không thêm biến thể phát triển hoặc lượt xác nhận.
+
+- [screen19](SELF_REVIEW_SCREEN19_DESIGN.md) · [Giao thức](../../artifacts/10_extension/v5/post_c3b/screen19/protocol.json) kiểm 61 cột trực tiếp và 141 chính sách chọn trên các mã dựng. Không có dữ liệu xác nhận hoặc hiệu quả trên nhạc. Chưa có kết quả.
