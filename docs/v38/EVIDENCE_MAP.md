@@ -339,3 +339,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [R29](../../artifacts/10_extension/v5/post_c3b/r29/protocol.json) · Giữ ma trận phổ theo dải khi sửa mức có vượt biên ở cùng PQ không? Val sạch đã dùng, 80 bản, 560 đoạn, ba phương án, 192 đối chứng cho project29. [Kiểm thiết kế](SELF_REVIEW_R29_DESIGN.md). Chưa có kết quả hoặc CI, không thêm nguồn xác nhận.
 
 - [screen17](SELF_REVIEW_SCREEN17.md) · Kiểm chia lô có làm sai các quyết định phụ thuộc thứ hạng không. Bảng dựng 12, 80, 114 nguồn × 7, không nhạc. [Sáu ca](../../artifacts/10_extension/v5/post_c3b/screen17/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen17/receipt.json). Dấu hiệu nhận diện đúng cả hai luật khi cố ý chia sai. Chỉ kiểm kỹ thuật xác định, không CI hoặc nguồn xác nhận.
+
+- [R30](../../artifacts/10_extension/v5/post_c3b/r30/protocol.json) · Độ nhạy của cận so cùng PQ khi thay danh sách đối chứng và hiệu chỉnh sai số. Val đã dùng, 80 bản và 560 đoạn, dự kiến 42 ứng viên trong 198 hệ. [Khóa thiết kế](SELF_REVIEW_R30_DESIGN.md). Không thêm biến thể, chưa chạy hoặc có CI mới.

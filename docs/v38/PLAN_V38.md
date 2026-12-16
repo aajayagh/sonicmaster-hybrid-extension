@@ -192,3 +192,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Điều phối phép so cho tập mới
 
 Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp dụng các đối chứng R1_matched cho dữ liệu mới. Ưu tiên thu các phiên R23 và R29, kiểm SHA trước điểm gộp và tách quyết định theo từng vòng. Phép thử dựng dùng một CPU riêng tư, không có điểm hoặc dữ liệu xác nhận. Không lấy thứ tự hay mặt nạ từ Val làm đầu vào xác nhận.
+
+## Sau khi kiểm thứ hạng toàn tập
+
+[Kiểm screen17](SELF_REVIEW_SCREEN17.md) yêu cầu khóa thứ hạng trước khi chia lô ở R3. [R30](SELF_REVIEW_R30_DESIGN.md) tách tác động của thay đổi danh sách đối chứng khỏi thay đổi hiệu chỉnh đồng thời. Khóa thiết kế trước kết quả gộp R23 và R29. Chờ đủ biên nhận để ghim tệp đầu vào rồi mới thực hiện phép kiểm. Giữ ưu tiên đề cử và xác nhận của vòng đạt đầu tiên. Nếu chưa có phương án qua cổng, tiếp tục kiểm cơ chế khác trên tập train, không điều chỉnh theo điểm từng nguồn Val.
