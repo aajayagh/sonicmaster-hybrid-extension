@@ -536,3 +536,9 @@ caffeinate -i "$P" -B -m unittest scripts.v38.test_smd_repertoire scripts.v38.te
 ### R33 · Chẩn đoán sau kết luận R23
 
 [Thiết kế](SELF_REVIEW_R33_DESIGN.md) và [khóa](../../scripts/v38/r33_lock.py). Không chạy lệnh tạo lại giao thức. Với bộ đệm và biên nhận R21, R23, R25, R27 đã xác minh, dùng `caffeinate -i "$P" -B -m unittest scripts.v38.test_r33_contract`. Sau khi đã đẩy, kiểm `scripts.v38.round33.protocol(True)` và `scripts.v38.round33.audit()` sau khi dựng gói. Chỉ cho phép [worker](../../scripts/v38/r33_worker.py) đo trên Kaggle. Bảng ghép theo thứ tự R23 được tạo trong bộ nhớ từ 10 đầu ra đã có biên nhận. Không đưa tệp này vào Git. Chỉ thu một lần khi COMPLETE, kiểm lại bằng audit33 trước khi kết luận.
+
+#### R33 sau sửa chỉ số
+
+Bản đăng ký ban đầu chỉ dùng để kiểm sự cố. Không tạo lại hoặc cấp lại r1. [Bản sửa](../../artifacts/10_extension/v5/post_c3b/r33/repair.json) ghim mã gốc, lỗi và biểu thức thay thế. Dùng `scripts.v38.repair33.protocol(True)` và `scripts.v38.repair33.audit()` để kiểm gói r2 khi có. Bằng chứng riêng cần có log cũ và hai gói, không nạp log lên Git. [Kiểm thử](../../scripts/v38/test_r33_recovery.py) chỉ kiểm biên nhận và gói trong bộ nhớ.
+
+Sau khi có biên nhận và kết quả r2, kiểm bảng từ Git bằng `caffeinate -i "$P" -B -m scripts.v38.report33 --check`. [Bộ kiểm](../../scripts/v38/audit33.py) đối chiếu phân nhóm, dấu, mã đối chứng, điểm và lần bỏ bản với R23. [Bộ xuất](../../scripts/v38/report33.py) giữ ô trống khi E thiếu miền. gap_intervals gồm 12 đại lượng, gap_omissions có 80 hàng theo thứ tự đã ghim, gap_signs là bảng dấu, gap_optimizers đếm từng cặp và gap_partition ghi bốn nhóm trong các lần M không dương. Không có phép chọn V5 ở R33.

@@ -47,10 +47,14 @@ def audit():
 
 def before_lease(api, current):
     from .round21 import verify_unassigned
-    from . import round29
     assert REF not in current and not any(p.exists() for p in (TICKET,ACK,OUT))
     verify_unassigned(api, dict(ref=REF,owner=OWNER,slug=SLUG))
     check_record(inspect_store(api))
+    check_priority()
+
+
+def check_priority():
+    from . import round29
     # Do not occupy the owner's prepared-store slot when the R29 reducer is ready.
     _, _, _, ack, collected = round29.paths('render')
     assert ack.is_file()

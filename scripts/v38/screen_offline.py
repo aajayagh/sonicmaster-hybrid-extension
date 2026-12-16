@@ -23,7 +23,7 @@ from .round07 import verify_remote
 
 def protocol(j,remote=True):
     check()
-    path=j.RUN/'protocol.json'
+    path=getattr(j,'REGISTRATION',j.RUN/'protocol.json')
     assert digest(path)==j.PROOF
     rel=str(path.relative_to(ROOT))
     rev=git('log','-1','--format=%H','--',rel)
@@ -69,8 +69,11 @@ def package(j,rev,spec):
     files=j.dependency_files()
     assert {k:sha(v) for k,v in files.items()}==spec['payload']
     for k in j.CODE:
-        assert files[k]==subprocess.check_output(['git','show',rev+':'+k])
-    files['screen.json']=(j.RUN/'protocol.json').read_bytes()
+        registered=subprocess.check_output(['git','show',rev+':'+k])
+        if j.NAME=='r33' and 'repair' in spec and k==j.WORKER:
+            registered=j.corrected(registered)
+        assert files[k]==registered
+    files['screen.json']=(getattr(j,'REGISTRATION',j.RUN/'protocol.json')).read_bytes()
     if j.NAME=='r33':
         files['extra.json']=j.verified_attachment(spec,False)
         assert sha(files['extra.json'])==spec['attachment']['sha']
@@ -200,7 +203,7 @@ def collect(j):
     proof=read(j.OUT/'proof.json')
     require(proof['payload']==digest(j.OUT/'result.json') and p['build']==proof['build'],'payload')
     require(proof['revision']==p['binding']['revision'] and proof['protocol']==j.PROOF,'protocol')
-    require(proof['meta']==read(j.RUN/'protocol.json')['clean_manifest'],'input')
+    require(proof['meta']==read(getattr(j,'REGISTRATION',j.RUN/'protocol.json'))['clean_manifest'],'input')
     require(0<proof['elapsed']<=3600,'budget')
     hold(j.OUT/'remote.json',encode(remote))
     print('verified',proof['payload'],proof['elapsed'])
@@ -247,6 +250,8 @@ def preserve(j,verify_result):
         receipt['stage']=read(j.VERIFIED)
         require(receipt['stage']['time']<=ticket['time'],'stage must precede lease')
     if j.NAME=='r33':
+        if 'repair' in spec:
+            receipt['prior_error']=spec['repair']['failure']
         require(proof['extra']==spec['attachment']['sha'] and proof['weights']==spec['weights'],
                 'R33 input and pairing')
     if j.NAME=='r30':

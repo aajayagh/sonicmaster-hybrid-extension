@@ -1,0 +1,27 @@
+{
+  "remote": {
+    "ref": "gianghuongtruong/sc203-v38-r33-r1",
+    "version": 1,
+    "sha256": "c1853316966c0352a9bfc55817a92b8f5f91c0ead30e39e81f73699fa1bc9726",
+    "private": true,
+    "gpu": false,
+    "internet": false
+  },
+  "protocol": "0ff3c9f99483e1ea6e9e7a9d5975ff516957066d1f71258e219ee880d9bdc365",
+  "revision": "db42aed8f1f976c3c6a85d85b8a99ea89067f59c",
+  "metadata": "f84284889fd26891f6497c5bb8e488035b330bf06f2619894a70390647b0d085",
+  "build": "4f6522bb23bf1ce034c8e8c4e8a087a3bbd8c00f0bbc442532eb8b86542b1f31",
+  "owner": "gianghuongtruong",
+  "lease": "2026-12-17T03:59:51+07:00",
+  "acknowledged": "2026-12-17T04:00:01+07:00",
+  "cpu_active": 0,
+  "gpu_active": 0,
+  "gpu_free": 29.58521222222222,
+  "log": "19a0e9ff7254829739d7e681fc863c5f4c44a579ee20c47bcee2d0060cd11360",
+  "status": "ERROR",
+  "output_files": 0,
+  "worker_seconds": null,
+  "first_error_observed": "2026-12-17T04:01:21+07:00",
+  "checked": "2026-12-17T04:02:28+07:00",
+  "summary": "An array-valued PQ check inside max raised ValueError at lines 181-182. The worker reached the post-estimation checks, before attribution and before any output. No validated diagnostic or per-draw results recovered."
+}

@@ -37,7 +37,8 @@ def precheck_entry(root,lease):
     f,rev,digest=record(root+'/failure.json')
     remote=f['remote']
     ref=remote['ref']
-    check(f['protocol_commit']==reg and f['protocol']==registration and cfg['compute']['ref']==ref,
+    primary_revision = f['revision'] if root.endswith('/r33') else f['protocol_commit']
+    check(primary_revision==reg and f['protocol']==registration and cfg['compute']['ref']==ref,
           'Precheck binding')
     run=root.rsplit('/',1)[1]
     check(f['status']=='ERROR' and f['worker_seconds'] is None and f['output_files']==0,
@@ -54,6 +55,25 @@ def precheck_entry(root,lease):
         check(datetime.fromisoformat(f['acknowledged'])<=datetime.fromisoformat(f['checked'])<=
               datetime.fromisoformat(fix['registered_vn']),'R19 error chronology')
         label='denominator_parity_error'
+        split,roster=cfg['data']['split_sha'],cfg['data']['metadata_registry']
+        checkpoint,seed,bootstrap=cfg['model']['checkpoint_sha256'],cfg['model']['seed'],cfg['stats']['seed']
+    elif run=='r33':
+        fix,_,_=record(root+'/repair.json')
+        repair=fix['repair']
+        module=repair['module']
+        check(repair['registration']==reg and repair['original']==registration and repair['failure']==digest
+              and repair['old_ref']==ref and repair['old_kernel']==remote['sha256'] and repair['attempt']==1,
+              'R33 failure binding')
+        check(module=='scripts/v38/r33_worker.py' and cfg['payload'][module]==repair['original_worker']
+              and set(cfg['payload'])==set(fix['payload']) and
+              [k for k in cfg['payload'] if cfg['payload'][k]!=fix['payload'][k]]==[module] and
+              all(fix[k]==v for k,v in cfg.items() if k not in ('payload','compute','registered_vn')),
+              'R33 frozen comparison')
+        check(datetime.fromisoformat(f['acknowledged'])<=datetime.fromisoformat(f['checked'])<=
+              datetime.fromisoformat(fix['registered_vn']) and fix['compute']['owners']==cfg['compute']['owners']
+              and fix['compute']['cpu_hours_max']*3600+repair['reserved_seconds']==3600,
+              'R33 correction order and budget')
+        label='matched_check_error'
         split,roster=cfg['data']['split_sha'],cfg['data']['metadata_registry']
         checkpoint,seed,bootstrap=cfg['model']['checkpoint_sha256'],cfg['model']['seed'],cfg['stats']['seed']
     elif run=='screen07':
@@ -208,7 +228,7 @@ def entries(through=None):
         recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27','r30','r33') else 'receipts.json')
         precheck=None
         filename='protocol.json'
-        if name in ('screen03','screen07','r19'):
+        if name in ('screen03','screen07','r19','r33'):
             precheck=precheck_entry(root,lease)
             seen.add(precheck['owner']+'/'+precheck['slug'])
             filename='repair.json'
@@ -340,7 +360,7 @@ def entries(through=None):
         if precheck:
             refs.add(precheck['owner']+'/'+precheck['slug'])
             check(cfg['repair']['failure']==rec['prior_error']==precheck['receipt_sha256']
-                  and cfg['repair']['protocol']==precheck['protocol_sha256'],name+' repair provenance')
+                  and cfg['repair']['original' if name=='r33' else 'protocol']==precheck['protocol_sha256'],name+' repair provenance')
         denied=set()
         for allocation in rec.get('allocations',[]):
             for refused in allocation.get('rejections',[]):

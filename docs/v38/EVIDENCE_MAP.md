@@ -356,3 +356,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [Kiểm tiêu đề SMD](SELF_REVIEW_SMD_REPERTOIRE.md) · [Biên nhận](smd_repertoire.json). 13 tên SMD và tám mục MAESTRO có chung dấu hiệu văn bản. 19 cặp, chưa xác nhận trùng bản thu. Không có phép đo âm thanh hoặc lựa chọn R3.
 
 - [R33](SELF_REVIEW_R33_DESIGN.md) · [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r33/protocol.json). Chẩn đoán hồi cứu D, F, E, M trên đúng 189 hệ R23. Không thêm biến thể, không sửa quyết định và chưa có kết quả.
+
+- [R33 r1](SELF_REVIEW_R33_REPAIR.md) · [Lỗi](../../artifacts/10_extension/v5/post_c3b/r33/failure.json) sau ước lượng, không tệp. [Sửa](../../artifacts/10_extension/v5/post_c3b/r33/repair.json) chỉ thay một chỉ số khi kiểm PQ. Giữ cùng bảng, không tăng số hệ.
