@@ -186,3 +186,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## MusicNet, Musopen, URMP và MedleyDB 2.0
 
 [Đối chiếu danh mục](SELF_REVIEW_R3_CLASSICAL.md) chưa xác minh được định dạng stereo và quyền từng bản của MusicNet hoặc Musopen. Một tên ghi công chung xuất hiện ở 80 bản MusicNet và 26 tệp trong kho Musopen. Trường nguồn có thể là kho. URMP mô tả mono. MedleyDB 2.0 Audio ghi truy cập hạn chế. Không ghép các kho theo tên để ước lượng số nguồn mới.
+
+## Mở rộng phạm vi kiểm nhãn ghi công
+
+[Kiểm URL thứ ba](SELF_REVIEW_FMA_ATTRIBUTION.md) tái lập 350 mã bài và 29 mã nghệ sĩ ở giao cũ, kể cả khi rà tên ở toàn bộ 106.574 dòng. Hợp ba nhóm chỉ nâng giao lên 356 mã bài và 32 mã nghệ sĩ. Không xác nhận tư cách sử dụng hoặc chọn bản. Chín mã trong phạm vi ba nhóm có xung đột URL ở các SHA công bố lặp. Không có kiểm tín hiệu mới.

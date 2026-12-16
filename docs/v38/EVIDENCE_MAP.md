@@ -301,3 +301,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## screen13 · Hai vai trò của X
 
 [Ba cấu hình dựng](../../artifacts/10_extension/v5/post_c3b/screen13/result.json) · 12, 40 và 80 nguồn nhân bảy. [Kiểm kỹ thuật](SELF_REVIEW_SCREEN13.md) đạt. Không đo hệ thật, không chọn dữ liệu xác nhận, không thêm phương án.
+
+## Kiểm thêm trường giấy phép trước R3
+
+[Metadata FMA](fma_attribution.json) · ba URL có tổng cộng 7.276 mã trong danh mục phát hành, giao hai chỉ dấu và các điều kiện đối chiếu có 356 mã từ 32 mã nghệ sĩ. [Phản biện](SELF_REVIEW_FMA_ATTRIBUTION.md). Chưa mở bản nhạc hoặc kiểm chất lượng. Không gán tư cách xác nhận.

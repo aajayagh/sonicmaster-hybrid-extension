@@ -538,3 +538,11 @@ screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifact
 [screen13](../../artifacts/10_extension/v5/post_c3b/screen13/receipt.json) nhận phiên v1 lúc 08:46:28, đã thu và kiểm. Không gắn dữ liệu, không dùng GPU, không có quyền tạm. Worker dùng 20,402 giây CPU trên dữ liệu dựng.
 
 Đến 08:55:23 ngày 16/12, API xác nhận render R26 còn RUNNING. Mã đã khóa phát thông báo sau mỗi 70 đoạn. Đã thấy đủ mốc đến 560. Không coi đây là biên nhận chấm hoàn tất. Không gửi lại, không sao chép log riêng vào Git.
+
+- 2026-12-16T09:16:29+07:00 maitvng/sc203-v38-r21-mean21-r2 · sau kiểm nguồn Val cùng chủ · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f.
+
+- 2026-12-16T09:18:12+07:00 maitvng/sc203-v38-r21-inverse21-r1 · sau kiểm nguồn Val cùng chủ · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917.
+
+Đối chiếu 273 mục và metadata riêng của từng tên. mean21 r2 nhận 09:16:54, inverse21 r1 nhận 09:18:28. Cả hai là v1 riêng tư trên CPU, không internet, cùng một kho Val và sáu nguồn kernel, SHA khớp gói gốc. [Biên nhận căn cứ](../../artifacts/10_extension/v5/post_c3b/r21/service_evidence.json) và [lịch sử từ chối](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json) tách riêng. Kiểm trạng thái lúc 09:20:12–13 xác nhận hai đối chứng và render R26 đều RUNNING. Chưa cấp quyền mới.
+
+Đối chiếu lúc 09:24–09:26 VN. Đã thấy thông báo hoàn thành ít nhất 70 đoạn của từng phiên mean21 r2 và inverse21 r1, vượt qua vị trí lỗi cũ của mean21 r1. Render R26 đã báo hoàn tất phần phổ 560 đoạn và trong khi đọc thông báo đã thấy mốc 483/560 của direct26 ở bước PQ. Chỉ ghi nhận tiến độ. Trạng thái cả ba phiên đều là RUNNING sau khi ngắt quan sát. Hai biên nhận điều phối P đã qua kiểm tra theo lịch sử và điều kiện mới lúc 09:27:59. Chưa có kết luận về chất lượng.

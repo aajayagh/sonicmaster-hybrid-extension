@@ -1,0 +1,142 @@
+{
+  "metadata_sha": "d9527a5297a65da31c5676484d5047c3e2b8a8060ce72a46e26158be736bf265",
+  "baseline_sha": "fb9b1e3cd4fbfc6e226dc2961d1713f4b599a89f1af4cd9c5c3b01f30dda624b",
+  "legal_text_sha": "bf9bcee25ee817f1e520f852234a1af73fe145dd669dcb357fcd2883743f3441",
+  "extra_url": "https://creativecommons.org/licenses/by/3.0/",
+  "raw_label_titles": {
+    "Creative Commons Attribution": 1039,
+    "Attribution 3.0 International": 240
+  },
+  "released_label_titles": {
+    "Creative Commons Attribution": 1031,
+    "Attribution 3.0 International": 240
+  },
+  "raw_published_mismatch": {},
+  "released_catalog": 106574,
+  "tables": {
+    "original_label_universe": {
+      "total": {
+        "tracks": 6005,
+        "artist_ids": 908,
+        "name_keys": 903
+      },
+      "both": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30
+      },
+      "no_text": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30
+      },
+      "unmarked": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "unambiguous": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "flagged": 212,
+      "repeated_digest": 194,
+      "conflicting_license": 2
+    },
+    "original_all_names": {
+      "total": {
+        "tracks": 6005,
+        "artist_ids": 908,
+        "name_keys": 903
+      },
+      "both": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30
+      },
+      "no_text": {
+        "tracks": 356,
+        "artist_ids": 30,
+        "name_keys": 30
+      },
+      "unmarked": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "unambiguous": {
+        "tracks": 350,
+        "artist_ids": 29,
+        "name_keys": 29
+      },
+      "flagged": 212,
+      "repeated_digest": 194,
+      "conflicting_license": 2
+    },
+    "by3_all_names": {
+      "total": {
+        "tracks": 1271,
+        "artist_ids": 293,
+        "name_keys": 293
+      },
+      "both": {
+        "tracks": 7,
+        "artist_ids": 3,
+        "name_keys": 3
+      },
+      "no_text": {
+        "tracks": 6,
+        "artist_ids": 3,
+        "name_keys": 3
+      },
+      "unmarked": {
+        "tracks": 6,
+        "artist_ids": 3,
+        "name_keys": 3
+      },
+      "unambiguous": {
+        "tracks": 6,
+        "artist_ids": 3,
+        "name_keys": 3
+      },
+      "flagged": 21,
+      "repeated_digest": 21,
+      "conflicting_license": 7
+    },
+    "union_all_names": {
+      "total": {
+        "tracks": 7276,
+        "artist_ids": 1168,
+        "name_keys": 1163
+      },
+      "both": {
+        "tracks": 363,
+        "artist_ids": 33,
+        "name_keys": 33
+      },
+      "no_text": {
+        "tracks": 362,
+        "artist_ids": 33,
+        "name_keys": 33
+      },
+      "unmarked": {
+        "tracks": 356,
+        "artist_ids": 32,
+        "name_keys": 32
+      },
+      "unambiguous": {
+        "tracks": 356,
+        "artist_ids": 32,
+        "name_keys": 32
+      },
+      "flagged": 233,
+      "repeated_digest": 215,
+      "conflicting_license": 9
+    }
+  },
+  "rule": "Exact normalized public artist-name key must map to just the same ID in the indicated universe. License conflicts are counted only among the three URL groups. A missing name does not qualify.",
+  "selected": false,
+  "audio_read": false,
+  "eligibility_granted": false
+}

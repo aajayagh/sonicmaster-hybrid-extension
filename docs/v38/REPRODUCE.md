@@ -376,3 +376,5 @@ Dùng `python3 -B -S -m scripts.v38.review_order` để [đọc thứ tự xét]
 ### Biên nhận khả năng cấp phiên cùng tập nguồn
 
 [Đối chiếu](SELF_REVIEW_R21_INPUTS.md) gắn [tệp chứng cứ mới](../../artifacts/10_extension/v5/post_c3b/r21/service_evidence.json) với [lịch sử gốc](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json). Dùng `"$P" -B -m scripts.v38.service21 check` khi có bộ đệm riêng để đối chiếu lịch sử, tên, SHA và loại phiên. Không tự tạo lại biên nhận. Kiểm hợp đồng bằng `"$P" -B -m unittest scripts.v38.test_service21`. Việc kiểm không đặt lịch hay cấp quyền.
+
+[Phạm vi URL ghi công](SELF_REVIEW_FMA_ATTRIBUTION.md) được kiểm bằng `"$P" -B -m scripts.v38.fma_attribution` với bộ đệm của các lần kiểm FMA trước và văn bản CC đã ghim. Không dùng --new khi biên nhận đã có. Kiểm ba tình huống trùng chéo độ dài, trùng tên khác ID và cùng nghệ sĩ nhiều nhãn bằng `"$P" -B -m unittest scripts.v38.test_fma_attribution`.

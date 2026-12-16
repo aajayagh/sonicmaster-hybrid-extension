@@ -11,3 +11,5 @@
 - ĐÃ GIẢI QUYẾT lúc 08:53:36 VN ngày 16/12. Goal trên Codex chuyển từ BLOCKED về ACTIVE trên đúng chat sau khi Bảo khôi phục. Một lịch 15 phút ACTIVE, khớp §12. Hai lần kiểm lúc 07:45 đã ghi nhận trạng thái BLOCKED. Không cần Bảo thao tác thêm với goal hoặc lịch.
 
 - 09:11 VN ngày 16/12 · [Chứng cứ mới](SELF_REVIEW_R21_INPUTS.md) xác nhận cùng chủ đã nhận phiên R26 với toàn bộ tập nguồn trùng hai đối chứng còn thiếu của P. Đối chiếu lại trên đúng chủ sau khi biên nhận có trên origin. Hai tên vẫn phải được xác minh chưa có phiên trước bất kỳ ý định mới nào. Không cần Bảo xử lý.
+
+- ĐÃ GỠ VƯỚNG CẤP PHIÊN P lúc 09:19 VN ngày 16/12. Cùng chủ đã nhận cả hai tên gốc sau [kiểm nguồn](SELF_REVIEW_R21_INPUTS.md). API xác minh hai phiên v1 riêng tư, cùng SHA, đang chạy. Chỉ kết luận về việc cấp phiên. Không sửa lịch sử bảy yêu cầu bị từ chối, không gửi trùng. Chưa có quyết định khoa học, không cần Bảo thao tác.

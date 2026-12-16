@@ -364,3 +364,7 @@ Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và f
 ## screen13 · Kiểm X với số dựng
 
 [Đạt kiểm kỹ thuật](SELF_REVIEW_SCREEN13.md) trên 12, 40 và 80 nguồn dựng. Mỗi cỡ gồm 183 hệ, đối chiếu đủ 2.745 cặp thuộc tính và kiểm sâu 105 tỷ số. Không có sai lệch hoặc trường hợp sai được chấp nhận trong phạm vi đã khóa. Không đo nhạc, không thay R26 hoặc R3.
+
+## P · Đã nhận hai phiên còn thiếu
+
+Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại các nguồn](SELF_REVIEW_R21_INPUTS.md). [Sổ cấp phiên](LEASE.md) giữ cả yêu cầu được nhận và các lần từ chối. Lúc 09:20 cả hai còn chạy. R26 đã dựng đủ 560 đoạn và đang chấm. Chưa có kết quả gộp nào của hai vòng này để thay đổi kết luận ở đầu báo cáo.
