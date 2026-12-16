@@ -350,3 +350,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [screen18](SELF_REVIEW_SCREEN18.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen18/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen18/receipt.json). Kiểm pha trên 12 tín hiệu dựng, bốn cách xoay. Đạt 48/48 tổ hợp. Hai giá trị vượt biên ở mỗi nhánh quá tải. Không có nhạc thật, CI hay điểm chất lượng.
 
 - [screen19](SELF_REVIEW_SCREEN19.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen19/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen19/receipt.json). Ghép 202 hệ trên ba bảng dựng 77, 567 và 133 đoạn. Kiểm đúng 15.848.112 giá trị. Từ chối đủ 15 ca sai ở mỗi cỡ. Không chạm nguồn xác nhận, không CI hay điểm hiệu năng.
+
+- [R32](SELF_REVIEW_R32_DESIGN.md) · [Giao thức](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json). Kiểm tác động của một bước pha trên cùng độ lớn với free29. Val đã chạm 80 bản và 560 đoạn, một ứng viên, 204 đối chứng, chưa có kết quả hoặc CI. Không học thêm hoặc mở nguồn xác nhận.

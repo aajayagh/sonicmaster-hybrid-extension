@@ -309,3 +309,14 @@ pre32-wiener-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/LSP.
 pre32-griffin-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/TASSP.1984.1164317,b3be1ba512f2f004c7089842207104930c1f8f8c0de54a038bf0a621971f072f,14025,2026-12-17
 pre32-informed-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/TASL.2012.2215597,2bb2285f03b0a16d37621a1be094572359881c354d3576c6e402ffbf4906eaea,18391,2026-12-17
 pre32-informed-cr.json,https://api.crossref.org/works/10.1109/TASL.2012.2215597,a7d3343364655052f01d0ea8ef1b8b8315fd7ffbdf6bbe1bec27c6ba36daf7fc,5091,2026-12-17
+phase32-ripple.html,https://arxiv.org/abs/2607.27775,fec26ba79960dfbe152ae047ca45752f43451e53158ef8f1dd8f0b7d904833c2,42595,2026-12-17
+phase32-ripple.pdf,https://arxiv.org/pdf/2607.27775,69dda075e68ed0840c44c1dc91249200e809c8f2b6e2d6edccec0cfadb8fa59e,7825125,2026-12-17
+phase32-spectrogram-oa.json,https://api.openalex.org/works/https://doi.org/10.23919/EUSIPCO58844.2023.10290068,bc203dbe763de6706a5d3440765e8b33e1cddd8f9662fb7a8e2861f142fed4f9,18211,2026-12-17
+phase32-spectrogram-cr.json,https://api.crossref.org/works/10.23919/EUSIPCO58844.2023.10290068,36fecbb1bf4d330ddb1a412af1d6a260af6617e4f7256a1f1b872c361f0946ab,4614,2026-12-17
+phase32-subspace-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/ICASSP.2015.7177990,359d4674471f6d2f8ce83e94685400480da49d0e0a643ab91c0245372598eb0e,17735,2026-12-17
+phase32-subspace-cr.json,https://api.crossref.org/works/10.1109/ICASSP.2015.7177990,647ebc34ac4231fcfc470035485de311e81210ebcf7b66a29b3f3c1f829b8b76,4611,2026-12-17
+phase32-phase-oa.json,https://api.openalex.org/works/https://doi.org/10.1109/TASLP.2017.2678166,0c535f9944428535edfcf2dfcf7c519a8526804f6754ca764856f0a316172770,22484,2026-12-17
+phase32-phase-cr.json,https://api.crossref.org/works/10.1109/TASLP.2017.2678166,c2038c41f48ccd7b1dc0ca2792f282202aa824a79b671cc96da50524eb1e1bb0,9888,2026-12-17
+phase32-subspace.pdf,https://arxiv.org/pdf/1410.2430,ecdcf0bdd44c98b180905cf69677be34a66104a39d37f3936b652719b2f591cd,122915,2026-12-17
+phase32-spectrogram.pdf,https://arxiv.org/pdf/2303.01864,ca453767d39588f81024dfa3e86f2fef2966403c644aa7f79abd22bf048acbfb,192861,2026-12-17
+phase32-phase.pdf,https://arxiv.org/pdf/1609.00291,03564eb993d88230bd365d57f9c9dd401e22a8ba18d6d7ab9a5d8d95c440347a,2933366,2026-12-17

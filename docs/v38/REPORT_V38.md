@@ -436,3 +436,9 @@ Hai phiên CPU riêng tư đã được xác minh đúng mã, phiên bản 1 và
 [screen18](SELF_REVIEW_SCREEN18.md) đạt đủ 48 trường hợp. Xoay chung bảo toàn tích chéo tới sai số 5,922 × 10⁻⁸ trước tổng hợp. Tín hiệu đã đổi sau khi khớp mức ở mười ca ngoài im lặng và đồng nhất. Cả bốn cách xử lý vẫn vượt biên hai lần ở ca quá tải. Chưa có cơ sở nói giữ được ảnh stereo sau khi ghi tệp hoặc tăng chất lượng nghe.
 
 [screen19](SELF_REVIEW_SCREEN19.md) dùng ba bảng mã nhân tạo thay cho điểm, kiểm đủ 61 hệ trực tiếp và 141 luật chọn. Cả ba cỡ đều phát hiện trường hợp tráo hệ dù đúng toàn bộ mã đoạn. Cần giữ biên nhận độc lập ở bên xuất. Hai phép kiểm dùng lần lượt 17,620 và 1,154 giây trên CPU riêng tư. Không có thêm ứng viên hoặc bản thu. Tổng số ứng viên đã xét vẫn là 41.
+
+## Đăng ký R32 · Thay pha khi cố định độ lớn từng hệ số
+
+[Thiết kế](SELF_REVIEW_R32_DESIGN.md) dùng lại điểm của free29. Ba đầu ra mới giữ cùng lệnh độ lớn trước tổng hợp. Chỉ common32 được xét so với 204 đối chứng ở cùng PQ. Kiểm thêm hướng ngược và thay pha từng kênh, đối chiếu quan hệ hai kênh sau khi xuất. Chưa có số đo. Không dùng phép kiểm kỹ thuật làm bằng chứng hiệu quả.
+
+Khi tính cả [đăng ký R32](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json), có 214 biến thể phát triển qua 27 mã vòng từ R06 đến R32. Trong đó 184 biến thể đã phân tích, 20 giữ kỹ thuật ở R12 và 10 còn mở gồm ba tại R29, bốn tại R31, ba tại R32. Số biến thể có cả đối chứng. Chưa thay tổng 41 ứng viên được xét trong 15 vòng có quyết định.

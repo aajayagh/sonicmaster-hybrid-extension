@@ -7,7 +7,7 @@ from .make_tables import SOURCES, committed
 
 
 ROUNDS={'r06':(6,11),'r07':(4,49),'r08':(4,69),'r10':(4,95),
-        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188),'r26':(1,182),'r28':(1,181),'r29':(1,192),'r31':(1,201)}
+        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188),'r26':(1,182),'r28':(1,181),'r29':(1,192),'r31':(1,201),'r32':(1,204)}
 
 
 def require(ok, reason):
@@ -21,8 +21,8 @@ def evaluate(name,spec,data):
     require((data['sources'],data['clips'],data['seed'],data['draws'])==(80,560,42,10000),'design')
     candidates=spec['alternatives']
     controls=set(spec['control_names'])
-    if name in ('r18','r20','r21','r23','r26','r28','r29','r31'):
-        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23','r26':'blend26','r28':'rise28','r29':'project29','r31':'joint31'}[name]],'single candidate identity')
+    if name in ('r18','r20','r21','r23','r26','r28','r29','r31','r32'):
+        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23','r26':'blend26','r28':'rise28','r29':'project29','r31':'joint31','r32':'common32'}[name]],'single candidate identity')
     require((len(candidates),len(controls))==ROUNDS[name] and len(spec['control_names'])==len(controls),'counts')
     require({'A0','M0'}<=controls and controls.isdisjoint(candidates),'comparator overlap')
     require(set(data['matched'])==set(candidates) and len(set(candidates))==len(candidates),'candidate list')

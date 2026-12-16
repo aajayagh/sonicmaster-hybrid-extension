@@ -560,6 +560,51 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r32':
+            check([j['proof']['role'] for j in systems]==['shared','separate','summary'] and
+                  [j['remote']['ref'] for j in systems]==[j['ref'] for j in cfg['compute']['jobs']]
+                  and all(j['proof']['revision']==reg and j['proof']['elapsed']<12*3600 for j in systems),
+                  'R32 scheduling')
+            shared,independent,summary=systems
+            tech=result['technical']
+            previous=record(BASE+'/r31/protocol.json')[0]
+            check(cfg['control_names']==previous['control_names']+['joint31','mirror32','separate32']
+                  and len(cfg['control_names'])==204 and cfg['alternatives']==['common32']
+                  and set(result['matched'])=={'common32'} and len(result['systems'])==205
+                  and set(result['systems'])==set(cfg['control_names'])|{'common32'}
+                  and result['coverage']=={k:560 for k in cfg['renders']},'R32 controls')
+            check(tech['passed'] and tech['weights']==cfg['weights']==summary['proof']['weights']
+                  and tech['fixed_exports']==summary['source']['fixed_exports']
+                  and re.fullmatch('[0-9a-f]{64}',tech['fixed_exports'])
+                  and rec['network']==cfg['inputs']['fitboth']==tech['network']==summary['source']['network']
+                  and rec['prior']==tech['prior']==summary['source']['prior']
+                  and set(tech['prior'])=={'r29','r31'},'R32 linkage')
+            for parent,binding in cfg['parent'].items():
+                for key,value in binding.items():
+                    check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R32 parent')
+            for tag,item in tech['prior'].items():
+                for key in ('protocol','result','receipts'):
+                    check(item[key]==record(BASE+'/'+tag+'/'+key+'.json')[2],'R32 prerequisite '+key)
+                check(item['manifest']==record(BASE+'/'+tag+'/receipts.json')[0]['stage']['manifest']
+                      and item['review']==hashlib.sha256(git('show','HEAD:docs/v38/SELF_REVIEW_'+tag.upper()+'.md')).hexdigest(),
+                      'R32 reviewed inputs')
+            for job in (shared,independent):
+                p=job['proof']
+                role=p['role']
+                check(p['arms']==cfg['groups'][role] and p['probes'] and len(p['smoke'])==8 and
+                      max(p['smoke'].values())<=cfg['technical']['wave'] and p['clips']==560 and p['sources']==80
+                      and p['model_sha']==cfg['inputs']['residual'] and p['anchor']==cfg['inputs']['anchor']
+                      and p['views_sha']==cfg['inputs']['views'] and p['network_sha']==tech['network']
+                      and p['payload']==tech['render'][role]==summary['source']['render'][role]
+                      and job['ack']<=rec['stage']['time'],'R32 rendering')
+            check(rec['stage']['manifest']==summary['source']['manifest']==tech['manifest']
+                  and rec['stage']['private'] and rec['stage']['collaborators']==0 and rec['stage']['files']==9
+                  and rec['stage']['time']<=summary['time'],'R32 private reduction')
+            diag=result['diagnostics']
+            check(set(diag['arms'])=={'free29',*cfg['renders']} and
+                  set(diag['common_minus'])=={'free29','mirror32','separate32'} and
+                  all(x['valid_draws']==10000 and x['omissions']==80
+                      for row in diag['common_minus'].values() for x in row.values()),'R32 paired checks')
         if name=='r31':
             early,_,early_hash=record(root+'/training.json')
             check(len(systems)==4 and [x['proof']['role'] for x in systems]==['fit','local','joint','summary']

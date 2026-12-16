@@ -220,3 +220,7 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Sau hai kiểm kỹ thuật
 
 [screen18](SELF_REVIEW_SCREEN18.md) đủ để loại bỏ giả thuyết rằng thay đổi chỉ là sai số tái tạo. Trước khi dùng thêm Val phải xác định đối chứng gần nhất trong tài liệu và trong các vòng cũ. Chỉ xét thí nghiệm phân biệt được tác động pha với thay đổi độ lớn, mức và cắt đỉnh. [screen19](SELF_REVIEW_SCREEN19.md) yêu cầu tách biên nhận xuất khỏi bên đọc và kiểm đủ mọi cột. Cả hai kết quả không làm thay đổi thứ tự R29, R30 và R31. Khi có ứng viên qua đủ cổng, ưu tiên xác nhận trên nguồn mới đã xác minh quyền và không trùng.
+
+## Tận dụng các phiên trong lúc chấm PQ
+
+[Đăng ký R32](SELF_REVIEW_R32_DESIGN.md) tách hoàn toàn việc dựng khỏi điểm R29 và R31. Có thể dùng hai chỗ CPU còn lại khi danh mục của chủ cho phép. Không cấp quyền hoặc thay đổi các phiên trước. Xét project29 trước, khóa liên kết R30 sau khi có phản biện R29, rồi gộp R31. Chỉ gộp R32 sau khi đã kiểm cả hai vòng và đối chiếu đúng free29. Nếu một ứng viên đạt và được phản biện, ưu tiên đăng ký xác nhận độc lập. Giữ riêng sàng lọc nguồn và quyền. Không coi việc có thêm một vòng là giải quyết hạn chế dữ liệu.

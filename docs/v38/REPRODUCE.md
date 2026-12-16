@@ -511,3 +511,11 @@ for name, module in [('screen18', screen18_audit), ('screen19', screen19_audit)]
 ```
 
 Kỳ vọng 12 và 3 trường hợp. Xem [kiểm pha](SELF_REVIEW_SCREEN18.md) và [kiểm ghép cột](SELF_REVIEW_SCREEN19.md). Không gọi lệnh submit hoặc collect. Sau khi có biên nhận trong Git, nối sổ theo thứ tự LEASE cuối của từng vòng và kiểm toàn bộ bằng run_index --through r28 --check tại mốc này.
+
+### R32 · Đối chứng theo pha
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json) và [phản biện](SELF_REVIEW_R32_DESIGN.md). Chạy `"$P" -B -m unittest scripts.v38.test_r32_contract` trong môi trường điều phối có bộ đệm cũ. Xem [mã khóa](../../scripts/v38/r32_lock.py) để đọc quyết định. Không tạo lại đăng ký. Dùng `round32.protocol(True)` sau khi đẩy để kiểm lại Git. Hai gói shared và separate dùng cùng mạng R16 và một biên độ từ free29. Không có bước học mới.
+
+[Điều phối](../../scripts/v38/round32.py) chỉ nhận đầu ra khớp định danh, mã và phiên bản riêng tư đã cấp. [Ghép](../../scripts/v38/stage32.py) kiểm riêng từng bảng SHA free29 với R29 và cả hai bộ biên nhận cũ trên origin. Gói đo gồm sáu khối embedding, một bảng điểm và một bảng chẩn đoán, cộng danh mục. [Tổng hợp](../../scripts/v38/summary32.py) chỉ chạy trên CPU Kaggle riêng. Sau khi thu đủ, dùng audit32 rồi report32 và report32 --check. Sau khi đã lưu kết quả, biên nhận và phản biện trong Git, đối chiếu bằng eligibility --single r32 và review_order. Chưa có kết quả tại mốc đăng ký. Không chạy lại lệnh gửi khi tái lập các bảng.
+
+[Chỉ mục](run_index.csv) đã có thêm hai dòng screen18 và screen19 từ e0e5fba và giữ nguyên tiền tố 226 dòng phiên. Lệnh run_index --through r28 --check tại mốc đó đối chiếu đủ 228 phiên.
