@@ -115,7 +115,7 @@ def main():
         assert 'r13_controls' in (tmp/'supplement.tex').read_text()
         assert 'r13_fad' in (tmp/'supplement.tex').read_text()
     if int(args.through[1:])>=14:
-        assert 'r14_geometry' in (tmp/'main.tex').read_text()
+        assert 'r14_geometry' in (tmp/'supplement.tex').read_text()
         assert 'r14_support' in (tmp/'supplement.tex').read_text()
         assert 'r14_effects' in (tmp/'supplement.tex').read_text()
     for round_id,prefix in [('r15','V'),('r16','L'),('r17','C'),('r18','H'),('r20','T'),('r21','P')]:
@@ -138,7 +138,9 @@ def main():
                 assert 'r27_projection' in (tmp/'supplement.tex').read_text()
                 allowed.update(('Input_policies.csv','Projection_policies.csv'))
             if round_id=='r21':
-                for file in ('r21_scaling','r21_interaction'):
+                allowed.update(('Waveform_policies.csv','Switch_policies.csv'))
+                assert 'closing_matched' in (tmp/'main.tex').read_text()
+                for file in ('r21_scaling','r21_interaction','r26_absolute','r26_effects','r26_matched','r28_switch'):
                     assert file in (tmp/'supplement.tex').read_text()
             if round_id in ('r18','r20','r21'):
                 for file in (round_id+'_costs',round_id+'_absolute'):

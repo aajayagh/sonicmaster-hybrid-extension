@@ -17,3 +17,6 @@
 - Ngày 16/12 lúc 11:07 VN, hai lần đọc goal cho thấy BLOCKED sau lần ACTIVE 11:04. Công cụ quản lý goal không thể khôi phục, chỉ người dùng hoặc hệ thống thay đổi trạng thái đó. Đã thông báo cho Bảo. Lịch 15 phút vẫn ACTIVE ở đúng chat và vừa chạy. Không có lệnh dừng công việc. Vẫn tiếp tục P và R26 theo lịch hiện có, không tạo thêm lịch hoặc goal.
 
 - ĐÃ KHÔI PHỤC ngày 16/12. Sau khi Bảo bật lại, API xác nhận goal ACTIVE lúc 11:16:53 và 11:19:48. Đúng một lịch 15 phút khớp nội dung và chat. Không cần Bảo làm gì thêm.
+
+- ĐÃ KHÔI PHỤC ngày 16/12. Goal mang trạng thái BLOCKED lúc kiểm 12:08. Bảo đã bật lại và API trả ACTIVE lúc 12:13 và 12:15. Giữ đúng một lịch 15 phút. Không cần thêm thao tác.
+- R23 có hai yêu cầu log23 và một yêu cầu median23 bị từ chối HTTP 429. Không có phiên cho ba yêu cầu này. Đây là vấn đề cấp tài nguyên do tác vụ chính xử lý. Hai phiên khác của R23 đang chạy. Không cần duyệt, không đổi chủ, không cấp quyền tạm ở bước này.

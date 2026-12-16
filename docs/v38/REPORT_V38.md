@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R23 đang chạy, chưa có kết quả gộp.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Tính cả [R21](SELF_REVIEW_R21.md), [R26](SELF_REVIEW_R26.md) và [R28](SELF_REVIEW_R28.md), 28/40 ứng viên đã xét đạt điểm, 4/40 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. Trong 37 ứng viên đầu, [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời. Cả hai đều trượt điểm. R23 đang chạy, chưa có kết quả gộp.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -390,3 +390,7 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## R26 · Đối chứng học độc lập từ dạng sóng
 
 [Phản biện R26](SELF_REVIEW_R26.md) không đề cử blend26. So với linear26, hệ phối đầu ra mạng tăng SSIM nhưng giảm PQ và tăng KL, FAD. So 182 đối chứng ở cùng PQ, chênh SSIM −0,104811 [−0,112040, −0,097870]. Trượt PQ, SSIM, KL và 12 thuộc tính. [Bảng 10 cặp](../../artifacts/10_extension/v5/post_c3b/r26/review_tables.md) tách hai đầu ra đối chứng. Chưa thể khái quát kết quả sang toàn bộ mô hình từ dạng sóng.
+
+## Bản thảo qua R28
+
+[Đánh giá giữa kỳ](SELF_REVIEW_FORTY_DRAFT.md) vẫn là reject. [Bộ sinh](../../scripts/v38/make_tables.py) đã đối chiếu 23 giao thức, 14 vòng có quyết định và 40 ứng viên. Phạm vi 204 phương án gồm 179 đã phân tích đủ, 20 đăng ký ở R12 và 5 thuộc R23. Không cộng đúp những hệ được dùng lại làm đối chứng. [Sổ phiên](run_index.csv) đã đối chiếu 207 phiên, gồm cả chẩn đoán và kiểm kỹ thuật, chưa nối R23. Không có kết quả xác nhận mới hoặc điểm Official Test.

@@ -550,7 +550,7 @@ def entries(through=None):
                   and result['decision']['eligible']==[], 'R14 cannot select a candidate')
             check(set(result['systems'])==set(cfg['controls']) and
                   set(result['geometry']['anchors'])==set(cfg['operating_points']), 'Diagnostic scope')
-        mixed=name in ('r13','r15','r16','r18','r20','screen04')
+        mixed=name in ('r13','r15','r16','r18','r20','r26','screen04')
         check(systems and (mixed or rec.get('gpu_seconds',0)==0),name+' unexpected GPU use')
         if name in ('r15','r16','r18','r20'):
             stage='extraction' if name=='r15' else 'training'

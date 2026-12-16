@@ -1350,6 +1350,233 @@ def projected_comparison(macros):
     return {'r27_projection.tex':'\n'.join(rows)+'\n','Projection_policies.csv':stream.getvalue()}
 
 
+def closing_panels(macros):
+    """Bind the final three completed comparisons to their individual, prespecified rosters."""
+    import csv
+    import io
+    out={}
+    wave=committed('r26','protocol')
+    data=committed('r26','result')
+    receipt=committed('r26','receipts')
+    training=committed('r26','training')
+    fit,render,summary=receipt['jobs']
+    assert receipt['training']==SOURCES['r26','training'][2] and training['jobs']==[fit]
+    assert training['network']==receipt['network']==fit['proof']['payload']==data['technical']['network']
+    assert render['proof']['payload']==data['technical']['render']==summary['source']['render']
+    assert summary['proof']['payload']==SOURCES['r26','result'][2]
+    assert training['protocol_commit']==receipt['protocol_commit']==SOURCES['r26','protocol'][1]
+    assert data['protocol']==receipt['protocol']==SOURCES['r26','protocol'][2]
+    assert data['technical']['passed'] and fit['proof']['exact_reload']
+    assert receipt['permissions'][-1]['http']==403 and not receipt['stage']['collaborators']
+    assert wave['alternatives']==['blend26'] and len(set(wave['control_names']))==182
+    assert wave['control_names'][-3:]==['X','direct26','linear26']
+    assert data['decision']==dict(status='review_required',eligible=[],proposed=None)
+    assert data['technical']['weights']==wave['weights']==summary['proof']['weights']
+    for study,parents in wave['parent'].items():
+        for name,h in parents.items():
+            assert SOURCES[study,name][2]==h
+    assert all(j['proof']['protocol']==data['protocol'] and j['proof']['revision']==receipt['protocol_commit']
+               for j in receipt['jobs'])
+    fitcfg=wave['train']
+    assert all(fit['proof'][q]==fitcfg[q] for q in ('seed','epochs','steps','parameters','clips'))
+    assert fitcfg['train_sources']==macros['TrainSources'] and fitcfg['val_sources']==data['sources']==macros['Sources']
+    assert wave['renders']==['direct26','linear26','blend26']
+    assert wave['data']['split_sha']==committed('r20','protocol')['data']['split_sha']
+    def rows(items):
+        return ''.join(' & '.join(map(str,row))+LINE+'\n' for row in items)
+    def measures(a):
+        y=data['systems'][a]
+        return [a,*[fmt(y[k],5) for k in ('pq','ssim','kl1000','fad_clap')],
+                len(data['gates'][a]['violations']),'yes' if data['gates'][a]['passed'] else 'no']
+    def estimates(name):
+        q=data['paired_contrasts'][name]
+        return [name.split('_minus_')[1],*[s for k in ('pq','ssim','kl1000','fad_clap')
+                for s in (fmt(q[k]['estimate'],5),interval_item(q[k],'paired_percentile_ci95' if k=='fad_clap' else 'ci95',5))]]
+    out['r26_absolute.tex']=rows(measures(k) for k in ['A0','M0',*wave['renders']])
+    out['r26_effects.tex']=rows(estimates('blend26_minus_'+b) for b in ['A0','M0','direct26','linear26'])
+    selected=data['matched']['blend26']['simple']
+    linear=data['paired_contrasts']['blend26_minus_linear26']
+    assert selected['valid_draws']==data['draws']==10000 and selected['conditional_ci95'][1]<0
+    assert all(v<0 for v in selected['leave_source_out'].values())
+    assert linear['pq']['ci95'][1]<0<linear['ssim']['ci95'][0]
+    assert not any(data['gates']['blend26'][k] for k in ('pq','ssim','kl'))
+    assert not any(d['flips'] for d in data['guards']['blend26'].values())
+    assert not any(v['supported'] for v in data['m1_comparison'].values())
+    assert data['historical_comparison']['direct26']['estimate'] is None
+    out['r26_matched.tex']=rows([name,fmt(item['estimate'],6),interval_item(item,'conditional_ci95',6),
+                                  item['valid_draws'],fmt(item['conservative_lower'],6)]
+                                 for name,item in [(k,data['historical_comparison'][k]) for k in wave['renders']]
+                                 +[('blend26 (full)',selected)])
+    stream=io.StringIO()
+    writer=csv.writer(stream,lineterminator='\n')
+    writer.writerow(['policy','reference','metric','difference','bc_or_fallback_lo','bc_or_fallback_hi',
+                     'percentile_lo','percentile_hi','fallback_center','interval_method','omission_min','omission_max'])
+    for key,block in data['paired_contrasts'].items():
+        for field,metric in block.items():
+            assert metric['valid_draws']==data['draws'] and metric['omissions']==data['sources']
+            writer.writerow([*key.split('_minus_'),field,metric['estimate'],*metric['ci95'],
+                             *(metric.get('paired_percentile_ci95') or [None,None]),
+                             metric.get('jackknife_estimate'),metric['method'],metric['omit_min'],metric['omit_max']])
+    out['Waveform_policies.csv']=stream.getvalue()
+    power=committed('r21','result')
+    pctrl=committed('r21','protocol')
+    route=committed('r28','result')
+    rctrl=committed('r28','protocol')
+    assert power['decision']['proposed'] is None
+    pm=power['matched']['balance21']['simple']
+    pq=power['paired_contrasts']['balance21_minus_A0']['pq']
+    clip=power['guards']['balance21']['clip']
+    assert 0<pq['estimate']-pctrl['metrics']['absolute_gate']['pq_delta_min']<1e-5
+    assert all(v is not None and v<0 for v in pm['leave_source_out'].values())
+    assert pm['conditional_ci95'][0]<0<pm['conditional_ci95'][1] and pm['valid_draws']==power['draws']
+    assert clip['flips']==1 and power['gates']['balance21']['violations']==['clip']
+    assert not any(v['passed'] for v in power['leave_source_out']['balance21'].values())
+    omitted,=[k for k,x in clip['leave_source_out'].items() if x<=.05]
+    assert not power['leave_source_out']['balance21'][omitted]['pq']
+    assert not any(power['gates'][k]['passed'] for k in pctrl['renders'])
+    assert all(v['method']=='paired source BCa' for v in data['paired_contrasts']['blend26_minus_A0'].values())
+    # The later registrations do not enlarge the panels used to make earlier decisions.
+    nominees=[(data,'blend26'),(route,'rise28')]
+    assert all(not d['decision']['eligible'] and not d['gates'][a]['passed'] and
+               d['matched'][a]['simple']['conservative_lower']<=0 for d,a in nominees)
+    completed=sum(s['counting']['new_variants'] for s in (wave,rctrl))
+    macros.update(FullCount=macros['PTotalCandidates']+len(nominees),FullAbsolute=macros['PAbsoluteAll'],
+        FullAbove=macros['PAbove'],FullAnalyzed=macros['PAnalyzed']+completed,
+        PPQChange=fmt(pq['estimate'],6),PClip=fmt(clip['guard'],5),POmitClip=fmt(clip['leave_source_out'][omitted],5),
+        PInterval=interval_item(pm,'conditional_ci95',6),PMatched=fmt(pm['estimate'],6),
+        PPQPass=sum(q['pq'] for q in power['leave_source_out']['balance21'].values()),
+        PFactor=fmt(power['interaction']['ssim']['estimate'],6),
+        PFactorCI=interval_item(power['interaction']['ssim'],'ci95',6),
+        WavParameters=f"{fitcfg['parameters']:,}",WavEpochs=fitcfg['epochs'],WavBatch=fitcfg['batch'],
+        WavSteps=f"{fitcfg['steps']:,}",WavLR=fitcfg['lr'],WavSeed=fitcfg['seed'],
+        WavCrops=f"{fitcfg['clips']:,}",WavControls=len(wave['control_names']),
+        WavGpu=fmt(receipt['gpu_seconds'],1),WavCpu=fmt(receipt['cpu_worker_wall_seconds'],1),
+        WavDirectMatches=data['historical_comparison']['direct26']['valid_draws'],
+        WavSSIM=fmt(linear['ssim']['estimate'],6),WavPQ=fmt(linear['pq']['estimate'],6),
+        WavGap=fmt(selected['estimate'],5),WavGapCI=interval_item(selected,'conditional_ci95',5),
+        WavFailures=len(data['gates']['blend26']['violations']))
+    main_rows=[]
+    for arm,res in [('blend26',data),('rise28',route)]:
+        full=res['matched'][arm]['simple']
+        m1=res['m1_comparison'][arm]
+        main_rows.append([arm,fmt(m1['estimate'],5),fmt(full['estimate'],5),
+                          interval_item(full,'conditional_ci95',5),full['valid_draws'],fmt(full['conservative_lower'],5)])
+    out['closing_matched.tex']=rows(main_rows)
+    return out
+
+
+def complementary_decisions(macros):
+    """Use only Git bindings for the two choices between the L processors."""
+    import csv
+    import io
+    cfg,receipt,data=(committed('r28',k) for k in ('protocol','receipts','result'))
+    job,=receipt['jobs']
+    assert job['proof']['payload']==SOURCES['r28','result'][2]
+    assert receipt['protocol_commit']==job['proof']['revision']==SOURCES['r28','protocol'][1]
+    assert receipt['protocol']==data['protocol']==SOURCES['r28','protocol'][2]
+    assert data['parent']==cfg['parent'] and data['technical']['passed'] and data['technical']['constructed']
+    for run,inputs in data['parent'].items():
+        for key,h in inputs.items():
+            if (run,key) not in SOURCES:
+                committed(run,key)
+            assert SOURCES[run,key][2]==h
+    assert data['decision']==dict(status='review_required',eligible=[],proposed=None)
+    assert data['weights']==cfg['weights']==job['proof']['weights']
+    assert cfg['control_names'][-2:]==['X','reverse28'] and cfg['alternatives']==['rise28']
+    assert len(set(cfg['control_names']))==len(cfg['control_names'])==181
+    assert data['draws']==10000 and data['seed']==42 and data['sources']==80 and data['clips']==560
+    assert data['new_variants']==cfg['counting']['new_variants']==2
+    assert cfg['counting']['prior_registered_including_conditional']==macros['RegisteredToDate']
+    assert cfg['counting']['new_waveforms']==0
+    main=data['matched']['rise28']['simple']
+    assert main['valid_draws']==data['draws'] and main['conservative_lower']<0<main['estimate']
+    assert main['mixture']['left']=='h100k5' and main['mixture']['right']=='time20'
+    assert all(v>0 for v in main['leave_source_out'].values())
+    assert data['gates']['rise28']==dict(pq=True,ssim=True,kl=True,violations=['clip'],passed=False)
+    assert data['gates']['reverse28']==dict(pq=False,ssim=True,kl=True,violations=['airy','boom'],passed=False)
+    choices=data['routing']
+    for a,b in [('rise28','reverse28'),('reverse28','rise28')]:
+        assert choices[a]['median_clips']==choices[b]['interval_clips']
+        assert choices[a]['median_clips']+choices[a]['interval_clips']==data['clips']
+        assert choices[a]['split_recordings']==choices[b]['split_recordings']
+    names=cfg['arms']
+    assert names==['rise28','reverse28']
+    scope={'fixed_comparison':'L only','m1_comparison':'M1','historical_comparison':'T and X'}
+    rows=[]
+    stream=io.StringIO()
+    out=csv.writer(stream,lineterminator='\n')
+    out.writerow(['policy','eligible_for_selection','panel','median_clips','interval_clips',
+        'target_pq','SSIM','KL_scaled','FAD','clip_ratio','conditional_gap','conditional_lo95','conditional_hi95',
+        'defined_draws','screen_bound','left','right','prob_right','engineering_pass'])
+    records=[(k,v,a,data[k][a]) for k,v in scope.items() for a in names]
+    records.append(('full','Full','rise28',main))
+    for label,title,a,q in records:
+        y=data['systems'][a]
+        assert y['pq']==q['pq'] and len(q['leave_source_out'])==data['sources']
+        lo,hi=q['conditional_ci95'] or [None,None]
+        mix=q['mixture'] or {}
+        out.writerow([a,a=='rise28',label,choices[a]['median_clips'],choices[a]['interval_clips'],
+            q['pq'],y['ssim'],y['kl1000'],y['fad_clap'],data['guards'][a]['clip']['guard'],
+            q['estimate'],lo,hi,q['valid_draws'],q['conservative_lower'],
+            mix.get('left'),mix.get('right'),mix.get('prob_right'),data['gates'][a]['passed']])
+        rows.append(' & '.join([title,a,fmt(q['pq'],5),fmt(q['estimate'],6),
+                    interval_item(q,'conditional_ci95',6),str(q['valid_draws']),fmt(q['conservative_lower'],6)])+LINE)
+    # The display does not convert the omission estimates into any new interval.
+    c=data['guards']['rise28']['clip']
+    passes=[i for i,row in enumerate(data['leave_source_out']['rise28']) if row['passed']]
+    assert len(passes)==1 and c['flips']==1 and c['guard']>.05
+    direct=data['paired_contrasts']['rise28_minus_h100k5']
+    assert direct['ssim']['ci95'][0]>0 and direct['pq']['ci95'][1]<0
+    limits=data['projection']['region']
+    assert limits['guaranteed'] and limits['lower']<0<limits['upper']
+    macros.update(SwitchRegistered=cfg['counting']['registered_including_conditional'],
+                  SwitchNew=data['new_variants'],SwitchMedian=choices['rise28']['median_clips'],
+                  SwitchInterval=choices['rise28']['interval_clips'],SwitchMixed=choices['rise28']['split_recordings'],
+                  SwitchPanel=len(cfg['control_names']),SwitchGap=fmt(main['estimate'],6),
+                  SwitchLower=fmt(main['conservative_lower'],6),SwitchClip=fmt(c['guard'],6),
+                  SwitchClipRange=interval_item(c,'ci95',6),SwitchOmit=fmt(c['leave_source_out'][str(passes[0])],6),
+                  SwitchVsIntervalPQ=fmt(direct['pq']['estimate'],6),
+                  SwitchVsIntervalPQCI=interval_item(direct['pq'],'ci95',6),
+                  SwitchVsIntervalSSIM=fmt(direct['ssim']['estimate'],6),
+                  SwitchVsIntervalSSIMCI=interval_item(direct['ssim'],'ci95',6),
+                  SwitchBoxLo=fmt(limits['lower'],6),SwitchBoxHi=fmt(limits['upper'],6))
+    return {'r28_switch.tex':'\n'.join(rows)+'\n','Switch_policies.csv':stream.getvalue()}
+
+
+def crosscheck_scope(macros):
+    """Count protocol IDs, decisions and eligible arms separately from all new variants."""
+    ids=sorted(r for r,k in SOURCES if k=='protocol' and re.fullmatch('r[0-9]{2}',r))
+    assert ids==[f'r{i:02d}' for i in range(6,29)]
+    panels={}
+    for run in ids:
+        protocol=committed(run,'protocol')
+        assert protocol['run_id']==run
+        candidates=protocol.get('alternatives',[])
+        if not candidates:
+            continue
+        if run in {'r12','r23'}:
+            assert (run,'result') not in SOURCES
+            continue
+        assert (run,'result') in SOURCES
+        result=committed(run,'result')
+        assert len(set(candidates))==len(candidates) and set(candidates)==set(result['matched'])
+        assert result['decision']['eligible']==[]
+        panels[run]=[(result['gates'][key]['passed'],
+                      bool(item['simple']['supported'] and item['simple']['conservative_lower']>0))
+                     for key,item in result['matched'].items()]
+    decisions=[row for panel in panels.values() for row in panel]
+    assert len(decisions)==macros['FullCount']
+    assert sum(g for g,m in decisions)==macros['FullAbsolute']
+    assert sum(m for g,m in decisions)==macros['FullAbove']
+    assert not any(g and m for g,m in decisions)
+    original={k:v for k,v in panels.items() if k<='r20'}
+    assert len(original)==macros['ProjectStudies']
+    assert sum(map(len,original.values()))==macros['ProjectCases']
+    assert macros['SwitchRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['PlannedShape']
+    assert macros['FullAnalyzed']+macros['JMethods']==macros['PTried']+macros['PlannedWave']+macros['SwitchNew']
+    macros.update(StudyIDs=len(ids),DecisionPanels=len(panels))
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -1384,13 +1611,17 @@ def generate(runs):
         macros.update(RegisteredToDate=direct['total_registered_including_conditional'],
                       PlannedWave=direct['new_variants'],
                       PlannedP=p_count['new_variants'],PlannedShape=pending['new_variants'])
+    if 'r21' in runs:
+        files.update(complementary_decisions(macros))
+        files.update(closing_panels(macros))
+        crosscheck_scope(macros)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform registration','r27':'Projection','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1438,11 +1669,13 @@ def generate(runs):
     if 'r20' in runs:
         log+=['','T denotes within-band temporal allocation. The full panel is H and the four additional ablations. The energy check applies to coefficient arrays before synthesis.', '',
               'Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.', '',
-              'R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R21, R23 and R26 protocols supply later registrations only. The two replay results and the shared-input receipt support the scope of the decision checks.']
+              'R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R23 contributes a conditional registration only. The two replay results and the shared-input receipt support the scope of the decision checks.']
     if 'r16' in runs:
         log+=['','Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.']
     if 'r20' in runs:
-        log+=['','Projection uses the R27 protocol, result and receipt with the R25 controls. The final table and Projection_policies.csv use full precision before formatting. A missing upper endpoint indicates that a match was not guaranteed across the box. Catalog linkage counts come from credit_components, verified against the prior name audit.']
+        log+=['','Projection uses the R27 protocol, result and receipt with the R25 controls. The projection table and Projection_policies.csv use full precision before formatting. A missing upper endpoint indicates that a match was not guaranteed across the box. Catalog linkage counts come from credit_components, verified against the prior name audit.']
+    if 'r21' in runs:
+        log+=['','Modulation choice is a separate follow-up. The full comparison, matched support, guard and omission rows use R28, its receipt, its two R16 outputs and the R25 control panel. The waveform tables and Waveform_policies.csv use R26 training, protocol, receipts and result. The R27 chapter and the original counts through T exclude this later choice. Study IDs count all protocols from R06 through R28. Candidate counts use only completed decision panels. The rule ledger includes controls and diagnostic assignments, counting each new entry once.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

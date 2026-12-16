@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \section{Scope}
-This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. H combines the input and teacher with complex weights shared across channels. T redistributes energy across frames within frequency bins. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
+This supplement reports development results. U, D, M, Q, W and Y denote utility, structure, modulation, learned risk, time-varying correction and learned band correction. F evaluates feasibility on the W panel. V compares transformations of the stereo pair. L predicts clean band levels. C separates the mid and side contributions of transformed predictions. H combines the input and teacher with complex weights shared across channels. T redistributes energy within bins. P also fixes frame totals. All completed studies use the same \scSources{} recordings (\scClips{} clips). Letters in table captions identify the contributing study. The appendix omits audio, accounts and source identities.
 
 \section{Reading the paired comparisons}
 The reference system is the original teacher. The production-quality difference is a difference of means. The SSIM difference is measured against clean references. Each FAD value uses pooled embeddings. A negative difference favors the candidate for FAD, and a positive difference favors the candidate for PQ and SSIM. In tables with one interval per row next to the PQ column, it refers to PQ. In contrast, the matched intervals in the main text refer to SSIM relative to the upper envelope. The source bootstrap uses the same \scDraws{} draws per comparison within each source cohort.
@@ -274,6 +274,20 @@ Let $w_i$ denote the normalized multiplicity of clip $i$ in a draw. Under a glob
 We keep the same full-cohort source multiplicities throughout each joint optimization. Marginal intervals for individual attributes use within-attribute source resampling. Attribute eligibility is fixed from the full sample. A nonpositive denominator makes the joint comparison undefined.
 
 \begin{table*}[t]\centering
+\caption{F. Maximum SSIM at matched PQ. $H$ uses \scFControls{} policies. Subscript $g$ imposes engineering constraints in expectation. The interval conditions on feasibility. The lower bound penalizes unsupported draws.}
+\label{tab:constrained}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Anchor & PQ & $H$ & $H_g$ & $U$ & $U_g$ & $U_g-H$ & \scConfidence\% interval & Valid & Lower\\
+\midrule
+\datarows{r14_geometry}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]\centering
 \caption{F. Contributions to the headroom calculation. Conditional intervals use supported replicates. Low and High use all replicates with respective worst and best values for unsupported draws. Omission extrema use defined omissions.}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -448,7 +462,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. The wider registration ledger contains \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants, a conditional study of \scPlannedShape{} power-shape variants and \scPlannedWave{} waveform variants. These studies contribute no outcomes here. The post hoc spatial and input comparisons add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. Through the waveform registration, the wider ledger contained \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants, a conditional study of \scPlannedShape{} power-shape variants and \scPlannedWave{} waveform variants. The following sections report the completed comparisons. The conditional power-shape study contributes no outcome. The post hoc spatial and input comparisons add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -857,4 +871,195 @@ The smallest such height over all configurations follows by interchanging the tw
 With $X$, the number of guaranteed brackets rose from \scProjectInitial{} to \scProjectBracket{}. The same \scProjectKept{} candidates retained positive lower endpoints in both panels (Table~\ref{tab:projected}). Both failed engineering checks. For g100k5 the control panel can lose support. For f100k5 a mixture always exists but the gap can have either sign. The interval rule in L retained a bracket and a positive lower endpoint in \scProjectOmit{} of \scSources{} omissions when recentering the original widths. These are perturbations without recalibration.
 
 The box can include combinations that shared outputs cannot realize. Calibration uses the observed panels and their paired resamples. Neither the box nor the original screen accounts for all possible choices across adaptive studies. We make no claim of nominal coverage. All cases appear in \mbox{\emph{Projection\_policies.csv}}.
+
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{P. Power scaling before synthesis. Each discrepancy is the largest marginal absolute error summed over the indicated axis and divided by total power. The table includes errors for unconstrained axes. The last columns give amplitude multipliers after normalization.}
+\label{tab:pscaling}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrr}
+\toprule
+System & Peak iterations & Frequency error & Frame error & Min gain & Max gain\\
+\midrule
+\datarows{r21_scaling}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Conserving both power totals}
+\subsection{What changes between T and P?}
+T uses a learned distribution over time. P fixes the median level proposal of L before imposing power constraints. Let $E_{ft}$ be the sum of squared moduli of both channels in the one-sided spectrum of Y, with no factor for interior frequencies. Let $g_{ft}$ be the initial amplitude proposal. P starts at $E_{ft}g_{ft}^2$ and alternately rescales rows and columns to match the corresponding totals of $E$. For factors $a_f,b_t$ the common multiplier is
+\[
+ g_{ft}\sqrt{a_f b_t}.
+\]
+Silent rows and columns stay silent. The final gains can exceed the initial $\pm\scLClamp$ dB. The numerical checks concern the coefficients before inversion, level matching and export. We allowed \scPLimit{} iterations. The relative tolerance after multiplication was \scPMaxError{}.
+
+\subsection{Which constraint helps?}
+The unconstrained cell is n100k5. The row-only and column-only cells are band21 and frame21. The joint cell is balance21. The interaction is the change from band21 to balance21 minus the change from n100k5 to frame21. For SSIM this was $\scPFactor$ with interval $\scPFactorCI$. These are descriptive contrasts on the same observations.
+
+\begin{table}[h]\centering
+\caption{P. Interaction of the two power constraints. FAD uses the paired percentile interval.}
+\small
+\begin{tabular}{lrr}
+\toprule
+Metric & Interaction & \scConfidence\% interval\\
+\midrule
+\datarows{r21_interaction}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{A small margin at the PQ floor}
+Relative to the teacher, the PQ change of balance21 was $\scPPQChange$. In total, \scPPQPass{} of the \scSources{} single-recording omissions passed the PQ check. Its clipping ratio was $\scPClip$. One omission lowered that ratio to $\scPOmitClip$ but also lost the PQ check. No omission passed all engineering checks.
+
+Only balance21 was eligible. We compared it with \scPControls{} controls including the interval correction from L and the frame-only alternative. These two formed the optimal mixture. The candidate's matched SSIM gap was $\scPMatched$ with interval $\scPInterval$. Every omission gave a negative gap.
+
+The two remaining controls retain both power constraints. The mean21 control replaces the median proposal with the mean of the two observed short levels in dB. The inverse21 control negates the smoothed dB change. The learned proposal improved SSIM over both. It did not improve over frame21. We therefore cannot attribute a joint gain to the pair of constraints.
+
+\subsection{Accounting and parity}
+One mean21 job stopped when a baseline file digest differed. It produced \scPFailedScores{} scores. The replacement kept every embedded file and all baseline checks. It added a diagnostic on the error path. We did not establish the numerical cause. The timed CPU work was \scPWorkerSeconds{} seconds. The separate budget reserve of \scPFailureReserve{} seconds for the interruption is not a measurement.
+\begin{table*}[!t]\centering
+\caption{P. Absolute scores and selected error ratios. The last column includes every eligible engineering requirement.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrc}
+\toprule
+System & PQ & SSIM & $K$ & FAD & $G_{\rm stereo}$ & $G_{\rm bright}$ & $G_{\rm clip}$ & Pass\\
+\midrule
+\datarows{r21_absolute}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{P. Paired contrasts with nominal recording-level intervals.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrr}
+\toprule
+Candidate & Control & $\Delta$SSIM & Interval & $\Delta$PQ & Interval\\
+\midrule
+\datarows{r21_controls}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{P. Omission ranges, missing matches and absolute failures. The final interval uses paired differences in pooled FAD from A0.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Policy & Min gap & Max gap & Missing & Fail & $G_{\max}$ & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r21_sensitivity}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]\centering
+\caption{P. Worker seconds. The filter column excludes technical cases. Scoring and total worker time include all clips.}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+System & Timed clips & Filter & Scoring & Total\\
+\midrule
+\datarows{r21_costs}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Waveform comparison. Attribute failures count eligible error ratios over the limit. Pass also requires all absolute PQ, SSIM and divergence checks.}
+\label{tab:wavabsolute}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Attribute failures & Pass\\
+\midrule
+\datarows{r26_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{SSIM gaps at matched PQ. The first rows compare against the panel through T plus $X$. The full comparison adds direct26 and linear26. A dash indicates that the original sample has no match.}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Gap & Conditional interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r26_matched}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Paired changes for blend26 minus each comparator. Nominal \scConfidence\% intervals use paired percentiles for FAD and BCa for the other metrics.}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Control & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r26_effects}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{A waveform comparator}
+\subsection{What did the network see?}
+We trained direct26 from scratch on $X$ and its clean target. The network has \scWavParameters{} parameters. It estimates a residual with a strided convolutional encoder, dilated depthwise blocks and an upsampling decoder with skip additions. We used shared stereo RMS normalization, a zero initial output layer and a loss combining waveform absolute error, spectral convergence and log-magnitude error. The spectral terms include left, right, mid and side. Neither the teacher nor PQ enters training.
+
+Training used \scWavCrops{} crops from \scTrainSources{} recordings. We used AdamW with initial learning rate $\scWavLR$, batch size \scWavBatch{} and seed \scWavSeed{}. We kept the last checkpoint after \scWavSteps{} updates in \scWavEpochs{} epochs. At inference we averaged the two channel orders after undoing the exchange.
+
+\subsection{What does the mixture add?}
+The linear26 control mixes $X$ and aligned $S$ with equal weights after adjusting the input level towards the teacher. The candidate blend26 replaces $X$ with direct26. Both outputs undergo the same level adjustment after mixing. Only blend26 was eligible.
+
+\newpage
+Compared with linear26, blend26 changed SSIM by $\scWavSSIM$ and PQ by $\scWavPQ$. Against the full set of \scWavControls{} controls at matched PQ, its SSIM gap was $\scWavGap$ (interval $\scWavGapCI$). The gap stayed negative in every single-recording omission.
+
+The candidate also failed PQ, SSIM, $K$ and \scWavFailures{} attributes against the teacher. No individual omission reversed an attribute decision. The fixed-strength panel had no supported draws for these outputs. Against the panel through T plus $X$, direct26 had just \scWavDirectMatches{} supported draws. Its conditional interval cannot establish performance at the observed point.
+
+The run took \scWavGpu{} GPU seconds for training and \scWavCpu{} CPU seconds for processing, scoring and aggregation. These are worker clocks, excluding queues and teacher generation. The two mixtures still depend on the prompt-informed teacher. A single small network trained on short crops does not characterize waveform restoration in general.
+
+The accompanying \mbox{\emph{Waveform\_policies.csv}} reports all paired contrasts, including the percentile and fallback intervals for pooled FAD.
+
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Choosing between the two L processors. The L comparison allows only the median and interval processors. The panel labeled T and X includes all systems through T plus the degraded input. The full panel adds the reverse decision to the controls for rise28. Intervals use supported draws only. A missing gap indicates that the observed PQ was outside the matching range.}
+\label{tab:switch}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Panel & Policy & Target PQ & Matched gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r28_switch}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Choosing between two corrections}
+\subsection{Which correction should be applied?}
+The L processors use the same estimated quantiles. One moves band levels towards the median. The other modifies levels only outside the predicted interval. Both gave positive matched lower bounds in L and failed different engineering checks. Their results and the projection analysis were known when we registered this comparison.
+
+We used the same modulation feature as M. For each clip we took the median across bands of the difference between teacher and input in the fast-to-slow ratio in dB. A positive difference selected the median processor. A tie or a negative difference selected the interval processor. The reverse control switched these choices on every clip, including ties. Only rise28 was eligible. Both policies depend on the teacher prompt.
+
+\subsection{What did the decisions change?}
+The policy returned the median on \scSwitchMedian{} clips and the interval on \scSwitchInterval{}. For \scSwitchMixed{} recordings, different degraded versions triggered different choices. Compared directly with the interval processor, mean SSIM changed by $\scSwitchVsIntervalSSIM$ (interval $\scSwitchVsIntervalSSIMCI$). PQ also changed by $\scSwitchVsIntervalPQ$ (interval $\scSwitchVsIntervalPQCI$). The direct SSIM difference alone cannot establish a gain at the same operating point.
+
+\newpage
+\subsection{Do the gains survive matching?}
+Against \scSwitchPanel{} controls at matched PQ, rise28 gained $\scSwitchGap$ SSIM but the lower bound was $\scSwitchLower$ (Table~\ref{tab:switch}). The matched gap remained positive in every single-recording omission. Repeating the box analysis for this candidate and panel alone gave $[\scSwitchBoxLo,\scSwitchBoxHi]$. This uses fewer comparisons than Table~\ref{tab:projected}.
+
+The clipping ratio was $\scSwitchClip$ with interval $\scSwitchClipRange$. Only one omission reversed the engineering decision, lowering this ratio to $\scSwitchOmit$. The reverse policy failed the PQ floor and the airy and boom checks. We retained every recording and did not switch the eligible direction after evaluation.
+
+\subsection{Checks and scope}
+The two policies always choose opposite processors. Consequently the sum of their PQ scores must equal the sum for the two processors in every paired resample. We checked this identity also for SSIM, $K$ and the full-sample attribute ratios. It does not hold in general for FAD. We selected embeddings by clip and recomputed the pooled distance within each resample.
+
+The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scSwitchRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scPlannedShape{} in the power-shape study. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. The joint sensitivity analysis in Table~\ref{tab:projected} covers the first \scProjectCases{} candidates only.
 \end{document}

@@ -594,3 +594,9 @@ P đủ năm kết xuất đã xác minh. Kho embedding 14449144, bốn cặp 0+
 - 2026-12-16T11:29:55+07:00 maitvng/sc203-v38-r23-log23-r1 · đối soát sau HTTP 429 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 a919ab7d9ddfa9db160ec2de18c0d8a8d42f4ea48a6783eb3dc4965aad98f652.
 
 R21 summary đủ SHA. R26 xác minh render và summary COMPLETE, dùng hai kho số cùng chủ, 14438153 và 14449861, không có cộng tác viên. R23 sau kết quả T và P được kiểm và phản biện. shape23 r1 và sum23 r1 đã có phiên. [sum23 r1 lỗi trước chấm](../../artifacts/10_extension/v5/post_c3b/r23/failure_sum23.json). [log23](../../artifacts/10_extension/v5/post_c3b/r23/dispatch_hold.json) hai lần bị từ chối, không có ACK, không có phiên. Hai công việc SC203 khác trên chủ CPU được tính vào lần kiểm quota. Chưa mở quyền của R23.
+
+- 2026-12-16T11:45:21+07:00 maitvng/sc203-v38-r23-sum23-r2 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 f9b05a7e85dccf812683b524ac9261e7d46cd1e5a451dc57e96d1116425362a5.
+
+- 2026-12-16T11:47:46+07:00 maitvng/sc203-v38-r23-median23-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 050da3f7aba5fa21dc7b04c41c47dcf0cc3e1c910ea01b63c344c60f472cd740.
+
+Đối soát 12:15 VN ngày 16/12. sum23 r2 nhận lúc 11:45:40, phiên CPU riêng tư v1, trùng nguồn của log23, đã qua điểm lỗi cũ. shape23 r1 và sum23 r2 đều đã ghi 560 đoạn và còn chạy. median23 r1 nhận HTTP 429 lúc 11:47:55, không có Retry-After. Xác minh riêng danh mục, trạng thái và metadata. Không có phiên cho log23, median23 hay plain23. Tổng bốn CPU hoạt động trên chủ, bao gồm hai công việc SC203 khác. Chưa cấp READER. Bốn tài khoản dự kiến cho phần FAD đều không có công việc hoạt động ở lần kiểm 12:02–12:03. Phải kiểm lại từng lần trước khi cấp.

@@ -172,3 +172,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Sau khi P và R26 có kết quả
 
 [P](SELF_REVIEW_R21.md) và [mạng từ dạng sóng](SELF_REVIEW_R26.md) đều không đề cử. Đủ điều kiện R23 từ T và P. Ưu tiên khôi phục [đối chứng giữ tổng](SELF_REVIEW_R23_REPAIR.md) theo bằng chứng, giám sát các phiên đã cấp và cập nhật bản thảo từ Git. Không chọn đối chứng khi trượt. Không khai báo xác nhận trước khi đủ bằng chứng.
+
+## Sau khi kiểm đủ 40 ứng viên
+
+[Phản biện bản thảo](SELF_REVIEW_FORTY_DRAFT.md) vẫn dự đoán reject. Tiếp tục [R23](SELF_REVIEW_R23_DESIGN.md), khóa đủ 188 đối chứng. Không lặp lại công việc đã chạy. Khi rảnh tài nguyên cho công việc độc lập, nghiên cứu giả thuyết về việc giữ quan hệ giữa các kênh trong lúc thay phổ, kể cả tác động của tổng hợp và chuẩn hóa. Đánh giá xem có khác biệt định lượng có thể bác bỏ so với R16 và R17 trước khi đăng ký. Chưa được dùng điểm của từng phiên R23 để thiết kế.

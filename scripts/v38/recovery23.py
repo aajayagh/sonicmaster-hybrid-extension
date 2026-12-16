@@ -116,6 +116,36 @@ def verify_pending(api,current):
     return detail
 
 
+def verify_control_refusal(api,current,role):
+    """Only an explicit, fully bound refusal can release a separate control's reservation."""
+    from . import round23 as j
+    assert role in ('median23','plain23')
+    spec=j.job(role)
+    ref,slug=spec['ref'],spec['slug']
+    assert spec['owner']==j.PRIMARY and not spec['gpu'] and ref not in current
+    assert not (j.LOCAL/'submitted'/slug).exists() and not j.collected(role).exists()
+    assert not (j.LOCAL/'capacity'/slug).exists() and not (j.LOCAL/'capacity-denied'/slug).exists()
+    second=j.recovered(role)
+    again=j.LOCAL/'rate-limited-again'/slug
+    assert second.exists()==again.exists()
+    requests=[(j.receipt(role),j.LOCAL/'rate-limited'/slug)]
+    if second.exists():
+        requests.append((second,again))
+    expected=j.audit(role)['sha']
+    lines=(D/'LEASE.md').read_text().splitlines()
+    previous=None
+    for attempt,(intent,denied) in enumerate(requests,1):
+        ticket,reply=read(intent),read(denied)
+        assert ticket['ref']==ref==reply['ref'] and ticket['job_sha']==expected==reply['job_sha']
+        assert ticket['owner']==spec['owner'] and ticket['gpu'] is False and 'acknowledged' not in ticket
+        assert reply['http']==429 and reply['attempt']==attempt and reply['retry_after'] is None
+        assert (previous is None or previous<=ticket['time']) and ticket['time']<=reply['time']
+        assert sum(ref+' · ' in l and ticket['time'] in l and expected in l for l in lines)==1
+        previous=reply['time']
+    verify_unassigned(api,spec)
+    return len(requests)
+
+
 def basis(api,current,cpu):
     from . import round23 as j
     plan=verify_fix(True)

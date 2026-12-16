@@ -24,12 +24,12 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R26](SELF_REVIEW_R26.md) | Mạng từ dạng sóng và phép phối | 3 | 0/1 | −0,104811 | 0 |
 | [R28](SELF_REVIEW_R28.md) | Chọn theo dấu điều biến | 2 | 0/1 | +0,000261 | 0 |
 
-Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). Qua R20 có 189 phương án đăng ký trong 15 vòng, 173 đã đo một phần hoặc toàn bộ, 169 phân tích đủ. [R25](SELF_REVIEW_R25.md) thêm X vào từng nhóm đối chứng. Bốn cận vẫn dương, hiệu n100k5 giảm từ 0,005483 xuống 0,003340. [R27](SELF_REVIEW_R27.md) tính cả sai số của hai trục. Chỉ n100k5 và h100k5 còn bảo đảm khớp và có cận dương trong miền chung. Qua 23 mã R06–R28 có 204 phương án đăng ký, tính cả năm phương án của R23 chưa có kết luận. Bản thảo hiện có số phục hồi đến R20 và các chẩn đoán qua R27.
+Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). [R25](SELF_REVIEW_R25.md) thêm X vào từng nhóm đối chứng. Bốn cận vẫn dương, hiệu n100k5 giảm từ 0,005483 xuống 0,003340. [R27](SELF_REVIEW_R27.md) tính cả sai số của hai trục. Chỉ n100k5 và h100k5 còn bảo đảm khớp và có cận dương trong miền chung. Qua 23 mã R06–R28 đã đăng ký 204 phương án, phân tích đủ 179, gián đoạn kỹ thuật 20 ở R12 và đang xét 5 ở R23. Phép kiểm R27 chỉ áp dụng cho 37 ứng viên đầu.
 
 **Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. f100k5 trượt PQ và sáu thuộc tính. time20 trượt clip 0,579400 và cận SSIM −0,000899.
 
-**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. R21 còn thiếu hai đối chứng, R23 dự phòng. R26 đã đăng ký, chưa có điểm.
+**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. R21 và R26 đã hoàn tất. R23 đang chạy, chỉ xét shape23.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_PROJECTION_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_FORTY_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.

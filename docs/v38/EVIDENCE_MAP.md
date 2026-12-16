@@ -326,3 +326,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 
 - [R21](SELF_REVIEW_R21.md) · 80 bản, 560 đoạn. [Số gốc](../../artifacts/10_extension/v5/post_c3b/r21/result.json). Giữ hai tổng công suất. Chênh SSIM ở cùng PQ −0,000677 [−0,001564, +0,000191]. Trượt clip và cận. Âm. Năm phương án.
 - [R26](SELF_REVIEW_R26.md) · 420 bản train, 2.940 crop, cùng 80 bản Val và 560 đoạn. [Số gốc](../../artifacts/10_extension/v5/post_c3b/r26/result.json). Phối mạng dạng sóng với teacher. Chênh SSIM ở cùng PQ −0,104811 [−0,112040, −0,097870]. Âm. Ba phương án. Không dùng cho R3.
+
+## Phạm vi bản thảo sau ba phép so
+
+[Đối chiếu 40 ứng viên](SELF_REVIEW_FORTY_DRAFT.md) tổng hợp 14 vòng đã có quyết định trên cùng 80 bản Val. R25 và R27 chỉ bao phủ 37 ứng viên qua R20. [Phụ lục](paper/supplement.pdf) bổ sung R21, R26 và R28 theo bộ đối chứng riêng. 179 phương án phân tích đủ, 20 ở R12 bị ngắt và 5 đang xử lý trong R23. Không có mẫu xác nhận mới từ các vòng này.

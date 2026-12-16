@@ -69,3 +69,57 @@ class Recovery(unittest.TestCase):
             return changed if path.name=='dispatch_hold.json' else read(path)
         with patch.object(recovery,'read',side_effect=alter), self.assertRaises(AssertionError):
             recovery.denials()
+
+    def test_reconcile_refused_control_only(self):
+        role='median23'
+        job=r.job(role)
+        with patch.object(recovery,'verify_unassigned') as verify:
+            with self.assertRaises(AssertionError):
+                recovery.verify_control_refusal(None,{job['ref']:['v1','RUNNING']},role)
+            for other in ('log23','shape23','sum23','summary','part1'):
+                with self.assertRaises(AssertionError):
+                    recovery.verify_control_refusal(None,{},other)
+            verify.assert_not_called()
+
+    def test_only_explicit_429_without_remote_assignment(self):
+        import tempfile
+        from pathlib import Path
+        role='median23'
+        spec=r.job(role)
+        h='1'*64
+        ticket=dict(ref=spec['ref'],gpu=False,owner=spec['owner'],time='11:01',job_sha=h)
+        denial=dict(ref=spec['ref'],time='11:02',http=429,retry_after=None,attempt=1,job_sha=h)
+        with tempfile.TemporaryDirectory(dir=r.LOCAL) as tmp, patch.object(r,'LOCAL',Path(tmp)), \
+             patch.object(recovery,'D',Path(tmp)), patch.object(r,'audit',return_value={'sha':h}), \
+             patch.object(recovery,'verify_unassigned') as verify:
+            lease=Path(tmp)/'LEASE.md'
+            lease.write_text(f"{spec['ref']} · CPU 11:01 {h}\n")
+            r.save(r.receipt(role),ticket)
+            first=r.LOCAL/'rate-limited'/spec['slug']
+            with self.assertRaises(FileNotFoundError):
+                recovery.verify_control_refusal(None,{},role)
+            r.save(first,denial)
+            for change in (dict(ref='other'),dict(http=503),dict(job_sha='2'*64),dict(time='11:00'),
+                           dict(retry_after='120'),dict(attempt=2)):
+                with patch.object(recovery,'read',side_effect=lambda p: {**denial,**change} if p==first else read(p)):
+                    with self.assertRaises(AssertionError):
+                        recovery.verify_control_refusal(None,{},role)
+            verify.assert_not_called()
+            self.assertEqual(recovery.verify_control_refusal(None,{},role),1)
+            verify.assert_called_once_with(None,spec)
+            verify.side_effect=RuntimeError('remote assignment')
+            with self.assertRaises(RuntimeError):
+                recovery.verify_control_refusal(None,{},role)
+            verify.side_effect=None
+            r.save(r.recovered(role),dict(ticket,time='11:03'))
+            with self.assertRaises(AssertionError):
+                recovery.verify_control_refusal(None,{},role)
+            r.save(r.LOCAL/'rate-limited-again'/spec['slug'],dict(denial,attempt=2,time='11:04'))
+            with self.assertRaises(AssertionError):
+                recovery.verify_control_refusal(None,{},role)
+            with lease.open('a') as f:
+                f.write(f"{spec['ref']} · CPU 11:03 {h}\n")
+            self.assertEqual(recovery.verify_control_refusal(None,{},role),2)
+            r.save(r.LOCAL/'submitted'/spec['slug'],ticket)
+            with self.assertRaises(AssertionError):
+                recovery.verify_control_refusal(None,{},role)

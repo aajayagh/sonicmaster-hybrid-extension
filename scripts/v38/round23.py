@@ -382,6 +382,8 @@ def submit(key, *, retry=False, capacity=False):
             assert not recovered(key).exists()
         if capacity:
             recovery.verify_pending(api,current)
+        elif retry and key in ('median23','plain23'):
+            assert recovery.verify_control_refusal(api,current,key)==1
         elif retry:
             failed=read(LOCAL/'rate-limited'/j['slug'])
             assert failed['http']==429 and failed['ref']==j['ref']
@@ -396,11 +398,21 @@ def submit(key, *, retry=False, capacity=False):
                 raise RuntimeError('Remote job exists')
         else:
             assert not receipt(key).exists()
+            if key in ('median23','plain23'):
+                recovery.verify_unassigned(api,j)
         for p in (LOCAL/'jobs').glob('*'):
             req=read(p)
             if owner==PRIMARY and p==receipt(recovery.REFUSED) and req['ref'] not in current:
                 assert key!=recovery.REFUSED or capacity
                 recovery.verify_pending(api,current)
+                continue
+            if owner==PRIMARY and req['owner']==owner and req['ref'] not in current and p!=receipt(key):
+                for other in ('median23','plain23'):
+                    if p==receipt(other):
+                        recovery.verify_control_refusal(api,current,other)
+                        break
+                else:
+                    raise AssertionError('Unresolved submission intent')
                 continue
             assert req['owner']!=owner or req['ref'] in current or (retry and p==receipt(key))
         cpu=gpu=0
