@@ -626,3 +626,7 @@ log23 r2 ACK 23:53:21 ngày 16/12. Đã xác minh qua API lúc 23:53:48 và 00:0
 - 2026-12-17T00:13:06+07:00 maitvng/sc203-v38-r29-render-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 8f8c1286052005d2f5d4c0ae045edf908b1cd3d39e1115d7378c06530b37653b.
 
 R29 render r1 ACK 00:13:37 VN ngày 17/12. API xác minh v1 CPU riêng tư, không Internet, đúng SHA và đầu vào. Kiểm kê 00:18:57–00:19:23 ghi nhận R23 log23 r2 và R29 render r1 RUNNING. Bốn chủ các phần FAD của R23 và chủ tổng hợp R29 đều trống lúc kiểm. Không cấp READER, không gửi trùng. Phải lấy lại kiểm kê và quota trước khi cấp phiên.
+
+- 2026-12-17T00:29:27+07:00 gianghuongtruong/sc203-v38-screen17-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 676c753c211c3be43e299f4cd569cc4f0874c609ad88cb1e6c7b0943881bf779.
+
+screen17 ACK 00:29:30 VN, COMPLETE. Đã kiểm [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen17/receipt.json) và [kết quả](../../artifacts/10_extension/v5/post_c3b/screen17/result.json). Một CPU riêng tư, không nguồn gắn kèm, không Internet, không quyền tạm. Không gửi lại.

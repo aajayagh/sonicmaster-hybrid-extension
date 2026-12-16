@@ -1,0 +1,197 @@
+{
+  "stage": "cohort_routing",
+  "protocol": "aee143c5c609ec5e34033403dea8f8796982e29dc30af9c34854978a5fff29af",
+  "seed": 42,
+  "cases": [
+    {
+      "run": "r23",
+      "plan": "c915df56a5266412e5d395f98d1726f531c58ac6e8d1e9598b9b69c97c754f35",
+      "sources": 12,
+      "clips": 84,
+      "direct": 50,
+      "policies": 189,
+      "routes": 139,
+      "checked": 31752,
+      "split_disagreements": {
+        "R1_matched_k0": 84,
+        "R1_matched_k5": 84
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    },
+    {
+      "run": "r23",
+      "plan": "c915df56a5266412e5d395f98d1726f531c58ac6e8d1e9598b9b69c97c754f35",
+      "sources": 80,
+      "clips": 560,
+      "direct": 50,
+      "policies": 189,
+      "routes": 139,
+      "checked": 211680,
+      "split_disagreements": {
+        "R1_matched_k0": 560,
+        "R1_matched_k5": 560
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    },
+    {
+      "run": "r23",
+      "plan": "c915df56a5266412e5d395f98d1726f531c58ac6e8d1e9598b9b69c97c754f35",
+      "sources": 114,
+      "clips": 798,
+      "direct": 50,
+      "policies": 189,
+      "routes": 139,
+      "checked": 301644,
+      "split_disagreements": {
+        "R1_matched_k0": 798,
+        "R1_matched_k5": 798
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    },
+    {
+      "run": "r29",
+      "plan": "3665229312ef9757ce328ab7e396d2db1930347a91517b23ea911f52143e566e",
+      "sources": 12,
+      "clips": 84,
+      "direct": 52,
+      "policies": 193,
+      "routes": 141,
+      "checked": 32424,
+      "split_disagreements": {
+        "R1_matched_k0": 84,
+        "R1_matched_k5": 84
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    },
+    {
+      "run": "r29",
+      "plan": "3665229312ef9757ce328ab7e396d2db1930347a91517b23ea911f52143e566e",
+      "sources": 80,
+      "clips": 560,
+      "direct": 52,
+      "policies": 193,
+      "routes": 141,
+      "checked": 216160,
+      "split_disagreements": {
+        "R1_matched_k0": 560,
+        "R1_matched_k5": 560
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    },
+    {
+      "run": "r29",
+      "plan": "3665229312ef9757ce328ab7e396d2db1930347a91517b23ea911f52143e566e",
+      "sources": 114,
+      "clips": 798,
+      "direct": 52,
+      "policies": 193,
+      "routes": 141,
+      "checked": 308028,
+      "split_disagreements": {
+        "R1_matched_k0": 798,
+        "R1_matched_k5": 798
+      },
+      "rejected": [
+        "boolean",
+        "candidate",
+        "duplicate",
+        "foreign_binding",
+        "foreign_parameters",
+        "label",
+        "mask",
+        "missing_direct",
+        "moved_features",
+        "mutation",
+        "nonfinite",
+        "partial",
+        "unknown",
+        "wrong_roster"
+      ],
+      "passed": true
+    }
+  ],
+  "constructed_only": true,
+  "performance_scored": false,
+  "proposed": null,
+  "passed": true
+}

@@ -87,3 +87,5 @@ Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuy
 ## Đối chứng phụ thuộc thứ hạng toàn tập
 
 [Kiểm thiết kế](SELF_REVIEW_SCREEN17_DESIGN.md) ghép danh sách riêng của R23 và R29 với [quy tắc tính mới](../../scripts/v38/fresh_panel.py). Trong mỗi lần áp dụng, ghim danh sách mã, thứ tự phá hòa, nguồn, tham số và bảng đặc trưng trước khi ghép điểm. Tính quyết định của cả tập một lần. Chỉ sau đó mới chia công việc theo đoạn. Hai luật R1_matched dùng thứ hạng chung. Tổng số đoạn giữ đúng chưa chứng minh từng đoạn được gắn đúng. X chỉ làm mẫu số ở R23, trong R29 còn là đối chứng. Phép thử không dùng nhạc và không thay đổi giao thức của hai vòng.
+
+[Đối chiếu screen17](SELF_REVIEW_SCREEN17.md) qua cả sáu ca, hai thứ tự đầu vào và 14 loại đầu vào sai ở mỗi ca. Ràng buộc mã nguồn, mã đoạn, tham số và đặc trưng cần biên nhận từ đường xuất độc lập. Không dùng điểm, nhãn hoặc quyết định Val để phá hòa.

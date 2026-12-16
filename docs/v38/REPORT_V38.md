@@ -410,3 +410,7 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## Đăng ký phép so R29
 
 [Thiết kế](SELF_REVIEW_R29_DESIGN.md) bổ sung ba cách phân bổ cùng công suất. Chỉ project29 có thể được xét. Khi giao thức đã có trên origin, tổng là 207 phương án đăng ký qua 24 mã vòng R06–R29. 179 đã phân tích đủ, 20 thuộc R12 dừng kỹ thuật, năm thuộc R23 chưa quyết định và ba thuộc R29. Giữ 40 ứng viên đã có quyết định. Chưa có kết luận mới về chất lượng.
+
+## screen17 · Thứ hạng khi chia lô
+
+[Kiểm trên bảng dựng](SELF_REVIEW_SCREEN17.md) với 12, 80 và 114 nguồn cho mỗi danh sách R23 và R29. Khi rủi ro bằng nhau, xếp hạng sai trên từng nửa có thể làm đổi mọi quyết định của hai luật R1_matched mà tổng số lần dùng hệ không đổi. Sáu ca qua kiểm, không có âm thanh hoặc kết luận chất lượng mới.
