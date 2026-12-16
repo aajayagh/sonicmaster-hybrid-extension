@@ -130,3 +130,7 @@ Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đ
 ## Đối chứng trên dạng sóng
 
 [Ba tiền lệ và điều kiện khôi phục cặp train](../../learn/v38_34_waveform_comparator.md) gợi ý một đối chứng từ X không nhận teacher, không nhận nhãn, học từ đầu trên crop SonicMaster. Có thể tách ảnh hưởng của họ mô hình khỏi lựa chọn mức xử lý. Dự kiến 1–6 giờ GPU và 6–24 giờ CPU cho huấn luyện, kết xuất và chấm. Rủi ro gồm lệch mẫu, phụ thuộc vị trí, kém đa dạng đoạn huấn luyện và khó có hỗ trợ ở cùng PQ. Nếu không có khoảng so sánh hợp lệ thì chỉ báo các điểm riêng. Chưa đăng ký và chưa đo.
+
+## Nghệ sĩ và độ tin cậy của phép khớp
+
+[Đối chiếu ghi công](SELF_REVIEW_CREDIT_LINKS.md) không tìm được nhóm có hai bản Val đã biết. Tách theo tên chưa giải quyết trùng tên với tập học. Giữ mọi bản và giới hạn kết luận. [Phép chiếu R27](SELF_REVIEW_R27_DESIGN.md) kiểm một rủi ro khác là độ nhạy với sai số trên cả hai trục khi nghiệm khớp đổi cạnh. Dùng một CPU tối đa một giờ trên kho R25. Không đủ kiểm kỹ thuật thì không diễn giải. Giữ lịch xét ứng viên độc lập.

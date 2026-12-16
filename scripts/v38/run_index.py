@@ -166,7 +166,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25','r27') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -193,7 +193,7 @@ def entries(through=None):
         hold = root in holds
         if hold:
             kind = 'technical_hold'
-        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25') else 'receipts.json')
+        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27') else 'receipts.json')
         precheck=None
         filename='protocol.json'
         if name in ('screen03','screen07','r19'):
@@ -417,6 +417,24 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r27':
+            prior,_,_=record(BASE+'/r25/receipt.json')
+            stage=rec['stage']
+            check(result['stage']==cfg['stage']=='projected_matched_region' and result['passed']
+                  and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+                  and result['new_variants']==0 and result['parent']==cfg['parent']
+                  and result['draws']==10000 and result['seed']==42 and len(result['cases'])==37
+                  and result['constructed']==18 and sum(c['controls'] for c in result['cases'])==3694,
+                  'R27 fixed panels')
+            check(stage==prior['stage'] and stage['private'] and not stage['collaborators'] and stage['files']==30
+                  and [stage['target']]==cfg['compute']['dataset_sources'] and stage['owner']==cfg['compute']['owners'][0]
+                  and stage['time']<=rec['lease'] and stage['protocol']==cfg['parent']['r25']['protocol'],
+                  'R27 owner-only R25 store')
+            check(stage['manifest']==rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['proof']['revision']==reg and rec['remote']['ref']==cfg['compute']['ref']
+                  and rec['proof']['weights']==result['weights']==cfg['weights'],'R27 binding')
+            for key,h in cfg['parent']['r25'].items():
+                check(record(BASE+'/r25/'+key+'.json')[2]==h,'R27 data parent')
         if name=='r25':
             check(result['stage']==cfg['stage']=='input_reference_sensitivity' and result['passed']
                   and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)

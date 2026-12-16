@@ -378,3 +378,9 @@ Dùng `python3 -B -S -m scripts.v38.review_order` để [đọc thứ tự xét]
 [Đối chiếu](SELF_REVIEW_R21_INPUTS.md) gắn [tệp chứng cứ mới](../../artifacts/10_extension/v5/post_c3b/r21/service_evidence.json) với [lịch sử gốc](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json). Dùng `"$P" -B -m scripts.v38.service21 check` khi có bộ đệm riêng để đối chiếu lịch sử, tên, SHA và loại phiên. Không tự tạo lại biên nhận. Kiểm hợp đồng bằng `"$P" -B -m unittest scripts.v38.test_service21`. Việc kiểm không đặt lịch hay cấp quyền.
 
 [Phạm vi URL ghi công](SELF_REVIEW_FMA_ATTRIBUTION.md) được kiểm bằng `"$P" -B -m scripts.v38.fma_attribution` với bộ đệm của các lần kiểm FMA trước và văn bản CC đã ghim. Không dùng --new khi biên nhận đã có. Kiểm ba tình huống trùng chéo độ dài, trùng tên khác ID và cùng nghệ sĩ nhiều nhãn bằng `"$P" -B -m unittest scripts.v38.test_fma_attribution`.
+
+### Kiểm liên thông và độ nhạy với điểm gãy
+
+Chạy `"$P" -B -m scripts.v38.catalog_recheck --verify`, rồi `"$P" -B -m scripts.v38.credit_components` trên bộ đệm ghi công. [Biên nhận nhóm](credit_components.json) chỉ giữ số lượng. Các lần kiểm cùng URL khác ngày giữ mã riêng và SHA của từng lần đọc.
+
+[R27](SELF_REVIEW_R27_DESIGN.md) ghim [kho R25](../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) và mọi mã phụ thuộc. Dùng `"$P" -B -m unittest scripts.v38.test_r27_contract` để kiểm hợp đồng. Chỉ bản dựng trên Kaggle mới chạy phép tính. Trình tự là round27 build, submit, collect, rồi audit27. Xem LEASE và trạng thái trước, không gửi lại phiên đã có. Bộ kiểm phải xác nhận riêng cận, hỗ trợ, mọi điểm đầy đủ và 80 lần bỏ bản của từng trường hợp theo [giao thức](../../artifacts/10_extension/v5/post_c3b/r27/protocol.json).

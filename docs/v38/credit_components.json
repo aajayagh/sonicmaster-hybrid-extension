@@ -1,0 +1,30 @@
+{
+  "parent": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+  "split": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+  "groups": {
+    "credit": {
+      "identified": 78,
+      "tokens": 78,
+      "repeated_in_val": 0,
+      "train_match": 15
+    },
+    "catalog_id": {
+      "identified": 11,
+      "tokens": 11,
+      "repeated_in_val": 0,
+      "train_match": 0
+    },
+    "joint": {
+      "known": 494,
+      "unknown_train": 4,
+      "unknown_val": 2,
+      "val_per_component": {
+        "1": 78
+      },
+      "shared_components": 15,
+      "train_linked_to_val": 25,
+      "val_linked_to_train": 15
+    }
+  },
+  "scope": "Metadata only. A string or catalog ID denotes a link, not a verified common performer. Missing credits remain unresolved. No filtering or model scores."
+}

@@ -190,3 +190,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Mở rộng phạm vi kiểm nhãn ghi công
 
 [Kiểm URL thứ ba](SELF_REVIEW_FMA_ATTRIBUTION.md) tái lập 350 mã bài và 29 mã nghệ sĩ ở giao cũ, kể cả khi rà tên ở toàn bộ 106.574 dòng. Hợp ba nhóm chỉ nâng giao lên 356 mã bài và 32 mã nghệ sĩ. Không xác nhận tư cách sử dụng hoặc chọn bản. Chín mã trong phạm vi ba nhóm có xung đột URL ở các SHA công bố lặp. Không có kiểm tín hiệu mới.
+
+## Nối tên với mã trên cả hai tập
+
+[Kiểm liên thông](SELF_REVIEW_CREDIT_LINKS.md) tìm được 15 nhóm với 25 bản học và 15 bản Val. 78 bản Val biết tên thuộc 78 nhóm. Chưa chứng minh có thể khái quát sang người biểu diễn khác. Không dùng kết quả kiểm danh mục để chọn hệ hoặc loại bản.

@@ -274,3 +274,9 @@ r3-musopen-archive.json,https://archive.org/metadata/MusopenCollectionAsFlac,a82
 r3-urmp-index.html,https://labsites.rochester.edu/air/projects/URMP.html,c783a362c25e86213116b21f729a002bbf64b4a51aeb9c53a7985bbc94697840,9088,2026-12-16
 urmp-paper.pdf,https://labsites.rochester.edu/air/publications/li2018creating.pdf,2f30e799df4a1340e6d0f921c62119edbaaa48896c20e67f8a3005b612ab73d6,1593143,2026-12-16
 urmp-readme.pdf,https://labsites.rochester.edu/air/projects/URMP/URMP_doc.pdf,4d5b738821717effe0bd50b1243f4ab33ecb119a6e32fffd6a1175f1b30ec10d,168944,2026-12-16
+r27-gtzan-abs.html,https://arxiv.org/abs/1306.1461,94fa341d4e997aacb5dd0b38b4fa5caf1c4b938524e59cc62cd007c08ecee3f0,41863,2026-12-16
+r27-gtzan.pdf,https://arxiv.org/pdf/1306.1461,ce8c32d8a72e8be11cc3858629185716c3494817bfdd9a6e39d7e5f55edae244,1146718,2026-12-16
+r27-mtg-assignment.py,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/cafd8e20c265ed84f1e61f1c875327971f43a62f/scripts/data_split.py,a873dd0b02aa8792170ab65bc5caed6459ecf1decdf224c25c4c26106135a734,15673,2026-12-16
+r27-mtg-commits.json,https://api.github.com/repos/MTG/mtg-jamendo-dataset/commits?path=scripts%2Fdata_split.py&sha=cafd8e20c265ed84f1e61f1c875327971f43a62f&per_page=1,9b4901baa4a2cefb658c558517e608f331fd6ed54a6458aedd587f74e9838088,3726,2026-12-16
+r27-mtg.md,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/cafd8e20c265ed84f1e61f1c875327971f43a62f/README.md,309d29cbe6ffcd8d060a2308c14ee187bc3fc312322bf981156c0f3a890360d3,16557,2026-12-16
+r27-wilds-mlr.html,https://proceedings.mlr.press/v139/koh21a.html,8917205dba22c1d619eba7aaf649db05ccb9979b2a9c290596e9aa05ccf96cdd,18214,2026-12-16

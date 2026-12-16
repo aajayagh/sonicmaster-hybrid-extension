@@ -30,8 +30,10 @@ def validate_sources():
     check()
     with (D/'source_checks.csv').open(newline='') as stream:
         records = list(csv.DictReader(stream))
-    for column in ('id','url'):
-        assert len({row[column] for row in records}) == len(records)
+    # A second capture of a changing site must retain its own dated, hashed receipt.
+    assert len({row['id'] for row in records})==len(records)
+    assert len({(row['url'],row['access_date_vn']) for row in records})==len(records)
+    assert all(re.fullmatch(r'\d{4}-\d{2}-\d{2}',row['access_date_vn']) for row in records)
     for row in records:
         k = row['id']
         assert Path(k).name == k and k not in ('.','..')

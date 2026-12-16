@@ -152,3 +152,7 @@ Giữ [phép so với X](SELF_REVIEW_R25.md) là kiểm độ nhạy trên dữ 
 ## Chuẩn bị phép xác nhận có X trong tập so sánh
 
 Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không trùng nguồn. [Hồ sơ cổ điển](SELF_REVIEW_R3_CLASSICAL.md) không cho phép cộng số bản từ hai kho. [Kiểm kỹ thuật](SELF_REVIEW_SCREEN13_DESIGN.md) phải bảo đảm X chỉ có một bảng lỗi, không thể chọn X hoặc dùng lại mặt nạ Val cũ. Căn cứ chọn ưu tiên vẫn là các giao thức đã đăng ký.
+
+## Độ tin cậy của phép so ở cùng PQ
+
+[Kiểm liên kết nghệ sĩ](SELF_REVIEW_CREDIT_LINKS.md) cho thấy chưa có căn cứ để đổi đơn vị trên Val. [R27](SELF_REVIEW_R27_DESIGN.md) là phép chẩn đoán song song với P và R26. Không có phương án mới, không trì hoãn ba phiên đã gửi hoặc mở quyền. Sau khi kiểm kết quả cần phân biệt mất bảo đảm có hỗn hợp cùng PQ với khoảng chứa số không.
