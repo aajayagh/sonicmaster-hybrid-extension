@@ -45,6 +45,7 @@ def pdf_check(tmp,env,name,limit):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
+    p.add_argument('--followups-through',choices=['r29'])
     p.add_argument('--tag',required=True)
     p.add_argument('--isolated',action='store_true',
                    help='Run TeX with a new home, a minimal environment and file recording.')
@@ -61,7 +62,8 @@ def main():
         registry={r['id']:r['sha256'] for r in csv.DictReader(f)}
     for name,key in deps.items():
         assert hashlib.sha256((tex/name).read_bytes()).hexdigest()==registry[key], name
-    subprocess.run([sys.executable,'-B','-S','-m','scripts.v38.make_tables','--through',args.through,'--check'],
+    extra=['--followups-through',args.followups_through] if args.followups_through else []
+    subprocess.run([sys.executable,'-B','-S','-m','scripts.v38.make_tables','--through',args.through,*extra,'--check'],
                    cwd=ROOT,check=True)
     tmp.mkdir(mode=0o700)
     for f in ('main.tex','references.bib','supplement.tex'):
@@ -156,6 +158,11 @@ def main():
         assert r'\datarows{r33_rematch}' in supplement and r'\scRematchOutside' in supplement
         assert r'\scRematchReversals' in (tmp/'main.tex').read_text()
         assert len((tmp/'generated/r33_rematch.tex').read_text().splitlines())==4
+    if args.followups_through=='r29':
+        assert args.through=='r33'
+        allowed.add('r29_policies.csv')
+        assert all(r'\datarows{r29_'+k+'}' in supplement for k in ('absolute','effects','matched'))
+        assert r'\scBandBound' in (tmp/'main.tex').read_text()
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

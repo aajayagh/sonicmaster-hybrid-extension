@@ -1669,10 +1669,12 @@ def rematching_comparison(macros):
     return {'r33_rematch.tex':rows}
 
 
-def crosscheck_scope(macros, include_shape=False, include_rematch=False):
+def crosscheck_scope(macros, include_shape=False, include_rematch=False, followups=()):
     """Count protocol IDs, decisions and eligible arms separately from all new variants."""
     ids=sorted(r for r,k in SOURCES if k=='protocol' and re.fullmatch('r[0-9]{2}',r))
     assert not include_rematch or include_shape
+    assert followups in ((),('r29',)) and (not followups or include_rematch)
+    added = sum(committed(k,'protocol')['counting']['new_variants'] for k in followups)
     last = 33 if include_rematch else (31 if include_shape else 28)
     assert ids==[f'r{i:02d}' for i in range(6,last+1)]
     panels={}
@@ -1682,7 +1684,7 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False):
         candidates=protocol.get('alternatives',[])
         if not candidates:
             continue
-        if run in ({'r12','r29','r31','r32'} if include_shape else {'r12','r23'}):
+        if run in ({'r12','r29','r31','r32'}-set(followups) if include_shape else {'r12','r23'}):
             assert (run,'result') not in SOURCES
             continue
         assert (run,'result') in SOURCES
@@ -1702,7 +1704,7 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False):
     assert sum(map(len,original.values()))==macros['ProjectCases']
     if include_shape:
         assert macros['LedgerRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['LedgerOpen']
-        assert macros['SwitchRegistered']==macros['FullAnalyzed']+macros['JPlanned']
+        assert macros['SwitchRegistered']+added==macros['FullAnalyzed']+macros['JPlanned']
         if include_rematch:
             assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
             assert ('r33','result') in SOURCES
@@ -1711,11 +1713,12 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False):
     else:
         assert macros['SwitchRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['PlannedShape']
     assert macros['FullAnalyzed']+macros['JMethods']==(macros['PTried']+macros['PlannedWave']+
-        macros['SwitchNew']+(macros['PlannedShape'] if include_shape else 0))
+        macros['SwitchNew']+added+(macros['PlannedShape'] if include_shape else 0))
     macros.update(StudyIDs=len(ids),DecisionPanels=len(panels))
 
 
-def generate(runs):
+def generate(runs, followups=()):
+    assert followups in ((),('r29',)) and (not followups or 'r33' in runs)
     files,macros={},{}
     SOURCES.clear()
     for r in runs:
@@ -1758,14 +1761,17 @@ def generate(runs):
             files.update(shape_comparison(macros))
         if 'r33' in runs:
             files.update(rematching_comparison(macros))
-        crosscheck_scope(macros,'r23' in runs,'r33' in runs)
+        if 'r29' in followups:
+            from .band_tables import append as band_tables
+            files.update(band_tables(macros, committed, SOURCES))
+        crosscheck_scope(macros,'r23' in runs,'r33' in runs,followups)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
          'Keep this file separate from the blinded manuscript. U, D, M, G and Q denote utility, structure, modulation, the diagnostic bound and the learned risk model respectively. '
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','primary_reduction':'CPU transport','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1830,6 +1836,14 @@ def generate(runs):
               'failed execution, repair, receipt and result. The supplement table reads the four cases in '
               'result.json. Its sign counts come from decomposition.reasons. The fixed-endpoint interval '
               'is conditional on a feasible mixture. R33 introduces no new policy or candidate.']
+    if 'r29' in followups:
+        log=[row.replace('R29, R31 and R32 contribute','R31 and R32 contribute') for row in log]
+        log+=['','Stereo allocation uses the R29 result and receipts for the main result, '
+              'the three tables in the supplement and r29_policies.csv. The R29 comparison includes '
+              'the two local controls and the historical roster fixed before R23 completed. '
+              'The guard_changes record matches each attribution to an omission. The X reference '
+              'and the CPU transport amendment are bound separately. The latter changed the owner '
+              'of the pending reduction without changing its scoring program.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 
@@ -1837,6 +1851,7 @@ def generate(runs):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r06','r07','r08','r09','r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
+    p.add_argument('--followups-through',choices=['r29'])
     p.add_argument('--check',action='store_true')
     opt=p.parse_args()
     # Follow-ups have dedicated formatters, independent of the chronological protocol IDs.
@@ -1844,7 +1859,7 @@ def main():
     panels = [f'r{i:02d}' for i in range(6,last+1) if i!=19]
     if opt.through=='r33':
         panels.append('r33')
-    files=generate(panels)
+    files=generate(panels,(opt.followups_through,) if opt.followups_through else ())
     directory=DOC/'generated'
     if not opt.check:
         from .paper_env import check

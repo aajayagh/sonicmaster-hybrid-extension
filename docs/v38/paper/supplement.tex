@@ -1167,4 +1167,61 @@ If both endpoints have the target PQ, we take the larger SSIM directly. Whenever
 For each comparison with full support, the two interval methods agree on the sign of the lower endpoint. Both give positive lower endpoints for the direct comparison and the frozen mixture. Both intervals include zero after rematching. The reversal counts use paired differences within draws. Differences between interval endpoints have no such interpretation.
 
 This diagnostic reuses the original recordings, systems and resamples. It explains why a fixed comparison can support a different conclusion in this example. It supplies no independent replication or estimate of population coverage. The original decision stands.
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Allocation of power within a band. Failures count attribute violations. Pass includes all engineering checks. Only project29 was eligible for selection.}
+\label{tab:bandabs}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Failures & Pass\\
+\midrule
+\datarows{r29_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{SSIM of project29 minus the best mixture at matched PQ. Intervals condition on support. The lower bound includes the penalty for unsupported draws. Historical excludes the new ablations.}
+\label{tab:bandmatch}
+\begin{tabular}{lrrrr}
+\toprule
+Controls & Gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r29_matched}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Paired differences between project29 and fixed controls. We give \scConfidence\% intervals using paired percentiles for pooled FAD and BCa for the other metrics.}
+\label{tab:bandpairs}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Control & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r29_effects}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Power and stereo covariance}
+\subsection{What the projection preserves}
+We applied L's interval rule to b100k5. In each of its \scBandBandsPerClip{} bands, let $z_i=(l_i,r_i)$ denote the complex stereo coefficients in a time-frequency cell. Give each nonsilent cell weight $w_i$ proportional to its energy $e_i=\|z_i\|^2$, with weights summing to one. Write $m_i$ for the requested power multiplier and $\bar m$ for its weighted mean. The system free29 uses $m_i$ directly and flat29 uses $\bar m$ throughout the band.
+
+The normalized covariance has three real coordinates besides its fixed trace. For each cell they are
+\[
+ c_i=e_i^{-1}(|l_i|^2-|r_i|^2,\,
+ 2\Re(l_i r_i^*),\,2\Im(l_i r_i^*)).
+\]
+For project29 we regress $m_i-\bar m$ on the centered coordinates using weights $w_i$. We retain singular values above $10^{-\scBandCutoff}$ in the weighted design. Let $u_i$ be the residual. The multiplier is $\bar m+\alpha u_i$ for the largest $\alpha\in[0,1]$ keeping the gain within $\pm\scBandGain$ dB. Both channels receive its square root. Silent cells remain unchanged.
+
+Since $\sum_i w_i u_i=0$ and $\sum_i w_i u_i c_i=0$, the operation preserves the requested total energy and the base signal's normalized covariance before synthesis. It required contraction in \scBandContracted{} of \scBandBands{} bands. Inversion, level matching and export can change both properties.
+
+\newpage
+\subsection{Which reference benefits?}
+Covariance drift from the exported base was smaller under project29 than under free29. The paired change was $\scBandDrift$ with interval $\scBandDriftCI$. Against the clean reference, covariance error increased by $\scBandCovariance$ with interval $\scBandCovarianceCI$, and width error increased by $\scBandWidth$ with interval $\scBandWidthCI$. Staying close to the base can preserve its errors.
+
+\subsection{Decision and controls}
+We fixed \scBandPrevious{} historical controls before the shape23 result. The full panel adds free29 and flat29. Its optimum selected flat29 with probability $\scBandWeight$ and free29 otherwise. The matched gain was $\scBandGap$ across \scBandControls{} controls (Table~\ref{tab:bandmatch}). Only the clipping check failed. This check measures excess spectral flatness error on clips tagged for clipping. It does not count saturated output samples. The ratio was $\scBandClip$ with interval $\scBandClipCI$ over \scBandClipN{} clips from \scBandClipSources{} recordings. Omitting the recording with the largest denominator share changed the ratio to $\scBandOmitted$. We retained every recording.
+
+\subsection{Reproducibility}
+The CPU workers used \scBandSeconds{} seconds. Before aggregation we supplied the missing check value for the input FAD from an earlier verified table. We also moved aggregation to the account used for rendering. We recomputed all distances from pooled embeddings with unchanged metric code and decision rules. The full roster is in \emph{r29\_policies.csv}.
 \end{document}

@@ -244,3 +244,7 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Sau project29
 
 [Phản biện R29](SELF_REVIEW_R29.md) cho cận dương còn clip trượt. Giữ mọi nguồn và không chuyển sang đối chứng qua điểm. Khóa R30 từ năm vòng đã có đủ chứng cứ. Gộp R31 khi đã xác minh liên kết trên origin. Không để chẩn đoán R30 thay đổi lựa chọn. Tiếp tục R32, kiểm quan hệ giữa sai số độ phẳng phổ và tác động của từng cơ chế qua các số đã khóa. Không thiết kế quy tắc nhận dạng một bản đã biết. [Kiểm từng trang](SELF_REVIEW_FMA_CC0.md) chỉ cho biết tính nhất quán trong danh mục. Trước xác nhận cần đủ quyền và căn cứ nhận dạng bản ghi.
+
+## Sau khi ghim đủ năm vòng
+
+Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [điều phối một chủ](SELF_REVIEW_PRIMARY_REDUCTION.md). Không dùng R30 để đổi đề cử. [Bản 42 ứng viên](SELF_REVIEW_BAND_DRAFT.md) vẫn thiếu phép thử độc lập. Nếu cả joint31 và common32 đều trượt, cần giả thuyết khác có thể kiểm ngoài Val. Không tăng số lần thử dựa vào một nguồn đã biết.

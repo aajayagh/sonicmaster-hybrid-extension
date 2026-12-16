@@ -1,6 +1,6 @@
 # Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 41 ứng viên thuộc 15 vòng đã xét đạt ngưỡng tuyệt đối. Bốn ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 42 ứng viên thuộc 16 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
 
 ## Vì sao chưa chọn?
 
@@ -48,7 +48,7 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 ## Độ chắc chắn và phần chưa có
 
-Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 184 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 10 phương án ở R29, R31 và R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 187 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 7 phương án ở R31 và R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
 [R25](../SELF_REVIEW_R25.md) kiểm thêm lựa chọn trả lại âm thanh suy hao X. Cả bốn cận dương đều còn dương. Với n100k5, lợi thế ở cùng PQ giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Không có ứng viên nào đạt đồng thời. Bảng 45 và tệp Input_policies.csv kèm phụ lục ghi kết quả. [Kiểm thêm trên Val](../SELF_REVIEW_SCREEN06.md) cho thấy cả 133 quy tắc giữ nguyên quyết định khi tính lại sáu cột đầu vào từ nhạc.
 
@@ -62,6 +62,9 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 | [blend26](../SELF_REVIEW_R26.md) | −0,104811 [−0,112040, −0,097870] | Mạng dạng sóng đã huấn luyện đủ 16 epoch. Phép phối trượt PQ, SSIM, KL và 12 thuộc tính |
 | [rise28](../SELF_REVIEW_R28.md) | +0,000261 [−0,000267, +0,000583] | Tỷ số clip 0,106087. Cận dưới SSIM âm |
 | [shape23](../SELF_REVIEW_R23.md) | +0,000136 [−0,000212, +0,001042] | Qua mọi ngưỡng tuyệt đối. Khoảng tin cậy vẫn chứa 0 khi so với 188 đối chứng |
+| [project29](../SELF_REVIEW_R29.md) | +0,001639 [+0,000311, +0,002902] | Trượt clip 0,189428 so với ngưỡng 0,05. |
+
+Phép chiếu của project29 làm ma trận stereo gần tín hiệu nền hơn so với free29, nhưng sai số hiệp phương sai và độ rộng so với bản sạch đều tăng. Độ gần với tín hiệu nền có thể giữ cả sai số sẵn có. Tỷ số clip ở đây dùng sai số độ phẳng phổ. Chỉ khi bỏ bản có đóng góp lớn nhất vào mẫu số thì tỷ số mới đạt. Giữ đủ 80 bản trong đánh giá.
 
 ## Vì sao bỏ từng bản thu đều đạt mà vẫn chưa chọn shape23?
 

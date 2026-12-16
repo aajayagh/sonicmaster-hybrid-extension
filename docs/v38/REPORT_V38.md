@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R29](SELF_REVIEW_R29.md), 29/42 ứng viên đạt điểm, 5/42 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. project29 vượt biên so với 192 đối chứng nhưng tỷ số clip là 0,189428, vượt 0,05. Hai nhánh R31 đã thu, chưa gộp. R32 đang chạy. [Bản thảo](paper/main.pdf) ở mốc trước R29.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R29](SELF_REVIEW_R29.md), 29/42 ứng viên đạt điểm, 5/42 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. project29 vượt biên so với 192 đối chứng nhưng tỷ số clip là 0,189428, vượt 0,05. Hai nhánh R31 đã thu, chưa gộp. R32 đang chạy. [Bản thảo](paper/main.pdf) đã có R29. [Tự phản biện](SELF_REVIEW_BAND_DRAFT.md) còn dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 

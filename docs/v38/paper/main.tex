@@ -108,7 +108,7 @@ of mean input energy, with zero loss for joint silence. We measure width as side
 We normalize $X$ and aligned $S$ by their stereo RMS. Band powers and cross moments predict shared complex weights for $aX+bS$ per band and frame. We average its reconstruction with unconditional Y and match teacher level (f100k5).
 
 \subsection{Redistributing energy (T and P)}
-T predicts temporal energy distributions with squared Hellinger loss. Its gains preserve per-bin stereo energy in the Y spectrum. P instead rescales L's median proposal to retain both frequency and frame totals before synthesis (balance21). With the interval proposal, shape23 preserves both the arithmetic and geometric means of positive stereo powers in each frame.
+T predicts temporal energy distributions with squared Hellinger loss. Its gains preserve per-bin stereo energy in the Y spectrum. P instead rescales L's median proposal to retain both frequency and frame totals before synthesis (balance21). With interval gains, shape23 preserves arithmetic and geometric means within frames. Projecting power changes off centered stereo moments preserves normalized band covariance in project29 (supplement).
 
 \subsection{Further controls}
 We train a residual waveform network on $X$ alone. We mix either its prediction or $X$ with $S$ at equal weights after level matching (blend26 and linear26). Separately, rise28 selects L's median when fast relative to slow modulation increases from $X$ to $S$, and its interval otherwise.
@@ -259,7 +259,7 @@ In a post hoc analysis, one recording accounts for \scDenShare\% of the denomina
 \subsection{Operating points and temporal gains}
 In H, f100k5 cleared the matched bound using direct18 and real18. Both controls failed the engineering checks. Relative to the teacher, f100k5 lost PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and failed \scHGuardFailures{} attribute checks. PQ, clarity and stereo still failed after every single-recording omission.
 
-T and P failed the clipping check ($\scTClip$ and $\scPClip$). The dual constraint in shape23 passed every absolute check. Its matched SSIM gap stayed positive in every single-recording omission, yet the bootstrap lower bound was $\scShapeBound$ (Table~\ref{tab:wave}). In a post hoc check, \scRematchReversals{} draws favored shape23 against the original mixture but lost that advantage after rematching. In \scRematchOutside{} of these, no weighting of the original pair could match PQ.
+T and P failed the clipping check ($\scTClip$ and $\scPClip$). So did project29 ($\scBandClip$) despite a positive matched lower bound ($\scBandBound$). The candidate shape23 passed every absolute check. Its matched SSIM gap stayed positive in every single-recording omission, yet the bootstrap lower bound was $\scShapeBound$ (Table~\ref{tab:wave}). In a post hoc check, \scRematchReversals{} draws favored shape23 against the original mixture but lost that advantage after rematching. In \scRematchOutside{} of these, no weighting of the original pair could match PQ.
 
 \subsection{Uncertainty on both axes}
 With $X$, \scProjectBracket{} of the initial \scProjectCases{} candidates had a match throughout the joint region. Only n100k5 and h100k5 retained positive lower endpoints. A match could disappear for g100k5. The range for f100k5 crossed zero.
