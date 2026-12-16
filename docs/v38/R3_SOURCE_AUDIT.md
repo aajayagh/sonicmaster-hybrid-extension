@@ -198,3 +198,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Tiêu đề của bộ Musopen
 
 [Kiểm định dạng](SELF_REVIEW_MUSOPEN_HEADERS.md) đã đọc 42 byte metadata của mỗi tệp gốc trong [danh mục đã kiểm](r3_classical.json). Tất cả 145 tệp khai báo hai kênh 24 bit và ít nhất 30 giây. Có 58 ở 44.100 Hz và 87 ở 48.000 Hz. Không mở khung nhạc. Chưa xác minh sự khác nhau giữa hai kênh, quyền từng bản hay tính độc lập. Không chọn nguồn.
+
+## Thông tin về bản phối thay vì số kênh của từng nhạc cụ
+
+[Đối chiếu năm hồ sơ](../../learn/v38_43_piano_ensemble.md) ưu tiên kiểm danh mục SMD v2.1 có bản piano 44,1 kHz stereo theo mô tả. Cần xác minh phiên bản, định dạng, thời lượng, quyền, tác phẩm, buổi diễn và lịch sử dùng trước khi khóa nguồn. KRAISLER có piano stereo nhưng hỗn hợp mono. Chưa mở tệp âm thanh, không đếm các stem hoặc cấu hình micro thành các bản độc lập.

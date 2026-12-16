@@ -424,3 +424,9 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 [Phản biện](SELF_REVIEW_R23.md) · [Bảng chi tiết](../../artifacts/10_extension/v5/post_c3b/r23/review_tables.md). Trên 560 đoạn Val từ 80 bản, shape23 so với A0 có ΔPQ −0,031705 và ΔSSIM +0,202503. Tỷ số clip −0,019968, cao nhất trong 15 thuộc tính là airy +0,032678. So với riêng sum23, khoảng SSIM dương. Cho phép toàn bộ 188 đối chứng ở cùng PQ cho chênh +0,000136 với khoảng 95% [−0,000212, +0,001042] trên 10.000 lượt có hỗ trợ. Không thể thay phép so đầy đủ bằng tương phản trực tiếp hoặc M1. Giữ cả kết quả bất lợi trên 214 đoạn có vang. Không đề cử và không chỉnh lại theo kết quả này.
 
 Đủ 15 vòng có quyết định cho 41 ứng viên. 211 phương án đăng ký từ R06 qua R31 gồm 184 phương án phân tích đủ, 20 ở R12 giữ kỹ thuật, ba ở R29 và bốn ở R31 chưa kết luận. Số phương án gồm cả đối chứng. Phiên học R31 đã được cấp, không phải lần học cấu hình V5 cuối.
+
+## R31 · Đã học xong, chưa xét ứng viên
+
+[Biên nhận học](../../artifacts/10_extension/v5/post_c3b/r31/training.json) khớp [thiết kế](SELF_REVIEW_R31_DESIGN.md). Mạng 26.457 tham số đã học đủ 10 epoch, 2.100 bước với seed 42 trên 2.940 đoạn của 420 bản train. Thời gian trong worker GPU là 514,362 giây. Đã kiểm nạp lại đúng từng tham số, thu hồi quyền đọc tạm và xác minh HTTP 403. Mã băm checkpoint là `6f414380ede39d457d14d69acd6d71cfba1e0051b0af12858f76af1b4242970e`.
+
+Hai phiên CPU riêng tư đã được xác minh đúng mã, phiên bản 1 và không có Internet. Nhánh local dựng local31 và damp31. Nhánh joint dựng edge31 và joint31. Chỉ joint31 được xét với 201 đối chứng. Chưa có ước lượng chất lượng gộp hoặc quyết định. Xem [phản biện bản 41 ứng viên](SELF_REVIEW_SHAPE_DRAFT.md).

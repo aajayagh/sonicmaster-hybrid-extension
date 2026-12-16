@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 40 ứng viên gồm R21, R26 và R28 cùng các chẩn đoán R19, R22, R24, R25 và R27. R23 chỉ có đăng ký, không có kết luận. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 41 ứng viên qua 15 vòng đã xét, gồm R21, R23, R26 và R28 cùng các chẩn đoán R19, R22, R24, R25 và R27. Giao thức R29, R30 và R31 chỉ dùng để kiểm phạm vi đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,7 +11,7 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình 
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r21 --check
+python3 -B -S -m scripts.v38.make_tables --through r23 --check
 ```
 
 Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -22,14 +22,34 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r21 --tag verify-forty-01 --isolated
-python3 -B -S -m scripts.v38.build_paper --through r21 --tag verify-forty-02 --isolated
-python3 -B -S -m scripts.v38.verify_paper verify-forty-01 verify-forty-02 --check-pdfs
+python3 -B -S -m scripts.v38.build_paper --through r23 --tag verify-shape-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r23 --tag verify-shape-02 --isolated
+python3 -B -S -m scripts.v38.verify_paper verify-shape-01 verify-shape-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản 40 ứng viên
+### Bản 41 ứng viên
+
+Mốc `--through r23` đưa thêm các đối chứng giữ trung bình công suất vào bản đã có R21, R26 và R28. Dùng 118 tệp sinh. Dữ liệu R23 gồm [bảng điểm](paper/generated/Shape_policies.csv) của 189 hệ và ba bảng TeX. R25 và R27 vẫn giới hạn ở 37 ứng viên. Bảng 57 và 58 là kết quả R23. [Phản biện riêng](SELF_REVIEW_SHAPE_DRAFT.md) và [quyết định ứng viên](SELF_REVIEW_R23.md) tách biệt.
+
+Hai bản shape-iso-04 và shape-iso-05 dùng HOME trống khác nhau trên cùng máy. Đối chiếu 137 từ trong abstract, 25 trích dẫn bằng dữ liệu nguồn lưu tại chỗ, hai PDF và ZIP có 17 CSV. Tên bản dựng trong lệnh phía trên là tên mới dành cho người kiểm lại.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| [Bài](paper/main.pdf) | 6 trang, 18 phông | `d8669c9cca2e2913ff4b6b8b0dfd035b0a539b550b8d66536b2e5780312414e4` |
+| [Phụ lục](paper/supplement.pdf) | 22 trang, 20 phông | `90d4cbcc8946861b1b57cc2e341eee064440ce85469e028c035034de943005fc` |
+| supplement.zip | 395539 byte, tạo khi dựng | `8e920540ba695230a63ce3244248b4035f81add6ca50051d16cbc6e45f5b73bc` |
+
+```sh
+python3 -B -S -m scripts.v38.review_order
+python3 -B -S -m scripts.v38.eligibility --single r23
+python3 -B -S -m scripts.v38.run_index --through r28 --check
+```
+
+Sổ 226 phiên gồm cả thử nghiệm kỹ thuật, hai phiên R23 dừng trước chấm và 14 phiên thành công. Mốc r28 là số vòng đã hoàn tất lớn nhất trong sổ. Bộ sinh bảng dùng thứ tự ghép đối chứng, nên đối số cuối là r23. Các phần dưới đây ghi lại mốc dựng cũ theo revision tương ứng.
+
+### Bản 40 ứng viên tại 1bd800a
 
 Mốc `--through r21` chỉ họ phục hồi cuối trong chuỗi đối chứng dùng lại. Mốc này tự nạp R26 và R28 trên các tập đối chứng riêng. Phần chẩn đoán R25 và R27 chỉ có 37 ứng viên ban đầu. Hàm crosscheck_scope đối chiếu lại mọi giao thức và các quyết định trước khi sinh bảng. Phụ lục có Bảng 13 về tối ưu có ràng buộc, Bảng 36 về ghép trong bản thu, Bảng 45–46 về hai phép kiểm độ nhạy và Bảng 47–56 về các so sánh mới.
 
@@ -37,8 +57,8 @@ Các bản forty-iso-07, 08 và 09 dùng HOME riêng trên cùng hệ thống. �
 
 | Tệp | Nội dung | SHA-256 |
 |---|---|---|
-| [Bài](paper/main.pdf) | 6 trang, 18 phông | `3fb270bfb40324ba915618583bc6faeccb8ae29898b0578acd01f03e2285c190` |
-| [Phụ lục](paper/supplement.pdf) | 21 trang, 20 phông | `42177cee17181ffea334de9cf84df857ee114c8b4453b80ea7aaea6846dde6f5` |
+| main.pdf | 6 trang, 18 phông | `3fb270bfb40324ba915618583bc6faeccb8ae29898b0578acd01f03e2285c190` |
+| supplement.pdf | 21 trang, 20 phông | `42177cee17181ffea334de9cf84df857ee114c8b4453b80ea7aaea6846dde6f5` |
 | supplement.zip | 379542 byte, tạo khi dựng | `a013bfd961ccd5bb39baa189aad6bab7389b0de7b68d23c4bbdfc467b1f5e865` |
 
 Chạy `python3 -B -S -m scripts.v38.review_order` và từng lượt `python3 -B -S -m scripts.v38.eligibility --single r21`, thay r21 lần lượt bằng r26 và r28. Kiểm `python3 -B -S -m scripts.v38.run_index --through r28 --check` trên sổ 207 phiên trước khi nối R23. Trạng thái pending không tương đương thất bại khoa học.
@@ -425,11 +445,11 @@ Xem [phản biện thiết kế](SELF_REVIEW_R28_DESIGN.md) và [giao thức](..
 
 - [R21](SELF_REVIEW_R21.md) đủ dữ liệu và biên nhận, đã chạy audit21 và report21. Giữ một lần gián đoạn ở mã băm đầu tiên cùng toàn bộ lịch sử các yêu cầu không được cấp phiên. Bốn quyền đều thu hồi và kiểm ở cả hai phía. Không tạo lại quyền.
 - [R26](SELF_REVIEW_R26.md) đã chạy audit26 final, report26 và report26 --check. Thời gian huấn luyện tách khỏi kết xuất và phân tích. Dùng `python3 -B -S -m scripts.v38.eligibility --single r26` sau commit. Không dùng --through r26 khi R23 chưa có kết quả.
-- [R23](SELF_REVIEW_R23_REPAIR.md) có một phiên sum23 dừng trước xử lý và hai lần log23 chưa được cấp. Chỉ tiếp tục theo đúng biên nhận sau khi kiểm xác thực. Dùng `"$P" -B -m unittest scripts.v38.test_recovery23 scripts.v38.test_r23_contract`. Không đưa ghi chép máy chủ vào Git. Không thay điều kiện trước khi ước lượng.
+- [R23](SELF_REVIEW_R23_REPAIR.md) có một phiên sum23 dừng trước xử lý và hai lần log23 chưa được cấp. Đây là mốc trước khi xử lý xong. Xem [quyết định sau khi thu đủ](SELF_REVIEW_R23.md). Dùng `"$P" -B -m unittest scripts.v38.test_recovery23 scripts.v38.test_r23_contract`. Không đưa ghi chép máy chủ vào Git. Không thay điều kiện trước khi ước lượng.
 
 ### Đối chiếu đầu vào của bản 40 ứng viên
 
-[Biên nhận của 1bd800a](paper/build_inputs_r28.json) được tạo bằng `python3 -B -S -m scripts.v38.paper_inputs forty-iso-07 forty-iso-08 --new-record r28` sau khi đã lưu mã. Không tạo lại biên nhận đó. Với hai bản vừa dựng ở phần đầu, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-forty-01 verify-forty-02 --check-record r28`. Đã đối chiếu trên 08 và 09. Trên cùng hệ thống có 91 tệp nguồn, 8 phụ thuộc ghim và 106 tệp hệ thống. Không suy ra khả năng tái lập trên máy khác.
+[Biên nhận của 1bd800a](paper/build_inputs_r28.json) được tạo bằng `python3 -B -S -m scripts.v38.paper_inputs forty-iso-07 forty-iso-08 --new-record r28` sau khi đã lưu mã. Không tạo lại biên nhận đó. Ở revision 1bd800a, sau khi dựng lại hai bản bằng --through r21, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-forty-01 verify-forty-02 --check-record r28`. Đã đối chiếu trên 08 và 09. Trên cùng hệ thống có 91 tệp nguồn, 8 phụ thuộc ghim và 106 tệp hệ thống. Không suy ra khả năng tái lập trên máy khác.
 
 ### Kiểm kỹ thuật bảo toàn quan hệ giữa hai kênh
 
@@ -442,3 +462,7 @@ Với bộ đệm riêng đã có, chạy `"$P" -B -c 'from scripts.v38.catalog_
 ### Kiểm ghép đối chứng theo thứ hạng
 
 Kiểm [đăng ký screen17](../../artifacts/10_extension/v5/post_c3b/screen17/protocol.json) với `"$P" -B -m unittest scripts.v38.test_screen17`. Đối chiếu danh sách bằng control_roster riêng cho r23 và r29. Trên Kaggle, [mã thử](../../scripts/v38/screen17_worker.py) dùng các tham số và trường quan sát dựng. Kiểm [biên nhận](../../scripts/v38/screen17_audit.py) sau khi phiên đã hoàn tất. Không chạy lại hoặc ghép tệp của một ứng viên vào tập đối chứng của ứng viên khác.
+
+### Nguồn bằng chứng R31 trước khi gộp
+
+[Giao thức](../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) tại 6798e8b và [biên nhận](../../artifacts/10_extension/v5/post_c3b/r31/training.json) ghi seed, thứ tự crop, đầu vào, môi trường, lịch sử hàm mất mát và cửa sổ đọc. Dùng `"$P" -B -m scripts.v38.audit31 training` khi đã có đủ bộ đệm riêng. Mã băm SHA-256 của network.npz là `6f414380ede39d457d14d69acd6d71cfba1e0051b0af12858f76af1b4242970e`. Chỉ kiểm tệp đã thu. Không cấp lại quyền. Sau khi biên nhận đã có trong Git, `"$P" -B -m scripts.v38.control_roster r31 --verify-cache` đối chiếu các mạng phụ thuộc, không chạy suy luận.

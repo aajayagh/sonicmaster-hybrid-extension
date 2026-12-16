@@ -1,6 +1,6 @@
-# SC203 · Bàn giao giữa kỳ V38 qua R28, các vòng đang chạy ghi riêng
+# SC203 · Bàn giao giữa kỳ V38 sau đánh giá shape23
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 28/40 ứng viên đã xét qua ngưỡng tuyệt đối và 4/40 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29/41 ứng viên đã xét qua ngưỡng tuyệt đối và 4/41 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
 
 A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng băng. Sau khi chỉnh phổ, một số phương án chọn giữ bản đã chỉnh hoặc quay về A0. Các phương án thắng biên đều áp dụng cho mọi đoạn.
 
@@ -21,15 +21,16 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R18](SELF_REVIEW_R18.md) | Bộ lọc phức chung | 5 | 0/1 | +0,000600 | 0 |
 | [R20](SELF_REVIEW_R20.md) | Phân bổ năng lượng theo thời gian | 5 | 0/1 | +0,000263 | 0 |
 | [R21](SELF_REVIEW_R21.md) | Giữ hai tổng công suất | 5 | 0/1 | −0,000677 | 0 |
+| [R23](SELF_REVIEW_R23.md) | Giữ hai trung bình công suất | 5 | 1/1 | +0,000136 | 0 |
 | [R26](SELF_REVIEW_R26.md) | Mạng từ dạng sóng và phép phối | 3 | 0/1 | −0,104811 | 0 |
 | [R28](SELF_REVIEW_R28.md) | Chọn theo dấu điều biến | 2 | 0/1 | +0,000261 | 0 |
 
-Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). [R25](SELF_REVIEW_R25.md) thêm X vào từng nhóm đối chứng. Bốn cận vẫn dương, hiệu n100k5 giảm từ 0,005483 xuống 0,003340. [R27](SELF_REVIEW_R27.md) tính cả sai số của hai trục. Chỉ n100k5 và h100k5 còn bảo đảm khớp và có cận dương trong miền chung. Qua 23 mã R06–R28 đã đăng ký 204 phương án, phân tích đủ 179, gián đoạn kỹ thuật 20 ở R12 và đang xét 5 ở R23. Phép kiểm R27 chỉ áp dụng cho 37 ứng viên đầu.
+Bảng ghi khoảng điểm của các ứng viên. Xem [khoảng tin cậy theo nguồn](EVIDENCE_MAP.md). [R25](SELF_REVIEW_R25.md) thêm X vào từng nhóm đối chứng. Bốn cận vẫn dương, hiệu n100k5 giảm từ 0,005483 xuống 0,003340. [R27](SELF_REVIEW_R27.md) tính cả sai số của hai trục. Chỉ n100k5 và h100k5 còn bảo đảm khớp và có cận dương trong miền chung. Qua R31 có 211 phương án đăng ký, 184 phân tích đủ, 20 dừng kỹ thuật ở R12 và 7 đang xét ở R29 và R31. Phép kiểm R27 chỉ áp dụng cho 37 ứng viên đầu.
 
 **Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. h100k5 trượt clip. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. f100k5 trượt PQ và sáu thuộc tính. time20 trượt clip 0,579400 và cận SSIM −0,000899.
 
-**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. R21 và R26 đã hoàn tất. R23 đang chạy, chỉ xét shape23.
+**Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. shape23 qua các ngưỡng và có chênh SSIM dương khi bỏ từng bản. Khi lấy mẫu lại và khớp PQ với 188 đối chứng, cận dưới là −0,000212.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_FORTY_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_SHAPE_DRAFT.md). Có khai báo AI. Chưa duyệt, chưa nộp.

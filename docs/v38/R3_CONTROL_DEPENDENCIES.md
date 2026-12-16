@@ -89,3 +89,11 @@ Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuy
 [Kiểm thiết kế](SELF_REVIEW_SCREEN17_DESIGN.md) ghép danh sách riêng của R23 và R29 với [quy tắc tính mới](../../scripts/v38/fresh_panel.py). Trong mỗi lần áp dụng, ghim danh sách mã, thứ tự phá hòa, nguồn, tham số và bảng đặc trưng trước khi ghép điểm. Tính quyết định của cả tập một lần. Chỉ sau đó mới chia công việc theo đoạn. Hai luật R1_matched dùng thứ hạng chung. Tổng số đoạn giữ đúng chưa chứng minh từng đoạn được gắn đúng. X chỉ làm mẫu số ở R23, trong R29 còn là đối chứng. Phép thử không dùng nhạc và không thay đổi giao thức của hai vòng.
 
 [Đối chiếu screen17](SELF_REVIEW_SCREEN17.md) qua cả sáu ca, hai thứ tự đầu vào và 14 loại đầu vào sai ở mỗi ca. Ràng buộc mã nguồn, mã đoạn, tham số và đặc trưng cần biên nhận từ đường xuất độc lập. Không dùng điểm, nhãn hoặc quyết định Val để phá hòa.
+
+## R31 và tập đối chứng hợp nhất
+
+[Thiết kế R31](SELF_REVIEW_R31_DESIGN.md) chỉ xét joint31. Có 198 hệ trong giao thức R30, cộng local31, damp31, edge31 và joint31. Cần 61 tín hiệu trực tiếp gồm X, A0 và M0, 139 luật có nhánh A0 và hai luật chọn giữa n100k5 và h100k5. So với R29, chín tín hiệu thêm gồm năm đầu ra R23 và bốn đầu ra R31. Khi xét R31, project29 và shape23 là đối chứng.
+
+[Mã ghép](../../scripts/v38/fresh_panel31.py) kiểm hai SHA của screen17, thứ tự danh sách và các hệ đích. Trên Kaggle, tính lại các quyết định một lần từ bảng đặc trưng của toàn tập mới rồi gắn chữ ký với đúng danh sách 202 hệ. Chữ ký của riêng danh sách 193 hệ không dùng được ở đây. Mã không nhận trường nhập mặt nạ cũ. Mỗi nguồn phải có đủ bảy phiên bản. Phải xác minh độc lập mã nguồn, thứ tự, tham số và bảng đặc trưng trước khi dùng.
+
+Dùng `"$P" -B -m scripts.v38.fresh_panel31` để kiểm danh sách từ Git, SHA-256 `9291c46541b817f735c455a386e9ca1939276518d56a49cb712cb1ce03e9ac6a`. [Bốn kiểm thử](../../scripts/v38/test_fresh_panel31.py) chỉ kiểm metadata và tra cứu mã với phần tính quyết định được thay bằng đối tượng kiểm thử. Không chuyển công nhận sáu ca dựng của screen17 sang R31, chưa có thử số hoặc dữ liệu xác nhận mới.

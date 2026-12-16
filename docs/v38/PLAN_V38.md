@@ -204,3 +204,9 @@ Kiểm [hạng toàn tập](SELF_REVIEW_SCREEN17_DESIGN.md) trước khi áp d�
 ## Sau xét shape23
 
 [Phản biện](SELF_REVIEW_R23.md) phát hiện chênh dương khi bỏ riêng từng bản nhưng chưa đủ cận khi lấy mẫu lại và tối ưu lại đối chứng. Đưa cả hai kết quả vào bản thảo, phân biệt phép so trực tiếp với ước lượng tại cùng PQ. Không mở lại họ ràng buộc này. Tiếp tục đúng đăng ký R29 và R31, ưu tiên xác nhận nếu đủ điều kiện. Còn thiếu R29 trước khi khóa gói R30.
+
+## Sau khi kiểm phiên học R31 và bài sau R23
+
+[Đánh giá bản có shape23](SELF_REVIEW_SHAPE_DRAFT.md) vẫn dự đoán reject. Đã có bằng chứng rằng bỏ từng bản và lấy mẫu lại theo bản cho tín hiệu khác nhau khi so ở cùng PQ. Chỉ mở rộng phép chiếu bằng R30 theo đúng thiết kế đã khóa. Giữ một phép xét ứng viên ở R29 rồi một ở R31. Không thêm đối chứng R23 vào tiêu chí quyết định R29.
+
+Ưu tiên thu các phiên R29, R31 hiện hữu. R31 dùng chung checkpoint đã kiểm, không huấn luyện lại theo điểm từng nhánh. Khi có phản biện R29 ở origin, nối đủ năm cặp cho R30 và kiểm trước khi cho phép gộp R31. [Kiểm danh sách cho R3](R3_CONTROL_DEPENDENCIES.md) tách khỏi việc chọn hoặc sử dụng bản ghi. Nếu qua R2 cần giải quyết nguồn, giấy phép và trùng lặp trước khi sinh dữ liệu. Không mở hai tập khóa.

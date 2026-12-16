@@ -462,7 +462,7 @@ For n100k5 only \scLMOneSupport{} resamples have M1 support. The full control fa
 Compared with fixed16, h100k5 gains \scLDPQFixed{} in PQ with interval $\scLDPQFixedCI$ and \scLDSSIMFixed{} in SSIM with interval $\scLDSSIMFixedCI$. Against n100k5, its PQ difference is \scLDPQMedian{} and its SSIM difference is \scLDSSIMMedian{}. The registered criteria for attributing an improvement to adaptive width were not met.
 
 \section{Exploration and inference costs}
-The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. Through the waveform registration, the wider ledger contained \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants, a conditional study of \scPlannedShape{} power-shape variants and \scPlannedWave{} waveform variants. The following sections report the completed comparisons. The conditional power-shape study contributes no outcome. The post hoc spatial and input comparisons add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
+The ledger through T contains \scTRegistered{} registered rules. We measured at least part of \scTTried{} and fully analyzed \scTAnalyzed{}, counting controls once. Through the waveform registration, the wider ledger contained \scRegisteredToDate{} rules, including a separate study of \scPlannedP{} power-balancing variants, a conditional study of \scPlannedShape{} power-shape variants and \scPlannedWave{} waveform variants. The following sections report the completed comparisons. Tables~\ref{tab:shapeabs} and~\ref{tab:shapepairs} report the conditional study. The post hoc spatial and input comparisons add no restoration rules. Repeated use of the development cohort limits generalization. V required \scVPasses{} hybrid passes per clip. The \scVGpuSeconds{} GPU worker seconds exclude the cached identity pass. L used \scLGpuSeconds{} GPU worker seconds for training. C reused predictions from V and required \scCWorkerSeconds{} CPU worker seconds. Training used \scHGpuSeconds{} GPU worker seconds for H and \scTGpuSeconds{} for T. The T analysis used \scTWorkerSeconds{} CPU worker seconds including synthesis and scoring. CPU worker times include scoring and cannot estimate deployment latency.
 \begin{table*}[!t]\centering
 \caption{Post hoc analysis of input error on the L panel. Share is the largest fraction of input error attributable to one recording. Equivalent is the number of equal contributions with the same concentration. Flips count systems whose decision on that attribute changes when the largest contributor is omitted. Coverage differs by attribute.}
 \small
@@ -1061,5 +1061,53 @@ The clipping ratio was $\scSwitchClip$ with interval $\scSwitchClipRange$. Only 
 \subsection{Checks and scope}
 The two policies always choose opposite processors. Consequently the sum of their PQ scores must equal the sum for the two processors in every paired resample. We checked this identity also for SSIM, $K$ and the full-sample attribute ratios. It does not hold in general for FAD. We selected embeddings by clip and recomputed the pooled distance within each resample.
 
-The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scSwitchRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scPlannedShape{} in the power-shape study. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. The joint sensitivity analysis in Table~\ref{tab:projected} covers the first \scProjectCases{} candidates only.
+The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. The joint sensitivity analysis in Table~\ref{tab:projected} covers the first \scProjectCases{} candidates only.
+
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Power constraints within a frame. Clip is the normalized excess error on clipping-tagged clips. Failures count attribute violations. Pass covers all absolute checks. Fallback counts frames left unchanged because the required gain exceeded the limit.}
+\label{tab:shapeabs}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Clip & Failures & Pass & Fallback\\
+\midrule
+\datarows{r23_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Direct paired changes for shape23 relative to each fixed system. We give nominal \scConfidence\% intervals using paired percentiles for pooled FAD and BCa for the other metrics. These comparisons do not match PQ.}
+\label{tab:shapepairs}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+System & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r23_effects}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Power within a frame}
+\subsection{Two power constraints}
+We applied the interval correction of L to the paired reconstruction of Y. Let $p_i$ be the original stereo power on the positive bins of a frame and $g_i$ the requested log power change. Write $C$ for subtraction of the mean over those bins. Define $x=C\log p$ and $z=C(x+g)$. We seek a new log spectrum $\overline{\log p}+a z$ with $a\geq0$. Its geometric mean is fixed. To preserve the arithmetic mean as well, solve
+\[
+  \log\left(\frac{1}{n}\sum_i e^{a z_i}\right)
+  =\log\left(\frac{1}{n}\sum_i e^{x_i}\right).
+\]
+Here $n$ counts active bins. For nonconstant $z$ the left side is strictly convex with derivative zero at the origin. We rescaled the direction to unit maximum and used \scShapeIterations{} bisection steps. The corresponding amplitude multiplier is $\exp((a z_i-x_i)/2)$ in both channels with $a$ expressed in the original coordinates. Zeros remain zero. Degenerate inputs, a nearly constant proposed spectrum or a required gain beyond $\pm\scShapeLimit$ dB leave the frame unchanged.
+
+The arithmetic-only control sum23 normalizes the total after applying the request. The geometric-only control log23 centers $g$. With both constraints, median23 uses the median prediction and plain23 uses the mean input and teacher levels in dB. The first three systems in Table~\ref{tab:shapeabs} solved all \scShapeFrameCount{} frames each. Inversion, level matching and export can alter both means. The clipping check also uses a different power and a mono signal. CPU workers took \scShapeCpu{} seconds in total across completed jobs, including scoring.
+
+\subsection{Fixed controls and matched controls}
+Only shape23 could advance. It met every absolute criterion. Its largest attribute ratio was $\scShapeAiry$ for airiness. The clipping ratio was $\scShapeClip$. Among the \scShapeReverbN{} clips with reverberation from \scShapeReverbSources{} recordings, PQ changed by $\scShapeTail$ relative to the teacher, with interval $\scShapeTailCI$. This subgroup was descriptive.
+
+Against sum23 alone, the SSIM change was $\scShapeDirect$ with interval $\scShapeDirectCI$ (Table~\ref{tab:shapepairs}). The difference between this change and that of log23 relative to h100k5 was $\scShapeInteraction$ with interval $\scShapeInteractionCI$. This interaction leaves the direction uncertain.
+
+At matched PQ, the best mixture selected sum23 with probability $\scShapeMix$ and e100k5 otherwise. Both met the absolute criteria. The SSIM gain was $\scShapeMatch$ with interval $\scShapeMatchCI$ against \scShapeControls{} controls. Each individual omission retained a positive gap and all absolute checks. Resampling changes many recording weights together and reoptimizes the mixture. Its lower bound was negative despite full support. The lower endpoint of a direct contrast answers a different question. With a fixed opponent, no control can replace it when the order of the PQ scores changes. Even small changes in PQ can alter which controls bracket the target. We observed a positive lower bound with the fixed-strength family alone. Using that smaller family for the decision would exclude sum23, which accounts for almost the entire matched mixture in the original sample.
+
+\subsection{Scope of the comparison}
+We registered the study conditionally on both earlier energy studies failing to nominate a candidate. The comparison includes all systems through P and the other power constraints, including systems that failed the absolute checks. Later registrations have separate rosters. Two workers stopped on a baseline file mismatch before scoring. Each replacement retained the original treatment and checked all baseline file hashes before scoring. We kept the failed attempts in the internal record. The complete roster is in \mbox{\emph{Shape\_policies.csv}}.
 \end{document}

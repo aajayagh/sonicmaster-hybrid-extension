@@ -1,0 +1,8 @@
+# Khi nào một bản nhạc nhiều kênh có bản phối stereo dùng được?
+
+- [Saarland Music Data, Zenodo 2026, v2.1, Description và Files](https://zenodo.org/records/24585449) mô tả thu piano bằng hai micro và xuất stereo 44,1 kHz. Bản mono 22,05 kHz và bản tổng hợp từ MIDI cũng có trong mô tả. Nhãn quyền cấp kho CC BY-NC-SA 3.0. Đoạn liệt kê thư mục vẫn ghi V1. Cần kiểm thư mục thực của bản 2.1 trước khi đếm nguồn.
+- [KRAISLER, Zenodo 2026, Dataset Structure và Recording](https://zenodo.org/records/21082251) có 20 trích đoạn. Piano thu stereo nhưng violin và bản phối là mono. Ba môi trường âm học không tạo thêm ba buổi diễn. Loại bản phối mono khỏi hướng xác nhận stereo.
+- [The Spheres Dataset, Zenodo 2025, Description và Files](https://zenodo.org/records/17347681) có kho StereoMix và tệp FLAC 48 kHz. Hai tác phẩm do cùng dàn nhạc chơi cùng các đoạn minh họa. Tách dòng nhạc cụ không tạo thêm bản thu độc lập.
+- [SynthSOD, Zenodo 2024, Description](https://zenodo.org/records/13759492) là bản dựng từ dữ liệu ký hiệu. [EnsembleSet, Zenodo 2022, Contents và Licensing](https://zenodo.org/records/7327175) cũng dùng thư viện nhạc cụ. Chính phiên bản kèm MIDI đang xét có điều kiện truy cập. Không xin quyền và không dùng bản dựng để tuyên bố khái quát sang thu âm tự nhiên.
+
+Chỉ đọc năm mô tả JSON. [Mã băm](../docs/v38/source_checks.csv) có tiền tố r3-orchestra-. Ưu tiên kiểm danh mục SMD. Cần loại trừ việc tái dùng bản trình diễn ở MAESTRO và mọi tập đã chạm. Một tác phẩm có thể được chơi nhiều lần, nên phải tách danh tính tác phẩm, buổi diễn và mã tệp. Chưa xác minh quyền từng bản hoặc tạo dữ liệu xác nhận.

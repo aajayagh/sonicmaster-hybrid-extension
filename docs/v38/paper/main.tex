@@ -19,7 +19,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare each candidate with the strongest registered control mixture at the same mean quality, recomputing the mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. All \scFullAbove{} with positive adjusted lower bounds failed at least one criterion. In a joint sensitivity analysis of the first \scProjectCases{} candidates, \scProjectKept{} retained positive lower bounds. Averaging channel-swapped predictions attenuated the stereo difference signal. Changing the side channel reduced width error but increased covariance error on the same clips. One recording contributed \scDenShare\% of the input error for clipping. These exploratory results motivate checking spatial structure and individual recording influence.
+Can a stereo music restoration system gain structural similarity at matched predicted production quality and still fail a restoration check? We compare each candidate with the strongest registered control mixture at the same mean quality, recomputing the mixture in paired recording-level resamples. Across \scClips{} clips from \scSources{} validation recordings, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. All \scFullAbove{} with positive adjusted lower bounds failed at least one criterion. In a joint analysis of the first \scProjectCases{} candidates, \scProjectKept{} retained positive lower bounds. Averaging channel-swapped predictions attenuated the stereo difference signal. Changing the side channel reduced width error but increased covariance error on the same clips. One recording contributed \scDenShare\% of the input error for clipping. A correction that met every engineering criterion beat the matched mixture in every single-recording omission, yet its bootstrap interval included zero.
 \end{abstract}
 
 \section{Introduction}
@@ -108,7 +108,7 @@ of mean input energy, with zero loss for joint silence. We measure width as side
 We normalize $X$ and aligned $S$ by their stereo RMS. Band powers and cross moments predict shared complex weights for $aX+bS$ per band and frame. We average its reconstruction with unconditional Y and match teacher level (f100k5).
 
 \subsection{Redistributing energy (T and P)}
-T predicts temporal energy distributions with squared Hellinger loss. Its gains preserve per-bin stereo energy in the Y spectrum. P instead rescales L's median proposal to retain both frequency and frame totals before synthesis (balance21).
+T predicts temporal energy distributions with squared Hellinger loss. Its gains preserve per-bin stereo energy in the Y spectrum. P instead rescales L's median proposal to retain both frequency and frame totals before synthesis (balance21). With the interval proposal, shape23 preserves both the arithmetic and geometric means of positive stereo powers in each frame.
 
 \subsection{Further controls}
 We train a residual waveform network on $X$ alone. We mix either its prediction or $X$ with $S$ at equal weights after level matching (blend26 and linear26). Separately, rise28 selects L's median when fast relative to slow modulation increases from $X$ to $S$, and its interval otherwise.
@@ -210,6 +210,7 @@ Policy & M1 gap & Full gap & Conditional \scConfidence\% interval & Supported dr
 \midrule
 \datarows{r20_matched}
 \datarows{r21_matched}
+\datarows{r23_matched}
 \datarows{closing_matched}
 \bottomrule
 \end{tabular}
@@ -258,13 +259,13 @@ In a post hoc analysis, one recording accounts for \scDenShare\% of the denomina
 \subsection{Operating points and temporal gains}
 In H, f100k5 cleared the matched bound using direct18 and real18. Both controls failed the engineering checks. Relative to the teacher, f100k5 lost PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and failed \scHGuardFailures{} attribute checks. PQ, clarity and stereo still failed after every single-recording omission.
 
-T and P both failed the clipping check ($\scTClip$ and $\scPClip$). P only narrowly passed the PQ floor ($\Delta=\scPPQChange$). Replacing $X$ by the learned waveform estimate in the mix changed SSIM by $\scWavSSIM$ and PQ by $\scWavPQ$. Neither blend26 nor rise28 cleared the matched bound.
+T and P failed the clipping check ($\scTClip$ and $\scPClip$). The dual constraint in shape23 passed every absolute check. Its SSIM gap stayed positive after removing any one recording. Yet the lower bound against \scShapeControls{} controls was $\scShapeBound$ after resampling recordings and matching PQ again (Table~\ref{tab:wave}).
 
 \subsection{Uncertainty on both axes}
 With $X$, \scProjectBracket{} of the initial \scProjectCases{} candidates had a match throughout the joint region. Only n100k5 and h100k5 retained positive lower endpoints. A match could disappear for g100k5. The range for f100k5 crossed zero.
 
 \section{Limitations and responsible use}
-Of \scSwitchRegistered{} registered rules, we fully analyzed \scFullAnalyzed{}. A technical check halted one study after \scJMethods{} of \scJPlanned{} renders. Another \scPlannedShape{} rules await analysis. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} credited evaluation recordings, \scCreditShared{} share a name with training. Resampling may miss artist dependence.
+Of \scLedgerRegistered{} registered rules, we fully analyzed \scFullAnalyzed{}. A technical check halted one study after \scJMethods{} of \scJPlanned{} renders. Another \scLedgerOpen{} rules await analysis. Within-study adjustment leaves cross-study selection uncorrected. Of \scCreditVal{} credited evaluation recordings, \scCreditShared{} share a name with training. Resampling may miss artist dependence.
 
 We study one hybrid and a prompt-informed teacher. Transfer to long recordings and other teachers remains open. Expected feasibility can fail in practice. Listening, independent replication and official testing are pending. The dataset card lists Creative Commons Attribution. We exclude audio, weights and identifiers.
 

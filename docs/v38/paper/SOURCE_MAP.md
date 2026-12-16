@@ -97,6 +97,15 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Waveform comparator | [r26/result](../../../artifacts/10_extension/v5/post_c3b/r26/result.json) | d8391f342e21fbe2be19859d4235753aba4aab41 | 398cf8e00468f6c627a0655728489987fbab6331dcba0625d9de5b1a6aa8f02c |
 | Waveform comparator | [r26/receipts](../../../artifacts/10_extension/v5/post_c3b/r26/receipts.json) | d8391f342e21fbe2be19859d4235753aba4aab41 | 8616503f1aacd7a23a7ddc53b9f38eca9234339896f6a90802cd2c8ba8eea4a5 |
 | Waveform comparator | [r26/training](../../../artifacts/10_extension/v5/post_c3b/r26/training.json) | e9b91604b9cb6969a0636037c2b10681b4aed9f0 | 3c4700b332c2d6037bb5e3c40e36607a751e502698de78a607fed9df5b050784 |
+| Shape | [r23/result](../../../artifacts/10_extension/v5/post_c3b/r23/result.json) | 48cb1c8124ada60e46ae8434753c16f9f0300ba8 | c336f4283c48fe4030e8f4a45e7687b10dc50122b7b083bfcb3cdab29193a9b7 |
+| Shape | [r23/receipts](../../../artifacts/10_extension/v5/post_c3b/r23/receipts.json) | 48cb1c8124ada60e46ae8434753c16f9f0300ba8 | 0424ee6780608f7d766fa01ebc73b0cfcbf5bc48accd841102e8dd4525c02539 |
+| Shape | [r23/repair_sum23](../../../artifacts/10_extension/v5/post_c3b/r23/repair_sum23.json) | d8391f342e21fbe2be19859d4235753aba4aab41 | b58d19a07f895e813850e0245b52bf5b88bdcc65a2b4ba9cebb689771ed7fb57 |
+| Shape | [r23/failure_sum23](../../../artifacts/10_extension/v5/post_c3b/r23/failure_sum23.json) | d8391f342e21fbe2be19859d4235753aba4aab41 | 4e6a741d7160ff9fd5d306d36ac75a252a9595ea3f8e083af0775e8f4fe1e06b |
+| Shape | [r23/repair_log23](../../../artifacts/10_extension/v5/post_c3b/r23/repair_log23.json) | c8bdd87983ad8decee20e44fc6e7015189ea8d30 | 9863f05150f905847909e73856e0f81dece9816a59664216a2f4e38d489bb25c |
+| Shape | [r23/failure_log23](../../../artifacts/10_extension/v5/post_c3b/r23/failure_log23.json) | c8bdd87983ad8decee20e44fc6e7015189ea8d30 | f25c0c55b6962a93d5773180ef22d1e2abf891891337db2ba41fae69538a18a0 |
+| Stereo allocation | [r29/protocol](../../../artifacts/10_extension/v5/post_c3b/r29/protocol.json) | 71329684d0ffed02493fdbbf984c94787e995c73 | 76388879212bf80bd242dd4bf8286c9232d04f16a24be3bb31540e2a6e125377 |
+| Common controls | [r30/protocol](../../../artifacts/10_extension/v5/post_c3b/r30/protocol.json) | 554c9977c53af31a981dc51ecb5572e3619cc592 | cb991fb51b38f6037dd11be0c917677d7ea69f31cff7de2b1355c742034635bf |
+| Signed differences | [r31/protocol](../../../artifacts/10_extension/v5/post_c3b/r31/protocol.json) | 6798e8b2ca85a62d7986c4e2e7e47b2b9f9d86ae | 8109ae90d615a2514a8284a68e8b43224c281a05b4c8c481a61b54214f7314c5 |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -124,10 +133,12 @@ T denotes within-band temporal allocation. The full panel is H and the four addi
 
 Within recording uses the joint event and the original measurements from C. R24 compares versions with and without the stereo tag inside the same recording. Its registration followed the pooled figures in R22. It adds no restoration system.
 
-R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R23 contributes a conditional registration only. The two replay results and the shared-input receipt support the scope of the decision checks.
+R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. The two replay results and the shared-input receipt support the scope of the decision checks.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.
 
 Projection uses the R27 protocol, result and receipt with the R25 controls. The projection table and Projection_policies.csv use full precision before formatting. A missing upper endpoint indicates that a match was not guaranteed across the box. Catalog linkage counts come from credit_components, verified against the prior name audit.
 
-Modulation choice is a separate follow-up. The full comparison, matched support, guard and omission rows use R28, its receipt, its two R16 outputs and the R25 control panel. The waveform tables and Waveform_policies.csv use R26 training, protocol, receipts and result. The R27 chapter and the original counts through T exclude this later choice. Study IDs count all protocols from R06 through R28. Candidate counts use only completed decision panels. The rule ledger includes controls and diagnostic assignments, counting each new entry once.
+Modulation choice is a separate follow-up. The full comparison, matched support, guard and omission rows use R28, its receipt, its two R16 outputs and the R25 control panel. The waveform tables and Waveform_policies.csv use R26 training, protocol, receipts and result. The R27 chapter and the original counts through T exclude this later choice. Study IDs count all protocols from R06 through R31. Candidate counts use only completed decision panels. The rule ledger includes controls and diagnostic assignments, counting each new entry once.
+
+Shape uses the R23 protocol, result and receipts for the main matched row, supplement, and Shape_policies.csv. Both stopped jobs preceded scoring. Their failure records and diagnostic amendments are bound to the same original protocol. The matched comparison used the controls available through P and four new ablations. R29 and R31 contribute registration counts only. R30 is a diagnostic registration with no new policy.
