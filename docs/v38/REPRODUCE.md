@@ -89,7 +89,7 @@ Bản dựng R11 trước đây nằm ngoài Git trong .git/v38/paper của clon
 
 ## Chỉ mục phiên hoàn tất
 
-[Danh sách 185 phiên qua R20 và các chẩn đoán đến R25](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r25 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
+[Danh sách 186 phiên qua R20, các chẩn đoán đến R25 và kiểm tra đến screen13](run_index.csv) ghép biên nhận, dòng trong LEASE, thời điểm giao thức được commit, mã kiểm của gói và kết quả. Từ Git chạy `python3 -B -S -m scripts.v38.run_index --through r25 --check`. Khóa chính là tài khoản và tên kernel. Các trường của mô hình mô tả cấu hình nền của vòng, kể cả khi worker chỉ làm thống kê. Thời gian lưu là đồng hồ bên trong worker, không gồm xếp hàng và không phải chi phí thanh toán. Tệp R06 không ghi giờ API xác nhận nên cột đó để trống. Hai yêu cầu R08 bị từ chối có trong biên nhận điều phối, không phải phiên tính toán. Các phiên của vòng chưa đóng không được tính vào chỉ mục. Cờ --through giới hạn các vòng phát triển, vẫn giữ các lần kiểm kỹ thuật đã có kết quả.
 
 ## Kiểm kết quả riêng trên máy điều phối
 
@@ -372,3 +372,7 @@ Sau khi thu đủ các phiên, `"$P" -B -m scripts.v38.audit26 final` kiểm cá
 ### Đọc kết quả không theo thứ tự hoàn tất
 
 Dùng `python3 -B -S -m scripts.v38.review_order` để [đọc thứ tự xét](../../scripts/v38/review_order.py) từ các bản ghi trên Git. Kiểm lần lượt các vòng đã đóng tới T. Với P, R23 và R26, khi chưa có cặp biên nhận và kết quả thì báo pending. Nếu mới có một trong hai tệp thì dừng đối chiếu do chứng cứ chưa đồng bộ. Trường earlier_unresolved liệt kê các vòng ưu tiên trước còn chờ kết quả, có đề xuất cần xét riêng hoặc chưa có bản phản biện. Trường review_record chỉ xác nhận tệp có mặt. Không kết luận có thể mở R3 từ một dòng, không dùng kiểm tra này để cấp phiên hay chạm tập khóa.
+
+### Biên nhận khả năng cấp phiên cùng tập nguồn
+
+[Đối chiếu](SELF_REVIEW_R21_INPUTS.md) gắn [tệp chứng cứ mới](../../artifacts/10_extension/v5/post_c3b/r21/service_evidence.json) với [lịch sử gốc](../../artifacts/10_extension/v5/post_c3b/r21/dispatch_hold.json). Dùng `"$P" -B -m scripts.v38.service21 check` khi có bộ đệm riêng để đối chiếu lịch sử, tên, SHA và loại phiên. Không tự tạo lại biên nhận. Kiểm hợp đồng bằng `"$P" -B -m unittest scripts.v38.test_service21`. Việc kiểm không đặt lịch hay cấp quyền.

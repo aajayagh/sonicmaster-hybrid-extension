@@ -9,7 +9,7 @@ from .round20 import RUN as PRIOR
 from .round21 import (D, READERS, KEYS, LIMIT, LOCAL, PROOF, RUN,
                       RENDERS, TRANSFER, WAVES, audit, check_wave, predictors, previous,
                       collected, digest, job, protocol, read, receipt, recovered, correction,
-                      RECOVERY_HASH, UNMETERED_RESERVE, renewed, two_denials, after_capacity, recovery_basis)
+                      RECOVERY_HASH, UNMETERED_RESERVE, renewed, two_denials, after_capacity, recovery_basis, restored)
 
 
 def comparisons(spec,arm):
@@ -90,7 +90,14 @@ def receipts(rev):
                     (D/'LEASE.md').read_text().count(plan['ref']+' · kiểm lại sau hai HTTP 429 · CPU')==1,
                     'second refusal and active lease')
         basis={}
-        if recovered(key)==after_capacity(key):
+        if recovered(key)==restored(key):
+            from . import service21
+            basis=service21.verify(key)
+            require(all(charge[k]==v for k,v in basis.items()) and
+                    charge['time']>basis['same_inputs']['acknowledged'] and
+                    (D/'LEASE.md').read_text().count(plan['ref']+service21.LABEL)==1,
+                    'unverified same-source lease')
+        elif recovered(key)==after_capacity(key):
             basis=recovery_basis(key)
             require(all(charge[k]==v for k,v in basis.items()) and
                     charge['time']>basis['admission']['acknowledged'] and

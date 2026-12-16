@@ -380,7 +380,13 @@ def renewed(key):
     return LOCAL/'renewed'/job(key)['slug']
 
 
+def restored(key):
+    return LOCAL/'same-inputs'/job(key)['slug']
+
+
 def recovered(key):
+    if restored(key).exists() and not (LOCAL/'service-denied'/job(key)['slug']).exists():
+        return restored(key)
     if after_capacity(key).exists() and not (LOCAL/'capacity-denied'/job(key)['slug']).exists():
         return after_capacity(key)
     return renewed(key) if renewed(key).exists() else LOCAL/'retry'/job(key)['slug']
@@ -506,8 +512,13 @@ def capacity_check(api,key,current):
     return basis
 
 
-def submit(key, *, retry=False, renew=False, admitted=False):
-    assert sum((retry,renew,admitted))<=1
+def submit(key, *, retry=False, renew=False, admitted=False, service=False):
+    assert sum((retry,renew,admitted,service))<=1
+    if service:
+        assert key in ('mean21','inverse21') and not restored(key).exists()
+        assert not list((LOCAL/'service-denied').glob('*'))
+    elif key in ('mean21','inverse21') and (LOCAL/'renewal-denied'/job(key)['slug']).exists():
+        raise ValueError('Original admission batch closed')
     protocol(True)
     j=job(key)
     pin=audit(key)
@@ -535,7 +546,10 @@ def submit(key, *, retry=False, renew=False, admitted=False):
             assert verify_remote(api,prior,plan['old_hash'],cpu=True)==read(RUN/'failure_mean21.json')['remote']
             assert not any(page.files for page in output_pages(api,prior))
         assert j['ref'] not in current and not (LOCAL/'submitted'/j['slug']).exists()
-        if admitted:
+        if service:
+            from . import service21
+            basis=service21.next_lease(api,key,current)
+        elif admitted:
             basis=capacity_check(api,key,current)
         elif renew:
             from datetime import datetime
@@ -564,7 +578,7 @@ def submit(key, *, retry=False, renew=False, admitted=False):
                 assert req['ref']==job('inverse21')['ref']
                 verify_denied_inverse(api,current)
                 continue
-            assert req['owner']!=owner or req['ref'] in current or ((retry or renew or admitted) and p==receipt(key))
+            assert req['owner']!=owner or req['ref'] in current or ((retry or renew or admitted or service) and p==receipt(key))
         cpu=gpu=0
         for ref,status in live.items():
             assert status in {'RUNNING','QUEUED','SUBMITTED','STARTING','PENDING'}
@@ -577,7 +591,7 @@ def submit(key, *, retry=False, renew=False, admitted=False):
                 else:
                     cpu+=1
             else:
-                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r20|screen06)-.+',ref)
+                other=re.fullmatch(re.escape(PRIMARY)+r'/sc203-v38-(r20|screen06|r26)-.+',ref)
                 if other:
                     from .shared_capacity import concurrent_cpu
                     concurrent_cpu(api,ref,other[1])
@@ -602,14 +616,20 @@ def submit(key, *, retry=False, renew=False, admitted=False):
         proofs=[read(f) for f in (LOCAL/'collected').glob('*/proof.json')]
         assert all(not p.get('gpu',False) for p in proofs) and sum(p['elapsed'] for p in proofs)+UNMETERED_RESERVE<LIMIT
         ticket=dict(**snap, ref=j['ref'],job_sha=pin['sha'],cpu_active=cpu,gpu_active=gpu,gpu=j['gpu'])
-        if admitted:
+        if service:
+            ticket.update(basis)
+            assert basis['same_inputs']['acknowledged']<ticket['time']
+            save(restored(key),ticket)
+        elif admitted:
             ticket.update(basis)
             assert basis['admission']['acknowledged']<ticket['time']
             save(after_capacity(key),ticket)
         else:
             save(renewed(key) if renew else recovered(key) if retry else receipt(key),ticket)
         tag=' · kiểm lại sau hai HTTP 429 · ' if renew else ' · đối soát sau HTTP 429 · ' if retry else ' · '
-        if admitted:
+        if service:
+            tag=service21.LABEL.removesuffix('CPU')
+        elif admitted:
             tag=' · cấp lại sau khi chủ nhận screen06 · '
         check()
         with (D/'LEASE.md').open('a') as f:
@@ -621,8 +641,8 @@ def submit(key, *, retry=False, renew=False, admitted=False):
                 res=api.kernels_push(str(LOCAL/'packages'/j['slug']))
         except requests.HTTPError as exc:
             if exc.response.status_code==429:
-                rec=LOCAL/('capacity-denied' if admitted else 'renewal-denied' if renew else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
-                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=4 if admitted else 3 if renew else 2 if retry else 1,
+                rec=LOCAL/('service-denied' if service else 'capacity-denied' if admitted else 'renewal-denied' if renew else 'rate-limited-again' if retry else 'rate-limited')/j['slug']
+                save(rec,dict(ref=j['ref'],job_sha=pin['sha'],http=429,attempt=basis['previous_requests']+1 if service else 4 if admitted else 3 if renew else 2 if retry else 1,
                               retry_after=exc.response.headers.get('Retry-After'),time=now()))
             raise
         assert not getattr(res,'error','')
@@ -697,6 +717,8 @@ if __name__=='__main__':
     try:
         if cmd=='build':
             build(key)
+        elif cmd=='same-inputs':
+            submit(key,service=True)
         elif cmd=='capacity':
             submit(key,admitted=True)
         elif cmd in ('submit','retry','renew'):

@@ -120,6 +120,36 @@ def check_admission(card,lease,signal):
               if line.startswith('- 20'))==4,'R21 extra lease')
 
 
+def verify_render_admission(card,root,hold_sha,lease,paused):
+    evidence,rev,proof=record(root+'/service_evidence.json')
+    proposal=card['proof']['role']
+    check(proposal in ('mean21','inverse21') and evidence['hold']==card['denial_history']==hold_sha
+          and card['service_evidence']==proof,'R21 service binding')
+    original=paused[proposal]
+    claimed=evidence['unchanged'][proposal]
+    accepted=evidence['later']
+    request_count=4 if proposal=='mean21' else 3
+    check(claimed['ref']==original['remote']['ref']==card['remote']['ref'] and
+          claimed['sha256']==original['remote']['sha256']==card['remote']['sha256'] and
+          request_count==card['previous_requests']==claimed['denials'] and
+          claimed['bytes']<accepted['bytes'],'R21 prior intent changed')
+    check(paused['checked']<accepted['time']<=accepted['acknowledged']<=evidence['observed']<=card['time']
+          and card['same_inputs']==accepted and accepted['private'] and not accepted['gpu'] and
+          not accepted['internet'] and accepted['version']==1 and
+          accepted['ref'].split('/')[0]==claimed['ref'].split('/')[0]==evidence['owner'],'R21 admission')
+    check(datetime.fromisoformat(git('log','-1','--format=%cI',rev).decode().strip())<=
+          datetime.fromisoformat(card['time']),'R21 dispatch chronology')
+    new,_,h=record(BASE+'/r26/protocol.json')
+    job,=[j for j in new['compute']['jobs'] if j['role']=='render']
+    check(h==evidence['registration'] and job['ref']==accepted['ref'] and
+          {k:sorted(job[k]) for k in ('datasets','kernels')}==evidence['scope'],'R26 input identity')
+    for ref,when,code in ((claimed['ref'],card['time'],claimed['sha256']),
+                          (accepted['ref'],accepted['time'],accepted['sha256'])):
+        check(sum(ref+' · ' in line and when in line and code in line for line in lease)==1,'R21 lease link')
+    check(sum(claimed['ref']+' · ' in line for line in lease if line.startswith('- 20'))==request_count+1,
+          'R21 request count')
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -219,13 +249,15 @@ def entries(through=None):
                 spectral,_,_=record(BASE+'/screen06/receipt.json')
                 signal=dict(ref=spectral['remote']['ref'],job_sha=spectral['remote']['sha256'],
                             acknowledged=spectral['acknowledged'])
-                paused,_,_=record(root+'/dispatch_hold.json')
+                paused,_,hold_sha=record(root+'/dispatch_hold.json')
                 check(paused['parent']==registration and paused['amendment']==fix_hash and
                       paused['checked']<next(c['time'] for c in systems if c['proof']['role']=='mean21')
                       and paused['mean21']['remote']==dict(ref=fix['ref'],sha256=fix['new_hash']),
                       'R21 denial history')
                 check_admission(paused['mean21'],lease,signal)
                 for card in systems:
+                    if card.get('service_evidence'):
+                        verify_render_admission(card,root,hold_sha,lease,paused)
                     if card.get('admission'):
                         check_admission(card,lease,signal)
                 denial=failed['rejected']

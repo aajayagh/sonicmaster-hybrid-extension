@@ -6,6 +6,15 @@ from scripts.v37.remote import PRIMARY, check
 
 def concurrent_cpu(api, ref, other):
     check()
+    if other=='r26':
+        from . import round26 as r
+        from .service21 import receipt,remote,registered
+        spec=r.assignment('render')
+        bound=receipt()
+        if ref!=spec['ref'] or bound['ref']!=ref:
+            raise ValueError('Unexpected waveform session')
+        assert remote(api,spec,bound['sha256'])==registered(spec)
+        return other
     if other=='screen06':
         from . import screen06_dispatch as m
         if ref!=m.REF or m.OWNER!=PRIMARY:

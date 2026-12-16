@@ -1,0 +1,48 @@
+{
+  "hold": "c30e86f0338b6876b316e86a4591477afead60a479c8e83510b03aa0ac7a0e4d",
+  "owner": "maitvng",
+  "scope": {
+    "datasets": [
+      "maitvng/sc203-v36-val-a0-gt"
+    ],
+    "kernels": [
+      "maitvng/sc203-v37-assets-r1",
+      "maitvng/sc203-v37-ref-r1",
+      "maitvng/sc203-v37-render0-r1",
+      "maitvng/sc203-v37-render1-r1",
+      "maitvng/sc203-v5-c3-score-r1",
+      "maitvng/sc203-v5-c3d-public-wheels-v1"
+    ]
+  },
+  "previous": {
+    "ref": "maitvng/sc203-v38-r21-band21-r1",
+    "sha256": "5bc77325036bae25a9933fbb2123d18f3abf027b45aad3da50d739ebb4da7b2b"
+  },
+  "later": {
+    "ref": "maitvng/sc203-v38-r26-render-r1",
+    "sha256": "7fa9469271d8c0bf3d2646529512a75840bdbfb9996216fd561b82a586f59c32",
+    "version": 1,
+    "private": true,
+    "gpu": false,
+    "internet": false,
+    "time": "2026-12-16T08:22:21+07:00",
+    "acknowledged": "2026-12-16T08:22:27+07:00",
+    "bytes": 805133
+  },
+  "unchanged": {
+    "mean21": {
+      "ref": "maitvng/sc203-v38-r21-mean21-r2",
+      "sha256": "be1bf8e614213a49cd93e2b09a0a9d97a7f8975bfe1e7bf18d772e37fa13ba8f",
+      "denials": 4,
+      "bytes": 569997
+    },
+    "inverse21": {
+      "ref": "maitvng/sc203-v38-r21-inverse21-r1",
+      "sha256": "12863f1f908d293d369d6c6cd3ba04f5c14ebfead96763b6ad9e2dc8b26f1917",
+      "denials": 3,
+      "bytes": 705045
+    }
+  },
+  "registration": "f6bc89140304210d2327e2f9b0a8769e4110125362890dcdea47fca68f16b63a",
+  "observed": "2026-12-16T09:11:00+07:00"
+}
