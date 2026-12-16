@@ -240,3 +240,7 @@ Cả hai nhánh R31 đã qua kết xuất. Giữ thứ tự [R29](SELF_REVIEW_R2
 ## Điều phối một tài khoản
 
 [Điều chỉnh trước tổng hợp](SELF_REVIEW_PRIMARY_REDUCTION.md) chỉ áp dụng với các vai trò chưa gửi. Giữ 5 phiên đã cấp. Xác nhận URL trên origin rồi mới cấp các kho riêng và tổng hợp trên cùng chủ với đầu ra. Không dùng thêm tài khoản để xử lý quota. Dùng các điều kiện phụ thuộc cũ. Đối chiếu quyền lưu trữ ngay cả với dữ liệu xác nhận riêng tư ở R3. Không coi quyền được tải về là đủ để cấp phép cho hạ tầng lưu trữ.
+
+## Sau project29
+
+[Phản biện R29](SELF_REVIEW_R29.md) cho cận dương còn clip trượt. Giữ mọi nguồn và không chuyển sang đối chứng qua điểm. Khóa R30 từ năm vòng đã có đủ chứng cứ. Gộp R31 khi đã xác minh liên kết trên origin. Không để chẩn đoán R30 thay đổi lựa chọn. Tiếp tục R32, kiểm quan hệ giữa sai số độ phẳng phổ và tác động của từng cơ chế qua các số đã khóa. Không thiết kế quy tắc nhận dạng một bản đã biết. [Kiểm từng trang](SELF_REVIEW_FMA_CC0.md) chỉ cho biết tính nhất quán trong danh mục. Trước xác nhận cần đủ quyền và căn cứ nhận dạng bản ghi.

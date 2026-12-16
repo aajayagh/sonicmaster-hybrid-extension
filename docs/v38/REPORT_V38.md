@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R23](SELF_REVIEW_R23.md), 29/41 ứng viên đạt điểm, 4/41 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. shape23 qua mọi ngưỡng điểm và cả 80 lần bỏ một bản, nhưng cận dưới của chênh SSIM so với 188 đối chứng ở cùng PQ là −0,000212. R29, R31 và R32 đang chạy. [Chẩn đoán R33](SELF_REVIEW_R33.md) đã giải thích giới hạn của đối chứng giữ nguyên trên các mẫu lại.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R29](SELF_REVIEW_R29.md), 29/42 ứng viên đạt điểm, 5/42 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. project29 vượt biên so với 192 đối chứng nhưng tỷ số clip là 0,189428, vượt 0,05. Hai nhánh R31 đã thu, chưa gộp. R32 đang chạy. [Bản thảo](paper/main.pdf) ở mốc trước R29.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -458,3 +458,13 @@ Phiên sửa r2 thành công sau lần lỗi kiểm PQ. Không đổi dữ liệ
 ## Bản thảo có kiểm tra ghép lại
 
 [Trang 6](paper/main.pdf) và [Bảng 59](paper/supplement.pdf) thêm kết quả hậu kiểm R33. Giữ 41 ứng viên trong 15 vòng đã có kết quả. Toàn bộ 28 mã từ R06 đến R33 gồm chẩn đoán, đăng ký chưa có điểm và R12 dừng kỹ thuật. 184 phương án phân tích đầy đủ, 20 thuộc R12, 10 ở R29, R31 và R32. Không tính 10.000 mẫu lại như 10.000 bản độc lập. [Phản biện riêng](SELF_REVIEW_REMATCH_DRAFT.md) vẫn dự đoán reject. Chưa có xác nhận R3 trên nguồn mới. [Hướng dẫn dựng](REPRODUCE.md) có mã băm của bài, phụ lục và ZIP.
+
+## R29 · Qua cận SSIM, trượt một thuộc tính
+
+[Phản biện](SELF_REVIEW_R29.md) · [Bảng kết quả](../../artifacts/10_extension/v5/post_c3b/r29/review_tables.md) · [Thay đổi theo nguồn](../../artifacts/10_extension/v5/post_c3b/r29/guard_changes.json).
+
+Trên 560 đoạn từ 80 bản Val, project29 trừ A0 có ΔPQ −0,027495 [−0,061295, +0,002006], ΔSSIM +0,201236 [+0,187914, +0,214440], ΔKL × 1.000 −0,143995 [−0,174278, −0,112724] và ΔFAD −0,056738 [−0,077233, −0,055876] theo phân vị hiệu từng lượt. So ở cùng PQ với 192 đối chứng, ΔSSIM +0,001639 [+0,000311, +0,002902]. 10.000 lượt ghép theo bản, seed 42. Không dùng cận này để suy ra ưu thế qua toàn bộ các lần phát triển.
+
+Tỷ số clip +0,189428 [−0,038500, +0,217440] trên 96 đoạn của 63 bản. Chỉ lần bỏ 1458848 làm thay đổi quyết định điểm. Bỏ 632410 làm bright cũng trượt. Giữ cả hai. Đây là tỷ số lỗi độ phẳng phổ đã định trước, tách khỏi số mẫu tín hiệu vượt biên. Phép chiếu làm đầu ra gần nền hơn free29 về ma trận chuẩn hóa nhưng vẫn xa tham chiếu sạch hơn free29 về hiệp phương sai và độ rộng. Không đề cử, không chọn lại flat29.
+
+Qua 16 vòng có quyết định, 42 ứng viên. Trong 214 phương án đăng ký đến R33, 187 phân tích đủ, 20 thuộc R12 dừng kỹ thuật, bảy ở R31 và R32 đang mở. R30 giữ nguyên vai trò chẩn đoán. R31 đã thu hai đầu ra khớp 560 bộ chẩn đoán. Không đọc điểm riêng để chọn. Chưa mở R3 hoặc hai tập khóa.

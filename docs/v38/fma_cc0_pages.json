@@ -1,0 +1,114 @@
+{
+  "source_revision": "e34d1883a83ad40012ac3de28603728587d615be",
+  "sources": {
+    "fma_catalog.json": "69e1b84eca8b5a4a34b032fdbf9055427f0db17cb7c2fc3c10ba8ad6d91f64bb",
+    "fma_checksums.json": "6abbd35bf39dd61738e8b5e64c3e3ffd7ea5dd0e49b4e416ff428443f89aba63",
+    "catalog_recheck.json": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+    "fma_credit_check.json": "9d6cb635bdf5923d37ba60ace711bdfc3456ca0aa7b49f424e9b5ab1472b11f2"
+  },
+  "scope": "Catalog only. No inference of rights or independence.",
+  "label": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "counts": {
+    "distinct_track_ids": 1018,
+    "distinct_artist_ids": 206,
+    "labels": [
+      "CC0 1.0 Universal"
+    ]
+  },
+  "available_track_urls": 1016,
+  "positions": "0, n//2, n-1 by numeric track ID among nonempty URLs",
+  "examples": [
+    {
+      "track_id": 20086,
+      "matching_track_path": true,
+      "matching_track_title": true,
+      "matching_artist_name": true,
+      "matching_descriptor_artist_path": true,
+      "matching_album_title": false,
+      "descriptors": 2,
+      "cc0_links": 2,
+      "credit_path": "artist",
+      "id": "fma-cc0-20086.html",
+      "url": "https://freemusicarchive.org/music/Alice_Lloyd/Antique_Phonograph_Music_Program_03231999/Young_Men_Lodgers",
+      "sha256": "5cdfc719ea78e31c0317a59546d51cbb5d782693264d74caceac752cee582ea5",
+      "bytes": "44297",
+      "access_date_vn": "2026-12-17"
+    },
+    {
+      "track_id": 115684,
+      "matching_track_path": true,
+      "matching_track_title": true,
+      "matching_artist_name": true,
+      "matching_descriptor_artist_path": true,
+      "matching_album_title": false,
+      "descriptors": 2,
+      "cc0_links": 2,
+      "credit_path": "artist",
+      "id": "fma-cc0-115684.html",
+      "url": "https://freemusicarchive.org/music/ZAIRE/zaire/ENSAYO_DE_LO_POR_VENIR",
+      "sha256": "5b7815f0ad8a48b663583296233d3ebd20cd2cb4c2367b48df56773156ae343c",
+      "bytes": "43994",
+      "access_date_vn": "2026-12-17"
+    },
+    {
+      "track_id": 155277,
+      "matching_track_path": true,
+      "matching_track_title": true,
+      "matching_artist_name": true,
+      "matching_descriptor_artist_path": true,
+      "matching_album_title": true,
+      "descriptors": 2,
+      "cc0_links": 2,
+      "credit_path": "artist/contact",
+      "id": "fma-cc0-155277.html",
+      "url": "https://freemusicarchive.org/music/Demoiselle_Dner/Dog_Wave/Demoiselle_Dner_-_Dog_Wave_-_03_Fetch_for_your_Life",
+      "sha256": "6ad73625268483d2308da555ee055e66630748e32c79d2b512a417d07d78f500",
+      "bytes": "44536",
+      "access_date_vn": "2026-12-17"
+    }
+  ],
+  "subsets": {
+    "small": {
+      "labelled": 54,
+      "artist_ids": 4,
+      "missing_urls": 0,
+      "repeated_publisher_sha1": 0,
+      "shared_credit": 0,
+      "shared_title": 0,
+      "any_flag": 0,
+      "inspected_ids": []
+    },
+    "medium": {
+      "labelled": 107,
+      "artist_ids": 18,
+      "missing_urls": 0,
+      "repeated_publisher_sha1": 0,
+      "shared_credit": 0,
+      "shared_title": 0,
+      "any_flag": 0,
+      "inspected_ids": [
+        20086
+      ]
+    },
+    "large": {
+      "labelled": 1014,
+      "artist_ids": 205,
+      "missing_urls": 2,
+      "repeated_publisher_sha1": 0,
+      "shared_credit": 0,
+      "shared_title": 3,
+      "any_flag": 3,
+      "inspected_ids": [
+        20086,
+        115684,
+        155277
+      ]
+    }
+  },
+  "historical_sources": 500,
+  "sources_with_credits": 494,
+  "audio_accessed": false,
+  "cohort_selected": false,
+  "rights_cleared": false,
+  "performance_scored": false
+}

@@ -362,3 +362,12 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 - [R33 đã kiểm](SELF_REVIEW_R33.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r33/result.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r33/receipt.json), [khoảng](../../artifacts/10_extension/v5/post_c3b/r33/gap_intervals.csv), [phân nhóm](../../artifacts/10_extension/v5/post_c3b/r33/gap_partition.csv). Trong 2.284 lần M không dương có 2.224 lần F dương. Trong đó 2.208 lần mất miền E. R23 không được mở lại.
 
 [Kiểm R33 trong bản thảo](SELF_REVIEW_REMATCH_DRAFT.md) dùng [bảng khoảng](../../artifacts/10_extension/v5/post_c3b/r33/gap_intervals.csv) và [bảng phân nhóm](../../artifacts/10_extension/v5/post_c3b/r33/gap_partition.csv) tại 85aa0fb. Val 80 bản, 560 đoạn. Cận phân vị SSIM là +0,000024 khi giữ hỗn hợp và −0,000212 khi ghép lại đủ hệ. Chỉ phép thứ hai luôn ghép cùng PQ. Chẩn đoán trên dữ liệu đã xem. Không thay quyết định. [Sổ](run_index.csv) đã kiểm 230 phiên, giữ r1 thất bại.
+
+## R29 · Đã tính trên Val và giữ nguyên mọi bản
+
+| Câu hỏi | Nguồn và phạm vi | Kết quả, CI95 | Quyết định |
+|---|---|---|---|
+| Chiếu công suất có giúp vượt biên? | [Giao thức](../../artifacts/10_extension/v5/post_c3b/r29/protocol.json), 80/560 Val đã chạm, 192 đối chứng | ΔSSIM cùng PQ +0,001639 [+0,000311, +0,002902], clip +0,189428 [−0,038500, +0,217440] trên 63/96 | Không đề cử. [Kết quả](../../artifacts/10_extension/v5/post_c3b/r29/result.json), [biên nhận](../../artifacts/10_extension/v5/post_c3b/r29/receipts.json), [phản biện](SELF_REVIEW_R29.md). |
+| Bỏ từng bản có thay đổi kết luận? | [80 lần](../../artifacts/10_extension/v5/post_c3b/r29/omissions.csv) cùng Val | 79 lần còn trượt điểm, một lần qua. Đây là kiểm độ nhạy, không gán CI. | [Hai thuộc tính đổi phía](../../artifacts/10_extension/v5/post_c3b/r29/guard_changes.json). Không loại nguồn. |
+
+[R31](SELF_REVIEW_R31_DESIGN.md) đã chấm cả hai nhánh trên cùng Val, chờ tổng hợp theo thứ tự đã đăng ký. [Western](SELF_REVIEW_SMD_WESTERN.md) và [FMA](SELF_REVIEW_FMA_CC0.md) chỉ kiểm danh mục. Không truy cập âm thanh mới, không có ứng viên R3.

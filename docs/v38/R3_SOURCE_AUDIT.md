@@ -214,3 +214,9 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Kiểm bổ sung theo năm và tác giả
 
 [Đối chiếu 5.500 cặp](SELF_REVIEW_SMD_CHRONOLOGY.md) trên văn bản cho 556 cặp cùng năm, 19 cặp cùng năm và họ, gồm ba cặp có một đầu thiếu mã. Không cặp nào trong 19 cặp đó thuộc nhóm 19 cặp trùng mã tác phẩm đã kiểm. Không xác nhận hay bác bỏ trùng bản diễn. Không sàng bỏ hoặc chọn bản nào để tạo tập xác nhận. Kho lưu vẫn chỉ có thư mục ZIP và metadata.
+
+## Mở rộng đối chiếu danh mục ngày 17/12
+
+[SMD Western](SELF_REVIEW_SMD_WESTERN.md) có 200 hàng, 190 liên kết và 10 ô chỉ có chữ. 61 trong 22.000 cặp với lịch sử MAESTRO có dấu hiệu trùng theo tên và năm hoặc mã tác phẩm. Đây là cờ tra cứu. Không suy ra 139 hay 190 bản thu độc lập.
+
+[Ba trang FMA](SELF_REVIEW_FMA_CC0.md) khớp ID, tên bài, tên nghệ sĩ và liên kết CC0. Hai trường album khác bảng cũ, một đường dẫn ghi công có thêm /contact. Bản large gồm 1.014 mã gắn nhãn CC0, 205 nghệ sĩ theo mã, ba mã có tiêu đề trùng danh mục nội bộ. Chưa kiểm hết từng trang và chưa có đối chiếu tín hiệu. Không suy ra quyền từ nhãn. Chưa chọn tập, không đọc nhạc hoặc sinh dữ liệu.

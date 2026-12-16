@@ -550,3 +550,9 @@ Sau khi có biên nhận và kết quả r2, kiểm bảng từ Git bằng `caff
 ## Nơi chạy các phiên CPU còn mở
 
 [Phụ lục vận hành](../../artifacts/10_extension/v5/post_c3b/primary_reduction/transport.json) thay địa chỉ cho bốn phiên chưa cấp. Xem [phản biện](SELF_REVIEW_PRIMARY_REDUCTION.md). Đối chiếu mã điều phối bằng primary_store.declaration và bản đã đẩy bằng primary_store.released. Chỉ bản sao của các tệp số đã khóa được gắn lên tài khoản đang dựng. Không dùng các lệnh gửi hoặc tải lên theo địa chỉ cũ. Các tệp protocol.json, mã xử lý và gói đầu vào trong kernel vẫn giữ nguyên. Giữ tất cả biên nhận đã phát hành. Chỉ đánh giá kết quả mới sau khi có đủ kiểm tra nguồn và đầu ra.
+
+## Kiểm R29 và danh mục ngày 17/12
+
+Từ Git, kiểm SHA kết quả với [biên nhận](../../artifacts/10_extension/v5/post_c3b/r29/receipts.json), dùng môi trường điều phối với Python -B để chạy các mô-đun scripts.v38.report29 --check, scripts.v38.eligibility --single r29 và scripts.v38.review_order. Với bộ đệm đã xác minh, scripts.v38.guard_changes r29 --check đối chiếu thứ tự 560 đoạn, mã băm tệp và trích toàn bộ trường hợp đảo cờ thuộc tính. [Bảng](../../artifacts/10_extension/v5/post_c3b/r29/guard_changes.json) chỉ chứa sai số đã đo. [Thay đổi nơi gộp](SELF_REVIEW_PRIMARY_REDUCTION.md) áp dụng cho phiên thứ hai. Hai kho số có bảng kê đã kiểm từ chương trình trên Kaggle. Không cấp lại phiên, quyền đọc hay tạo lại kho.
+
+Với kho cục bộ đã ghim, scripts.v38.smd_western --check kiểm lại [200 hàng](smd_western.json). scripts.v38.fma_cc0_pages kiểm [ba trang](fma_cc0_pages.json) từ [danh mục nguồn](source_checks.csv), metadata, checksum, ghi công. Đòi đúng phiên bản tệp HTML và URL kèm theo, không tải lại. [Biên nhận bản thảo R33](paper/build_inputs_r33.json) tại e34d188 trỏ tới các đầu vào trước R29. Không dùng lại mã của bản cũ để chứng nhận bản sau.

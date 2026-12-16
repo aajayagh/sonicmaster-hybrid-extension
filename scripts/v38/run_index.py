@@ -170,6 +170,56 @@ def verify_render_admission(card,root,hold_sha,lease,paused):
           'R21 request count')
 
 
+def reduction_refs(name,cfg,rec,registration,lease):
+    """Keep the declared workers, permit only a published change of the last CPU owner."""
+    plan,rev,h=record(BASE+'/primary_reduction/transport.json')
+    check(rec['transport']==h and rec['transport_commit']==rev and plan['version']==1 and
+          plan['private'] and not plan['internet'] and not plan['gpu'] and not plan['readers']
+          and not plan['repeat'],'Private transport')
+    owner=plan['primary']
+    check(owner=='maitvng' and set(plan['plans'])=={'r29','r30','r31','r32'},'Transport roster')
+    new=plan['plans'][name]
+    comp=cfg['compute']
+    if name=='r30':
+        old=comp['ref']
+        sources=comp['dataset_sources']
+        earlier=[]
+        last=rec
+        prior=rec['stage']
+    else:
+        earlier=[j['ref'] for j in comp['jobs'][:-1]]
+        original=comp['jobs'][-1]
+        check(original['role']=='summary' and not original['gpu'] and not original['kernels'],
+              'Expected a CPU summary')
+        old=original['ref']
+        sources=original['datasets']
+        last=rec['jobs'][-1]
+        prior=rec['prior_stage']
+    def move(value):
+        first,slug=value.split('/')
+        check(first==plan['prior']['owner'] and first!=owner and slug.startswith('sc203-v38-'),'Owner identity')
+        return owner+'/'+slug
+    ref=move(old)
+    stores=[move(k) for k in sources]
+    check(new==dict(protocol=registration,old_ref=old,ref=ref,original_datasets=sources,datasets=stores),
+          name+' transport targets')
+    check(plan['prior']==record(BASE+'/r25/receipt.json')[0]['stage'] and
+          prior['manifest']==plan['prior']['manifest'] and prior['files']==30 and
+          prior['protocol']==plan['prior']['protocol'] and prior['target']==stores[0],'R25 copy')
+    check(plan['original_x_reference']==record(BASE+'/r29/x_reference.json')[2],'X addendum')
+    when=last.get('time',last.get('lease'))
+    stamp=git('log','-1','--format=%cI',rev).decode().strip()
+    for item,target in zip(([prior] if name=='r30' else [prior,rec['stage']]),stores,strict=True):
+        check(item['transport']==h and item['target']==target and item['owner']==owner and
+              item['private'] and item['collaborators']==0 and item['phase']=='verified' and
+              item['dataset_id'] and plan['registered_vn']<=stamp<=item['time']<=when,
+              name+' private dataset')
+    check(last['remote']['ref']==ref and last['remote']['private'] and not last['remote']['gpu'] and
+          not last['remote']['internet'] and sum(ref+' · CPU' in row and h in row and when in row
+          for row in lease)==1 and all(old+' · CPU' not in row for row in lease),name+' transport lease')
+    return earlier+[ref]
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -582,7 +632,7 @@ def entries(through=None):
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
         if name=='r32':
             check([j['proof']['role'] for j in systems]==['shared','separate','summary'] and
-                  [j['remote']['ref'] for j in systems]==[j['ref'] for j in cfg['compute']['jobs']]
+                  [j['remote']['ref'] for j in systems]==reduction_refs(name,cfg,rec,registration,lease)
                   and all(j['proof']['revision']==reg and j['proof']['elapsed']<12*3600 for j in systems),
                   'R32 scheduling')
             shared,independent,summary=systems
@@ -628,7 +678,7 @@ def entries(through=None):
         if name=='r31':
             early,_,early_hash=record(root+'/training.json')
             check(len(systems)==4 and [x['proof']['role'] for x in systems]==['fit','local','joint','summary']
-                  and [x['remote']['ref'] for x in systems]==[t['ref'] for t in cfg['compute']['jobs']]
+                  and [x['remote']['ref'] for x in systems]==reduction_refs(name,cfg,rec,registration,lease)
                   and [x['remote']['gpu'] for x in systems]==[True,False,False,False]
                   and all(j['proof']['revision']==reg for j in systems),'R31 assignment')
             fit,left,right,summary=systems
@@ -667,7 +717,7 @@ def entries(through=None):
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R31 parent binding')
         if name=='r29':
             check([j['proof']['role'] for j in systems]==['render','summary'] and
-                  [j['remote']['ref'] for j in systems]==[j['ref'] for j in cfg['compute']['jobs']],
+                  [j['remote']['ref'] for j in systems]==reduction_refs(name,cfg,rec,registration,lease),
                   'R29 private roles')
             front,back=systems
             check(rec['gpu_seconds']==0 and 0<rec['cpu_worker_wall_seconds']<cfg['compute']['cpu_hours_max']*3600
@@ -717,16 +767,14 @@ def entries(through=None):
                   and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
                   and result['new_variants']==0 and (result['seed'],result['draws'])==(42,10000)
                   and result['constructed']==18 and len(result['cases'])==42,'R30 non-selecting scope')
-            check(stage==record(BASE+'/r25/receipt.json')[0]['stage'] and stage['private']
-                  and stage['collaborators']==0 and stage['files']==30 and stage['time']<=rec['lease']
-                  and [stage['target']]==cfg['compute']['dataset_sources'] and stage['owner']==cfg['compute']['owners'][0]
+            check(reduction_refs(name,cfg,rec,registration,lease)==[rec['remote']['ref']]
                   and stage['manifest']==proof['meta']==cfg['clean_manifest']==cfg['payload']['plans.json'],
-                  'R30 existing owner-only store')
+                  'R30 owner-only copy')
             check(rec['bindings_commit']==b_rev and binding['design_revision']==reg==proof['revision']
                   and proof['plan']==b_sha==result['plan'] and binding['protocol']==registration
                   and binding['extra']==proof['extra'] and binding['order']==cfg['order']
                   and proof['weights']==binding['weights']==result['weights']==cfg['weights']
-                  and rec['remote']['ref']==cfg['compute']['ref'],'R30 two-stage registration')
+                  and rec['remote']['ref'].split('/')[1]==cfg['compute']['ref'].split('/')[1],'R30 two-stage registration')
             b_date=datetime.fromisoformat(git('log','-1','--format=%cI',b_rev).decode().strip())
             check(registered<=datetime.fromisoformat(binding['registered_vn'])<=b_date
                   <=datetime.fromisoformat(rec['lease']),'R30 attachment before lease')

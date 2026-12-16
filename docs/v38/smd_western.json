@@ -1,0 +1,296 @@
+{
+  "page": "r3cc-smd-western.html",
+  "page_sha256": "e8b18bb638b25f7c561ea76dc173837d4b2a62bf00a69d792ee77e8edab6f3ca",
+  "history_sha256": "37d6c4d4b89d31af3e883b0755707a68ee5eedc7c51d15eb1207dc074a21f42a",
+  "history_revision": "85aa0fb812bcb393c48f4ab9aa33d8cd1c558776",
+  "panels": {
+    "all": {
+      "rows": 200,
+      "linked": 190,
+      "distinct": {
+        "performer": 34,
+        "recording_date": 23,
+        "performer_and_date": 45,
+        "composer_and_work_field": 174
+      },
+      "largest": {
+        "performer": 16,
+        "recording_date": 29,
+        "performer_and_date": 16,
+        "composer_and_work_field": 4
+      },
+      "instrumentation": {
+        "2 pianos": 13,
+        "cello, orchestra": 1,
+        "clarinet, viola, piano": 4,
+        "duett clarinet piano": 3,
+        "duett piano cello": 5,
+        "duett piano violin": 3,
+        "duett piano violine": 40,
+        "duett viola piano": 3,
+        "duett violin piano": 5,
+        "flute, oboe, clarinet, basson, horn": 3,
+        "orchestra": 6,
+        "percussion (vibraphone, marimba)": 1,
+        "piano": 44,
+        "piano, flute, oboe, clarinet, bassoon, horn": 3,
+        "piano, orchestra": 1,
+        "piano, violin, cello": 12,
+        "piano, violin, viola, cello": 6,
+        "violin": 6,
+        "violin, cello, piano": 3,
+        "violin, orchestra": 2,
+        "voice, orchestra": 5,
+        "voice, piano": 31
+      },
+      "marker_coverage": 143,
+      "piano_comparison": {
+        "all_pairs": 10000,
+        "filename": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "composer_work": {
+          "groups": 2,
+          "pairs": 2,
+          "western": 2,
+          "piano": 2
+        },
+        "performer_code": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "date": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        }
+      },
+      "maestro_comparison": {
+        "history": 110,
+        "all_pairs": 22000,
+        "same_year": 1022,
+        "same_year_and_composer": {
+          "pairs": 55,
+          "smd_names": 34,
+          "historical_entries": 12
+        },
+        "by_year": {
+          "2004": 12,
+          "2008": 43
+        },
+        "by_marker": {
+          "different_number": 31,
+          "missing_marker": 24
+        },
+        "prior_work_rule": {
+          "pairs": 6,
+          "smd_names": 4,
+          "historical_entries": 3
+        },
+        "both": {
+          "pairs": 0,
+          "smd_names": 0,
+          "historical_entries": 0
+        },
+        "either": {
+          "pairs": 61,
+          "smd_names": 38,
+          "historical_entries": 15
+        }
+      }
+    },
+    "linked": {
+      "rows": 190,
+      "linked": 190,
+      "distinct": {
+        "performer": 33,
+        "recording_date": 22,
+        "performer_and_date": 43,
+        "composer_and_work_field": 173
+      },
+      "largest": {
+        "performer": 16,
+        "recording_date": 29,
+        "performer_and_date": 16,
+        "composer_and_work_field": 3
+      },
+      "instrumentation": {
+        "2 pianos": 13,
+        "cello, orchestra": 1,
+        "clarinet, viola, piano": 4,
+        "duett clarinet piano": 3,
+        "duett piano cello": 5,
+        "duett piano violin": 3,
+        "duett piano violine": 31,
+        "duett viola piano": 3,
+        "duett violin piano": 5,
+        "flute, oboe, clarinet, basson, horn": 3,
+        "orchestra": 6,
+        "percussion (vibraphone, marimba)": 1,
+        "piano": 43,
+        "piano, flute, oboe, clarinet, bassoon, horn": 3,
+        "piano, orchestra": 1,
+        "piano, violin, cello": 12,
+        "piano, violin, viola, cello": 6,
+        "violin": 6,
+        "violin, cello, piano": 3,
+        "violin, orchestra": 2,
+        "voice, orchestra": 5,
+        "voice, piano": 31
+      },
+      "marker_coverage": 142,
+      "piano_comparison": {
+        "all_pairs": 9500,
+        "filename": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "composer_work": {
+          "groups": 2,
+          "pairs": 2,
+          "western": 2,
+          "piano": 2
+        },
+        "performer_code": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "date": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        }
+      },
+      "maestro_comparison": {
+        "history": 110,
+        "all_pairs": 20900,
+        "same_year": 953,
+        "same_year_and_composer": {
+          "pairs": 41,
+          "smd_names": 30,
+          "historical_entries": 8
+        },
+        "by_year": {
+          "2004": 10,
+          "2008": 31
+        },
+        "by_marker": {
+          "different_number": 29,
+          "missing_marker": 12
+        },
+        "prior_work_rule": {
+          "pairs": 6,
+          "smd_names": 4,
+          "historical_entries": 3
+        },
+        "both": {
+          "pairs": 0,
+          "smd_names": 0,
+          "historical_entries": 0
+        },
+        "either": {
+          "pairs": 47,
+          "smd_names": 34,
+          "historical_entries": 11
+        }
+      }
+    },
+    "plain_text": {
+      "rows": 10,
+      "linked": 0,
+      "distinct": {
+        "performer": 4,
+        "recording_date": 4,
+        "performer_and_date": 4,
+        "composer_and_work_field": 4
+      },
+      "largest": {
+        "performer": 3,
+        "recording_date": 3,
+        "performer_and_date": 3,
+        "composer_and_work_field": 3
+      },
+      "instrumentation": {
+        "duett piano violine": 9,
+        "piano": 1
+      },
+      "marker_coverage": 1,
+      "piano_comparison": {
+        "all_pairs": 500,
+        "filename": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "composer_work": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "performer_code": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        },
+        "date": {
+          "groups": 0,
+          "pairs": 0,
+          "western": 0,
+          "piano": 0
+        }
+      },
+      "maestro_comparison": {
+        "history": 110,
+        "all_pairs": 1100,
+        "same_year": 69,
+        "same_year_and_composer": {
+          "pairs": 14,
+          "smd_names": 4,
+          "historical_entries": 6
+        },
+        "by_year": {
+          "2004": 2,
+          "2008": 12
+        },
+        "by_marker": {
+          "different_number": 2,
+          "missing_marker": 12
+        },
+        "prior_work_rule": {
+          "pairs": 0,
+          "smd_names": 0,
+          "historical_entries": 0
+        },
+        "both": {
+          "pairs": 0,
+          "smd_names": 0,
+          "historical_entries": 0
+        },
+        "either": {
+          "pairs": 14,
+          "smd_names": 4,
+          "historical_entries": 6
+        }
+      }
+    }
+  },
+  "scope": "Names, labels and link markup only. The smd_names field in the MAESTRO comparisons counts Western names. No claim about performers or recording identity.",
+  "audio_accessed": false,
+  "performance_scored": false,
+  "rights_cleared": false,
+  "cohort_selected": false
+}
