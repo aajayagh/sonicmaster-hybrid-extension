@@ -604,3 +604,7 @@ R21 summary đủ SHA. R26 xác minh render và summary COMPLETE, dùng hai kho 
 - 2026-12-16T12:28:49+07:00 maitvng/sc203-v38-r23-plain23-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 105f6cfb49af9df8344636ce77895a1086cb7c76298655ce7afdbfaea9b76a8d.
 
 Đã xác minh plain23 r1 nhận lúc 12:29:01, RUNNING lúc 12:29:27, v1 riêng tư đúng SHA và cùng tập đầu vào với log23. Lúc 12:29:43 có năm CPU hoạt động, ba của R23 và hai công việc SC203 khác. Không còn chỗ trống, không gửi tiếp trên chủ này khi chưa giảm tải. Hai phiên đầu đã dựng và đo phổ đủ 560 đoạn, còn chạy PQ. Không có điểm của R23 trong bài.
+
+- 2026-12-16T12:31:13+07:00 gianghuongtruong/sc203-v38-screen15-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 90da6c926f4a4069f69d74039b6f0f711306315b724b8db9ae437e82739af827.
+
+screen15 COMPLETE, v1 CPU riêng tư, không mạng, không kho hoặc phiên gắn kèm. Đã kiểm mã băm và lưu [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen15/receipt.json) cùng [kết quả](../../artifacts/10_extension/v5/post_c3b/screen15/result.json). Không phát sinh quyền. Không gửi lại.

@@ -73,3 +73,9 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 [screen14](SELF_REVIEW_SCREEN14_DESIGN.md) khóa hai đầu theo thứ tự và dùng một vectơ điều biến mới theo mã đoạn. Chỉ cho phép đưa từ ngoài 139 mặt nạ của các luật cũ được tạo cho danh sách tương ứng. Không nhận mặt nạ của hai chính sách R28, không dùng X làm đầu trả về. Dữ liệu dựng chỉ kiểm việc gắn hàng và phép cộng, không mở R3.
 
 [Đối chiếu screen14](SELF_REVIEW_SCREEN14.md) đã đạt. Không coi việc ghép đúng hàng giả như xác minh thời điểm, nguồn, đặc trưng thực hay nhãn trên dữ liệu mới.
+
+## Khả năng dựng đối chứng cho hướng giữ ma trận
+
+Chỉ là kiểm phụ thuộc tại 12:41 ngày 16/12. Chưa đăng ký phép đo mới, chưa chọn ứng viên hoặc nguồn. Đã kiểm lại tập đầu vào của [b100k5](SELF_REVIEW_R17.md) qua API cho phiên CPU v1 riêng tư, một kho và bảy phiên nguồn. Phiên tạo ba phép biến đổi của [R15](SELF_REVIEW_R15.md) vẫn COMPLETE, riêng tư, đúng mã đã kiểm. Biên nhận tệp đầu ra b100k5 gồm 560 mục và khớp SHA của bảng kê. Mạng fitboth của [R16](SELF_REVIEW_R16.md) khớp mã băm. Điều này xác minh liên kết, không khẳng định một phiên mới có thể tái tạo đúng các byte.
+
+Dùng registry('r21') được 45 đầu ra trực tiếp và 139 quy tắc chuyển về A0. Hợp với X, ba đầu ra R26 và hai chính sách R28 cho 190 tên khác nhau. 49 đầu ra trực tiếp kể cả X, 139 quy tắc chọn với A0, hai quy tắc chọn giữa hai bộ xử lý. Trong đó có A0, M0, h100k5, n100k5, b100k5, teacher17 và rise28. Tập này tính các phép so đã hoàn tất. Nếu R23 có kết quả hợp lệ trước mốc khóa tiếp theo, phải ghi rõ cách xử lý các đầu ra R23 và thứ tự ưu tiên trong giao thức mới. Không thay tập đối chứng của R23.

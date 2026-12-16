@@ -430,3 +430,7 @@ Xem [phản biện thiết kế](SELF_REVIEW_R28_DESIGN.md) và [giao thức](..
 ### Đối chiếu đầu vào của bản 40 ứng viên
 
 [Biên nhận của 1bd800a](paper/build_inputs_r28.json) được tạo bằng `python3 -B -S -m scripts.v38.paper_inputs forty-iso-07 forty-iso-08 --new-record r28` sau khi đã lưu mã. Không tạo lại biên nhận đó. Với hai bản vừa dựng ở phần đầu, dùng `python3 -B -S -m scripts.v38.paper_inputs verify-forty-01 verify-forty-02 --check-record r28`. Đã đối chiếu trên 08 và 09. Trên cùng hệ thống có 91 tệp nguồn, 8 phụ thuộc ghim và 106 tệp hệ thống. Không suy ra khả năng tái lập trên máy khác.
+
+### Kiểm kỹ thuật bảo toàn quan hệ giữa hai kênh
+
+[screen15](SELF_REVIEW_SCREEN15.md) kiểm ma trận của từng dải. [screen16](SELF_REVIEW_SCREEN16_DESIGN.md) kiểm đường tổng hợp và PCM24. Dùng `"$P" -B -m unittest scripts.v38.test_screen15 scripts.v38.test_screen16` để kiểm liên kết, phân quyền, gói nguồn và biên nhận giả lập. Không thực thi hàm xử lý tín hiệu trên máy điều phối. Các mô đun screen15_dispatch và screen16_dispatch chỉ dùng qua ba thao tác build, submit, collect trong thư mục riêng, một phiên mỗi bản đăng ký. Sau khi COMPLETE, đọc hai tệp JSON bằng mô đun audit tương ứng. Không chạy lại phiên đã có.

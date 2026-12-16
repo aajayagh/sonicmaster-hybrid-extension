@@ -1,0 +1,95 @@
+{
+  "id": "screen16",
+  "stage": "stereo_roundtrip",
+  "split": "constructed",
+  "seed": 42,
+  "plans": [
+    [
+      "silent",
+      44100
+    ],
+    [
+      "identity",
+      44100
+    ],
+    [
+      "left",
+      44100
+    ],
+    [
+      "mono",
+      44100
+    ],
+    [
+      "antiphase",
+      44100
+    ],
+    [
+      "delayed",
+      44100
+    ],
+    [
+      "moving",
+      44100
+    ],
+    [
+      "bursts",
+      44100
+    ],
+    [
+      "tones",
+      44100
+    ],
+    [
+      "noise",
+      44100
+    ],
+    [
+      "overload",
+      44100
+    ],
+    [
+      "wide",
+      1320960
+    ]
+  ],
+  "modes": [
+    "free",
+    "constant",
+    "projected"
+  ],
+  "parent": {
+    "protocol": "8150d01f7f41d9236b191b34c9e25a36ea99882395574d47e877e0eec8d463d5",
+    "receipt": "aec04f8129e1f5a532bc2e58e1083e39a1aa93b465749755797a87e3430bd8c1",
+    "result": "1706391536e8ebaab07bcefd3d7f7355a2eba709de7da242cc4f0f9f5c050398"
+  },
+  "payload": {
+    "plans.json": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+    "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607"
+  },
+  "clean_manifest": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+  "pre": 1e-06,
+  "wave": 1e-05,
+  "pcm": 2.384185791015625e-07,
+  "hypothesis": "The projected allocation preserves the initial complex covariance in every band before inversion. Overlap, rescaling and export can change it. Measure these changes separately.",
+  "design": "Synthetic signals only. Use the existing 2048-point stereo transform with hop 512 and 24 fixed bands. A deterministic bounded +/-3.9 dB proposal, its power-weighted band mean and its projection share the requested band energies. Restore RMS and perform clipped PCM24 FLAC export in memory.",
+  "decision": "Require all 36 cells. Relative band power error <=1e-6, absolute gain <=4+1e-6 dB. Maximum normalized covariance discrepancy <=1e-6 for constant and projected coefficients. Swap and identity waveform errors <=1e-5. PCM error from clipped float <=2^-22. Silence stays silent. Forced overload must clip in each mode. Hold on failure. Record weighted distances after inversion and after export for all modes without a performance test or choosing a mode.",
+  "scope": "No recordings, real scores, trained model, deployment rule, confirmation or candidate. No effect on R23. The old transform module is used for its operators only. Discard synthetic samples after each in-memory check.",
+  "compute": {
+    "owners": [
+      "gianghuongtruong"
+    ],
+    "ref": "gianghuongtruong/sc203-v38-screen16-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-16T12:38:15+07:00"
+}

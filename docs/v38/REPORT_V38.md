@@ -394,3 +394,7 @@ Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại
 ## Bản thảo qua R28
 
 [Đánh giá giữa kỳ](SELF_REVIEW_FORTY_DRAFT.md) vẫn là reject. [Bộ sinh](../../scripts/v38/make_tables.py) đã đối chiếu 23 giao thức, 14 vòng có quyết định và 40 ứng viên. Phạm vi 204 phương án gồm 179 đã phân tích đủ, 20 đăng ký ở R12 và 5 thuộc R23. Không cộng đúp những hệ được dùng lại làm đối chứng. [Sổ phiên](run_index.csv) đã đối chiếu 207 phiên, gồm cả chẩn đoán và kiểm kỹ thuật, chưa nối R23. Không có kết quả xác nhận mới hoặc điểm Official Test.
+
+## screen15 · Điều chỉnh mức chung cho hai kênh
+
+[Đã kiểm](SELF_REVIEW_SCREEN15.md) trên 15 trường hợp hệ số phức dựng, bác 8 đầu vào lỗi. Trong miền trước tổng hợp, sai lệch ma trận chuẩn hóa nhiều nhất dưới 5,46 × 10⁻¹⁶ ở độ chính xác kép. Mức sai lệch lớn nhất sau khi đổi hệ số biên độ sang float32 dưới 4,87 × 10⁻⁸. Không chấm nhạc và không đổi tổng số ứng viên.

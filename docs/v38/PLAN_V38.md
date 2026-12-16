@@ -176,3 +176,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Sau khi kiểm đủ 40 ứng viên
 
 [Phản biện bản thảo](SELF_REVIEW_FORTY_DRAFT.md) vẫn dự đoán reject. Tiếp tục [R23](SELF_REVIEW_R23_DESIGN.md), khóa đủ 188 đối chứng. Không lặp lại công việc đã chạy. Khi rảnh tài nguyên cho công việc độc lập, nghiên cứu giả thuyết về việc giữ quan hệ giữa các kênh trong lúc thay phổ, kể cả tác động của tổng hợp và chuẩn hóa. Đánh giá xem có khác biệt định lượng có thể bác bỏ so với R16 và R17 trước khi đăng ký. Chưa được dùng điểm của từng phiên R23 để thiết kế.
+
+## Phân biệt miền hệ số và đầu ra
+
+[Phép chiếu](SELF_REVIEW_SCREEN15.md) đã qua kiểm số học trên mảng dựng. [Kiểm đường biến đổi](SELF_REVIEW_SCREEN16_DESIGN.md) thử trên dạng sóng dựng bằng FFT và FLAC trong bộ nhớ. Các giới hạn kỹ thuật bất biến. Không xếp hạng các cách chỉnh theo các hệ số dựng. Trước khi thử trên nhạc cần kiểm nguồn R15, tái tạo b100k5 của R17, dùng mạng R16 đã đóng băng và đặt giả thuyết riêng về tác động sau tổng hợp. So trực tiếp với cùng đề xuất chưa ràng buộc và hệ số hằng, cùng các đối chứng qua đường biên. Không làm chậm việc cấp hai phiên còn lại của R23.

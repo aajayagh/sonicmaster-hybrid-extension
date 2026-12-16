@@ -330,3 +330,5 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## Phạm vi bản thảo sau ba phép so
 
 [Đối chiếu 40 ứng viên](SELF_REVIEW_FORTY_DRAFT.md) tổng hợp 14 vòng đã có quyết định trên cùng 80 bản Val. R25 và R27 chỉ bao phủ 37 ứng viên qua R20. [Phụ lục](paper/supplement.pdf) bổ sung R21, R26 và R28 theo bộ đối chứng riêng. 179 phương án phân tích đủ, 20 ở R12 bị ngắt và 5 đang xử lý trong R23. Không có mẫu xác nhận mới từ các vòng này.
+
+- [screen15](SELF_REVIEW_SCREEN15.md) · Giữ tổng năng lượng yêu cầu và ma trận phổ stereo ban đầu trước tổng hợp. Đạt 15 ca dựng, loại 8 đầu vào sai. Không nguồn, không clip, không CI và không chạm dữ liệu. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/screen15/receipt.json) · [Sai số](../../artifacts/10_extension/v5/post_c3b/screen15/result.json).

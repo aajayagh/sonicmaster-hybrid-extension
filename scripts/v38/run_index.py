@@ -180,6 +180,8 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen16':
+            kind='stereo_roundtrip'
         if name=='screen15':
             kind='covariance_parity'
         if name=='screen14':
@@ -335,6 +337,20 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen16':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and cfg['split']=='constructed'
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg
+                  and not rec['proof']['gpu'],'stereo roundtrip scope')
+            for key in ('protocol','result','receipt'):
+                check(cfg['parent'][key]==record(BASE+'/screen15/'+key+'.json')[2],'covariance inputs')
+            cases=result['cases']
+            check([[c['kind'],c['n']] for c in cases]==cfg['plans'] and len(cases)==12
+                  and all(list(c['modes'])==cfg['modes']==['free','constant','projected'] for c in cases)
+                  and all(c['passed'] is all(row['passed'] for row in c['modes'].values()) for c in cases)
+                  and result['passed'] is all(c['passed'] for c in cases),'roundtrip coverage')
         if name=='screen15':
             check(result['stage']==kind and result['constructed_only'] is True
                   and result['performance_scored'] is False and result['proposed'] is None
