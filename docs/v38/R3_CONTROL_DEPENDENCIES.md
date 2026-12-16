@@ -63,3 +63,5 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 ## Trường hợp R26
 
 Đây là nhánh từ tập đã đo qua T. X cùng ba đầu ra mới đưa số đầu ra trực tiếp cần có lên 44, trong đó X có sẵn. 139 chính sách dùng quyết định nhị phân nâng tổng lên 183 hệ, 182 đối chứng và một ứng viên blend26. Không thêm các kết xuất chưa xong của P hoặc R23. Hàng X phải dùng cùng mã định danh và cùng số khi vừa làm đối chứng vừa làm mẫu số. [Phản biện thiết kế](SELF_REVIEW_SCREEN13_DESIGN.md) ghi rõ điều kiện mới. [screen06](SELF_REVIEW_SCREEN06.md) đã xác minh sáu cột và 133 luật cục bộ. Chưa có xác nhận R3 hay kết luận ứng viên mới.
+
+[screen13](SELF_REVIEW_SCREEN13.md) đã qua trên cả ba cỡ nguồn dựng. Dùng InputAttributePanel khi X là đối chứng trực tiếp, giữ AttributePanel cho các vòng mà X chỉ làm mẫu số. Vẫn cần đối chiếu chính sách trên đầu vào thật và khóa toàn bộ điều kiện trước khi tạo bất kỳ tập xác nhận nào.

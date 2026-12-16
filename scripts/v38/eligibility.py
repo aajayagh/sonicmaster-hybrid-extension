@@ -31,6 +31,8 @@ def evaluate(name,spec,data):
                 dict(pq_delta_min=-.05,ssim_delta_min=.12,kl1000_ratio_max=1.05,guard_n_min=10,
                      guard_ratio_max=.05,all_required=True).items()),'threshold drift')
     base=data['systems']['A0']
+    require(all(math.isfinite(data['systems'][name][k]) for name in ['A0',*candidates]
+                for k in ('pq','ssim','kl1000')),'nonfinite point')
     eligible=[]
     reasons={}
     for arm in candidates:
@@ -56,11 +58,13 @@ def evaluate(name,spec,data):
                 'source roster')
         require((q['mixture'] is None)==(q['estimate'] is None),'endpoint record')
         if q['mixture'] is not None:
+            require(math.isfinite(q['estimate']),'nonfinite matched point')
             mix=q['mixture']
             require({mix['left'],mix['right']}<=controls and mix['left']!=mix['right'],'unregistered controls')
             require(0<=mix['prob_right']<=1,'extrapolation')
             left,right=sorted(data['systems'][mix[key]]['pq'] for key in ('left','right'))
-            require(left<=scores['pq']<=right,'outside observed support')
+            require(math.isfinite(left) and math.isfinite(right) and left<=scores['pq']<=right,
+                    'outside observed support')
         supported=q['estimate'] is not None and q['valid_draws']>=9500
         require(q['supported']==supported and math.isfinite(q['conservative_lower']),'matched support')
         failures=[k for k,v in tests.items() if not v]+sorted(violations)

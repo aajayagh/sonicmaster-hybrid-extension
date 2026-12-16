@@ -360,3 +360,7 @@ Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và f
 ## R26 · Hoàn tất khâu học
 
 [Đối chứng khác họ](SELF_REVIEW_R26_DESIGN.md) dùng X khi học ánh xạ trực tiếp sang đích sạch, không nhận S. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r26/training.json) xác nhận 16 epoch, 6.720 bước, 906,385 giây trong worker và nạp lại đúng trọng số. Không có quyền tạm còn mở sau học. Ba đầu ra đã được giao một phiên CPU. Hai phép phối mới dùng S có prompt. Chưa có kết quả gộp. V5 vẫn chưa chốt.
+
+## screen13 · Kiểm X với số dựng
+
+[Đạt kiểm kỹ thuật](SELF_REVIEW_SCREEN13.md) trên 12, 40 và 80 nguồn dựng. Mỗi cỡ gồm 183 hệ, đối chiếu đủ 2.745 cặp thuộc tính và kiểm sâu 105 tỷ số. Không có sai lệch hoặc trường hợp sai được chấp nhận trong phạm vi đã khóa. Không đo nhạc, không thay R26 hoặc R3.

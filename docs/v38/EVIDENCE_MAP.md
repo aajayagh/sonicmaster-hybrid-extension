@@ -297,3 +297,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## Nguồn ngoài · Kiểm danh mục nhạc cổ điển
 
 [330 dòng MusicNet, 145 tệp Musopen](r3_classical.json) · Tài liệu và tên, không có đoạn đã chấm. Chưa kiểm tính độc lập âm học, quyền từng bản hoặc số kênh. [Phản biện riêng](SELF_REVIEW_R3_CLASSICAL.md). Không đưa vào R3.
+
+## screen13 · Hai vai trò của X
+
+[Ba cấu hình dựng](../../artifacts/10_extension/v5/post_c3b/screen13/result.json) · 12, 40 và 80 nguồn nhân bảy. [Kiểm kỹ thuật](SELF_REVIEW_SCREEN13.md) đạt. Không đo hệ thật, không chọn dữ liệu xác nhận, không thêm phương án.

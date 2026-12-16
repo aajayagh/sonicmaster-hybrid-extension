@@ -96,6 +96,15 @@ class TestSingleCandidate(unittest.TestCase):
     def test_single_positive_does_not_require_cutoff_in_name(self):
         self.assertEqual(evaluate('r20',self.plan,self.record),({'time20':[]},'time20'))
 
+    def test_finite_point_and_match(self):
+        self.record['systems']['time20']['ssim']=float('inf')
+        with self.assertRaisesRegex(ValueError,'nonfinite point'):
+            evaluate('r20',self.plan,self.record)
+        self.record['systems']['time20']['ssim']=.5
+        self.record['matched']['time20']['simple']['estimate']=float('nan')
+        with self.assertRaisesRegex(ValueError,'nonfinite matched point'):
+            evaluate('r20',self.plan,self.record)
+
     def test_zero_is_not_a_positive_lower_bound(self):
         self.record['matched']['time20']['simple']['conservative_lower']=0.
         self.record['decision'].update(proposed=None,eligible=[])
