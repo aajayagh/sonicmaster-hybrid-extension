@@ -548,3 +548,7 @@ screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifact
 Đối chiếu lúc 09:24–09:26 VN. Đã thấy thông báo hoàn thành ít nhất 70 đoạn của từng phiên mean21 r2 và inverse21 r1, vượt qua vị trí lỗi cũ của mean21 r1. Render R26 đã báo hoàn tất phần phổ 560 đoạn và trong khi đọc thông báo đã thấy mốc 483/560 của direct26 ở bước PQ. Chỉ ghi nhận tiến độ. Trạng thái cả ba phiên đều là RUNNING sau khi ngắt quan sát. Hai biên nhận điều phối P đã qua kiểm tra theo lịch sử và điều kiện mới lúc 09:27:59. Chưa có kết luận về chất lượng.
 
 Đã ghi nhận hai phiên mean21 và inverse21 qua đủ 560 đoạn dựng và chấm phổ, tới bước PQ lúc 09:56 VN. R26 có thông báo linear26 tới 243/560. Không suy thời điểm kết thúc từ luồng tạm ngắt. API 10:02:32–34 xác nhận cả ba vẫn RUNNING. Không gửi lại.
+
+- 2026-12-16T10:05:22+07:00 gianghuongtruong/sc203-v38-r27-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 320209f8cda31263dccbd8fc8d5d4befa1be01778ae28059dff7f2b7d1795a20.
+
+R27 nhận 10:05:28, chủ gianghuongtruong. V1 CPU riêng tư không Internet. Kiểm lại kho số R25 đúng chủ, đủ 30 tệp và không cộng tác viên trước gửi và khi giữ [biên nhận](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json). Đã xác minh COMPLETE. Thời gian chương trình 12,167 giây. Không cấp READER hoặc gửi lại. Không cộng thành một biến thể phục hồi.

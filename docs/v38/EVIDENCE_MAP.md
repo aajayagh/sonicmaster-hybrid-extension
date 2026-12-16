@@ -305,3 +305,11 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## Kiểm thêm trường giấy phép trước R3
 
 [Metadata FMA](fma_attribution.json) · ba URL có tổng cộng 7.276 mã trong danh mục phát hành, giao hai chỉ dấu và các điều kiện đối chiếu có 356 mã từ 32 mã nghệ sĩ. [Phản biện](SELF_REVIEW_FMA_ATTRIBUTION.md). Chưa mở bản nhạc hoặc kiểm chất lượng. Không gán tư cách xác nhận.
+
+## R27 · Độ nhạy của chênh ở cùng PQ
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r27/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r27/result.json) · [Đối chiếu riêng](SELF_REVIEW_R27.md). Val đã xem 80 bản, 560 đoạn. 37 trường hợp cũ, không thêm biến thể. Hai trong bốn cận dương giữ dấu khi chiếu miền 95% chung trên 7.388 tọa độ. n100k5 và h100k5 vẫn trượt điểm. Dương đối với giả thuyết nhạy cảm, chưa có xác nhận. Không dùng lại Val làm R3.
+
+## R3 · Tiêu đề kỹ thuật
+
+[145 khối STREAMINFO](musopen_format.json) · 42 byte metadata mỗi tệp, chưa chạm điểm. Hai kênh khai báo, không kết luận stereo thực, chưa đo âm thanh. [Phản biện](SELF_REVIEW_MUSOPEN_HEADERS.md).

@@ -1,0 +1,31 @@
+{
+  "parent": "9d8308fc1e3410f92560bb4ddb0ef5de5ed0c868d645f5e3b81772104dae0516",
+  "catalog": "a8208f739d1158204a6e41fb904672e7dfa4103e06ce5a627a1329399490f466",
+  "collection": "MusopenCollectionAsFlac",
+  "header_count": 145,
+  "range": "bytes=0-41",
+  "status": 206,
+  "header_index_sha256": "540f8d9d6ef92d635653605ded0b2234cc724ed6824899aea045c315e4a1b5a6",
+  "formats": [
+    {
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits": 24,
+      "count": 58
+    },
+    {
+      "channels": 2,
+      "sample_rate": 48000,
+      "bits": 24,
+      "count": 87
+    }
+  ],
+  "at_least_30_seconds": 145,
+  "credit_labels_at_least_30s": 4,
+  "declared_pcm_md5": {
+    "missing": 0,
+    "unique": 145,
+    "entries_in_repeated_groups": 0
+  },
+  "scope": "Metadata only. No audio frame, decoded checksum, stereo content check, permission, cohort, degradation or score."
+}

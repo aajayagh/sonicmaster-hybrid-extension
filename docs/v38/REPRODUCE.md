@@ -384,3 +384,7 @@ Dùng `python3 -B -S -m scripts.v38.review_order` để [đọc thứ tự xét]
 Chạy `"$P" -B -m scripts.v38.catalog_recheck --verify`, rồi `"$P" -B -m scripts.v38.credit_components` trên bộ đệm ghi công. [Biên nhận nhóm](credit_components.json) chỉ giữ số lượng. Các lần kiểm cùng URL khác ngày giữ mã riêng và SHA của từng lần đọc.
 
 [R27](SELF_REVIEW_R27_DESIGN.md) ghim [kho R25](../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) và mọi mã phụ thuộc. Dùng `"$P" -B -m unittest scripts.v38.test_r27_contract` để kiểm hợp đồng. Chỉ bản dựng trên Kaggle mới chạy phép tính. Trình tự là round27 build, submit, collect, rồi audit27. Xem LEASE và trạng thái trước, không gửi lại phiên đã có. Bộ kiểm phải xác nhận riêng cận, hỗ trợ, mọi điểm đầy đủ và 80 lần bỏ bản của từng trường hợp theo [giao thức](../../artifacts/10_extension/v5/post_c3b/r27/protocol.json).
+
+[Biên nhận R27](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json) đã kiểm. Từ kho có lịch sử Git, chạy `"$P" -B -m scripts.v38.report27 --check` để kiểm 37 hàng, 11 hồ sơ đối chứng, R25, 5.994 điểm và các cờ hỗ trợ. Không chạy lại công việc trên Kaggle.
+
+Với [tiêu đề Musopen](SELF_REVIEW_MUSOPEN_HEADERS.md), dùng `"$P" -B -m scripts.v38.musopen_format` để đối chiếu ngoại tuyến. Tùy chọn `--fetch` chỉ lấy các tiêu đề còn thiếu từ danh mục ghim. [Bốn kiểm thử](../../scripts/v38/test_musopen_format.py) dùng tiêu đề giả và phản hồi HTTP giả.

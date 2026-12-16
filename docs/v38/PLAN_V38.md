@@ -156,3 +156,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Độ tin cậy của phép so ở cùng PQ
 
 [Kiểm liên kết nghệ sĩ](SELF_REVIEW_CREDIT_LINKS.md) cho thấy chưa có căn cứ để đổi đơn vị trên Val. [R27](SELF_REVIEW_R27_DESIGN.md) là phép chẩn đoán song song với P và R26. Không có phương án mới, không trì hoãn ba phiên đã gửi hoặc mở quyền. Sau khi kiểm kết quả cần phân biệt mất bảo đảm có hỗn hợp cùng PQ với khoảng chứa số không.
+
+## Sau R27
+
+Đưa [độ nhạy với hộp sai số](SELF_REVIEW_R27.md) vào phần chính và phụ lục, ghi rõ phép chiếu được đề xuất sau khi đã biết R25. Dùng đủ các phương án, không nâng hai kết quả riêng thành bằng chứng đủ chọn. Ưu tiên P, R23 có điều kiện và kiểm mạng độc lập R26. [Musopen](SELF_REVIEW_MUSOPEN_HEADERS.md) mới xác nhận trường tiêu đề.

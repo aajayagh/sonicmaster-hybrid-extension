@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R20, 28/37 ứng viên đạt điểm, 4/37 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R20](SELF_REVIEW_R20.md) trượt cả clip và cận SSIM. R21 còn thiếu đối chứng.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua R20, 28/37 ứng viên đạt điểm, 4/37 vượt cận SSIM ở cùng PQ, chưa ứng viên nào đạt cả hai. [R27](SELF_REVIEW_R27.md) cho thấy hai trong bốn cận vẫn dương khi xét sai số đồng thời, cả hai đều trượt điểm. R21 và R26 chưa có kết quả gộp.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -368,3 +368,9 @@ Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và f
 ## P · Đã nhận hai phiên còn thiếu
 
 Cùng chủ đã nhận mean21 r2 và inverse21 r1 sau khi [đối chiếu lại các nguồn](SELF_REVIEW_R21_INPUTS.md). [Sổ cấp phiên](LEASE.md) giữ cả yêu cầu được nhận và các lần từ chối. Lúc 09:20 cả hai còn chạy. R26 đã dựng đủ 560 đoạn và đang chấm. Chưa có kết quả gộp nào của hai vòng này để thay đổi kết luận ở đầu báo cáo.
+
+## R27 · Bất định khi đổi đường biên tại cùng PQ
+
+[Phép chiếu đã đăng ký](SELF_REVIEW_R27_DESIGN.md) dùng lại điểm của 37 ứng viên trên 80 bản, 560 đoạn. Đối chiếu 3.694 cặp gồm X, A0 và M0-PCM24 trong từng tập tương ứng. [Bảng 37 dòng](../../artifacts/10_extension/v5/post_c3b/r27/projection.csv) đã kiểm với [biên nhận](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json). Mỗi nguồn mang đủ bảy đoạn trong 10.000 lần lấy mẫu ghép, seed 42. Không thêm biến thể hoặc huấn luyện.
+
+[Phản biện sau đo](SELF_REVIEW_R27.md) xác nhận hai trong bốn trường hợp giữ cận dưới SSIM dương và bảo đảm có đối chứng cùng PQ trong miền sai số chung. Khi xét thêm X, n100k5 có hai đầu +0,000829 và +0,006629, h100k5 có +0,000067 và +0,024723. g100k5 mất bảo đảm khớp, f100k5 có miền chứa 0. Đã biết các điểm trước khi lập R27. Giữ nguyên cận gốc và kết luận chính. Cả hai hệ giữ cận đều trượt tiêu chí điểm, chưa có đề cử.

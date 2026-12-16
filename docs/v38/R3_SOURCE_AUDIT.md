@@ -194,3 +194,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Nối tên với mã trên cả hai tập
 
 [Kiểm liên thông](SELF_REVIEW_CREDIT_LINKS.md) tìm được 15 nhóm với 25 bản học và 15 bản Val. 78 bản Val biết tên thuộc 78 nhóm. Chưa chứng minh có thể khái quát sang người biểu diễn khác. Không dùng kết quả kiểm danh mục để chọn hệ hoặc loại bản.
+
+## Tiêu đề của bộ Musopen
+
+[Kiểm định dạng](SELF_REVIEW_MUSOPEN_HEADERS.md) đã đọc 42 byte metadata của mỗi tệp gốc trong [danh mục đã kiểm](r3_classical.json). Tất cả 145 tệp khai báo hai kênh 24 bit và ít nhất 30 giây. Có 58 ở 44.100 Hz và 87 ở 48.000 Hz. Không mở khung nhạc. Chưa xác minh sự khác nhau giữa hai kênh, quyền từng bản hay tính độc lập. Không chọn nguồn.
