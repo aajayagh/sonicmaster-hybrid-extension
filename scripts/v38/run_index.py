@@ -166,7 +166,7 @@ def entries(through=None):
     seen=set()
     for root in roots:
         name=root.split('/')[-1]
-        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25','r27') else 'restoration')
+        kind='detector' if name.startswith('screen') else ('diagnostic' if name in ('r09','r14','r19','r22','r24','r25','r27','r30') else 'restoration')
         screen=kind=='detector'
         if name=='screen03':
             kind='routing_parity'
@@ -201,7 +201,7 @@ def entries(through=None):
         hold = root in holds
         if hold:
             kind = 'technical_hold'
-        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27') else 'receipts.json')
+        recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27','r30') else 'receipts.json')
         precheck=None
         filename='protocol.json'
         if name in ('screen03','screen07','r19'):
@@ -564,6 +564,40 @@ def entries(through=None):
             for parent,links in cfg['parent'].items():
                 for key,h in links.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==h,'R28 data parent')
+        if name=='r30':
+            binding,b_rev,b_sha=record(root+'/bindings.json')
+            stage=rec['stage']
+            proof=rec['proof']
+            check(result['stage']==cfg['stage']=='joint_frontier' and result['passed'] is True
+                  and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+                  and result['new_variants']==0 and (result['seed'],result['draws'])==(42,10000)
+                  and result['constructed']==18 and len(result['cases'])==42,'R30 non-selecting scope')
+            check(stage==record(BASE+'/r25/receipt.json')[0]['stage'] and stage['private']
+                  and stage['collaborators']==0 and stage['files']==30 and stage['time']<=rec['lease']
+                  and [stage['target']]==cfg['compute']['dataset_sources'] and stage['owner']==cfg['compute']['owners'][0]
+                  and stage['manifest']==proof['meta']==cfg['clean_manifest']==cfg['payload']['plans.json'],
+                  'R30 existing owner-only store')
+            check(rec['bindings_commit']==b_rev and binding['design_revision']==reg==proof['revision']
+                  and proof['plan']==b_sha==result['plan'] and binding['protocol']==registration
+                  and binding['extra']==proof['extra'] and binding['order']==cfg['order']
+                  and proof['weights']==binding['weights']==result['weights']==cfg['weights']
+                  and rec['remote']['ref']==cfg['compute']['ref'],'R30 two-stage registration')
+            b_date=datetime.fromisoformat(git('log','-1','--format=%cI',b_rev).decode().strip())
+            check(registered<=datetime.fromisoformat(binding['registered_vn'])<=b_date
+                  <=datetime.fromisoformat(rec['lease']),'R30 attachment before lease')
+            check(result['parent']==binding['parent'] and set(binding['parent'])==set(cfg['registrations'])
+                  ==set(binding['reviews'])=={'r21','r23','r26','r28','r29'},'R30 missing evidence')
+            for tag,items in {**cfg['history'],**cfg['studies_parent'],**binding['parent']}.items():
+                for key,h in items.items():
+                    check(record(BASE+'/'+tag+'/'+key+'.json')[2]==h,'R30 historical evidence')
+            for tag,h in binding['reviews'].items():
+                review_path='docs/v38/SELF_REVIEW_'+tag.upper()+'.md'
+                check(hashlib.sha256(git('show',b_rev+':'+review_path)).hexdigest()==h,'R30 earlier review')
+            check(len(cfg['universe'])==198 and len(cfg['studies'])==16 and
+                  {(v['study'],v['arm']) for v in result['cases']}==
+                  {(k,a) for k,t in cfg['studies'].items() for a in t['candidates']}
+                  and sum(v['counts'][1] for v in result['cases'])==4622
+                  and all(v['counts'][2]==197 for v in result['cases']),'R30 panels')
         if name=='r27':
             prior,_,_=record(BASE+'/r25/receipt.json')
             stage=rec['stage']
