@@ -1,0 +1,64 @@
+{
+  "pins": {
+    "musicnet-zen.json": "7631b9161503c12e778ed32b46b4f77a1e92c1110dd498b99a5a9ebfd290493a",
+    "musicnet-meta.csv": "1308d938bafb594e3b0471f2bdda3630da352f881857f265f92114cf398de7ca",
+    "musicnet-reader.py": "99bf3e585f60d12c579a78ed59d8b94243067f38fd52af8c466881f3d394a045",
+    "r3-musopen-archive.json": "a8208f739d1158204a6e41fb904672e7dfa4103e06ce5a627a1329399490f466",
+    "urmp-readme.pdf": "4d5b738821717effe0bd50b1243f4ab33ecb119a6e32fffd6a1175f1b30ec10d",
+    "medley-two.json": "33a03e8d775ccf6377417c0da871be5bb191ed944afa31c1c99134c708fd23c8",
+    "musopen-pdm.html": "1307ad45e8e3f1ba4052e7b28f614739998a144460a909361f6126ab81dd6b53",
+    "musicnet-iclr.pdf": "73940fc936296118d18046ade485ec9f6ca7e7ca96d7ee79ca4b93372bd10210"
+  },
+  "scope": "Read-only catalog comparison. Exact label overlap does not identify recordings.",
+  "internal": {
+    "train": 420,
+    "development": 80,
+    "credits_mapped": 494
+  },
+  "musicnet": {
+    "rows": 330,
+    "fields": [
+      "id",
+      "composer",
+      "composition",
+      "movement",
+      "ensemble",
+      "source",
+      "transcriber",
+      "catalog_name",
+      "seconds"
+    ],
+    "record_license": "cc-by-4.0",
+    "distinct_source_labels": 32,
+    "distinct_composition_labels": 121,
+    "solo_piano": 156,
+    "at_least_30s": 330
+  },
+  "musopen": {
+    "flac": 145,
+    "distinct_md5": 145,
+    "distinct_sha1": 145,
+    "collection_mark": "http://creativecommons.org/publicdomain/mark/1.0/",
+    "credits_descending": [
+      58,
+      32,
+      29,
+      26
+    ]
+  },
+  "flags": {
+    "common_source_artist_labels": 1,
+    "musicnet_rows_at_intersection": 80,
+    "musopen_rows_at_intersection": 26,
+    "musicnet_exact_musopen": 0,
+    "musicnet_exact_museopen": 36,
+    "musopen_artist_rows_matching_known_credits": 0,
+    "musicnet_source_rows_matching_known_credits": 0,
+    "musopen_title_rows_matching_known_titles": 0,
+    "musicnet_composition_rows_matching_known_titles": 0
+  },
+  "medley2": "restricted",
+  "audio_opened": false,
+  "selected": false,
+  "metrics_evaluated": false
+}

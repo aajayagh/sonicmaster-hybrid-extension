@@ -182,3 +182,7 @@ Kết quả hữu ích cho việc xác định nguồn có thể đối chiếu 
 ## Bổ sung lịch sử 100 bản EXT và đối chiếu MoisesDB
 
 [Kiểm danh mục gốc](SELF_REVIEW_R3_STEMS.md) đã tìm ra sáu tên MedleyDB còn lại trong trường ineligible của biên nhận chuẩn bị. Cả sáu đều ngắn theo số khung đã lưu. 40 bản khác đã đo, 54 bản DSD có cờ chưa xác nhận quyền. MoisesDB có 47 nghệ sĩ theo mô tả, kho công khai đã kiểm chỉ liệt kê tài liệu, mã và bảng. Chưa mở nhạc, xác định cửa sổ, gửi biểu mẫu hoặc chọn đoàn hệ.
+
+## MusicNet, Musopen, URMP và MedleyDB 2.0
+
+[Đối chiếu danh mục](SELF_REVIEW_R3_CLASSICAL.md) chưa xác minh được định dạng stereo và quyền từng bản của MusicNet hoặc Musopen. Một tên ghi công chung xuất hiện ở 80 bản MusicNet và 26 tệp trong kho Musopen. Trường nguồn có thể là kho. URMP mô tả mono. MedleyDB 2.0 Audio ghi truy cập hạn chế. Không ghép các kho theo tên để ước lượng số nguồn mới.

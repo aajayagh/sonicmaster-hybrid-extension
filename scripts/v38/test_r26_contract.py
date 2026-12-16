@@ -62,6 +62,69 @@ class WaveformInputs(unittest.TestCase):
         self.assertEqual(unpack(code),files)
         self.assertEqual(card['source']['network'],sha(blob))
 
+    def test_distinct_panels_and_ledger(self):
+        from .control_roster import plan_outputs
+        from .eligibility import waveform_record
+        from .make_tables import committed
+        plan=plan_outputs('r26')['blend26']
+        self.assertEqual((plan['comparators'],plan['evaluated_policies'],plan['routed']),(182,183,139))
+        self.assertEqual(len(plan['direct_outputs']),44)
+        self.assertIn('X',plan['direct_outputs'])
+        self.assertNotIn('balance21',plan['direct_outputs'])
+        self.assertNotIn('shape23',plan['direct_outputs'])
+        old=committed('r20','result')
+        fields={k:old['systems'][k] for k in ('A0','M0')}
+        fields.update({k:{} for k in ('X',*trial.ARMS)})
+        compact=dict(systems=fields,leave_source_out={k:[None]*80 for k in fields})
+        result=waveform_record(self.spec,compact,old)
+        self.assertEqual(len(result['systems']),183)
+        self.assertEqual(len(compact['systems']),6)
+        altered=dict(compact,systems={**fields,'M0':fields['A0']})
+        with self.assertRaisesRegex(ValueError,'anchor drift'):
+            waveform_record(self.spec,altered,old)
+
+    def test_no_extra_control_or_unsupported_pass(self):
+        from .audit26 import matched
+        v=dict(valid_draws=10000,undefined=0,conservative_lower=.001,supported=True,
+               estimate=.002,conditional_ci95=[.001,.003],leave_source_out={str(i):0. for i in range(80)},
+               mixture=dict(left='A0',right='direct26',prob_right=.25))
+        self.assertTrue(matched(v,self.spec['control_names']))
+        self.assertFalse(matched(dict(v,conservative_lower=0.),self.spec['control_names']))
+        with self.assertRaises(ValueError):
+            matched(v,['A0','M0'])
+        with self.assertRaises(ValueError):
+            matched(dict(v,valid_draws=9499,undefined=501),self.spec['control_names'])
+
+    def test_guard_omission_boundary(self):
+        from .audit26 import validate_omissions,interval_bounds
+        ref=dict(pq=True,ssim=True,kl=True,violations=[],passed=True)
+        rows=[dict(ref) for _ in range(80)]
+        table=dict(clip=dict(eligible=True,guard=.05,leave_source_out={'6':None,'7':.051}),
+                   sparse=dict(eligible=False,guard=1.,leave_source_out={}))
+        for i in (6,7):
+            rows[i].update(violations=['clip'],passed=False)
+        validate_omissions(table,rows)
+        for i in (6,7):
+            with self.assertRaises(ValueError):
+                validate_omissions(table,[ref if j==i else r for j,r in enumerate(rows)])
+        for bad in ([.2,.1],[float('nan'),1.],None):
+            with self.assertRaises(ValueError):
+                interval_bounds(bad,False)
+
+    def test_rendering_undefined_cells(self):
+        from .report26 import comparison_rows,omission_rows,failures,num,band,table
+        sample=dict(pq=True,ssim=True,kl=True,violations=[],passed=True)
+        old={'leave_source_out':{str(i):None for i in range(80)}}
+        spec=dict(leave_source_out={'blend26':[sample]*80},matched={'blend26':{'simple':old}},
+                  historical_comparison={k:old for k in trial.ARMS},
+                  m1_comparison={k:old for k in trial.ARMS})
+        self.assertEqual(len(list(comparison_rows(spec))),7)
+        self.assertEqual(list(omission_rows(spec))[-1],[79,None,True,True,True,'',True])
+        self.assertEqual(failures(dict(sample,pq=False,violations=['airy'])),'pq, airy')
+        self.assertEqual(band(None),num(None))
+        with self.assertRaises(ValueError):
+            table(['header'],[['a','b']])
+
     def test_static_names(self):
         for path in (ROOT/'scripts/v38').glob('*26.py'):
             block=symtable.symtable(path.read_text(),str(path),'exec')

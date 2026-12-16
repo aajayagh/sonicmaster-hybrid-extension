@@ -293,3 +293,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R25 · Có mất cận dương khi đối chứng có thể chọn X?
 
 [Phân tích hồi cứu trên Val đã xem](../../artifacts/10_extension/v5/post_c3b/r25/result.json) · 80 bản, 560 đoạn. Giả thuyết âm. Không mất cận trong bốn cận dương, không có cận dương mới. n100k5 thay đổi −0,002143 [−0,003576, −0,001053]. [Giới hạn](SELF_REVIEW_R25.md). Không dùng làm xác nhận. Không có biến thể mới.
+
+## Nguồn ngoài · Kiểm danh mục nhạc cổ điển
+
+[330 dòng MusicNet, 145 tệp Musopen](r3_classical.json) · Tài liệu và tên, không có đoạn đã chấm. Chưa kiểm tính độc lập âm học, quyền từng bản hoặc số kênh. [Phản biện riêng](SELF_REVIEW_R3_CLASSICAL.md). Không đưa vào R3.

@@ -150,6 +150,8 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen13':
+            kind='input_guard_parity'
         if name=='screen09':
             kind='sparse_guard_parity'
         if name=='screen12':
@@ -295,6 +297,17 @@ def entries(through=None):
                 path='docs/v38/paper/generated/'+k+'_policies.csv'
                 check(hashlib.sha256(git('show',cfg['report_commit']+':'+path)).hexdigest()==v['csv_sha256'],
                       'aggregate source CSV')
+        if name=='screen13':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and rec['proof']['revision']==reg
+                  and cfg['registration']==record(BASE+'/r26/protocol.json')[2]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'],'input guard scope')
+            check(len(result['cases'])==3 and [r['sources'] for r in result['cases']]==cfg['sizes']
+                  and all(r['systems']==183 and r['input_columns']==1 and r['immutable'] and
+                          r['rejected']==cfg['invalid_cases'] and r['ratios_checked']==105 and
+                          r['fields_checked']==2745 and r['draws']==10000 for r in result['cases']),
+                  'input guard coverage')
         if name=='screen09':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and not rec['remote']['gpu'] and not rec['proof']['gpu']
@@ -342,6 +355,36 @@ def entries(through=None):
             check(rec['gpu_seconds']==rec['proof']['elapsed']<=3600*cfg['compute']['gpu_hours_max']
                   and rec['gpu_free']>=cfg['compute']['minimum_quota'],'activation replay budget')
             check(rec['prior']==cfg['screen03_result']==record(BASE+'/screen03/result.json')[2],'prior check')
+        if name=='r26':
+            early,_,early_hash=record(root+'/training.json')
+            check(len(systems)==3 and [x['proof']['role'] for x in systems]==['fit','render','summary'],
+                  'R26 stage order')
+            check([x['remote']['ref'] for x in systems]==[t['ref'] for t in cfg['compute']['jobs']] and
+                  [x['remote']['gpu'] for x in systems]==[True,False,False],'R26 assignment')
+            fit,render,summary=systems
+            check(early['jobs']==[fit] and early['protocol_commit']==reg and rec['training']==early_hash
+                  and early['protocol']==registration,'R26 training provenance')
+            check(early['gpu_seconds']==rec['gpu_seconds']==fit['proof']['elapsed'] and
+                  0<rec['gpu_seconds']<3600*cfg['compute']['gpu_hours_max'],'R26 GPU budget')
+            check(fit['proof']['initial_identity'] and fit['proof']['exact_reload'] and
+                  all(fit['proof'][k]==cfg['train'][k] for k in ('parameters','seed','samples_sha',
+                      'train_sha','epochs','steps','clips')),'R26 training identity')
+            check(early['network']==rec['network']==fit['proof']['payload']==render['proof']['network_sha']
+                  ==result['technical']['network']==summary['source']['network'],'R26 weight binding')
+            acl=rec['permissions']
+            check(acl==early['permissions'] and acl[2]['time']<=fit['time']<=fit['ack']<=acl[3]['time']
+                  and acl[-1]['time']<=render['time'] and acl[-1]['http']==403 and not acl[-1]['can_read']
+                  and acl[-2]['readers']==0,'R26 temporary access')
+            check(render['proof']['payload']==result['technical']['render']==summary['source']['render']
+                  and rec['stage']['manifest']==summary['source']['manifest']==result['technical']['manifest']
+                  and rec['stage']['private'] and rec['stage']['collaborators']==0
+                  and render['ack']<=rec['stage']['time']<=summary['time'],'R26 arrays')
+            check(result['technical']['weights']==cfg['weights']==summary['proof']['weights'] and
+                  cfg['alternatives']==['blend26'] and len(cfg['control_names'])==182 and
+                  set(result['matched'])=={'blend26'},'R26 panel')
+            for parent,binding in cfg['parent'].items():
+                for key,value in binding.items():
+                    check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
         if name=='r25':
             check(result['stage']==cfg['stage']=='input_reference_sensitivity' and result['passed']
                   and result['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
@@ -518,6 +561,10 @@ def entries(through=None):
             if network_fit:
                 check(owner==cfg['train']['owners'][p['role']] and p['samples_sha']==cfg['train']['samples_sha'],
                       name+' training assignment')
+            if name=='r26' and p['role']=='fit':
+                check(owner==cfg['train']['owner'] and p['samples_sha']==cfg['train']['samples_sha'],
+                      'R26 training identity')
+                network_fit=True
             on_gpu=name=='screen04' or network_fit or is_fold or (name=='r15' and p['role']=='views')
             check(remote['gpu'] is on_gpu and owner!='aajayagh','Unexpected account or accelerator')
             if is_fold:

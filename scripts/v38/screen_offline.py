@@ -43,7 +43,7 @@ def protocol(j,remote=True):
     else:
         assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
     expected=set(j.CODE)|{'plans.json'}
-    if j.NAME in ('screen08','screen09','screen11','r22','r24','r25'):
+    if j.NAME in ('screen08','screen09','screen11','screen13','r22','r24','r25'):
         expected.add('scripts/v37/frozen_stats.py')
     assert set(spec['payload'])==expected
     closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))

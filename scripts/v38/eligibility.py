@@ -7,7 +7,7 @@ from .make_tables import SOURCES, committed
 
 
 ROUNDS={'r06':(6,11),'r07':(4,49),'r08':(4,69),'r10':(4,95),
-        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188)}
+        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188),'r26':(1,182)}
 
 
 def require(ok, reason):
@@ -21,8 +21,8 @@ def evaluate(name,spec,data):
     require((data['sources'],data['clips'],data['seed'],data['draws'])==(80,560,42,10000),'design')
     candidates=spec['alternatives']
     controls=set(spec['control_names'])
-    if name in ('r18','r20','r21','r23'):
-        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23'}[name]],'single candidate identity')
+    if name in ('r18','r20','r21','r23','r26'):
+        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23','r26':'blend26'}[name]],'single candidate identity')
     require((len(candidates),len(controls))==ROUNDS[name] and len(spec['control_names'])==len(controls),'counts')
     require({'A0','M0'}<=controls and controls.isdisjoint(candidates),'comparator overlap')
     require(set(data['matched'])==set(candidates) and len(set(candidates))==len(candidates),'candidate list')
@@ -84,6 +84,21 @@ def evaluate(name,spec,data):
     return reasons,first
 
 
+def waveform_record(spec,data,prior):
+    """Reattach the already verified historical PQ and SSIM anchors for the Git-only gate check."""
+    expected=set(spec['control_names'][:-3])
+    require(len(expected)==179 and set(prior['systems'])==expected and
+            spec['control_names'][-3:]==['X','direct26','linear26'],'R26 previous panel')
+    require(set(data['systems'])=={'X','A0','M0','direct26','linear26','blend26'},'R26 compact roster')
+    for k in ('A0','M0'):
+        require(all(abs(data['systems'][k][item]-v)<=spec['tolerances'][item]
+                    for item,v in prior['systems'][k].items()),'R26 anchor drift')
+    rows=data['leave_source_out']
+    require(all(len(v)==80 and isinstance(v,list) for v in rows.values()),'R26 omission order')
+    return dict(data,systems={**prior['systems'],**data['systems']},
+                leave_source_out={k:{str(i):v for i,v in enumerate(values)} for k,values in rows.items()})
+
+
 def trace(name):
     require(name in ROUNDS,'no selectable policies in this analysis')
     spec,data,receipts=(committed(name,key) for key in ('protocol','result','receipts'))
@@ -91,14 +106,21 @@ def trace(name):
             SOURCES[name,'protocol'][2]==receipts['protocol']==data['protocol'],'registration')
     proof=receipts['jobs'][-1]['proof']
     require(proof.get('payload',proof.get('result_sha256'))==SOURCES[name,'result'][2],'reducer payload')
+    if name=='r26':
+        base=committed('r20','result')
+        require(SOURCES['r20','result'][2]==spec['parent']['r20']['result'],'historical data changed')
+        data=waveform_record(spec,data,base)
     return evaluate(name,spec,data)
 
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('--through',choices=tuple(ROUNDS),required=True)
-    last=parser.parse_args().through
-    for name in ROUNDS:
+    mode=parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--through',choices=tuple(ROUNDS))
+    mode.add_argument('--single',choices=tuple(ROUNDS))
+    args=parser.parse_args()
+    last=args.through
+    for name in ([args.single] if args.single else ROUNDS):
         failures,first=trace(name)
         print(name,failures,'for review',first)
         if name==last:

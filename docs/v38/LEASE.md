@@ -528,3 +528,7 @@ screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifact
 [R25 đã thu](../../artifacts/10_extension/v5/post_c3b/r25/receipt.json) đúng phiên riêng v1 trên CPU, 59,943 giây trong worker, không sử dụng GPU. Kho số cùng chủ, 30 tệp, không có cộng tác viên khi kiểm lại sau phiên. Không cấp quyền tạm.
 
 - 2026-12-16T08:05:00+07:00 vyonle/sc203-v38-r26-fit-r1 · GPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.07133 giờ GPU. SHA-256 fe8bf3d42bb2cac149d4c0e9966088a7faf23a919250e99d31b0334fda9a03e2.
+
+- 2026-12-16T08:22:21+07:00 maitvng/sc203-v38-r26-render-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 7fa9469271d8c0bf3d2646529512a75840bdbfb9996216fd561b82a586f59c32.
+
+[R26 fit](../../artifacts/10_extension/v5/post_c3b/r26/training.json) · cấp lúc 08:05:04, đã thu đủ 16 epoch và 6.720 bước, 906,385 giây trong worker. Thu hồi quyền crop và kiểm tra người đọc nhận 403 lúc 08:20:57. Từ phía chủ xác nhận kho 14232926 riêng, không cộng tác viên lúc 08:21:16. Chỉ sau đó đóng gói render. Render v1 nhận 08:22:27, xác minh riêng tư, CPU, không internet và SHA lúc 08:22:52. Không có quyền đọc tạm đang mở.

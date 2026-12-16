@@ -148,3 +148,7 @@ Giữ [phép so với X](SELF_REVIEW_R25.md) là kiểm độ nhạy trên dữ 
 ## Đối chứng khác họ và phép phối
 
 [R26](SELF_REVIEW_R26_DESIGN.md) kiểm một mô hình phục hồi hai kênh trực tiếp từ dạng sóng. Ưu tiên phần học độc lập, không để quyền tạm qua bước kết xuất. Cùng một phiên CPU trên chủ gốc cho ba đầu ra đã khóa khi chủ đủ điều kiện. So với tập R20, đầu vào X và hai đối chứng nội bộ. Giữ thứ tự đề cử đã chốt, không thêm đối chứng mới vào các giao thức cũ. Không mở R3 trước phản biện riêng.
+
+## Chuẩn bị phép xác nhận có X trong tập so sánh
+
+Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không trùng nguồn. [Hồ sơ cổ điển](SELF_REVIEW_R3_CLASSICAL.md) không cho phép cộng số bản từ hai kho. [Kiểm kỹ thuật](SELF_REVIEW_SCREEN13_DESIGN.md) phải bảo đảm X chỉ có một bảng lỗi, không thể chọn X hoặc dùng lại mặt nạ Val cũ. Căn cứ chọn ưu tiên vẫn là các giao thức đã đăng ký.

@@ -356,3 +356,7 @@ Chỉ có xác nhận kỹ thuật cho balance21 trên 560 đoạn. band21 và f
 ## Bản thảo sau kiểm X
 
 [Bản chính](paper/main.pdf) bổ sung độ lớn thay đổi của n100k5. Bảng 44 trong [phụ lục](paper/supplement.pdf) ghi cả bốn cận. ZIP có thêm Input_policies.csv gồm 37 dòng. Đã kiểm 185 phiên trong [sổ](run_index.csv) và ba bản dựng trùng byte trên cùng máy. [Dự đoán vẫn reject](SELF_REVIEW_X_DRAFT.md). R26 đã có phiên học sau khi xác minh đăng ký, chưa có kết quả trong bản thảo này.
+
+## R26 · Hoàn tất khâu học
+
+[Đối chứng khác họ](SELF_REVIEW_R26_DESIGN.md) dùng X khi học ánh xạ trực tiếp sang đích sạch, không nhận S. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r26/training.json) xác nhận 16 epoch, 6.720 bước, 906,385 giây trong worker và nạp lại đúng trọng số. Không có quyền tạm còn mở sau học. Ba đầu ra đã được giao một phiên CPU. Hai phép phối mới dùng S có prompt. Chưa có kết quả gộp. V5 vẫn chưa chốt.

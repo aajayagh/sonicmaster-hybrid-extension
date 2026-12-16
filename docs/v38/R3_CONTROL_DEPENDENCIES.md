@@ -1,6 +1,6 @@
 # Các đối chứng cần dựng mới nếu có ứng viên R3
 
-**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18 và R20. Không đo chất lượng.Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
+**Bản kiểm phụ thuộc, chưa có ứng viên hoặc dữ liệu xác nhận.** [Mã đối chiếu](../../scripts/v38/control_roster.py) chỉ đọc giao thức đã commit và các biên nhận R10, R13, R16, R18, R20 và R26. Không đo chất lượng. Không dùng danh sách dưới đây để chọn giữa các ứng viên. [Quyết định phát triển](../../scripts/v38/eligibility.py) cần có biên nhận đầy đủ và phản biện riêng.
 
 ## Đếm đầu ra và chính sách
 
@@ -14,6 +14,9 @@ Một chính sách có thể chọn giữa hai tệp đã dựng từ cùng ngu�
 | [R17](../../artifacts/10_extension/v5/post_c3b/r17/protocol.json) với b100k5 hoặc e100k5 | 167 | 168 | 29 | 139 |
 | [R18](../../artifacts/10_extension/v5/post_c3b/r18/protocol.json) với f100k5 | 173 | 174 | 35 | 139 |
 | [R20](../../artifacts/10_extension/v5/post_c3b/r20/protocol.json) với time20 | 178 | 179 | 40 | 139 |
+| [R21](../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) với balance21 | 183 | 184 | 45 | 139 |
+| [R23](../../artifacts/10_extension/v5/post_c3b/r23/protocol.json) với shape23 nếu đủ điều kiện | 188 | 189 | 50 | 139 |
+| [R26](../../artifacts/10_extension/v5/post_c3b/r26/protocol.json) với blend26, kể cả X có sẵn | 182 | 183 | 44 | 139 |
 
 Ở hàng đầu cần dùng dạng sóng g100k5 khi bộ chọn giữ đầu ra đã chỉnh. Chính sách luôn áp dụng g100k5 không thuộc tập đối chứng trong hàng đó. Không chấm riêng một ứng viên thứ hai. Ở R16, n100k5 và h100k5 dùng cùng mạng dự báo với hai đầu vào. R17 giữ cả hai đầu ra này làm đối chứng. Nếu cần xác nhận, chỉ một trong b100k5 và e100k5 được xét. Bốn lượt dự đoán thô để ghép tổng và hiệu được dùng chung với R15. Các tiền tố n và h ở R08 là luật điều biến với ngưỡng khác. Kiểm theo mã đầy đủ và vòng đăng ký. Không phân loại chỉ theo ký tự đầu.
 
@@ -56,3 +59,7 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 [screen09](SELF_REVIEW_SCREEN09_DESIGN.md) tách miền áp dụng khỏi giá trị sai số thật. Không lấy nhãn từ các hàng còn lại sau khi chấm. Khóa quyết định và thứ tự đoạn trước khi đọc các trường đánh giá. Loại bỏ cách điền 0 cho ô trống. Nhóm thiếu sai số hợp lệ cần kiểm kỹ thuật riêng, không tự giảm số mẫu. Không cấp quyền chấm trên dữ liệu thật.
 
 [Đã kiểm R21](SELF_REVIEW_SCREEN08.md) trên lô 12 và 40 nguồn dựng với 45 đầu ra. [Kiểm thuộc tính](SELF_REVIEW_SCREEN09.md) đã qua trên cả ba lược đồ gồm 174, 179, 184 hệ. Không được coi dữ liệu dựng là kết luận về điểm thật, giấy phép, độ phủ hoặc độc lập của một tập xác nhận.
+
+## Trường hợp R26
+
+Đây là nhánh từ tập đã đo qua T. X cùng ba đầu ra mới đưa số đầu ra trực tiếp cần có lên 44, trong đó X có sẵn. 139 chính sách dùng quyết định nhị phân nâng tổng lên 183 hệ, 182 đối chứng và một ứng viên blend26. Không thêm các kết xuất chưa xong của P hoặc R23. Hàng X phải dùng cùng mã định danh và cùng số khi vừa làm đối chứng vừa làm mẫu số. [Phản biện thiết kế](SELF_REVIEW_SCREEN13_DESIGN.md) ghi rõ điều kiện mới. [screen06](SELF_REVIEW_SCREEN06.md) đã xác minh sáu cột và 133 luật cục bộ. Chưa có xác nhận R3 hay kết luận ứng viên mới.

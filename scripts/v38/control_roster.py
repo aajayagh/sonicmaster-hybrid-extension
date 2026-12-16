@@ -38,6 +38,16 @@ def frozen_weights(last):
         require(spec['inputs']['fitboth']==weights['fitboth'] and
                 spec['inputs']['residual']==weights['paired'],last+' fixed predictors')
         require(spec['inputs']['r16_training']==SOURCES['r16','training'][2],last+' source training')
+    if last=='r26':
+        spec=committed(last,'protocol')
+        training=committed(last,'training')
+        require(training['protocol_commit']==SOURCES[last,'protocol'][1] and
+                training['protocol']==SOURCES[last,'protocol'][2],'waveform registration')
+        job,=training['jobs']
+        require(job['proof']['role']=='fit' and job['proof']['payload']==training['network'] and
+                job['proof']['samples_sha']==spec['train']['samples_sha'] and training['permissions'][-1]['http']==403,
+                'waveform binding')
+        weights['waveform26']=training['network']
     return weights
 
 
@@ -52,12 +62,23 @@ def verify_cache(last='r15'):
         paths[role]=root/'r18/collected'/role/'network.npz'
     for role in ('fitpair','fitinput','fitteacher'):
         paths[role]=root/'r20/collected'/role/'network.npz'
+    paths['waveform26']=root/'r26/collected/fit/network.npz'
     for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
+    if last=='r26':
+        # This panel is deliberately based on T, independently of pending P and shape studies.
+        direct,routes,old=registry('r20')
+        spec=committed('r26','protocol')
+        require(spec['control_names']==old['control_names']+old['alternatives']+['X','direct26','linear26']
+                and spec['alternatives']==['blend26'],'waveform comparator scope')
+        direct=direct|{'X',*spec['renders']}
+        require(len(direct)==44 and not direct.intersection(routes) and
+                direct|set(routes)==set(spec['control_names']+spec['alternatives']),'waveform panel')
+        return direct,routes,spec
     require(last in ('r15','r16','r17','r18','r20','r21','r23'),'unsupported roster')
     registers={n:committed(n,'protocol') for n in ('r07','r08','r10','r11','r13','r15','r16','r17','r18','r20','r21','r23') if n<=last}
     direct={'A0','M0','k05','k1','r0.25','r0.5','r0.75','r1'}
@@ -126,7 +147,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

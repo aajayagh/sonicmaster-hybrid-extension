@@ -1,0 +1,65 @@
+{
+  "id": "screen13",
+  "stage": "input_guard_parity",
+  "registered_vn": "2026-12-16T08:32:20+07:00",
+  "base_revision": "5ae0154954ff146bc9c8c1e398a5cc5500c37811",
+  "registration": "f6bc89140304210d2327e2f9b0a8769e4110125362890dcdea47fca68f16b63a",
+  "seed": 42,
+  "draws": 10000,
+  "sizes": [
+    12,
+    40,
+    80
+  ],
+  "split": "constructed",
+  "tolerance": 1e-10,
+  "paired_route": "R1_train_k0",
+  "invalid_cases": [
+    "bool",
+    "changed",
+    "decision",
+    "duplicate_input",
+    "inactive",
+    "input_as_candidate",
+    "input_as_recipient",
+    "legacy",
+    "missing",
+    "missing_input",
+    "nan",
+    "negative",
+    "substitute_input",
+    "tags",
+    "zero_denominator"
+  ],
+  "panel_digests": {
+    "blend26": "7d2356ade5c41a38676d4f916b71b74a5e98bfdea74419643ff8ffeb07f68876"
+  },
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "plans.json": "5633b931b2203c2e89e123a78d37dadb3cb437ddd422e504d63387ef017f37f6",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/attribute_panel.py": "126eb81d2460cef045239aa6de32bd17305f7677152bf8251353068d454de4da",
+    "scripts/v38/input_attribute_panel.py": "af0bc168033ba782833fc23d073f7a0ec9e4279798121f9209523550298981cd",
+    "scripts/v38/screen13_worker.py": "48059b55110b6e7b94d12418481efbc98b63ce98dacb7366847a2f76cbf5d335",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536"
+  },
+  "clean_manifest": "5633b931b2203c2e89e123a78d37dadb3cb437ddd422e504d63387ef017f37f6",
+  "question": "Can one verified error vector per input serve both as denominator and as a matched comparator without introducing a second or selectable input?",
+  "scope": "Synthetic sparse errors and randomized decisions only. No study clips, weights, tags, measured scores or proposal. Do not use the validation runner as an R3 confirmation.",
+  "procedure": "Check 183 systems and 15 fields by key. Compare 105 ratios per cohort for X, A0, M0, all three R26 systems and one routed comparator against source aggregation. Compare paired recording draws, intervals where defined, omission flags, supports of 0, 9, 10, 14 and 7, and undefined resamples. Preserve the old class and require its rejection of the new roster. Mutate the original X rows after verification and verify immutability.",
+  "pass_rule": "All three batches must preserve decisions, pass original and additional fault rejections and agree on finite estimates, omission values and limits to 1e-10. Hold any disagreement. No changes to registered restoration studies.",
+  "compute": {
+    "owners": [
+      "vyonle"
+    ],
+    "ref": "vyonle/sc203-v38-screen13-r1",
+    "private": true,
+    "internet": false,
+    "jobs": 1,
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "dataset_sources": [],
+    "kernel_sources": []
+  }
+}
