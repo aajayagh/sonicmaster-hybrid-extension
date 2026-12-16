@@ -180,6 +180,8 @@ def entries(through=None):
             kind='panel_parity'
         if name=='screen08':
             kind='marginal_parity'
+        if name=='screen14':
+            kind='two_endpoint_parity'
         if name=='screen13':
             kind='input_guard_parity'
         if name=='screen09':
@@ -340,6 +342,15 @@ def entries(through=None):
                           r['rejected']==cfg['invalid_cases'] and r['ratios_checked']==105 and
                           r['fields_checked']==2745 and r['draws']==10000 for r in result['cases']),
                   'input guard coverage')
+        if name=='screen14':
+            check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
+                  and result['proposed'] is None and cfg['registration']==record(BASE+'/r28/protocol.json')[2]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'],'two-endpoint scope')
+            check(len(result['cases'])==3 and [v['sources'] for v in result['cases']]==cfg['sizes']
+                  and all(v['systems']==182 and v['routes']==141 and v['direct']==41 and v['immutable']
+                  and v['fields']==2730 and v['ratios']==30 and v['draws']==10000 and
+                  v['rejected']==cfg['invalid_cases'] for v in result['cases']),'two-endpoint coverage')
         if name=='screen09':
             check(result['stage']==kind and result['constructed_only'] and not result['performance_scored']
                   and result['proposed'] is None and not rec['remote']['gpu'] and not rec['proof']['gpu']
@@ -417,6 +428,26 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r28':
+            stage,prior=rec['stage'],rec['prior_stage']
+            check(len(systems)==1 and result['version']==name and result['stage']==cfg['stage']=='modulation_switch'
+                  and result['technical']['passed'] and result['new_variants']==2 and result['parent']==cfg['parent']
+                  and result['draws']==10000 and result['seed']==42 and cfg['alternatives']==['rise28']
+                  and set(result['routing'])=={'rise28','reverse28'} and len(set(cfg['control_names']))==181,
+                  'R28 scope')
+            job=systems[0]
+            check(prior==record(BASE+'/r25/receipt.json')[0]['stage'] and stage['protocol']==registration
+                  and stage['files']==28 and stage['private'] and not stage['collaborators']
+                  and [prior['target'],stage['target']]==cfg['compute']['dataset_sources']
+                  and stage['owner']==prior['owner']==cfg['compute']['owners'][0]
+                  and prior['time']<stage['time']<=job['time'],'R28 private inputs')
+            check(prior['manifest']==job['proof']['meta']==cfg['clean_manifest']
+                  and stage['manifest']==job['proof']['extra']==cfg['extra_manifest']
+                  and job['proof']['revision']==reg and job['remote']['ref']==cfg['compute']['ref']
+                  and job['proof']['weights']==result['weights']==cfg['weights'],'R28 binding')
+            for parent,links in cfg['parent'].items():
+                for key,h in links.items():
+                    check(record(BASE+'/'+parent+'/'+key+'.json')[2]==h,'R28 data parent')
         if name=='r27':
             prior,_,_=record(BASE+'/r25/receipt.json')
             stage=rec['stage']

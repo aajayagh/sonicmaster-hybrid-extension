@@ -1,0 +1,7 @@
+# Chọn giữa hai mức can thiệp bằng điều biến quan sát được
+
+- [Santos, Peters và Falk, JASA 2013, tóm tắt](https://doi.org/10.1121/1.4805886) báo độ nhạy khác nhau giữa các vùng điều biến khi có vang, kể cả nhạc cụ đơn và hòa tấu. Điều này chỉ gợi ý theo dõi chênh năng lượng tương đối nhanh và chậm. Không dùng dấu của nó làm nhãn hay thước đo thời gian vang.
+- [Xiong, Goetze và Meyer, arXiv 2015, phần đặc trưng](https://arxiv.org/abs/1510.04620) khai thác phổ điều biến thời gian trong bài toán ước lượng đặc trưng âm học phòng từ lời nói. Khoảng tần số và phép gộp trong [R08](../scripts/v38/method08.py) thuộc giao thức của SC203.
+- [Koenker và Bassett, Econometrica 1978, Regression Quantiles](https://doi.org/10.2307/1913643) cung cấp nền tảng của hồi quy phân vị. Điều chỉnh mức tới một khoảng dự báo có thể giữ nguyên những ô mà điều chỉnh tới trung vị sẽ thay đổi. Không có bảo đảm phân vị ước lượng khớp phân phối đích.
+
+Mục tiêu là kiểm xem mức can thiệp có nên phụ thuộc tín hiệu thay vì luôn dùng cùng một bộ xử lý. [R08](../docs/v38/SELF_REVIEW_R08.md) thử giao cho teacher và không thành công. [R16](../docs/v38/SELF_REVIEW_R16.md) có hai phép sửa từ cùng bộ dự báo, khác nhau ở quyết định thay mức. [R27](../docs/v38/SELF_REVIEW_R27.md) vẫn giữ được dấu của cả hai trong tập so sánh cũ. [R28](../docs/v38/SELF_REVIEW_R28_DESIGN.md) sẽ đưa cả hai đầu ra đó vào chính tập đối chứng, không điều chỉnh lại từng bộ xử lý.

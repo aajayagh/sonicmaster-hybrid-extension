@@ -552,3 +552,5 @@ screen06 đã thu, kiểm SHA phiên riêng v1 và [biên nhận](../../artifact
 - 2026-12-16T10:05:22+07:00 gianghuongtruong/sc203-v38-r27-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 29.58521 giờ GPU. SHA-256 320209f8cda31263dccbd8fc8d5d4befa1be01778ae28059dff7f2b7d1795a20.
 
 R27 nhận 10:05:28, chủ gianghuongtruong. V1 CPU riêng tư không Internet. Kiểm lại kho số R25 đúng chủ, đủ 30 tệp và không cộng tác viên trước gửi và khi giữ [biên nhận](../../artifacts/10_extension/v5/post_c3b/r27/receipt.json). Đã xác minh COMPLETE. Thời gian chương trình 12,167 giây. Không cấp READER hoặc gửi lại. Không cộng thành một biến thể phục hồi.
+
+10:43:11–29 VN. mean21 và inverse21 đã có mốc PQ 363/560 và 423/560. R26 tới blend26 243/560. Đây là tiến độ đã thấy trước khi ngắt luồng. Cả ba vẫn RUNNING khi kiểm API. Tên hai phiên R28 và screen14 chưa có ở hai chủ. Kiểm lại trên từng chủ trước khi lập phiếu.

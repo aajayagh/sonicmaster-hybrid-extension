@@ -65,3 +65,9 @@ Phải có một ứng viên đạt R2 và phản biện, đối chiếu lại c
 Đây là nhánh từ tập đã đo qua T. X cùng ba đầu ra mới đưa số đầu ra trực tiếp cần có lên 44, trong đó X có sẵn. 139 chính sách dùng quyết định nhị phân nâng tổng lên 183 hệ, 182 đối chứng và một ứng viên blend26. Không thêm các kết xuất chưa xong của P hoặc R23. Hàng X phải dùng cùng mã định danh và cùng số khi vừa làm đối chứng vừa làm mẫu số. [Phản biện thiết kế](SELF_REVIEW_SCREEN13_DESIGN.md) ghi rõ điều kiện mới. [screen06](SELF_REVIEW_SCREEN06.md) đã xác minh sáu cột và 133 luật cục bộ. Chưa có xác nhận R3 hay kết luận ứng viên mới.
 
 [screen13](SELF_REVIEW_SCREEN13.md) đã qua trên cả ba cỡ nguồn dựng. Dùng InputAttributePanel khi X là đối chứng trực tiếp, giữ AttributePanel cho các vòng mà X chỉ làm mẫu số. Vẫn cần đối chiếu chính sách trên đầu vào thật và khóa toàn bộ điều kiện trước khi tạo bất kỳ tập xác nhận nào.
+
+## Quyết định giữa hai đầu ra cố định
+
+[Thiết kế R28](SELF_REVIEW_R28_DESIGN.md) dùng 181 đối chứng, 182 chính sách khi tính ứng viên. Cần 41 đầu ra trực tiếp gồm X và 40 đầu qua T. Có 139 chính sách cũ và hai chính sách chọn giữa n100k5 và h100k5. Không mặc định đầu còn lại là A0. Tính lại dấu từ từng cặp X và A0 gốc khi được phép trên một tập mới. Không mang quyết định 560 đoạn, thứ tự hay mã đoạn Val sang xác nhận. Kiểm `scripts.v38.control_roster r28 --verify-cache` sau khi giao thức có trong Git. [Mô đun quyết định](../../scripts/v38/method28.py) chỉ nhận một vectơ thay đổi điều biến.
+
+[screen14](SELF_REVIEW_SCREEN14_DESIGN.md) khóa hai đầu theo thứ tự và dùng một vectơ điều biến mới theo mã đoạn. Chỉ cho phép đưa từ ngoài 139 mặt nạ của các luật cũ được tạo cho danh sách tương ứng. Không nhận mặt nạ của hai chính sách R28, không dùng X làm đầu trả về. Dữ liệu dựng chỉ kiểm việc gắn hàng và phép cộng, không mở R3.

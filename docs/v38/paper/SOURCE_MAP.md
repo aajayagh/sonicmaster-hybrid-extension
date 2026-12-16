@@ -59,6 +59,7 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | T | [r20/training](../../../artifacts/10_extension/v5/post_c3b/r20/training.json) | b8f942a16cb8d6fb53a924dc389aa996280e8bb2 | f42523496796e1918a6ad8602c41290b38e78cd7d6359f503c41b7bd5493e3c5 |
 | Catalog | [credits/credit_audit](../../../docs/v38/credit_audit.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | e370645300c6a70a278a9c6baed917a00727e64ed84421ce052f76bfb5b6faa6 |
 | Catalog | [credits/catalog_recheck](../../../docs/v38/catalog_recheck.json) | d46a007731c0152ffdff106c2ea63bb28417efa5 | 2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309 |
+| Catalog | [credits/credit_components](../../../docs/v38/credit_components.json) | 56f7c4fc49acc90f2e7771504726673a07b6b122 | 2460b970b11504634ac88dc6182c31bf11d4dd65ab6a62ae0fcfd949f623d683 |
 | L | [r16/influence_correction](../../../artifacts/10_extension/v5/post_c3b/r16/influence_correction.json) | bb763133236396336023603b1e9ae44319dc2121 | ce02d20b86dad228486dfdc1e9fe84b2a908b08e3dd41f0e544ac427defe0529 |
 | Sensitivity | [r19/protocol](../../../artifacts/10_extension/v5/post_c3b/r19/protocol.json) | edd6c2b784ef4cf19eb2e629a9b7d2769ffedd80 | ef9345da341d4b7c91ee512d9c78470932249e83596785882c8ee413ae03a697 |
 | Sensitivity | [r19/failure](../../../artifacts/10_extension/v5/post_c3b/r19/failure.json) | bb763133236396336023603b1e9ae44319dc2121 | 57ac104976b732caebdab000e97a96a14bf7d2a7515b0cb2799d42de23c18d48 |
@@ -79,6 +80,9 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Activation replay | [screen04/receipt](../../../artifacts/10_extension/v5/post_c3b/screen04/receipt.json) | 37130e5bcf1ca40e864baf7234c8fd242f13b116 | 1f606309efff844e490695c1988d4cd095e9ea88f90ed8807fc6f218e3ac074c |
 | Spectral replay | [screen06/result](../../../artifacts/10_extension/v5/post_c3b/screen06/result.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | aadf7133b93cfadaeed88c1aa9cabe318f6da6627cfa1d2510e0aebe68649e01 |
 | Spectral replay | [screen06/receipt](../../../artifacts/10_extension/v5/post_c3b/screen06/receipt.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | 292db22ab4d239fa6c4c44ae17e4f4eecc00ae8451800432723595dc95d34b4b |
+| Projection | [r27/protocol](../../../artifacts/10_extension/v5/post_c3b/r27/protocol.json) | 56f7c4fc49acc90f2e7771504726673a07b6b122 | 3894701294d2767816dc7154282cc1b5ee0830f5bd3ad42e0a8a8c70e3c612c3 |
+| Projection | [r27/receipt](../../../artifacts/10_extension/v5/post_c3b/r27/receipt.json) | 7051d3b44a6afa621ab396a883e75783ee3360f4 | a1cbce040c85deadb208b710f5303599c1c2ad9612500c91c5afdb766faa6d67 |
+| Projection | [r27/result](../../../artifacts/10_extension/v5/post_c3b/r27/result.json) | 7051d3b44a6afa621ab396a883e75783ee3360f4 | 8a6003a88b693d0c812686070498e3d7c8fda3c4bca177c9557a880a324d14b5 |
 | P | [r21/protocol](../../../artifacts/10_extension/v5/post_c3b/r21/protocol.json) | 3d841ad22ef6efaad9f4a2832eeff7ec1e0c9a0f | a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d |
 | Shape | [r23/protocol](../../../artifacts/10_extension/v5/post_c3b/r23/protocol.json) | 33013c1a3ecef11fc330b2de0cb6091a4ceda3e7 | 1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00 |
 | Waveform registration | [r26/protocol](../../../artifacts/10_extension/v5/post_c3b/r26/protocol.json) | 53849a57b1564d0cc0ea04b2c8741eaece8db76b | f6bc89140304210d2327e2f9b0a8769e4110125362890dcdea47fca68f16b63a |
@@ -110,3 +114,5 @@ Within recording uses the joint event and the original measurements from C. R24 
 R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R21, R23 and R26 protocols supply later registrations only. The two replay results and the shared-input receipt support the scope of the decision checks.
 
 Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.
+
+Projection uses the R27 protocol, result and receipt with the R25 controls. The final table and Projection_policies.csv use full precision before formatting. A missing upper endpoint indicates that a match was not guaranteed across the box. Catalog linkage counts come from credit_components, verified against the prior name audit.

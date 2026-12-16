@@ -38,6 +38,10 @@ def frozen_weights(last):
         require(spec['inputs']['fitboth']==weights['fitboth'] and
                 spec['inputs']['residual']==weights['paired'],last+' fixed predictors')
         require(spec['inputs']['r16_training']==SOURCES['r16','training'][2],last+' source training')
+    if last=='r28':
+        spec=committed(last,'protocol')
+        require(all(spec['exports'][arm]['network']==weights['fitboth'] for arm in spec['fixed']),
+                'shared interval and median predictor')
     if last=='r26':
         spec=committed(last,'protocol')
         training=committed(last,'training')
@@ -69,6 +73,18 @@ def verify_cache(last='r15'):
 
 
 def registry(last):
+    if last=='r28':
+        direct,routes,old=registry('r20')
+        spec=committed('r28','protocol')
+        require(spec['control_names']==old['control_names']+old['alternatives']+['X','reverse28']
+                and spec['alternatives']==['rise28'] and spec['fixed']==['n100k5','h100k5'],'R28 scope')
+        direct=direct|{'X'}
+        # A three-field entry gives both endpoints, unlike older policies that fall back to A0.
+        routes.update(rise28=('modulation_rise','n100k5','h100k5'),
+                      reverse28=('modulation_rise','h100k5','n100k5'))
+        require(len(direct)==41 and len(routes)==141 and direct.isdisjoint(routes) and
+                direct|set(routes)==set(spec['control_names']+spec['alternatives']),'R28 panel')
+        return direct,routes,spec
     if last=='r26':
         # This panel is deliberately based on T, independently of pending P and shape studies.
         direct,routes,old=registry('r20')
@@ -132,7 +148,7 @@ def plan_outputs(last):
         arms=controls|{proposal}
         require(arms.intersection(spec['alternatives'])=={proposal},'multiple proposals')
         # A direct output can be an intermediate without being eligible for separate selection.
-        required=(arms&direct)|{routes[k][1] for k in arms if k in routes}
+        required=(arms&direct)|{output for k in arms if k in routes for output in routes[k][1:]}
         require(required<=direct and 'A0' in required,'direct outputs')
         plans[proposal]=dict(comparators=len(controls),evaluated_policies=len(arms),
                              direct_outputs=sorted(required),intermediate_only=sorted(required-arms),
@@ -147,7 +163,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

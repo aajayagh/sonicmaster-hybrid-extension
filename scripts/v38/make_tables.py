@@ -933,7 +933,12 @@ def credit_counts(macros):
         assert group['identified'] + group['unresolved'] == group['roster']
         assert 0 <= flags[id_key] <= group['identified']
     assert flags['validation_sources_sharing_name'] <= current['validation']['identified']
-    macros.update(CreditTraining=current['train']['identified'],
+    components=committed('credits','credit_components')
+    assert components['parent']==SOURCES['credits','catalog_recheck'][2] and components['split']==current['split']
+    groups=components['groups']['joint']
+    assert groups['val_per_component']=={'1':current['validation']['identified']}
+    assert groups['val_linked_to_train']==flags['validation_sources_sharing_name']==groups['shared_components']
+    macros.update(CreditLinkedTraining=groups['train_linked_to_val'],CreditTraining=current['train']['identified'],
                   CreditVal=current['validation']['identified'],
                   CreditTrainIDs=flags['train_sources_with_artist_id'],
                   CreditValIDs=flags['val_sources_with_artist_id'],
@@ -1274,6 +1279,77 @@ def input_comparison(macros):
     return {'r25_input.tex':'\n'.join(rows)+'\n','Input_policies.csv':export.getvalue()}
 
 
+def projected_comparison(macros):
+    """Report the fixed-panel stress test without re-running any estimator."""
+    import math
+    import csv
+    import io
+    cfg,receipt,data=(committed('r27',k) for k in ('protocol','receipt','result'))
+    assert receipt['protocol_commit']==receipt['proof']['revision']==SOURCES['r27','protocol'][1]
+    assert data['protocol']==receipt['proof']['protocol']==SOURCES['r27','protocol'][2]
+    assert receipt['proof']['payload']==SOURCES['r27','result'][2]
+    assert data['weights']==cfg['weights']==receipt['proof']['weights']
+    assert data['parent']==cfg['parent']=={'r25':{k:SOURCES['r25',k][2] for k in ('protocol','result','receipt')}}
+    assert data['passed'] and data['constructed']==cfg['technical']['constructed']
+    assert data['decision']==cfg['decision']==dict(status='diagnostic_only',eligible=[],proposed=None)
+    parent=committed('r25','result')
+    assert data['new_variants']==0 and data['draws']==parent['draws']==cfg['stats']['draws']
+    assert data['sources']==parent['sources'] and data['clips']==parent['clips']
+    rows=[]
+    stream=io.StringIO()
+    out=csv.writer(stream,lineterminator='\n')
+    columns=['point','possible','guaranteed','projected_lower','projected_upper','positive','fixed_width_positive_omissions']
+    out.writerow(['candidate','expanded_controls','engineering','positive_screen']+
+                 [mode+'_'+col for mode in ('base','expanded') for col in columns])
+    previous={(c['study'],c['arm']):c for c in parent['cases']}
+    assert len(previous)==len(data['cases'])==macros['TTotalCandidates']
+    assert sum(v['controls'] for v in data['cases'])==cfg['counting']['pairs']
+    robust=[]
+    for row in data['cases']:
+        old=previous.pop((row['study'],row['arm']))
+        assert row['controls']==old['controls']+1 and old['cleared_before']==old['cleared_after']
+        values=[row['arm'],row['controls'],old['engineering'],old['cleared_after']]
+        for mode in ('base','expanded'):
+            item=row[mode]
+            band=item['region']
+            assert abs(item['point']-old[mode]['estimate'])<=cfg['technical']['point_tolerance']
+            assert item['lp_error']<=cfg['technical']['lp_tolerance']
+            assert band['possible'] and band['lower']<=item['point']+1e-9
+            assert band['guaranteed']==(band['upper'] is not None)
+            assert not band['guaranteed'] or band['upper']>=item['point']-1e-9
+            assert item['positive']==(band['guaranteed'] and band['lower']>0)
+            values.extend([item['point'],band['possible'],band['guaranteed'],band['lower'],
+                           band['upper'],item['positive'],len(item['omit_positive_fixed_width'])])
+        out.writerow(values)
+        q=row['expanded']
+        region=q['region']
+        if q['positive']:
+            assert old['cleared_after'] and not old['engineering']
+            robust.append(row['arm'])
+        if old['cleared_after']:
+            assert not old['engineering']
+            rows.append(' & '.join([row['arm'],fmt(q['point'],6),fmt(old['expanded']['conservative_lower'],6),
+                        'Yes' if region['guaranteed'] else 'No',fmt(region['lower'],6),fmt(region['upper'],6),
+                        str(len(q['omit_positive_fixed_width']))])+LINE)
+    assert not previous and len(rows)==macros['InputPassed']
+    assert sorted(robust)==data['positive']==['h100k5','n100k5'] and data['lost']==['f100k5','g100k5']
+    by_arm={c['arm']:c['expanded'] for c in data['cases']}
+    assert not by_arm['g100k5']['region']['guaranteed']
+    assert by_arm['f100k5']['region']['lower']<0<by_arm['f100k5']['region']['upper']
+    assert all(c['expanded']['positive']==c['base']['positive'] for c in data['cases'])
+    assert cfg['stats']['scale_floor']==1e-9 and cfg['stats']['confidence']==.95
+    calibration=data['calibration']
+    assert calibration['floored']==0
+    macros.update(ProjectCases=len(data['cases']),ProjectPairs=cfg['counting']['pairs'],
+                  ProjectCoords=cfg['counting']['coordinates'],ProjectKept=len(robust),
+                  ProjectCrit=fmt(calibration['critical'],4),ProjectStudies=cfg['counting']['studies'],
+                  ProjectFloorExp=round(-math.log10(cfg['stats']['scale_floor'])),
+                  ProjectOmit=len(by_arm['h100k5']['omit_positive_fixed_width']),
+                  ProjectBracket=sum(c['expanded']['region']['guaranteed'] for c in data['cases']),
+                  ProjectInitial=sum(c['base']['region']['guaranteed'] for c in data['cases']))
+    return {'r27_projection.tex':'\n'.join(rows)+'\n','Projection_policies.csv':stream.getvalue()}
+
+
 def generate(runs):
     files,macros={},{}
     SOURCES.clear()
@@ -1296,6 +1372,7 @@ def generate(runs):
     if 'r20' in runs:
         files.update(within_recording(macros))
         files.update(input_comparison(macros))
+        files.update(projected_comparison(macros))
         # Disclose other registrations made before the R20 outcome without assigning them scores.
         p_count=committed('r21','protocol')['counting']
         pending=committed('r23','protocol')['counting']
@@ -1313,7 +1390,7 @@ def generate(runs):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform registration','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform registration','r27':'Projection','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1364,6 +1441,8 @@ def generate(runs):
               'R25 result and receipt supply the input-reference sensitivity table, expanded comparison file and FAD example. Parent hashes bind all original control sets. R21, R23 and R26 protocols supply later registrations only. The two replay results and the shared-input receipt support the scope of the decision checks.']
     if 'r16' in runs:
         log+=['','Sensitivity is a post hoc diagnostic of L. Input shares, omission changes and bootstrap strata use the R19 result. The R19 repair binds the PCM24 column, and the failed session contributes no measurements. Only the illustrative M0 field in L influence is superseded by L influence_correction. No new policy was tested.']
+    if 'r20' in runs:
+        log+=['','Projection uses the R27 protocol, result and receipt with the R25 controls. The final table and Projection_policies.csv use full precision before formatting. A missing upper endpoint indicates that a match was not guaranteed across the box. Catalog linkage counts come from credit_components, verified against the prior name audit.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

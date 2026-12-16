@@ -160,3 +160,7 @@ Giữ R3 khóa tới khi có ứng viên và bằng chứng về quyền, không
 ## Sau R27
 
 Đưa [độ nhạy với hộp sai số](SELF_REVIEW_R27.md) vào phần chính và phụ lục, ghi rõ phép chiếu được đề xuất sau khi đã biết R25. Dùng đủ các phương án, không nâng hai kết quả riêng thành bằng chứng đủ chọn. Ưu tiên P, R23 có điều kiện và kiểm mạng độc lập R26. [Musopen](SELF_REVIEW_MUSOPEN_HEADERS.md) mới xác nhận trường tiêu đề.
+
+## Hai mức can thiệp sau kiểm độ nhạy
+
+[R28](SELF_REVIEW_R28_DESIGN.md) có hai chính sách mới trên hai đầu ra R16 đã đo. So với nhóm đã hoàn tất qua T, X và luật đảo. Chỉ rise28 có thể được xét sau P, R23 có điều kiện và R26. [screen14](SELF_REVIEW_SCREEN14_DESIGN.md) dùng dữ liệu dựng độc lập để kiểm nhánh còn lại của quyết định. Trường hợp này không thể dùng đường mặc định trả A0 của screen13. Mỗi tài khoản có một việc riêng, điều phối nối tiếp. Không cần cấp quyền. [Bản thảo có R27](SELF_REVIEW_PROJECTION_DRAFT.md) vẫn thiếu bằng chứng xác nhận.

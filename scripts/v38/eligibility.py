@@ -7,7 +7,7 @@ from .make_tables import SOURCES, committed
 
 
 ROUNDS={'r06':(6,11),'r07':(4,49),'r08':(4,69),'r10':(4,95),
-        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188),'r26':(1,182)}
+        'r11':(4,110),'r13':(4,130),'r15':(5,154),'r16':(2,162),'r17':(2,167),'r18':(1,173),'r20':(1,178),'r21':(1,183),'r23':(1,188),'r26':(1,182),'r28':(1,181)}
 
 
 def require(ok, reason):
@@ -21,8 +21,8 @@ def evaluate(name,spec,data):
     require((data['sources'],data['clips'],data['seed'],data['draws'])==(80,560,42,10000),'design')
     candidates=spec['alternatives']
     controls=set(spec['control_names'])
-    if name in ('r18','r20','r21','r23','r26'):
-        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23','r26':'blend26'}[name]],'single candidate identity')
+    if name in ('r18','r20','r21','r23','r26','r28'):
+        require(candidates==[{'r18':'f100k5','r20':'time20','r21':'balance21','r23':'shape23','r26':'blend26','r28':'rise28'}[name]],'single candidate identity')
     require((len(candidates),len(controls))==ROUNDS[name] and len(spec['control_names'])==len(controls),'counts')
     require({'A0','M0'}<=controls and controls.isdisjoint(candidates),'comparator overlap')
     require(set(data['matched'])==set(candidates) and len(set(candidates))==len(candidates),'candidate list')
@@ -103,6 +103,21 @@ def waveform_record(spec,data,prior):
                 leave_source_out={k:{str(i):v for i,v in enumerate(values)} for k,values in rows.items()})
 
 
+def switch_record(spec,data,prior):
+    expected=set(spec['control_names'][:-2])
+    require(len(expected)==179 and set(prior['systems'])==expected and
+            spec['control_names'][-2:]==['X','reverse28'],'R28 historical controls')
+    keys={'A0','M0','X','n100k5','h100k5','rise28','reverse28'}
+    require(set(data['systems'])==set(data['leave_source_out'])==keys,'R28 compact roster')
+    for role in ('A0','M0','n100k5','h100k5'):
+        require(all(abs(data['systems'][role][k]-v)<=spec['tolerances'][k]
+                    for k,v in prior['systems'][role].items()),'R28 anchor drift')
+    rows=data['leave_source_out']
+    require(all(len(v)==80 and isinstance(v,list) for v in rows.values()),'R28 omission order')
+    return dict(data,systems={**prior['systems'],**data['systems']},
+                leave_source_out={k:{str(i):v for i,v in enumerate(values)} for k,values in rows.items()})
+
+
 def trace(name):
     require(name in ROUNDS,'no selectable policies in this analysis')
     spec,data,receipts=(committed(name,key) for key in ('protocol','result','receipts'))
@@ -110,10 +125,10 @@ def trace(name):
             SOURCES[name,'protocol'][2]==receipts['protocol']==data['protocol'],'registration')
     proof=receipts['jobs'][-1]['proof']
     require(proof.get('payload',proof.get('result_sha256'))==SOURCES[name,'result'][2],'reducer payload')
-    if name=='r26':
+    if name in ('r26','r28'):
         base=committed('r20','result')
         require(SOURCES['r20','result'][2]==spec['parent']['r20']['result'],'historical data changed')
-        data=waveform_record(spec,data,base)
+        data=(waveform_record if name=='r26' else switch_record)(spec,data,base)
     return evaluate(name,spec,data)
 
 

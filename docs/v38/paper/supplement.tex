@@ -147,7 +147,7 @@ For a fixed cohort, take a candidate's mean PQ and enumerate all pairs of contro
 Each deletion removes all variants of one recording. For an attribute that is absent from that recording, the ratio remains unchanged. For an attribute that is present, the ratio is recomputed. Eligibility is fixed from the full cohort. Source omissions diagnose influence. They cannot replace the full-cohort analysis or justify modifying a decision.
 
 \section{Recording and artist overlap}
-The fitting and evaluation sets share no source IDs. We checked the recording titles and IDs against Jamendo credits, including archived metadata. We retained all observations. Artist names were available for \scCreditTraining{} of \scTrainSources{} training recordings and \scCreditVal{} of \scSources{} evaluation recordings. We normalized case, Unicode and whitespace and retained verified aliases. Artist IDs were available for only \scCreditTrainIDs{} and \scCreditValIDs{} recordings, respectively. A name match alone cannot establish a shared performer or duplicate audio. We used no credits to train or select policies.
+The fitting and evaluation sets share no source IDs. We checked the recording titles and IDs against Jamendo credits, including archived metadata. We retained all observations. Artist names were available for \scCreditTraining{} of \scTrainSources{} training recordings and \scCreditVal{} of \scSources{} evaluation recordings. We normalized case, Unicode and whitespace and retained verified aliases. Artist IDs were available for only \scCreditTrainIDs{} and \scCreditValIDs{} recordings, respectively. We linked recordings transitively through matching names or artist IDs across both partitions. The \scCreditVal{} credited evaluation recordings were in distinct components. Of these, \scCreditShared{} linked to \scCreditLinkedTraining{} training recordings. Links need not imply shared performers or duplicate audio. We used no credits to train or select policies.
 
 \section{Limits on reproduction}
 The tables and numerical appendix can be checked without access to the recordings. Recomputing the original measurements requires the licensed data, exact frozen renders, model weights and evaluator environment. External validation and official test results are outside this supplement.
@@ -806,4 +806,55 @@ The direct difference in pooled FAD for $X$ minus M0 was $\scInputFAD$, with a p
 
 \subsection{Checking the decisions behind the panels}
 Two separate replays checked how the comparison policies choose their outputs. On the same \scReplayN{} clips, one replay recomputed network activations with fixed spectral cues. Decisions agreed for \scReplayAll{} rules. The other recomputed \scReplayValues{} signal measurements while holding the activation inputs fixed. The measurements matched the archived values exactly and the decisions agreed for all \scReplayLocal{} local rules. We verified that the two replays used the same ordered input and teacher files and shared decision code. These checks cannot detect an error common to both implementations. They do not test the full pipeline on new recordings.
+
+\clearpage
+\raggedbottom
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Sensitivity of the \scInputPassed{} positive screens after adding the degraded input. The screen uses the original within-study adjustment. The projected endpoints use a common region for both score differences across all panels. A bracket means that matching is possible throughout that region. Without a bracket the lower endpoint applies only where a match exists. The last column counts recording omissions that retain both a bracket and a positive projected lower endpoint at fixed widths.}
+\label{tab:projected}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Policy & Matched gap & Screen bound & Bracket & Projected lower & Projected upper & Omissions\\
+\midrule
+\datarows{r27_projection}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Uncertainty in matching}
+\label{sec:projected}
+
+\subsection{Why perturb both axes?}
+A different control can become optimal after a small change in PQ. Even the existence of a match can change. We therefore perturbed the score means before optimizing. We registered this sensitivity analysis after observing the comparisons with the degraded input. It cannot change an earlier selection.
+
+For each control $i$, write $x_i$ for its mean PQ minus candidate PQ and $y_i$ for its mean SSIM minus candidate SSIM. Each $x_i,y_i$ pair uses the same recordings as the candidate. At PQ difference zero, the upper boundary of their convex hull gives the best control advantage. We negate that height to report a candidate advantage.
+
+\subsection{A common region for paired differences}
+The \scProjectStudies{} panels contain \scProjectCases{} candidates and \scProjectPairs{} candidate--control pairs including $X$. We used the same \scDraws{} recording resamples for all \scProjectCoords{} coordinates. For each coordinate $j$ the scale $s_j$ is the sample standard deviation of the recording differences divided by the square root of the recording count. No scale fell below the fixed floor of $10^{-\scProjectFloorExp}$.
+
+In resample $b$, for observed means $d_j$ and resampled means $d^*_{bj}$, we computed
+\begin{equation}
+ T_b=\max_j |d^*_{bj}-d_j|/s_j.
+\end{equation}
+Taking the higher order statistic at the empirical \scConfidence{}th percentile gave $c=\scProjectCrit$. We used $d_j\pm c s_j$ for each coordinate and retained those same widths when removing $X$ from the panel.
+
+\newpage
+\subsection{Which mixtures remain possible?}
+Write $[l_i,h_i]$ and $[b_i,t_i]$ for the PQ and SSIM intervals. Some configuration permits a match if $\min_i l_i\leq 0\leq\max_i h_i$. Every configuration does so exactly when $\min_i h_i\leq 0\leq\max_i l_i$.
+
+The largest attainable control height is the upper hull at zero of the top corners $(l_i,t_i)$ and $(h_i,t_i)$. A mixture using both corners of one box can be collapsed into a single point in that box. Negating the height gives the lower endpoint.
+
+When a bracket is guaranteed, the control height at fixed coordinates is
+\begin{equation}
+ \inf_m\max_i (y_i-m x_i).
+\end{equation}
+The smallest such height over all configurations follows by interchanging the two infima. For $m\geq 0$ choose $(h_i,b_i)$ for each control. For $m\leq 0$ choose $(l_i,b_i)$. Minimize over each half-line, including zero, and negate the smaller value for the upper endpoint. We checked the extrema separately by linear programming.
+
+\subsection{What changes?}
+With $X$, the number of guaranteed brackets rose from \scProjectInitial{} to \scProjectBracket{}. The same \scProjectKept{} candidates retained positive lower endpoints in both panels (Table~\ref{tab:projected}). Both failed engineering checks. For g100k5 the control panel can lose support. For f100k5 a mixture always exists but the gap can have either sign. The interval rule in L retained a bracket and a positive lower endpoint in \scProjectOmit{} of \scSources{} omissions when recentering the original widths. These are perturbations without recalibration.
+
+The box can include combinations that shared outputs cannot realize. Calibration uses the observed panels and their paired resamples. Neither the box nor the original screen accounts for all possible choices across adaptive studies. We make no claim of nominal coverage. All cases appear in \mbox{\emph{Projection\_policies.csv}}.
 \end{document}

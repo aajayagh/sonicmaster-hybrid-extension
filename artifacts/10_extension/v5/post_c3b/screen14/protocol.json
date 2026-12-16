@@ -1,0 +1,62 @@
+{
+  "id": "screen14",
+  "stage": "two_endpoint_parity",
+  "registration": "aae98d5f4b053e7cdc72944b853808b3a9c3fad720c504846a2ac7bf5d073a20",
+  "split": "constructed",
+  "seed": 42,
+  "draws": 10000,
+  "sizes": [
+    12,
+    40,
+    80
+  ],
+  "tolerance": 1e-10,
+  "invalid_cases": [
+    "cross_panel",
+    "cue_change",
+    "cue_invalid",
+    "decision",
+    "duplicate",
+    "error_change",
+    "fallback",
+    "legacy",
+    "mask_injection",
+    "missing_error",
+    "reopen",
+    "reversed",
+    "row_alias",
+    "wrong_block"
+  ],
+  "panel_digests": {
+    "rise28": "cd843bba7548838c2e49e46cb6c5b5e53f79e6c481490ea1b69d72616301b562"
+  },
+  "payload": {
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "plans.json": "25dd96b118ed39448f3b251aeccbaf64085c832a6fe89c16ce6bf9187be6042e",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/attribute_panel.py": "126eb81d2460cef045239aa6de32bd17305f7677152bf8251353068d454de4da",
+    "scripts/v38/switch_panel.py": "a85be82e70584c939fdac012affaebefbe69c2c2fdf4a6f1917352cf9766fcde",
+    "scripts/v38/method28.py": "040520bc5085d2d70c18233a6c72244930fcd6a1d2302c8fbbce7c9dc09baf13",
+    "scripts/v38/screen14_worker.py": "2f0204b1d74859b8d8e2ce5ddb394f43ebfac0d64a215a9a202e801ef2061601",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536"
+  },
+  "clean_manifest": "25dd96b118ed39448f3b251aeccbaf64085c832a6fe89c16ce6bf9187be6042e",
+  "purpose": "Before any use on an independent cohort, test decisions between two non-teacher endpoints. Historical rules still use A0 as fallback. No model evaluation, real clip identifiers, audio, scores, selection or confirmation.",
+  "checks": "Use seven artificial versions per source. Permute matrix rows by arm. Compare all 182 systems to a key lookup and compare sparse errors on 15 attributes. For each of the two new policies compare guard bootstrap results with grouping by recording first. Exercise sizes 0, 9, 10, 14, exact 0.05 and undefined omissions. No changes to R28.",
+  "pass_rule": "All assignments and invalid-case rejections exact. Maximum absolute difference for ratios, valid omissions and available confidence endpoints <=1e-10 in each case. Fail closed on any other discrepancy.",
+  "compute": {
+    "owners": [
+      "vyonle"
+    ],
+    "ref": "vyonle/sc203-v38-screen14-r1",
+    "private": true,
+    "internet": false,
+    "jobs": 1,
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 1,
+    "dataset_sources": [],
+    "kernel_sources": []
+  },
+  "registered_vn": "2026-12-16T10:40:36+07:00"
+}

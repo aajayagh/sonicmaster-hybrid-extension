@@ -134,3 +134,9 @@ Sau [R18](SELF_REVIEW_R18.md), có cơ sở tìm cách giới hạn sự thay đ
 ## Nghệ sĩ và độ tin cậy của phép khớp
 
 [Đối chiếu ghi công](SELF_REVIEW_CREDIT_LINKS.md) không tìm được nhóm có hai bản Val đã biết. Tách theo tên chưa giải quyết trùng tên với tập học. Giữ mọi bản và giới hạn kết luận. [Phép chiếu R27](SELF_REVIEW_R27_DESIGN.md) kiểm một rủi ro khác là độ nhạy với sai số trên cả hai trục khi nghiệm khớp đổi cạnh. Dùng một CPU tối đa một giờ trên kho R25. Không đủ kiểm kỹ thuật thì không diễn giải. Giữ lịch xét ứng viên độc lập.
+
+## Có nên thay mức hiệu chỉnh theo tín hiệu?
+
+[Động cơ](../../learn/v38_40_modulation_switch.md) và [phản biện R28](SELF_REVIEW_R28_DESIGN.md) xét hai phép sửa cùng mạng, không học thêm. Cặp quy tắc bù nhau có thể cải thiện một chỉ số bằng cách tập trung vi phạm ở ít bản. Cần so cả hai hướng với hai đầu cố định, biên đầy đủ và bỏ từng bản. Một CPU tối đa một giờ từ dữ liệu số đã có. Chỉ chiều đăng ký trước được xét, trượt thì không đổi dấu.
+
+Kiểm 10:36 VN ngày 16/12. [Trang chủ](https://2027.ieeeicme.org/), [FAQ](https://2027.ieeeicme.org/about/general-faq) và [hướng dẫn tác giả](https://2027.ieeeicme.org/authors/initial-author-instructions) khớp mã băm đã lưu. Chưa xác minh phiếu review 2027. [Mẫu của ICASSP 2027](https://cmsworkshops.com/ICASSP2027/papers/PaperFormat/Template.tex) gọi article và spconf. Gói ZIP của kỳ đó không xác minh được lớp ieeeconf của ICME. Không thay mẫu ICME. Xem [danh mục](source_checks.csv).

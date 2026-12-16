@@ -280,3 +280,8 @@ r27-mtg-assignment.py,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/
 r27-mtg-commits.json,https://api.github.com/repos/MTG/mtg-jamendo-dataset/commits?path=scripts%2Fdata_split.py&sha=cafd8e20c265ed84f1e61f1c875327971f43a62f&per_page=1,9b4901baa4a2cefb658c558517e608f331fd6ed54a6458aedd587f74e9838088,3726,2026-12-16
 r27-mtg.md,https://raw.githubusercontent.com/MTG/mtg-jamendo-dataset/cafd8e20c265ed84f1e61f1c875327971f43a62f/README.md,309d29cbe6ffcd8d060a2308c14ee187bc3fc312322bf981156c0f3a890360d3,16557,2026-12-16
 r27-wilds-mlr.html,https://proceedings.mlr.press/v139/koh21a.html,8917205dba22c1d619eba7aaf649db05ccb9979b2a9c290596e9aa05ccf96cdd,18214,2026-12-16
+check28-icme-author.html,https://2027.ieeeicme.org/authors/initial-author-instructions,8a42afe26a0eb3dbb902955b0628113f0cf6b07ebbfc4cac7b23b9b3ceab932e,213832,2026-12-16
+check28-icme-faqpage.html,https://2027.ieeeicme.org/about/general-faq,d0929b5f33ea2ab8fd9d733f2294dc9b29031182a850cb2a5b803f7caedc6eb6,162476,2026-12-16
+check28-icme.html,https://2027.ieeeicme.org/,ddba959d0d3fb989041952384a74e6d4d32ce085672ce563492645feb52030c7,280648,2026-12-16
+check28-sps-main.tex,https://cmsworkshops.com/ICASSP2027/papers/PaperFormat/Template.tex,6e5ae1fb2b90d5f8a325547ca049085024eef9aa509e8b811d29b4d0a8d30283,10635,2026-12-16
+check28-sps-paper.zip,https://cmsworkshops.com/ICASSP2027/papers/PaperFormat/ICASSP2027_Paper_Templates.zip,fd1cc4102c4ad9a3e85eba96ee5ed261a45fab9c2630875eb2566812230c91a8,275121,2026-12-16

@@ -37,13 +37,17 @@ def protocol(j,remote=True):
     account=read(old.PANEL/'outputs/account-onboarding/20261119/pool.json')['accounts'][j.OWNER]
     assert account['status']=='READY' and account['bootstrap_pass'] is True
     assert spec['clean_manifest']==spec['payload']['plans.json']
-    if j.NAME in ('r25','r27'):
+    if j.NAME=='r28':
+        assert spec['compute']['dataset_sources']==[j.OWNER+'/sc203-v38-r25-values-v1',
+                                                   j.OWNER+'/sc203-v38-r28-values-v1']
+        assert spec['compute']['kernel_sources']==[]
+    elif j.NAME in ('r25','r27'):
         assert spec['compute']['dataset_sources']==[j.OWNER+'/sc203-v38-r25-values-v1']
         assert spec['compute']['kernel_sources']==[]
     else:
         assert spec['compute']['dataset_sources']==spec['compute']['kernel_sources']==[]
     expected=set(j.CODE)|{'plans.json'}
-    if j.NAME in ('screen08','screen09','screen11','screen13','r22','r24','r25','r27'):
+    if j.NAME in ('screen08','screen09','screen11','screen13','screen14','r22','r24','r25','r27','r28'):
         expected.add('scripts/v37/frozen_stats.py')
     assert set(spec['payload'])==expected
     closed=read(old.LOCAL/'crops'/(j.OWNER+'-denied.json'))
@@ -123,7 +127,7 @@ def submit(j):
         api=authenticate(j.OWNER)
         current,live,snap=inventory(api,j.OWNER,folder=j.LOCAL)
         assert j.REF not in current
-        if j.NAME in ('r25','r27'):
+        if j.NAME in ('r25','r27','r28'):
             j.before_lease(api,current)
         cpu=gpu=0
         for ref,status in live.items():
@@ -231,6 +235,17 @@ def preserve(j,verify_result):
         j.check_record(j.inspect_store(authenticate(j.OWNER)))
         receipt['stage']=read(j.VERIFIED)
         require(receipt['stage']['time']<=ticket['time'],'stage must precede lease')
+    if j.NAME=='r28':
+        stage=j.stores(authenticate(j.OWNER))
+        require(stage['time']<=ticket['time'] and proof['extra']==stage['manifest'],'second data store')
+        event=dict(remote=remote,proof=proof,metadata=pin['metadata'],time=ticket['time'],
+                   ack=ack['acknowledged'],gpu_free=ticket['quota']['available_hours'])
+        grouped=dict(protocol=j.PROOF,protocol_commit=rev,jobs=[event],stage=stage,
+                     prior_stage=read(j.anchor.VERIFIED),gpu_seconds=0,cpu_worker_wall_seconds=proof['elapsed'])
+        hold(j.RUN/'result.json',(j.OUT/'result.json').read_bytes())
+        hold(j.RUN/'receipts.json',encode(grouped))
+        print('Audited',data['stage'],len(data['routing']),proof['payload'])
+        return
     hold(j.RUN/'result.json',(j.OUT/'result.json').read_bytes())
     hold(j.RUN/'receipt.json',encode(receipt))
     print('Audited',data['stage'],data['passed'],case_count(data),proof['payload'])
