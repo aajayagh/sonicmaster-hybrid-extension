@@ -331,3 +331,9 @@ Chỉ khi không chiếm chỗ của hai phép tổng hợp và sau screen21, th
 ## Kiểm tính khả thi của điều chỉnh hình dạng
 
 [Screen22](SELF_REVIEW_SCREEN22.md) đã kiểm được ghép theo nguồn trên bốn ca dựng, chưa kiểm thống kê của mọi hệ hoặc FAD. Ưu tiên tổng hợp R35 trước R36. Song song, kiểm [phép chiếu lệnh dải](../../learn/v38_63_bounded_shape.md) bằng một nghiệm độc lập và so hai phép giải sau xuất. Không dùng tín hiệu dựng để chọn tham số. Khi xét một hướng học mới, giữ đối chứng cùng đích, đối chứng không học và mọi hệ đã đo. Không mở phép học hoặc Val khi chưa đăng ký trên origin.
+
+## Sau khi kiểm R35
+
+1. Đóng [R35](SELF_REVIEW_R35.md). Tách thành công trên đích học khỏi độ rộng kênh và cận cùng PQ. Không thay bằng linear35. Ghi đủ chi phí và bảo toàn [sổ phiên](run_index.csv).
+2. Hoàn tất [R36](SELF_REVIEW_R36_DESIGN.md) với 212 đối chứng sau khi đẩy quyết định R35. Nếu qua cả hai điều kiện thì ưu tiên kiểm nguồn và đăng ký R3 mới. Nếu trượt thì đóng đúng giao thức. Không suy kết quả từ tiến độ dựng.
+3. [Screen23](SELF_REVIEW_SCREEN23.md) cho phép tiếp tục thiết kế phép học hình dạng. Giữ riêng dự báo, giới hạn lệnh, bộ giải và đầu ra PCM24. Hướng mới chỉ lên Kaggle sau phản biện, đăng ký, đẩy và xác minh. Cập nhật bài từ các kết quả đã đẩy, giữ nguyên các bản dựng trước.

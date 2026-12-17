@@ -754,3 +754,15 @@ Các kiểm này chỉ dùng metadata, bản kê và mã đóng gói. [Chương 
 ## Lệnh giới hạn mức chỉnh theo dải
 
 [Screen23](../../artifacts/10_extension/v5/post_c3b/screen23/protocol.json) dùng [cùng tín hiệu dựng](../../scripts/v38/screen16_worker.py) với [screen21](SELF_REVIEW_SCREEN21.md). Đối chiếu thiết kế bằng `caffeinate -i "$P" -B -m unittest scripts.v38.test_screen23`. Lệnh chỉ kiểm biên nhận giả và đóng gói, không gọi Kaggle. [Chương trình](../../scripts/v38/screen23_worker.py) chỉ chạy trên CPU riêng sau khi đăng ký. Đối chiếu [mã băm](../../scripts/v38/screen23_dispatch.py), [quy tắc](../../scripts/v38/screen23_audit.py) và [suy dẫn](../../learn/v38_63_bounded_shape.md). Không huấn luyện và không mở bản nhạc.
+
+## Đối chiếu kết quả R35 từ Git
+
+Đăng ký cfd2162, [biên nhận học](../../artifacts/10_extension/v5/post_c3b/r35/training.json), [năm phiên](../../artifacts/10_extension/v5/post_c3b/r35/receipts.json), [bảng](../../artifacts/10_extension/v5/post_c3b/r35/review_tables.md) và [tự phản biện](SELF_REVIEW_R35.md) cùng chỉ về bộ hệ số e2f2e1de7387d342c37fc9380bce7ad3d7c66c454fec4f4d776dc97ec10a230b. Dùng đúng môi trường điều phối, từ gốc nhánh sau khi đẩy quyết định.
+
+~~~sh
+caffeinate -i "$P" -B -m scripts.v38.eligibility --through r35
+caffeinate -i "$P" -B -m scripts.v38.review_order
+caffeinate -i "$P" -B -m scripts.v38.report35 --check
+~~~
+
+Trong môi trường giữ các biên nhận chấm riêng, chạy thêm `caffeinate -i "$P" -B -m scripts.v38.guard_changes r35 --check` để đối chiếu bản chép thay đổi. Hai lần xuất đã kiểm khi đóng vòng. Không gửi lại, không ghi lại biên nhận đã thu. Chỉ kiểm sổ bằng `run_index --through r35 --check` khi sổ đã nối đủ năm phiên và [screen23](../../artifacts/10_extension/v5/post_c3b/screen23/receipt.json). Đầu ra [screen23](../../artifacts/10_extension/v5/post_c3b/screen23/result.json) từ gói f42d580 dùng tín hiệu dựng.

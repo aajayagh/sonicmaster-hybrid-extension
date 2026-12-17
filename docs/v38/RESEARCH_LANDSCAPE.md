@@ -222,3 +222,9 @@ Ngày 17/12, kiểm [trang chủ](https://2027.ieeeicme.org/), [FAQ](https://202
 [Phân tích mới](../../learn/v38_63_bounded_shape.md) cho thấy trừ trung bình rồi chặn riêng từng dải có thể tạo thành phần mức chung. Chiếu một lần lên giao của hai ràng buộc cho nghiệm duy nhất về lệnh, kể cả khi mức chung không duy nhất. Không có bảo đảm giữ công suất dạng sóng. Cần kiểm sai lệch sau xuất với cùng dự báo và đo riêng đóng góp của bộ giải. Nếu lệnh không thỏa ràng buộc hoặc hai đường không phân biệt được trên cả tín hiệu nhiễu đã dựng, chưa có căn cứ chi phí cho hai nhánh dựng trên nhạc.
 
 Đối với xác nhận, [screen22](SELF_REVIEW_SCREEN22.md) đối chiếu được thống kê theo bản với cách cộng số nguyên trước trên tám hệ mỗi ca. Kiểm lỗi thứ tự đòi hỏi chữ ký danh mục ban đầu độc lập với bảng đo, chưa bảo đảm mã đó đại diện đúng buổi thu. Giữ riêng điều kiện trùng bản, quyền xử lý, số liệu FAD và kiểm thống kê thực tế.
+
+## Sai số trung bình theo dải và lỗi độ rộng
+
+[R35](SELF_REVIEW_R35.md) cho thấy hai hiệu trái chiều trên cùng cặp share35 và free29 sau xuất. Giảm sai số tuyệt đối của tỷ lệ công suất trung bình trên dải và khung có thể đi kèm tăng sai số độ rộng ở mức đoạn. Trọng số theo ô và cách gộp năng lượng khác nhau. Chưa tách được đóng góp của bước chặn lệnh, làm trơn và tổng hợp. Không dùng việc giảm sai số trên linear35 để chọn hệ.
+
+[Screen23](SELF_REVIEW_SCREEN23.md) cho thấy có thể đo chênh lệch sau xuất khi giữ nguyên lệnh. Cần giữ riêng ba so sánh khi nghiên cứu hình dạng Mel. Đối chiếu đích dự báo với bản sạch để kiểm năng lực dự báo. Đối chiếu yêu cầu và lệnh sau chiếu để đo phần bị cắt. Đo lại bản xuất với cả đích khả thi và bản sạch để tách lỗi thực thi khỏi sai số cuối. Đánh giá clip và stereo riêng ngay cả khi tổng lệnh bằng 0.

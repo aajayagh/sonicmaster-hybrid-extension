@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua 19 vòng xét 45 ứng viên, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R34](SELF_REVIEW_R34.md) trượt clip và cận. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R34. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua 20 vòng xét 46 ứng viên, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R35](SELF_REVIEW_R35.md) trượt clip, stereo và cận. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R34. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -546,3 +546,20 @@ Một bản thu có thể xuất hiện ở nhiều mục lưu trữ. Trong [b�
 ## Đối chiếu phép ghép theo nguồn
 
 [Screen22](SELF_REVIEW_SCREEN22.md) đã kiểm 302.736 giá trị ở hai trường dày và 12.720 tra cứu lỗi thưa. 480 phép kiểm thống kê cho tám hệ mỗi ca có sai lệch lớn nhất bằng 0. Toàn bộ là mã nguyên dựng. Không có phép thử âm thanh hoặc ứng viên mới.
+
+## R35 · Sai số cân bằng giảm nhưng lỗi stereo vượt ngưỡng
+
+[share35](SELF_REVIEW_R35.md) học tỷ lệ công suất mid/side theo dải trên 420 bản. Trên 560 đoạn của 80 bản Val, sai số cân bằng sau xuất giảm 0,010992 dB [0,008873, 0,013761] so với hồi quy không có tích chéo. Khi so với free29, sai số cân bằng giảm 0,055342 dB nhưng sai số độ rộng tăng 0,004404. [Các phép so ghép](../../artifacts/10_extension/v5/post_c3b/r35/review_tables.md) dùng 10.000 lượt theo bản, seed 42. Điểm PQ 7,614243, SSIM 0,802006, KL × 1.000 bằng 0,719271 và FAD gộp 0,078020.
+
+| Phép kiểm | Điểm | KTC95 | Nhận định |
+|---|---:|---:|---|
+| ΔPQ với A0 | −0,032609 | [−0,066200, −0,002911] | Đạt ở điểm, khoảng còn chứa mức dưới sàn |
+| ΔSSIM với A0 | +0,203893 | [+0,190789, +0,216905] | Đạt |
+| Clip, 96 đoạn của 63 bản | +0,160777 | [−0,038026, +0,185005] | Trượt ở điểm |
+| Stereo, 81 đoạn của 47 bản | +0,095228 | [+0,064720, +0,118853] | Trượt cả khi bỏ từng bản |
+| ΔSSIM cùng PQ, 208 hệ cũ | +0,000407 | [−0,000292, +0,001188] | Chỉ mô tả |
+| ΔSSIM cùng PQ, đủ 210 đối chứng | −0,000033 | [−0,000292, +0,000027] | Trượt cận |
+
+Cả hai danh sách có nghiệm ở mọi lượt. Thêm mean35 và linear35 làm biên tăng trong 8.958 lượt. Có 7.314 lượt đổi dấu từ dương sang âm ngoài biên số học. [Bỏ từng bản](../../artifacts/10_extension/v5/post_c3b/r35/omissions.csv) cho hiệu cùng PQ luôn âm. Chỉ khi bỏ nguồn 1458848 thì clip qua ngưỡng. Không loại bản nào. Năm phiên riêng dùng tổng 21.896,090274 giây CPU. Không đề cử hoặc thay bằng đối chứng. Qua R35 có 30 mã vòng gồm cả chẩn đoán, 220 phương án đăng ký, 200 phân tích và 20 giữ kỹ thuật ở R12. Hai phương án R36 đã đăng ký riêng, chưa xét.
+
+[Screen23](SELF_REVIEW_SCREEN23.md) qua năm phép kiểm và 12 ca dựng. Trên nhiễu dài, hai bộ giải cùng lệnh cho chênh hình dạng tuyệt đối trung bình 0,00363115 dB sau xuất. Mốc này chỉ kiểm tính phân biệt được của phép xử lý. Không thêm ứng viên hoặc điểm phát triển.

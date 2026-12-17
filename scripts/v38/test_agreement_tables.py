@@ -31,6 +31,33 @@ class AgreementTables(unittest.TestCase):
         self.assertEqual({(d['comparator'],d['metric']) for d in diag},
                          {(k,v) for k in tables.CONTROLS for v in tables.MEASURES})
 
+    def test_anonymous_archive_rejects_an_incomplete_agreement_panel(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from .build_paper import agreement_package
+        _,files=tables.describe(*example())
+        tex=''.join(r'\datarows{r36_'+k+'}' for k in ('absolute','matched','effects','agreement'))
+        tex+=''.join(r'\scAgreement'+k+'{}' for k in
+                     ('Both','Added','Neither','Higher','Reversed','Boundary','Bound','Pairs'))
+        with TemporaryDirectory() as tmp:
+            gen=Path(tmp)
+            for name,content in files.items():
+                (gen/name).write_text(content)
+            self.assertEqual(agreement_package(gen,tex),{'r36_policies.csv','r36_diagnostics.csv'})
+            for bad in (tex+tex,tex.replace('Pairs','Counts'),tex.replace('r36_effects','r35_effects')):
+                with self.assertRaises(AssertionError):
+                    agreement_package(gen,bad)
+            for name,edit in (('r36_policies.csv',lambda s:s.replace('ablation','candidate')),
+                              ('r36_policies.csv',lambda s:s.replace('uniform36','share35')),
+                              ('r36_diagnostics.csv',lambda s:s.replace('width','nrmse')),
+                              ('r36_agreement.tex',lambda s:s+s)):
+                with self.subTest(file=name):
+                    content=files[name]
+                    (gen/name).write_text(edit(content))
+                    with self.assertRaises(AssertionError):
+                        agreement_package(gen,tex)
+                    (gen/name).write_text(content)
+
     def test_strict_unrounded_upper_bound(self):
         cfg,data,rec=example()
         d=data['diagnostics']

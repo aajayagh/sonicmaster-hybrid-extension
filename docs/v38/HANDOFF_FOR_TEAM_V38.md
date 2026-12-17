@@ -1,6 +1,6 @@
-# SC203 · Bàn giao giữa kỳ V38 sau R34
+# SC203 · Bàn giao giữa kỳ V38 sau R35
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29/45 ứng viên đã xét qua ngưỡng tuyệt đối và 5/45 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29/46 ứng viên đã xét qua ngưỡng tuyệt đối và 5/46 vượt cận SSIM ở cùng chất lượng dự đoán (PQ). Chưa ứng viên nào qua cả hai.
 
 A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng băng. Sau khi chỉnh phổ, một số phương án chọn giữ bản đã chỉnh hoặc quay về A0. Các phương án thắng biên đều áp dụng cho mọi đoạn.
 
@@ -28,13 +28,14 @@ A0 là SonicMaster với prompt biết suy hao. M0-PCM24 là lõi hybrid đóng 
 | [R31](SELF_REVIEW_R31.md) | Mức và sai phân có dấu | 4 | 0/1 | −0,001817 | 0 |
 | [R32](SELF_REVIEW_R32.md) | Xoay pha chung hai kênh | 3 | 0/1 | −0,000014 | 0 |
 | [R34](SELF_REVIEW_R34.md) | Giữ mômen stereo cục bộ | 3 | 0/1 | −0,000255 | 0 |
+| [R35](SELF_REVIEW_R35.md) | Dự báo cân bằng mid/side | 3 | 0/1 | −0,000033 | 0 |
 
-Bảng ghi khoảng điểm của các ứng viên. [R25](SELF_REVIEW_R25.md) giữ bốn cận dương khi thêm X. [R27](SELF_REVIEW_R27.md) xét 37 ứng viên đầu, n100k5 và h100k5 giữ cận dương trong miền chung. Qua R34 có 217 phương án đăng ký, 197 phân tích đủ và 20 dừng kỹ thuật ở R12. [R30](SELF_REVIEW_R30.md) đã kiểm 42 ứng viên trước R31. Khi bổ sung đủ 197 đối chứng mỗi ứng viên, cả hai cận R16 đều mất. [Các khoảng tin cậy](EVIDENCE_MAP.md).
+Bảng ghi khoảng điểm của các ứng viên. [R25](SELF_REVIEW_R25.md) giữ bốn cận dương khi thêm X. [R27](SELF_REVIEW_R27.md) xét 37 ứng viên đầu, n100k5 và h100k5 giữ cận dương trong miền chung. Qua R35 có 220 phương án đăng ký, 200 phân tích đủ và 20 dừng kỹ thuật ở R12. [R30](SELF_REVIEW_R30.md) đã kiểm 42 ứng viên trước R31. Khi bổ sung đủ 197 đối chứng mỗi ứng viên, cả hai cận R16 đều mất. [Các khoảng tin cậy](EVIDENCE_MAP.md).
 
-**Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. f100k5 trượt PQ và sáu thuộc tính. h100k5 và project29 trượt clip. joint31 trượt clip và cận so với 201 đối chứng. common32 giảm sai số pha nhưng trượt clip và cận. lapped34 gần nền hơn, xa bản sạch hơn, trượt clip 0,108033 và cận −0,000483. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. project29 có tỷ số 0,189428 so với ngưỡng 0,05 dù cận SSIM dương +0,000311 với 192 đối chứng.
+**Vì sao chưa chọn?** g100k5 trượt stereo. n100k5 trượt PQ, airy và boom. f100k5 trượt PQ và sáu thuộc tính. h100k5 và project29 trượt clip. joint31 trượt clip và cận so với 201 đối chứng. common32 giảm sai số pha nhưng trượt clip và cận. lapped34 gần nền hơn, xa bản sạch hơn, trượt clip 0,108033 và cận −0,000483. [R19](SELF_REVIEW_R19.md) cho thấy một bản chiếm 86,87% mẫu số clip. Giữ mọi nguồn. share35 giảm sai số cân bằng nhưng trượt clip, stereo và cận. project29 có tỷ số 0,189428 so với ngưỡng 0,05 dù cận SSIM dương +0,000311 với 192 đối chứng.
 
 **Giới hạn.** Dùng lại Val, [15 bản](R3_SOURCE_AUDIT.md) trùng tên nghệ sĩ với nhóm học. [R24](SELF_REVIEW_R24.md) cho thấy sự kiện độ rộng tốt lên nhưng hiệp phương sai xấu đi thường gặp hơn ở phiên bản gắn nhãn stereo của cùng bản thu. Chênh 32,55 điểm phần trăm [18,25, 45,73]. Chưa xác nhận độc lập. shape23 qua các ngưỡng và có chênh SSIM dương khi bỏ từng bản. Khi lấy mẫu lại và khớp PQ với 188 đối chứng, cận dưới là −0,000212.
 
 **Việc cần người.** Còn thiếu ba bản phối MedleyDB và phiếu nghe thật. [Giới hạn](BLOCKED_FOR_BAO.md). Chưa có gói khóa, chưa cần phê duyệt. Official Test cần tin nhắn mới đúng gói sau xác nhận. Locked Confirm vẫn đóng.
 
-[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_MOMENT_DRAFT.md). Xem Bảng 6 bài chính và Bảng 72–75 phụ lục. Có khai báo AI. Chưa nộp.
+[Bài chính](paper/main.pdf) · [Phụ lục](paper/supplement.pdf) · [Tái lập](REPRODUCE.md) · [Phản biện](SELF_REVIEW_MOMENT_DRAFT.md). Bản PDF đến R34. Xem Bảng 6 bài chính và Bảng 72–75 phụ lục. Có khai báo AI. Chưa nộp.

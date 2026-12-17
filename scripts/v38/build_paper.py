@@ -42,6 +42,29 @@ def pdf_check(tmp,env,name,limit):
     return dict(pages=n,fonts=len(fonts),sha256=hashlib.sha256((tmp/pdf).read_bytes()).hexdigest())
 
 
+def agreement_package(generated, supplement):
+    """Check the complete R36 panel before adding its two CSVs to an anonymous ZIP."""
+    for suffix,count in (('absolute',7),('effects',6),('matched',3),('agreement',2)):
+        stem='r36_'+suffix
+        assert supplement.count(r'\datarows{'+stem+'}')==1, stem
+        assert len((generated/(stem+'.tex')).read_text().splitlines())==count, stem
+    assert all(r'\scAgreement'+k in supplement for k in
+               ('Both','Added','Neither','Higher','Reversed','Boundary','Bound','Pairs'))
+    with (generated/'r36_policies.csv').open(newline='') as stream:
+        policies=list(csv.DictReader(stream))
+    roles={r['system']:r['role'] for r in policies}
+    assert len(roles)==len(policies)==213
+    assert {n:v for n,v in roles.items() if v!='historical'}=={
+        'uniform36':'ablation','agree36':'candidate'}
+    assert {'A0','M0','free29','mean35','linear35','share35'}<=roles.keys()
+    with (generated/'r36_diagnostics.csv').open(newline='') as stream:
+        diag=list(csv.DictReader(stream))
+    assert len(diag)==6 and {(r['comparator'],r['metric']) for r in diag}=={
+        (control,metric) for control in ('uniform36','free29')
+        for metric in ('nrmse','width','peak_change')}
+    return {'r36_policies.csv','r36_diagnostics.csv'}
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('--through',choices=['r10','r11','r12','r13','r14','r15','r16','r17','r18','r20','r21','r23','r33'],required=True)
@@ -203,6 +226,8 @@ def main():
         assert len((tmp/'generated/r35_policies.csv').read_text().splitlines())==212
         assert all(r'\scBalance'+k in supplement for k in
                    ('Both','Added','Neither','Higher','Reversed','Boundary','Bound'))
+    if 'r36' in FOLLOWUPS[args.followups_through]:
+        allowed.update(agreement_package(tmp/'generated',supplement))
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

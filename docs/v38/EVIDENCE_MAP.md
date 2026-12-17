@@ -433,3 +433,11 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ### Đơn vị xác nhận và cơ chế ghép
 
 [Netlabels](SELF_REVIEW_NETLABELS.md) có hai mục trùng tệp WAVE dù MP3 khác mã băm. Chỉ đối chiếu danh mục, chưa xét chọn bản thu. [Screen22](SELF_REVIEW_SCREEN22.md) kiểm danh sách 211 và 213 hệ trên 11 và 40 nguồn dựng mỗi danh sách. Đủ 480 phép kiểm thống kê, sai lệch lớn nhất bằng 0. Mỗi ca từ chối đủ 11 kiểu lỗi. Không có bản nhạc, điểm hệ thống hoặc xác nhận độc lập.
+
+### Từ dự báo tỷ lệ công suất đến hiệu quả sau xuất
+
+| Câu hỏi | Dữ liệu đã chạm | Kết quả và giới hạn |
+|---|---|---|
+| [R35](SELF_REVIEW_R35.md) có đưa share35 qua cả hai điều kiện? | [Học](../../artifacts/10_extension/v5/post_c3b/r35/training.json) trên 420 bản, 2.940 cặp SonicMaster. [Đo](../../artifacts/10_extension/v5/post_c3b/r35/result.json) lại Val 80 bản, 560 đoạn. | Âm. ΔPQ −0,032609 [−0,066200, −0,002911], ΔSSIM +0,203893 [+0,190789, +0,216905] so với A0. Clip 0,160777 và stereo 0,095228. [Cận cùng PQ](../../artifacts/10_extension/v5/post_c3b/r35/review_tables.md) với 210 đối chứng âm, hiệu −0,000033 [−0,000292, +0,000027]. Không đủ điều kiện R3. |
+| [Dự báo có giúp cân bằng?](../../artifacts/10_extension/v5/post_c3b/r35/receipts.json) | Cùng 560 đoạn sau PCM24, đo với bản sạch. | Dương cho đích phụ với linear35, hiệu sai số −0,010992 dB [−0,013761, −0,008873]. Với free29, sai số độ rộng tăng 0,004404 [0,002308, 0,006996]. [Một lần đổi cờ clip](../../artifacts/10_extension/v5/post_c3b/r35/guard_changes.json), không thay kết luận. |
+| [Screen23](SELF_REVIEW_SCREEN23.md) có bảo toàn ràng buộc của lệnh và tách được hai nghiệm? | [12 ca dựng](../../artifacts/10_extension/v5/post_c3b/screen23/result.json), năm phép thử. Không bản thu. | Đạt kiểm kỹ thuật. Sai khác giữa hai phép chiếu dưới 9,44 × 10⁻¹⁶ dB ở 36 khung kiểm. Chênh lệch hai bộ giải trên nhiễu dài sau xuất 0,00363115 dB trung bình tuyệt đối. Không CI hoặc chọn phương pháp. |
