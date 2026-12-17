@@ -730,3 +730,21 @@ caffeinate -i "$P" -B -m unittest scripts.v38.test_ensemble_catalog scripts.v38.
 ## Nguồn metadata của hai bộ nhạc theo buổi
 
 Chạy `caffeinate -i "$P" -B -m scripts.v38.concert_catalog --check` trong worktree với các tệp concert22 và [bản đối chiếu nhãn cấp kho](ensemble_catalog.json). Lệnh kiểm sáu bảng JSON trong ZIP metadata, quan hệ bản gốc và bản chuyển định dạng theo thông tin lưu trữ, cây Git và mã của hai tệp văn bản. [Bốn ca thử độc lập](../../scripts/v38/test_concert_catalog.py) dùng địa chỉ, ID, mốc giờ và cây Git giả lập. Không tải nhạc hoặc xác minh tệp âm thanh bằng lệnh này.
+
+## Kiểm danh mục Netlabels
+
+Từ bộ đệm nguồn đã xác minh, dùng `caffeinate -i "$P" -B -m scripts.v38.netlabels_catalog --check` và `caffeinate -i "$P" -B -m unittest scripts.v38.test_netlabels_catalog`. [Mã kiểm](../../scripts/v38/netlabels_catalog.py) không gửi lại truy vấn. Các hàng nl23- trong [sổ SHA](source_checks.csv) giữ hai URL truy vấn, metadata bộ sưu tập, bốn bản kê và tài liệu truy cập. So chữ ký công bố theo bộ kích thước, SHA-1, MD5, CRC32 với cùng loại tệp và vai trò. [Biên nhận](netlabels_catalog.json) dùng dữ liệu ghi công đã kiểm của 500 mã. Không mở âm thanh. Giữ nguyên ảnh chụp để tái lập vì danh sách công khai có thể thay đổi.
+
+## Kiểm phép ghép theo nguồn cho hai danh sách đã khóa
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.fresh_panel35
+caffeinate -i "$P" -B -m scripts.v38.fresh_panel36
+caffeinate -i "$P" -B -m unittest scripts.v38.test_fresh_attributes scripts.v38.test_screen22
+```
+
+Các kiểm này chỉ dùng metadata, bản kê và mã đóng gói. [Chương trình chạy riêng tư](../../scripts/v38/screen22_worker.py) nhận hai kế hoạch từ Git cùng mẫu sinh dữ liệu dựng. [Mã đóng gói](../../scripts/v38/screen22_dispatch.py) lấy `frozen_stats.py` từ hàm `stats()` của [build_recovery](../../scripts/v37/build_recovery.py) và kiểm mã băm cùng [screen13](../../artifacts/10_extension/v5/post_c3b/screen13/protocol.json). Không lưu tệp sinh thành bản gốc thứ hai. [Các điều kiện kiểm](SELF_REVIEW_SCREEN22_DESIGN.md) bao gồm cả lượt không có mẫu số và trường hợp đúng bằng ngưỡng. Tác vụ điều phối duy nhất giữ đăng ký, kiểm quyền và ngăn gửi trùng. Các lệnh trên không gửi tác vụ hoặc chạy đánh giá trên máy.
+
+## Đọc lại screen21 không gửi phiên mới
+
+Đối chiếu [giao thức gốc](../../artifacts/10_extension/v5/post_c3b/screen21/protocol.json) với [bản đã chạy](../../artifacts/10_extension/v5/post_c3b/screen21/preflight.json) ở 1fe423a. Đã có [kết quả](../../artifacts/10_extension/v5/post_c3b/screen21/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen21/receipt.json). Sau khi đẩy, dùng `caffeinate -i "$P" -B -m scripts.v38.run_index --through r34 --check` khi sổ đã nối qua screen21 và R34. [Mã đối chiếu](../../scripts/v38/screen21_audit.py) kiểm riêng từng điều kiện, không chạy lại tín hiệu.

@@ -427,3 +427,13 @@ sps22-authors.html,https://signalprocessingsociety.org/events/conference-worksho
 sps22-official.html,https://2027.ieeeicme.org/,9b0037aad1df049352464ebab0f5840b6ab2aff6f3f592fc1641c0914507d8b8,280648,2026-12-17
 sps22-faq.html,https://2027.ieeeicme.org/about/general-faq,d0929b5f33ea2ab8fd9d733f2294dc9b29031182a850cb2a5b803f7caedc6eb6,162476,2026-12-17
 mel22-torch-release.json,https://api.github.com/repos/pytorch/pytorch/releases/tags/v2.11.0,a615135c9294acc52dfb9a130fd0b2849fc102f3fa735eaabeb7da1ce5f668bd,68284,2026-12-17
+nl23-bots.html,https://archive.org/developers/bots.html,dfce6b563e9f2e3a35a89d53515d9165a3fddce8c6cccbb66ce56d8146f15d68,28225,2026-12-17
+nl23-searchhelp.html,https://help.archive.org/help/search-a-basic-guide/,0f6d9711702f68d68f9b6d7aba110c4f1e01da59933db50694fc2b48ba9cb62d,79561,2026-12-17
+nl23-item.html,https://archive.org/developers/md-read.html,804e599f406e8d50dc5e466be8229a8007ff558dfcd69d089a8d3cbbacab36bf,33230,2026-12-17
+nl23-meta.json,https://archive.org/metadata/netlabels/metadata,fe97939c68ddb9a18d4ac9f07a5d93cdf6795526fcf2142fb7483388b87cb263,4656,2026-12-17
+nl23-flac.json,https://archive.org/advancedsearch.php?q=collection%3Anetlabels%20AND%20mediatype%3Aaudio%20AND%20licenseurl%3Ahttp*publicdomain*zero*%20AND%20format%3A%22Flac%22&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=licenseurl&fl%5B%5D=date&fl%5B%5D=format&fl%5B%5D=collection&fl%5B%5D=mediatype&sort%5B%5D=identifier%20asc&rows=750&page=1&output=json,eca73e2a79fa5ba280d3577794d5f03ab5bdecf8632d29614b632476a2b3959e,69665,2026-12-17
+nl23-all.json,https://archive.org/advancedsearch.php?q=collection%3Anetlabels%20AND%20mediatype%3Aaudio%20AND%20licenseurl%3Ahttp*publicdomain*zero*&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=creator&fl%5B%5D=licenseurl&fl%5B%5D=date&fl%5B%5D=format&fl%5B%5D=collection&fl%5B%5D=mediatype&sort%5B%5D=identifier%20asc&rows=3500&page=1&output=json,79b9fff2b80d944a9344f41647ad1d537f994d17477d893e9e0c524fd48df48c,465085,2026-12-17
+nl23-twin-a.json,https://archive.org/metadata/AMAIAURRALive10112014ZarataMadrid,38778e231e349c21240b69a6384f6f3c19b106dd6905fc461b5d1e2bde1dbc0c,5200,2026-12-17
+nl23-twin-b.json,https://archive.org/metadata/AMAIAURRALive10112014ZarataMadrid_201503,a0ad603c827b9956cf65ac48bc0806b19787df21e86dc9e0f2ac3efb732ffe07,5423,2026-12-17
+nl23-other-a.json,https://archive.org/metadata/deephardnfakecore,223a528b27003fcd4d5938564b58bd4cb44218ceed54ab3fe4d1e1531f570a8b,2334,2026-12-17
+nl23-other-b.json,https://archive.org/metadata/deephardnfakecore_20131023,dc43d33b3e4b7aecc548d50589405102409f67d481599dbced0a274d8ad9e042,55965,2026-12-17

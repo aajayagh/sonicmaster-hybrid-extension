@@ -1,0 +1,485 @@
+{
+  "stage": "mel_response",
+  "protocol": "84b93e6a1f94dcb677f440de939b8a23ccd04347fbb0b80dcbff46fd9f0285f9",
+  "probes": {
+    "geometry": true,
+    "endpoints": true,
+    "isolated": true,
+    "quiet": true,
+    "floor": true
+  },
+  "cases": [
+    {
+      "kind": "silent",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 0.0,
+          "movement": 0.0,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 0.0,
+          "movement": 0.0,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "identity",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 1.1920928955078125e-07,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 1.1920928955078125e-07,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "left",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.500793108421405e-16,
+          "peak": 1.299332683884454,
+          "bound": 3.8982180955045584,
+          "dense": 2.220446049250313e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.065196692943573,
+          "clipped": 0,
+          "low_peak": 4.338462367192629e-11,
+          "low_bound": 6.025343896220149e-11,
+          "low_residual": 1.2368784505947201e-26,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.1639344945504932e-15,
+          "peak": 1.2998793115266818,
+          "bound": 3.8982180955045584,
+          "dense": 6.661338147750939e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06570287048816681,
+          "clipped": 0,
+          "low_peak": 4.33846236719762e-11,
+          "low_bound": 6.025343896220149e-11,
+          "low_residual": 9.90043883881593e-27,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 8.651601155240573e-05,
+      "passed": true
+    },
+    {
+      "kind": "mono",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.504591277321338e-16,
+          "peak": 1.2993326809290953,
+          "bound": 3.8982181050917437,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06556107848882675,
+          "clipped": 0,
+          "low_peak": 1.1473892020303816e-10,
+          "low_bound": 2.0167151444082367e-10,
+          "low_residual": 3.8648812586420737e-26,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.133073660152321e-15,
+          "peak": 1.2997002710301329,
+          "bound": 3.8982181050917437,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06606779992580414,
+          "clipped": 0,
+          "low_peak": 1.1473892020362706e-10,
+          "low_bound": 2.0167151444082367e-10,
+          "low_residual": 1.9800877677251424e-26,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 9.381000936003321e-05,
+      "passed": true
+    },
+    {
+      "kind": "antiphase",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 1.1920928955078125e-07,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 0.0,
+          "peak": 0.0,
+          "bound": 0.0,
+          "dense": 0.0,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 1.1920928955078125e-07,
+          "clipped": 0,
+          "low_peak": 0.0,
+          "low_bound": 0.0,
+          "low_residual": 0.0,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.0,
+      "passed": true
+    },
+    {
+      "kind": "delayed",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.536792584800628e-16,
+          "peak": 1.2993326589865741,
+          "bound": 3.898218105520952,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.058089014142751694,
+          "clipped": 0,
+          "low_peak": 1.2461909340639057e-10,
+          "low_bound": 2.2535026913791078e-10,
+          "low_residual": 3.960175535134365e-26,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.14560895819631e-15,
+          "peak": 1.3035412609592665,
+          "bound": 3.898218105520952,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0587037019431591,
+          "clipped": 0,
+          "low_peak": 1.2461909340700292e-10,
+          "low_bound": 2.2535026913791078e-10,
+          "low_residual": 3.960175535134365e-26,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.00028164150229767487,
+      "passed": true
+    },
+    {
+      "kind": "moving",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.469020912810446e-16,
+          "peak": 1.299332682633044,
+          "bound": 3.8982180928159487,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06858550012111664,
+          "clipped": 0,
+          "low_peak": 3.852619272752974e-11,
+          "low_bound": 5.035170490632607e-11,
+          "low_residual": 8.44464302386898e-27,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.389086098575075e-15,
+          "peak": 1.3001205784506156,
+          "bound": 3.8982180928159487,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0690612941980362,
+          "clipped": 0,
+          "low_peak": 3.852619272757529e-11,
+          "low_bound": 5.035170490632607e-11,
+          "low_residual": 9.502489650588092e-27,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 9.950370033098278e-05,
+      "passed": true
+    },
+    {
+      "kind": "bursts",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.264155341625422e-16,
+          "peak": 1.29933261389356,
+          "bound": 3.8982180997556135,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0691775381565094,
+          "clipped": 0,
+          "low_peak": 6.834621514981451e-11,
+          "low_bound": 8.744198918311296e-11,
+          "low_residual": 9.900438838646262e-27,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 9.299441279488476e-16,
+          "peak": 1.2997604734670938,
+          "bound": 3.8982180997556135,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06988562643527985,
+          "clipped": 0,
+          "low_peak": 6.834621514994592e-11,
+          "low_bound": 8.744198918311296e-11,
+          "low_residual": 8.479934101348228e-27,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.00023493161373696578,
+      "passed": true
+    },
+    {
+      "kind": "tones",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.24805395327704e-16,
+          "peak": 1.2993325662155304,
+          "bound": 3.898218109170913,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0897020697593689,
+          "clipped": 0,
+          "low_peak": 9.695656152178526e-08,
+          "low_bound": 1.470214804481497e-07,
+          "low_residual": 3.967307879337754e-23,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.5249294792683396e-15,
+          "peak": 1.2995125924765318,
+          "bound": 3.898218109170913,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.08970773220062256,
+          "clipped": 0,
+          "low_peak": 9.695656223582386e-08,
+          "low_bound": 1.470214804481497e-07,
+          "low_residual": 3.967307879337754e-23,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.0030137715600872203,
+      "passed": true
+    },
+    {
+      "kind": "noise",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.428414768978493e-16,
+          "peak": 1.2993326868129347,
+          "bound": 3.8982181000623224,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06505534797906876,
+          "clipped": 0,
+          "low_peak": 6.666748369375115e-11,
+          "low_bound": 9.038456846638527e-11,
+          "low_residual": 1.6339627449287743e-26,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.1778943329734598e-15,
+          "peak": 1.2998915845934886,
+          "bound": 3.8982181000623224,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0655098482966423,
+          "clipped": 0,
+          "low_peak": 6.666748369395488e-11,
+          "low_bound": 9.038456846638527e-11,
+          "low_residual": 1.8368840329580366e-26,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.00010023621260519324,
+      "passed": true
+    },
+    {
+      "kind": "overload",
+      "n": 44100,
+      "frames": 87,
+      "rows": {
+        "diagonal": {
+          "residual": 6.437325569130229e-16,
+          "peak": 1.299332534612396,
+          "bound": 3.8982180440966294,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 1.1920928955078125e-07,
+          "movement": 0.08645222336053848,
+          "clipped": 2,
+          "low_peak": 6.573241327618064e-12,
+          "low_bound": 1.2658019229965122e-11,
+          "low_residual": 2.4751097097290695e-27,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.2918362164645418e-15,
+          "peak": 1.2997119344448045,
+          "bound": 3.8982180440966294,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 1.1920928955078125e-07,
+          "movement": 0.08686909824609756,
+          "clipped": 2,
+          "low_peak": 6.573241327619143e-12,
+          "low_bound": 1.2658019229965122e-11,
+          "low_residual": 2.4751097097290695e-27,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 9.53776801899818e-05,
+      "passed": true
+    },
+    {
+      "kind": "wide",
+      "n": 1320960,
+      "frames": 2581,
+      "rows": {
+        "diagonal": {
+          "residual": 6.643497437418784e-16,
+          "peak": 1.2995976664980464,
+          "bound": 3.898963011007335,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.0648915022611618,
+          "clipped": 0,
+          "low_peak": 7.722774002248052e-11,
+          "low_bound": 1.1273742384909208e-10,
+          "low_residual": 1.6959868202343613e-26,
+          "passed": true
+        },
+        "coupled": {
+          "residual": 1.5630973429020623e-15,
+          "peak": 1.3002909846189135,
+          "bound": 3.898963011007335,
+          "dense": 4.440892098500626e-16,
+          "exchange": 0.0,
+          "pcm": 5.960464477539063e-08,
+          "movement": 0.06536434590816498,
+          "clipped": 0,
+          "low_peak": 7.722774002273889e-11,
+          "low_bound": 1.1273742384909208e-10,
+          "low_residual": 2.188497946241081e-26,
+          "passed": true
+        }
+      },
+      "excess": 0.0,
+      "no_op": 0.0,
+      "improvement": 0.00012855918134580522,
+      "passed": true
+    }
+  ],
+  "performance_scored": false,
+  "constructed_only": true,
+  "proposed": null,
+  "passed": true
+}

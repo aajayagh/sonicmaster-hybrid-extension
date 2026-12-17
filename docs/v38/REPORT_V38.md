@@ -534,3 +534,11 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## Kiểm bổ sung khi R35 và R36 đang chạy
 
 [Phân tích trước đo](../../learn/v38_61_mel_after_export.md) cho cận của mức giảm mục tiêu do ghép dải. Hai phép giải có thể cho cùng giá trị ngay cả khi dải chồng lấn. Cận này không chứng minh cải thiện trên dạng sóng. [Screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) đã đóng gói sau khi kiểm đăng ký, chưa cấp lúc 18:07 VN. [Hai kho lưu trữ](SELF_REVIEW_CONCERT_CATALOG.md) chưa đủ căn cứ về độc lập từng bản và điều kiện sử dụng. Giữ hai tập khóa đóng. Chưa có điểm gộp R35 hoặc R36.
+
+## Nguy cơ sai đơn vị xác nhận
+
+Một bản thu có thể xuất hiện ở nhiều mục lưu trữ. Trong [bốn mục kiểm sâu](SELF_REVIEW_NETLABELS.md), một cặp có cùng chữ ký WAVE gốc và hai chữ ký MP3 khác nhau. Không coi hai tệp đó là hai nguồn. Ở khâu thống kê, nếu sắp lại mã đoạn mà để mã bản thu theo thứ tự cũ, tỷ số gộp có thể giữ nguyên dù khoảng tin cậy đổi. [Thiết kế screen22](SELF_REVIEW_SCREEN22_DESIGN.md) kiểm riêng trường hợp này bằng mã dựng. Chưa có tập xác nhận mới hoặc kết luận về cấu hình cuối.
+
+## Kiểm phép giải Mel
+
+[Screen21](SELF_REVIEW_SCREEN21.md) đạt năm phép thử và 24 tổ hợp. So với tổng hàng, mức giảm mục tiêu chuẩn hóa lớn nhất trên nhiễu ngắn và dài lần lượt là 0,000100236 và 0,000128559. Đây là cực đại theo khung trước tổng hợp. Chưa biết hiệu quả với bản thu. Chưa có R37. Phiên dựng share35 đã thu và kiểm đủ 560 đoạn của 80 bản, chưa gộp với hai đối chứng.

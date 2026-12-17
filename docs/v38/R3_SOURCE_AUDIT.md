@@ -260,3 +260,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Mã buổi, địa chỉ và phiên bản
 
 [Kiểm buổi diễn](SELF_REVIEW_CONCERT_CATALOG.md) dựa trên [biên nhận](concert_catalog.json). Arab-Andalusian có 164 mã, 158 hàng có liên kết và 157 tên mục lưu trữ riêng sau kiểm giao thức. Một cặp mã trỏ chung trang. Không suy chiều dài nhạc từ thứ tự chú giải. Saraga có 359 thư mục bài trong 62 thư mục buổi. Thiếu hai tệp checksum bản phối. Nhãn quyền ở kho và tài liệu đi kèm khác nhau. Không tuyển, mở hay chấm nhạc.
+
+## Bản gốc và tệp chuyển đổi của Netlabels
+
+[Kiểm riêng](SELF_REVIEW_NETLABELS.md) từ [hai truy vấn và bốn bản kê](netlabels_catalog.json) ghi nhận 1.075 mục mang liên kết CC0, trong đó 156 mục liệt kê WAVE hoặc một trong hai nhãn FLAC. Một cặp có chữ ký WAVE gốc trùng nhưng MP3 khác nhau. Cặp còn lại có một trang chỉ dẫn sang trang kia. Trường nhãn, loại tệp và tên người tạo chưa xác minh quyền theo bản, nội dung nhạc hoặc độc lập. Không dùng những số này làm cỡ mẫu. Chưa có danh sách xác nhận.

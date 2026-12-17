@@ -1,0 +1,87 @@
+{
+  "id": "screen22",
+  "stage": "fresh_guard_parity",
+  "split": "constructed",
+  "seed": 42,
+  "draws": 10000,
+  "panels": {
+    "r35": "dfa9a03a828a8b956de6b3b0c80a0f0d0b676eff47a2a09b4ac62fd28d7283c7",
+    "r36": "7d76743b8ce8d0e7cc7bcd3177ad9e8c8d8e0ea6a39be10fd412e15621879a78"
+  },
+  "parents": {
+    "screen13": {
+      "protocol": "61254597dfc21751cc7f4f3ca780bc35a1ac66c33eccc6089767c1dd3f020102",
+      "receipt": "4be1d7332097b2bb879ca34b4448b74f4d94fac77c5e5415392b027285e512c9",
+      "result": "341ae78ec85ed3b35221dbd884ea756eb529b8d6459cf6658b013ae8ed57af4f"
+    },
+    "screen19": {
+      "protocol": "40843c83f980d487b9706789cb8935da3e407d24a1a6fa0e0ff76e5fa66cb0cb",
+      "receipt": "72541611be08e5a74cda912335c1d7905a6c3c686173566090bd1e21de5c8f05",
+      "result": "b710296d6de44c893345d698e1e30d258b3e5ee4ffb2f45ff2962544443d7cb7"
+    }
+  },
+  "sizes": [
+    11,
+    40
+  ],
+  "faults": [
+    "arm_swap",
+    "dense_source",
+    "missing_tag",
+    "missing_x",
+    "mutated",
+    "rehashed",
+    "reverb",
+    "source_pin",
+    "sparse_source",
+    "sparse_swap",
+    "wrong_field_order"
+  ],
+  "tolerance": 1e-10,
+  "review": "dbab5cd0b3df0bebb43ff773207cbdc0cf0634c64f41bd566fcb527773733b25",
+  "payload": {
+    "plans.json": "2f9e4710b69783c7b9b1868153671a3364c73a6b1fa77c6c5079eb82d61b16f8",
+    "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+    "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+    "scripts/v38/method10.py": "abaa628dc78a1ccf8d5fbe35aa495364beb77151d118a93def7f53759a15994f",
+    "scripts/v38/frozen_routes.py": "403018d27c25107bdc68f9b1515b116b5bea5e4b66f09ac9c14e8eacec30ac14",
+    "scripts/v38/method28.py": "040520bc5085d2d70c18233a6c72244930fcd6a1d2302c8fbbce7c9dc09baf13",
+    "scripts/v38/panel_join.py": "de22a30acd10c22590970aad13681c87d9c26936d1da55a709f0861585974b6d",
+    "scripts/v38/fresh_panel.py": "d9d267ecc67cf807d9478d0c32187a1b43b5ad6d17c7dcc2f6d7aeea5d209125",
+    "scripts/v38/screen17_worker.py": "8c75c0424db33bc1d7d42d70ac826d77d4fae5b94819482dbf754ef597255f43",
+    "scripts/v38/fresh_panel31.py": "b1554c43cb7b212cfb04a603300e08c29ebbc66fdf511b3ef0dc1b22929a037c",
+    "scripts/v38/fresh_panel32.py": "9176b3c78773d374092ceed7986c3af4ff52ce8aaca55fb59d7722ad10f45758",
+    "scripts/v38/fresh_panel34.py": "6e3ab4fe0285b9749f0e3fd4cbd6142d4c3a3b543ba0ce188bde048ae2da53f5",
+    "scripts/v38/fresh_panel35.py": "ad81bca484e0cd3c39103a623222367dd3501b3e36e37737fa029339a71c9e14",
+    "scripts/v38/fresh_panel36.py": "da9e4ee295e21308c556aaa57cdf60acd90560d27713801a217e29a3f2a3c7e0",
+    "scripts/v38/sealed_outputs.py": "a10cf88a57d4889a40955be3d7a855f645185909c074109f3972f3e7cb37c810",
+    "scripts/v38/attribute_panel.py": "126eb81d2460cef045239aa6de32bd17305f7677152bf8251353068d454de4da",
+    "scripts/v38/fresh_attributes.py": "f7b641cf590e86b46119e0e60d56980624ceea5139108fdb437d98feaaea21bf",
+    "scripts/v38/screen22_worker.py": "71b5dc2829410d91c8c2f3af6a02e928bdd3bf5407f3c37ade518423ac390d32",
+    "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+    "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536"
+  },
+  "clean_manifest": "2f9e4710b69783c7b9b1868153671a3364c73a6b1fa77c6c5079eb82d61b16f8",
+  "generator": {
+    "scripts/extension/v5_plan_dev_stats.py": "c874dd74cf0802df3f9bfdf9a283f9c744bbbafe0d4fdd7db8eb67e6ba87f190",
+    "scripts/v37/build_recovery.py": "14bdc77b8d8d8846eed43d29cee2b2b7251d01984f512acde98f3ee5434e1dff"
+  },
+  "purpose": "Verify the same clip, source and frozen recipient in the dense and sparse tables of both registered panels even when each producer uses a different ordering.",
+  "design": "Seven synthetic keys per source, interleaved sources, shuffled roster, independent column permutations. Use tied dummy predictors and four signed modulation values. Check all direct systems, global ranks and switches explicitly, and compare remaining policies with the canonical R29 implementation. Only after assignment generate 15 sparse tags, including zero, nine and ten observations, a threshold equality, reverb only and a singular omission.",
+  "oracle": "For X, A0, M0, R1_matched_k0, R1_matched_k5, rise28, reverse28 and the last direct system, sum integer codes by original source. Resample totals with replacement using 10000 draws at seed 42. Recompute the ratio, every source deletion, missing denominators, eligibility and BCa 95% limits via midranks and interpolated order statistics.",
+  "decision": "All four cases must pass. Require exact rows, endpoints, status and omission identities, rejection of every listed fault and at most 1e-10 absolute error on finite ratios and limits. Any failed assertion or missing case prevents technical clearance. No performance claim, candidate selection, development recording, real weights or independent confirmation.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "ref": "maitvng/sc203-v38-screen22-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T18:25:11+07:00"
+}

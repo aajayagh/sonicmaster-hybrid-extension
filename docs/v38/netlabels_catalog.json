@@ -1,0 +1,185 @@
+{
+  "source_sha256": {
+    "nl23-meta.json": "fe97939c68ddb9a18d4ac9f07a5d93cdf6795526fcf2142fb7483388b87cb263",
+    "nl23-all.json": "79b9fff2b80d944a9344f41647ad1d537f994d17477d893e9e0c524fd48df48c",
+    "nl23-flac.json": "eca73e2a79fa5ba280d3577794d5f03ab5bdecf8632d29614b632476a2b3959e",
+    "nl23-twin-a.json": "38778e231e349c21240b69a6384f6f3c19b106dd6905fc461b5d1e2bde1dbc0c",
+    "nl23-twin-b.json": "a0ad603c827b9956cf65ac48bc0806b19787df21e86dc9e0f2ac3efb732ffe07",
+    "nl23-other-a.json": "223a528b27003fcd4d5938564b58bd4cb44218ceed54ab3fe4d1e1531f570a8b",
+    "nl23-other-b.json": "dc43d33b3e4b7aecc548d50589405102409f67d481599dbced0a274d8ad9e042"
+  },
+  "history_sha256": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+  "groups": {
+    "all": {
+      "items": 1075,
+      "missing_date": 484,
+      "missing_creator": 223,
+      "distinct_creator_keys": 425,
+      "empty_title_key": 1,
+      "repeated_title_sets": 2,
+      "metadata_and_torrent_only": 2,
+      "scheme": {
+        "http": 1043,
+        "https": 32
+      },
+      "advertised_formats": {
+        "Flac": 147,
+        "24bit Flac": 4,
+        "WAVE": 137
+      },
+      "title_check": {
+        "train": {
+          "sources": 420,
+          "credited": 416,
+          "title_pairs": 0,
+          "artist_pairs": 7,
+          "both_pairs": 0,
+          "both_rows": 0
+        },
+        "validation": {
+          "sources": 80,
+          "credited": 78,
+          "title_pairs": 0,
+          "artist_pairs": 0,
+          "both_pairs": 0,
+          "both_rows": 0
+        }
+      }
+    },
+    "flac": {
+      "items": 150,
+      "missing_date": 51,
+      "missing_creator": 35,
+      "distinct_creator_keys": 83,
+      "empty_title_key": 0,
+      "repeated_title_sets": 1,
+      "metadata_and_torrent_only": 0,
+      "scheme": {
+        "https": 6,
+        "http": 144
+      },
+      "advertised_formats": {
+        "Flac": 147,
+        "24bit Flac": 4,
+        "WAVE": 131
+      },
+      "title_check": {
+        "train": {
+          "sources": 420,
+          "credited": 416,
+          "title_pairs": 0,
+          "artist_pairs": 2,
+          "both_pairs": 0,
+          "both_rows": 0
+        },
+        "validation": {
+          "sources": 80,
+          "credited": 78,
+          "title_pairs": 0,
+          "artist_pairs": 0,
+          "both_pairs": 0,
+          "both_rows": 0
+        }
+      }
+    },
+    "wave_or_flac": {
+      "items": 156,
+      "missing_date": 53,
+      "missing_creator": 36,
+      "distinct_creator_keys": 84,
+      "empty_title_key": 0,
+      "repeated_title_sets": 1,
+      "metadata_and_torrent_only": 0,
+      "scheme": {
+        "https": 6,
+        "http": 150
+      },
+      "advertised_formats": {
+        "Flac": 147,
+        "24bit Flac": 4,
+        "WAVE": 137
+      },
+      "title_check": {
+        "train": {
+          "sources": 420,
+          "credited": 416,
+          "title_pairs": 0,
+          "artist_pairs": 2,
+          "both_pairs": 0,
+          "both_rows": 0
+        },
+        "validation": {
+          "sources": 80,
+          "credited": 78,
+          "title_pairs": 0,
+          "artist_pairs": 0,
+          "both_pairs": 0,
+          "both_rows": 0
+        }
+      }
+    }
+  },
+  "pairs": {
+    "twin": {
+      "ids": [
+        "AMAIAURRALive10112014ZarataMadrid",
+        "AMAIAURRALive10112014ZarataMadrid_201503"
+      ],
+      "counts": {
+        "derivative/Flac": {
+          "first": 1,
+          "second": 1,
+          "same_size": 1,
+          "shared_signatures": 1
+        },
+        "derivative/Ogg Vorbis": {
+          "first": 1,
+          "second": 1,
+          "same_size": 0,
+          "shared_signatures": 0
+        },
+        "derivative/VBR MP3": {
+          "first": 1,
+          "second": 1,
+          "same_size": 1,
+          "shared_signatures": 0
+        },
+        "original/WAVE": {
+          "first": 1,
+          "second": 1,
+          "same_size": 1,
+          "shared_signatures": 1
+        }
+      },
+      "same_title": true,
+      "same_creator": false
+    },
+    "other": {
+      "ids": [
+        "deephardnfakecore",
+        "deephardnfakecore_20131023"
+      ],
+      "counts": {
+        "derivative/Ogg Vorbis": {
+          "first": 0,
+          "second": 30,
+          "same_size": 0,
+          "shared_signatures": 0
+        },
+        "original/VBR MP3": {
+          "first": 0,
+          "second": 30,
+          "same_size": 0,
+          "shared_signatures": 0
+        }
+      },
+      "same_title": true,
+      "same_creator": true
+    }
+  },
+  "audio_opened": false,
+  "rights_cleared": false,
+  "stereo_verified": false,
+  "cohort_selected": false,
+  "scope": "Item-level index labels. Original and derivative file descriptions checked only for both repeated nonempty title keys. No verification of file bytes or rights."
+}

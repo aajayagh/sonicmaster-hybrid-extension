@@ -121,3 +121,9 @@ Bốn [kiểm thử](../../scripts/v38/test_fresh_panel32.py) kiểm thành ph�
 ## Đối chứng cùng năng lượng hiệu chỉnh
 
 [Kế hoạch R36](../../scripts/v38/fresh_panel36.py) có 213 hệ, gồm 72 đầu ra trực tiếp và 141 luật cũ. Mã danh sách `7d76743b8ce8d0e7cc7bcd3177ad9e8c8d8e0ea6a39be10fd412e15621879a78`. Giữ riêng thứ tự R35 nếu share35 được xem xét. Với R36, cả ba hệ R35 là đối chứng nên cần giữ bộ hệ số của chúng. Hai phép dựng mới không đọc bộ hệ số đó. [Kiểm thứ tự và chữ ký](../../scripts/v38/test_fresh_panel36.py) bác việc dùng lại chữ ký R35. Đây là kiểm thiết kế. Chưa xử lý âm thanh xác nhận.
+
+## Cùng thứ tự cho mã đoạn, bản thu và phép chọn
+
+[Phần ghép mới](../../scripts/v38/fresh_attributes.py) giữ riêng hai mã băm của danh mục. Đầu vào phải đúng cả mã đoạn và thứ tự bản thu gốc. Sau khi khóa quyết định, lấy từng cặp mã đoạn và bản thu rồi sắp theo mã đoạn. Các bảng dày theo [VerifiedOutputs](../../scripts/v38/sealed_outputs.py) và thưa theo [AttributePanel](../../scripts/v38/attribute_panel.py) cùng dựa trên danh sách chuẩn và chữ ký bao gồm danh mục gốc, kế hoạch và quyết định. Mã bản thu lấy từ danh mục, không tách chuỗi tên đoạn. Phải lưu biên nhận của bên xuất độc lập với các giá trị truyền đi và bảo toàn liên kết đến bản thu gốc.
+
+[Phản biện trước đo](SELF_REVIEW_SCREEN22_DESIGN.md) nêu lý do cần kiểm lại nhóm lấy mẫu dù tổng điểm có thể đúng. Chỉ nhận nhãn sau khi chốt các đích. Dùng đúng một bảng lỗi X. Các nhãn vang không có cột lỗi vẫn được ràng buộc. [Giao thức dựng](../../artifacts/10_extension/v5/post_c3b/screen22/protocol.json) tách khỏi R2 và R3. Không sao chép mặt nạ hoặc nhãn cũ sang tập mới. Chưa áp dụng cho một bản thu mới.

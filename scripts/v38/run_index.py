@@ -473,6 +473,8 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen19':
             kind='output_binding'
+        if name=='screen22':
+            kind='fresh_guard_parity'
         if name=='screen21':
             kind='mel_response'
         if name=='screen20':
@@ -649,6 +651,31 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen22':
+            from .screen22_audit import verify_result
+            check(cfg['stage']==kind and cfg['compute']==dict(owners=['maitvng'],
+                  ref='maitvng/sc203-v38-screen22-r1',jobs=1,cpu_hours_max=1,gpu_hours_max=0,
+                  private=True,internet=False,kernel_sources=[],dataset_sources=[]),'screen22 scope')
+            check(rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref'] and rec['proof']['revision']==reg
+                  and rec['proof']['payload']==sha and rec['proof']['role']==kind
+                  and rec['proof']['elapsed']==rec['cpu_worker_wall_seconds']<=3600,'screen22 execution')
+            check(set(cfg['parents'])=={'screen13','screen19'},'screen22 parents')
+            for parent in cfg['parents']:
+                for key in ('protocol','receipt','result'):
+                    check(cfg['parents'][parent][key]==record(BASE+'/'+parent+'/'+key+'.json')[2],
+                          'screen22 provenance')
+            path='docs/v38/SELF_REVIEW_SCREEN22_DESIGN.md'
+            check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==cfg['review'],'screen22 design')
+            check(cfg['payload']['scripts/v37/frozen_stats.py']==
+                  record(BASE+'/screen13/protocol.json')[0]['payload']['scripts/v37/frozen_stats.py'],
+                  'screen22 fixed statistics')
+            check(set(cfg['generator'])=={'scripts/extension/v5_plan_dev_stats.py',
+                  'scripts/v37/build_recovery.py'},'screen22 generator')
+            for path,h in {**cfg['payload'],**cfg['generator']}.items():
+                if path not in ('plans.json','scripts/v37/frozen_stats.py'):
+                    check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==h,'screen22 code')
+            check(verify_result(result,cfg,registration) is result['passed'],'screen22 technical result')
         if name=='screen21':
             from .screen21_audit import verify_result,verify_preflight
             draft,initial_rev,initial_hash=record(root+'/protocol.json')

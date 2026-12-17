@@ -323,3 +323,7 @@ Hoàn thành gộp và phản biện R35 trước. Trong lúc R35 chạy, chỉ 
 ## Kiểm cơ chế trước khi chọn hướng kế tiếp
 
 Giữ ưu tiên R35 và R36. [Phân tích đường bao](../../learn/v38_61_mel_after_export.md) tách lỗi dự báo của bản sạch, mức giảm mục tiêu của lệnh và lỗi đo lại sau PCM24. Nếu còn cần hướng mới và screen21 qua kỹ thuật, trước hết kiểm khả năng phân biệt hai phép giải với cùng dự báo. Chỉ mở phép học sau đăng ký, không sửa đối chứng hoặc chọn theo tiến độ. Đối với R3, ưu tiên danh mục có thông tin gốc của bản phối, điều kiện quyền và phiên thu độc lập. [Kiểm mã buổi](SELF_REVIEW_CONCERT_CATALOG.md) không cấp quyền sử dụng hai tập được kiểm.
+
+## Kiểm phép ghép trong lúc dựng R35 và R36
+
+Chỉ khi không chiếm chỗ của hai phép tổng hợp và sau screen21, thực hiện [screen22](SELF_REVIEW_SCREEN22_DESIGN.md) trên mã dựng với hai danh sách đã khóa. Cần kết luận về tính đúng của thứ tự nguồn, tỷ số và khoảng tin cậy trước khi dùng bảng mới. Kiểm riêng các thống kê không thể xác nhận nguồn thuộc đúng bản phối hoặc người thu. [Đối chiếu Netlabels](SELF_REVIEW_NETLABELS.md) phát hiện một cặp bản gốc trùng với hai mã tệp chuyển đổi khác nhau. Kiểm nguồn cần nối cả cây tệp gốc, thông tin từng bản và điều kiện sử dụng.

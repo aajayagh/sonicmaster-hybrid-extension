@@ -427,5 +427,9 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 
 | Câu hỏi | Phạm vi | Kết luận và dữ liệu đã chạm |
 |---|---|---|
-| Có thể giải lệnh dB với các tam giác chồng lấn và đối chiếu nghiệm dày không? | [Thiết kế](SELF_REVIEW_SCREEN21_DESIGN.md) và [kiểm trước chạy](SELF_REVIEW_SCREEN21_PREFLIGHT.md), 12 tín hiệu dựng × 2 phép giải, năm phép thử riêng. | Chưa chạy hay tính điểm. Không có bản nhạc, phiên nguồn, kho dữ liệu hoặc KTC. Không thêm ứng viên và không tính vào các vòng phát triển. |
+| Có thể giải lệnh dB với các tam giác chồng lấn và đối chiếu nghiệm dày không? | [Thiết kế](SELF_REVIEW_SCREEN21_DESIGN.md) và [kiểm trước chạy](SELF_REVIEW_SCREEN21_PREFLIGHT.md), 12 tín hiệu dựng × 2 phép giải, năm phép thử riêng. | [Đã kiểm](SELF_REVIEW_SCREEN21.md) 24/24 trường hợp, năm phép thử, chênh nghiệm dày tối đa 6,66134 × 10⁻¹⁶. Không có bản nhạc, phiên nguồn, kho dữ liệu hoặc KTC. Không thêm ứng viên và không tính vào các vòng phát triển. |
 | Có thể coi từng lượt của 76 bài JazzSAMBA là một nguồn xác nhận khác nhau không? | [Đối chiếu danh mục](ensemble_catalog.json), hai cách thu, sáu đội hình. Chỉ đọc gói metadata và tài liệu. | Hai nhạc công chung ở mọi bài. Chưa xác nhận quyền từng bản hoặc tính độc lập. Không có số đo âm thanh hoặc KTC, chưa tuyển R3. |
+
+### Đơn vị xác nhận và cơ chế ghép
+
+[Netlabels](SELF_REVIEW_NETLABELS.md) có hai mục trùng tệp WAVE dù MP3 khác mã băm. Chỉ đối chiếu danh mục, chưa xét chọn bản thu. [Screen22](SELF_REVIEW_SCREEN22_DESIGN.md) đăng ký kiểm danh sách 211 và 213 hệ với mã số dựng. Chưa có đo hoặc xác nhận độc lập.
