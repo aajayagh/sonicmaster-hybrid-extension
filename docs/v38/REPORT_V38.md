@@ -530,3 +530,7 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## Rà soát trước khi có kết quả gộp
 
 [Screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) chỉ kiểm khả năng thực hiện một lệnh thay đổi phổ trên tín hiệu dựng. Đã tách tác dụng của mức tham chiếu khỏi kiểm tổng hàng ở công suất rất nhỏ trước khi đo. [Bộ xuất R36](../../scripts/v38/agreement_tables.py) đọc được các trường giả lập của phép so cùng năng lượng, có kiểm trật tự quyết định R35. Phải thử bằng kết quả thật sau phản biện. Không tính các ca kiểm mã vào thí nghiệm. [Kiểm danh mục](SELF_REVIEW_ENSEMBLE_CATALOG.md) ghi nhận mọi bài JazzSAMBA dùng chung hai người chơi và quyền từng tác phẩm chưa được xác minh. Không mở bản thu.
+
+## Kiểm bổ sung khi R35 và R36 đang chạy
+
+[Phân tích trước đo](../../learn/v38_61_mel_after_export.md) cho cận của mức giảm mục tiêu do ghép dải. Hai phép giải có thể cho cùng giá trị ngay cả khi dải chồng lấn. Cận này không chứng minh cải thiện trên dạng sóng. [Screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) đã đóng gói sau khi kiểm đăng ký, chưa cấp lúc 18:07 VN. [Hai kho lưu trữ](SELF_REVIEW_CONCERT_CATALOG.md) chưa đủ căn cứ về độc lập từng bản và điều kiện sử dụng. Giữ hai tập khóa đóng. Chưa có điểm gộp R35 hoặc R36.

@@ -319,3 +319,7 @@ Hoàn thành gộp và phản biện R35 trước. Trong lúc R35 chạy, chỉ 
 1. Ưu tiên thu và gộp R35. Chỉ gộp R36 sau khi xét R35 và kiểm trên origin. Kiểm bộ xuất từng vòng trên chứng cứ Git và khớp phương pháp KTC FAD trước khi viết kết luận.
 2. Dùng duy nhất chỗ CPU còn thừa cho [screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) sau khi đẩy và kiểm đăng ký. Nếu một phép thử trượt, giữ kết quả và phân biệt lỗi cài đặt với hạn chế phương pháp. Không đổi tiêu chí. Dù đạt cũng phải đăng ký R2 riêng cho mọi phép thử trên nhạc.
 3. Chưa chọn JazzSAMBA. Kiểm mã buổi biểu diễn và quyền qua danh mục riêng của Saraga và Arab-Andalusian. Kiểm tra tuyên bố gốc về loại kênh và bản phát hành trước mọi suy luận về cỡ tập. Không mở âm thanh.
+
+## Kiểm cơ chế trước khi chọn hướng kế tiếp
+
+Giữ ưu tiên R35 và R36. [Phân tích đường bao](../../learn/v38_61_mel_after_export.md) tách lỗi dự báo của bản sạch, mức giảm mục tiêu của lệnh và lỗi đo lại sau PCM24. Nếu còn cần hướng mới và screen21 qua kỹ thuật, trước hết kiểm khả năng phân biệt hai phép giải với cùng dự báo. Chỉ mở phép học sau đăng ký, không sửa đối chứng hoặc chọn theo tiến độ. Đối với R3, ưu tiên danh mục có thông tin gốc của bản phối, điều kiện quyền và phiên thu độc lập. [Kiểm mã buổi](SELF_REVIEW_CONCERT_CATALOG.md) không cấp quyền sử dụng hai tập được kiểm.

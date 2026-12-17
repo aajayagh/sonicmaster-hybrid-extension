@@ -1,0 +1,100 @@
+{
+  "source_sha256": {
+    "concert22-index.json": "7d6ba82d8641705262a8e5c9b07bca260e4c5820d3faa56523b3ff0d5d084fa3",
+    "concert22-doi.json": "54582e5f4d334dd60b30b88a8da2c99adfed9e9149ad6f1592ec7aa2c3250700",
+    "concert22-164.zip": "feedf584d2973fb8b69336a05e511712e44ef645fa7e70c3c63c48cb0ca7b04f",
+    "concert22-brihi.json": "09469122823ed302c4d2c67bf1b5505a06d5eff07a39912f4b32fb97ca42fcb1",
+    "concert22-saraga.json": "ccaaa2f1bd2f52510195503297a3c73323e6d23c3c25cc5199aeca55a8b5f047",
+    "concert22-saraga-head.json": "f836834158fa33fa2e62418efe380e8abe2e118cb488e38950a31770a8f6b78d",
+    "concert22-saraga-root.json": "59aed77806ff5e0d390a4c67a5f52bba3df31cd4042e516c2fd7fa518fd64846",
+    "concert22-saraga-contents.json": "6c2905fc94a133e120dbcd3b5de4eafe11721beca280de1bd0a604235f10865c",
+    "concert22-saraga-tree.json": "5f290e147447fbed7d4e43c5c06eacdfc390eec31693d1337a8fedea94e992b0",
+    "concert22-saraga-readme.md": "c4deedd8eb3d9e5e7654e842aca50a878aad00a7f4f109785a152f87c7f86ede",
+    "concert22-saraga-license.md": "042353a4017c762c551db4f0646c0b893f3f3a205216cc012bf6ecaf27a0c0f3"
+  },
+  "prior_sha256": "2aed707fb6cf26feef704f752f58fd88fbf81ddaf843110738692ccdfcdaa00d",
+  "metadata_release": {
+    "doi": "10.5281/zenodo.1299215",
+    "concept": "10.5281/zenodo.1299214",
+    "zenodo_version": "2.0",
+    "datacite_version": null,
+    "identical_title": false,
+    "date": "2018-06-27",
+    "label": "cc-by-4.0",
+    "uri": "https://creativecommons.org/licenses/by/4.0",
+    "files": 1
+  },
+  "andalus": {
+    "mbids": 164,
+    "unique_titles": 82,
+    "unlinked": 6,
+    "linked": 158,
+    "distinct_raw": 158,
+    "scheme_counts": {
+      "https": 122,
+      "http": 22,
+      "missing": 14
+    },
+    "archive_items": 157,
+    "sections": 847,
+    "out_of_order": 100,
+    "last_not_max": 99,
+    "sorted_overlaps_s": {
+      "a0245446-e4eb-40f4-bc43-6daa190eb97d": [
+        1
+      ]
+    },
+    "repeated_item": "BrihiOrchestra_RTM1960s_QuddamRasdDayl",
+    "linked_mbids": {
+      "6021ce1e-7117-45de-8e49-71f94b0572af": {
+        "sections": 7,
+        "unsorted": true,
+        "last_not_max": true,
+        "overlaps": [],
+        "latest_end_s": 2632
+      },
+      "c2560f5e-e040-40ca-a390-72ed1ecd0792": {
+        "sections": 5,
+        "unsorted": true,
+        "last_not_max": true,
+        "overlaps": [],
+        "latest_end_s": 2629
+      }
+    },
+    "original_mp3_seconds": "2630.09",
+    "ogg_derivative": true,
+    "licenseurl_field": false
+  },
+  "saraga": {
+    "branches": {
+      "carnatic": {
+        "song_folders": 251,
+        "session_folders": 26,
+        "distinct_suffixes": 24,
+        "most_songs_one_folder": 18,
+        "mix_md5_files": 249,
+        "missing_mix_md5": 2,
+        "multitrack_md5_folders": 168
+      },
+      "hindustani": {
+        "song_folders": 108,
+        "session_folders": 36,
+        "distinct_suffixes": 11,
+        "most_songs_one_folder": 15,
+        "mix_md5_files": 108,
+        "missing_mix_md5": 0,
+        "multitrack_md5_folders": 0
+      }
+    },
+    "distinct_mix_checksum_blobs": 357,
+    "commit": "bd103295689ad11a5ed19038b7469e91b5c3c124",
+    "tree": "6ffb2d903ba6b231888ab0d102a37fa42a6c6da7",
+    "git_audio_label": "cc-by-nc-4.0",
+    "zenodo_label": "cc-by-nc-sa-4.0"
+  },
+  "audio_opened": false,
+  "rights_cleared": false,
+  "stereo_verified": false,
+  "cohort_selected": false,
+  "scope": "Shared identifiers, timestamps, credits and license labels are checks on metadata. Checksums are counted by Git blob ID. No claims of performance independence or audio identity."
+}

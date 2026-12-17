@@ -418,3 +418,12 @@ concert22-saraga-tree.json,https://api.github.com/repos/MTG/saraga/git/trees/6ff
 concert22-164.zip,https://zenodo.org/api/records/1299215/files/arab-andalusian_metadata_v2.zip/content,feedf584d2973fb8b69336a05e511712e44ef645fa7e70c3c63c48cb0ca7b04f,51402,2026-12-17
 concert22-saraga-head.json,https://api.github.com/repos/MTG/saraga/commits/master,f836834158fa33fa2e62418efe380e8abe2e118cb488e38950a31770a8f6b78d,8875,2026-12-17
 concert22-saraga-root.json,https://api.github.com/repos/MTG/saraga/git/trees/3c9a29cc02c6d1b9e2d3f2d5399c84e25e822e80,59aed77806ff5e0d390a4c67a5f52bba3df31cd4042e516c2fd7fa518fd64846,2031,2026-12-17
+concert22-brihi.json,https://archive.org/metadata/BrihiOrchestra_RTM1960s_QuddamRasdDayl,09469122823ed302c4d2c67bf1b5505a06d5eff07a39912f4b32fb97ca42fcb1,4037,2026-12-17
+mel22-deep.json,https://api.crossref.org/works/10.1109/TASLP.2014.2364452,ca518fb6c5c667b1b83c68922a6bf1071b34099c8c948fab3becf29020516195,10174,2026-12-17
+mel22-cr.json,"https://api.crossref.org/works?query.title=masking%20mapping%20targets%20speech%20enhancement%20deep%20neural%20networks&rows=6&select=DOI,title,author,published,abstract",0a71b974fa5ce94e47d8418ccb97ce72c2c71a5086521fa2b67c29fabfd9e6b7,5178,2026-12-17
+mel22-dct.py,https://raw.githubusercontent.com/librosa/librosa/0.11.0/librosa/core/spectrum.py,51d6700fb515c380e1094223c96f795295689394e2d2837821a68787eed217b7,100040,2026-12-17
+mel22-torch.py,https://raw.githubusercontent.com/pytorch/pytorch/v2.11.0/torch/functional.py,c026078d6391d9a45cc30f377fac7d375e06ff14b61596688477047baf412c1f,88759,2026-12-17
+sps22-authors.html,https://signalprocessingsociety.org/events/conference-workshop-author-resources,69c7689bf05f0ae27acf425f178a471325f32b064a2d61a5b47a8e0affb8d0c7,120988,2026-12-17
+sps22-official.html,https://2027.ieeeicme.org/,9b0037aad1df049352464ebab0f5840b6ab2aff6f3f592fc1641c0914507d8b8,280648,2026-12-17
+sps22-faq.html,https://2027.ieeeicme.org/about/general-faq,d0929b5f33ea2ab8fd9d733f2294dc9b29031182a850cb2a5b803f7caedc6eb6,162476,2026-12-17
+mel22-torch-release.json,https://api.github.com/repos/pytorch/pytorch/releases/tags/v2.11.0,a615135c9294acc52dfb9a130fd0b2849fc102f3fa735eaabeb7da1ce5f668bd,68284,2026-12-17
