@@ -159,6 +159,16 @@ def method_dimensions(spec):
                 MomentWindow=window, MomentHop=hop, MomentPad=pad)
 
 
+def fad_fallback(row):
+    """Keep the pseudovalue center separate from the raw pooled difference in Table 74."""
+    require(row['method']=='paired delete-group jackknife t' and row['groups']==20
+            and row['valid_draws']==10000 and finite(row['jackknife_estimate']), 'FAD method')
+    low, high = limits(row['ci95'])
+    require(low is not None and low <= row['jackknife_estimate'] <= high, 'FAD center')
+    return dict(MomentFADGroups=row['groups'], MomentFADJack=fmt(row['jackknife_estimate'],6),
+                MomentFADJackCI=interval_item(row,'ci95',6))
+
+
 def append(macros, load, ledger):
     review_hash('r34')
     trace('r34')
@@ -166,6 +176,7 @@ def append(macros, load, ledger):
     history(spec,data,rec,changes,load,ledger)
     values, files = describe(spec,data,rec)
     values.update(method_dimensions(spec))
+    values.update(fad_fallback(data['paired_contrasts'][CANDIDATE+'_minus_A0']['fad_clap']))
     counts = spec['counting']
     require(not macros.keys() & values.keys() and
             macros['LedgerRegistered']==counts['registered'] and

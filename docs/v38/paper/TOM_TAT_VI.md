@@ -1,6 +1,6 @@
 # Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 44 ứng viên thuộc 18 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 45 ứng viên thuộc 19 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
 
 ## Vì sao chưa chọn?
 
@@ -48,15 +48,15 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 ## Độ chắc chắn và phần chưa có
 
-Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R34, có 29 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 194 trong 217 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra nên giữ lại cả 20, không xét chọn. Ba phương án [R34](../SELF_REVIEW_R34_DESIGN.md) đang được chấm. Chỉ lapped34 được xét làm ứng viên. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R34, có 29 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 197 trong 217 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra nên giữ lại cả 20, không xét chọn. Trong ba phương án ở [R34](../SELF_REVIEW_R34.md), chỉ lapped34 được xét làm ứng viên. Hai phương án còn lại là đối chứng. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
 [R25](../SELF_REVIEW_R25.md) kiểm thêm lựa chọn trả lại âm thanh suy hao X. Cả bốn cận dương đều còn dương. Với n100k5, lợi thế ở cùng PQ giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Không có ứng viên nào đạt đồng thời. Bảng 45 và tệp Input_policies.csv kèm phụ lục ghi kết quả. [Kiểm thêm trên Val](../SELF_REVIEW_SCREEN06.md) cho thấy cả 133 quy tắc giữ nguyên quyết định khi tính lại sáu cột đầu vào từ nhạc.
 
 [R27](../SELF_REVIEW_R27.md) kiểm độ nhạy khi cả PQ và SSIM có sai số. Với X, 18/37 ứng viên luôn có hỗn hợp cùng PQ trong miền đã dựng. Trong bốn trường hợp ở Bảng 45, chỉ n100k5 và h100k5 còn cận dương. g100k5 có thể mất đối chứng cùng PQ, còn f100k5 có miền chênh đi qua 0. Xem Bảng 46 và Projection_policies.csv. Đây là phân tích bổ sung sau khi đã biết R25. Không thay luật chọn hoặc coi là xác nhận mới.
 
-[R30](../SELF_REVIEW_R30.md) so từng ứng viên trong 42 ứng viên đầu với 197 hệ còn lại. Giữ độ rộng khoảng theo danh sách lớn hơn mà vẫn dùng đối chứng cũ thì hai cận dưới vẫn dương. Khi mở rộng đối chứng, chênh SSIM của n100k5 chuyển từ +0,003340 xuống −0,002426, còn h100k5 từ +0,002747 xuống −0,001233. Cả hai vẫn ghép được PQ. Bảng 63 và 64 cho thấy danh sách đối chứng có thể đổi kết luận ngay cả khi vẫn so ở cùng mức chất lượng dự đoán.
+[R30](../SELF_REVIEW_R30.md) so từng ứng viên trong 42 ứng viên đầu với 197 hệ còn lại. Giữ độ rộng khoảng theo danh sách lớn hơn mà vẫn dùng đối chứng cũ thì hai cận dưới vẫn dương. Khi mở rộng đối chứng, chênh SSIM của n100k5 chuyển từ +0,003340 xuống −0,002426, còn h100k5 từ +0,002747 xuống −0,001233. Cả hai vẫn ghép được PQ. Bảng 6 ở bài chính và Bảng 63–64 của phụ lục cho thấy danh sách đối chứng có thể đổi kết luận ngay cả khi vẫn so ở cùng mức chất lượng dự đoán.
 
-## Sáu ứng viên ngoài nhóm đã kiểm độ nhạy ở R27
+## Tám ứng viên ngoài nhóm đã kiểm độ nhạy ở R27
 
 | Ứng viên | Chênh SSIM ở cùng PQ [KTC 95%] | Vì sao chưa chọn |
 |---|---|---|
@@ -66,6 +66,8 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 | [shape23](../SELF_REVIEW_R23.md) | +0,000136 [−0,000212, +0,001042] | Qua mọi ngưỡng tuyệt đối. Khoảng tin cậy vẫn chứa 0 khi so với 188 đối chứng |
 | [project29](../SELF_REVIEW_R29.md) | +0,001639 [+0,000311, +0,002902] | Trượt clip 0,189428 so với ngưỡng 0,05 |
 | [joint31](../SELF_REVIEW_R31.md) | −0,001817 [−0,002783, −0,001111] | Trượt clip 0,376946 và có chênh âm ở cả 80 lần bỏ từng bản |
+| [common32](../SELF_REVIEW_R32.md) | −0,000014 [−0,000523, +0,000014] | Trượt clip 0,323812 và khoảng chứa 0 |
+| [lapped34](../SELF_REVIEW_R34.md) | −0,000255 [−0,000483, −0,000152] | Trượt clip 0,108033 và chênh âm ở cả 80 lần bỏ từng bản |
 
 Phép chiếu của project29 làm ma trận stereo gần tín hiệu nền hơn so với free29, nhưng sai số hiệp phương sai và độ rộng so với bản sạch đều tăng. Độ gần với tín hiệu nền có thể giữ cả sai số sẵn có. Tỷ số clip ở đây dùng sai số độ phẳng phổ. Chỉ khi bỏ bản có đóng góp lớn nhất vào mẫu số thì tỷ số mới đạt. Giữ đủ 80 bản trong đánh giá.
 
@@ -87,6 +89,12 @@ R31 đã học trên 2.940 đoạn của 420 bản SonicMaster trong 10 epoch. M
 
 So với A0, PQ thay đổi −0,033379 và SSIM tăng 0,203154. Khi ghép cùng PQ với 204 đối chứng, chênh SSIM còn −0,000014 [−0,000523, +0,000014]. Tỷ số clip là 0,323812 trên 96 đoạn thuộc 63 bản, vượt trần 0,05. Trong 80 lần bỏ lần lượt từng bản để kiểm tra độ nhạy, không lần nào cùng đạt các ngưỡng điểm và có chênh dương. Giữ mọi bản và không đề cử common32. Xem Bảng 68 đến 71, [các hệ](generated/r32_policies.csv) và [các phép đo ghép](generated/r32_diagnostics.csv).
 
-Bảy ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+## Giữ đặc trưng của bản nền có đưa âm thanh gần bản sạch hơn?
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_PHASE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[R34](../SELF_REVIEW_R34.md) điều chỉnh free29 để giữ năng lượng và quan hệ giữa hai kênh của b100k5 trên từng khối. Khi đo lại sau xuất, khoảng cách đến b100k5 giảm 0,0520914 còn khoảng cách đến bản sạch tăng 0,0016489. Mỗi phép đo chia cho năng lượng của bản tham chiếu tương ứng. Không so trực tiếp hai độ lớn hoặc suy ra chất lượng nghe.
+
+Với 205 đối chứng cũ, lợi thế ước tính là +0,000259 [−0,000470, +0,000834]. Khi thêm energy34 và direct34, chênh chuyển sang âm dù vẫn ghép được PQ ở cả 10.000 lượt. Cận dưới vốn đã âm trước khi thêm hai đối chứng. Tỷ số clip dùng sai số độ phẳng phổ trên 96 đoạn gắn nhãn, khác với số mẫu vượt biên trước khi xuất. Bảng 72–75 trình bày [208 hệ kể cả ứng viên](generated/r34_policies.csv) và [chẩn đoán](generated/r34_diagnostics.csv). Bảng 74 ghi phân vị các hiệu FAD trên embedding gộp từng lượt. Đoạn 38.1 ghi riêng ước lượng và khoảng jackknife.
+
+Tám ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_MOMENT_DRAFT.md) · [Báo cáo](../REPORT_V38.md)

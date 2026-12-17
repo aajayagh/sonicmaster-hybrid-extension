@@ -1061,7 +1061,7 @@ The clipping ratio was $\scSwitchClip$ with interval $\scSwitchClipRange$. Only 
 \subsection{Checks and scope}
 The two policies always choose opposite processors. Consequently the sum of their PQ scores must equal the sum for the two processors in every paired resample. We checked this identity also for SSIM, $K$ and the full-sample attribute ratios. It does not hold in general for FAD. We selected embeddings by clip and recomputed the pooled distance within each resample.
 
-The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. Of the \scFullAbove{} candidates with positive adjusted lower bounds, \scFullEligible{} also met the engineering criteria. Table~\ref{tab:projected} covers the first \scProjectCases{} candidates. Table~\ref{tab:common} expands both the candidate set and the control roster.
+The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The interrupted study accounts for the remaining \scJPlanned{} rules. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. Of the \scFullAbove{} candidates with positive adjusted lower bounds, \scFullEligible{} also met the engineering criteria. Table~\ref{tab:projected} covers the first \scProjectCases{} candidates. Table~\ref{tab:common} expands both the candidate set and the control roster.
 
 \clearpage
 \raggedbottom
@@ -1385,4 +1385,67 @@ Only common32 was eligible. Adding mirror32 and separate32 to the \scPhaseHistor
 
 The clipping ratio was $\scPhaseClip$ with interval $\scPhaseClipCI$ on \scPhaseClipN{} clips from \scPhaseClipSources{} recordings. No single omission gave both a positive gap and an engineering pass.
 Both runs reproduced all free29 files exactly. We retained all recordings and reused the original scores. The \scPhaseControls{} controls and paired diagnostics are in \emph{r32\_policies.csv} and \emph{r32\_diagnostics.csv}.
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Local moment constraints on the waveform. Failures count attribute violations. Pass covers all engineering checks.}
+\label{tab:momentabs}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Failures & Pass\\
+\midrule
+\datarows{r34_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{SSIM differences for lapped34 at matched PQ. The lower bound penalizes unsupported draws.}
+\label{tab:momentmatch}
+\begin{tabular}{lrrrr}
+\toprule
+Controls & Gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r34_matched}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Direct differences from each control. Intervals at \scConfidence\% use paired percentiles for pooled FAD and BCa otherwise.}
+\label{tab:momentpairs}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Control & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r34_effects}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Distances after PCM export. Each difference subtracts the indicated control from lapped34 on the same clips. Lower is better for the specified reference.}
+\label{tab:moments}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Control & $\Delta$ to clean & \scConfidence\% interval & $\Delta$ to base & \scConfidence\% interval\\
+\midrule
+\datarows{r34_moments}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{Local stereo moments after synthesis}
+\subsection{What does the projection preserve?}
+We use b100k5 as the base and the continuous free29 reconstruction as the proposal. At each boundary between \scMomentBlock{}-sample blocks, we pair the nearest \scMomentPairs{} samples on either side. At distance $d$ starting from zero, we rotate each pair $(a,b)$ in each channel to $(ca+sb,cb-sa)$, with $c,s$ the cosine and sine of $\pi(1-(d+1/2)/\scMomentPairs)/4$.
+
+Let $Y,T$ be rotated base and proposal blocks with one column per channel. We minimize $\|Z-T\|_F$ subject to $Z^\top Z=Y^\top Y$. For a thin factor $B^\top B=Y^\top Y$ and thin SVD $TB^\top=U\Sigma V^\top$, taking $Z=UV^\top B$ maximizes the inner product with $T$. We retain the base for silent blocks or insufficient target rank and invert the rotations before export. The direct34 control omits rotation. The energy34 control rescales the rotated proposal to the base norm, retaining the base for a silent proposal.
+
+Table~\ref{tab:momentpairs} gives paired percentiles for pooled FAD. Against A0, the separate \scMomentFADGroups{}-group jackknife gave a pseudovalue mean of $\scMomentFADJack$ and a $t$ interval of $\scMomentFADJackCI$. The two intervals differ in magnitude. FAD does not enter selection.
+\newpage
+\subsection{Which reference benefits?}
+After export we pad each end with \scMomentPad{} zeros. Let $G_j$ sum the outer products of the unrotated stereo sample vectors weighted by a symmetric \scMomentWindow{}-sample Hann window at hop \scMomentHop{}. For reference $R$ we report
+\[
+ \frac{\sum_j\|G_j(Z)-G_j(R)\|_F}{\sum_j\mathrm{tr}\,G_j(R)}.
+\]
+We assign zero for a silent reference. We found \scMomentZeroClean{} silent clean clips and \scMomentZeroBase{} silent base clips. Relative to free29 the error decreased against the base and increased against clean audio (Table~\ref{tab:moments}). The denominators differ. Neither comparison establishes a listening benefit.
+
+\subsection{What changes the decision?}
+With \scMomentHistory{} earlier controls the gap was positive but the interval crossed zero. Adding energy34 and direct34 reversed the sign with \scMomentSupported{} supported draws and lower bound $\scMomentBound$ (Table~\ref{tab:momentmatch}). The best pair used energy34 and median23. The clipping ratio $\scMomentClip$ (interval $\scMomentClipCI$) failed on \scMomentClipN{} clips from \scMomentClipSources{} recordings. The gap stayed negative in every omission. All rendering runs reproduced free29. See \emph{r34\_policies.csv} and \emph{r34\_diagnostics.csv}.
 \end{document}

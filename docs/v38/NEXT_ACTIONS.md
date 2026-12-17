@@ -70,3 +70,5 @@
 48. Đã kiểm [MULTIVOX và LM-SSD](SELF_REVIEW_VOICE_CATALOG.md) theo hai cách đọc. Không lấy lại năm thư mục đã có tại $K/screening/voice-17. Không dùng mã phiên rút gọn để ghép kênh hay tính hai phối của một lần thu thành hai nguồn. [Biên nhận](voice_catalog.json) chưa xác nhận quyền từng bản hoặc trùng âm thanh. Chưa chọn R3.
 
 49. [R34](SELF_REVIEW_R34.md) đã thu đúng một lần mỗi vai trò, audit34, report34 và guard_changes r34 đều đạt, gồm --check cho hai bộ xuất. Không gửi hoặc thu lại. Không đề cử. Sau khi đẩy bằng chứng, kiểm eligibility --through r34, review_order và nối sổ run_index --through r34, giữ nguyên 241 dòng trước. Đưa kết quả vào bài theo mục 47, dùng thử nghiệm control-iso-03 đã duyệt bố cục làm điểm bắt đầu.
+
+50. Đã hoàn tất mục 49. [Bản R34](SELF_REVIEW_MOMENT_DRAFT.md) đã kiểm moment-iso-04, 05, 06 cùng hai PDF. Sau khi đẩy nguồn, lập một lần biên nhận paper_inputs moment-iso-04 moment-iso-05 --new-record r34. Kiểm cặp 05 và 06 với --check-record r34. Kiểm evidence_links. Không chạy hoặc thu lại bất kỳ vai trò nào đã ghi ở sổ gồm 245 phiên, kể cả R34. Xem [kế hoạch](PLAN_V38.md) cho hướng sau.

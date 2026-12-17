@@ -128,6 +128,10 @@ Keep this file separate from the blinded manuscript. U, D, M, G and Q denote uti
 | Stereo phase | [r32/result](../../../artifacts/10_extension/v5/post_c3b/r32/result.json) | e19838a96207a7f255403dcfd43a7b425ce98b71 | 0f615498a778979f2b521d3cce342b14ef7e4db1ac8f61b308e6571779ceb3f0 |
 | Stereo phase | [r32/receipts](../../../artifacts/10_extension/v5/post_c3b/r32/receipts.json) | e19838a96207a7f255403dcfd43a7b425ce98b71 | 395da74cbe4bd99202e1c74168225d3982c5181154881c797c627a5880c14d68 |
 | Stereo phase | [r32/guard_changes](../../../artifacts/10_extension/v5/post_c3b/r32/guard_changes.json) | e19838a96207a7f255403dcfd43a7b425ce98b71 | 8c012b5272106bdb5e106a31cd5ca25f08f0288d00583988a7cd03c498e86a0a |
+| Local stereo moments | [r34/result](../../../artifacts/10_extension/v5/post_c3b/r34/result.json) | 59e38536065a07c70654ed6840e9512f29796435 | 6dbe9f69e3c6da7b216155db7409df950c290bbca333d5d638b025ddb1403696 |
+| Local stereo moments | [r34/receipts](../../../artifacts/10_extension/v5/post_c3b/r34/receipts.json) | 59e38536065a07c70654ed6840e9512f29796435 | 7692b3594709408f95c398d70b47c5dfa66fe192e12305cdad672984a95a6d0c |
+| Local stereo moments | [r34/guard_changes](../../../artifacts/10_extension/v5/post_c3b/r34/guard_changes.json) | 59e38536065a07c70654ed6840e9512f29796435 | 3ec2e12f270df23ea0f8387914aeec129edb06f2fbc889d365afdb952f5cf218 |
+| Local stereo moments | [r34/render_preflight](../../../artifacts/10_extension/v5/post_c3b/r34/render_preflight.json) | 515f2025487882a9239433a1e8729cc0fb35ada5 | ff106048b4fa14f6ea7b8921c9f2270de5c3a8e8fbd7e7f511674297fde67fd9 |
 
 The figure reads matched.simple.estimate and conditional_ci95 from U, D, M, Q, W and Y. The opening absolute and matched tables use U. The unconstrained geometric table uses G. The first paired tables in the supplement use U, D, M and Q. The decision ablation uses D. The next matched table uses D, M and Q. Setup records supply configuration constants. Catalog supplies recording credit counts, linked to Q by the split digest.
 
@@ -163,7 +167,7 @@ Projection uses the R27 protocol, result and receipt with the R25 controls. The 
 
 Modulation choice is a separate follow-up. The full comparison, matched support, guard and omission rows use R28, its receipt, its two R16 outputs and the R25 control panel. The waveform tables and Waveform_policies.csv use R26 training, protocol, receipts and result. The R27 chapter and the original counts through T exclude this later choice. Study IDs count all protocols from R06 through R34. Candidate counts use only completed decision panels. The rule ledger includes controls and diagnostic assignments, counting each new entry once.
 
-Shape uses the R23 protocol, result and receipts for the main matched row, supplement, and Shape_policies.csv. Both stopped jobs preceded scoring. Their failure records and diagnostic amendments are bound to the same original protocol. The matched comparison used the controls available through P and four new ablations. R34 contributes registration counts only.
+Shape uses the R23 protocol, result and receipts for the main matched row, supplement, and Shape_policies.csv. Both stopped jobs preceded scoring. Their failure records and diagnostic amendments are bound to the same original protocol. The matched comparison used the controls available through P and four new ablations.
 
 Rematching is a retrospective analysis of R23. The source ledger binds the R33 protocol, failed execution, repair, receipt and result. The supplement table reads the four cases in result.json. Its sign counts come from decomposition.reasons. The fixed-endpoint interval is conditional on a feasible mixture. R33 introduces no new policy or candidate.
 
@@ -172,3 +176,5 @@ Stereo allocation uses the R29 result and receipts for the main result, the thre
 Common controls uses the R30 binding, result and receipt for both projected tables and r30_projection.csv. The bound family ends with R29. This analysis adds no candidates. The Signed differences tables and r31_policies.csv include every R31 comparison with the historical family and three same-network controls. The fit, omission changes, prior table and CPU transport are recorded separately.
 
 Stereo phase uses the R32 registration, receipts, result and omission record. The full policy roster is in r32_policies.csv. The phase table and r32_diagnostics.csv use paired descriptive contrasts against the fixed output and both ablations. No diagnostic enters the candidate decision.
+
+The local stereo analysis uses the R34 registration, preflight, result, receipts and guard changes. r34_policies.csv includes the full comparison. The moments table separates comparisons to clean audio and to the earlier restoration. r34_diagnostics.csv includes every paired descriptive contrast. The FAD column uses paired percentiles. The separate jackknife center and t interval use paired_contrasts.lapped34_minus_A0.fad_clap in the R34 result. These are separate from eligibility.

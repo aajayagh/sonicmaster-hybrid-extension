@@ -1922,7 +1922,9 @@ def generate(runs, followups=()):
         log+=['','The local stereo analysis uses the R34 registration, preflight, result, receipts and guard changes. '
               'r34_policies.csv includes the full comparison. The moments table separates comparisons '
               'to clean audio and to the earlier restoration. r34_diagnostics.csv includes every paired '
-              'descriptive contrast. These are separate from eligibility.']
+              'descriptive contrast. The FAD column uses paired percentiles. The separate jackknife '
+              'center and t interval use paired_contrasts.lapped34_minus_A0.fad_clap in the R34 result. '
+              'These are separate from eligibility.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

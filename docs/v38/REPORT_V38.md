@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua 19 vòng xét 45 ứng viên, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R34](SELF_REVIEW_R34.md) trượt clip và cận. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R32. [Tự phản biện](SELF_REVIEW_PHASE_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua 19 vòng xét 45 ứng viên, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R34](SELF_REVIEW_R34.md) trượt clip và cận. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R34. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -510,3 +510,7 @@ So với free29, sai số chênh pha giảm 0,0001993, khoảng của hiệu [�
 Trên 560 đoạn từ 80 bản Val, lapped34 so với A0 có ΔPQ −0,031799 [−0,066137, −0,001728] và ΔSSIM +0,203073 [0,189991, 0,216123]. Tỷ số clip +0,108033 [−0,039311, 0,125513] vượt trần. Một lần bỏ bản làm đổi quyết định điểm. Không loại bản đó. Với 207 đối chứng, chênh SSIM ở cùng PQ là −0,000255 [−0,000483, −0,000152] và âm ở cả 80 lần bỏ. 10.000 lượt ghép theo bản đều có nghiệm. Không đề cử.
 
 So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 còn khoảng cách tới bản sạch tăng 0,0016489. Giữ đặc trưng nền có thể giữ cả sai số. Bốn phiên dùng 22.112,411 giây CPU cộng dồn, không huấn luyện thêm. Tới R34 có 29 mã vòng kể cả chẩn đoán, 217 phương án, 197 phân tích đủ và 20 thuộc R12 giữ kỹ thuật. [Hai danh mục giọng hát](SELF_REVIEW_VOICE_CATALOG.md) chưa đủ bằng chứng độc lập và quyền dùng.
+
+## Bản thảo sau R34
+
+[Bảng 6 trong bài chính](paper/main.pdf) giữ hệ số hiệu chỉnh cố định. Trong 42 ứng viên, số trường hợp luôn có nghiệm ghép PQ tăng từ 17 lên 30, trong khi số cận dương giảm từ hai xuống không. [Bảng 72–75](paper/supplement.pdf) ghi riêng kết quả mômen. Dấu của điểm lapped34 đổi sau khi thêm đối chứng, cận dưới đã âm từ trước. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md) vẫn dự đoán reject. [Ba bản dựng](REPRODUCE.md) trùng byte. Sổ 245 phiên giữ nguyên 241 dòng cũ.

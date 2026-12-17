@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 44 ứng viên qua 18 vòng đã xét, gồm R21, R23, R26, R28, R29, R31 và R32 cùng các chẩn đoán R19, R22, R24, R25, R27, R30 và R33. R34 chỉ góp số phương án đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 45 ứng viên qua 19 vòng đã xét, gồm R21, R23, R26, R28, R29, R31, R32 và R34 cùng các chẩn đoán R19, R22, R24, R25, R27, R30 và R33. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,7 +11,7 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình 
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r33 --followups-through r32 --check
+python3 -B -S -m scripts.v38.make_tables --through r33 --followups-through r34 --check
 ```
 
 Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -22,12 +22,24 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r32 --tag verify-phase-01 --isolated
-python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r32 --tag verify-phase-02 --isolated
-python3 -B -S -m scripts.v38.verify_paper verify-phase-01 verify-phase-02 --check-pdfs
+python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r34 --tag verify-moment-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r34 --tag verify-moment-02 --isolated
+python3 -B -S -m scripts.v38.verify_paper verify-moment-01 verify-moment-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
+
+### Bản gồm R34
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r34/protocol.json) ở 53dc1f5, [kết quả](../../artifacts/10_extension/v5/post_c3b/r34/result.json) ở 59e3853. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md). Dựng cách ly moment-iso-04, 05 và 06 trên cùng máy. Kiểm từng cặp, gồm cả 04 với 06 và hai PDF đang lưu. Có 142 tệp sinh, 143 từ trong tóm tắt và 25 trích dẫn. ZIP chỉ có phụ lục và 24 CSV. Thêm --cache vào verify_paper để kiểm cả nguồn đã lưu trên máy điều phối. Dùng tên mới mỗi lần dựng.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| [Bài](paper/main.pdf) | 6 trang, 19 phông | `39dc0f240c701a1cbfe3e9f4a3cbdde67ad442c7974c86a22a2180273a46c993` |
+| [Phụ lục](paper/supplement.pdf) | 28 trang, 20 phông | `8e03093810fb43e2de3a43bcb4a14681a21ebbc59d25efe7397c1262830bba34` |
+| supplement.zip | 458716 byte, tạo khi dựng | `3deadde61fcaef06a5237625518f447ddbe7c3f156695d1e61cdb08e95d1f778` |
+
+Bảng 6 dùng r30_summary và cùng hệ số cho ba danh sách. Bảng 72–75 đi với [208 hệ](paper/generated/r34_policies.csv) và [12 dòng chẩn đoán](paper/generated/r34_diagnostics.csv). Bảng 74 lấy paired_percentile_ci95 của fad_clap. Mục 38.1 dùng riêng groups, jackknife_estimate và ci95 của so sánh với A0, chỉ khi phương pháp ghi đúng là jackknife t bỏ nhóm. Dùng unittest scripts.v38.test_moment_tables để kiểm cả trường hợp đảo hai khoảng. Đối chiếu [sổ](run_index.csv) bằng `python3 -B -m scripts.v38.run_index --through r34 --check`.
 
 ### Bản gồm R32
 

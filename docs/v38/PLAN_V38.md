@@ -294,3 +294,7 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Sau R34
 
 [Đóng hướng giữ mômen](SELF_REVIEW_R34.md). Đưa vào bài vai trò khác nhau của tập đối chứng, khoảng bất định và khả năng ghép PQ, kèm khoảng cách đến cả nền và bản sạch. Bước tiếp theo phải cung cấp thêm thông tin về tín hiệu đích hoặc kiểm chứng đóng góp đánh giá trên miền mới. Không điều chỉnh kích thước khối, loại nguồn hay dùng lại phép tối ưu ràng buộc của R14. Tiếp tục kiểm nguồn R3 độc lập và chuẩn bị cách đăng ký đối chứng trước khi sinh. Không thay điều kiện đề cử.
+
+## Sau bản thảo có mômen
+
+[Phản biện giữa kỳ](SELF_REVIEW_MOMENT_DRAFT.md) xác định hai việc riêng. Ưu tiên tìm thông tin mới cho phục hồi trên 420 bản học, không lặp phép chiếu bảo toàn nền. Đối với phép đánh giá, tách việc mở rộng miền PQ và tăng SSIM tại PQ đã có nghiệm, ghi rõ trường hợp không nhận dạng được. Kiểm trước khả năng dựng đối chứng và trùng nguồn cho R3. Chưa sinh hoặc đo trước khi đủ đăng ký, quyền và khóa phụ thuộc.

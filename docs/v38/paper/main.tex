@@ -19,16 +19,16 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Does a gain in structural similarity at matched predicted production quality survive a change of controls? We compare stereo music restoration systems with mixtures of registered controls at the same mean quality. We refit the best mixture in paired recording-level resamples. On \scClips{} validation clips from \scSources{} recordings, \scFullAbsolute{} of \scFullCount{} candidates met all engineering criteria, \scFullAbove{} had positive adjusted lower bounds at matched quality, and \scFullEligible{} met both requirements. A joint analysis retained \scProjectKept{} positive lower bounds among the first \scProjectCases{} candidates. Expanding to \scCommonCandidates{} candidates and \scCommonControls{} alternatives per candidate reversed both gains despite continued quality matches. We also found that improving stereo width could increase covariance error. One recording accounted for \scDenShare\% of the input error on clips tagged for clipping. We recommend reporting control sensitivity alongside quality matching.
+Does a gain in structural similarity at matched predicted production quality survive a change of controls? We compare stereo music restoration systems with mixtures of registered controls at the same mean quality. We refit the best mixture in paired recording-level resamples. On \scClips{} validation clips from \scSources{} recordings, \scFullAbsolute{} of \scFullCount{} candidates met all engineering criteria, \scFullAbove{} had positive adjusted lower bounds at matched quality, and \scFullEligible{} met both requirements. A joint analysis retained \scProjectKept{} positive lower bounds among the first \scProjectCases{} candidates. Holding calibration fixed in a larger analysis of \scCommonCandidates{} candidates, we found negative point estimates for both rules with \scCommonControls{} alternatives per candidate despite continued quality matches. We also found that improving stereo width could increase covariance error. One recording accounted for \scDenShare\% of the input error on clips tagged for clipping. We recommend reporting control sensitivity alongside quality matching.
 \end{abstract}
 
 \section{Introduction}
-Music restoration can improve by changing the waveform processor or deciding when to use it. We compare processors at fixed routing decisions and policies at matched predicted production quality (PQ). Returning the teacher output can itself avoid an error.
+A restoration system can score higher on structural similarity simply by giving up predicted production quality (PQ). Matching PQ addresses this trade-off but leaves a second choice open. Which alternatives could have achieved the same quality?
 
-Matching PQ leaves open which properties survived. Averaging can cancel spatial information that a mono similarity score discards. A single recording can dominate a normalized error. We registered each restoration comparison before measurement and investigated spatial errors and recording influence post hoc.
+We study how that choice changes conclusions on the same recordings. We separate two effects of adding controls. A stronger mixture can erase a gain, while a larger range of scores can make quality easier to match. We also test what survives stereo averaging and how one recording can determine an attribute decision. The original comparisons were registered before measurement. Later diagnostics reuse the same data.
 
 \section{Related work}
-SonicMaster conditions music restoration on text~\cite{sonic}. RESTORE controls individual sources~\cite{restore}, while MPASCNet targets compression artifacts~\cite{mpasc}. Mel-SSIM and waveform fidelity can disagree in music source restoration~\cite{msr}. Spatial speech enhancement also exposes trade-offs between signal quality and spatial cues~\cite{spatialmask}. We ask whether a stereo condition reverses a decision after matching predicted quality on a restored music mix.
+SonicMaster conditions music restoration on text~\cite{sonic}. RESTORE controls individual sources~\cite{restore}, while MPASCNet targets compression artifacts~\cite{mpasc}. Mel-SSIM and waveform fidelity can disagree in music source restoration~\cite{msr}. Spatial speech enhancement also exposes trade-offs between signal quality and spatial cues~\cite{spatialmask}. We examine how often improvements in a mono score coexist with increased spatial error.
 
 Selective prediction permits rejection~\cite{selective} and deferral delegates decisions~\cite{defer}. Our policies always return audio. PQ predicts one aesthetic dimension~\cite{pq}. We use the structural similarity index (SSIM)~\cite{ssim} on normalized log-Mel images. Neither establishes listener preference. Fr\'echet Audio Distance (FAD) depends on embeddings and sample size~\cite{fad,fadadapt}.
 
@@ -122,9 +122,9 @@ For control $j$, let $p_j$ and $s_j$ be its mean PQ and mean reference SSIM on t
  \text{subject to}\quad &\sum_j \lambda_j=1,\quad \sum_j \lambda_j p_j=p .
  \end{aligned}
 \end{equation}
-An optimal vertex has at most two positive weights. Otherwise the vectors $(1,p_j)^\top$ for positive weights are dependent and permit perturbations in both directions. We enumerate bracketing pairs including endpoints, favor higher SSIM at ties and never extrapolate.
+At a vertex, at most two weights are positive. Otherwise the corresponding vectors $(1,p_j)^\top$ are dependent and allow perturbations in both directions. We enumerate bracketing pairs, including endpoints, without extrapolation.
 
-Following convex-hull comparisons in classification~\cite{roclottery}, we report $s-H(p)$ against fixed strengths (M1) and each full registered panel. The lottery chooses a policy independently of the input. We never interpolate FAD or mix waveforms to match PQ.
+Following convex-hull comparisons~\cite{roclottery}, we report $s-H(p)$ against fixed strengths (M1) and each full panel. The lottery selects a policy independently of the signal. We neither mix waveforms nor interpolate FAD. Adding controls preserves feasible mixtures by assigning zero weight to new systems. It can only raise $H$ or leave it unchanged. Whether the gap changes sign is empirical.
 
 \subsection{Data and measurements}
 Every source belongs to the official SonicMaster validation partition. We split by recording, fitting on \scTrainSources{} recordings and evaluating on \scSources{} others with \scVersions{} degradations each. We exclude historical test-derived pilot and development sets, official test scores and locked confirmation data.
@@ -140,22 +140,25 @@ Write $e_{i,t}(Z)$ for the evaluation error of signal $Z$ against the reference 
 A nonpositive denominator cannot pass. The other requirements are $\Delta\mathrm{PQ}\geq\scPQFloor$, $\Delta\mathrm{SSIM}\geq\scSSIMFloor$ and $K(Z)\leq\scKLRatio K(S)$. Differences are relative to A0. These are point criteria. A pass does not certify a population noninferiority margin.
 
 \subsection{Uncertainty and support}
-We resample source IDs with replacement \scDraws{} times using seed \scSeed. Each selected recording carries all its degraded versions, with identical multiplicities across systems. We recompute attribute ratios within their tagged source cohorts. We recompute pooled FAD for each policy in each draw before subtraction. For paired differences we use bias-corrected and accelerated intervals~\cite{bca}, with a registered delete-group jackknife fallback for unstable FAD tails. We omit each recording in turn for sensitivity analysis and retain all for point estimates. To assess influence~\cite{influence}, we also group draws by the multiplicity of the recording contributing most to the input error.
+We resample recordings with replacement \scDraws{} times (seed \scSeed), keeping all versions paired across systems. Within each draw we refit mixtures at the new PQ, recompute attribute ratios and subtract FADs from pooled embeddings. We report paired BCa intervals~\cite{bca}. For FAD we distinguish paired percentiles from the delete-group jackknife fallback (supplement). We retain all recordings and check sensitivity to each omission and to the multiplicity of the largest denominator contributor~\cite{influence}.
 
-We recompute $p$ and the best chord in every draw. Conditional intervals use supported draws. Decisions require an observed match, at least \scSupport{} supported draws and all engineering checks. For $m$ candidates in a study we require a positive $\scAlpha/m$ quantile on the full panel, assigning unsupported draws $\scWorst$. Switching chords can make the envelope nonsmooth~\cite{fang}. We also perturb PQ and SSIM jointly, using the bootstrap maximum of standardized deviations~\cite{many}. Neither analysis guarantees coverage after search.
+Conditional intervals use matched draws. We require an observed match, at least \scSupport{} matched draws and all engineering checks. For $m$ candidates the $\scAlpha/m$ quantile must exceed zero, assigning $\scWorst$ to unmatched draws.
+
+Changing mixtures can create kinks~\cite{fang}. We separately bound the gap over a box of paired PQ and SSIM differences from each candidate. The bootstrap maximum of standardized deviations~\cite{many} sets a common multiplier on standard errors. For PQ difference intervals $[l_j,h_j]$, a match exists throughout the box exactly when $\min_j h_j\leq 0\leq\max_j l_j$. Shared outputs may rule out some corners. Neither analysis guarantees coverage after adaptive search.
 
 \subsection{How much room is left for a binary decision?}
 \label{sec:bounds}
-At fixed mean PQ, let $U$ maximize expected SSIM by assigning a separate probability of choosing $E_{\scDPosCap}$ over A0 to every clip with full reference access (G). Start at each lower-PQ endpoint and spend the available PQ in descending order of SSIM gain per unit PQ. Moving capacity from a lower slope to an unused higher one improves the objective. At equal PQ use the higher SSIM. $U$ bounds only these two actions. $H$ may use other waveforms.
+Let $U$ maximize SSIM at fixed PQ by choosing between $E_{\scDPosCap}$ and A0 with a separate probability per clip and full reference access (G). Start at the lower PQ on each clip, breaking ties by SSIM. Spend the PQ budget in descending order of SSIM gain per unit PQ. Any transfer from a lower slope to an available higher slope improves the objective. $H$ can use other waveforms.
 
-A later diagnostic (F) adds the engineering inequalities to both families in expectation. Within a draw, the denominators of $G_t$ are fixed, so the constraints are linear in the probabilities. We optimize over the entire policy simplex for $H_g$ and the clipwise unit box for $U_g$. Constrained randomization has a precedent in classification~\cite{agarwal}. The primary diagnostic $U_g-H$ retains the unrestricted control set. Both programs and their target PQ are recomputed in each resample. We never train on their solutions. The feasible gap decomposes as
+We also impose the engineering inequalities in expectation (F), following constrained randomization~\cite{agarwal}. Fixed denominators within draws make these linear constraints. We recompute the target PQ, constrained mixture optimum $H_g$ and constrained clipwise optimum $U_g$ in every draw. The diagnostic compares $U_g$ with unrestricted $H$. We never train on these solutions.
 \begin{equation}
  U_g-H_g = (U-H) - (U-U_g) + (H-H_g).
 \end{equation}
-Imposing constraints only on the comparator can increase apparent headroom. Measuring the two costs separately identifies the direction of each effect. A target below the PQ floor has no feasible solution for either family. For this diagnostic we keep such draws at the extreme bounds in a separate adjusted screen.
+Constraining only the comparator can inflate apparent gains. Targets below the PQ floor are infeasible. We assign these draws extreme bounds for a separate adjusted screen.
 
 \begin{table*}[t]
 \centering
+
 \caption{Remaining SSIM advantage under a reference-aware relaxation (G). Each row uses the indicated policy's mean PQ. $H$ uses \scGeomControls{} existing controls. $U$ uses clip-specific weights. The last column adjusts the screening quantiles for the number of targets.}
 \label{tab:geometry}
 \small
@@ -239,38 +242,53 @@ Every optimal pair for routed Y includes unconditional Y. Only y40k5 has a posit
 F uses the G targets on the W panel (supplement). Constraints leave the original global optima unchanged at displayed precision. The clipping inequality binds at every clipwise optimum. At t35k5 the conditional interval for $U_g-H$ is positive, but \scFMissing{} targets below the PQ floor fill the adjusted lower tail. The feasibility screen remains inconclusive.
 
 \subsection{A structural gain with a spatial cost}
-Within V, only g100k5 has a positive adjusted lower bound (Table~\ref{tab:views}). Every draw has a matching mixture. Omitting one recording at a time leaves the gap between \scVMinOmit{} and \scVMaxOmit{}. Both selected endpoints, neglr and x40k5, also fail the stereo constraint. The envelope includes all registered controls. The supplement reports individual contrasts at equal inference cost.
+In V, only g100k5 clears the adjusted bound (Table~\ref{tab:views}). Every draw has a match. Across single-recording omissions the gap ranges from \scVMinOmit{} to \scVMaxOmit{}. Both controls in the optimal pair also fail the stereo check.
 
-The stereo check covers \scVTagged{} clips from \scVTagSources{} recordings. The error ratio for the untransformed Y processor is \scVStereoY{}. Averaging identity with polarity reversal gives \scVStereoNeg{}, but pairing identity with channel exchange gives \scVStereoSwap{}. Averaging all views gives \scVRatio{}, with omission estimates from \scVStereoMin{} to \scVStereoMax{}. Absolute error alone cannot identify the direction.
+On \scVTagged{} tagged clips from \scVTagSources{} recordings the stereo error ratio rises from \scVStereoY{} for Y to \scVStereoSwap{} after averaging with a channel swap. Averaging with a polarity reversal gives \scVStereoNeg{}.
 
-The channel mean used for SSIM discards the side signal. In C, the fraction of energy lost to averaging was $\scCExcess$ higher for side than for mid on the stereo subset. The raw width change was $\scCWidth$. Changing only the side input from g100k5 to b100k5 changed final width error by $\scCError$ (interval $\scCErrorCI$). All prespecified directions agree with cancellation.
+SSIM uses the channel mean and discards the side signal. In C, the mean fraction of energy lost to averaging on this subset was $\scCExcess$ higher for side than for mid. Replacing the side of $F$ with that of $P$ before correction (g100k5 to b100k5) changes width error by $\scCError$ (interval $\scCErrorCI$). Both C candidates pass engineering checks but miss the matched bound (Table~\ref{tab:wave}).
 
-Both C candidates pass the engineering checks. Their stereo ratios are \scCStereoA{} and \scCStereoB{}. Neither clears the matched bound (Table~\ref{tab:wave}). Both mixtures favor teacher17, which combines the mid of $F$ with the teacher side.
-
-With the same power-pooled mid, substituting the side of $P$ for that of $F$ changed width error by $\scCFixedRms$ and covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). Width improved while covariance worsened on \scCConflict{} of \scCConflictDen{} stereo-tagged clips. Across \scCConflictSources{} recordings with both tag states, the mean within-recording difference in joint event rates was $\scCWithin$ (interval $\scCWithinCI$). Other effects may co-occur.
+With the power-pooled mid fixed, replacing the side of $F$ with that of $P$ changed width error by $\scCFixedRms$ and covariance error by $\scCFixedCov$ (interval $\scCFixedCovCI$). Width improved while covariance worsened on \scCConflict{} of \scCConflictDen{} tagged clips. Across \scCConflictSources{} recordings with both tag states, this event is more frequent on tagged clips by $\scCWithin$ on average (interval $\scCWithinCI$). Tags can co-occur.
 
 \subsection{When does one recording matter?}
-Both L processors improve SSIM at matched PQ in every omission. The median rule misses the PQ floor ($\Delta\mathrm{PQ}=\scLNominalPQ$) and fails the airy and boom checks. M1 cannot match its PQ. Adding the degraded input to the controls reduces its matched gap from $\scInputBaselineGap$ to $\scInputNewGap$ (supplement).
+Both L rules retain positive gaps in every omission. The median rule fails PQ ($\Delta=\scLNominalPQ$), airy and boom. The interval rule fails only clipping, with ratio $\scLGuard$ on \scLClipsTag{} clips from \scLTagSources{} recordings.
 
-The interval rule gains $\scLIntervalGap$ in matched SSIM. Against fixed width its direct SSIM interval $\scLDSSIMFixedCI$ includes zero. Only the clipping check fails, with ratio $\scLGuard$ on \scLClipsTag{} clips from \scLTagSources{} recordings.
+One recording contributes \scDenShare\% of the denominator. The interval rule fails in every draw containing it and passes in every draw without it. Omitting this recording changes the ratio to $\scLOmit$ and flips the clipping decision for \scDenFlips{} of \scDenPanel{} systems in a post hoc analysis.
 
-In a post hoc analysis, one recording accounts for \scDenShare\% of the denominator. Omitting it changes the ratio to $\scLOmit$. The check fails in every bootstrap draw containing that recording and passes in every draw without it. Its omission changes the clipping decision for \scDenFlips{} of \scDenPanel{} systems. Shared predictions make these decisions dependent.
+\begin{table}[t]
+\centering
+\caption{Control sets for \scCommonCandidates{} candidates at fixed calibration. Pairs are directed. We count positive gaps, guaranteed matches and, among those matches, positive lower and negative upper endpoints.}
+\label{tab:roster}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Controls & Pairs & Gap $>0$ & Match & Low $>0$ & High $<0$\\
+\midrule
+\datarows{r30_summary}
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Operating points and temporal gains}
-In H, f100k5 cleared the matched bound using direct18 and real18. Both controls failed the engineering checks. Relative to the teacher, f100k5 lost PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and failed \scHGuardFailures{} attribute checks. PQ, clarity and stereo still failed after every single-recording omission.
+\subsection{What can reverse a gain?}
+In H, f100k5 clears the matched bound but loses PQ ($\Delta=\scHPQChange$, interval $\scHPQInterval$) and fails \scHGuardFailures{} attributes. T and P fail the clipping check. So does project29 ($\scBandClip$) despite its positive bound ($\scBandBound$).
 
-T and P failed the clipping check ($\scTClip$ and $\scPClip$). So did project29 ($\scBandClip$) despite a positive matched lower bound ($\scBandBound$). The candidate shape23 passed every absolute check. Its matched SSIM gap stayed positive in every single-recording omission, yet the bootstrap lower bound was $\scShapeBound$ (Table~\ref{tab:wave}). In a post hoc check, \scRematchReversals{} draws favored shape23 against the original mixture but lost that advantage after rematching. In \scRematchOutside{} of these, no weighting of the original pair could match PQ.
+Conversely, shape23 passes every engineering check and retains a positive gap in every omission. Its bootstrap lower bound is $\scShapeBound$. In a post hoc analysis, \scRematchReversals{} draws favored shape23 against the original mixture but lost that advantage after rematching. In \scRematchOutside{} of those draws, no weights on the original pair could match PQ.
 
-\subsection{Uncertainty on both axes}
-With $X$, \scProjectBracket{} of the first \scProjectCases{} candidates had a match throughout the joint region. Only n100k5 and h100k5 retained positive lower endpoints. We expanded the analysis to \scCommonCandidates{} candidates. Widening the intervals alone preserved both positive bounds. Using all \scCommonControls{} other systems as controls changed the median rule's gap from $\scCommonMedianPrior$ to $\scCommonMedianAll$ and the interval rule's from $\scCommonIntervalPrior$ to $\scCommonIntervalAll$. Both retained PQ support throughout the region. The signed difference estimator joint31 fell below its matched mixture ($\scSignedGap$, interval $\scSignedCI$). A shared phase update reduced interchannel phase error but its matched SSIM interval included zero ($\scPhaseMatchCI$).
+\subsection{Changing the control set}
+With $X$ included, \scProjectBracket{} of the first \scProjectCases{} candidates had a PQ match throughout the joint uncertainty region. Only n100k5 and h100k5 retained positive lower endpoints. Calibrating over \scCommonCandidates{} candidates and all pairs raised the critical value from $\scCommonFirst$ to $\scCommonCritical$. Both lower endpoints stayed positive with the earlier controls.
+
+With $X$ included and calibration fixed, we then allowed all \scCommonControls{} other systems as controls (Table~\ref{tab:roster}). Both rules retained guaranteed PQ matches, yet the median rule's gap fell from $\scCommonMedianPrior$ to $\scCommonMedianAll$ and the interval rule's from $\scCommonIntervalPrior$ to $\scCommonIntervalAll$. The interval rule's upper endpoint was negative. The median rule's interval included zero. All observed PQ values had matches, but \scCommonUncertain{} candidates could lose them within the region.
+
+In later tests, joint31 fell below its mixture ($\scSignedGap$, interval $\scSignedCI$). A phase update reduced interchannel phase error but its gap interval included zero ($\scPhaseMatchCI$). After local stereo projection (lapped34), moment error fell relative to the base but rose relative to clean audio. Its gap against \scMomentHistory{} controls was positive with an interval spanning zero. The estimate turned negative ($\scMomentGap$, interval $\scMomentMatchCI$) after adding two controls. It also failed the clipping check.
 
 \section{Limitations and responsible use}
-We analyzed \scFullAnalyzed{} of \scLedgerRegistered{} registered rules. A technical failure halted one study after \scJMethods{} of \scJPlanned{} renders. We have yet to evaluate \scLedgerOpen{} rules in full. The common control set accumulated through repeated validation. Of \scCreditVal{} credited evaluation recordings, \scCreditShared{} share a name with training. Resampling may miss artist dependence.
+We analyzed \scFullAnalyzed{} of \scLedgerRegistered{} registered rules. A technical failure halted one study after \scJMethods{} of \scJPlanned{} renders. Repeated validation shaped the control set. Of \scCreditVal{} credited evaluation recordings, \scCreditShared{} share a name with training. Resampling may miss artist dependence.
 
-We study one hybrid and a prompt-informed teacher. Transfer to long recordings and other teachers remains open. Listening, independent replication and official testing are pending. The dataset card lists Creative Commons Attribution. We exclude audio, weights and identifiers.
+We study one hybrid with a prompted teacher. Transfer to longer recordings or other teachers is open. Listening, independent replication and official testing are pending. The dataset card lists Creative Commons Attribution. We exclude audio, weights and identifiers.
 
 \section{Conclusion}
-Changing the controls reversed apparent gains at matched PQ. Report sensitivity to the control set, stereo errors and the influence of individual recordings.
+Quality matching alone left the sign of the gain sensitive to control choice. Report which controls change the conclusion, which spatial errors rise and which recordings dominate the checks.
 
 \section*{Acknowledgments}
 OpenAI Codex (GPT-6) drafted the abstract, all sections and the supplement. It designed the follow-up studies, wrote experiment and analysis code, produced the figure and tables from recorded outputs, and interpreted the results.

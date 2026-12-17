@@ -35,6 +35,17 @@ def setup_panel(zero=0, upper=-1e-9, threshold=1e-9, absolute=True):
 
 
 class MomentTables(TestCase):
+    def test_separate_raw_and_pseudovalue_fad(self):
+        f = dict(method='paired delete-group jackknife t', groups=20, valid_draws=10000,
+                 estimate=-.2, paired_percentile_ci95=[-.29,-.16],
+                 jackknife_estimate=-.1, ci95=[-.12,-.08])
+        self.assertEqual(mt.fad_fallback(f), dict(MomentFADGroups=20, MomentFADJack='-0.100000',
+                                                 MomentFADJackCI='[-0.120000, -0.080000]'))
+        for key, bad in [('groups',19), ('method','BCa'), ('valid_draws',9999),
+                         ('jackknife_estimate',f['estimate']), ('ci95',f['paired_percentile_ci95'])]:
+            with self.subTest(key=key), self.assertRaises((AssertionError, ValueError)):
+                mt.fad_fallback(dict(f,**{key:bad}))
+
     def test_method_dimensions_require_exact_support(self):
         with patch.dict(paper.SOURCES,clear=True):
             cfg = paper.committed('r34','protocol')
