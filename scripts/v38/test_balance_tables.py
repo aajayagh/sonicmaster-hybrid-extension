@@ -62,6 +62,25 @@ class BalanceTables(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'omission'):
             bt.describe(cfg,data,rec)
 
+    def test_pooled_method_is_not_assumed(self):
+        row=dict(estimate=-.09,valid_draws=10000,paired_percentile_ci95=[-.13,-.02],
+                 method='paired source BCa',ci95=[-.12,-.04])
+        values=bt.fad_fields(row,'Balance')
+        self.assertEqual(values['BalanceFADInterval'],'[-0.120000, -0.040000]')
+        self.assertNotIn('BalanceFADJack',values)
+        self.assertEqual(values['BalanceFADMethod'],row['method'])
+        other=dict(row,method='paired delete-group jackknife t',groups=20,bca_ci95=None,
+                   jackknife_estimate=-.015,ci95=[-.025,-.005])
+        v=bt.fad_fields(other,'Agreement')
+        self.assertEqual(v['AgreementFADGroups'],20)
+        self.assertEqual(v['AgreementFADJack'],'-0.015000')
+        self.assertEqual(v['AgreementFADPoint'],'-0.090000')
+        self.assertEqual(v['AgreementFADInterval'],v['AgreementFADJackCI'])
+        for bad in [dict(row,groups=20),dict(row,ci95=None),dict(other,groups=1),dict(other,method='other'),
+                    dict(other,jackknife_estimate=-1),dict(row,valid_draws=9999),dict(row,paired_percentile_ci95=None)]:
+            with self.assertRaises(ValueError):
+                bt.fad_fields(bad,'Balance')
+
     def test_fit_has_no_sampling_seed(self):
         cfg,_,rec=example()
         first=rec['jobs'][0]
@@ -93,7 +112,7 @@ class BalanceTables(unittest.TestCase):
         def load(_,key):
             return fixture[key]
         with patch.multiple(bt,history=lambda *a:None,review_hash=lambda *a:None,
-                            trace=lambda *a:None,fit_values=lambda *a:{},fad_fallback=lambda *a:{}):
+                            trace=lambda *a:None,fit_values=lambda *a:{}):
             for flag in (True,False):
                 macros=before.copy()
                 data['gates'][bt.P]['passed']=flag

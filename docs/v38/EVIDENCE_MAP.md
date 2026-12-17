@@ -414,3 +414,11 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 | Sáu tập Sousa có bao nhiêu bản độc lập? | Metadata của 210 tệp, không sử dụng âm thanh | [114 tên bỏ đuôi, 106 khóa tên bài](sousa_catalog.json), 96 cặp tên cùng gốc | [Chưa xác định](SELF_REVIEW_SOUSA_CATALOG.md). Không có điểm hoặc CI, chưa ghi danh R3 |
 
 [Musopen](SELF_REVIEW_MUSOPEN_EDITIONS.md) · Bốn hồ sơ và ba mục lục. Có thể đếm các bản phát hành là nguồn độc lập không? Hai gói 2012 cùng mục lục, 145 tên M4A khớp 145 tên FLAC sau chuẩn hóa. Chưa xác minh dạng sóng hay quyền từng bản. Không có điểm, CI hoặc lựa chọn cho R3.
+
+## R36 · Đăng ký trước khi có kết quả R35
+
+| Câu hỏi | Phạm vi | Tình trạng |
+|---|---|---|
+| Dùng đồng thuận theo thời gian có vượt đối chứng hằng cùng năng lượng cập nhật và biên cùng PQ không? | Val phát triển 80 nguồn × 7, 560 đoạn mỗi phương án. Dùng lại bốn dự đoán float cùng checkpoint và free29. | [Giao thức](../../artifacts/10_extension/v5/post_c3b/r36/protocol.json) · [Phản biện](SELF_REVIEW_R36_DESIGN.md). Hai phiên CPU đã cấp. Chưa có điểm, KTC hoặc đề cử. Chỉ agree36 đủ tư cách được xét. Val tiếp tục là dữ liệu đã chạm. |
+
+[Đối chiếu tên Chopin](SELF_REVIEW_CHOPIN_CATALOG.md) chỉ đọc metadata và sách. Không đo, mở âm thanh hoặc lập tập R3.

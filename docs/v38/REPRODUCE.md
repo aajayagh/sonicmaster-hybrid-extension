@@ -699,3 +699,19 @@ caffeinate -i "$P" -B -m unittest scripts.v38.test_audit35 scripts.v38.test_bala
 `caffeinate -i "$P" -B -m unittest scripts.v38.test_balance_tables scripts.v38.test_musopen_editions` kiểm trường hợp thiếu nghiệm, cận sát 0, dấu hiệu số và thay đổi miền ghép bằng ví dụ giả, sau đó kiểm chỉ mục. [Bộ xuất R35](../../scripts/v38/balance_tables.py) sẽ yêu cầu kết quả, năm phiên, biên nhận học, thay đổi theo lần bỏ bản và tự phản biện có trong Git. Chưa đưa điểm R35 vào bản thảo R34. Kiểm bộ cũ với `caffeinate -i "$P" -B -S -m scripts.v38.make_tables --through r33 --followups-through r34 --check`.
 
 `caffeinate -i "$P" -B -m scripts.v38.musopen_editions --check` dùng bốn hồ sơ r35-archive trong $K/sources và các cặp dvd-0, dvd-2, dvd-3 có đuôi .dir cùng .json ở $K/screening/dvd-r35. Mỗi tệp .dir chỉ chứa mục lục và phần kết. [Biên nhận](musopen_editions.json) ghim tệp .json có mã băm từng phản hồi. Lấy URL hồ sơ từ [sổ nguồn](source_checks.csv). Không cần mở bản nhạc.
+
+## Xác minh gói R36 mà không đo lại
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r36/protocol.json) tại `607624ff90e531d4a84fea6b60e589d11219fc9e`, SHA-256 `af2d34f7f4e950a94cb2a48faae26b6660b6c6dddef39fa367c73d7aee584fa2`. Các lệnh dưới đây chỉ kiểm Git, biên nhận và bộ đệm cục bộ. Không cấp việc, không tải nhạc.
+
+```sh
+caffeinate -i "$P" -B -m unittest scripts.v38.test_r36_contract scripts.v38.test_audit36 scripts.v38.test_agreement_ledger scripts.v38.test_fresh_panel36 scripts.v38.test_balance_tables scripts.v38.test_chopin_catalog
+caffeinate -i "$P" -B -m scripts.v38.control_roster r36 --verify-cache
+caffeinate -i "$P" -B -m scripts.v38.fresh_panel36
+caffeinate -i "$P" -B -m scripts.v38.review_order
+caffeinate -i "$P" -B -m scripts.v38.chopin_catalog --check
+```
+
+Bộ kiểm phụ thuộc cần trọng số đã lưu để đối chiếu theo mã băm. [Bản kê Chopin](chopin_catalog.json) cần các tệp chopin36, cczero-license và r3-cc0-deed-17.html tại $K/sources cùng các bản kê cũ của catalog_recheck và smd_repertoire. Không nhập bộ này làm tập xác nhận.
+
+Khi đọc bảng FAD trong R35, [bộ xuất](../../scripts/v38/balance_tables.py) tách điểm gộp và phân vị của các hiệu ghép khỏi khoảng do bộ gộp chọn cho share35 so với A0. Nếu trường method là paired source BCa, dùng ci95 nguyên trạng. Chỉ khi method là paired delete-group jackknife t mới báo số nhóm, tâm giả giá trị và khoảng t. Đã đối chiếu hai trường hợp bằng dữ liệu cũ của blend26 và lapped34. Không suy ngược phương pháp từ việc khoảng có chứa điểm gộp hay không.

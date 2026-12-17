@@ -117,3 +117,7 @@ Bốn [kiểm thử](../../scripts/v38/test_fresh_panel32.py) kiểm thành ph�
 ## Cân bằng đã học
 
 [Kế hoạch R35](../../scripts/v38/fresh_panel35.py) gồm 211 hệ, 70 đầu ra trực tiếp và 141 luật đã khóa. Kế thừa cả 208 hệ R34, thêm mean35, linear35 và share35. Hai hệ đầu là đối chứng. Mã danh sách `dfa9a03a828a8b956de6b3b0c80a0f0d0b676eff47a2a09b4ac62fd28d7283c7`. Dùng [biên nhận học](../../artifacts/10_extension/v5/post_c3b/r35/training.json) để khóa trọng số, tuyệt đối không học lại trên tập xác nhận. Các mặt nạ chọn theo bản phải sinh từ dữ liệu mới theo luật cũ. [Kiểm thử](../../scripts/v38/test_fresh_panel35.py) bảo vệ thứ tự, thay đổi lồng nhau và chữ ký. Đây là kiểm khả năng dựng đối chứng. Chưa có đề cử hoặc phép chạy R3.
+
+## Đối chứng cùng năng lượng hiệu chỉnh
+
+[Kế hoạch R36](../../scripts/v38/fresh_panel36.py) có 213 hệ, gồm 72 đầu ra trực tiếp và 141 luật cũ. Mã danh sách `7d76743b8ce8d0e7cc7bcd3177ad9e8c8d8e0ea6a39be10fd412e15621879a78`. Giữ riêng thứ tự R35 nếu share35 được xem xét. Với R36, cả ba hệ R35 là đối chứng nên cần giữ bộ hệ số của chúng. Hai phép dựng mới không đọc bộ hệ số đó. [Kiểm thứ tự và chữ ký](../../scripts/v38/test_fresh_panel36.py) bác việc dùng lại chữ ký R35. Đây là kiểm thiết kế. Chưa xử lý âm thanh xác nhận.

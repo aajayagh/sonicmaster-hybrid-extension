@@ -177,6 +177,24 @@ def history(spec,data,rec,early,changes,load,ledger):
             'numerical dependencies')
 
 
+def fad_fields(row,prefix):
+    """Respect the method chosen by the frozen reducer. Percentiles remain separate."""
+    require(finite(row['estimate']) and row['valid_draws']==10000 and
+            limits(row['paired_percentile_ci95'])[0] is not None and limits(row['ci95'])[0] is not None,
+            'FAD coverage')
+    fields=dict(FADPoint=fmt(row['estimate'],6), FADInterval=interval_item(row,'ci95',6))
+    if row['method']=='paired source BCa':
+        require(not {'jackknife_estimate','bca_ci95','groups'} & set(row),'BCa with jackknife fields')
+        fields['FADMethod']='paired source BCa'
+    else:
+        require(row['method']=='paired delete-group jackknife t' and 'bca_ci95' in row,'FAD method')
+        limits(row['bca_ci95'])
+        jack=fad_fallback(row)
+        fields.update({k.removeprefix('Moment'):v for k,v in jack.items()})
+        fields['FADMethod']='paired delete-group jackknife t'
+    return {prefix+k:v for k,v in fields.items()}
+
+
 def append(macros,load,ledger):
     review_hash('r35')
     trace('r35')
@@ -185,8 +203,7 @@ def append(macros,load,ledger):
     history(spec,data,rec,early,changes,load,ledger)
     values,files=describe(spec,data,rec)
     values.update(fit_values(spec,early))
-    fad=fad_fallback(data['paired_contrasts'][P+'_minus_A0']['fad_clap'])
-    values.update({k.replace('Moment','Balance'):v for k,v in fad.items()})
+    values.update(fad_fields(data['paired_contrasts'][P+'_minus_A0']['fad_clap'],'Balance'))
     counts=spec['counting']
     require(not macros.keys() & values.keys() and macros['LedgerOpen']==0 and
             macros['LedgerRegistered']==counts['prior_registered'] and

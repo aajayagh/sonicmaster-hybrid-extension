@@ -31,6 +31,14 @@ def bind_balance(trial,early,revision,protocol):
 
 
 def frozen_weights(last):
+    if last=='r36':
+        weights=frozen_weights('r35')
+        trial=committed(last,'protocol')
+        parent=committed('r35','protocol')
+        require(trial['parent']['r35']=={k:SOURCES['r35',k][2] for k in ('training','protocol')} and
+                'train' not in trial and all(trial['inputs'][k]==parent['inputs'][k]
+                for k in ('fitboth','residual','views','anchor','fixed_exports')), 'R36 predecessor')
+        return weights
     if last=='r35':
         weights=frozen_weights('r34')
         trial=committed(last,'protocol')
@@ -138,6 +146,17 @@ def verify_cache(last='r15'):
 
 
 def registry(last):
+    if last=='r36':
+        direct,routes,parent=registry('r35')
+        spec=committed(last,'protocol')
+        require(spec['renders']==['uniform36','agree36'] and spec['alternatives']==['agree36'] and
+                spec['groups']==dict(uniform=['uniform36'],agree=['agree36']), 'R36 roles')
+        require(spec['control_names']==parent['control_names']+parent['alternatives']+['uniform36'] and
+                {'free29','share35','linear35','mean35'}<=direct,'R36 controls')
+        rendered=direct|set(spec['renders'])
+        require(len(rendered)==72 and len(routes)==141 and rendered.isdisjoint(routes) and
+                rendered|set(routes)==set(spec['control_names']+spec['alternatives']),'R36 coverage')
+        return rendered,routes,spec
     if last=='r35':
         direct,routes,prior=registry('r34')
         spec=committed(last,'protocol')
@@ -294,7 +313,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31','r32','r34','r35'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31','r32','r34','r35','r36'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

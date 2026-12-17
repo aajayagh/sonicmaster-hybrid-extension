@@ -388,3 +388,5 @@ trust36-0.html,https://arxiv.org/abs/1807.07356,6c583584b7e5a2a2c8ae346879f36c01
 trust36-1.html,https://arxiv.org/abs/2011.11156,17be702b7ece973b86c99a7db863588b1cc3985d9dd6fe661457daf6b044b153,40863,2026-12-17
 trust36-2.html,https://arxiv.org/abs/1612.01474,293bd7a6c2a6029ebb90432f0b85f7263b7363e352f410b4d891bc24e27ba927,42245,2026-12-17
 trust36-4.html,https://librosa.org/doc/0.11.0/generated/librosa.util.softmask.html,b3be9ab6734a50676021fb9c491937fbcc7931f365b0bf22ae39483f9d724581,19750,2026-12-17
+chopin36-files.json,https://archive.org/metadata/musopen-chopin-complete-works-flac,aa8b425033daaa33627b53961f824540aa6a9f7a99a3499803a64f8bc60d2c1a,339639,2026-12-17
+chopin36-booklet.pdf,https://archive.org/download/musopen-chopin-complete-works-flac/Chopin%20Project%20-%20Musopen.pdf,210f89cc2b2671da9ec58092f53e02cc31bfa49a8c5b8de6d1aa55a20a9f34ac,18956852,2026-12-17

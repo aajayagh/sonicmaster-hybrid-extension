@@ -248,3 +248,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Các ấn bản Musopen
 
 [Đối chiếu mục lục](SELF_REVIEW_MUSOPEN_EDITIONS.md) thấy hai gói 2012 có cùng chỉ dấu toàn gói và mục lục giống từng byte nhưng nhãn quyền khác nhau. 145 tên M4A và 145 tên FLAC khớp theo đường dẫn đã chuẩn hóa. Gắn cùng nhóm cần kiểm, không cộng số lượng, không chuyển quyền giữa các phiên bản. [Biên nhận](musopen_editions.json) chỉ dùng metadata. Chưa ghi danh hoặc sinh tập xác nhận.
+
+## Tên và tiêu đề trong Musopen Chopin
+
+[Đối chiếu](SELF_REVIEW_CHOPIN_CATALOG.md) và [biên nhận](chopin_catalog.json) có 14 mâu thuẫn mã trong 214 tệp. So với lịch sử MAESTRO, cách dùng mỗi tiêu đề bỏ sót một cặp ở Op. 28. Nhãn chung và sách kèm chưa giải quyết được quyền bản ghi. Không mở nhạc và chưa tuyển nguồn.

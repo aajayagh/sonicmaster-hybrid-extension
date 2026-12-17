@@ -1,0 +1,125 @@
+{
+  "scope": "Metadata only. Opus numbers are flags for investigation, never audio identities.",
+  "inputs": {
+    "chopin36-files.json": "aa8b425033daaa33627b53961f824540aa6a9f7a99a3499803a64f8bc60d2c1a",
+    "chopin36-booklet.pdf": "210f89cc2b2671da9ec58092f53e02cc31bfa49a8c5b8de6d1aa55a20a9f34ac",
+    "cczero-license": "ead3ed533e9a2e2a9db04dac3ce360d769996092ebe533232026f961fd9fdf55",
+    "r3-cc0-deed-17.html": "377a0571c14fea4b79e2f483897f7ebc7811c8274f0ac5c5687fb4aae3dba291"
+  },
+  "collection_label": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "booklet_checked": true,
+  "prior_manifest": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+  "catalog": {
+    "files": 214,
+    "at_least_30_seconds": 213,
+    "formats": {
+      "24bit Flac": 62,
+      "Flac": 152
+    },
+    "distinct_file_triples": 214,
+    "file_rights_fields": 0,
+    "distinct_artist_strings": 16,
+    "possible_spellings": [
+      [
+        30,
+        11
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "opus_fields": {
+      "different_number": 10,
+      "different_opus": 4,
+      "missing_both": 40,
+      "one_number_missing": 1,
+      "same_number": 123,
+      "same_opus_only": 32,
+      "title_only": 4
+    }
+  },
+  "history_flags": {
+    "confirm": {
+      "history_rows": 60,
+      "chopin_credits": 13,
+      "chopin_with_opus": 12,
+      "shared_opus": {
+        "filename_pairs": 113,
+        "title_pairs": 113,
+        "common": 113,
+        "union": 113,
+        "files": 53,
+        "history": 11
+      },
+      "explicit_number": {
+        "filename_pairs": 9,
+        "title_pairs": 8,
+        "common": 8,
+        "union": 9,
+        "files": 8,
+        "history": 8
+      }
+    },
+    "C5": {
+      "history_rows": 50,
+      "chopin_credits": 5,
+      "chopin_with_opus": 5,
+      "shared_opus": {
+        "filename_pairs": 60,
+        "title_pairs": 60,
+        "common": 60,
+        "union": 60,
+        "files": 24,
+        "history": 5
+      },
+      "explicit_number": {
+        "filename_pairs": 5,
+        "title_pairs": 5,
+        "common": 5,
+        "union": 5,
+        "files": 4,
+        "history": 5
+      }
+    },
+    "union": {
+      "history_rows": 110,
+      "chopin_credits": 18,
+      "chopin_with_opus": 17,
+      "shared_opus": {
+        "filename_pairs": 173,
+        "title_pairs": 173,
+        "common": 173,
+        "union": 173,
+        "files": 53,
+        "history": 16
+      },
+      "explicit_number": {
+        "filename_pairs": 14,
+        "title_pairs": 13,
+        "common": 13,
+        "union": 14,
+        "files": 11,
+        "history": 13
+      }
+    }
+  },
+  "development_text": {
+    "train": {
+      "records": 420,
+      "with_credit": 416,
+      "exact_credit": 0,
+      "exact_title": 0
+    },
+    "validation": {
+      "records": 80,
+      "with_credit": 78,
+      "exact_credit": 0,
+      "exact_title": 0
+    }
+  },
+  "audio_accessed": false,
+  "performance_scores_used": false,
+  "rights_cleared": false,
+  "cohort_selected": false
+}

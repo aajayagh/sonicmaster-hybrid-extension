@@ -1939,7 +1939,10 @@ def generate(runs, followups=()):
               'The policy file covers all systems. The balance table and r35_diagnostics.csv '
               'use share_minus with paired source intervals. The interaction contrast uses linear35. '
               'Counts in support_audit separate newly supported draws from changes within shared support. '
-              'FAD percentiles summarize the pooled difference. The t interval uses its jackknife center.']
+              'FAD percentiles summarize the pooled difference. For the contrast against A0, the frozen '
+              'reducer used '+macros['BalanceFADMethod']+'. '+(
+                  'The t interval uses the reported pseudovalue mean, separate from the pooled difference.'
+                  if 'BalanceFADJack' in macros else 'No jackknife replacement was applied.')]
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

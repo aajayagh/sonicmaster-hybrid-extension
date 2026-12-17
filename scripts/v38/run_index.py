@@ -366,6 +366,81 @@ def balance_evidence(root,cfg,rec,result,reg,registration):
     return train_rev,train_sha
 
 
+def validate_agreement_schedule(cfg,rec,reg,earlier,prior):
+    roles=['uniform','agree','summary']
+    jobs,plans=rec['jobs'],cfg['compute']['jobs']
+    check([p['role'] for p in plans]==roles and len(jobs)==3 and not rec.get('repairs')
+          and 'train' not in cfg and cfg['compute']['private'] and not cfg['compute']['internet']
+          and rec['gpu_seconds']==cfg['compute']['gpu_hours_max']==0 and cfg['compute']['cpu_hours_max']==16
+          and cfg['compute']['owners']==['maitvng'],'R36 role roster')
+    expected=earlier['jobs'][:-1]+prior['jobs'][1:-1]+jobs[:-1]
+    check(len(expected)==8 and plans[-1]['kernels']==[j['remote']['ref'] for j in expected] and
+          plans[-1]['datasets']==[rec[k]['target'] for k in ('prior_stage','stage')],'R36 mounts')
+    check(all(j['ack']<=jobs[-1]['time'] for j in [*expected,prior['jobs'][-1]]),'R36 reduction order')
+    for job,plan in zip(jobs,plans,strict=True):
+        p,src,remote=job['proof'],job['source'],job['remote']
+        role=plan['role']
+        check(p['role']==src['role']==role and p['revision']==src['revision']==reg
+              and p['protocol']==src['protocol']==src['files']['spec36.json']==rec['protocol']
+              and remote['ref']==plan['ref'] and plan['owner']=='maitvng' and remote['private']
+              and remote['version']==1 and remote['internet'] is False
+              and remote['gpu'] is p['gpu'] is plan['gpu'] is False and 0<p['elapsed']<43200
+              and job['time']<=job['ack'],'R36 worker identity')
+        check(hashlib.sha256(json.dumps(src,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                             ).hexdigest()==p['build'],'R36 signed package')
+        check('fit' not in src and 'fit' not in p and 'balance35.json' not in src['files']
+              and 'scripts/v38/method35.py' not in src['files'],'R36 must not load R35 predictor')
+        if role in cfg['groups']:
+            check(p['arms']==cfg['groups'][role] and src['network']==cfg['inputs']['fitboth']
+                  and 'history36.json' not in src['files'] and not set(plan['kernels'])&set(plans[-1]['kernels']),
+                  'R36 renderer')
+        else:
+            check('history36.json' in src['files'] and 'scripts/v38/method36.py' not in src['files'],
+                  'R36 reducer')
+
+
+def agreement_evidence(root,cfg,rec,result,reg,registration):
+    from .audit36 import verify_result
+    older=record(BASE+'/r34/receipts.json')[0]
+    previous=record(BASE+'/r35/receipts.json')[0]
+    validate_agreement_schedule(cfg,rec,reg,older,previous)
+    check(rec['protocol']==registration,'R36 registration')
+    for tag,hashes in cfg['parent'].items():
+        for field,h in hashes.items():
+            check(record(BASE+'/'+tag+'/'+field+'.json')[2]==h,'R36 parent '+tag)
+    parents=dict(cfg['parent']['r35'])
+    last=rec['jobs'][-1]
+    for label,path in [('result',BASE+'/r35/result.json'),('receipts',BASE+'/r35/receipts.json'),
+                       ('review','docs/v38/SELF_REVIEW_R35.md')]:
+        parents[label]=hashlib.sha256(git('show','HEAD:'+path)).hexdigest()
+        date=git('log','-1','--format=%cI','--',path).decode().strip()
+        check(datetime.fromisoformat(date)<=datetime.fromisoformat(last['time']),'R35 evidence after R36 reduction')
+    tech=result['technical']
+    src=last['source']
+    original=previous['jobs'][-1]['source']
+    check(tech['weights']==last['proof']['weights']==cfg['weights'] and
+          tech['network']==rec['network']==cfg['inputs']['fitboth']==src['r32']['network'] and
+          tech['fixed_exports']==cfg['inputs']['fixed_exports']==src['r32']['fixed_exports'] and
+          tech['prior']==src['prior']==rec['prior']==parents and
+          tech['render']==src['render'] and len(set(src['render'].values()))==2 and
+          tech['previous']==dict(r34=src['r34'],r35=src['r35']) and
+          src['r34']==original['previous']==older['jobs'][-1]['source']['render']==cfg['inputs']['previous']
+          and src['r35']==original['render'] and src['r32']==original['r32'],'R36 prior bindings')
+    check(tech['manifest']==src['r32']['manifest']==rec['stage']['manifest'] and
+          cfg['inputs']['r25_manifest']==rec['prior_stage']['manifest'] and
+          all(rec[k]['private'] and rec[k]['collaborators']==0 and rec[k]['time']<=last['time']
+              for k in ('stage','prior_stage')),'R36 store reuse')
+    for job in rec['jobs'][:-1]:
+        p=job['proof']
+        check(p['network_sha']==cfg['inputs']['fitboth'] and p['views_sha']==cfg['inputs']['views']
+              and p['anchor']==cfg['inputs']['anchor'] and p['model_sha']==cfg['inputs']['residual']
+              and p['versions']==cfg['software'] and p['probes'] and p['timed_clips']==552
+              and (p['clips'],p['sources'])==(560,80) and len(p['smoke'])==8
+              and max(p['smoke'].values())<=1e-5 and re.fullmatch('[0-9a-f]{64}',tech['render'][p['role']]),
+              'R36 render evidence')
+    verify_result(result,cfg)
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -796,6 +871,8 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r36':
+            agreement_evidence(root,cfg,rec,result,reg,registration)
         if name=='r35':
             train_rev,train_sha=balance_evidence(root,cfg,rec,result,reg,registration)
         if name=='r34':

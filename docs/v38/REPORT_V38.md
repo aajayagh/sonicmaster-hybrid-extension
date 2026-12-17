@@ -522,3 +522,7 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## R35 · Phép học và ba phiên dựng
 
 [Đã học hai hồi quy](SELF_REVIEW_R35_FIT.md) trên 420 bản với 2.940 cặp. Một phiên CPU dùng 669,836 giây trong mã học. Nạp lại đúng, sai số phương trình đều dưới 1e−9. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r35/training.json) gắn bộ hệ số với mã và dữ liệu. Ba phiên share35, linear35 và mean35 đã nhận cùng bộ hệ số. Chưa có số đo đánh giá R35 tại mốc này. Chưa có quyết định mới về V5.
+
+## R36 · Kiểm thời điểm hiệu chỉnh
+
+Đã đăng ký [hai phương án](SELF_REVIEW_R36_DESIGN.md) trước khi xem điểm R35. Tổng cộng 31 mã vòng từ R06 đến R36 kể cả chẩn đoán, 222 phương án đăng ký, 197 đã phân tích, 20 giữ kỹ thuật ở R12 và 5 chưa có điểm. Chưa cộng các lần chạy vào số ứng viên đã được xét. R35 xét trước. R36 chỉ xét agree36 với 212 đối chứng gồm uniform36 có cùng năng lượng thay đổi trước ép kiểu. Không mở tập xác nhận. [Kiểm kê Chopin](SELF_REVIEW_CHOPIN_CATALOG.md) ghi nhận thông tin tác phẩm mâu thuẫn và thiếu căn cứ nối quyền với từng tệp.
