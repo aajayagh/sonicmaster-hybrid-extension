@@ -172,6 +172,17 @@ def main():
             assert len((tmp/'generated'/(f+'.tex')).read_text().splitlines())==lines
         main = (tmp/'main.tex').read_text()
         assert r'\scCommonControls' in main and r'\scSignedGap' in main
+    if 'r32' in FOLLOWUPS[args.followups_through]:
+        allowed.update(('r32_policies.csv','r32_diagnostics.csv'))
+        for suffix,lines in [('absolute',8),('effects',7),('matched',3),('phase',3)]:
+            stem='r32_'+suffix
+            assert r'\datarows{'+stem+'}' in supplement
+            assert len((tmp/'generated'/(stem+'.tex')).read_text().splitlines())==lines
+        assert len((tmp/'generated/r32_diagnostics.csv').read_text().splitlines())==16
+        assert len((tmp/'generated/r32_policies.csv').read_text().splitlines())==206
+        assert r'\scFullEligible' in main and r'\scFullEligible' in supplement
+        assert 'with positive adjusted lower bounds failed at least one criterion' not in main
+        assert r'None of those \scFullAbsolute' not in supplement
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

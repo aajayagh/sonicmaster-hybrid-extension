@@ -340,3 +340,14 @@ lap-cross,https://api.crossref.org/works?query.title=Lapped%20transform%20via%20
 fma-terms-17.html,https://freemusicarchive.org/terms_of_use,0facb65e47526efe7aa17443adc0ebcf4a823e78c6c2a4279bf0587e48af9877,44730,2026-12-17
 fma-education-17.html,https://freemusicarchive.org/FAQ_For_Educators/,4fcde5a36e3b14ac311f1cd5d31e96eb524911edd24d65e332810b59e93c068e,35513,2026-12-17
 fma-artists-17.html,https://freemusicarchive.org/FAQ_For_Musicians/,bc351bdf1a253e1dcb6814f6965dff1034b3c1ffa0e1409b37536c8be7de01df,63777,2026-12-17
+r3-ogv-site-17.html,https://opengoldbergvariations.org/,3022d4768980bea14f68951ce808b7359e357fd70434ca1e1f41a2d8075274cf,13147,2026-12-17
+r3-wtc-site-17.html,https://welltemperedclavier.org/,efe588d29703b8a2efc274e9a5ad5591b73697c304ec505ee93f431b3ca226c3,24283,2026-12-17
+r3-ogv-catalog-17.json,https://archive.org/metadata/OpenGoldbergVariations,95b418a95ad0632dd8f467d83bb639f06d24785409a4172ae5db82aedb4397e5,104635,2026-12-17
+r3-ogv-cc-17.json,https://archive.org/metadata/cassetteur-open-goldberg-v1,aeadc892379b6c4a54904c25128d60335d54206be3fcb6d87985f0dc99b1904a,44290,2026-12-17
+r3-ogv-peer-17.json,https://archive.org/metadata/The_Open_Goldberg_Variations-11823,d4c9eafbfc553d27e9fead2b7e0a2a0a4bd0d538385891178da98c7a03b72c8f,49350,2026-12-17
+r3-ogv-jam-17.json,https://archive.org/metadata/jamendo-113109,f0a479c521ff4d0aff74f7a9657ac3601f348d4a07b65e55942afccfb7949b58,62016,2026-12-17
+r3-wtc-catalog-17.json,https://archive.org/metadata/bach-well-tempered-clavier-book-1,2ade1dfc71265f01ae1c0d9a35c077eea22843a0ba126895da70b8829529f14a,155574,2026-12-17
+r3-wtc-master-17.json,https://archive.org/metadata/master-tracks-the-open-well-tempered-clavier,cb16420144f3784f194ae0f302724fa4477ddedfadbec482aff0d7085872d484,144565,2026-12-17
+r3-fugue-cc-17.json,https://archive.org/metadata/cassetteur-art-of-the-fugue-v1,29de1f23f1625f8c2a1ea7d3e1e5cf2ad14be8b54fd695417e8fa7e5d2680054,29490,2026-12-17
+r3-fugue-peer-17.json,https://archive.org/metadata/pandacd-715-js-bach-the-art-of-the-fugue-kunst-der-fuge-bwv-1080,b89e9543e0319729c9c2bef8ecbdab80da6c203a537c909abdd62b0e0a16437e,62724,2026-12-17
+r3-cc0-deed-17.html,https://creativecommons.org/publicdomain/zero/1.0/,377a0571c14fea4b79e2f483897f7ebc7811c8274f0ac5c5687fb4aae3dba291,31006,2026-12-17

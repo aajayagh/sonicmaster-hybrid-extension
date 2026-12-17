@@ -1,0 +1,164 @@
+{
+  "scope": "catalog_only",
+  "rights_verified": false,
+  "cohort_selected": false,
+  "audio_accessed": false,
+  "inputs": {
+    "r3-ogv-catalog-17.json": "95b418a95ad0632dd8f467d83bb639f06d24785409a4172ae5db82aedb4397e5",
+    "r3-ogv-cc-17.json": "aeadc892379b6c4a54904c25128d60335d54206be3fcb6d87985f0dc99b1904a",
+    "r3-ogv-peer-17.json": "d4c9eafbfc553d27e9fead2b7e0a2a0a4bd0d538385891178da98c7a03b72c8f",
+    "r3-ogv-jam-17.json": "f0a479c521ff4d0aff74f7a9657ac3601f348d4a07b65e55942afccfb7949b58",
+    "r3-wtc-catalog-17.json": "2ade1dfc71265f01ae1c0d9a35c077eea22843a0ba126895da70b8829529f14a",
+    "r3-wtc-master-17.json": "cb16420144f3784f194ae0f302724fa4477ddedfadbec482aff0d7085872d484",
+    "r3-fugue-cc-17.json": "29de1f23f1625f8c2a1ea7d3e1e5cf2ad14be8b54fd695417e8fa7e5d2680054",
+    "r3-fugue-peer-17.json": "b89e9543e0319729c9c2bef8ecbdab80da6c203a537c909abdd62b0e0a16437e"
+  },
+  "prior_manifest": "b46a5d2b37a61868b6af9cf601bdfde676a67fccf947187094d6f7f9e6174e11",
+  "editions": {
+    "ogv-catalog": {
+      "format": "24bit Flac",
+      "files": 31,
+      "label": "/publicdomain/zero/1.0/",
+      "edition_year": "2012",
+      "distinct_checksums": 31
+    },
+    "ogv-cc": {
+      "format": "24bit Flac",
+      "files": 31,
+      "label": "/publicdomain/zero/1.0/",
+      "edition_year": "2012",
+      "distinct_checksums": 31
+    },
+    "ogv-peer": {
+      "format": "VBR MP3",
+      "files": 32,
+      "label": "/publicdomain/zero/1.0/",
+      "edition_year": "2012",
+      "distinct_checksums": 32
+    },
+    "ogv-jam": {
+      "format": "VBR MP3",
+      "files": 31,
+      "label": "/licenses/by/3.0/",
+      "edition_year": "2012",
+      "distinct_checksums": 31
+    },
+    "wtc-catalog": {
+      "format": "24bit Flac",
+      "files": 48,
+      "label": "/publicdomain/mark/1.0/",
+      "edition_year": "2015",
+      "distinct_checksums": 48
+    },
+    "wtc-master": {
+      "format": "24bit Flac",
+      "files": 44,
+      "label": "/publicdomain/mark/1.0/",
+      "edition_year": "2015",
+      "distinct_checksums": 44
+    },
+    "fugue-cc": {
+      "format": "24bit Flac",
+      "files": 20,
+      "label": "/publicdomain/zero/1.0/",
+      "edition_year": "2017",
+      "distinct_checksums": 20
+    },
+    "fugue-peer": {
+      "format": "24bit Flac",
+      "files": 20,
+      "label": "/publicdomain/zero/1.0/",
+      "edition_year": "2017",
+      "distinct_checksums": 20
+    }
+  },
+  "matching_file_records": {
+    "fugue-cc / fugue-peer": 20,
+    "fugue-cc / ogv-catalog": 0,
+    "fugue-cc / ogv-cc": 0,
+    "fugue-cc / ogv-jam": 0,
+    "fugue-cc / ogv-peer": 0,
+    "fugue-cc / wtc-catalog": 0,
+    "fugue-cc / wtc-master": 0,
+    "fugue-peer / ogv-catalog": 0,
+    "fugue-peer / ogv-cc": 0,
+    "fugue-peer / ogv-jam": 0,
+    "fugue-peer / ogv-peer": 0,
+    "fugue-peer / wtc-catalog": 0,
+    "fugue-peer / wtc-master": 0,
+    "ogv-catalog / ogv-cc": 31,
+    "ogv-catalog / ogv-jam": 0,
+    "ogv-catalog / ogv-peer": 0,
+    "ogv-catalog / wtc-catalog": 0,
+    "ogv-catalog / wtc-master": 0,
+    "ogv-cc / ogv-jam": 0,
+    "ogv-cc / ogv-peer": 0,
+    "ogv-cc / wtc-catalog": 0,
+    "ogv-cc / wtc-master": 0,
+    "ogv-jam / ogv-peer": 0,
+    "ogv-jam / wtc-catalog": 0,
+    "ogv-jam / wtc-master": 0,
+    "ogv-peer / wtc-catalog": 0,
+    "ogv-peer / wtc-master": 0,
+    "wtc-catalog / wtc-master": 0
+  },
+  "grouped_variations": {
+    "ogv-catalog": [
+      [
+        27,
+        28
+      ]
+    ],
+    "ogv-cc": [
+      [
+        27,
+        28
+      ]
+    ],
+    "ogv-peer": [],
+    "ogv-jam": [
+      [
+        27,
+        28
+      ]
+    ]
+  },
+  "microphone_grid": {
+    "parts": 4,
+    "microphones": 11,
+    "files": 44
+  },
+  "jamendo": {
+    "ids": 31,
+    "training": 0,
+    "validation": 0,
+    "old_credits_containing_surname": 0,
+    "history": 500
+  },
+  "work_markers": {
+    "confirm": {
+      "titles": 48,
+      "history": 60,
+      "markers": 4,
+      "history_rows": 4,
+      "titles_flagged": 8,
+      "pairs": 8
+    },
+    "C5": {
+      "titles": 48,
+      "history": 50,
+      "markers": 3,
+      "history_rows": 3,
+      "titles_flagged": 6,
+      "pairs": 6
+    },
+    "union": {
+      "titles": 48,
+      "history": 110,
+      "markers": 6,
+      "history_rows": 7,
+      "titles_flagged": 12,
+      "pairs": 14
+    }
+  }
+}

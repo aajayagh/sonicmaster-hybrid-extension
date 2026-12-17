@@ -224,3 +224,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Kiểm cơ chế cấp quyền FMA
 
 [Đọc ba văn bản FMA và CC0](../../learn/v38_50_fma_permissions.md) ngày 17/12/2026. Không tự động khai thác website FMA hoặc suy quyền ở cấp bản từ tên kho. Chỉ dùng dữ liệu có đường cấp quyền và phương thức tiếp cận đã kiểm, xác minh điều kiện lưu và xử lý riêng trước khi chọn bất kỳ tập nào. Chưa có danh sách, không truy cập âm thanh.
+
+## Mã kho, số tệp và bản thu độc lập
+
+[Đối chiếu tám mục Bach](SELF_REVIEW_BACH_CATALOG.md) theo [nguồn](../../learn/v38_51_bach_editions.md) có hai cặp trùng toàn bộ các bộ ba SHA-1, MD5, số byte của FLAC. Một ấn bản đổi cách chia bài. 44 tệp master là bốn phần cho 11 micro mono. Trên 48 tiêu đề Quyển I có 14 cặp trùng mã BWV với danh mục MAESTRO đã dùng. Đây là dấu hiệu trùng tác phẩm. Chưa xác định trùng lần diễn, giấy phép riêng từng bản hoặc khả năng lưu. Chưa chọn hay đọc âm thanh.

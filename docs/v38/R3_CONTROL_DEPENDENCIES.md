@@ -107,3 +107,9 @@ Dùng `"$P" -B -m scripts.v38.fresh_panel31` để kiểm danh sách từ Git, S
 [Danh sách R32](../../scripts/v38/fresh_panel32.py) giữ 202 chính sách trước đó, thêm mirror32, separate32 và common32. Chỉ common32 được xét. Trong 205 hệ có 64 đầu ra trực tiếp, 141 luật chọn. free29 xuất hiện một lần. Dấu kiểm R31 hết hiệu lực với danh sách mới. SHA-256 của kế hoạch là `8f3750148ecaccd1b007b5e604f86a31613ca125ccb06e46a283ea00bbbf2794`.
 
 Bốn [kiểm thử](../../scripts/v38/test_fresh_panel32.py) kiểm thành phần, phụ thuộc, lỗi sửa hai lớp và từ chối chữ ký cũ. Chưa áp dụng cho âm thanh. Không chuyển công nhận kiểm số của screen19 sang 205 hệ. Khi có ứng viên, khóa đúng danh sách của ứng viên ấy, tính lại quyết định từ toàn bộ đặc trưng của tập mới và kiểm riêng chữ ký xuất của từng cột.
+
+## Nếu lapped34 được xét sau R32
+
+[Danh sách R34](../../scripts/v38/fresh_panel34.py) có 208 hệ, gồm 67 đầu ra trực tiếp và 141 luật trên các đầu ra. Ba tín hiệu thêm là energy34, direct34 và lapped34. Giữ nguyên cả ba đầu ra R32 làm đối chứng và chỉ cho xét lapped34 trong R34. Không học lại. Đã kiểm mã băm các trọng số trong bộ nhớ đệm. Mã danh sách `8dc225369dddf1bf1fbd0e3e4c53082da45c889072899e1950a11d5ecfa94424`.
+
+[Bốn ca kiểm](../../scripts/v38/test_fresh_panel34.py) giữ thứ tự, đối chiếu toàn bộ phần phụ thuộc, phát hiện thay đổi lồng trong kế hoạch và bác chữ ký của danh sách R32. Chưa chạy số, chưa chọn nguồn xác nhận hoặc chấp thuận đề cử. Không dùng kế hoạch này để thay phép so riêng của common32.

@@ -1,0 +1,19 @@
+{
+  "status": "preflight_stopped",
+  "role": "lapped",
+  "registration": "fa0c04be7723dae2b5c897591c343ee4a5c7c0cbc306f35541ab8408725e82a8",
+  "observed": "2026-12-17T06:39:24+07:00",
+  "inventory_time": "2026-12-17T06:37:56+07:00",
+  "inventory": "245415f87a64ea2113e151d71c212eda615b0877a8f13710438ce58116ecc432",
+  "reason": "Predecessor ACK variable shadowed the unpublished render ACK path at round34.py line 307. Path consistency assertion failed on line 313 before lease, submission or scoring.",
+  "host_before": "168d65d602d1509ab804b8e528770bbe563e852b7e39075c17253ce7c347b1cf",
+  "host_after": "e021403c766b057bf44b6c2af1383be25d9b95108c3ed42187607ba6ec326334",
+  "worker_sha": {
+    "energy": "195f03f4458fc61eb0cf22ab65550be5c3760f82fc5ce02386e45b4df750eaa1",
+    "direct": "33b977e12f35952d1b48f3bd185758c87cb3c7afcfd0083a384ab0f8ead9eb42",
+    "lapped": "114ff5bd6b85724431939560c49b572bcdfaa7e210fff12de2f52dc4d662e5bd"
+  },
+  "push_called": false,
+  "lease_written": false,
+  "change": "Only the two uses of the predecessor ACK variable in the render preflight are renamed. Registered computation, paths, worker code, roster and criteria unchanged."
+}

@@ -268,3 +268,7 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## R34 song song với phần cuối R32
 
 [Thiết kế](SELF_REVIEW_R34_DESIGN.md) dùng ba phiên dựng CPU và một lần gộp khi đã đủ chứng cứ của R32. Giữ danh sách đối chứng gồm toàn bộ các hệ R32 bất kể kết quả. Lợi ích cần đo trên bản thu ở cùng PQ. Giữ mômen của nền có thể làm sai lệch bản sạch, vì thế báo riêng hai khoảng cách. Nếu trượt, đóng hướng này. Không thử thêm kích thước khối. Nếu qua cả hai điều kiện, xét ưu tiên của R32 rồi mới đánh giá khả năng xác nhận trên nguồn mới.
+
+## Sau kiểm nguồn trong lúc chấm pha
+
+[Đối chiếu Bach](SELF_REVIEW_BACH_CATALOG.md) phát hiện bản trùng và khác biệt trong cách chia, kể cả khi toàn bộ mã kho khác nhau. Cần đối chiếu lần thu và biên tập ngoài tên tác phẩm, ưu tiên nhiều nghệ sĩ. [Danh sách R34](R3_CONTROL_DEPENDENCIES.md) chỉ khóa các hệ cần tính nếu đủ điều kiện. Ưu tiên gộp R32 sau xác minh và phản biện riêng, tận dụng thời gian chạy R34 để kiểm nguồn. Giữ điều kiện R6. Không suy từ cải thiện pha hoặc mômen ra lợi ích nghe hay kết luận độc lập.

@@ -593,3 +593,11 @@ caffeinate -i "$P" -B -m unittest scripts.v38.test_primary_ledger scripts.v38.te
 ## Kiểm thiết kế R34
 
 Dùng môi trường điều phối với caffeinate -i và Python -B để chạy unittest scripts.v38.test_r34_contract. Bộ kiểm chỉ xét mã băm, gói, nhánh quyền và các bản ghi giả. [Mã điều phối](../../scripts/v38/round34.py) dùng bộ giải đã đối chiếu byte với screen20 ngoài điều kiện đường dẫn, [bộ dựng](../../scripts/v38/render34.py) cần 560 mã đã đo của từng hệ b100k5 và free29. Không chấm lại hai hệ đó. [Bộ gộp](../../scripts/v38/summary34.py) dùng bộ số R25 và R32 có kiểm SHA, ba đầu ra Kernel riêng và chữ ký của từng phép đo. Gói chỉ sẵn sàng khi đủ các bằng chứng đã khóa trước đó. Không tạo lại giao thức, cấp phiên hoặc mở dữ liệu từ các bước kiểm trên máy này.
+
+### Kiểm tại máy điều phối trước khi gửi R34
+
+Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_dispatch34_render scripts.v38.test_r34_contract` để tái hiện lỗi đường dẫn và kiểm bản sửa bằng dữ liệu giả. Các ca này không gọi dịch vụ. Đối chiếu [biên bản và SHA](SELF_REVIEW_R34_PREFLIGHT.md). Giao thức và mã gửi lên Kaggle giữ nguyên. Điều phối lần đầu của từng phiên dựng dùng dispatch34_render, phần tổng hợp dùng round34. Không thực hiện lệnh cấp khi tái lập sổ hoặc kiểm kết quả.
+
+### Đối chiếu kế hoạch và danh mục trước R3
+
+Chạy lần lượt các môđun `scripts.v38.fresh_panel34`, `scripts.v38.control_roster r34 --verify-cache` và `scripts.v38.bach_catalog --check` dưới caffeinate với Python -B. Cần bản lưu metadata đã kiểm theo [sổ SHA](source_checks.csv), hồ sơ ghi công, metadata MAESTRO cũ và trọng số cố định. Kiểm thử bằng unittest với scripts.v38.test_fresh_panel34, scripts.v38.test_waveform_ledger và scripts.v38.test_bach_catalog. Không tạo danh sách xác nhận từ các mã trùng. Chỉ nối sổ run_index sau khi có biên nhận đầy đủ trong Git. Lần dừng trước lệnh gửi không phải một phiên tính.

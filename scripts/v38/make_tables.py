@@ -11,7 +11,8 @@ DATA = Path('artifacts/10_extension/v5/post_c3b')
 DOC = ROOT/'docs/v38/paper'
 LINE = r' \\'
 SOURCES = {}
-FOLLOWUPS = {None: (), 'r29': ('r29',), 'r31': ('r29','r30','r31')}
+FOLLOWUPS = {None: (), 'r29': ('r29',), 'r31': ('r29','r30','r31'),
+             'r32': ('r29','r30','r31','r32')}
 
 
 def git(*args):
@@ -1670,13 +1671,47 @@ def rematching_comparison(macros):
     return {'r33_rematch.tex':rows}
 
 
+def panel_flags(candidates,result):
+    """Reconcile eligibility with the two registered gates before counting a comparison."""
+    assert len(set(candidates))==len(candidates) and set(candidates)==set(result['matched'])
+    flags={}
+    for key,item in result['matched'].items():
+        matched=item['simple']
+        flags[key]=(result['gates'][key]['passed'],
+                    bool(matched['supported'] and matched['conservative_lower']>0))
+    passed=[k for k in candidates if all(flags[k])]
+    decision=result['decision']
+    assert sorted(decision['eligible'])==sorted(passed)
+    assert (decision['proposed'] in passed if passed else decision['proposed'] is None)
+    return list(flags.values())
+
+
+def include_phase(macros):
+    """Count R32 decisions and R34 registrations on separate lines of the ledger."""
+    from .phase_tables import append
+    new=committed('r34','protocol')
+    before=committed('r32','protocol')
+    counts=new['counting']
+    assert new['parent']['r32']['protocol']==SOURCES['r32','protocol'][2]
+    assert new['control_names']==before['control_names']+before['alternatives']+new['renders'][:-1]
+    assert counts['prior_registered']==macros['LedgerRegistered']==before['counting']['registered']
+    assert counts['prior_adjudicated_candidates']==macros['FullCount']
+    assert counts['registered']==counts['prior_registered']+counts['new_variants']
+    assert counts['new_variants']==len(new['renders'])==counts['new_candidates']+counts['new_controls']
+    files=append(macros,committed,SOURCES)
+    assert macros['LedgerOpen']==0 and macros['PhaseHistory']==len(before['control_names'])-2
+    macros['LedgerOpen']=counts['new_variants']
+    macros['LedgerRegistered']=counts['registered']
+    return files
+
+
 def crosscheck_scope(macros, include_shape=False, include_rematch=False, followups=()):
     """Count protocol IDs, decisions and eligible arms separately from all new variants."""
     ids=sorted(r for r,k in SOURCES if k=='protocol' and re.fullmatch('r[0-9]{2}',r))
     assert not include_rematch or include_shape
     assert followups in FOLLOWUPS.values() and (not followups or include_rematch)
     added = sum(committed(k,'protocol')['counting']['new_variants'] for k in followups)
-    last = 33 if include_rematch else (31 if include_shape else 28)
+    last = 34 if 'r32' in followups else (33 if include_rematch else (31 if include_shape else 28))
     assert ids==[f'r{i:02d}' for i in range(6,last+1)]
     panels={}
     for run in ids:
@@ -1685,21 +1720,22 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
         candidates=protocol.get('alternatives',[])
         if not candidates:
             continue
-        if run in ({'r12','r29','r31','r32'}-set(followups) if include_shape else {'r12','r23'}):
+        if run in ({'r12','r29','r31','r32','r34'}-set(followups) if include_shape else {'r12','r23'}):
             assert (run,'result') not in SOURCES
             continue
         assert (run,'result') in SOURCES
         result=committed(run,'result')
-        assert len(set(candidates))==len(candidates) and set(candidates)==set(result['matched'])
-        assert result['decision']['eligible']==[]
-        panels[run]=[(result['gates'][key]['passed'],
-                      bool(item['simple']['supported'] and item['simple']['conservative_lower']>0))
-                     for key,item in result['matched'].items()]
+        panels[run]=panel_flags(candidates,result)
     decisions=[row for panel in panels.values() for row in panel]
     assert len(decisions)==macros['FullCount']
     assert sum(g for g,m in decisions)==macros['FullAbsolute']
     assert sum(m for g,m in decisions)==macros['FullAbove']
-    assert not any(g and m for g,m in decisions)
+    eligible=sum(g and m for g,m in decisions)
+    if 'r32' in followups:
+        assert eligible==macros['PhaseEligible']
+        macros['FullEligible']=eligible
+    else:
+        assert eligible==0
     original={k:v for k,v in panels.items() if k<='r20'}
     assert len(original)==macros['ProjectStudies']
     assert sum(map(len,original.values()))==macros['ProjectCases']
@@ -1707,7 +1743,11 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
         assert macros['LedgerRegistered']==macros['FullAnalyzed']+macros['JPlanned']+macros['LedgerOpen']
         assert macros['SwitchRegistered']+added==macros['FullAnalyzed']+macros['JPlanned']
         if include_rematch:
-            assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
+            if 'r32' in followups:
+                assert len(ids)==committed('r34','protocol')['counting']['study_ids']
+                assert ('r34','result') not in SOURCES
+            else:
+                assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
             assert ('r33','result') in SOURCES
         else:
             assert len(ids)==committed('r31','protocol')['counting']['study_ids']
@@ -1773,6 +1813,8 @@ def generate(runs, followups=()):
             from .signed_tables import append as signed_tables
             files.update(signed_tables(macros, committed, SOURCES))
             assert macros['SignedHistory']==macros['CommonPolicies']
+        if 'r32' in followups:
+            files.update(include_phase(macros))
         crosscheck_scope(macros,'r23' in runs,'r33' in runs,followups)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -1780,7 +1822,7 @@ def generate(runs, followups=()):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','primary_reduction':'CPU transport','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','r34':'Local stereo moments','primary_reduction':'CPU transport','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1861,6 +1903,14 @@ def generate(runs, followups=()):
               'The Signed differences tables and r31_policies.csv include every R31 comparison with the '
               'historical family and three same-network controls. The fit, omission changes, prior table '
               'and CPU transport are recorded separately.']
+    if 'r32' in followups:
+        log=[row.replace('R06 through R33.', 'R06 through R34.').replace(
+            'R32 contributes registration counts only.', 'R34 contributes registration counts only.')
+            for row in log]
+        log+=['','Stereo phase uses the R32 registration, receipts, result and omission record. '
+              'The full policy roster is in r32_policies.csv. The phase table and r32_diagnostics.csv '
+              'use paired descriptive contrasts against the fixed output and both ablations. '
+              'No diagnostic enters the candidate decision.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

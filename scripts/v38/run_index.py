@@ -220,6 +220,86 @@ def reduction_refs(name,cfg,rec,registration,lease):
     return earlier+[ref]
 
 
+def validate_waveform_schedule(cfg, rec, reg, preflight):
+    """A local path failure is not a fifth worker. Each submitted program matches one role."""
+    roles=('energy','direct','lapped','summary')
+    jobs,plans=rec['jobs'],cfg['compute']['jobs']
+    check([plan['role'] for plan in plans]==list(roles) and len(jobs)==4 and
+          cfg['compute']['owners']==['maitvng'] and cfg['compute']['cpu_hours_max']==18 and
+          rec['gpu_seconds']==0 and not rec.get('repairs'),'R34 worker roster')
+    check(preflight['registration']==rec['protocol'] and preflight['status']=='preflight_stopped'
+          and preflight['role']=='lapped' and preflight['push_called'] is preflight['lease_written'] is False
+          and set(preflight['worker_sha'])==set(roles[:-1]),'R34 preflight')
+    for plan,job in zip(plans,jobs,strict=True):
+        p,src,remote=job['proof'],job['source'],job['remote']
+        role=plan['role']
+        check(p['role']==src['role']==role and p['revision']==src['revision']==reg
+              and src['protocol']==p['protocol']==rec['protocol']==src['files']['spec34.json']
+              and remote['ref']==plan['ref'] and plan['owner']=='maitvng'
+              and plan['gpu'] is p['gpu'] is remote['gpu'] is False and 0<p['elapsed']<12*3600
+              and remote['private'] and remote['version']==1 and not remote['internet']
+              and preflight['observed']<=job['time']<=job['ack'],'R34 worker identity')
+        check(hashlib.sha256(json.dumps(src,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                             ).hexdigest()==p['build'],'R34 signed package')
+        if role!='summary':
+            check(job['ack']<=jobs[-1]['time'] and remote['sha256']==preflight['worker_sha'][role],
+                  'R34 render chronology or program')
+    check(plans[-1]['kernels']==[p['ref'] for p in plans[:-1]] and
+          plans[-1]['datasets']==[rec[k]['target'] for k in ('prior_stage','stage')],'R34 mounts')
+
+
+def waveform_evidence(root,cfg,rec,result,reg,registration):
+    preflight,_,_=record(root+'/render_preflight.json')
+    check(registration==rec['protocol'] and
+          preflight['host_before']==hashlib.sha256(git('show',reg+':scripts/v38/round34.py')).hexdigest()
+          and preflight['host_after']==hashlib.sha256(git('show','HEAD:scripts/v38/dispatch34_render.py')).hexdigest(),
+          'R34 host adapter')
+    validate_waveform_schedule(cfg,rec,reg,preflight)
+    for tag,bindings in cfg['parent'].items():
+        for field,h in bindings.items():
+            check(record(BASE+'/'+tag+'/'+field+'.json')[2]==h,'R34 parent '+tag)
+    prior={k:record(BASE+'/r32/'+k+'.json') for k in ('protocol','result','receipts')}
+    expected={k:v[2] for k,v in prior.items()}
+    expected['review']=hashlib.sha256(git('show','HEAD:docs/v38/SELF_REVIEW_R32.md')).hexdigest()
+    previous=prior['receipts'][0]
+    predecessor=previous['jobs'][-1]['source']
+    last=rec['jobs'][-1]
+    src,tech=last['source'],result['technical']
+    check(tech['passed'] is tech['constructed'] is True and
+          tech['prior']==rec['prior']==src['prior']==expected and
+          src['r32']=={k:predecessor[k] for k in ('protocol','render','network','prior','manifest','fixed_exports')}
+          and tech['network']==rec['network']==cfg['inputs']['fitboth']==src['r32']['network']
+          and tech['fixed_exports']==cfg['inputs']['fixed_exports']==src['r32']['fixed_exports']
+          and tech['weights']==cfg['weights']==last['proof']['weights']
+          and tech['manifest']==src['r32']['manifest']==rec['stage']['manifest']
+          and rec['prior_stage']['manifest']==cfg['inputs']['r25_manifest']
+          and cfg['inputs']['transport']==previous['transport'],'R34 input linkage')
+    check(all(rec[k]==previous[k] and rec[k]['time']<=last['time'] and rec[k]['private']
+              and rec[k]['collaborators']==0 for k in ('stage','prior_stage')),'R34 stage reuse')
+    check(cfg['control_names']==prior['protocol'][0]['control_names']+['common32','energy34','direct34']
+          and len(cfg['control_names'])==207 and cfg['alternatives']==['lapped34']
+          and set(result['matched'])=={'lapped34'} and len(result['systems'])==208
+          and set(result['systems'])==set(prior['result'][0]['systems'])|set(cfg['renders'])
+          and result['coverage']=={k:560 for k in cfg['renders']},'R34 controls')
+    check(tech['render']==src['render'] and set(tech['render'])==set(cfg['groups']) and
+          len(set(tech['render'].values()))==3,'R34 proof roster')
+    for job in rec['jobs'][:-1]:
+        p=job['proof']
+        check(p['arms']==cfg['groups'][p['role']] and p['probes'] and p['timed_clips']==552
+              and len(p['smoke'])==8 and max(p['smoke'].values())<=cfg['technical']['wave']
+              and (p['clips'],p['sources'])==(560,80) and p['anchor']==cfg['inputs']['anchor']
+              and p['views_sha']==cfg['inputs']['views'] and p['network_sha']==tech['network']
+              and p['model_sha']==cfg['inputs']['residual'] and p['versions']==cfg['software']
+              and set(p['payload'])=={'pq.json','spectral.json','embeddings.npz','diagnostics.json'}
+              and re.fullmatch('[a-f0-9]{64}',tech['render'][p['role']]),'R34 render evidence')
+    diag=result['diagnostics']
+    check(set(diag['arms'])=={'free29',*cfg['renders']} and
+          set(diag['lapped_minus'])=={'free29','energy34','direct34'} and
+          all(set(row)=={'clean','base','width','peak_change'} and
+              all(x['valid_draws']==10000 and x['omissions']==80 for x in row.values())
+              for row in diag['lapped_minus'].values()),'R34 paired diagnostics')
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -650,6 +730,8 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r34':
+            waveform_evidence(root,cfg,rec,result,reg,registration)
         if name=='r32':
             check([j['proof']['role'] for j in systems]==['shared','separate','summary'] and
                   [j['remote']['ref'] for j in systems]==reduction_refs(name,cfg,rec,registration,lease)
