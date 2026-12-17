@@ -674,3 +674,9 @@ Chạy `caffeinate -i "$P" -B -m scripts.v38.voice_catalog --check` rồi `caffe
 ## Kiểm kết quả R34
 
 [Phản biện](SELF_REVIEW_R34.md) và [bảng](../../artifacts/10_extension/v5/post_c3b/r34/review_tables.md). Tại mốc đã commit kết quả, chạy dưới caffeinate với Python -B các môđun scripts.v38.report34 --check, scripts.v38.eligibility --through r34, scripts.v38.review_order. Với ba gói đã thu trong bộ đệm, kiểm thêm scripts.v38.guard_changes r34 --check. Lệnh audit34 đã ghi biên nhận một lần, không chạy lại trên bộ hồ sơ hiện hữu. Dùng scripts.v38.run_index --through r34 --check sau khi đã nối sổ. Phần trình bày lấy kích thước khối, số cặp xoay và tham số cửa sổ từ đăng ký đã ghim, có kiểm từ chối thông số sai ở test_moment_tables.
+
+## Đầu vào bài R34 và giao thức R35
+
+[Biên nhận R34](paper/build_inputs_r34.json) gắn với nguồn 246ea94. Đã lập từ moment-iso-04 và 05, đối chiếu trên 05 và 06. Tại bản nguồn này, sau khi dựng hai bản cách ly với hai tên mới, dùng scripts.v38.paper_inputs với hai tên và `--check-record r34` để đối chiếu TeX Live, mã đầu vào, PDF và ZIP. Đây là kiểm tra trong cùng môi trường. Không ghi đè thư mục hay biên nhận trước.
+
+Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_r35_contract scripts.v38.test_review_order scripts.v38.test_eligibility scripts.v38.test_guard_changes` để kiểm giao thức, tách tập, danh sách đối chứng, SHA trong các gói, quyền và ngăn gửi trùng trên API giả. [Tệp đăng ký](../../artifacts/10_extension/v5/post_c3b/r35/protocol.json) đã sinh một lần. [Bộ khóa](../../scripts/v38/r35_lock.py) cung cấp hàm definition để kiểm lại nội dung. [Điều phối](../../scripts/v38/round35.py) chỉ cấp sau khi kiểm origin và bằng chứng các bước trước. Cần bộ đệm riêng cho phần kiểm gói. Không gửi lại để tái kiểm.

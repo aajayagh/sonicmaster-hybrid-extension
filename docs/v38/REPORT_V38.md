@@ -514,3 +514,7 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## Bản thảo sau R34
 
 [Bảng 6 trong bài chính](paper/main.pdf) giữ hệ số hiệu chỉnh cố định. Trong 42 ứng viên, số trường hợp luôn có nghiệm ghép PQ tăng từ 17 lên 30, trong khi số cận dương giảm từ hai xuống không. [Bảng 72–75](paper/supplement.pdf) ghi riêng kết quả mômen. Dấu của điểm lapped34 đổi sau khi thêm đối chứng, cận dưới đã âm từ trước. [Tự phản biện](SELF_REVIEW_MOMENT_DRAFT.md) vẫn dự đoán reject. [Ba bản dựng](REPRODUCE.md) trùng byte. Sổ 245 phiên giữ nguyên 241 dòng cũ.
+
+## Đăng ký R35
+
+Đã kiểm [biên nhận bản dựng R34](paper/build_inputs_r34.json) với bản nguồn 246ea94. [R35](SELF_REVIEW_R35_DESIGN.md) đăng ký ba phương án gồm hai đối chứng và một ứng viên mới. Tính cả đăng ký này có 30 mã vòng, 220 phương án, trong đó 197 đã phân tích, 20 giữ kỹ thuật và ba chưa có kết quả. Số ứng viên đã có quyết định vẫn là 45. Chưa huấn luyện lại cấu hình cuối.

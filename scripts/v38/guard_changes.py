@@ -1,13 +1,13 @@
 """Copy existing guard observations for every changed omission flag after adjudication."""
 import argparse
-from . import round29, round31, round32, round34
+from . import round29, round31, round32, round34, round35
 from .audit import hold, require
 from .common import R, check, read, digest
 from .dispatch import encode, sha
 from .eligibility import evaluate
 from .history29 import index
 
-ROUNDS = {'r29':round29, 'r31':round31, 'r32':round32, 'r34':round34}
+ROUNDS = {'r29':round29, 'r31':round31, 'r32':round32, 'r34':round34, 'r35':round35}
 
 
 def changes(candidate, source_ids, data):

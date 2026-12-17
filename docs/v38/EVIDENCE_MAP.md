@@ -401,3 +401,7 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 | Chỉ một nguồn làm trượt cả hai cổng? | [80 lần bỏ](../../artifacts/10_extension/v5/post_c3b/r34/omissions.csv), [cờ đổi](../../artifacts/10_extension/v5/post_c3b/r34/guard_changes.json) | clip +0,108033 [−0,039311, +0,125513], 96 đoạn từ 63 bản, chỉ một cờ đảo. Chênh cùng PQ luôn âm | Giữ mọi bản |
 
 [MULTIVOX và LM-SSD](SELF_REVIEW_VOICE_CATALOG.md) mới kiểm metadata, chưa chọn nguồn, chưa đọc âm thanh hoặc tính điểm.
+
+## R35 trước khi đo
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r35/protocol.json) · [Phản biện thiết kế](SELF_REVIEW_R35_DESIGN.md). Cân bằng theo mức có giúp vượt cả hai cổng khi giữ tổng công suất từng ô phổ? Dữ liệu phát triển đã dùng từ trước, 420 bản học với 2.940 đoạn và 80 bản đánh giá với 560 đoạn. Một ứng viên và hai đối chứng bổ sung. Chưa có số đo hay CI. Chưa chạm dữ liệu ngoài cho vòng này.

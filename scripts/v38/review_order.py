@@ -6,12 +6,13 @@ from .make_tables import DATA,SOURCES,committed,git
 ORDER=('r20','r21','r23','r26','r28','r29','r31')
 CURRENT_ORDER=ORDER+('r32',)
 LOCAL_ORDER=CURRENT_ORDER+('r34',)
-CANDIDATES=dict(r20='time20',r21='balance21',r23='shape23',r26='blend26',r28='rise28',r29='project29',r31='joint31',r32='common32',r34='lapped34')
+BALANCE_ORDER=LOCAL_ORDER+('r35',)
+CANDIDATES=dict(r20='time20',r21='balance21',r23='shape23',r26='blend26',r28='rise28',r29='project29',r31='joint31',r32='common32',r34='lapped34',r35='share35')
 
 
 def classify(rows):
     """Use the declared priority. Missing measurements cannot be treated as a failed study."""
-    require(tuple(rows) in (ORDER,CURRENT_ORDER,LOCAL_ORDER),'priority order')
+    require(tuple(rows) in (ORDER,CURRENT_ORDER,LOCAL_ORDER,BALANCE_ORDER),'priority order')
     result=[]
     open_studies=[]
     for name,row in rows.items():
@@ -44,6 +45,8 @@ def overview():
     order=CURRENT_ORDER if str(DATA/'r32/protocol.json') in paths else ORDER
     if str(DATA/'r34/protocol.json') in paths:
         order=LOCAL_ORDER
+    if str(DATA/'r35/protocol.json') in paths:
+        order=BALANCE_ORDER
     for name in order:
         p=committed(name,'protocol')
         require(p['alternatives']==[CANDIDATES[name]],'candidate registration')

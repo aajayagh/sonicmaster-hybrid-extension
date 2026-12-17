@@ -298,3 +298,10 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Sau bản thảo có mômen
 
 [Phản biện giữa kỳ](SELF_REVIEW_MOMENT_DRAFT.md) xác định hai việc riêng. Ưu tiên tìm thông tin mới cho phục hồi trên 420 bản học, không lặp phép chiếu bảo toàn nền. Đối với phép đánh giá, tách việc mở rộng miền PQ và tăng SSIM tại PQ đã có nghiệm, ghi rõ trường hợp không nhận dạng được. Kiểm trước khả năng dựng đối chứng và trùng nguồn cho R3. Chưa sinh hoặc đo trước khi đủ đăng ký, quyền và khóa phụ thuộc.
+
+## Dự đoán cân bằng từ phần học
+
+[R35](SELF_REVIEW_R35_DESIGN.md) dùng bản sạch trong 420 bản học để nhận biết khi nào nên điều chỉnh tỷ số công suất. Đóng hướng nếu trượt một điều kiện chính, kể cả khi giảm được sai số của đại lượng đích. Nếu đạt, kiểm lại biên, rò rỉ, độ nhạy và đối chứng trước khi xem xét R3. Luôn giữ tách biệt hai việc sau.
+
+- Ghi phân bố thay đổi trên các lần ghép được ở cả hai tập đối chứng, kiểm trường hợp mới ghép được và trường hợp không có nghiệm. Đây là kết quả về phương pháp đánh giá.
+- Chuẩn bị bằng chứng nguồn, quyền từng bản và kiểm trùng cho xác nhận. Chỉ ghi danh dữ liệu sau khi đã giải quyết các xung đột. Trong lúc dựng, hoàn thiện kiểm tra biên nhận và điều kiện đề cử, tra mẫu phản biện ICME. Chưa mở tập xác nhận hoặc chấm chính thức.
