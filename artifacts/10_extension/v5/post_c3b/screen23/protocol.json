@@ -1,0 +1,104 @@
+{
+  "id": "screen23",
+  "stage": "shape_command",
+  "split": "constructed",
+  "seed": 42,
+  "bands": 128,
+  "limit": 4.0,
+  "plans": [
+    [
+      "silent",
+      44100
+    ],
+    [
+      "identity",
+      44100
+    ],
+    [
+      "left",
+      44100
+    ],
+    [
+      "mono",
+      44100
+    ],
+    [
+      "antiphase",
+      44100
+    ],
+    [
+      "delayed",
+      44100
+    ],
+    [
+      "moving",
+      44100
+    ],
+    [
+      "bursts",
+      44100
+    ],
+    [
+      "tones",
+      44100
+    ],
+    [
+      "noise",
+      44100
+    ],
+    [
+      "overload",
+      44100
+    ],
+    [
+      "wide",
+      1320960
+    ]
+  ],
+  "modes": [
+    "diagonal",
+    "coupled"
+  ],
+  "parent": {
+    "protocol": "42eba6060e0c5c48f82187962897f69a50579cf7d1418fd9804df2a81802d28d",
+    "preflight": "84b93e6a1f94dcb677f440de939b8a23ccd04347fbb0b80dcbff46fd9f0285f9",
+    "receipt": "eff4981267730b033f1f372e5185a1ed0b1d0997d3cd44feb22996fbe39ce4dd",
+    "result": "430df05f70f3cbd32973a2d71e640c6dcf5ee0fe47bbb14ea4f71c64d6d70201"
+  },
+  "review": "f134af8306a65e85e0d0b613d3e741a83f06ad3f4cf5c352bec264788aa2e8fa",
+  "derivation": "6d9bab452edfa094eb46c7e4c820e05649907c84cc680f6bdfa65bc5442c7cdb",
+  "clean_manifest": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+  "payload": {
+    "plans.json": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+    "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607",
+    "scripts/v38/mel_step.py": "9de821ce5f31f935f4fb2053121ce3b8c623279d5062ff32d6cd05cf5dbafec6",
+    "scripts/v38/screen21_worker.py": "3e42f89aad5e2898c008dd03a9a1f134a060966d47c8e587b18d34ca64a7ff70",
+    "scripts/v38/bounded_shape.py": "2b1465d5c6cd4f3361507e87ca19d8601ddf0350aab51dff1976e0b276c306f2",
+    "scripts/v38/screen23_audit.py": "6107f29e1228b2508d525e1778bad61a57aade49e2e0c22de4644c0dd0104cc8",
+    "scripts/v38/screen23_worker.py": "c387b5a03593289ad63dc407e05816d3ef6c144398f44edea6eb870005612501"
+  },
+  "tol": 1e-10,
+  "pcm": 2.384185791015625e-07,
+  "hypothesis": "A bounded zero-sum command has a unique projection even at saturated frames. With identical commands, the two screen21 solvers can produce distinct decoded PCM24 samples and log-band shapes on both noise fixtures.",
+  "design": "Twelve fixed screen16 inputs in order. Use screen21 mono power and triangles. Center 10*log10(1+m/q) over all 128 bands. The surrogate target is this vector plus the band-centered doubled triangular mean of the fixture request. Project the difference onto the zero-sum box of +/-4 dB using 56 bisections per frame. Apply each of the two screen21 solvers, inverse and clipped in-memory FLAC PCM24 without level alignment. Measure shape again after decoding. No model or clean song.",
+  "tests": "Five probes for flat minima, zero, one upper bound, naive drift and brentq. Check centering against normalized band shares relative to silence. Pair sum at the middle frame and brentq at first, middle, last. All frames for finite command, zero sum, box, normal cone, idempotence and offset ramp from -32 to 32 dB. Count saturated cells, overloads, changed decoded samples vs the other solver and vs encoded input. Record mean absolute errors against synthetic target and projected request after export for description only.",
+  "decision": "Require all probes and cases. Projected peak <=4, seven command errors and solver residual <=1e-10, gain <=4+1e-10 dB, PCM error <=2^-22. Zero request for identity. Silence, identity and antiphase require gain <=1e-10 and matching decodes. Both overloads must clip. Require saturation, gain separation >1e-10, PCM difference >2^-22 and mean absolute coordinate difference >1e-10 on noise and wide. Hold on failure. Do not choose a solver by the observed differences.",
+  "scope": "Only a technical check. No recording, learned model, quality score or R3. No inference about musical benefit or audibility.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "ref": "maitvng/sc203-v38-screen23-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T18:52:41+07:00"
+}

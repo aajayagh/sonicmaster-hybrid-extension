@@ -432,4 +432,4 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 
 ### Đơn vị xác nhận và cơ chế ghép
 
-[Netlabels](SELF_REVIEW_NETLABELS.md) có hai mục trùng tệp WAVE dù MP3 khác mã băm. Chỉ đối chiếu danh mục, chưa xét chọn bản thu. [Screen22](SELF_REVIEW_SCREEN22_DESIGN.md) đăng ký kiểm danh sách 211 và 213 hệ với mã số dựng. Chưa có đo hoặc xác nhận độc lập.
+[Netlabels](SELF_REVIEW_NETLABELS.md) có hai mục trùng tệp WAVE dù MP3 khác mã băm. Chỉ đối chiếu danh mục, chưa xét chọn bản thu. [Screen22](SELF_REVIEW_SCREEN22.md) kiểm danh sách 211 và 213 hệ trên 11 và 40 nguồn dựng mỗi danh sách. Đủ 480 phép kiểm thống kê, sai lệch lớn nhất bằng 0. Mỗi ca từ chối đủ 11 kiểu lỗi. Không có bản nhạc, điểm hệ thống hoặc xác nhận độc lập.

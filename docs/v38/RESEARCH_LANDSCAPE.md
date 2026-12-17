@@ -216,3 +216,9 @@ Ngày 17/12, kiểm [trang chủ](https://2027.ieeeicme.org/), [FAQ](https://202
 ## Sai số tính toán và độ lớn hiệu ứng
 
 [Screen21](SELF_REVIEW_SCREEN21.md) xác nhận có thể giải hệ dải bằng khử tam đường chéo. Chênh lớn nhất với phép giải dày trên các khung kiểm là 6,66134 × 10⁻¹⁶. Hiệu ứng trên hàm mục tiêu ở hai ca nhiễu chỉ cỡ 10⁻⁴ tại khung có lợi nhất. Đổi bộ giải chưa có căn cứ là đóng góp chính. Tách tác dụng của đích học khỏi việc thực thi lệnh bằng hai phép giải với cùng dự báo, kiểm lại sau ghi và giữ đối chứng không học. Cần đăng ký trước cho mọi phép đo trên nhạc.
+
+## Phân biệt mức chung và hình dạng phổ
+
+[Phân tích mới](../../learn/v38_63_bounded_shape.md) cho thấy trừ trung bình rồi chặn riêng từng dải có thể tạo thành phần mức chung. Chiếu một lần lên giao của hai ràng buộc cho nghiệm duy nhất về lệnh, kể cả khi mức chung không duy nhất. Không có bảo đảm giữ công suất dạng sóng. Cần kiểm sai lệch sau xuất với cùng dự báo và đo riêng đóng góp của bộ giải. Nếu lệnh không thỏa ràng buộc hoặc hai đường không phân biệt được trên cả tín hiệu nhiễu đã dựng, chưa có căn cứ chi phí cho hai nhánh dựng trên nhạc.
+
+Đối với xác nhận, [screen22](SELF_REVIEW_SCREEN22.md) đối chiếu được thống kê theo bản với cách cộng số nguyên trước trên tám hệ mỗi ca. Kiểm lỗi thứ tự đòi hỏi chữ ký danh mục ban đầu độc lập với bảng đo, chưa bảo đảm mã đó đại diện đúng buổi thu. Giữ riêng điều kiện trùng bản, quyền xử lý, số liệu FAD và kiểm thống kê thực tế.

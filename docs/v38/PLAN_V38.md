@@ -327,3 +327,7 @@ Giữ ưu tiên R35 và R36. [Phân tích đường bao](../../learn/v38_61_mel_
 ## Kiểm phép ghép trong lúc dựng R35 và R36
 
 Chỉ khi không chiếm chỗ của hai phép tổng hợp và sau screen21, thực hiện [screen22](SELF_REVIEW_SCREEN22_DESIGN.md) trên mã dựng với hai danh sách đã khóa. Cần kết luận về tính đúng của thứ tự nguồn, tỷ số và khoảng tin cậy trước khi dùng bảng mới. Kiểm riêng các thống kê không thể xác nhận nguồn thuộc đúng bản phối hoặc người thu. [Đối chiếu Netlabels](SELF_REVIEW_NETLABELS.md) phát hiện một cặp bản gốc trùng với hai mã tệp chuyển đổi khác nhau. Kiểm nguồn cần nối cả cây tệp gốc, thông tin từng bản và điều kiện sử dụng.
+
+## Kiểm tính khả thi của điều chỉnh hình dạng
+
+[Screen22](SELF_REVIEW_SCREEN22.md) đã kiểm được ghép theo nguồn trên bốn ca dựng, chưa kiểm thống kê của mọi hệ hoặc FAD. Ưu tiên tổng hợp R35 trước R36. Song song, kiểm [phép chiếu lệnh dải](../../learn/v38_63_bounded_shape.md) bằng một nghiệm độc lập và so hai phép giải sau xuất. Không dùng tín hiệu dựng để chọn tham số. Khi xét một hướng học mới, giữ đối chứng cùng đích, đối chứng không học và mọi hệ đã đo. Không mở phép học hoặc Val khi chưa đăng ký trên origin.

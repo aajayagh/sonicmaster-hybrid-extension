@@ -437,3 +437,13 @@ nl23-twin-a.json,https://archive.org/metadata/AMAIAURRALive10112014ZarataMadrid,
 nl23-twin-b.json,https://archive.org/metadata/AMAIAURRALive10112014ZarataMadrid_201503,a0ad603c827b9956cf65ac48bc0806b19787df21e86dc9e0f2ac3efb732ffe07,5423,2026-12-17
 nl23-other-a.json,https://archive.org/metadata/deephardnfakecore,223a528b27003fcd4d5938564b58bd4cb44218ceed54ab3fe4d1e1531f570a8b,2334,2026-12-17
 nl23-other-b.json,https://archive.org/metadata/deephardnfakecore_20131023,dc43d33b3e4b7aecc548d50589405102409f67d481599dbced0a274d8ad9e042,55965,2026-12-17
+shape24-aitchison.json,https://api.crossref.org/works/10.1111/j.2517-6161.1982.tb01195.x,936bc9f7a12d380bb963da6378985abe5a6260c79592a79e7340f62ad8b0b4d2,16635,2026-12-17
+shape24-ilr.json,https://api.crossref.org/works/10.1023/A:1023818214614,3bd3e7c51c2b8c6ca8c8fcff7db0dc357e6b64df100dd26544fc812388e33d6b,9677,2026-12-17
+shape24-cvx.html,https://web.stanford.edu/~boyd/cvxbook/,03b951d999b85133725f47d4fe5b96d8a226bb3561ad7ef4fb22f18a01440b9f,4498,2026-12-17
+shape24-restore.html,https://arxiv.org/abs/2609.28683,422499c8c60726337ab7f5c9a0f8db42dea037eb0be6c31225b757a7c87a3847,40979,2026-12-17
+shape24-projection.html,https://arxiv.org/abs/1811.08521,b1464ebbe8df146ce62b640429c68cd1c9a0c875500202676bf101d212359184,42730,2026-12-17
+shape24-huber.json,https://api.crossref.org/works/10.1214/aoms/1177703732,756a032617cb5468fc91ebe64144659e995c078f8cee4fee7202452907760e16,1725,2026-12-17
+shape24-huber.html,https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.special.huber.html,a0b604f5221615bab999bcd020f870bdb55a76cb899a844328e8f4f25fd66aff,37207,2026-12-17
+shape24-brent.html,https://docs.scipy.org/doc/scipy-1.15.2/reference/generated/scipy.optimize.brentq.html,2b70eb61f822dcb33f5f04f6745daf84e7f0b7705a3965ff2ba7ab6534f49433,41244,2026-12-17
+shape24-scipy.json,https://api.github.com/repos/scipy/scipy/releases/tags/v1.15.2,56092ab6a723915faabad748d58c65ec00c3f0a80de2ba2de1f0223796a22957,74984,2026-12-17
+oga24-robots.txt,https://opengameart.org/robots.txt,45fdd5efe2b92aa0d4668e8e3f2c2afd11c1a98d0be0800ad12e37316d53dd3d,7217,2026-12-17

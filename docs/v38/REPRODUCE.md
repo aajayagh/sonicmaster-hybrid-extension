@@ -748,3 +748,9 @@ Các kiểm này chỉ dùng metadata, bản kê và mã đóng gói. [Chương 
 ## Đọc lại screen21 không gửi phiên mới
 
 Đối chiếu [giao thức gốc](../../artifacts/10_extension/v5/post_c3b/screen21/protocol.json) với [bản đã chạy](../../artifacts/10_extension/v5/post_c3b/screen21/preflight.json) ở 1fe423a. Đã có [kết quả](../../artifacts/10_extension/v5/post_c3b/screen21/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen21/receipt.json). Sau khi đẩy, dùng `caffeinate -i "$P" -B -m scripts.v38.run_index --through r34 --check` khi sổ đã nối qua screen21 và R34. [Mã đối chiếu](../../scripts/v38/screen21_audit.py) kiểm riêng từng điều kiện, không chạy lại tín hiệu.
+
+Đã có [biên nhận screen22](../../artifacts/10_extension/v5/post_c3b/screen22/receipt.json). Sau khi đẩy, dùng [run_index](../../scripts/v38/run_index.py) với vòng phục hồi cuối đã ghi, kiểm lại bằng `--check` ở cùng mốc. Sổ bao gồm mọi screen đã có kết quả trong Git. Hai lệnh không gửi lại phép thử.
+
+## Lệnh giới hạn mức chỉnh theo dải
+
+[Screen23](../../artifacts/10_extension/v5/post_c3b/screen23/protocol.json) dùng [cùng tín hiệu dựng](../../scripts/v38/screen16_worker.py) với [screen21](SELF_REVIEW_SCREEN21.md). Đối chiếu thiết kế bằng `caffeinate -i "$P" -B -m unittest scripts.v38.test_screen23`. Lệnh chỉ kiểm biên nhận giả và đóng gói, không gọi Kaggle. [Chương trình](../../scripts/v38/screen23_worker.py) chỉ chạy trên CPU riêng sau khi đăng ký. Đối chiếu [mã băm](../../scripts/v38/screen23_dispatch.py), [quy tắc](../../scripts/v38/screen23_audit.py) và [suy dẫn](../../learn/v38_63_bounded_shape.md). Không huấn luyện và không mở bản nhạc.

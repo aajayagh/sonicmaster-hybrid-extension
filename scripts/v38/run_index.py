@@ -473,6 +473,8 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen19':
             kind='output_binding'
+        if name=='screen23':
+            kind='shape_command'
         if name=='screen22':
             kind='fresh_guard_parity'
         if name=='screen21':
@@ -676,6 +678,29 @@ def entries(through=None):
                 if path not in ('plans.json','scripts/v37/frozen_stats.py'):
                     check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==h,'screen22 code')
             check(verify_result(result,cfg,registration) is result['passed'],'screen22 technical result')
+        if name=='screen23':
+            from .screen23_audit import verify_result
+            check(cfg['stage']==kind and cfg['compute']==dict(owners=['maitvng'],
+                  ref='maitvng/sc203-v38-screen23-r1',jobs=1,cpu_hours_max=1,gpu_hours_max=0,
+                  private=True,internet=False,kernel_sources=[],dataset_sources=[]),'screen23 scope')
+            p=rec['proof']
+            check(p['meta']==cfg['clean_manifest']==cfg['payload']['plans.json'] and
+                  rec['remote']['ref']==cfg['compute']['ref'] and p['revision']==reg and
+                  p['payload']==sha and p['protocol']==registration and p['role']==kind and
+                  p['elapsed']==rec['cpu_worker_wall_seconds']<=3600,'screen23 receipt')
+            check(set(cfg['parent'])=={'protocol','preflight','result','receipt'},'screen23 parents')
+            for key,h in cfg['parent'].items():
+                check(record(BASE+'/screen21/'+key+'.json')[2]==h,'screen23 prior check')
+            earlier=record(BASE+'/screen21/preflight.json')[0]
+            check(earlier['plans']==cfg['plans'] and all(cfg['payload'].get(k)==v for k,v in
+                  earlier['payload'].items()),'screen23 synthetic inputs')
+            for key,path in [('review','docs/v38/SELF_REVIEW_SCREEN23_DESIGN.md'),
+                             ('derivation','learn/v38_63_bounded_shape.md')]:
+                check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==cfg[key],'screen23 rationale')
+            for path,h in cfg['payload'].items():
+                if path!='plans.json':
+                    check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==h,'screen23 code')
+            check(verify_result(result,cfg,registration) is result['passed'],'screen23 technical decision')
         if name=='screen21':
             from .screen21_audit import verify_result,verify_preflight
             draft,initial_rev,initial_hash=record(root+'/protocol.json')

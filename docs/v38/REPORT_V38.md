@@ -542,3 +542,7 @@ Một bản thu có thể xuất hiện ở nhiều mục lưu trữ. Trong [b�
 ## Kiểm phép giải Mel
 
 [Screen21](SELF_REVIEW_SCREEN21.md) đạt năm phép thử và 24 tổ hợp. So với tổng hàng, mức giảm mục tiêu chuẩn hóa lớn nhất trên nhiễu ngắn và dài lần lượt là 0,000100236 và 0,000128559. Đây là cực đại theo khung trước tổng hợp. Chưa biết hiệu quả với bản thu. Chưa có R37. Phiên dựng share35 đã thu và kiểm đủ 560 đoạn của 80 bản, chưa gộp với hai đối chứng.
+
+## Đối chiếu phép ghép theo nguồn
+
+[Screen22](SELF_REVIEW_SCREEN22.md) đã kiểm 302.736 giá trị ở hai trường dày và 12.720 tra cứu lỗi thưa. 480 phép kiểm thống kê cho tám hệ mỗi ca có sai lệch lớn nhất bằng 0. Toàn bộ là mã nguyên dựng. Không có phép thử âm thanh hoặc ứng viên mới.

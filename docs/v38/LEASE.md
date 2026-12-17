@@ -698,3 +698,7 @@ screen17 ACK 00:29:30 VN, COMPLETE. Đã kiểm [biên nhận](../../artifacts/1
 - 2026-12-17T17:10:33+07:00 maitvng/sc203-v38-r36-uniform-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 53a328738235a6e1a505c82e3342f251c0d0d09a2ef8f8126744eae53fcc34c4.
 
 - 2026-12-17T18:27:53+07:00 maitvng/sc203-v38-screen21-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 37d228fe6834ae4368bed54540ed4a8145c57fd81cdb9f01c46ca61d3722d03d.
+
+- 2026-12-17T18:33:43+07:00 maitvng/sc203-v38-screen22-r1 · CPU · 4 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 09201e3ec78410ac122bfce4db7dd6ffdc31332794789fab13665e9d2658ffe5.
+
+- 2026-12-17T18:52:16+07:00 maitvng/sc203-v38-r35-summary-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 b3d9ba7c224f12cdf3f69249196cb9f133bec503d8ddf6bb3518d07681f6ff5c.

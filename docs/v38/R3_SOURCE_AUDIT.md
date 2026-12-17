@@ -264,3 +264,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Bản gốc và tệp chuyển đổi của Netlabels
 
 [Kiểm riêng](SELF_REVIEW_NETLABELS.md) từ [hai truy vấn và bốn bản kê](netlabels_catalog.json) ghi nhận 1.075 mục mang liên kết CC0, trong đó 156 mục liệt kê WAVE hoặc một trong hai nhãn FLAC. Một cặp có chữ ký WAVE gốc trùng nhưng MP3 khác nhau. Cặp còn lại có một trang chỉ dẫn sang trang kia. Trường nhãn, loại tệp và tên người tạo chưa xác minh quyền theo bản, nội dung nhạc hoặc độc lập. Không dùng những số này làm cỡ mẫu. Chưa có danh sách xác nhận.
+
+## Truy cập danh mục OpenGameArt
+
+2026-12-17T18:50:58+07:00 · Khi tra cứu thông tin truy cập, yêu cầu quy tắc, FAQ và địa chỉ điều khoản được gửi cùng đợt. [robots.txt](https://opengameart.org/robots.txt) có chỉ dẫn cho Codex ở dòng 66 và cấm toàn bộ đường dẫn ở dòng 218 cho nhóm đó. Dừng thu thập tại đây. Chỉ ghi nhận tệp quy tắc trong [sổ nguồn](source_checks.csv), SHA-256 45fdd5efe2b92aa0d4668e8e3f2c2afd11c1a98d0be0800ad12e37316d53dd3d. Không dùng FAQ để suy quyền của bản thu, địa chỉ điều khoản thử trả 404. Không truy vấn danh sách, lấy nhạc hoặc chọn mục xác nhận. Đây là một giới hạn của cách truy cập và không phải kết luận về quyền tác giả của từng bài.
