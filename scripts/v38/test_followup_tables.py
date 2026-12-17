@@ -12,7 +12,7 @@ from . import followup_tables as tables
 def fixture(tag):
     cfg = read(R.parent/tag/'protocol.json')
     arm, = cfg['alternatives']
-    extra = ('free29',) if tag=='r32' else ()
+    extra = ('free29',) if tag in ('r32','r34') else ()
     focus = (*tables.REFERENCES, *extra, *cfg['renders'])
     systems = {k: dict(pq=0., ssim=0.) for k in cfg['control_names']+[arm]}
     gates = {k: dict(passed=False, violations=[]) for k in focus}

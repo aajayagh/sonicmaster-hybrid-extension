@@ -59,8 +59,10 @@
 
 43. [Tám mục Bach](SELF_REVIEW_BACH_CATALOG.md) có các bản trùng, cách chia tệp khác nhau và cùng nghệ sĩ. 352 bản nguồn đã kiểm. Không tải nhạc hoặc cộng các danh mục. Đã kiểm [danh sách 208 hệ](R3_CONTROL_DEPENDENCIES.md), chỉ dùng khi đúng ứng viên và có phép xác nhận mới. Không dùng danh sách này cho R32.
 
-44. [Bản 44 ứng viên](SELF_REVIEW_PHASE_DRAFT.md) với --through r33 --followups-through r32. Đã kiểm 136 tệp, hai PDF và một ZIP qua phase-iso-02, 03 và 04, 25 trích dẫn, các trang thay đổi và 22 CSV. Sau khi đẩy bản thảo, kiểm evidence_links, so SHA trên origin, tạo biên nhận paper_inputs phase-iso-02 phase-iso-03 --new-record r32 nếu chưa có, rồi kiểm với 03 và 04 bằng --check-record r32. Không ghi đè bằng chứng. Ưu tiên R34 theo mục 42.
+44. [Bản 44 ứng viên](SELF_REVIEW_PHASE_DRAFT.md) với --through r33 --followups-through r32. Đã kiểm 136 tệp, hai PDF và một ZIP qua phase-iso-02, 03 và 04, 25 trích dẫn, các trang thay đổi và 22 CSV. Đã kiểm origin 81287fd, evidence_links và [biên nhận](paper/build_inputs_r32.json) từ phase-iso-02, 03, đối chiếu với 03, 04. Giữ cả ba bản và không tạo lại biên nhận. Ưu tiên R34 theo mục 42.
 
 45. [AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) đã xác minh danh mục trong [biên nhận](album_catalog.json). Giữ thư mục AlbumDB tại $K/screening/albumdb-v1, không tải lại hoặc mở nhạc. Đã kiểm 357 nguồn. Không nhân số tổ hợp của mười hợp xướng để thay số bản thu hay nghệ sĩ. Chưa chọn R3.
 
 46. [DEAM](SELF_REVIEW_DEAM.md) đã đối chiếu 1.802 dòng với 40 tên EXT đã đo và 500 nguồn phát triển, giữ [biên nhận](deam_history.json). 12 cờ ở EXT và một cờ ở phần học. Không lập danh sách từ các dòng còn lại. 360 nguồn đã kiểm. Chưa đủ điều kiện R3. Cần xác minh quyền xử lý riêng, nguồn gốc và trùng bản thu. Cả hai tập khóa vẫn đóng.
+
+47. [Bộ xuất R34](../../scripts/v38/moment_tables.py) đã kiểm trên dữ liệu giả trong bộ nhớ, gồm cả trường hợp trượt và qua. Chỉ sau khi kiểm và đẩy kết quả thật, biên nhận, guard_changes và tự phản biện riêng mới dùng make_tables --through r33 --followups-through r34. Đọc lại cả quyết định trước khi sửa câu kết. Dùng scMomentGap ở bài chính và scMomentBound ở phụ lục. Bỏ câu về ba phương án chưa đo, giữ nhóm giữ kỹ thuật R12. Tách thay đổi tập đối chứng ở R30 khỏi thay đổi hệ số hiệu chỉnh và thiếu nghiệm. Xem [hướng dẫn](REPRODUCE.md).

@@ -183,6 +183,16 @@ def main():
         assert r'\scFullEligible' in main and r'\scFullEligible' in supplement
         assert 'with positive adjusted lower bounds failed at least one criterion' not in main
         assert r'None of those \scFullAbsolute' not in supplement
+    if 'r34' in FOLLOWUPS[args.followups_through]:
+        allowed.update(('r34_policies.csv','r34_diagnostics.csv'))
+        for suffix,lines in [('absolute',8),('effects',7),('matched',3),('moments',3)]:
+            stem='r34_'+suffix
+            assert supplement.count(r'\datarows{'+stem+'}')==1
+            assert len((tmp/'generated'/(stem+'.tex')).read_text().splitlines())==lines
+        assert len((tmp/'generated/r34_diagnostics.csv').read_text().splitlines())==13
+        assert len((tmp/'generated/r34_policies.csv').read_text().splitlines())==209
+        assert r'\scMomentGap' in main and r'\scMomentBound' in supplement
+        assert 'We have yet to evaluate' not in main and 'still under evaluation' not in supplement
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

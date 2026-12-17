@@ -639,3 +639,18 @@ Dùng máy điều phối có kho metadata, các biên nhận ghi công và nhá
 caffeinate -i "$P" -B -m unittest scripts.v38.test_deam_history
 caffeinate -i "$P" -B -m scripts.v38.deam_history --check
 ```
+
+## Kiểm lại bản thảo 44 ứng viên
+
+[Biên nhận](paper/build_inputs_r32.json) của 81287fd có SHA-256 `128c775a1ef2062662d806c024a786e7c95cadd64233cbf2d4824c5a2d1b03da`. Đã dùng phase-iso-02 và 03 để lập, 03 và 04 để kiểm. Tại phiên bản đó, dùng hai tên mới cho hai lần build_paper cách ly với `--through r33 --followups-through r32 --isolated`. Thay tên tương ứng trong lệnh paper_inputs sau. Biên nhận đối chiếu 113 tệp tác giả, 8 phụ thuộc ghim, 106 tệp hệ thống và 3 tệp trung gian trên cùng máy. Giữ bản ghi cũ nếu môi trường khác.
+
+```sh
+caffeinate -i "$P" -B -S -m scripts.v38.make_tables --through r33 --followups-through r32 --check
+caffeinate -i "$P" -B -S -m scripts.v38.paper_inputs phase-iso-03 phase-iso-04 --check-record r32
+```
+
+## Kiểm mã xuất bảng R34 trước khi có kết quả
+
+Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_moment_tables scripts.v38.test_followup_tables scripts.v38.test_phase_tables scripts.v38.test_common_tables`. [Các ca R34](../../scripts/v38/test_moment_tables.py) chỉ dựng đầu vào kiểm thử trong bộ nhớ. Chúng tách thay đổi khoảng cách tới bản sạch và tới nền khỏi hai điều kiện đề cử. Cận đúng bằng 0 không đủ. Không dùng số đã làm tròn để xét dấu.
+
+Sau khi có kết quả, biên nhận, thay đổi cờ và lượt tự phản biện R34 trong Git, [môđun xuất](../../scripts/v38/moment_tables.py) mới đọc được dữ liệu thật. Môđun đối chiếu ba SHA trong [hồ sơ trước khi gửi](../../artifacts/10_extension/v5/post_c3b/r34/render_preflight.json), mã khóa đầu vào và thời gian bốn phiên, rồi kiểm cả hai kho riêng và lịch sử R32. Dùng `--through r33 --followups-through r34` cho make_tables và build_paper khi cập nhật bản thảo. Bốn bảng phải đi cùng r34_policies.csv và r34_diagnostics.csv. Hai tệp chứa danh sách chính sách và các hiệu ghép cặp. Giữ riêng chẩn đoán mômen với phép so SSIM ở cùng PQ.

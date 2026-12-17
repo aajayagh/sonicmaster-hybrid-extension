@@ -1,4 +1,4 @@
-"""Outcome-independent R29/R31/R32 table fragments. Only committed receipts supply paper data."""
+"""Outcome-independent follow-up table fragments. Only committed receipts supply paper data."""
 import csv
 import hashlib
 import re
@@ -9,7 +9,7 @@ from .eligibility import require, trace
 from .make_tables import SOURCES, LINE, committed, fmt, git, interval_item
 
 
-CANDIDATES = {'r29': 'project29', 'r31': 'joint31', 'r32': 'common32'}
+CANDIDATES = {'r29': 'project29', 'r31': 'joint31', 'r32': 'common32', 'r34': 'lapped34'}
 REFERENCES = ('A0', 'M0', 'b100k5', 'h100k5')
 METRICS = ('pq', 'ssim', 'kl1000', 'fad_clap')
 
@@ -71,7 +71,7 @@ def format_panel(spec, data):
     require(set(data['matched'])=={candidate}, 'unexpected comparison')
     q = data['matched'][candidate]['simple']
     matched = matched_record(q, controls, data['draws'])
-    references = (*REFERENCES,'free29') if run=='r32' else REFERENCES
+    references = (*REFERENCES,'free29') if run in ('r32','r34') else REFERENCES
     names = (*references, *new)
     require(all(k in data['gates'] for k in names), 'missing absolute flags')
     # Historical systems may carry only PQ and SSIM. Never impute other columns or a failed gate.
@@ -181,7 +181,7 @@ def phase_rows(diagnostics):
 
 def committed_panel(run):
     """No partial renders. Validate selection, summary, weights and a separate review in HEAD."""
-    require(run in CANDIDATES, 'scope')
+    require(run in ('r29','r31','r32'), 'scope')
     review_hash(run)
     trace(run)
     spec, data, rec = (committed(run,k) for k in ('protocol','result','receipts'))

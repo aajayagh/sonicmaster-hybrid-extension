@@ -49,21 +49,26 @@ def describe(spec, data):
     return {'Phase'+k:v for k,v in values.items()}, table(rows)
 
 
-def phase_outcomes(data, receipt):
+def candidate_outcomes(data, receipt, candidate, prefix):
     """Use the pooled attribute ratio and policy match independently of the phase diagnostic."""
-    q = data['matched'][CANDIDATE]['simple']
-    clip = data['guards'][CANDIDATE]['clip']
+    q = data['matched'][candidate]['simple']
+    clip = data['guards'][candidate]['clip']
     seconds = receipt['cpu_worker_wall_seconds']
     require(clip['eligible'] and 10 <= clip['n'] <= data['clips'] and
             0 < clip['sources'] <= min(clip['n'], data['sources']) and finite(clip['guard']) and
             clip['violated'] is (clip['guard'] > .05), 'clipping guard')
     require(limits(clip['ci95'])[0] is not None and finite(seconds) and seconds > 0,
-            'phase report inputs')
+            'candidate report inputs')
     require(set(q['leave_source_out'])=={str(i) for i in range(data['sources'])}, 'omission keys')
-    return dict(PhaseClip=fmt(clip['guard'],6), PhaseClipCI=interval_item(clip,'ci95',6),
-                PhaseClipN=clip['n'], PhaseClipSources=clip['sources'], PhaseCPU=fmt(seconds,1),
-                PhaseGap=fmt(q['estimate'],6), PhaseBound=fmt(q['conservative_lower'],6),
-                PhaseMatchCI=interval_item(q,'conditional_ci95',6), PhaseSupported=q['valid_draws'])
+    values = dict(Clip=fmt(clip['guard'],6), ClipCI=interval_item(clip,'ci95',6),
+                ClipN=clip['n'], ClipSources=clip['sources'], CPU=fmt(seconds,1),
+                Gap=fmt(q['estimate'],6), Bound=fmt(q['conservative_lower'],6),
+                MatchCI=interval_item(q,'conditional_ci95',6), Supported=q['valid_draws'])
+    return {prefix+k:v for k,v in values.items()}
+
+
+def phase_outcomes(data, receipt):
+    return candidate_outcomes(data, receipt, CANDIDATE, 'Phase')
 
 
 def append(macros, load, ledger):

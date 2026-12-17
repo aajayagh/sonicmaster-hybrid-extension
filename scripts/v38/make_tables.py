@@ -12,7 +12,7 @@ DOC = ROOT/'docs/v38/paper'
 LINE = r' \\'
 SOURCES = {}
 FOLLOWUPS = {None: (), 'r29': ('r29',), 'r31': ('r29','r30','r31'),
-             'r32': ('r29','r30','r31','r32')}
+             'r32': ('r29','r30','r31','r32'), 'r34': ('r29','r30','r31','r32','r34')}
 
 
 def git(*args):
@@ -1732,7 +1732,10 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
     assert sum(m for g,m in decisions)==macros['FullAbove']
     eligible=sum(g and m for g,m in decisions)
     if 'r32' in followups:
-        assert eligible==macros['PhaseEligible']
+        expected=macros['PhaseEligible']
+        if 'r34' in followups:
+            expected+=macros['MomentEligible']
+        assert eligible==expected
         macros['FullEligible']=eligible
     else:
         assert eligible==0
@@ -1745,7 +1748,7 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
         if include_rematch:
             if 'r32' in followups:
                 assert len(ids)==committed('r34','protocol')['counting']['study_ids']
-                assert ('r34','result') not in SOURCES
+                assert (('r34','result') in SOURCES)==('r34' in followups)
             else:
                 assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
             assert ('r33','result') in SOURCES
@@ -1815,6 +1818,9 @@ def generate(runs, followups=()):
             assert macros['SignedHistory']==macros['CommonPolicies']
         if 'r32' in followups:
             files.update(include_phase(macros))
+        if 'r34' in followups:
+            from .moment_tables import append as moment_tables
+            files.update(moment_tables(macros,committed,SOURCES))
         crosscheck_scope(macros,'r23' in runs,'r33' in runs,followups)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -1911,6 +1917,12 @@ def generate(runs, followups=()):
               'The full policy roster is in r32_policies.csv. The phase table and r32_diagnostics.csv '
               'use paired descriptive contrasts against the fixed output and both ablations. '
               'No diagnostic enters the candidate decision.']
+    if 'r34' in followups:
+        log=[row.replace(' R34 contributes registration counts only.', '') for row in log]
+        log+=['','The local stereo analysis uses the R34 registration, preflight, result, receipts and guard changes. '
+              'r34_policies.csv includes the full comparison. The moments table separates comparisons '
+              'to clean audio and to the earlier restoration. r34_diagnostics.csv includes every paired '
+              'descriptive contrast. These are separate from eligibility.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

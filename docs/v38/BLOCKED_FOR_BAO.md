@@ -30,3 +30,5 @@
 - 2026-12-17T00:58:49+07:00 · ĐÃ KHÔI PHỤC. Bảo bật lại goal, API xác nhận ACTIVE lúc 00:57 VN ngày 17/12. Một lịch 15 phút trên đúng chat, khớp §12. Không cần thêm thao tác.
 
 - 2026-12-17T01:28:03+07:00 · Goal trở về BLOCKED, mốc cập nhật 01:15:06 VN, API kiểm lại nhiều lần tới 01:27. Chưa xác định nguyên nhân. Chỉ Bảo hoặc hệ thống khôi phục được goal. Đã báo Bảo. Lịch 15 phút vẫn ACTIVE, khớp §12 và chat. Đang tiếp tục R23, R29, R30 và nghiên cứu phương án mới.
+
+- 2026-12-17T08:06:44+07:00 · ĐÃ KHÔI PHỤC. Bảo đã bật lại goal. Kiểm qua API 08:06 VN ngày 17/12, trạng thái ACTIVE, đúng một lịch 15 phút trên cùng chat theo §12. Không cần thao tác thêm.
