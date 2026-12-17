@@ -113,3 +113,7 @@ Bốn [kiểm thử](../../scripts/v38/test_fresh_panel32.py) kiểm thành ph�
 [Danh sách R34](../../scripts/v38/fresh_panel34.py) có 208 hệ, gồm 67 đầu ra trực tiếp và 141 luật trên các đầu ra. Ba tín hiệu thêm là energy34, direct34 và lapped34. Giữ nguyên cả ba đầu ra R32 làm đối chứng và chỉ cho xét lapped34 trong R34. Không học lại. Đã kiểm mã băm các trọng số trong bộ nhớ đệm. Mã danh sách `8dc225369dddf1bf1fbd0e3e4c53082da45c889072899e1950a11d5ecfa94424`.
 
 [Bốn ca kiểm](../../scripts/v38/test_fresh_panel34.py) giữ thứ tự, đối chiếu toàn bộ phần phụ thuộc, phát hiện thay đổi lồng trong kế hoạch và bác chữ ký của danh sách R32. Chưa chạy số, chưa chọn nguồn xác nhận hoặc chấp thuận đề cử. Không dùng kế hoạch này để thay phép so riêng của common32.
+
+## Cân bằng đã học
+
+[Kế hoạch R35](../../scripts/v38/fresh_panel35.py) gồm 211 hệ, 70 đầu ra trực tiếp và 141 luật đã khóa. Kế thừa cả 208 hệ R34, thêm mean35, linear35 và share35. Hai hệ đầu là đối chứng. Mã danh sách `dfa9a03a828a8b956de6b3b0c80a0f0d0b676eff47a2a09b4ac62fd28d7283c7`. Dùng [biên nhận học](../../artifacts/10_extension/v5/post_c3b/r35/training.json) để khóa trọng số, tuyệt đối không học lại trên tập xác nhận. Các mặt nạ chọn theo bản phải sinh từ dữ liệu mới theo luật cũ. [Kiểm thử](../../scripts/v38/test_fresh_panel35.py) bảo vệ thứ tự, thay đổi lồng nhau và chữ ký. Đây là kiểm khả năng dựng đối chứng. Chưa có đề cử hoặc phép chạy R3.

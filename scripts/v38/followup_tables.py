@@ -9,7 +9,7 @@ from .eligibility import require, trace
 from .make_tables import SOURCES, LINE, committed, fmt, git, interval_item
 
 
-CANDIDATES = {'r29': 'project29', 'r31': 'joint31', 'r32': 'common32', 'r34': 'lapped34'}
+CANDIDATES = {'r29': 'project29', 'r31': 'joint31', 'r32': 'common32', 'r34': 'lapped34', 'r35': 'share35'}
 REFERENCES = ('A0', 'M0', 'b100k5', 'h100k5')
 METRICS = ('pq', 'ssim', 'kl1000', 'fad_clap')
 
@@ -71,7 +71,7 @@ def format_panel(spec, data):
     require(set(data['matched'])=={candidate}, 'unexpected comparison')
     q = data['matched'][candidate]['simple']
     matched = matched_record(q, controls, data['draws'])
-    references = (*REFERENCES,'free29') if run in ('r32','r34') else REFERENCES
+    references = (*REFERENCES,'free29') if run in ('r32','r34','r35') else REFERENCES
     names = (*references, *new)
     require(all(k in data['gates'] for k in names), 'missing absolute flags')
     # Historical systems may carry only PQ and SSIM. Never impute other columns or a failed gate.

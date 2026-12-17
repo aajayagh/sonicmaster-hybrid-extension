@@ -1,0 +1,7 @@
+# Cùng một DVD có thể được ghi nhận nhiều lần
+
+- [Musopen Kickstarter Recordings Lossless, 2012, metadata và tệp ZIP gốc](https://archive.org/metadata/MusopenKickstarterRecordingsLossless) và [The Musopen Lossless DVD, 2012, cùng hai trường](https://archive.org/metadata/musopen-lossless-dvd) có tên ZIP khác nhau. Kích thước, MD5, SHA-1 và số tệp khai báo trùng. Hai bản ghi gắn hai URL khác nhau cho quyền. [CC0, mục Other Information, kiểm 2026](https://creativecommons.org/publicdomain/zero/1.0/) và [Public Domain Mark, mục Other Information, kiểm 2026](https://creativecommons.org/publicdomain/mark/1.0/) là các chỉ dấu khác nhau. Không tự chuyển nhãn giữa bản thu hoặc ấn bản.
+- [DVD FLAC, 2018, files](https://archive.org/metadata/musopen-lossless-dvd-flac) nêu một kho ZIP. [Danh mục tách tệp, 2018, files](https://archive.org/metadata/musopen-dvd-in-lossless-flac-format) ghi từng tệp. Có 71 cặp khớp cả kích thước và CRC32. Đây là kiểm tra metadata, không đủ xác minh dạng sóng.
+- [Bộ sưu tập FLAC đã kiểm tiêu đề, chương trình năm 2012, files](https://archive.org/metadata/MusopenCollectionAsFlac) có 145 tệp gốc. Không có cặp kích thước và CRC32 nào gặp lại ở ZIP FLAC. Thẻ, cách nén hoặc chuyển mã có thể làm đổi chữ ký. Không lấy khác biệt này làm bằng chứng độc lập.
+
+Trước khi tính số bản, cần kiểm cấp kho, tệp và buổi thu. Một mục CD có thể cho nhiều chặng, bản chuyển mã hoặc tệp thông tin của hệ điều hành. Giữ cả liên kết dương lẫn khoảng trống kiểm chứng trong [biên nhận](../docs/v38/musopen_editions.json).

@@ -405,3 +405,12 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 ## R35 trước khi đo
 
 [Đăng ký](../../artifacts/10_extension/v5/post_c3b/r35/protocol.json) · [Phản biện thiết kế](SELF_REVIEW_R35_DESIGN.md). Cân bằng theo mức có giúp vượt cả hai cổng khi giữ tổng công suất từng ô phổ? Dữ liệu phát triển đã dùng từ trước, 420 bản học với 2.940 đoạn và 80 bản đánh giá với 560 đoạn. Một ứng viên và hai đối chứng bổ sung. Chưa có số đo hay CI. Chưa chạm dữ liệu ngoài cho vòng này.
+
+## R35 · Kiểm phép học
+
+| Câu hỏi | Dữ liệu đã dùng | Kết quả | Suy luận và phạm vi |
+|---|---|---|---|
+| Có giải đúng hai hệ ridge từ cùng thống kê không? | Chỉ phần học SonicMaster, 420 bản, 2.940 cặp năm giây, 431 khung mỗi cặp | [Sai số phương trình](../../artifacts/10_extension/v5/post_c3b/r35/training.json) lần lượt 6.245e-17 và 9.0206e-17. Nạp lại trùng trên lô cuối | [Đạt kỹ thuật](SELF_REVIEW_R35_FIT.md), CI không áp dụng. Chưa có kết luận trên 80 bản phát triển đã chạm từ các vòng trước |
+| Sáu tập Sousa có bao nhiêu bản độc lập? | Metadata của 210 tệp, không sử dụng âm thanh | [114 tên bỏ đuôi, 106 khóa tên bài](sousa_catalog.json), 96 cặp tên cùng gốc | [Chưa xác định](SELF_REVIEW_SOUSA_CATALOG.md). Không có điểm hoặc CI, chưa ghi danh R3 |
+
+[Musopen](SELF_REVIEW_MUSOPEN_EDITIONS.md) · Bốn hồ sơ và ba mục lục. Có thể đếm các bản phát hành là nguồn độc lập không? Hai gói 2012 cùng mục lục, 145 tên M4A khớp 145 tên FLAC sau chuẩn hóa. Chưa xác minh dạng sóng hay quyền từng bản. Không có điểm, CI hoặc lựa chọn cho R3.

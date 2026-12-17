@@ -680,3 +680,22 @@ Chạy `caffeinate -i "$P" -B -m scripts.v38.voice_catalog --check` rồi `caffe
 [Biên nhận R34](paper/build_inputs_r34.json) gắn với nguồn 246ea94. Đã lập từ moment-iso-04 và 05, đối chiếu trên 05 và 06. Tại bản nguồn này, sau khi dựng hai bản cách ly với hai tên mới, dùng scripts.v38.paper_inputs với hai tên và `--check-record r34` để đối chiếu TeX Live, mã đầu vào, PDF và ZIP. Đây là kiểm tra trong cùng môi trường. Không ghi đè thư mục hay biên nhận trước.
 
 Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_r35_contract scripts.v38.test_review_order scripts.v38.test_eligibility scripts.v38.test_guard_changes` để kiểm giao thức, tách tập, danh sách đối chứng, SHA trong các gói, quyền và ngăn gửi trùng trên API giả. [Tệp đăng ký](../../artifacts/10_extension/v5/post_c3b/r35/protocol.json) đã sinh một lần. [Bộ khóa](../../scripts/v38/r35_lock.py) cung cấp hàm definition để kiểm lại nội dung. [Điều phối](../../scripts/v38/round35.py) chỉ cấp sau khi kiểm origin và bằng chứng các bước trước. Cần bộ đệm riêng cho phần kiểm gói. Không gửi lại để tái kiểm.
+
+## R35 · Kiểm biên nhận học và phụ thuộc
+
+Bản đăng ký `cfd2162447e8086bf832bcdfe94562cba6d939ee` có SHA-256 `14928765e26869511c50a2ca6ee32b2023878b937213558ae3bbad7c89c01c90` cho protocol. [Biên nhận học](../../artifacts/10_extension/v5/post_c3b/r35/training.json) SHA-256 `aba3c820007388283b36877bef67b3b91713d518c6505a432f100b4ae701d409`. Tệp riêng `$K/r35/collected/fit/balance35.json` SHA-256 `e2f2e1de7387d342c37fc9380bce7ad3d7c66c454fec4f4d776dc97ec10a230b`. Hai ma trận 64 × 9 và 64 × 25. Không seed khi học. Biên nhận ghi SHA danh sách, phiên bản phần mềm, gói và mã từng tệp. Chỉ kiểm lại, không gọi lại lệnh tạo biên nhận, học hoặc gửi.
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.control_roster r35 --verify-cache
+caffeinate -i "$P" -B -m scripts.v38.fresh_panel35
+caffeinate -i "$P" -B -m scripts.v38.sousa_catalog --check
+caffeinate -i "$P" -B -m unittest scripts.v38.test_audit35 scripts.v38.test_balance_ledger scripts.v38.test_fresh_panel35 scripts.v38.test_sousa_catalog
+```
+
+Đọc từ Git sau khi thêm biên nhận. Cần bộ đệm hệ số riêng cho lệnh đầu và metadata đã lưu theo [sổ nguồn](source_checks.csv) cho lệnh thứ ba. Kiểm tra lịch cấp, ràng buộc đầu vào, dấu phép so, thay đổi khả năng ghép và đơn vị bản thu dùng ca giả. Chưa thể kiểm chứng số đo của ba phiên dựng bằng bộ kiểm này.
+
+## Kiểm định dạng bảng cân bằng và danh mục Musopen
+
+`caffeinate -i "$P" -B -m unittest scripts.v38.test_balance_tables scripts.v38.test_musopen_editions` kiểm trường hợp thiếu nghiệm, cận sát 0, dấu hiệu số và thay đổi miền ghép bằng ví dụ giả, sau đó kiểm chỉ mục. [Bộ xuất R35](../../scripts/v38/balance_tables.py) sẽ yêu cầu kết quả, năm phiên, biên nhận học, thay đổi theo lần bỏ bản và tự phản biện có trong Git. Chưa đưa điểm R35 vào bản thảo R34. Kiểm bộ cũ với `caffeinate -i "$P" -B -S -m scripts.v38.make_tables --through r33 --followups-through r34 --check`.
+
+`caffeinate -i "$P" -B -m scripts.v38.musopen_editions --check` dùng bốn hồ sơ r35-archive trong $K/sources và các cặp dvd-0, dvd-2, dvd-3 có đuôi .dir cùng .json ở $K/screening/dvd-r35. Mỗi tệp .dir chỉ chứa mục lục và phần kết. [Biên nhận](musopen_editions.json) ghim tệp .json có mã băm từng phản hồi. Lấy URL hồ sơ từ [sổ nguồn](source_checks.csv). Không cần mở bản nhạc.

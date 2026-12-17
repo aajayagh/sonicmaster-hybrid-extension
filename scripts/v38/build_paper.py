@@ -193,6 +193,16 @@ def main():
         assert len((tmp/'generated/r34_policies.csv').read_text().splitlines())==209
         assert r'\scMomentGap' in main and r'\scMomentBound' in supplement
         assert 'We have yet to evaluate' not in main and 'still under evaluation' not in supplement
+    if 'r35' in FOLLOWUPS[args.followups_through]:
+        allowed.update(('r35_policies.csv','r35_diagnostics.csv'))
+        for suffix,lines in [('absolute',8),('effects',7),('matched',3),('balance',3)]:
+            stem='r35_'+suffix
+            assert supplement.count(r'\datarows{'+stem+'}')==1
+            assert len((tmp/'generated'/(stem+'.tex')).read_text().splitlines())==lines
+        assert len((tmp/'generated/r35_diagnostics.csv').read_text().splitlines())==10
+        assert len((tmp/'generated/r35_policies.csv').read_text().splitlines())==212
+        assert all(r'\scBalance'+k in supplement for k in
+                   ('Both','Added','Neither','Higher','Reversed','Boundary','Bound'))
     assert {p.name for p in paths}==allowed
     with zipfile.ZipFile(target,'x') as z:
         for f in paths:

@@ -240,3 +240,11 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Hai phần MULTIVOX và LM-SSD
 
 [Kiểm độc lập thư mục](SELF_REVIEW_VOICE_CATALOG.md) từ [tám nguồn metadata](../../learn/v38_54_stereo_takes.md) xác minh 154 cặp tên ORTF, trong đó bảy cặp có hậu tố kênh khác. Bảy khóa theo ngày, phiên, số thứ tự và điều kiện bị trùng. LM-SSD có 24 cặp bản phối trên 12 mã bài. [Biên nhận](voice_catalog.json) chỉ tính theo metadata. Không dùng các phiên bản phối cùng gốc như nguồn độc lập. Chưa mở nhạc, chưa chọn tập, chưa đủ quyền từng bản.
+
+## Sáu tập hành khúc Sousa
+
+[Kiểm danh mục](SELF_REVIEW_SOUSA_CATALOG.md) ghi 210 tệp âm thanh trong sáu tập, 114 tên cơ sở, 106 tên bài chuẩn hóa. Đã đối chiếu sáu trang tệp. Hai cặp có liên kết phiên bản qua lại. Thứ tự định dạng ở tập III không ghép đúng bài. [Biên nhận](sousa_catalog.json) mới gồm kiểm metadata. Chưa xác định quyền, tính độc lập hay stereo. Chưa chọn tập.
+
+## Các ấn bản Musopen
+
+[Đối chiếu mục lục](SELF_REVIEW_MUSOPEN_EDITIONS.md) thấy hai gói 2012 có cùng chỉ dấu toàn gói và mục lục giống từng byte nhưng nhãn quyền khác nhau. 145 tên M4A và 145 tên FLAC khớp theo đường dẫn đã chuẩn hóa. Gắn cùng nhóm cần kiểm, không cộng số lượng, không chuyển quyền giữa các phiên bản. [Biên nhận](musopen_editions.json) chỉ dùng metadata. Chưa ghi danh hoặc sinh tập xác nhận.

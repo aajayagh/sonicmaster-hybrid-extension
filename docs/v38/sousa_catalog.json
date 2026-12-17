@@ -1,0 +1,174 @@
+{
+  "source_sha256": {
+    "r3-sousa-band-marches.html": "9ad12834398e6a482c31b9a18748d3c30728e2f452308e6d4319c47b65a97d05",
+    "r3-sousa-band-v1.html": "406fe6da5cf96365c5957a00ff05736abbbe8985e669aee9108fac36ab2e6d5a",
+    "r3-sousa-band-track-1-mp3.html": "f629b57b391bf71926dff6f84c58be728557eac95a92bd6c797e2d997980409e",
+    "r3-sousa-band-track-1-ogg.html": "bc5afde3262c0345fec3a32a051c59aa5465e688cd830e78c725bb4f7a4102c6",
+    "r3-sousa-band-v2.html": "897b996296957e262b1c684593a4b92c6af5d62b743e2852e01bddf8ac4d11bc",
+    "r3-sousa-band-v3.html": "648a3e3b79d436d52b6c09106326f7000f611409fdeb4c26178b7bc05f3703e1",
+    "r3-sousa-band-track-3-mp3.html": "d5360adc8eb06bac8f8704fd925f3a1029dbf7ff4f8e9dddb9ddf541c49fcd16",
+    "r3-sousa-band-track-3-ogg.html": "753c0d39b2d3049fef94607c4f86720a3c3ccc1eeb784687ffb4c08e8b5b7283",
+    "r3-sousa-band-v4.html": "c853bbe6f4b31d7668f212017feef6b17c9c823d34d2f1ce8bc55f678298bf41",
+    "r3-sousa-band-v5.html": "faf0aa17363a597574b9d58e823b6303d3208b95dfd9614f81f89a7fc031ea08",
+    "r3-sousa-band-v6.html": "cf3955738f9f6c4e8d07a212c0101ef6f78bdc72f77bb9127e666f332770fb36",
+    "r3-sousa-band-track-6-mp3.html": "e22e98966dbd35ec0c13d94846907df5c2d99d8c7f836aef116c42137fab9383",
+    "r3-sousa-band-track-6-ogg.html": "aca0e1ae58a60634df4cc50eb7b72efe2cf2e043ce622f4841f0d3e3b4eefc45"
+  },
+  "volumes": {
+    "1": {
+      "entries": 34,
+      "formats": {
+        "mp3": 17,
+        "ogg": 16,
+        "oga": 1
+      },
+      "bases": 17,
+      "pairs": 17,
+      "paired_same_duration": 16,
+      "title_keys": 17,
+      "multiplicity": {
+        "2": 17
+      },
+      "shortest_seconds": 92,
+      "longest_seconds": 407
+    },
+    "2": {
+      "entries": 36,
+      "formats": {
+        "ogg": 18,
+        "mp3": 18
+      },
+      "bases": 19,
+      "pairs": 17,
+      "paired_same_duration": 17,
+      "title_keys": 18,
+      "multiplicity": {
+        "2": 18
+      },
+      "shortest_seconds": 109,
+      "longest_seconds": 201
+    },
+    "3": {
+      "entries": 40,
+      "formats": {
+        "ogg": 20,
+        "mp3": 20
+      },
+      "bases": 22,
+      "pairs": 18,
+      "paired_same_duration": 18,
+      "title_keys": 20,
+      "multiplicity": {
+        "2": 20
+      },
+      "shortest_seconds": 90,
+      "longest_seconds": 246
+    },
+    "4": {
+      "entries": 41,
+      "formats": {
+        "ogg": 20,
+        "oga": 1,
+        "mp3": 20
+      },
+      "bases": 24,
+      "pairs": 17,
+      "paired_same_duration": 15,
+      "title_keys": 20,
+      "multiplicity": {
+        "2": 19,
+        "3": 1
+      },
+      "shortest_seconds": 68,
+      "longest_seconds": 280
+    },
+    "5": {
+      "entries": 40,
+      "formats": {
+        "ogg": 20,
+        "mp3": 20
+      },
+      "bases": 21,
+      "pairs": 19,
+      "paired_same_duration": 19,
+      "title_keys": 20,
+      "multiplicity": {
+        "2": 20
+      },
+      "shortest_seconds": 136,
+      "longest_seconds": 413
+    },
+    "6": {
+      "entries": 19,
+      "formats": {
+        "mp3": 11,
+        "ogg": 8
+      },
+      "bases": 11,
+      "pairs": 8,
+      "paired_same_duration": 8,
+      "title_keys": 11,
+      "multiplicity": {
+        "2": 8,
+        "1": 3
+      },
+      "shortest_seconds": 139,
+      "longest_seconds": 220
+    }
+  },
+  "total": {
+    "entries": 210,
+    "formats": {
+      "mp3": 106,
+      "ogg": 102,
+      "oga": 2
+    },
+    "bases": 114,
+    "pairs": 96,
+    "paired_same_duration": 93,
+    "title_keys": 106,
+    "multiplicity": {
+      "2": 102,
+      "3": 1,
+      "1": 3
+    },
+    "shortest_seconds": 68,
+    "longest_seconds": 413
+  },
+  "spot_checks": {
+    "1": {
+      "equal_base": true,
+      "equal_seconds": true,
+      "reciprocal_links": true
+    },
+    "3": {
+      "equal_base": false,
+      "equal_seconds": false,
+      "reciprocal_links": false
+    },
+    "6": {
+      "equal_base": true,
+      "equal_seconds": true,
+      "reciprocal_links": true
+    }
+  },
+  "name_flags": {
+    "train": {
+      "history": 420,
+      "matches": 0
+    },
+    "validation": {
+      "history": 80,
+      "matches": 0
+    },
+    "medley_ext": {
+      "history": 40,
+      "matches": 0
+    }
+  },
+  "scope": "Metadata only. Rounded lengths, shared filenames and work titles cannot establish identical audio or distinct recording sessions. Only six record pages examined.",
+  "audio_opened": false,
+  "rights_cleared": false,
+  "stereo_verified": false,
+  "cohort_selected": false
+}

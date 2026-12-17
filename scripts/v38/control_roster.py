@@ -18,7 +18,29 @@ def bindings():
                 paired=committed('r13','training')['fit_sha256'])
 
 
+def bind_balance(trial,early,revision,protocol):
+    from .audit35 import fit_record
+    require(len(early['jobs'])==1,'one training job')
+    job,=early['jobs']
+    require(early==fit_record(revision,trial,job,early['crop_acl']) and early['protocol']==protocol,
+            'R35 training certificate')
+    require(job['remote']==dict(ref=trial['compute']['jobs'][0]['ref'],version=1,private=True,
+            internet=False,gpu=False,sha256=job['remote']['sha256']) and job['time']<=job['ack'],
+            'R35 private worker')
+    return early['fit']
+
+
 def frozen_weights(last):
+    if last=='r35':
+        weights=frozen_weights('r34')
+        trial=committed(last,'protocol')
+        parent=committed('r34','protocol')
+        require(trial['parent']['r34']['protocol']==SOURCES['r34','protocol'][2] and
+                all(trial['inputs'][k]==parent['inputs'][k] for k in ('fitboth','residual','views','anchor')),
+                'R35 predecessor')
+        fit=committed(last,'training')
+        weights['balance35']=bind_balance(trial,fit,*SOURCES[last,'protocol'][1:])
+        return weights
     if last=='r34':
         expected=frozen_weights('r32')
         old=committed('r32','protocol')
@@ -109,12 +131,25 @@ def verify_cache(last='r15'):
         paths[role]=root/'r20/collected'/role/'network.npz'
     paths['waveform26']=root/'r26/collected/fit/network.npz'
     paths['edges31']=root/'r31/collected/fit/network.npz'
+    paths['balance35']=root/'r35/collected/fit/balance35.json'
     for name,h in frozen_weights(last).items():
         p=paths[name]
         require(p.is_file() and not p.is_symlink() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name)
 
 
 def registry(last):
+    if last=='r35':
+        direct,routes,prior=registry('r34')
+        spec=committed(last,'protocol')
+        roles=('mean','linear','share')
+        require(spec['renders']==[r+'35' for r in roles] and spec['alternatives']==['share35']
+                and spec['groups']=={r:[r+'35'] for r in roles},'R35 roles')
+        require(spec['control_names']==prior['control_names']+prior['alternatives']+spec['renders'][:-1]
+                and {'free29','common32','lapped34'}<=direct,'R35 controls')
+        rendered=direct|set(spec['renders'])
+        require(len(rendered)==70 and len(routes)==141 and rendered.isdisjoint(routes) and
+                rendered|set(routes)==set(spec['control_names']+spec['alternatives']),'R35 coverage')
+        return rendered,routes,spec
     if last=='r34':
         direct,routes,prior=registry('r32')
         spec=committed(last,'protocol')
@@ -259,7 +294,7 @@ def dependencies(last):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
-    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31','r32','r34'))
+    p.add_argument('run',choices=('r15','r16','r17','r18','r20','r21','r23','r26','r28','r29','r31','r32','r34','r35'))
     p.add_argument('--verify-cache',action='store_true')
     args=p.parse_args()
     if args.verify_cache:

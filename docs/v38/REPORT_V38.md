@@ -518,3 +518,7 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## Đăng ký R35
 
 Đã kiểm [biên nhận bản dựng R34](paper/build_inputs_r34.json) với bản nguồn 246ea94. [R35](SELF_REVIEW_R35_DESIGN.md) đăng ký ba phương án gồm hai đối chứng và một ứng viên mới. Tính cả đăng ký này có 30 mã vòng, 220 phương án, trong đó 197 đã phân tích, 20 giữ kỹ thuật và ba chưa có kết quả. Số ứng viên đã có quyết định vẫn là 45. Chưa huấn luyện lại cấu hình cuối.
+
+## R35 · Phép học và ba phiên dựng
+
+[Đã học hai hồi quy](SELF_REVIEW_R35_FIT.md) trên 420 bản với 2.940 cặp. Một phiên CPU dùng 669,836 giây trong mã học. Nạp lại đúng, sai số phương trình đều dưới 1e−9. [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r35/training.json) gắn bộ hệ số với mã và dữ liệu. Ba phiên share35, linear35 và mean35 đã nhận cùng bộ hệ số. Chưa có số đo đánh giá R35 tại mốc này. Chưa có quyết định mới về V5.

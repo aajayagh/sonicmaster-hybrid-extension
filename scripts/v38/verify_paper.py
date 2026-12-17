@@ -88,6 +88,7 @@ def verify(left,right,*,cache=None,public=False):
         tex=(left/'supplement.tex').read_text()
         phase_package(tex,package.namelist())
         panel_package(tex,package.namelist(),'r34','moments')
+        panel_package(tex,package.namelist(),'r35','balance')
         require(sorted(package.namelist())==sorted(files) and package.testzip() is None,'supplement roster')
         for name,path in files.items():
             require(package.read(name)==path.read_bytes(), 'archive mismatch '+name)

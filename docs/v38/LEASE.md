@@ -684,3 +684,11 @@ screen17 ACK 00:29:30 VN, COMPLETE. Đã kiểm [biên nhận](../../artifacts/1
 - 2026-12-17T07:26:45+07:00 maitvng/sc203-v38-r32-summary-r1 · CPU · 3 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 79e8bc59bb326f3ab9958b53f86dc0d35b03481f7ae25940a627f36f6799f9a7. Điều phối e719fc6d54c835729be585e39eb29cdfbd9c35ce40170ee628a8d336356d087a.
 
 - 2026-12-17T15:41:33+07:00 maitvng/sc203-v38-r34-summary-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 fce87d1f9f4fb87bbdb23da54de9db1ff0eb128a9abc73d0ac810e37d9f2d354.
+
+- 2026-12-17T16:23:24+07:00 maitvng/sc203-v38-r35-fit-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 5ce5af48355e17bd94585e04cb797a336e25bb8d24bffcf6f2d2d8d06d5c2fb1.
+
+- 2026-12-17T16:36:51+07:00 maitvng/sc203-v38-r35-share-r1 · CPU · 0 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 e174281547debd20c10f2f35f2f898995db4081bb0d1cda15f413535ad749dbc.
+
+- 2026-12-17T16:37:44+07:00 maitvng/sc203-v38-r35-linear-r1 · CPU · 1 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 249fe8cf7cdb37332242f0d4d2df94c429ddbbdab6a45f33de3f55abab0bc1eb.
+
+- 2026-12-17T16:38:39+07:00 maitvng/sc203-v38-r35-mean-r1 · CPU · 2 CPU và 0 GPU kể cả hàng đợi. Quota API còn 0.25511 giờ GPU. SHA-256 c273ad16fd92924c6c4b46dc99712399bf4520abda1a9635d404b80a9e0a7db6.

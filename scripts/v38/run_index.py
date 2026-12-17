@@ -300,6 +300,72 @@ def waveform_evidence(root,cfg,rec,result,reg,registration):
               for row in diag['lapped_minus'].values()),'R34 paired diagnostics')
 
 
+def validate_balance_schedule(cfg,rec,reg,previous):
+    roles=['fit','mean','linear','share','summary']
+    jobs,plans=rec['jobs'],cfg['compute']['jobs']
+    check([p['role'] for p in plans]==roles and len(jobs)==5 and not rec.get('repairs')
+          and rec['gpu_seconds']==cfg['compute']['gpu_hours_max']==0 and cfg['compute']['cpu_hours_max']==24
+          and cfg['compute']['owners']==['maitvng'],'R35 role roster')
+    check(plans[0]['datasets']==[cfg['train']['dataset']] and not plans[0]['kernels']
+          and rec['crop_acl']==dict(owner='maitvng',dataset_id=14232926,private=True,collaborators=0),
+          'R35 fit mount')
+    for job,plan in zip(jobs,plans,strict=True):
+        p,src,remote=job['proof'],job['source'],job['remote']
+        role=plan['role']
+        check(p['role']==src['role']==role and p['revision']==src['revision']==reg
+              and p['protocol']==src['protocol']==src['files']['spec35.json']==rec['protocol']
+              and remote['ref']==plan['ref'] and plan['owner']=='maitvng' and remote['private']
+              and remote['version']==1 and remote['internet'] is False
+              and remote['gpu'] is p['gpu'] is plan['gpu'] is False and 0<p['elapsed']<43200
+              and job['time']<=job['ack'],'R35 worker identity')
+        check(hashlib.sha256(json.dumps(src,sort_keys=True,separators=(',',':'),allow_nan=False).encode()
+                             ).hexdigest()==p['build'],'R35 signed package')
+        if role!='fit':
+            check(jobs[0]['ack']<=job['time'] and src['fit']==rec['fit'],'R35 fit order')
+        if role in cfg['groups']:
+            check(p['fit']==rec['fit']==src['files']['balance35.json'] and job['ack']<=jobs[-1]['time']
+                  and p['arms']==cfg['groups'][role],'R35 renderer')
+    check(plans[-1]['kernels']==[j['remote']['ref'] for j in previous['jobs'][:-1]+jobs[1:-1]] and
+          plans[-1]['datasets']==[rec[k]['target'] for k in ('prior_stage','stage')],'R35 mounts')
+
+
+def balance_evidence(root,cfg,rec,result,reg,registration):
+    from .audit35 import fit_record,verify_result
+    prev=record(BASE+'/r34/receipts.json')[0]
+    validate_balance_schedule(cfg,rec,reg,prev)
+    fit,*workers,last=rec['jobs']
+    early,train_rev,train_sha=record(root+'/training.json')
+    check(early==fit_record(reg,cfg,fit,rec['crop_acl']) and early['protocol']==rec['protocol']==registration
+          and rec['training']==train_sha and early['fit']==rec['fit'],'R35 training receipt')
+    for tag,hashes in cfg['parent'].items():
+        for field,h in hashes.items():
+            check(record(BASE+'/'+tag+'/'+field+'.json')[2]==h,'R35 parent '+tag)
+    tech=result['technical']
+    src=last['source']
+    check(tech['weights']==last['proof']['weights']==cfg['weights'] and tech['fit']==rec['fit']
+          and tech['network']==rec['network']==cfg['inputs']['fitboth']==src['r32']['network']
+          and tech['fixed_exports']==cfg['inputs']['fixed_exports']==src['r32']['fixed_exports']
+          and tech['render']==src['render'] and len(set(src['render'].values()))==3
+          and tech['prior']==src['prior']==rec['prior']==dict(cfg['parent']['r34'],
+              review=hashlib.sha256(git('show','HEAD:docs/v38/SELF_REVIEW_R34.md')).hexdigest()),
+          'R35 numerical inputs')
+    previous=prev['jobs'][-1]['source']
+    check(src['r32']==previous['r32'] and src['previous']==previous['render']==cfg['inputs']['previous']
+          and tech['manifest']==src['r32']['manifest']==rec['stage']['manifest']
+          and cfg['inputs']['r25_manifest']==rec['prior_stage']['manifest']
+          and all(rec[k]['private'] and rec[k]['collaborators']==0 and rec[k]['time']<=last['time']
+                  for k in ('stage','prior_stage')),'R35 store reuse')
+    for job in workers:
+        proof=job['proof']
+        check(proof['network_sha']==cfg['inputs']['fitboth'] and proof['views_sha']==cfg['inputs']['views']
+              and proof['anchor']==cfg['inputs']['anchor'] and proof['model_sha']==cfg['inputs']['residual']
+              and proof['probes'] and proof['timed_clips']==552 and (proof['clips'],proof['sources'])==(560,80)
+              and len(proof['smoke'])==8 and max(proof['smoke'].values())<=1e-5
+              and re.fullmatch('[0-9a-f]{64}',tech['render'][proof['role']]),'R35 render evidence')
+    verify_result(result,cfg)
+    return train_rev,train_sha
+
+
 def entries(through=None):
     lease=git('show','HEAD:docs/v38/LEASE.md').decode().splitlines()
     paths=git('ls-tree','-r','--name-only','HEAD','--',BASE).decode().splitlines()
@@ -730,6 +796,8 @@ def entries(through=None):
             for parent,binding in cfg['parent'].items():
                 for key,value in binding.items():
                     check(record(BASE+'/'+parent+'/'+key+'.json')[2]==value,'R26 parent binding')
+        if name=='r35':
+            train_rev,train_sha=balance_evidence(root,cfg,rec,result,reg,registration)
         if name=='r34':
             waveform_evidence(root,cfg,rec,result,reg,registration)
         if name=='r32':
@@ -1132,7 +1200,8 @@ def entries(through=None):
             if is_repair:
                 when_registered=datetime.fromisoformat(git('log','-1','--format=%cI',fix_rev).decode().strip())
                 check(when_registered<=datetime.fromisoformat(when),'repair chronology')
-            new_fit=name=='r13' and (is_fold or p['role']=='fit')
+            cpu_fit=name=='r35' and p['role']=='fit'
+            new_fit=cpu_fit or (name=='r13' and (is_fold or p['role']=='fit'))
             scope='technical_repair' if is_repair else ('training' if new_fit or network_fit else kind)
             yield dict(run_id=name,scope=scope,owner=owner,slug=slug,lease_vn=when,ack_vn=ack,
                        cpu_worker_seconds=0 if on_gpu else p['elapsed'],gpu_seconds=p['elapsed'] if on_gpu else 0,
@@ -1143,8 +1212,9 @@ def entries(through=None):
                        roster_sha256=cfg['train']['crop_manifest_sha256'] if new_fit or network_fit else
                             (cfg['cue_sha256'] if name=='screen03' else
                              (cfg['clean_manifest'] if screen else cfg['data']['metadata_registry'])),
-                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if network_fit else model.get('checkpoint_sha256','')),
-                       baseline_seed=cfg['train']['seed'] if network_fit else model.get('seed',''),bootstrap_seed='' if name=='screen03' else (cfg['seed'] if screen else cfg['stats']['seed']),
+                       baseline_checkpoint_sha256=p['checkpoint'] if is_fold else ('' if network_fit or cpu_fit else model.get('checkpoint_sha256','')),
+                       baseline_seed='' if cpu_fit else (cfg['train']['seed'] if network_fit else model.get('seed','')),
+                       bootstrap_seed='' if cpu_fit or name=='screen03' else (cfg['seed'] if screen else cfg['stats']['seed']),
                        weights_sha256=p.get('weights',''),receipt_path=root+('/training.json' if new_fit else '/'+recname),
                        receipt_commit=train_rev if new_fit else proofrev,
                        receipt_sha256=train_sha if new_fit else proofsha,result_commit=revision,result_sha256=sha)

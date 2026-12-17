@@ -305,3 +305,7 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 
 - Ghi phân bố thay đổi trên các lần ghép được ở cả hai tập đối chứng, kiểm trường hợp mới ghép được và trường hợp không có nghiệm. Đây là kết quả về phương pháp đánh giá.
 - Chuẩn bị bằng chứng nguồn, quyền từng bản và kiểm trùng cho xác nhận. Chỉ ghi danh dữ liệu sau khi đã giải quyết các xung đột. Trong lúc dựng, hoàn thiện kiểm tra biên nhận và điều kiện đề cử, tra mẫu phản biện ICME. Chưa mở tập xác nhận hoặc chấm chính thức.
+
+## Trong lúc dựng R35
+
+[Đã kiểm phép học](SELF_REVIEW_R35_FIT.md). Ưu tiên hoàn thiện bộ xuất số từ Git, thử với dữ liệu giả để phát hiện lỗi diễn giải về miền ghép trước khi nhận kết quả. Tiếp tục tra quyền và nguồn cho R3, mẫu phản biện thật cùng khả năng kiểm chứng hiệu ứng của tập đối chứng trên dữ liệu chưa dùng. Duy trì một ứng viên duy nhất. Không chọn cấu hình theo điểm riêng của các phiên đang chạy.

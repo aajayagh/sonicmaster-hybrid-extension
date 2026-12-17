@@ -12,7 +12,8 @@ DOC = ROOT/'docs/v38/paper'
 LINE = r' \\'
 SOURCES = {}
 FOLLOWUPS = {None: (), 'r29': ('r29',), 'r31': ('r29','r30','r31'),
-             'r32': ('r29','r30','r31','r32'), 'r34': ('r29','r30','r31','r32','r34')}
+             'r32': ('r29','r30','r31','r32'), 'r34': ('r29','r30','r31','r32','r34'),
+             'r35': ('r29','r30','r31','r32','r34','r35')}
 
 
 def git(*args):
@@ -1712,6 +1713,8 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
     assert followups in FOLLOWUPS.values() and (not followups or include_rematch)
     added = sum(committed(k,'protocol')['counting']['new_variants'] for k in followups)
     last = 34 if 'r32' in followups else (33 if include_rematch else (31 if include_shape else 28))
+    if 'r35' in followups:
+        last=35
     assert ids==[f'r{i:02d}' for i in range(6,last+1)]
     panels={}
     for run in ids:
@@ -1735,6 +1738,8 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
         expected=macros['PhaseEligible']
         if 'r34' in followups:
             expected+=macros['MomentEligible']
+        if 'r35' in followups:
+            expected+=macros['BalanceEligible']
         assert eligible==expected
         macros['FullEligible']=eligible
     else:
@@ -1747,7 +1752,8 @@ def crosscheck_scope(macros, include_shape=False, include_rematch=False, followu
         assert macros['SwitchRegistered']+added==macros['FullAnalyzed']+macros['JPlanned']
         if include_rematch:
             if 'r32' in followups:
-                assert len(ids)==committed('r34','protocol')['counting']['study_ids']
+                assert len(ids)==committed(f'r{last}','protocol')['counting']['study_ids']
+                assert (('r35','result') in SOURCES)==('r35' in followups)
                 assert (('r34','result') in SOURCES)==('r34' in followups)
             else:
                 assert len(ids)==committed('r32','protocol')['counting']['study_ids']+1
@@ -1821,6 +1827,9 @@ def generate(runs, followups=()):
         if 'r34' in followups:
             from .moment_tables import append as moment_tables
             files.update(moment_tables(macros,committed,SOURCES))
+        if 'r35' in followups:
+            from .balance_tables import append as balance_tables
+            files.update(balance_tables(macros,committed,SOURCES))
         crosscheck_scope(macros,'r23' in runs,'r33' in runs,followups)
     files['values.tex']=''.join(r'\newcommand{\sc'+k+'}{'+str(v)+'}\n' for k,v in macros.items())
     log=['# Internal mapping for the anonymous draft','',
@@ -1828,7 +1837,7 @@ def generate(runs, followups=()):
          'Only the rounds listed below are represented in this build. All rounding is for display.','',
          '| ID | Artifact | Revision | SHA-256 |','|---|---|---|---|']
     for (r,k),(p,rev,h) in SOURCES.items():
-        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','r34':'Local stereo moments','primary_reduction':'CPU transport','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
+        log.append('| '+({'r05':'Setup','r06':'U','r07':'D','r08':'M','r09':'G','r10':'Q','r11':'W','r12':'J','r13':'Y','r14':'F','r15':'V','r16':'L','r17':'C','r18':'H','r20':'T','r21':'P','r19':'Sensitivity','r22':'Within clip','r23':'Shape','r24':'Within recording','r25':'Input sensitivity','r26':'Waveform comparator','r27':'Projection','r28':'Modulation choice','r29':'Stereo allocation','r30':'Common controls','r31':'Signed differences','r32':'Stereo phase','r33':'Rematching','r34':'Local stereo moments','r35':'Clean stereo balance','primary_reduction':'CPU transport','screen04':'Activation replay','screen06':'Spectral replay','credits':'Catalog'}[r])+' | ['+r+'/'+k+'](../../../'+p+') | '+rev+' | '+h+' |')
     if 'r10' in runs:
         groups='U, D, M, Q, W and Y' if 'r13' in runs else 'U, D, M and Q'
         log+=['',f'The figure reads matched.simple.estimate and conditional_ci95 from {groups}. '
@@ -1925,6 +1934,12 @@ def generate(runs, followups=()):
               'descriptive contrast. The FAD column uses paired percentiles. The separate jackknife '
               'center and t interval use paired_contrasts.lapped34_minus_A0.fad_clap in the R34 result. '
               'These are separate from eligibility.']
+    if 'r35' in followups:
+        log+=['','The R35 tables use protocol, training, receipts, result and guard_changes. '
+              'The policy file covers all systems. The balance table and r35_diagnostics.csv '
+              'use share_minus with paired source intervals. The interaction contrast uses linear35. '
+              'Counts in support_audit separate newly supported draws from changes within shared support. '
+              'FAD percentiles summarize the pooled difference. The t interval uses its jackknife center.']
     files['SOURCE_MAP.md']='\n'.join(log)+'\n'
     return files
 

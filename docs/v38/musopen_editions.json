@@ -1,0 +1,74 @@
+{
+  "inputs": {
+    "MusopenKickstarterRecordingsLossless": {
+      "catalog": "04988fa98024eee779e26528ec2052067953a1d030886bceed993f5850dd6c88",
+      "mark": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "date": "2012-08-08",
+      "package": {
+        "size": "8065479602",
+        "md5": "b723c1100eda1c68ef90eacb544bd1bc",
+        "sha1": "c24f97adc0cb139a5099cdd58f47b3b3812d5dcb",
+        "filecount": "312"
+      },
+      "directory_sha": "d036d26b0d468eebf26045f96557bea5ad3476012246215dc19ba535e34cc618",
+      "ranges_sha": "6e34dbabc3c66316827aa1fbbd9c2b27b38e40b4758f2a082e11fbc5df76a52c",
+      "request_bytes": 58874,
+      "entries": 375,
+      "media": 145,
+      "folders": 31
+    },
+    "musopen-lossless-dvd": {
+      "catalog": "54b80c43c77151dc557d7a7c5af4d5fa3a7f476d423fba552d3c94434feb500a",
+      "mark": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "date": "2012-08-10",
+      "package": {
+        "size": "8065479602",
+        "md5": "b723c1100eda1c68ef90eacb544bd1bc",
+        "sha1": "c24f97adc0cb139a5099cdd58f47b3b3812d5dcb",
+        "filecount": "312"
+      },
+      "directory_sha": "d036d26b0d468eebf26045f96557bea5ad3476012246215dc19ba535e34cc618",
+      "ranges_sha": "6e34dbabc3c66316827aa1fbbd9c2b27b38e40b4758f2a082e11fbc5df76a52c",
+      "request_bytes": 58874,
+      "entries": 375,
+      "media": 145,
+      "folders": 31
+    },
+    "musopen-lossless-dvd-flac": {
+      "catalog": "094195c292855c317075ffe21f682c359bc2b902d08e766b7ab18daa8108a848",
+      "mark": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "date": "2018-02-05",
+      "package": {
+        "size": "7549596818",
+        "md5": "389c07ea9b02bd86fccd6c667054959e",
+        "sha1": "7555fa8a1a2d3c94406cf5ed36c94026a3e3d96c",
+        "filecount": "145"
+      },
+      "directory_sha": "15c55c5eb0162cf4585aa20df4d52e977be5f6ad142962f1eba617c72f951b77",
+      "ranges_sha": "07785cf7c384cf84ee6cea8c3195657628f82e3e4139eb8f8f6f1a0dd65f6483",
+      "request_bytes": 34758,
+      "entries": 178,
+      "media": 145,
+      "folders": 31
+    },
+    "musopen-dvd-in-lossless-flac-format": {
+      "catalog": "083a375d426f836bd036bcd6f1697ab8df171be895a6c0251e910161feea294f",
+      "mark": "http://creativecommons.org/publicdomain/mark/1.0/",
+      "date": "2018-02-06"
+    }
+  },
+  "stems": {
+    "exact_stems": 137,
+    "trimmed_folder_stems": 145
+  },
+  "zip_vs_listing": {
+    "files": 71,
+    "byte_length_crc32": 71
+  },
+  "zip_vs_previous": {
+    "files": 145,
+    "byte_length_crc32": 0
+  },
+  "previous_catalog": "a8208f739d1158204a6e41fb904672e7dfa4103e06ce5a627a1329399490f466",
+  "scope": "Catalog and directory metadata only. No rights clearance, media access or R3 selection."
+}
