@@ -51,6 +51,14 @@ def references(folder, cache=None):
     return len(cited)
 
 
+def phase_package(tex, names):
+    """Both CSVs and the four table fragments belong to the same evidence cut."""
+    counts = [tex.count(r'\datarows{r32_'+suffix+'}') for suffix in
+              ('absolute','matched','effects','phase')]
+    counts += [int('r32_'+stem+'.csv' in names) for stem in ('policies','diagnostics')]
+    require(all(n==0 for n in counts) or all(n==1 for n in counts), 'incomplete phase supplement')
+
+
 def verify(left,right,*,cache=None,public=False):
     check()
     require(left.resolve()!=right.resolve(), 'distinct build directories')
@@ -73,6 +81,7 @@ def verify(left,right,*,cache=None,public=False):
         files.update({f.name:f for f in (DOC/'generated').glob('*.csv')})
         require(('r30_projection.csv' in files) == (r'\datarows{r30_summary}' in
                 (left/'supplement.tex').read_text()), 'projection table and CSV must travel together')
+        phase_package((left/'supplement.tex').read_text(),package.namelist())
         require(sorted(package.namelist())==sorted(files) and package.testzip() is None,'supplement roster')
         for name,path in files.items():
             require(package.read(name)==path.read_bytes(), 'archive mismatch '+name)

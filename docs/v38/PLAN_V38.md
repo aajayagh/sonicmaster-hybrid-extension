@@ -272,3 +272,11 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Sau kiểm nguồn trong lúc chấm pha
 
 [Đối chiếu Bach](SELF_REVIEW_BACH_CATALOG.md) phát hiện bản trùng và khác biệt trong cách chia, kể cả khi toàn bộ mã kho khác nhau. Cần đối chiếu lần thu và biên tập ngoài tên tác phẩm, ưu tiên nhiều nghệ sĩ. [Danh sách R34](R3_CONTROL_DEPENDENCIES.md) chỉ khóa các hệ cần tính nếu đủ điều kiện. Ưu tiên gộp R32 sau xác minh và phản biện riêng, tận dụng thời gian chạy R34 để kiểm nguồn. Giữ điều kiện R6. Không suy từ cải thiện pha hoặc mômen ra lợi ích nghe hay kết luận độc lập.
+
+## Phạm vi của bản phối phát hành
+
+[AlbumDB](SELF_REVIEW_ALBUM_CATALOG.md) có bản stereo riêng, hữu ích nếu sau này cần kiểm độ ổn định trong một album. Một nghệ sĩ không cho phép kiểm biến thiên giữa nghệ sĩ. Ưu tiên kho đa nghệ sĩ có bản phối hoàn chỉnh và điều kiện sử dụng rõ. Rà lịch sử ngoài 500 bản nội bộ và đường truy cập trước khi cân nhắc đăng ký. Không gộp các bản tự trộn từ cùng phần thu vào mẫu xác nhận.
+
+## Sau lượt chỉnh pha chung
+
+[R32](SELF_REVIEW_R32.md) đạt điều kiện mô tả chênh pha, trượt cả hai điều kiện chọn phương pháp. Đóng hướng lặp pha. Tiếp tục R34 với toàn bộ 205 hệ cũ. Ưu tiên đối chiếu thay đổi cục bộ sau ghi với cả nền và bản sạch. Không căn chỉnh riêng theo 1458848. Đưa khác biệt giữa cải thiện một chỉ số không gian và kết quả so ghép vào bản thảo. Chỉ đề cử theo cận và điều kiện đã đăng ký.

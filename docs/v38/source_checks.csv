@@ -351,3 +351,8 @@ r3-wtc-master-17.json,https://archive.org/metadata/master-tracks-the-open-well-t
 r3-fugue-cc-17.json,https://archive.org/metadata/cassetteur-art-of-the-fugue-v1,29de1f23f1625f8c2a1ea7d3e1e5cf2ad14be8b54fd695417e8fa7e5d2680054,29490,2026-12-17
 r3-fugue-peer-17.json,https://archive.org/metadata/pandacd-715-js-bach-the-art-of-the-fugue-kunst-der-fuge-bwv-1080,b89e9543e0319729c9c2bef8ecbdab80da6c203a537c909abdd62b0e0a16437e,62724,2026-12-17
 r3-cc0-deed-17.html,https://creativecommons.org/publicdomain/zero/1.0/,377a0571c14fea4b79e2f483897f7ebc7811c8274f0ac5c5687fb4aae3dba291,31006,2026-12-17
+r3-albumdb-17.json,https://zenodo.org/api/records/19683001,a82334cb08b717462b8a0bf78ecd27838c79aa0ed570300ceb1b6e4f8692928f,7957,2026-12-17
+r3-chorale-17.json,https://zenodo.org/api/records/20849469,ae3891168f5421d4e00d9978d26dbea6aad9cf9a8a79bbc9d94b4e4757f6eaaa,9947,2026-12-17
+r3-albumdb-datacite-17.json,https://api.datacite.org/dois/10.5281/zenodo.19683001,382b91456b7d5e8217a6bda31d88b891f4887460aab56f39defb2f1c0e212d34,12473,2026-12-17
+r3-chorale-datacite-17.json,https://api.datacite.org/dois/10.5281/zenodo.20849469,233780d4070b2e66d68ce5e63193bb192ff7dd87f9554d6a4fa0fa849751f092,24853,2026-12-17
+r3-attribution-v4-17.html,https://creativecommons.org/licenses/by/4.0/legalcode.en,af85d252aa55c8ccc33d2a89f2e16b766a1868e634f1d0ba1d401ab69320eca2,49500,2026-12-17

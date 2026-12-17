@@ -1,6 +1,6 @@
 """Reader for R32. Keep the interchannel diagnostic independent from the nomination."""
 from .eligibility import require
-from .followup_tables import committed_panel, limits, phase_rows, table
+from .followup_tables import committed_panel, finite, limits, phase_rows, table
 from .make_tables import fmt, interval_item
 
 FIXED = 'free29'
@@ -49,6 +49,23 @@ def describe(spec, data):
     return {'Phase'+k:v for k,v in values.items()}, table(rows)
 
 
+def phase_outcomes(data, receipt):
+    """Use the pooled attribute ratio and policy match independently of the phase diagnostic."""
+    q = data['matched'][CANDIDATE]['simple']
+    clip = data['guards'][CANDIDATE]['clip']
+    seconds = receipt['cpu_worker_wall_seconds']
+    require(clip['eligible'] and 10 <= clip['n'] <= data['clips'] and
+            0 < clip['sources'] <= min(clip['n'], data['sources']) and finite(clip['guard']) and
+            clip['violated'] is (clip['guard'] > .05), 'clipping guard')
+    require(limits(clip['ci95'])[0] is not None and finite(seconds) and seconds > 0,
+            'phase report inputs')
+    require(set(q['leave_source_out'])=={str(i) for i in range(data['sources'])}, 'omission keys')
+    return dict(PhaseClip=fmt(clip['guard'],6), PhaseClipCI=interval_item(clip,'ci95',6),
+                PhaseClipN=clip['n'], PhaseClipSources=clip['sources'], PhaseCPU=fmt(seconds,1),
+                PhaseGap=fmt(q['estimate'],6), PhaseBound=fmt(q['conservative_lower'],6),
+                PhaseMatchCI=interval_item(q,'conditional_ci95',6), PhaseSupported=q['valid_draws'])
+
+
 def append(macros, load, ledger):
     """Require a committed review, a complete summary and the published transport amendment."""
     files = committed_panel('r32')
@@ -63,6 +80,7 @@ def append(macros, load, ledger):
             and changes['candidate']==CANDIDATE and rec['gpu_seconds']==0
             and len(rec['jobs'])==3, 'phase evidence')
     values, rows = describe(spec,data)
+    values.update(phase_outcomes(data,rec))
     require(not values.keys()&macros.keys(), 'macro name collision')
     files['r32_phase.tex'] = rows
     macros.update(values)

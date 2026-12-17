@@ -1,0 +1,57 @@
+{
+  "inputs": {
+    "r3-albumdb-17.json": "a82334cb08b717462b8a0bf78ecd27838c79aa0ed570300ceb1b6e4f8692928f",
+    "r3-albumdb-datacite-17.json": "382b91456b7d5e8217a6bda31d88b891f4887460aab56f39defb2f1c0e212d34",
+    "r3-chorale-17.json": "ae3891168f5421d4e00d9978d26dbea6aad9cf9a8a79bbc9d94b4e4757f6eaaa",
+    "r3-chorale-datacite-17.json": "233780d4070b2e66d68ce5e63193bb192ff7dd87f9554d6a4fa0fa849751f092"
+  },
+  "releases": {
+    "albumdb": {
+      "doi": "10.5281/zenodo.19683001",
+      "parent": "10.5281/zenodo.19683000",
+      "version": "1.0",
+      "date": "2026-04-21",
+      "access": "open",
+      "license_label": "cc-by-4.0",
+      "files": 6
+    },
+    "chorale": {
+      "doi": "10.5281/zenodo.20849469",
+      "parent": "10.5281/zenodo.15081740",
+      "version": "1.1.0",
+      "date": "2026-06-25",
+      "access": "open",
+      "license_label": "cc-by-4.0",
+      "files": 3
+    }
+  },
+  "capture_sha256": "d03d2f68dd08e7b3b04ba409025229874734662c0dbccc52b367426fe8756c21",
+  "index_sha256": "db35b2c39dda83893d20c02488c8894dada93fc60db4c559158a2a59786bc7fe",
+  "index_bytes": 1202,
+  "archive_bytes": 339528043,
+  "titles": 10,
+  "distinct_titles": 10,
+  "distinct_crc_fields": 10,
+  "archive_checksum_verified": false,
+  "comparison": {
+    "train": {
+      "sources": 420,
+      "credited": 416,
+      "title_pairs": 0,
+      "flagged_history": 0,
+      "artist_hits": 0
+    },
+    "val": {
+      "sources": 80,
+      "credited": 78,
+      "title_pairs": 0,
+      "flagged_history": 0,
+      "artist_hits": 0
+    }
+  },
+  "history_sha256": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309",
+  "members_read": false,
+  "cohort_selected": false,
+  "signal_checked": false,
+  "rights_cleared": false
+}

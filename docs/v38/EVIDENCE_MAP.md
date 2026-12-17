@@ -381,3 +381,13 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 [screen20](SELF_REVIEW_SCREEN20.md) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/screen20/result.json) và [biên nhận](../../artifacts/10_extension/v5/post_c3b/screen20/receipt.json). Kiểm năng lượng và Gram theo thời gian trên 12 tín hiệu dựng, ba phép chiếu, năm kiểm riêng. Qua 36/36 ô. Không có bản thu, điểm khôi phục, KTC hoặc đề cử. Ca quá tải vẫn làm đổi Gram sau ghi. Không dùng tín hiệu dựng cho R3.
 
 [Đăng ký R34](../../artifacts/10_extension/v5/post_c3b/r34/protocol.json) · [Phản biện thiết kế](SELF_REVIEW_R34_DESIGN.md). Cùng 80 bản Val đã dùng, 560 đoạn, ba hệ mới, 207 đối chứng cho một ứng viên. Chưa có kết quả hay KTC. R32 ưu tiên trước. Không dùng làm xác nhận.
+
+## R32 · Kết quả đã đối chiếu, Val đã chạm
+
+| Câu hỏi | Nguồn | Kết quả, khoảng 95% | Quyết định |
+|---|---|---|---|
+| Xoay pha chung khi cố định độ lớn có giúp chọn hệ? | [R32](../../artifacts/10_extension/v5/post_c3b/r32/result.json), 80 bản, 560 đoạn | ΔSSIM cùng PQ −0,000014 [−0,000523, +0,000014] so với 204 đối chứng. clip +0,323812 [−0,039357, +0,369435] trên 63 bản, 96 đoạn | [Không đề cử](SELF_REVIEW_R32.md) |
+| Lợi ích pha có còn sau xuất? | [Chi phí tương đối với bản sạch](../../artifacts/10_extension/v5/post_c3b/r32/review_tables.md), 80/560 | So với free29, −0,0001993 [−0,0002324, −0,0001707], không có đoạn mất trọng số | Đạt điều kiện mô tả, không dùng để chọn |
+| Một bản có thể giải thích cả hai lỗi? | [80 lần bỏ](../../artifacts/10_extension/v5/post_c3b/r32/omissions.csv) | 79 chênh âm. Hai lần đổi phía theo điểm và chênh thuộc hai bản khác nhau. Không gán khoảng cho số lần bỏ | [Giữ mọi bản](../../artifacts/10_extension/v5/post_c3b/r32/guard_changes.json) |
+
+[AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) chỉ kiểm siêu dữ liệu. Chưa đọc bản thu, chưa xác nhận quyền, chưa có số đo R3.

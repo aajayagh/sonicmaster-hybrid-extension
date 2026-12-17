@@ -1,6 +1,7 @@
 """Mock values only. No R32 output, music, bootstrap or synthesis on the host."""
 import unittest
-from .phase_tables import describe
+from .phase_tables import describe, phase_outcomes
+from .verify_paper import phase_package
 from .test_followup_tables import fixture
 
 
@@ -34,6 +35,34 @@ class PhaseNarrative(unittest.TestCase):
     def test_eligibility_does_not_require_lower_phase_cost(self):
         values,_ = describe(*stub(1,.1,True))
         self.assertEqual((values['PhaseLowerCost'],values['PhaseEligible']),(0,1))
+
+    def test_policy_guard_and_phase_cost_are_distinct(self):
+        _, data = stub(0,-.02)
+        q = data['matched']['common32']['simple']
+        q['leave_source_out'] = dict.fromkeys(map(str,range(80)),None)
+        guard = dict(guard=.05,violated=False,eligible=True,ci95=[-.03,.11],n=20,sources=14)
+        data['guards'] = {'common32':{'clip':guard}}
+        receipt = dict(cpu_worker_wall_seconds=156.)
+        values = phase_outcomes(data,receipt)
+        self.assertEqual((values['PhaseClip'],values['PhaseClipCI']),('0.050000','[-0.030000, 0.110000]'))
+        self.assertEqual(values['PhaseSupported'],9500)
+        guard['guard'] += 1.e-9
+        with self.assertRaises(ValueError):
+            phase_outcomes(data,receipt)
+        guard['violated'] = True
+        q['leave_source_out'].pop('3')
+        with self.assertRaises(ValueError):
+            phase_outcomes(data,receipt)
+
+    def test_phase_tables_travel_with_both_csvs(self):
+        names = ['r32_policies.csv','r32_diagnostics.csv']
+        rows = [r'\datarows{r32_'+k+'}' for k in ('phase','matched','effects','absolute')]
+        phase_package('',[])
+        phase_package(''.join(rows),names)
+        for partial,files in [(rows[:3],names),(rows+rows[:1],names),(rows,[]),
+                              (rows,names[:1]),(rows,names[1:]),([],names)]:
+            with self.assertRaisesRegex(ValueError, "incomplete phase supplement"):
+                phase_package(''.join(partial),files)
 
     def test_bad_receipt_or_bad_direction(self):
         for fault in ('role','count','missing','selection','sign','negative','seed'):

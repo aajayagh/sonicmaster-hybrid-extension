@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Sau [R31](SELF_REVIEW_R31.md), trong 43 ứng viên có 29 đạt ngưỡng điểm, 5 có cận SSIM dương ở cùng mức PQ và không ứng viên nào đạt cả hai. [R30](SELF_REVIEW_R30.md) xét lại 42 ứng viên trước R31. Khi so từng hệ với tất cả 197 hệ còn lại, hai cận dương ở R27 đều mất. R32 đã thu nhánh separate, còn nhánh shared. [Bài đã dựng](paper/main.pdf) gồm R30 và R31. [Tự phản biện](SELF_REVIEW_SIGNED_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đã xét 44 ứng viên qua 18 vòng, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R32](SELF_REVIEW_R32.md) giảm sai số chênh pha nhưng trượt clip và cận. Cả ba nhánh [R34](SELF_REVIEW_R34_DESIGN.md) đã dựng xong, đang chấm. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) gồm R30 và R31. [Tự phản biện](SELF_REVIEW_SIGNED_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -486,3 +486,13 @@ Chỉ joint31 được xét. Đủ 10.000 lượt hỗ trợ với 201 đối ch
 ## Đăng ký R34 trong khi R32 đang chạy
 
 [Thiết kế](SELF_REVIEW_R34_DESIGN.md) thay cách giữ mômen trên cùng đề xuất sau tổng hợp. Qua R34 có 217 phương án đăng ký, gồm 191 đã phân tích, 20 thuộc R12 và sáu ở R32, R34 chưa xét xong. Bài tại 7b91c9c báo phạm vi qua R33. Không cộng kiểm thử dựng vào số phương án phát triển. Chưa có điểm hoặc đề cử mới.
+
+## R32 · Cải thiện pha chưa đủ để chọn phương pháp
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r32/protocol.json) · [Kết quả](../../artifacts/10_extension/v5/post_c3b/r32/result.json) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r32/receipts.json) · [Phản biện](SELF_REVIEW_R32.md) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r32/review_tables.md).
+
+Giữ biên độ của free29, xoay hai kênh cùng góc sau một lần tổng hợp và phân tích lại. Mạng fitboth cố định, teacher có prompt. Trên 560 đoạn Val của 80 bản, so với A0, common32 có ΔPQ −0,033379 [−0,067372, −0,003691], ΔSSIM +0,203154 [+0,190042, +0,216190], ΔKL × 1.000 −0,122578 [−0,159191, −0,082560], ΔFAD gộp −0,054964 [−0,075655, −0,053614]. Khoảng BCa cho ba hàng đầu và phân vị của hiệu FAD từng lượt, 10.000 lượt ghép theo bản với seed 42.
+
+So với free29, sai số chênh pha giảm 0,0001993, khoảng của hiệu [−0,0002324, −0,0001707]. Không có đoạn trọng số bằng 0. Sai số độ rộng lại tăng. Chênh SSIM trực tiếp +0,000315 đi kèm giảm PQ. Ở cùng PQ với 204 đối chứng, chênh SSIM −0,000014 [−0,000523, +0,000014], đủ 10.000 lượt ghép được. Tỷ số clip +0,323812 [−0,039357, +0,369435] trên 96 đoạn của 63 bản vượt 0,05. [Bảng bỏ từng bản](../../artifacts/10_extension/v5/post_c3b/r32/omissions.csv) cho một lần chênh dương còn trượt clip. [Lần qua điểm](../../artifacts/10_extension/v5/post_c3b/r32/guard_changes.json) có chênh âm. Giữ đủ mọi nguồn. Không đề cử hoặc đổi sang đối chứng.
+
+Đến R34 có 217 phương án đã đăng ký. Đã phân tích 194, giữ 20 ở R12 vì lý do kỹ thuật và ba phương án R34 đang chấm. Đã kiểm [danh mục AlbumDB](SELF_REVIEW_ALBUM_CATALOG.md), chưa chọn R3.

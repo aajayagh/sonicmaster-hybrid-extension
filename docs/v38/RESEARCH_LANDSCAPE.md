@@ -180,3 +180,7 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 [R34](SELF_REVIEW_R34_DESIGN.md) hỏi liệu áp điều kiện sau bước tổng hợp, trên các đoạn ngắn, có giữ đủ cải thiện SSIM ở cùng PQ trong khi đạt cả ngưỡng thuộc tính. Rủi ro chính là giữ cả sai số của nền và phát sinh sai số mới tại biên. Ba phiên dựng và một lần gộp, tối đa 18 giờ CPU cộng dồn. Chỉ xét lapped34. Không xem quan hệ hai kênh tốt hơn với nền hoặc qua kiểm đồng nhất như bằng chứng tăng chất lượng.
 
 [Đối chiếu các ấn bản](../../learn/v38_51_bach_editions.md) cho thấy đơn vị bản thu, tệp, tác phẩm và mã lưu trữ khác nhau. Cần kiểm riêng dấu vết phiên thu, các cách ghép hoặc tách bài và khả năng phụ thuộc theo người biểu diễn trước khi dùng khoảng lấy mẫu lại theo bản cho một tập mới.
+
+[AlbumDB và ChoraleBricks](../../learn/v38_52_album_units.md) giúp phân biệt bản phối hoàn chỉnh được phát hành với các cách phối lại dựa trên cùng một nhóm thành phần. [Kiểm 10 tên bài AlbumDB](SELF_REVIEW_ALBUM_CATALOG.md) chưa thấy trùng tên rút gọn trong 500 bản lịch sử. Còn thiếu thông tin nghệ sĩ, nguồn ngoài và đối sánh tín hiệu. Không dựa vào mười tên để chốt R3.
+
+[R32](SELF_REVIEW_R32.md) cho một trường hợp sai số chênh pha giảm sau xuất nhưng sai số độ rộng tăng, trong khi cận dưới SSIM tại cùng PQ vẫn âm. Một cải thiện về pha riêng lẻ chưa cho thấy lợi ích nghe hoặc ưu thế trên tập mới. Cần giữ riêng từng thuộc tính và đo lại trên cả nền lẫn bản sạch trong R34.

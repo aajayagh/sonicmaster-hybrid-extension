@@ -601,3 +601,20 @@ Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_dispatch34_render scr
 ### Đối chiếu kế hoạch và danh mục trước R3
 
 Chạy lần lượt các môđun `scripts.v38.fresh_panel34`, `scripts.v38.control_roster r34 --verify-cache` và `scripts.v38.bach_catalog --check` dưới caffeinate với Python -B. Cần bản lưu metadata đã kiểm theo [sổ SHA](source_checks.csv), hồ sơ ghi công, metadata MAESTRO cũ và trọng số cố định. Kiểm thử bằng unittest với scripts.v38.test_fresh_panel34, scripts.v38.test_waveform_ledger và scripts.v38.test_bach_catalog. Không tạo danh sách xác nhận từ các mã trùng. Chỉ nối sổ run_index sau khi có biên nhận đầy đủ trong Git. Lần dừng trước lệnh gửi không phải một phiên tính.
+
+## Kiểm danh mục AlbumDB và ChoraleBricks
+
+`caffeinate -i "$P" -B -m scripts.v38.album_catalog --check` đối chiếu [biên nhận](album_catalog.json) theo [sổ nguồn](source_checks.csv), hồ sơ ghi công hiện có và hai tệp riêng directory.bin, capture.json tại $K/screening/albumdb-v1. [Phản biện](SELF_REVIEW_ALBUM_CATALOG.md) ghi phạm vi và điểm chưa xác minh. Chạy unittest scripts.v38.test_album_catalog để kiểm trường hợp sai định danh, số thứ tự, mục trùng và cách đếm khi thiếu tên. Không tải thêm tệp thành viên.
+
+## Tái kiểm kết quả R32
+
+[Biên nhận](../../artifacts/10_extension/v5/post_c3b/r32/receipts.json) dùng [điều phối đã sửa](SELF_REVIEW_PRIMARY_REDUCTION.md). Thay hướng dẫn audit32 của phần đăng ký bằng primary_summary audit r32 tại thời điểm thu. Không dùng lệnh gửi cũ hoặc tạo lại kho. Chạy theo thứ tự dưới đây sau khi có bằng chứng và phản biện trong Git. Lệnh guard_changes cần đầu ra cục bộ đã ghim.
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.report32 --check
+caffeinate -i "$P" -B -m scripts.v38.guard_changes r32 --check
+python3 -B -S -m scripts.v38.eligibility --single r32
+python3 -B -S -m scripts.v38.review_order
+```
+
+Đã kiểm 19 phép so ghép, 80 lần bỏ bản và một cờ đổi. [Mã đọc](../../scripts/v38/phase_tables.py) dùng điều kiện dấu chưa làm tròn cho chẩn đoán pha. [Kiểm gói](../../scripts/v38/verify_paper.py) yêu cầu bốn bảng đi cùng hai tệp CSV khi trình bày R32.

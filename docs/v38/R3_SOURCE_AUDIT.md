@@ -228,3 +228,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Mã kho, số tệp và bản thu độc lập
 
 [Đối chiếu tám mục Bach](SELF_REVIEW_BACH_CATALOG.md) theo [nguồn](../../learn/v38_51_bach_editions.md) có hai cặp trùng toàn bộ các bộ ba SHA-1, MD5, số byte của FLAC. Một ấn bản đổi cách chia bài. 44 tệp master là bốn phần cho 11 micro mono. Trên 48 tiêu đề Quyển I có 14 cặp trùng mã BWV với danh mục MAESTRO đã dùng. Đây là dấu hiệu trùng tác phẩm. Chưa xác định trùng lần diễn, giấy phép riêng từng bản hoặc khả năng lưu. Chưa chọn hay đọc âm thanh.
+
+## Bản phối hoàn chỉnh và bản tạo từ cùng thành phần
+
+[AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) có nhãn CC BY 4.0 khớp ở hai cặp hồ sơ Zenodo và DataCite. Đã kiểm riêng chỉ mục của bản phối stereo AlbumDB. Trong 5.000 cặp tiêu đề với 500 bản lịch sử không có tên rút gọn trùng, sáu bản lịch sử còn thiếu tên nghệ sĩ. Một album của cùng nghệ sĩ không cho phép ước lượng biến thiên giữa nghệ sĩ. Không coi mỗi tổ hợp bè của ChoraleBricks là bản thu mới. Chưa kiểm âm thanh, chọn tập hoặc sinh xác nhận.
