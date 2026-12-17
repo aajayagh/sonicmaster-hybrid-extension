@@ -654,3 +654,11 @@ caffeinate -i "$P" -B -S -m scripts.v38.paper_inputs phase-iso-03 phase-iso-04 -
 Chạy `caffeinate -i "$P" -B -m unittest scripts.v38.test_moment_tables scripts.v38.test_followup_tables scripts.v38.test_phase_tables scripts.v38.test_common_tables`. [Các ca R34](../../scripts/v38/test_moment_tables.py) chỉ dựng đầu vào kiểm thử trong bộ nhớ. Chúng tách thay đổi khoảng cách tới bản sạch và tới nền khỏi hai điều kiện đề cử. Cận đúng bằng 0 không đủ. Không dùng số đã làm tròn để xét dấu.
 
 Sau khi có kết quả, biên nhận, thay đổi cờ và lượt tự phản biện R34 trong Git, [môđun xuất](../../scripts/v38/moment_tables.py) mới đọc được dữ liệu thật. Môđun đối chiếu ba SHA trong [hồ sơ trước khi gửi](../../artifacts/10_extension/v5/post_c3b/r34/render_preflight.json), mã khóa đầu vào và thời gian bốn phiên, rồi kiểm cả hai kho riêng và lịch sử R32. Dùng `--through r33 --followups-through r34` cho make_tables và build_paper khi cập nhật bản thảo. Bốn bảng phải đi cùng r34_policies.csv và r34_diagnostics.csv. Hai tệp chứa danh sách chính sách và các hiệu ghép cặp. Giữ riêng chẩn đoán mômen với phép so SSIM ở cùng PQ.
+
+## Đối chiếu thư mục bản thu giọng hát
+
+Chạy `caffeinate -i "$P" -B -m scripts.v38.voice_catalog --check` rồi `caffeinate -i "$P" -B -m unittest scripts.v38.test_voice_catalog`. Cần [sổ nguồn](source_checks.csv), các bản metadata trong $K/sources và năm cặp tệp .zip.dir cùng .zip.json trong $K/screening/voice-17. Bản ghi .dir chỉ có thư mục trung tâm và phần cuối ZIP64. [Biên nhận](voice_catalog.json) lưu SHA từng bản kê dải, không chứa nhạc. Đối chiếu cả lịch sử EXT đã đo. [Phản biện](SELF_REVIEW_VOICE_CATALOG.md) ghi giới hạn của lần kiểm.
+
+## Kiểm kết quả R34
+
+[Phản biện](SELF_REVIEW_R34.md) và [bảng](../../artifacts/10_extension/v5/post_c3b/r34/review_tables.md). Tại mốc đã commit kết quả, chạy dưới caffeinate với Python -B các môđun scripts.v38.report34 --check, scripts.v38.eligibility --through r34, scripts.v38.review_order. Với ba gói đã thu trong bộ đệm, kiểm thêm scripts.v38.guard_changes r34 --check. Lệnh audit34 đã ghi biên nhận một lần, không chạy lại trên bộ hồ sơ hiện hữu. Dùng scripts.v38.run_index --through r34 --check sau khi đã nối sổ. Phần trình bày lấy kích thước khối, số cặp xoay và tham số cửa sổ từ đăng ký đã ghim, có kiểm từ chối thông số sai ở test_moment_tables.

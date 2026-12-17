@@ -391,3 +391,13 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 | Một bản có thể giải thích cả hai lỗi? | [80 lần bỏ](../../artifacts/10_extension/v5/post_c3b/r32/omissions.csv) | 79 chênh âm. Hai lần đổi phía theo điểm và chênh thuộc hai bản khác nhau. Không gán khoảng cho số lần bỏ | [Giữ mọi bản](../../artifacts/10_extension/v5/post_c3b/r32/guard_changes.json) |
 
 [AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) chỉ kiểm siêu dữ liệu. Chưa đọc bản thu, chưa xác nhận quyền, chưa có số đo R3.
+
+## R34 · Val đã dùng để phát triển, không dùng cho R3
+
+| Câu hỏi | Nguồn | Kết quả, khoảng 95% | Quyết định |
+|---|---|---|---|
+| Lợi thế ở cùng PQ có còn khi so đủ? | [R34](../../artifacts/10_extension/v5/post_c3b/r34/result.json), 80 bản, 560 đoạn | ΔSSIM +0,000259 [−0,000470, +0,000834] với 205 hệ, −0,000255 [−0,000483, −0,000152] với 207 hệ | [Không đề cử](SELF_REVIEW_R34.md) |
+| Mômen sau xuất có gần bản sạch hơn free29? | [Phép so ghép](../../artifacts/10_extension/v5/post_c3b/r34/review_tables.md), 80/560 | Bản sạch +0,0016489 [+0,0002423, +0,0032547], nền −0,0520914 [−0,0567136, −0,0476600] | Hai chiều trái dấu |
+| Chỉ một nguồn làm trượt cả hai cổng? | [80 lần bỏ](../../artifacts/10_extension/v5/post_c3b/r34/omissions.csv), [cờ đổi](../../artifacts/10_extension/v5/post_c3b/r34/guard_changes.json) | clip +0,108033 [−0,039311, +0,125513], 96 đoạn từ 63 bản, chỉ một cờ đảo. Chênh cùng PQ luôn âm | Giữ mọi bản |
+
+[MULTIVOX và LM-SSD](SELF_REVIEW_VOICE_CATALOG.md) mới kiểm metadata, chưa chọn nguồn, chưa đọc âm thanh hoặc tính điểm.

@@ -236,3 +236,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Đối chiếu DEAM với hai nhánh
 
 [Đối chiếu](SELF_REVIEW_DEAM.md) trên 1.802 dòng phát hiện 12 cặp nghệ sĩ và bài đã có trong danh mục MedleyDB của EXT đã đo. Một cặp riêng trùng phần học. [Biên nhận gộp](deam_history.json) không chứa tên bản thu. Chưa đủ căn cứ về bản ghi, quyền hay độc lập. Không lấy những dòng không gắn cờ để lập danh sách. Chưa mở nhạc.
+
+## Hai phần MULTIVOX và LM-SSD
+
+[Kiểm độc lập thư mục](SELF_REVIEW_VOICE_CATALOG.md) từ [tám nguồn metadata](../../learn/v38_54_stereo_takes.md) xác minh 154 cặp tên ORTF, trong đó bảy cặp có hậu tố kênh khác. Bảy khóa theo ngày, phiên, số thứ tự và điều kiện bị trùng. LM-SSD có 24 cặp bản phối trên 12 mã bài. [Biên nhận](voice_catalog.json) chỉ tính theo metadata. Không dùng các phiên bản phối cùng gốc như nguồn độc lập. Chưa mở nhạc, chưa chọn tập, chưa đủ quyền từng bản.

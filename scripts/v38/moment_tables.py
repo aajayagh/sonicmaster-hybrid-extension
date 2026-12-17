@@ -145,12 +145,27 @@ def history(spec, data, rec, changes, load, ledger):
             'numerical inputs')
 
 
+def method_dimensions(spec):
+    """Use the preregistered sample coordinates in the reproducibility description."""
+    syn = re.search(r'Blocks of (\d+) samples, (\d+) per channel\. Adjacent boundaries have (\d+) disjoint pairs', spec['synthesis'])
+    win = re.search(r'Use (\d+)-sample Hann-weighted uncentered LR Gram matrices, symmetric Hann, hop (\d+), zero padding of (\d+) samples', spec['diagnostics'])
+    require(syn and win, 'missing waveform or analysis support')
+    block, blocks, pairs = map(int,syn.groups())
+    window, hop, pad = map(int,win.groups())
+    require(block == 2*pairs == hop and window == 2*pad == 4*hop and
+            block*blocks == 1320960 and 'pi/4 times (1-(d+0.5)/256)' in spec['synthesis'],
+            'sample coordinates')
+    return dict(MomentBlock=block, MomentBlocks=blocks, MomentPairs=pairs,
+                MomentWindow=window, MomentHop=hop, MomentPad=pad)
+
+
 def append(macros, load, ledger):
     review_hash('r34')
     trace('r34')
     spec, data, rec, changes = [load('r34', k) for k in ('protocol','result','receipts','guard_changes')]
     history(spec,data,rec,changes,load,ledger)
     values, files = describe(spec,data,rec)
+    values.update(method_dimensions(spec))
     counts = spec['counting']
     require(not macros.keys() & values.keys() and
             macros['LedgerRegistered']==counts['registered'] and

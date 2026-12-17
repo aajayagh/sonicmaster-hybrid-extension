@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đã xét 44 ứng viên qua 18 vòng, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R32](SELF_REVIEW_R32.md) giảm sai số chênh pha nhưng trượt clip và cận. Cả ba nhánh [R34](SELF_REVIEW_R34_DESIGN.md) đã dựng xong, đang chấm. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R32. [Tự phản biện](SELF_REVIEW_PHASE_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Qua 19 vòng xét 45 ứng viên, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R34](SELF_REVIEW_R34.md) trượt clip và cận. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R32. [Tự phản biện](SELF_REVIEW_PHASE_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -502,3 +502,11 @@ So với free29, sai số chênh pha giảm 0,0001993, khoảng của hiệu [�
 [Phụ lục](paper/supplement.pdf) trình bày R32 tại Bảng 68–71. Ba lần dựng cách ly cho kết quả giống hệt nhau trên cùng máy. Đã kiểm [sổ 241 phiên](run_index.csv), kể cả ba phiên R32. [Hướng dẫn](REPRODUCE.md) có lệnh dựng, SHA và phạm vi tái kiểm. [Bàn giao giữa kỳ](HANDOFF_FOR_TEAM_V38.md) phân biệt 44 ứng viên đã xét với 217 phương án đăng ký gồm cả đối chứng.
 
 [Kiểm DEAM](SELF_REVIEW_DEAM.md) chỉ dùng metadata. Mười hai cặp tên nghệ sĩ và bài khớp lịch sử MedleyDB đã đo, một cặp khác khớp phần học. Chưa kiểm được từng bản ghi. Không chọn tập xác nhận. R34 đã dựng 560 đoạn mỗi nhánh và đang chấm PQ lúc 07:48 VN ngày 17/12. Chưa có phép so tổng hợp.
+
+## R34 · Gần nền hơn nhưng xa bản sạch hơn
+
+[Đăng ký](../../artifacts/10_extension/v5/post_c3b/r34/protocol.json) · [Bảng](../../artifacts/10_extension/v5/post_c3b/r34/review_tables.md) · [Biên nhận](../../artifacts/10_extension/v5/post_c3b/r34/receipts.json) · [Phản biện](SELF_REVIEW_R34.md)
+
+Trên 560 đoạn từ 80 bản Val, lapped34 so với A0 có ΔPQ −0,031799 [−0,066137, −0,001728] và ΔSSIM +0,203073 [0,189991, 0,216123]. Tỷ số clip +0,108033 [−0,039311, 0,125513] vượt trần. Một lần bỏ bản làm đổi quyết định điểm. Không loại bản đó. Với 207 đối chứng, chênh SSIM ở cùng PQ là −0,000255 [−0,000483, −0,000152] và âm ở cả 80 lần bỏ. 10.000 lượt ghép theo bản đều có nghiệm. Không đề cử.
+
+So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 còn khoảng cách tới bản sạch tăng 0,0016489. Giữ đặc trưng nền có thể giữ cả sai số. Bốn phiên dùng 22.112,411 giây CPU cộng dồn, không huấn luyện thêm. Tới R34 có 29 mã vòng kể cả chẩn đoán, 217 phương án, 197 phân tích đủ và 20 thuộc R12 giữ kỹ thuật. [Hai danh mục giọng hát](SELF_REVIEW_VOICE_CATALOG.md) chưa đủ bằng chứng độc lập và quyền dùng.

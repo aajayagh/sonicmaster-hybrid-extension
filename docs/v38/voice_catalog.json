@@ -1,0 +1,104 @@
+{
+  "deposits": {
+    "multivox": {
+      "doi": "10.5281/zenodo.17058101",
+      "parent": "10.5281/zenodo.17058100",
+      "version": null,
+      "date": "2025-09-10",
+      "access": "open",
+      "license_label": "cc-by-4.0",
+      "files": 5
+    },
+    "multivox2": {
+      "doi": "10.5281/zenodo.17065497",
+      "parent": "10.5281/zenodo.17065496",
+      "version": null,
+      "date": "2025-09-10",
+      "access": "open",
+      "license_label": "cc-by-4.0",
+      "files": 2
+    },
+    "lmssd": {
+      "doi": "10.5281/zenodo.20287765",
+      "parent": "10.5281/zenodo.20287764",
+      "version": "1.0",
+      "date": "2024-02-23",
+      "access": "open",
+      "license_label": "cc-by-4.0",
+      "files": 1
+    }
+  },
+  "source_sha256": {
+    "r3-multivox-17.json": "55ecc7583974069e1b14a3a4ad759ad721271bc9b7ebb6bf973bdc85c0f85e6e",
+    "r3-multivox-dc-17.json": "36467d79873c07c598738d589fbae6eadf6fb3486820fa6cc0185ae240985634",
+    "r3-multivox-17-README.md": "f5cc5529f75770e1ab8d3753aa52f277f26bc284db984c00603844390a57f15e",
+    "r3-multivox-17-metadata.csv": "c227a9664259de6fa0571cbea7f662d5894c9e5c14da90bad1fcf68edcacf3fe",
+    "r3-multivox2-17.json": "cef3583f666957a9c581b1b0fce5a5f4db1620b35b5e2a97bc97749749d52056",
+    "r3-multivox2-dc-17.json": "4b190b687ceda86374fe91ec48552b7c1e1303d4cd77fb9ccff08db6d8e856f6",
+    "r3-lmssd-17.json": "963e42452695de15043d7e337849b6b4b9a12e51a0da19e2f8f1aadb9156e406",
+    "r3-lmssd-dc-17.json": "da6bd4f2030c9c9e06d7265bd174ff4bc3f1cdc1a0c878a54ba1f7f827d396a5"
+  },
+  "index_receipts": {
+    "C1": "945bac0fa3a5eb2e6b3b8520dd3d7af683a1f18422b9b9d9792caa51ef98bef9",
+    "C2": "390ff3dc75734199f3de5ab280ab37d07d48467a724da51985e64fd157be0508",
+    "C3": "f60d512cf984ed76f25b37785e4f306ce39d1ec755656bd433ca2d99857c5d04",
+    "C4": "de8b1bffe6ffd83b73d7584d9368ab97f9f9db4eeb7bd30fe655c8faa2fa51fa",
+    "lm-ssd_v1": "020b2931a7c637b9254c8e0f1feed887599de781350d0a930449373f5d0b278e"
+  },
+  "multivox": {
+    "rows": 154,
+    "date_sessions": 10,
+    "condition_counts": {
+      "C1": 40,
+      "C2": 38,
+      "C3": 39,
+      "C4": 37
+    },
+    "orphan_channels": 0,
+    "pairs": 154,
+    "second_suffix_pairs": {
+      "C4": 7
+    },
+    "part_suffix": 4,
+    "distinct_slots": 147,
+    "repeated_slots": 7,
+    "literal_song_labels": 25,
+    "length_label_at_least_30_rows": 104,
+    "length_label_at_least_30_titles": 21,
+    "distinct_size_crc": 308
+  },
+  "lmssd": {
+    "wav_entries": 348,
+    "take_ids": 72,
+    "paired_mixes": 24,
+    "paired_mix_song_codes": 12,
+    "pairs_per_song": {
+      "2": 12
+    },
+    "pickup_keys": 24,
+    "pickup_key_sizes": {
+      "3": 20,
+      "5": 2,
+      "1": 2
+    },
+    "pickup_keys_spanning_conditions": 22
+  },
+  "multivox_title_flags": {
+    "train": {
+      "history": 420,
+      "hits": 0
+    },
+    "validation": {
+      "history": 80,
+      "hits": 0
+    },
+    "measured_medley_ext": {
+      "history": 40,
+      "hits": 0
+    }
+  },
+  "scope": "Catalog metadata only. Code, title and size/CRC groups cannot establish recording identity.",
+  "audio_opened": false,
+  "rights_cleared": false,
+  "cohort_selected": false
+}

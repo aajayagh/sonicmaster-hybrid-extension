@@ -359,3 +359,11 @@ r3-attribution-v4-17.html,https://creativecommons.org/licenses/by/4.0/legalcode.
 r3-deam-17.html,https://cvml.unige.ch/databases/DEAM/,4ba1f99b023e3d548d73898e007783408f27fe20072f1ab182ad6348225d395b,3002,2026-12-17
 r3-deam-17.pdf,https://cvml.unige.ch/databases/DEAM/manual.pdf,e27163350e0c65061862fae5fbbe06ca444f5dab083b74be1476a3dfc31f7b9b,118251,2026-12-17
 r3-deam-17.zip,https://cvml.unige.ch/databases/DEAM/metadata.zip,3d1d5ab42e852803a770f2cfbd685c6b464e1ebe76f26b0e10954597902b90f8,344760,2026-12-17
+r3-multivox-17.json,https://zenodo.org/api/records/17058101,55ecc7583974069e1b14a3a4ad759ad721271bc9b7ebb6bf973bdc85c0f85e6e,11373,2026-12-17
+r3-multivox-dc-17.json,https://api.datacite.org/dois/10.5281/zenodo.17058101,36467d79873c07c598738d589fbae6eadf6fb3486820fa6cc0185ae240985634,12731,2026-12-17
+r3-multivox-17-README.md,https://zenodo.org/api/records/17058101/files/README.md/content,f5cc5529f75770e1ab8d3753aa52f277f26bc284db984c00603844390a57f15e,7292,2026-12-17
+r3-multivox-17-metadata.csv,https://zenodo.org/api/records/17058101/files/metadata.csv/content,c227a9664259de6fa0571cbea7f662d5894c9e5c14da90bad1fcf68edcacf3fe,46708,2026-12-17
+r3-multivox2-17.json,https://zenodo.org/api/records/17065497,cef3583f666957a9c581b1b0fce5a5f4db1620b35b5e2a97bc97749749d52056,4314,2026-12-17
+r3-multivox2-dc-17.json,https://api.datacite.org/dois/10.5281/zenodo.17065497,4b190b687ceda86374fe91ec48552b7c1e1303d4cd77fb9ccff08db6d8e856f6,6579,2026-12-17
+r3-lmssd-17.json,https://zenodo.org/api/records/20287765,963e42452695de15043d7e337849b6b4b9a12e51a0da19e2f8f1aadb9156e406,7937,2026-12-17
+r3-lmssd-dc-17.json,https://api.datacite.org/dois/10.5281/zenodo.20287765,da6bd4f2030c9c9e06d7265bd174ff4bc3f1cdc1a0c878a54ba1f7f827d396a5,16895,2026-12-17

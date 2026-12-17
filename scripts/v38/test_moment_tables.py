@@ -35,6 +35,17 @@ def setup_panel(zero=0, upper=-1e-9, threshold=1e-9, absolute=True):
 
 
 class MomentTables(TestCase):
+    def test_method_dimensions_require_exact_support(self):
+        with patch.dict(paper.SOURCES,clear=True):
+            cfg = paper.committed('r34','protocol')
+            self.assertEqual(mt.method_dimensions(cfg),dict(
+                MomentBlock=512, MomentBlocks=2580, MomentPairs=256,
+                MomentWindow=2048, MomentHop=512, MomentPad=1024))
+            for key, token in [('diagnostics','2048'), ('synthesis','2580'),
+                               ('synthesis','256 disjoint'), ('diagnostics','hop 512')]:
+                with self.subTest(key=key,token=token), self.assertRaises((AssertionError, ValueError)):
+                    mt.method_dimensions(dict(cfg,**{key:cfg[key].replace(token,'0')}))
+
     def test_descriptive_and_decision_conditions_are_independent(self):
         for zero,high,lower,absolute,clean,eligible in [
                 (0,-1e-9,0.,True,1,0),(0,0.,1e-9,True,0,1),

@@ -1,4 +1,4 @@
-# V38 · Tiếp tục R34 và xác nhận độc lập
+# V38 · Sau R34 và xác nhận độc lập
 
 1. Xem mục 36 trước mọi lệnh điều phối. Chỉ tác vụ chính, không subagent hoặc Antigravity. Kiểm STOP, đĩa, WAKE_READS, STATE, PLAN_V38, DECISIONS, LEASE, OWNERSHIP và BLOCKED_FOR_BAO. Kiểm hai đầu nhánh, API, cửa sổ commit 60 phút, đúng một goal và một lịch 15 phút tại chat này. Một điều phối dưới caffeinate -i.
 2. K=~/Documents/ChatGPT/sc203-hybrid-v36/.git/v38, P=~/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python. Chỉ dùng đầu ra có hợp đồng và mã băm khớp. Đối chiếu bằng chứng tại chỗ và trạng thái từ xa trước mọi lần gửi. Không đọc điểm riêng để chọn hệ.
@@ -66,3 +66,7 @@
 46. [DEAM](SELF_REVIEW_DEAM.md) đã đối chiếu 1.802 dòng với 40 tên EXT đã đo và 500 nguồn phát triển, giữ [biên nhận](deam_history.json). 12 cờ ở EXT và một cờ ở phần học. Không lập danh sách từ các dòng còn lại. 360 nguồn đã kiểm. Chưa đủ điều kiện R3. Cần xác minh quyền xử lý riêng, nguồn gốc và trùng bản thu. Cả hai tập khóa vẫn đóng.
 
 47. [Bộ xuất R34](../../scripts/v38/moment_tables.py) đã kiểm trên dữ liệu giả trong bộ nhớ, gồm cả trường hợp trượt và qua. Chỉ sau khi kiểm và đẩy kết quả thật, biên nhận, guard_changes và tự phản biện riêng mới dùng make_tables --through r33 --followups-through r34. Đọc lại cả quyết định trước khi sửa câu kết. Dùng scMomentGap ở bài chính và scMomentBound ở phụ lục. Bỏ câu về ba phương án chưa đo, giữ nhóm giữ kỹ thuật R12. Tách thay đổi tập đối chứng ở R30 khỏi thay đổi hệ số hiệu chỉnh và thiếu nghiệm. Xem [hướng dẫn](REPRODUCE.md).
+
+48. Đã kiểm [MULTIVOX và LM-SSD](SELF_REVIEW_VOICE_CATALOG.md) theo hai cách đọc. Không lấy lại năm thư mục đã có tại $K/screening/voice-17. Không dùng mã phiên rút gọn để ghép kênh hay tính hai phối của một lần thu thành hai nguồn. [Biên nhận](voice_catalog.json) chưa xác nhận quyền từng bản hoặc trùng âm thanh. Chưa chọn R3.
+
+49. [R34](SELF_REVIEW_R34.md) đã thu đúng một lần mỗi vai trò, audit34, report34 và guard_changes r34 đều đạt, gồm --check cho hai bộ xuất. Không gửi hoặc thu lại. Không đề cử. Sau khi đẩy bằng chứng, kiểm eligibility --through r34, review_order và nối sổ run_index --through r34, giữ nguyên 241 dòng trước. Đưa kết quả vào bài theo mục 47, dùng thử nghiệm control-iso-03 đã duyệt bố cục làm điểm bắt đầu.

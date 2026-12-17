@@ -286,3 +286,11 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 Ưu tiên hoàn tất R34 theo đúng thứ tự. Chỉ xét lapped34. [Phản biện bản 44 ứng viên](SELF_REVIEW_PHASE_DRAFT.md) yêu cầu làm rõ ở bài chính khi nào đổi danh sách đối chứng có thể đảo kết luận dù vẫn ghép được PQ. Tách phần hiệu ứng do độ rộng khoảng, phần do đổi đối chứng và phần do mất miền hỗ trợ. Không dùng chẩn đoán sau khi thấy kết quả để chọn lại phương pháp.
 
 [Đối chiếu DEAM](SELF_REVIEW_DEAM.md) cho thấy cần tra lịch sử ở cả hai kho trước khi xem một nguồn ngoài là độc lập. Ưu tiên nguồn có quyền theo từng bản, mã định danh của lần thu, nhiều nghệ sĩ và hai kênh thật. Danh sách chưa bị gắn cờ vẫn cần đối chiếu ngoài các tên và mã đã biết. Không dùng thông tin của hai tập khóa.
+
+## Sau hai danh mục giọng hát
+
+[Đối chiếu MULTIVOX và LM-SSD](SELF_REVIEW_VOICE_CATALOG.md) cho thấy không thể đếm mỗi biến thể phối hoặc đường micro thành một bản độc lập. Ưu tiên kho nhạc có giấy phép cho bản ghi lẫn tác phẩm và định danh nghệ sĩ, bản phối, phiên thu rõ ràng. Chỉ dùng metadata trước khi kiểm quyền. Thu đủ R34, so cả bộ đối chứng, kiểm cờ đảo và lý do trước khi quyết định hướng kế tiếp.
+
+## Sau R34
+
+[Đóng hướng giữ mômen](SELF_REVIEW_R34.md). Đưa vào bài vai trò khác nhau của tập đối chứng, khoảng bất định và khả năng ghép PQ, kèm khoảng cách đến cả nền và bản sạch. Bước tiếp theo phải cung cấp thêm thông tin về tín hiệu đích hoặc kiểm chứng đóng góp đánh giá trên miền mới. Không điều chỉnh kích thước khối, loại nguồn hay dùng lại phép tối ưu ràng buộc của R14. Tiếp tục kiểm nguồn R3 độc lập và chuẩn bị cách đăng ký đối chứng trước khi sinh. Không thay điều kiện đề cử.
