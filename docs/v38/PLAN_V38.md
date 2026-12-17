@@ -313,3 +313,9 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Thứ tự đánh giá R35 và R36
 
 Hoàn thành gộp và phản biện R35 trước. Trong lúc R35 chạy, chỉ dùng CPU còn trống cho hai phép dựng [R36](SELF_REVIEW_R36_DESIGN.md) đã đăng ký trên origin. Cả hai đều tham chiếu đúng bốn dự đoán M0 và free29 có sẵn. Không huấn luyện hoặc sử dụng tham số R35 trong R36. Chỉ gộp R36 sau khi đủ ba đối chứng R35 trên Git và kiểm quyền kho số. Không xem kết quả từng phiên để điều chỉnh. Nếu R35 qua phải xét trước dù R36 có đạt. Nếu cả hai trượt, xem lại mối liên hệ giữa đích huấn luyện và lỗi thuộc tính trên tập học, tránh chuỗi thử hệ số trộn mới. Song song hoàn thiện kiểm nguồn xác nhận và hồ sơ địa điểm công bố.
+
+## Công việc độc lập với điểm R35 và R36
+
+1. Ưu tiên thu và gộp R35. Chỉ gộp R36 sau khi xét R35 và kiểm trên origin. Kiểm bộ xuất từng vòng trên chứng cứ Git và khớp phương pháp KTC FAD trước khi viết kết luận.
+2. Dùng duy nhất chỗ CPU còn thừa cho [screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) sau khi đẩy và kiểm đăng ký. Nếu một phép thử trượt, giữ kết quả và phân biệt lỗi cài đặt với hạn chế phương pháp. Không đổi tiêu chí. Dù đạt cũng phải đăng ký R2 riêng cho mọi phép thử trên nhạc.
+3. Chưa chọn JazzSAMBA. Kiểm mã buổi biểu diễn và quyền qua danh mục riêng của Saraga và Arab-Andalusian. Kiểm tra tuyên bố gốc về loại kênh và bản phát hành trước mọi suy luận về cỡ tập. Không mở âm thanh.

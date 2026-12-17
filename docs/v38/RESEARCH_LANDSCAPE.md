@@ -196,3 +196,9 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 ## Thay đổi theo thời gian khi các dự đoán đồng thuận
 
 [Ghi chép](../../learn/v38_58_view_agreement.md) và [phản biện trước đo](SELF_REVIEW_R36_DESIGN.md). Giữ ngữ cảnh phổ của free29 để kiểm xem phân bố theo thời gian của cùng một năng lượng hiệu chỉnh có thay đổi chất lượng hay không. Một đường dùng tích chéo của bốn dự đoán quanh A0, đường kia giữ hằng số theo đoạn. Chỉ đường đầu được xét. Sai lệch chung của các dự đoán và mất hiệu chỉnh ở đoạn khó là hai rủi ro chính. Hai phiên dựng và một phiên gộp, trần cộng dồn 16 giờ CPU. Đóng nếu thiếu bất kỳ điều kiện điểm hoặc so sánh cùng PQ. Không hiệu chỉnh thêm theo điểm R35.
+
+## Mức thấp và các dải chồng lấn
+
+[Suy dẫn](../../learn/v38_60_band_response.md) cho hệ ba đường chéo xác định dương và một chặn hệ số tiến về 0 khi giảm đều công suất. Đây là giả thuyết kỹ thuật cho mục tiêu bậc hai. [Kiểm riêng](SELF_REVIEW_SCREEN21_PREFLIGHT.md) cần phân biệt giữa ảnh hưởng chồng lấn và điều tiết theo mức. So với phép thay đường chéo bằng tổng hàng trên cùng lệnh. Trần một giờ CPU. Chặn từng ô không bảo đảm độ phẳng mono sau tổng hợp. Chỉ xem xét phát triển nếu mọi kiểm tra đạt. Nếu chuyển sang học, cần chỉ rõ đại lượng của bản sạch được dự báo, đối chứng cùng đích và cùng chi phí, điều kiện bác bỏ về dự báo sau xuất cùng với các điều kiện chọn chưa đổi.
+
+[Kiểm nhạc công](SELF_REVIEW_ENSEMBLE_CATALOG.md) cho thấy phân hoạch theo tiêu đề không tách được ban nhạc. Bằng chứng xác nhận phải ghi rõ đơn vị suy rộng. Các bản phối của một buổi thu cần giữ cùng nhóm khi xác định đơn vị nguồn và báo độ nhạy.

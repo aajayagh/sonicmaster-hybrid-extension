@@ -1,0 +1,107 @@
+{
+  "source_sha256": {
+    "ensemble21-jazz.json": "85a0b21f9447aabe226474d01648c8fcf9d3a55a7ad180cc79408ccfe8af688c",
+    "ensemble21-jazz-doi.json": "7de7b93b6241faa823ac9d46977b8c549fed717fe8c704a36e8731a603df2b1f",
+    "ensemble21-jazz-catalog.zip": "db9e4f78964ce545f7981351c41dd7a51709236ac748afa7597134874832f954",
+    "ensemble21-chorale.json": "ab362610d43cf05a38e2a231b7cf440a8495cdbc2cd56982249135d17f57fb88",
+    "ensemble21-chorale-doi.json": "afc81d0a7e75ffbf08b91462850c96f5fca73989f48abb19d619dbfe26d8fab4",
+    "ensemble21-saraga.json": "20817e71626d5e11047b2c620ef10426963fd5c49eeec89e62affbee6b78a17a",
+    "ensemble21-saraga-doi.json": "de89d30e26b2a195cdb627919a5c57d284f16d74b4037a7d59b0e79412c52212",
+    "ensemble21-andalus.json": "70c7383292d257033cb9e272b6b7d6036929ed6d068c3786e46c3ba7d87dd7a1",
+    "ensemble21-andalus-doi.json": "a6fc45f6053728adf745ba753e9b72ebb9ff336c59bb863521df8c8220c5f821",
+    "cc-by-nc-sa": "5ae56fadd036fe77051b605a32c5a71c3ed67d0471f4e628bd75cdc14235345f"
+  },
+  "release_checks": {
+    "jazz": {
+      "doi": "10.5281/zenodo.24626406",
+      "concept": "10.5281/zenodo.22943962",
+      "zenodo_version": null,
+      "datacite_version": null,
+      "identical_title": true,
+      "date": "2026-11-28",
+      "label": "cc-by-nc-sa-4.0",
+      "uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+      "files": 5
+    },
+    "chorale": {
+      "doi": "10.5281/zenodo.21217248",
+      "concept": "10.5281/zenodo.21217247",
+      "zenodo_version": "1.0.0",
+      "datacite_version": "1.0.0",
+      "identical_title": true,
+      "date": "2026-07-06",
+      "label": "cc-by-4.0",
+      "uri": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "files": 2
+    },
+    "saraga": {
+      "doi": "10.5281/zenodo.4301737",
+      "concept": "10.5281/zenodo.1256126",
+      "zenodo_version": "1.5",
+      "datacite_version": "1.5",
+      "identical_title": true,
+      "date": "2018-05-31",
+      "label": "cc-by-nc-sa-4.0",
+      "uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode",
+      "files": 2
+    },
+    "andalus": {
+      "doi": "10.5281/zenodo.1291776",
+      "concept": "10.5281/zenodo.1291775",
+      "zenodo_version": "1.0",
+      "datacite_version": null,
+      "identical_title": false,
+      "date": "2018-06-18",
+      "label": "cc-by-nc-4.0",
+      "uri": "https://creativecommons.org/licenses/by-nc/4.0",
+      "files": 1
+    }
+  },
+  "catalog_members_sha256": {
+    "LICENSE": "540e38836437aa03e36fc40dff0d1de47f6b2cdde3fb93143ec740af0544b456",
+    "README.md": "2da9bb03940fa8d85033a9f77ab1f9b5fe4698c7410a7480401b9bf853df187e",
+    "debleed.json": "7c6ce2d2a212f29857c68b285065797e4fff2f0f2318606138ca098f379fd242",
+    "musicians.csv": "ca94541ac6b797f46b0119687cbf7bd13b8807afa4b36c9541536499cd356b18",
+    "songs.csv": "65461653263596f25dff43e68df5e3f76591a3f35fcd77893fce212d1fb51b45"
+  },
+  "jazz": {
+    "songs": 76,
+    "protocols": {
+      "async": 50,
+      "sync": 26
+    },
+    "players": 8,
+    "distinct_titles": 76,
+    "subdirectories": 76,
+    "lineups": 6,
+    "used_players": 8,
+    "common_to_all": 2,
+    "pairs": 2850,
+    "shared_players_per_pair": {
+      "2": 96,
+      "3": 1021,
+      "4": 1055,
+      "5": 678
+    },
+    "non_na_notices": {
+      "async": 50,
+      "sync": 24
+    },
+    "unresolved_na": 2
+  },
+  "title_flags": {
+    "train": {
+      "ids": 420,
+      "title_matches": 0
+    },
+    "validation": {
+      "ids": 80,
+      "title_matches": 0
+    }
+  },
+  "audio_opened": false,
+  "rights_cleared": false,
+  "stereo_verified": false,
+  "cohort_selected": false,
+  "scope": "Catalog only. Same players can link different songs. Take folders are not independent sources. Notices do not resolve composition rights. No split files or mixes inspected."
+}

@@ -715,3 +715,14 @@ caffeinate -i "$P" -B -m scripts.v38.chopin_catalog --check
 Bộ kiểm phụ thuộc cần trọng số đã lưu để đối chiếu theo mã băm. [Bản kê Chopin](chopin_catalog.json) cần các tệp chopin36, cczero-license và r3-cc0-deed-17.html tại $K/sources cùng các bản kê cũ của catalog_recheck và smd_repertoire. Không nhập bộ này làm tập xác nhận.
 
 Khi đọc bảng FAD trong R35, [bộ xuất](../../scripts/v38/balance_tables.py) tách điểm gộp và phân vị của các hiệu ghép khỏi khoảng do bộ gộp chọn cho share35 so với A0. Nếu trường method là paired source BCa, dùng ci95 nguyên trạng. Chỉ khi method là paired delete-group jackknife t mới báo số nhóm, tâm giả giá trị và khoảng t. Đã đối chiếu hai trường hợp bằng dữ liệu cũ của blend26 và lapped34. Không suy ngược phương pháp từ việc khoảng có chứa điểm gộp hay không.
+
+## Kiểm trước đo screen21 và danh mục ban nhạc
+
+Dùng môi trường điều phối như trên. Chỉ thao tác trên biên nhận và gói giả khi chạy các lệnh dưới đây. Cần bản lưu có SHA trong [danh sách nguồn](source_checks.csv) và danh sách train, Val đã xác minh.
+
+```sh
+caffeinate -i "$P" -B -m scripts.v38.ensemble_catalog --check
+caffeinate -i "$P" -B -m unittest scripts.v38.test_ensemble_catalog scripts.v38.test_screen21 scripts.v38.test_agreement_tables
+```
+
+[Giao thức thực thi](../../artifacts/10_extension/v5/post_c3b/screen21/preflight.json) chỉ sửa thứ tự cộng của tổng hàng so với [bản đầu](../../artifacts/10_extension/v5/post_c3b/screen21/protocol.json). [Bộ điều phối](../../scripts/v38/screen21_dispatch.py) kiểm cả hai mã và các phụ thuộc với commit đăng ký, không dùng đường gửi cũ. Không có dữ liệu đưa vào từ kho ngoài. Không chạy phép giải trên máy điều phối. Không dùng dữ liệu giả trong bản thảo. [Bộ xuất R36](../../scripts/v38/agreement_tables.py) kiểm 213 chính sách, sáu hiệu mô tả và số ứng viên sau quyết định R35. Đọc cận chưa làm tròn trong JSON.

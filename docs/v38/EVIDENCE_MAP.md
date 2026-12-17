@@ -422,3 +422,10 @@ Hậu kiểm trên các đoạn Val đã dùng ở R17, không thêm tín hiệu
 | Dùng đồng thuận theo thời gian có vượt đối chứng hằng cùng năng lượng cập nhật và biên cùng PQ không? | Val phát triển 80 nguồn × 7, 560 đoạn mỗi phương án. Dùng lại bốn dự đoán float cùng checkpoint và free29. | [Giao thức](../../artifacts/10_extension/v5/post_c3b/r36/protocol.json) · [Phản biện](SELF_REVIEW_R36_DESIGN.md). Hai phiên CPU đã cấp. Chưa có điểm, KTC hoặc đề cử. Chỉ agree36 đủ tư cách được xét. Val tiếp tục là dữ liệu đã chạm. |
 
 [Đối chiếu tên Chopin](SELF_REVIEW_CHOPIN_CATALOG.md) chỉ đọc metadata và sách. Không đo, mở âm thanh hoặc lập tập R3.
+
+## Kiểm kỹ thuật và danh mục sau đăng ký R36
+
+| Câu hỏi | Phạm vi | Kết luận và dữ liệu đã chạm |
+|---|---|---|
+| Có thể giải lệnh dB với các tam giác chồng lấn và đối chiếu nghiệm dày không? | [Thiết kế](SELF_REVIEW_SCREEN21_DESIGN.md) và [kiểm trước chạy](SELF_REVIEW_SCREEN21_PREFLIGHT.md), 12 tín hiệu dựng × 2 phép giải, năm phép thử riêng. | Chưa chạy hay tính điểm. Không có bản nhạc, phiên nguồn, kho dữ liệu hoặc KTC. Không thêm ứng viên và không tính vào các vòng phát triển. |
+| Có thể coi từng lượt của 76 bài JazzSAMBA là một nguồn xác nhận khác nhau không? | [Đối chiếu danh mục](ensemble_catalog.json), hai cách thu, sáu đội hình. Chỉ đọc gói metadata và tài liệu. | Hai nhạc công chung ở mọi bài. Chưa xác nhận quyền từng bản hoặc tính độc lập. Không có số đo âm thanh hoặc KTC, chưa tuyển R3. |

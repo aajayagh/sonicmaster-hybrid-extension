@@ -252,3 +252,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Tên và tiêu đề trong Musopen Chopin
 
 [Đối chiếu](SELF_REVIEW_CHOPIN_CATALOG.md) và [biên nhận](chopin_catalog.json) có 14 mâu thuẫn mã trong 214 tệp. So với lịch sử MAESTRO, cách dùng mỗi tiêu đề bỏ sót một cặp ở Op. 28. Nhãn chung và sách kèm chưa giải quyết được quyền bản ghi. Không mở nhạc và chưa tuyển nguồn.
+
+## Các buổi diễn và nhạc công chung
+
+[Phản biện bốn danh mục](SELF_REVIEW_ENSEMBLE_CATALOG.md) và [biên nhận](ensemble_catalog.json) đối chiếu ID phát hành, tác giả và nhãn quyền của JazzSAMBA, ChoraleWind, Saraga và Arab-Andalusian. Mọi cặp bài JazzSAMBA đều có ít nhất hai nhạc công chung. Trong 76 hàng có 74 trường copyright khác NA, hai trường NA. Chưa xác minh đủ phạm vi quyền, thành phần và truy cập của bản phối. Không có khớp chính xác theo tên chuẩn hóa với danh sách 500 bản nội bộ. Chưa mở nhạc hay chọn tập. Tiếp theo đối chiếu metadata theo buổi ở hai kho sau cùng.

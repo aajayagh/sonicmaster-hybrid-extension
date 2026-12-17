@@ -1,0 +1,102 @@
+{
+  "id": "screen21",
+  "stage": "mel_response",
+  "split": "constructed",
+  "seed": 42,
+  "bands": 128,
+  "limit": 4.0,
+  "plans": [
+    [
+      "silent",
+      44100
+    ],
+    [
+      "identity",
+      44100
+    ],
+    [
+      "left",
+      44100
+    ],
+    [
+      "mono",
+      44100
+    ],
+    [
+      "antiphase",
+      44100
+    ],
+    [
+      "delayed",
+      44100
+    ],
+    [
+      "moving",
+      44100
+    ],
+    [
+      "bursts",
+      44100
+    ],
+    [
+      "tones",
+      44100
+    ],
+    [
+      "noise",
+      44100
+    ],
+    [
+      "overload",
+      44100
+    ],
+    [
+      "wide",
+      1320960
+    ]
+  ],
+  "modes": [
+    "diagonal",
+    "coupled"
+  ],
+  "parent": {
+    "protocol": "8c6ff8b83384b2c1740018de229ca0f164f9e63746da2c1631914d6779c5f1ba",
+    "result": "634d6ed3023208c6842462e411dd02cc433f00153429492f5dc90877833aa0a9",
+    "receipt": "464b85f6c7df0e9e8f9fb20af57a8cf4a3ad6c6ae3dbc76cf0c7ad7964ad3a53"
+  },
+  "review": "6d0f7d3b47d416cbdf8a0abd4e0a0d19662874ba1fb981489b6a5ee7d6e7b137",
+  "derivation": "c69bf4c4cc60ba7619a21d535035149b1a1165aed38fd85d784c2107d524a5b5",
+  "clean_manifest": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+  "payload": {
+    "plans.json": "b4973626e25093e98b22ffa0ad6e7b8415e1d9a0daf170ec5027ead4b15ff03b",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+    "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+    "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607",
+    "scripts/v38/mel_step.py": "eceb7d021a5820c4b43cd1b65727594c671ce7fb159c83fc30076107f9a85998",
+    "scripts/v38/screen21_worker.py": "3e42f89aad5e2898c008dd03a9a1f134a060966d47c8e587b18d34ca64a7ff70"
+  },
+  "tol": 1e-10,
+  "wave": 1e-05,
+  "pcm": 2.384185791015625e-07,
+  "low": 1e-05,
+  "hypothesis": "A banded positive-definite solve for a shared log-power gain minimizes the regularized linearized objective. Its upper bound decreases with the signal scale.",
+  "design": "Use the twelve frozen screen16 fixtures and their commands averaged within 128 unit-peak Slaney triangles at 44100 Hz. Mono power p from a centered periodic Hann STFT, length 2048 and hop 512, reflected edges. Set m=Bp, D=diag(m+q), q=sum(B,row)*768*(2^-15)^2/12. Solve (2D+B diag(p) B^T)h=m*t. Compare a diagonal matrix of row sums. Apply gain B^T h in dB to both channels before the common inverse. Repeat the solver for p*2^-64. In-memory PCM24 only. No level normalization.",
+  "tests": "Independent Slaney geometry, unweighted endpoints, an isolated bin, low and zero power, and a fourth-power floor counterexample. Compare a dense solve at first, middle and final frames and verify the regularized cost per frame against diagonal and identity. Normalize cost by the original cost floored at 1e-24. Divide equation residuals by m+q. Test the peak against max(abs(t))*max(m/(m+2q)) at both scales.",
+  "decision": "All five probes and 24 cells required. Tolerance 1e-10 for objective excess, normal equations, dense solutions and gain bounds. Low-level bound <=1e-5 dB. Waveform channel exchange and identity errors <=1e-5. Gain <=1e-10 dB on silent, identity and antiphase. Require overload samples outside range and PCM error <=2^-22 from clipped signal. Noise and wide require movement >1e-5 for each mode and at least one frame with normalized cost reduction >1e-10 over the diagonal. Hold on any failure.",
+  "scope": "No recording, learned checkpoint, candidate, measurement on music or R3. Only the quadratic surrogate has an optimality guarantee. No claim on quality or guards.",
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "ref": "maitvng/sc203-v38-screen21-r1",
+    "jobs": 1,
+    "cpu_hours_max": 1,
+    "gpu_hours_max": 0,
+    "private": true,
+    "internet": false,
+    "kernel_sources": [],
+    "dataset_sources": []
+  },
+  "registered_vn": "2026-12-17T17:39:58+07:00"
+}

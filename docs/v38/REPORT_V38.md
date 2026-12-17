@@ -526,3 +526,7 @@ So với free29, khoảng cách mômen sau xuất tới nền giảm 0,0520914 c
 ## R36 · Kiểm thời điểm hiệu chỉnh
 
 Đã đăng ký [hai phương án](SELF_REVIEW_R36_DESIGN.md) trước khi xem điểm R35. Tổng cộng 31 mã vòng từ R06 đến R36 kể cả chẩn đoán, 222 phương án đăng ký, 197 đã phân tích, 20 giữ kỹ thuật ở R12 và 5 chưa có điểm. Chưa cộng các lần chạy vào số ứng viên đã được xét. R35 xét trước. R36 chỉ xét agree36 với 212 đối chứng gồm uniform36 có cùng năng lượng thay đổi trước ép kiểu. Không mở tập xác nhận. [Kiểm kê Chopin](SELF_REVIEW_CHOPIN_CATALOG.md) ghi nhận thông tin tác phẩm mâu thuẫn và thiếu căn cứ nối quyền với từng tệp.
+
+## Rà soát trước khi có kết quả gộp
+
+[Screen21](SELF_REVIEW_SCREEN21_PREFLIGHT.md) chỉ kiểm khả năng thực hiện một lệnh thay đổi phổ trên tín hiệu dựng. Đã tách tác dụng của mức tham chiếu khỏi kiểm tổng hàng ở công suất rất nhỏ trước khi đo. [Bộ xuất R36](../../scripts/v38/agreement_tables.py) đọc được các trường giả lập của phép so cùng năng lượng, có kiểm trật tự quyết định R35. Phải thử bằng kết quả thật sau phản biện. Không tính các ca kiểm mã vào thí nghiệm. [Kiểm danh mục](SELF_REVIEW_ENSEMBLE_CATALOG.md) ghi nhận mọi bài JazzSAMBA dùng chung hai người chơi và quyền từng tác phẩm chưa được xác minh. Không mở bản thu.

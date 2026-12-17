@@ -473,6 +473,8 @@ def entries(through=None):
             kind='marginal_parity'
         if name=='screen19':
             kind='output_binding'
+        if name=='screen21':
+            kind='mel_response'
         if name=='screen20':
             kind='lapped_stereo'
         if name=='screen18':
@@ -500,7 +502,7 @@ def entries(through=None):
             kind = 'technical_hold'
         recname='parity.json' if hold else ('receipt.json' if screen or name in ('r22','r24','r25','r27','r30','r33') else 'receipts.json')
         precheck=None
-        filename='protocol.json'
+        filename='preflight.json' if name=='screen21' else 'protocol.json'
         if name in ('screen03','screen07','r19','r33'):
             precheck=precheck_entry(root,lease)
             seen.add(precheck['owner']+'/'+precheck['slug'])
@@ -647,6 +649,28 @@ def entries(through=None):
             check(result['stage']==kind and not result['performance_scored'] and result['proposed'] is None
                   and rec['proof']['meta']==cfg['cue_sha256'] and rec['remote']['ref']==cfg['compute']['ref'],
                   'screen03 is a decision-only check')
+        if name=='screen21':
+            from .screen21_audit import verify_result,verify_preflight
+            draft,initial_rev,initial_hash=record(root+'/protocol.json')
+            check(initial_rev==reg,'screen21 drafts published together')
+            verify_preflight(cfg,draft,initial_hash)
+            check(cfg['stage']==kind and cfg['seed']==42 and cfg['compute']['jobs']==1
+                  and cfg['compute']['owners']==['maitvng'] and cfg['compute']['private']
+                  and not cfg['compute']['internet'] and cfg['compute']['gpu_hours_max']==0
+                  and cfg['compute']['dataset_sources']==cfg['compute']['kernel_sources']==[]
+                  and rec['proof']['meta']==cfg['clean_manifest']==cfg['payload']['plans.json']
+                  and rec['remote']['ref']==cfg['compute']['ref']=='maitvng/sc203-v38-screen21-r1'
+                  and rec['proof']['revision']==reg and rec['proof']['payload']==sha
+                  and rec['proof']['elapsed']==rec['cpu_worker_wall_seconds']<=3600,'screen21 scope')
+            for key in ('protocol','result','receipt'):
+                check(cfg['parent'][key]==record(BASE+'/screen16/'+key+'.json')[2],'screen21 parent')
+            for key,p in [('review','docs/v38/SELF_REVIEW_SCREEN21_DESIGN.md'),
+                          ('derivation','learn/v38_60_band_response.md')]:
+                check(hashlib.sha256(git('show',reg+':'+p)).hexdigest()==cfg[key],'screen21 design')
+            for path,h in cfg['payload'].items():
+                if path!='plans.json':
+                    check(hashlib.sha256(git('show',reg+':'+path)).hexdigest()==h,'screen21 code')
+            check(verify_result(result,cfg,registration) is result['passed'],'screen21 technical result')
         if name=='screen20':
             check(result['stage']==cfg['stage']==kind and result['constructed_only'] is True
                   and result['performance_scored'] is False and result['proposed'] is None
