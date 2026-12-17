@@ -1,6 +1,6 @@
 # Kết quả V38
 
-Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đã xét 44 ứng viên qua 18 vòng, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R32](SELF_REVIEW_R32.md) giảm sai số chênh pha nhưng trượt clip và cận. Cả ba nhánh [R34](SELF_REVIEW_R34_DESIGN.md) đã dựng xong, đang chấm. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) gồm R30 và R31. [Tự phản biện](SELF_REVIEW_SIGNED_DRAFT.md) dự đoán reject.
+Chưa có cấu hình V5 đủ điều kiện xác nhận độc lập. Đã xét 44 ứng viên qua 18 vòng, 29 đạt ngưỡng điểm, 5 vượt cận dưới SSIM ở cùng mức PQ, 0 đạt cả hai. [R32](SELF_REVIEW_R32.md) giảm sai số chênh pha nhưng trượt clip và cận. Cả ba nhánh [R34](SELF_REVIEW_R34_DESIGN.md) đã dựng xong, đang chấm. Chưa chốt hoặc huấn luyện lại V5 cuối. [Bài hiện tại](paper/main.pdf) đã có R32. [Tự phản biện](SELF_REVIEW_PHASE_DRAFT.md) dự đoán reject.
 
 ## R0 · Dữ liệu và nguồn chứng cứ
 
@@ -496,3 +496,9 @@ Giữ biên độ của free29, xoay hai kênh cùng góc sau một lần tổng
 So với free29, sai số chênh pha giảm 0,0001993, khoảng của hiệu [−0,0002324, −0,0001707]. Không có đoạn trọng số bằng 0. Sai số độ rộng lại tăng. Chênh SSIM trực tiếp +0,000315 đi kèm giảm PQ. Ở cùng PQ với 204 đối chứng, chênh SSIM −0,000014 [−0,000523, +0,000014], đủ 10.000 lượt ghép được. Tỷ số clip +0,323812 [−0,039357, +0,369435] trên 96 đoạn của 63 bản vượt 0,05. [Bảng bỏ từng bản](../../artifacts/10_extension/v5/post_c3b/r32/omissions.csv) cho một lần chênh dương còn trượt clip. [Lần qua điểm](../../artifacts/10_extension/v5/post_c3b/r32/guard_changes.json) có chênh âm. Giữ đủ mọi nguồn. Không đề cử hoặc đổi sang đối chứng.
 
 Đến R34 có 217 phương án đã đăng ký. Đã phân tích 194, giữ 20 ở R12 vì lý do kỹ thuật và ba phương án R34 đang chấm. Đã kiểm [danh mục AlbumDB](SELF_REVIEW_ALBUM_CATALOG.md), chưa chọn R3.
+
+## Bản thảo sau R32 và bước kiểm tính độc lập
+
+[Phụ lục](paper/supplement.pdf) trình bày R32 tại Bảng 68–71. Ba lần dựng cách ly cho kết quả giống hệt nhau trên cùng máy. Đã kiểm [sổ 241 phiên](run_index.csv), kể cả ba phiên R32. [Hướng dẫn](REPRODUCE.md) có lệnh dựng, SHA và phạm vi tái kiểm. [Bàn giao giữa kỳ](HANDOFF_FOR_TEAM_V38.md) phân biệt 44 ứng viên đã xét với 217 phương án đăng ký gồm cả đối chứng.
+
+[Kiểm DEAM](SELF_REVIEW_DEAM.md) chỉ dùng metadata. Mười hai cặp tên nghệ sĩ và bài khớp lịch sử MedleyDB đã đo, một cặp khác khớp phần học. Chưa kiểm được từng bản ghi. Không chọn tập xác nhận. R34 đã dựng 560 đoạn mỗi nhánh và đang chấm PQ lúc 07:48 VN ngày 17/12. Chưa có phép so tổng hợp.

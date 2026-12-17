@@ -232,3 +232,7 @@ Kiểm mục lục v2.1 bằng hai yêu cầu HTTP 206, chỉ nhận 22 byte cu�
 ## Bản phối hoàn chỉnh và bản tạo từ cùng thành phần
 
 [AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) có nhãn CC BY 4.0 khớp ở hai cặp hồ sơ Zenodo và DataCite. Đã kiểm riêng chỉ mục của bản phối stereo AlbumDB. Trong 5.000 cặp tiêu đề với 500 bản lịch sử không có tên rút gọn trùng, sáu bản lịch sử còn thiếu tên nghệ sĩ. Một album của cùng nghệ sĩ không cho phép ước lượng biến thiên giữa nghệ sĩ. Không coi mỗi tổ hợp bè của ChoraleBricks là bản thu mới. Chưa kiểm âm thanh, chọn tập hoặc sinh xác nhận.
+
+## Đối chiếu DEAM với hai nhánh
+
+[Đối chiếu](SELF_REVIEW_DEAM.md) trên 1.802 dòng phát hiện 12 cặp nghệ sĩ và bài đã có trong danh mục MedleyDB của EXT đã đo. Một cặp riêng trùng phần học. [Biên nhận gộp](deam_history.json) không chứa tên bản thu. Chưa đủ căn cứ về bản ghi, quyền hay độc lập. Không lấy những dòng không gắn cờ để lập danh sách. Chưa mở nhạc.

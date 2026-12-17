@@ -356,3 +356,6 @@ r3-chorale-17.json,https://zenodo.org/api/records/20849469,ae3891168f5421d4e00d9
 r3-albumdb-datacite-17.json,https://api.datacite.org/dois/10.5281/zenodo.19683001,382b91456b7d5e8217a6bda31d88b891f4887460aab56f39defb2f1c0e212d34,12473,2026-12-17
 r3-chorale-datacite-17.json,https://api.datacite.org/dois/10.5281/zenodo.20849469,233780d4070b2e66d68ce5e63193bb192ff7dd87f9554d6a4fa0fa849751f092,24853,2026-12-17
 r3-attribution-v4-17.html,https://creativecommons.org/licenses/by/4.0/legalcode.en,af85d252aa55c8ccc33d2a89f2e16b766a1868e634f1d0ba1d401ab69320eca2,49500,2026-12-17
+r3-deam-17.html,https://cvml.unige.ch/databases/DEAM/,4ba1f99b023e3d548d73898e007783408f27fe20072f1ab182ad6348225d395b,3002,2026-12-17
+r3-deam-17.pdf,https://cvml.unige.ch/databases/DEAM/manual.pdf,e27163350e0c65061862fae5fbbe06ca444f5dab083b74be1476a3dfc31f7b9b,118251,2026-12-17
+r3-deam-17.zip,https://cvml.unige.ch/databases/DEAM/metadata.zip,3d1d5ab42e852803a770f2cfbd685c6b464e1ebe76f26b0e10954597902b90f8,344760,2026-12-17

@@ -1,4 +1,4 @@
-# V38 · Tiếp tục R32 và R34
+# V38 · Tiếp tục R34 và xác nhận độc lập
 
 1. Xem mục 36 trước mọi lệnh điều phối. Chỉ tác vụ chính, không subagent hoặc Antigravity. Kiểm STOP, đĩa, WAKE_READS, STATE, PLAN_V38, DECISIONS, LEASE, OWNERSHIP và BLOCKED_FOR_BAO. Kiểm hai đầu nhánh, API, cửa sổ commit 60 phút, đúng một goal và một lịch 15 phút tại chat này. Một điều phối dưới caffeinate -i.
 2. K=~/Documents/ChatGPT/sc203-hybrid-v36/.git/v38, P=~/Documents/ChatGPT/sc203-hybrid-v36/.git/v36-runtime/bin/python. Chỉ dùng đầu ra có hợp đồng và mã băm khớp. Đối chiếu bằng chứng tại chỗ và trạng thái từ xa trước mọi lần gửi. Không đọc điểm riêng để chọn hệ.
@@ -33,7 +33,7 @@
 
 30. [screen19](SELF_REVIEW_SCREEN19.md) đã thu và kiểm 202 hệ ở ba cỡ. Không gửi lại. Mã danh mục và mã từng cột phải do bên xuất giữ riêng trước khi ghép. Không có dữ liệu xác nhận. Đã gộp R29 theo mục 20. Không huấn luyện lại R31.
 
-31. [R32](SELF_REVIEW_R32.md) đã thu một lần cả ba vai trò. Hai lần tái tạo khớp 560/560 mã free29 mỗi lần. Kho chín tệp của chủ chính, không có cộng tác viên. Đã kiểm primary_summary audit r32, report32, guard_changes r32 và --check. Không có đề cử hoặc cấp lại. Sau khi xác minh bằng chứng trên origin, chạy eligibility --single r32, review_order và nối sổ run_index --through r33 cùng --check, giữ 238 dòng cũ. Xác minh round34.history trước khi gộp. Xem mục 42 và 44.
+31. [R32](SELF_REVIEW_R32.md) đã đẩy e19838a. Đã kiểm primary_summary audit, report32, guard_changes, eligibility --single r32 và review_order. Đã xác minh round34.history, kiểm run_index --through r33 --check, 241 phiên gồm 238 dòng trước giữ nguyên. Đã đưa vào bài ở mục 44. Không đề cử, không cấp, dựng, gửi hoặc thu lại.
 
 32. [Kiểm tiêu đề SMD](SELF_REVIEW_SMD_REPERTOIRE.md) đã tính từ văn bản và kiểm riêng bằng tần số. Không chọn 37 tên không gắn cờ. Còn thiếu quyền, lịch sử ngoài MAESTRO, định danh lần diễn và chống trùng bản ghi. [Danh sách R32](R3_CONTROL_DEPENDENCIES.md) mới kiểm gói điều phối. Không dùng lại chữ ký R31.
 
@@ -59,6 +59,8 @@
 
 43. [Tám mục Bach](SELF_REVIEW_BACH_CATALOG.md) có các bản trùng, cách chia tệp khác nhau và cùng nghệ sĩ. 352 bản nguồn đã kiểm. Không tải nhạc hoặc cộng các danh mục. Đã kiểm [danh sách 208 hệ](R3_CONTROL_DEPENDENCIES.md), chỉ dùng khi đúng ứng viên và có phép xác nhận mới. Không dùng danh sách này cho R32.
 
-44. Đã kiểm đầu ra của make_tables --through r33 --followups-through r31 --check. Khi đã có phản biện riêng, kết quả, receipts và guard_changes R32 trên Git, dùng --through r33 --followups-through r32 để sinh bản tiếp theo, tính cả ba đăng ký R34 đang mở. Phải viết lại tóm tắt và tổng kết trong hai tệp TeX, dùng số FullEligible ở cả hai. Đưa đủ bốn bảng R32 và hai CSV vào phụ lục, kiểm SOURCE_MAP, số trong bài, ZIP và dựng lại cách ly. Chưa cập nhật PDF hoặc tự chấm phiên bản mới khi chưa có kết quả.
+44. [Bản 44 ứng viên](SELF_REVIEW_PHASE_DRAFT.md) với --through r33 --followups-through r32. Đã kiểm 136 tệp, hai PDF và một ZIP qua phase-iso-02, 03 và 04, 25 trích dẫn, các trang thay đổi và 22 CSV. Sau khi đẩy bản thảo, kiểm evidence_links, so SHA trên origin, tạo biên nhận paper_inputs phase-iso-02 phase-iso-03 --new-record r32 nếu chưa có, rồi kiểm với 03 và 04 bằng --check-record r32. Không ghi đè bằng chứng. Ưu tiên R34 theo mục 42.
 
 45. [AlbumDB và ChoraleBricks](SELF_REVIEW_ALBUM_CATALOG.md) đã xác minh danh mục trong [biên nhận](album_catalog.json). Giữ thư mục AlbumDB tại $K/screening/albumdb-v1, không tải lại hoặc mở nhạc. Đã kiểm 357 nguồn. Không nhân số tổ hợp của mười hợp xướng để thay số bản thu hay nghệ sĩ. Chưa chọn R3.
+
+46. [DEAM](SELF_REVIEW_DEAM.md) đã đối chiếu 1.802 dòng với 40 tên EXT đã đo và 500 nguồn phát triển, giữ [biên nhận](deam_history.json). 12 cờ ở EXT và một cờ ở phần học. Không lập danh sách từ các dòng còn lại. 360 nguồn đã kiểm. Chưa đủ điều kiện R3. Cần xác minh quyền xử lý riêng, nguồn gốc và trùng bản thu. Cả hai tập khóa vẫn đóng.

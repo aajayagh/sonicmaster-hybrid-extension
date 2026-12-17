@@ -1061,7 +1061,7 @@ The clipping ratio was $\scSwitchClip$ with interval $\scSwitchClipRange$. Only 
 \subsection{Checks and scope}
 The two policies always choose opposite processors. Consequently the sum of their PQ scores must equal the sum for the two processors in every paired resample. We checked this identity also for SSIM, $K$ and the full-sample attribute ratios. It does not hold in general for FAD. We selected embeddings by clip and recomputed the pooled distance within each resample.
 
-The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. None of those \scFullAbsolute{} cleared its adjusted matched bound. Table~\ref{tab:projected} covers the first \scProjectCases{} candidates. Table~\ref{tab:common} expands both the candidate set and the control roster.
+The \scSwitchNew{} policies add no waveforms. All rows and mixture weights are in \mbox{\emph{Switch\_policies.csv}}. Across \scStudyIDs{} studies, including diagnostics, we registered \scLedgerRegistered{} rules and fully analyzed \scFullAnalyzed{}. The ledger counts new controls and diagnostic assignments once. The rest comprise the \scJPlanned{} in the interrupted study and \scLedgerOpen{} still under evaluation. Across \scDecisionPanels{} completed candidate comparisons, \scFullAbsolute{} of \scFullCount{} candidates met the engineering criteria. Of the \scFullAbove{} candidates with positive adjusted lower bounds, \scFullEligible{} also met the engineering criteria. Table~\ref{tab:projected} covers the first \scProjectCases{} candidates. Table~\ref{tab:common} expands both the candidate set and the control roster.
 
 \clearpage
 \raggedbottom
@@ -1319,4 +1319,70 @@ The local31 control uses $b$ directly. Solving with zero target differences give
 The combined correction raised mean SSIM and lowered mean PQ relative to each ablation (Table~\ref{tab:signedpairs}). At matched PQ the gap was $\scSignedGap$ with interval $\scSignedCI$ for both the \scSignedHistory{} earlier controls and the full set of \scSignedControls{}. The best mixture used median23 with probability $\scSignedWeight$ and free29 otherwise. The gap ranged from $\scSignedLow$ to $\scSignedHigh$ across omissions. M1 lacked an observed match, so its positive conditional interval cannot support selection.
 
 Only the clipping check failed among the engineering criteria. Its ratio was $\scSignedClip$ with interval $\scSignedClipCI$. Removing the recording with the largest denominator share changed it to $\scSignedOmitted$ but left the matched gap negative. We retained all recordings. Training took \scSignedGPU{} GPU seconds and rendering and analysis used \scSignedCPU{} CPU seconds in total. We moved aggregation to the rendering account without changing the scoring program. The full comparison is in \emph{r31\_policies.csv}.
+
+\clearpage
+\makeatletter
+\twocolumn[{\centering
+\def\@captype{table}
+\caption{Phase update at fixed magnitudes. Failures count attribute violations. Pass covers all engineering checks.}
+\label{tab:phaseabs}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+System & PQ & SSIM & $K$ & FAD & Failures & Pass\\
+\midrule
+\datarows{r32_absolute}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{SSIM differences for common32 at matched PQ. The lower bound penalizes unsupported draws.}
+\label{tab:phasematch}
+\begin{tabular}{lrrrr}
+\toprule
+Controls & Gap & Conditional \scConfidence\% interval & Supported draws & Lower bound\\
+\midrule
+\datarows{r32_matched}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Direct differences from each control. Intervals at \scConfidence\% use paired percentiles for pooled FAD and BCa otherwise.}
+\label{tab:phasepairs}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Control & $\Delta$PQ & Interval & $\Delta$SSIM & Interval & $\Delta K$ & Interval & $\Delta$FAD & Interval\\
+\midrule
+\datarows{r32_effects}
+\bottomrule
+\end{tabular}\par\medskip
+\caption{Phase cost after PCM export. Differences subtract each control from common32. The last column counts control samples exceeding unit magnitude before limiting.}
+\label{tab:phasecost}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Control & Cost & Difference & \scConfidence\% interval & Min. omission & Max. omission & Over range\\
+\midrule
+\datarows{r32_phase}
+\bottomrule
+\end{tabular}\par\medskip}]
+\makeatother
+\section{A shared phase update}
+\subsection{What does the rotation preserve?}
+Let $t$ be the stereo coefficient requested by free29 and $w$ the corresponding coefficient after synthesis and reanalysis. For each time--frequency bin, common32 minimizes $\|ut-w\|^2$ over $|u|=1$. It uses $u=t^*w/|t^*w|$ when the inner product is nonzero and the identity otherwise. This common rotation preserves the target cross spectrum. The mirror32 control conjugates $u$, preserving the distance moved from $t$. The separate32 control solves for each channel independently. All use the same target magnitudes. Synthesis can change them.
+
+\subsection{Does the phase difference survive export?}
+For each clip let $c$ and $d$ be the clean and exported left--right cross spectra. We measure
+\[
+ 1-\frac{\sum \mathrm{Re}(\overline c\,d/|d|)}{\sum |c|},
+\]
+taking $d/|d|=0$ at zero. We set the cost to zero for a vanishing denominator (\scPhaseWeightless{} clips). Lower cost indicates closer phase agreement.
+\newpage
+\subsection{What changed after export?}
+The mean cost for common32 was $\scPhaseCost$. Against free29 the difference was $\scPhaseDifference$ with interval $\scPhaseCI$ (Table~\ref{tab:phasecost}). Phase error fell while width error rose slightly. This does not establish a listening benefit. The \scPhaseOverRange{} samples above unit magnitude in common32 are distinct from the clipping criterion based on spectral flatness.
+
+\subsection{Which comparison determines selection?}
+Only common32 was eligible. Adding mirror32 and separate32 to the \scPhaseHistory{} controls narrowed the interval but left the optimal mixture unchanged (Table~\ref{tab:phasematch}). All \scPhaseSupported{} draws matched PQ. The gap was $\scPhaseGap$ with lower bound $\scPhaseBound$.
+
+The clipping ratio was $\scPhaseClip$ with interval $\scPhaseClipCI$ on \scPhaseClipN{} clips from \scPhaseClipSources{} recordings. No single omission gave both a positive gap and an engineering pass.
+Both runs reproduced all free29 files exactly. We retained all recordings and reused the original scores. The \scPhaseControls{} controls and paired diagnostics are in \emph{r32\_policies.csv} and \emph{r32\_diagnostics.csv}.
 \end{document}

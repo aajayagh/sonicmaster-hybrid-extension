@@ -2,7 +2,7 @@
 
 ## Phạm vi
 
-Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 43 ứng viên qua 17 vòng đã xét, gồm R21, R23, R26, R28, R29 và R31 cùng các chẩn đoán R19, R22, R24, R25, R27, R30 và R33. R32 chỉ góp số phương án đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
+Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình bày 44 ứng viên qua 18 vòng đã xét, gồm R21, R23, R26, R28, R29, R31 và R32 cùng các chẩn đoán R19, R22, R24, R25, R27, R30 và R33. R34 chỉ góp số phương án đăng ký. R12 dừng ở cổng kỹ thuật. [Bản đồ số](paper/SOURCE_MAP.md) ghim tệp, commit và SHA-256. Không có điểm Official Test.
 
 ## Đọc lại từ Git
 
@@ -11,7 +11,7 @@ Bản [main.pdf](paper/main.pdf) và [phụ lục](paper/supplement.pdf) trình 
 ```sh
 python3 -B -S -m scripts.v38.evidence_links
 python3 -B -S -m unittest scripts.v38.test_evidence
-python3 -B -S -m scripts.v38.make_tables --through r33 --followups-through r31 --check
+python3 -B -S -m scripts.v38.make_tables --through r33 --followups-through r32 --check
 ```
 
 Lệnh đầu kiểm từng liên kết Markdown nội bộ của V38 trong Git và đối chiếu ba yếu tố cho từng hàng của bản đồ số liệu gồm đường dẫn, commit tổ tiên và SHA-256. Tùy chọn --worktree kiểm các chỉnh sửa tại những tệp đã được theo dõi. Mục tiêu của liên kết và dữ liệu trong bản đồ vẫn phải có trong HEAD. Phép kiểm không xác minh URL ngoài hoặc nội dung khoa học. Các kiểm thử độc lập xác minh đường dẫn hợp lệ, đường dẫn không thể dùng ngoài máy, biên nhận có mã kết quả bị đổi và thiếu dòng LEASE. Các trường hợp lỗi được mô phỏng trong bộ nhớ, không chỉnh bằng chứng. Bỏ cờ --check của lệnh make_tables để tạo lại thư mục generated trong bản làm việc được phép. Trình sinh bác bỏ kết quả chưa commit, sai mã băm, thay đổi trường mẫu, kỹ thuật không qua hoặc thiếu biên nhận được ghim. Trong tệp CSV ẩn danh, cột role tách ứng viên và đối chứng. Các ô so khớp để trống ở đối chứng. Các khoảng conditional chỉ tính trên miền có giao. Các giá trị omitted không thay thế kết quả đầy đủ.
@@ -22,14 +22,26 @@ Dùng bản checkout đầy đủ nhánh codex/v5-plan, Python 3.11 trở lên, 
 
 ```sh
 python3 -B -S -m scripts.v38.paper_deps
-python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r31 --tag verify-signed-01 --isolated
-python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r31 --tag verify-signed-02 --isolated
-python3 -B -S -m scripts.v38.verify_paper verify-signed-01 verify-signed-02 --check-pdfs
+python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r32 --tag verify-phase-01 --isolated
+python3 -B -S -m scripts.v38.build_paper --through r33 --followups-through r32 --tag verify-phase-02 --isolated
+python3 -B -S -m scripts.v38.verify_paper verify-phase-01 verify-phase-02 --check-pdfs
 ```
 
 Nguồn dependency được kiểm bởi [danh mục SHA](source_checks.csv) và SHA gói phông trong [paper_deps.py](../../scripts/v38/paper_deps.py). Class ieeeconf v1.1 được lấy từ bản sao đã ghim. Tệp mẫu đi kèm khớp nguồn công bố trên Overleaf sau khi đưa lựa chọn cỡ chữ về 10pt. Chưa kiểm byte của lớp gốc với bản sao. Không đưa class vào repo. Giữ định dạng doubleanonymous của mẫu. Điều chỉnh chuỗi tác giả cho đúng yêu cầu ICME và vị trí dấu cột của lineno trên LaTeX mới để số dòng nằm ở lề ngoài.
 
-### Bản gồm R30 và R31
+### Bản gồm R32
+
+Đăng ký R32 tại 93216ce, [kết quả](../../artifacts/10_extension/v5/post_c3b/r32/result.json) và [phản biện](SELF_REVIEW_R32.md) tại e19838a. [R34](SELF_REVIEW_R34_DESIGN.md) tại 53dc1f5 chỉ thêm ba phương án đang xét vào tổng số đăng ký. Xem [phản biện bài](SELF_REVIEW_PHASE_DRAFT.md). Kiểm 136 tệp sinh, 25 trích dẫn và 132 từ tiếng Anh trong tóm tắt. Bảng 68 đến 71 của phụ lục đi kèm [205 hệ](paper/generated/r32_policies.csv) và [15 dòng chẩn đoán](paper/generated/r32_diagnostics.csv). ZIP gồm phụ lục và 22 CSV.
+
+Ba bản phase-iso-02, 03 và 04 dựng trên cùng máy khớp từng byte. Thêm --cache khi có kho nguồn riêng ở máy điều phối. Không đưa kho này vào gói. Dùng tên khác cho lần dựng mới.
+
+| Tệp | Nội dung | SHA-256 |
+|---|---|---|
+| [Bài](paper/main.pdf) | 6 trang, 18 phông | `6c7225cebd9515063d99396cc4c37f59a58ebed8680dca93e1a2b18b30bb5fc0` |
+| [Phụ lục](paper/supplement.pdf) | 27 trang, 20 phông | `e9646ae942792cc61ae32b1dfb34c742ffcadec3b0e8a6e7b5dc8674f1dfd4a9` |
+| supplement.zip | 446184 byte, tạo khi dựng | `4cd29f6beaee9a55383f8f2c464a1f4a70f17be181bac1fa63a3f08388c722a4` |
+
+### Bản cũ gồm R30 và R31 tại 7b91c9c
 
 Mốc `--through r33 --followups-through r31` đọc hai kết quả tại 2414b46. [Phản biện](SELF_REVIEW_SIGNED_DRAFT.md) tách 42 ứng viên dùng để xét ảnh hưởng của danh sách đối chứng ở Bảng 63 và 64 khỏi ứng viên thứ 43 ở Bảng 65 đến 67. [Bảng R30](paper/generated/r30_projection.csv) có cả ô không xác định. [Bảng R31](paper/generated/r31_policies.csv) gồm mọi hệ của vòng này. Đối chiếu 130 tệp sinh, 25 trích dẫn và 140 từ tóm tắt. ZIP phải chứa phụ lục và đúng 20 CSV, kể cả bảng R30. Không đưa chứng cứ riêng, dữ liệu âm thanh hoặc tên người dùng vào gói.
 
@@ -37,8 +49,8 @@ Ba lần dựng signed-iso-02, 03 và 04 cùng máy cho kết quả dưới đâ
 
 | Tệp | Nội dung | SHA-256 |
 |---|---|---|
-| [Bài](paper/main.pdf) | 6 trang, 18 phông | `aa0050aa59a147f02a55a87dc8cee5d8c7a296c74734de44108c3a9a23e7ee1f` |
-| [Phụ lục](paper/supplement.pdf) | 26 trang, 20 phông | `b01bcdca1a386a50e6e5118c19e9173f04749c31dfa0c47b42f2eeabdae830ad` |
+| main.pdf tại 7b91c9c | 6 trang, 18 phông | `aa0050aa59a147f02a55a87dc8cee5d8c7a296c74734de44108c3a9a23e7ee1f` |
+| supplement.pdf tại 7b91c9c | 26 trang, 20 phông | `b01bcdca1a386a50e6e5118c19e9173f04749c31dfa0c47b42f2eeabdae830ad` |
 | supplement.zip | 434907 byte, tạo khi dựng | `985823dd9da7b5dc96175f852d48fa219ab7a24bb8873598efb0328496b1ec09` |
 
 ### Bản cũ có R29 tại 4cc7f9e
@@ -61,7 +73,7 @@ python3 -B -S -m scripts.v38.eligibility --single r23
 python3 -B -S -m scripts.v38.run_index --through r33 --check
 ```
 
-Sổ 237 phiên sau R31 đã nối một phiên R30 và bốn phiên R31, giữ 232 dòng cũ nguyên byte. Sổ 238 phiên nối thêm screen20 sau khi có bằng chứng tại 7b91c9c. [Biên nhận bản dựng 43 ứng viên](paper/build_inputs_r31.json) đã kiểm lại với hai bản 03 và 04. R33 có một lỗi không tạo đầu ra và một lần đã kiểm. Các phần tiếp theo ghi lại mốc dựng cũ theo revision tương ứng.
+Sổ 237 phiên sau R31 đã nối một phiên R30 và bốn phiên R31, giữ 232 dòng cũ nguyên byte. Sổ 238 phiên nối thêm screen20 sau khi có bằng chứng tại 7b91c9c. Sau e19838a, ba dòng R32 nối cuối sổ thành 241 phiên, giữ nguyên 238 dòng cũ. [Biên nhận bản dựng 43 ứng viên](paper/build_inputs_r31.json) đã kiểm lại với hai bản 03 và 04. R33 có một lỗi không tạo đầu ra và một lần đã kiểm. Các phần tiếp theo ghi lại mốc dựng cũ theo revision tương ứng.
 
 ### Bản 40 ứng viên tại 1bd800a
 
@@ -618,3 +630,12 @@ python3 -B -S -m scripts.v38.review_order
 ```
 
 Đã kiểm 19 phép so ghép, 80 lần bỏ bản và một cờ đổi. [Mã đọc](../../scripts/v38/phase_tables.py) dùng điều kiện dấu chưa làm tròn cho chẩn đoán pha. [Kiểm gói](../../scripts/v38/verify_paper.py) yêu cầu bốn bảng đi cùng hai tệp CSV khi trình bày R32.
+
+## Kiểm danh mục DEAM
+
+Dùng máy điều phối có kho metadata, các biên nhận ghi công và nhánh riêng lịch sử. [Hồ sơ](SELF_REVIEW_DEAM.md) đối chiếu ZIP danh mục của Geneva với ba bảng lịch sử đã ghim. Không có lệnh tải nhạc. Không dùng lệnh tạo lại [biên nhận](deam_history.json).
+
+```sh
+caffeinate -i "$P" -B -m unittest scripts.v38.test_deam_history
+caffeinate -i "$P" -B -m scripts.v38.deam_history --check
+```

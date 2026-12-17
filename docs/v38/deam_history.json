@@ -1,0 +1,79 @@
+{
+  "source_sha256": {
+    "r3-deam-17.html": "4ba1f99b023e3d548d73898e007783408f27fe20072f1ab182ad6348225d395b",
+    "r3-deam-17.pdf": "e27163350e0c65061862fae5fbbe06ca444f5dab083b74be1476a3dfc31f7b9b",
+    "r3-deam-17.zip": "3d1d5ab42e852803a770f2cfbd685c6b464e1ebe76f26b0e10954597902b90f8"
+  },
+  "prior_sha256": {
+    "ext": "55e92657c115c1072c5b34d5769eb00cc749a859a00a63755cbc0f180aae3ddb",
+    "credits": "2112556254a91d1a011bf6c08274a21f9d156993285221698f5708fbad5bd309"
+  },
+  "comparison_to_measured_medley_ext": {
+    "2013": {
+      "rows": 744,
+      "distinct_artist_keys": 411,
+      "distinct_artist_title_keys": 743,
+      "paired_rows": 0,
+      "paired_ext_keys": 0,
+      "named_files": 0,
+      "disagreeing_names": 0,
+      "filename_matches": 0,
+      "corroborated_rows": 0
+    },
+    "2014": {
+      "rows": 1000,
+      "distinct_artist_keys": 555,
+      "distinct_artist_title_keys": 990,
+      "paired_rows": 0,
+      "paired_ext_keys": 0,
+      "named_files": 0,
+      "disagreeing_names": 0,
+      "filename_matches": 0,
+      "corroborated_rows": 0
+    },
+    "2015": {
+      "rows": 58,
+      "distinct_artist_keys": 49,
+      "distinct_artist_title_keys": 58,
+      "paired_rows": 12,
+      "paired_ext_keys": 12,
+      "named_files": 29,
+      "disagreeing_names": 4,
+      "filename_matches": 12,
+      "corroborated_rows": 12
+    },
+    "all": {
+      "rows": 1802,
+      "distinct_artist_keys": 948,
+      "distinct_artist_title_keys": 1790,
+      "paired_rows": 12,
+      "paired_ext_keys": 12,
+      "named_files": 29,
+      "disagreeing_names": 4,
+      "filename_matches": 12,
+      "corroborated_rows": 12
+    }
+  },
+  "comparison_to_development": {
+    "train": {
+      "sources": 420,
+      "credited": 416,
+      "title_pairs": 7,
+      "artist_pairs": 12,
+      "both_pairs": 1,
+      "both_rows": 1
+    },
+    "validation": {
+      "sources": 80,
+      "credited": 78,
+      "title_pairs": 1,
+      "artist_pairs": 1,
+      "both_pairs": 0,
+      "both_rows": 0
+    }
+  },
+  "scope": "Artist and title text only. Counts are flags, not recording identities.",
+  "rights_cleared": false,
+  "audio_opened": false,
+  "cohort_selected": false
+}

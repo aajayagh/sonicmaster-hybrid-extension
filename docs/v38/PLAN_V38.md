@@ -280,3 +280,9 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Sau lượt chỉnh pha chung
 
 [R32](SELF_REVIEW_R32.md) đạt điều kiện mô tả chênh pha, trượt cả hai điều kiện chọn phương pháp. Đóng hướng lặp pha. Tiếp tục R34 với toàn bộ 205 hệ cũ. Ưu tiên đối chiếu thay đổi cục bộ sau ghi với cả nền và bản sạch. Không căn chỉnh riêng theo 1458848. Đưa khác biệt giữa cải thiện một chỉ số không gian và kết quả so ghép vào bản thảo. Chỉ đề cử theo cận và điều kiện đã đăng ký.
+
+## Sau bản thảo có pha chung
+
+Ưu tiên hoàn tất R34 theo đúng thứ tự. Chỉ xét lapped34. [Phản biện bản 44 ứng viên](SELF_REVIEW_PHASE_DRAFT.md) yêu cầu làm rõ ở bài chính khi nào đổi danh sách đối chứng có thể đảo kết luận dù vẫn ghép được PQ. Tách phần hiệu ứng do độ rộng khoảng, phần do đổi đối chứng và phần do mất miền hỗ trợ. Không dùng chẩn đoán sau khi thấy kết quả để chọn lại phương pháp.
+
+[Đối chiếu DEAM](SELF_REVIEW_DEAM.md) cho thấy cần tra lịch sử ở cả hai kho trước khi xem một nguồn ngoài là độc lập. Ưu tiên nguồn có quyền theo từng bản, mã định danh của lần thu, nhiều nghệ sĩ và hai kênh thật. Danh sách chưa bị gắn cờ vẫn cần đối chiếu ngoài các tên và mã đã biết. Không dùng thông tin của hai tập khóa.

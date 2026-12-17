@@ -1,6 +1,6 @@
 # Một hệ có thể tăng SSIM ở cùng PQ và vẫn làm sai thuộc tính âm thanh
 
-**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 43 ứng viên thuộc 17 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
+**Chưa chốt V5.** Trên 560 đoạn từ 80 bản thu phát triển, 29 trong 44 ứng viên thuộc 18 vòng đã xét đạt ngưỡng tuyệt đối. Năm ứng viên vượt cận dưới về độ tương đồng cấu trúc trên phổ log-Mel (SSIM) khi so cùng chất lượng sản xuất dự đoán (PQ). Chưa có ứng viên nào đạt cả hai.
 
 ## Vì sao chưa chọn?
 
@@ -48,7 +48,7 @@ Cả hai cận âm. Dù các phép bỏ riêng từng bản thu đều cho đi�
 
 ## Độ chắc chắn và phần chưa có
 
-Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R33, có 28 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 191 trong 214 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra. Còn 3 phương án ở R32 chưa có kết luận. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
+Đến R20, nhóm đã đăng ký 189 phương án trong 15 vòng, đo ít nhất một phần 173 phương án và phân tích đủ 169. R22, R24, R25 và R27 chỉ chẩn đoán. Tính đến R34, có 29 mã vòng từ R06, gồm cả chẩn đoán. Nhóm đã phân tích đủ 194 trong 217 phương án đã đăng ký. R12 dừng kỹ thuật sau 4 trong 20 đầu ra nên giữ lại cả 20, không xét chọn. Ba phương án [R34](../SELF_REVIEW_R34_DESIGN.md) đang được chấm. Chỉ lapped34 được xét làm ứng viên. Số phương án gồm cả các đối chứng mới và các phép chọn chẩn đoán. Các phép so dùng lại validation chính thức. Phần học gồm 420 bản thu riêng. [Có 15 bản đánh giá](../R3_SOURCE_AUDIT.md) trùng tên ghi công với phần học. Chưa chứng minh khả năng khái quát sang nghệ sĩ mới hoặc sở thích người nghe.
 
 [R25](../SELF_REVIEW_R25.md) kiểm thêm lựa chọn trả lại âm thanh suy hao X. Cả bốn cận dương đều còn dương. Với n100k5, lợi thế ở cùng PQ giảm từ 0,005483 xuống 0,003340 [0,002410, 0,004251]. Không có ứng viên nào đạt đồng thời. Bảng 45 và tệp Input_policies.csv kèm phụ lục ghi kết quả. [Kiểm thêm trên Val](../SELF_REVIEW_SCREEN06.md) cho thấy cả 133 quy tắc giữ nguyên quyết định khi tính lại sáu cột đầu vào từ nhạc.
 
@@ -81,6 +81,12 @@ Khi bỏ lần lượt từng bản thu, cả 80 lần đều cho chênh lệch 
 
 R31 đã học trên 2.940 đoạn của 420 bản SonicMaster trong 10 epoch. Mạng dự báo mức và sai phân theo cả thời gian lẫn tần số. Cách kết hợp cho SSIM cao hơn và PQ thấp hơn từng cách chỉ dùng một phần thông tin. Khi so cùng PQ, 198 hệ lịch sử và 201 hệ đầy đủ đều cho cùng kết luận bất lợi ở Bảng 66. Không chọn một nhánh đối chứng làm ứng viên sau khi thấy điểm. Chưa huấn luyện lại V5 cuối.
 
-Sáu ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+## Giảm sai số pha có đủ để chọn V5?
 
-[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_SIGNED_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
+[R32](../SELF_REVIEW_R32.md) dùng cùng một góc xoay cho cả hai kênh ở từng ô thời gian và tần số. So với free29, common32 giảm sai số chênh pha sau khi xuất tệp 0,0001993 [0,0001707, 0,0002324]. Sai số độ rộng lại tăng nhẹ. Chưa có căn cứ kết luận người nghe thích cách xử lý này.
+
+So với A0, PQ thay đổi −0,033379 và SSIM tăng 0,203154. Khi ghép cùng PQ với 204 đối chứng, chênh SSIM còn −0,000014 [−0,000523, +0,000014]. Tỷ số clip là 0,323812 trên 96 đoạn thuộc 63 bản, vượt trần 0,05. Trong 80 lần bỏ lần lượt từng bản để kiểm tra độ nhạy, không lần nào cùng đạt các ngưỡng điểm và có chênh dương. Giữ mọi bản và không đề cử common32. Xem Bảng 68 đến 71, [các hệ](generated/r32_policies.csv) và [các phép đo ghép](generated/r32_diagnostics.csv).
+
+Bảy ứng viên bổ sung đều dùng lại tập phát triển. Chưa có xác nhận độc lập mới, phiếu nghe thật hoặc điểm Official Test. Locked Confirm vẫn đóng.
+
+[Bài tiếng Anh](main.pdf) · [Phụ lục](supplement.pdf) · [Nguồn số liệu](SOURCE_MAP.md) · [Kiểm trích dẫn](CITATION_CHECK.md) · [Phản biện](../SELF_REVIEW_PHASE_DRAFT.md) · [Báo cáo](../REPORT_V38.md)
