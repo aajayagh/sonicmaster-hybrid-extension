@@ -192,3 +192,7 @@ Ngày 17/12, [hướng dẫn ICME 2027](https://2027.ieeeicme.org/authors/initia
 [Phản biện phép học](SELF_REVIEW_R35_FIT.md) tách nghiệm của hệ phương trình khỏi hiệu quả sau xuất. Phép kiểm thứ hai phải tách các lần ghép PQ mới có nghiệm khỏi thay đổi SSIM của đối chứng trong miền đã có nghiệm, chỉ xét đảo dấu khi cả hai chênh lệch cách không trên 1e−9. [Sáu tập hành khúc](../../learn/v38_56_sousa_formats.md) cũng minh họa vì sao tên tệp, tên bài và lần thu phải được kiểm riêng trước khi tính quy mô tập xác nhận.
 
 [Đối chiếu ấn bản Musopen](../../learn/v38_57_musopen_editions.md) cho thấy cả hai nguy cơ khi kiểm trùng. Hai bản ghi có thể có chung gói dù khác tên và URL quyền. Hai kho cùng chương trình vẫn có thể không trùng cặp kích thước và CRC32 nào. Không dùng kiểm âm tính ở cấp byte để chứng minh độc lập giữa các lần thu.
+
+## Thay đổi theo thời gian khi các dự đoán đồng thuận
+
+[Ghi chép](../../learn/v38_58_view_agreement.md) và [phản biện trước đo](SELF_REVIEW_R36_DESIGN.md). Giữ ngữ cảnh phổ của free29 để kiểm xem phân bố theo thời gian của cùng một năng lượng hiệu chỉnh có thay đổi chất lượng hay không. Một đường dùng tích chéo của bốn dự đoán quanh A0, đường kia giữ hằng số theo đoạn. Chỉ đường đầu được xét. Sai lệch chung của các dự đoán và mất hiệu chỉnh ở đoạn khó là hai rủi ro chính. Hai phiên dựng và một phiên gộp, trần cộng dồn 16 giờ CPU. Đóng nếu thiếu bất kỳ điều kiện điểm hoặc so sánh cùng PQ. Không hiệu chỉnh thêm theo điểm R35.

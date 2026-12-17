@@ -1,0 +1,782 @@
+{
+  "run_id": "r36",
+  "parent": {
+    "r15": {
+      "protocol": "9f7fe4cba08414d0dfdea75841dc0631c9e27b5c3676c237c21da7061361d8fa",
+      "result": "b61e466021ee30e6f0fa0345794ae54d9a632e8e4aa603b57726244dd50df8f5",
+      "receipts": "ecefb479e1d26aa4a72493284ce9422a6552a25600387e75f1cae2dda8739030"
+    },
+    "r16": {
+      "protocol": "b79dd1537457ff03ed005f6cee8860d79facae95d33b2396cdf8b3a4c86f8eff",
+      "result": "797e857cca182234c4afe1cd84382f4b1c51e9337363723b8b591a871eb14610",
+      "receipts": "75e57a0ea3768a0bef6ee914547c278ee5cf8a4b6a6ceb6ededa5f0190304b03",
+      "training": "9fdbb506791545768226460d4ba01efada10745226cf6140194ec5060333836d"
+    },
+    "r17": {
+      "protocol": "25ed418166bd51bd2335a6beff0891dc36ae4a5315a1e3af00a2e1b4b96a8b34",
+      "result": "c7e377a4595fe434490d81954f9144730d03295f35c4cf2fb63195f2de25e1a4",
+      "receipts": "60f825debe139a93af010fc6086b46deb20f54f223efd4e0d1a88bdcf1ecfcd8"
+    },
+    "r21": {
+      "protocol": "a28fcb4c94857c8fd2aa0df22580746499d5c253828df5ef0def13730c1e242d",
+      "result": "28c220e88522ee7b8f6b3a3682ae05d3e20efbd8a9d9eb6f8030acdbd39b27a6",
+      "receipts": "9cff8de50dabbc1f38a3dc0cb62ab71e22dc2776c7c3fcbc05f2dd77ad38e99d"
+    },
+    "r25": {
+      "protocol": "c2b416c6c658c187afe6793d08627a0116ba469b93c2a5ed963b6b9b0dafefcd",
+      "result": "3d41afed19c6da5b59c9d9facde77c5d5b5c982c2931051638b4b943c87b1aef",
+      "receipt": "e49d1cf079256e7a803a7005a7311f57711f8bb6744db019239d44b3f0842baf"
+    },
+    "r26": {
+      "protocol": "f6bc89140304210d2327e2f9b0a8769e4110125362890dcdea47fca68f16b63a",
+      "result": "398cf8e00468f6c627a0655728489987fbab6331dcba0625d9de5b1a6aa8f02c",
+      "receipts": "8616503f1aacd7a23a7ddc53b9f38eca9234339896f6a90802cd2c8ba8eea4a5"
+    },
+    "r28": {
+      "protocol": "aae98d5f4b053e7cdc72944b853808b3a9c3fad720c504846a2ac7bf5d073a20",
+      "result": "ce19ab5d49d4295cbaeb5956802fbb3a84be170dbd6646a4de716d49e4dab5f4",
+      "receipts": "1b8de37061ba9dd5909449ca37aa99f120f61fc6225d2e88095cae16911903aa"
+    },
+    "r13": {
+      "training": "77561fb8a6efb70d6591eaebd324534f1785b9af7493db21672d6c8ad475c3ae",
+      "protocol": "6adc705985bfabc93bcbf941518465ea05b655c98fe68247c9389bbc6ba87ace",
+      "result": "342462e962b817636072f1b1bcdd7909519990cbaf754d0dd5ea454520c60b0a",
+      "receipts": "7e9ba85127de2d1ee746c4862d7472e9ca800f2e607c2d9da96d6ec8bd6a1743"
+    },
+    "r23": {
+      "protocol": "1bdf7daa61f35e10be8fa66e23d8bef40749013fbd0d052ee794a32c5e7a7e00",
+      "result": "c336f4283c48fe4030e8f4a45e7687b10dc50122b7b083bfcb3cdab29193a9b7",
+      "receipts": "0424ee6780608f7d766fa01ebc73b0cfcbf5bc48accd841102e8dd4525c02539"
+    },
+    "r29": {
+      "protocol": "76388879212bf80bd242dd4bf8286c9232d04f16a24be3bb31540e2a6e125377",
+      "x_reference": "4cc5d26a66948de7e35ce1a3ecc8ead6585c733fcf523a4a462aa31453d97e4e",
+      "result": "233606ba15dc02927ba274d79718d8f38d3bae60df80488e7f5d4c47512e4f7e",
+      "receipts": "9a7cb8f7b5ba6410d5d48a0b997e0a81dbdf98a0c258ac820ad644f89f46af9f"
+    },
+    "r30": {
+      "protocol": "cb991fb51b38f6037dd11be0c917677d7ea69f31cff7de2b1355c742034635bf"
+    },
+    "r31": {
+      "protocol": "8109ae90d615a2514a8284a68e8b43224c281a05b4c8c481a61b54214f7314c5",
+      "training": "990e2ae12bf285028921a2fb6eadabb76beff30c865b35cb9f0a3d23e773f574",
+      "result": "12edee3b1795512f364de946dfecffc9d36f64777af68143d4e10dc1c3f6d289",
+      "receipts": "d00926cc76137c6f538a6dd80feec5e46db04ff4872260d12d1a411f7c882589"
+    },
+    "screen16": {
+      "protocol": "8c6ff8b83384b2c1740018de229ca0f164f9e63746da2c1631914d6779c5f1ba",
+      "result": "634d6ed3023208c6842462e411dd02cc433f00153429492f5dc90877833aa0a9",
+      "receipt": "464b85f6c7df0e9e8f9fb20af57a8cf4a3ad6c6ae3dbc76cf0c7ad7964ad3a53"
+    },
+    "screen18": {
+      "protocol": "465298583424ed826b6c1404dcee2cf571934ba14b23da7ce588fb930fe7cbc8",
+      "result": "e7f1dfc42a142967b8b5d83807560046cae62f43015dbc87870f90c41f10b087",
+      "receipt": "a0ccf2b2373a40f9e7970bb1387894d27aea22557570ebd69b88bb288a149850"
+    },
+    "screen19": {
+      "protocol": "40843c83f980d487b9706789cb8935da3e407d24a1a6fa0e0ff76e5fa66cb0cb",
+      "result": "b710296d6de44c893345d698e1e30d258b3e5ee4ffb2f45ff2962544443d7cb7",
+      "receipt": "72541611be08e5a74cda912335c1d7905a6c3c686173566090bd1e21de5c8f05"
+    },
+    "r32": {
+      "protocol": "9d7b4cbe2a26689f0dbf7bf457801eb662ca066eb77e8eab9df360d4ac8f3c1c",
+      "result": "0f615498a778979f2b521d3cce342b14ef7e4db1ac8f61b308e6571779ceb3f0",
+      "receipts": "395da74cbe4bd99202e1c74168225d3982c5181154881c797c627a5880c14d68"
+    },
+    "screen20": {
+      "protocol": "632b1985ef04ce2e06c245772ca5617a03c07aed770b61330b9a0f53c3d16685",
+      "result": "5473c3b19340f1025ea1ab594c74250b1d218c5d79709088151738f7a6c0c4db",
+      "receipt": "9b3c5eb1f3552e0bb54ee27be8f5e36cf1fe292fe51b36e83fc06722755ade2d"
+    },
+    "r34": {
+      "protocol": "fa0c04be7723dae2b5c897591c343ee4a5c7c0cbc306f35541ab8408725e82a8",
+      "result": "6dbe9f69e3c6da7b216155db7409df950c290bbca333d5d638b025ddb1403696",
+      "receipts": "7692b3594709408f95c398d70b47c5dfa66fe192e12305cdad672984a95a6d0c"
+    },
+    "r35": {
+      "protocol": "14928765e26869511c50a2ca6ee32b2023878b937213558ae3bbad7c89c01c90",
+      "training": "aba3c820007388283b36877bef67b3b91713d518c6505a432f100b4ae701d409"
+    }
+  },
+  "data": {
+    "split": "Val_V5_Clean from official validation only",
+    "sources": 80,
+    "clips": 560,
+    "per_source": 7,
+    "split_sha": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+    "metadata_registry": "eed108c2dd036cae5cb4c97b304a60a9b2543d9b89b86a7453ee85001c25424c",
+    "a0": "19cd3eeea62e10835ca0520e6e88c4e9186d513c1a8f53dba637f0dfb40728ff",
+    "baseline_emb": "f215cd06ab52f3045f3f84ff46f29a3d9a15f8da6875157ebbed6c990af72d28",
+    "inputs": {
+      "candidate.json": "f0ef01c93de63b920f3bcd8849e5a775113ac7a8dc1a09ccfce049dcb0ac1c40",
+      "protocol_A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "protocol_envA0.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "parity0.json": "ca6a4ab2515820dd3c86ba2a14608a4a60a54b02c6cdd79a206a828c285694f2",
+      "c3b/pq.json": "9f79b1117f23a667ca7fd320e82742d349a6492c927d43354631da43e7c80b21",
+      "c3b/spectral.json": "3ee324c8a60f0bd586a27c85ace7feab9ca20108a90ea70069953f58c63c4f16",
+      "env_result.json": "eb04a3a1d04944ae86cd7afe2950944631b2fa9365cae990812493bdbb4b8eb1",
+      "c3b_A1_selection.json": "4ef73a09f28e62a8a1675fe7d1d581ffa514a934280f223df849af49569add9a",
+      "export0/receipt.json": "cffcaa7ecb070cf45843c155de397d31677f4de3c1888f96d02284f99a2cd9aa",
+      "export2/receipt.json": "6ffb0576af854c8bd15e377b7bf12bb1aa60521bc196507c2436baf6778f7893",
+      "export3/receipt.json": "1a1ab5712cf60ec453e75b989fac7a5bb3ddf66e42a232acd06e57ab62ca2dcf",
+      "arm-score0/receipt.json": "ca6c7c9864d0761bcaf085267755d27e4928ee67a4d1da284140b500bfe6f739",
+      "arm-score1/receipt.json": "bbd5709797c795bc4615ef7de9c812936a9930c64e6f4ba2d92a3b1a2255ba8b",
+      "arm-score2/receipt.json": "060a9a06f479d355a00a26f06a3e74bf9c09dfa6d15f5b08e01690bec0a69b88",
+      "arm-score3/receipt.json": "ff9dcd7cf23471f8b167d6cf91214d99968607a464d190a8d25b77dc01ac26d9"
+    }
+  },
+  "model": {
+    "arm": "c4_v3_learned_gamma1",
+    "checkpoint_sha256": "452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50",
+    "seed": 20261201,
+    "epoch": 20,
+    "F": "111",
+    "gamma_override": 1.0,
+    "export": "PCM_24"
+  },
+  "software": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "audiobox-aesthetics": "0.0.4",
+    "laion-clap": "1.1.7",
+    "librosa": "0.11.0",
+    "soundfile": "0.14.0",
+    "scikit-image": "0.25.2"
+  },
+  "guard_order": [
+    "airy",
+    "boom",
+    "bright",
+    "clarity",
+    "clip",
+    "comp",
+    "dark",
+    "mic",
+    "mud",
+    "punch",
+    "stereo",
+    "vocal",
+    "volume",
+    "warm",
+    "xband"
+  ],
+  "guard_support": {
+    "airy": [
+      27,
+      26
+    ],
+    "boom": [
+      12,
+      12
+    ],
+    "bright": [
+      30,
+      28
+    ],
+    "clarity": [
+      26,
+      25
+    ],
+    "clip": [
+      96,
+      63
+    ],
+    "comp": [
+      89,
+      58
+    ],
+    "dark": [
+      29,
+      21
+    ],
+    "mic": [
+      43,
+      36
+    ],
+    "mud": [
+      28,
+      22
+    ],
+    "punch": [
+      40,
+      36
+    ],
+    "stereo": [
+      81,
+      47
+    ],
+    "vocal": [
+      39,
+      30
+    ],
+    "volume": [
+      25,
+      24
+    ],
+    "warm": [
+      35,
+      30
+    ],
+    "xband": [
+      66,
+      49
+    ]
+  },
+  "weights": "fff24c5dbf693cae4a30fef0dcaf6b6a56a827d503338c5d09793f4871e0ce85",
+  "tolerances": {
+    "pq": 1e-05,
+    "ssim": 1e-06,
+    "kl1000": 1e-05,
+    "fad_clap": 5e-06,
+    "guard": 1e-06,
+    "matched": 1e-09
+  },
+  "metrics": {
+    "main": "Mel-SSIM vs best randomized mixture of two simple controls at the same population-average PQ, estimated on these recordings",
+    "secondary": [
+      "pq",
+      "ssim",
+      "kl1000",
+      "fad_clap",
+      "15 attribute guard ratios",
+      "coverage",
+      "reverb PQ and SSIM as descriptive subgroup only"
+    ],
+    "orientation": "candidate minus comparator, lower KL and FAD better",
+    "absolute_gate": {
+      "pq_delta_min": -0.05,
+      "ssim_delta_min": 0.12,
+      "kl1000_ratio_max": 1.05,
+      "guard_n_min": 10,
+      "guard_ratio_max": 0.05,
+      "all_required": true,
+      "guard": "sum(eY-eA0)/sum(eX) by attribute. Eligible when n>=10 clips. Nonpositive denominator not a pass. Group labels in evaluation only."
+    }
+  },
+  "stats": {
+    "unit": "source_id",
+    "draws": 10000,
+    "seed": 42,
+    "confidence": 0.95,
+    "paired": "One source draw includes all seven variants. Same draw IDs for every arm. Frozen V37 draw_weights and BCa with W2 delete-group jackknife for unstable FAD tails. FAD from pooled embeddings per draw, paired difference only. For guards recompute ratio in each draw. Keep undefined counts. For matched comparison use the declared percentile method. Also retain the percentile CI of the same 10000 paired FAD differences as a descriptive check for every contrast, including jackknife fallback cases. This does not affect selection.",
+    "sensitivity": "Omit each source once, report all guard flips and maximum movement, matched gaps and changes to absolute gates. Never remove sources from the point estimate."
+  },
+  "alternatives": [
+    "agree36"
+  ],
+  "control_names": [
+    "A0",
+    "M0",
+    "R0_train_k0",
+    "R0_train_k5",
+    "R1_matched_k0",
+    "R1_matched_k5",
+    "R1_train_k0",
+    "R1_train_k5",
+    "X",
+    "a60k5",
+    "a70k5",
+    "a80k5",
+    "a90k5",
+    "anchor",
+    "b100k5",
+    "b35k5",
+    "b50k5",
+    "b65k5",
+    "b80k5",
+    "balance21",
+    "band21",
+    "blend26",
+    "broad",
+    "c40k5",
+    "c50k5",
+    "c65k5",
+    "c75k5",
+    "d100k5",
+    "d200k5",
+    "d25k5",
+    "d50k5",
+    "direct18",
+    "direct26",
+    "down",
+    "e100k5",
+    "e40k5",
+    "e50k5",
+    "e65k5",
+    "e75k5",
+    "f100k5",
+    "f60k5",
+    "f70k5",
+    "f80k5",
+    "f90k5",
+    "fixed16",
+    "flat29",
+    "frame21",
+    "free20",
+    "free29",
+    "g100k5",
+    "g40k5",
+    "g50k5",
+    "g65k5",
+    "g75k5",
+    "h100k5",
+    "h35k5",
+    "h50k5",
+    "h65k5",
+    "h80k5",
+    "i40k5",
+    "i50k5",
+    "i65k5",
+    "i75k5",
+    "input20",
+    "intercept",
+    "inverse21",
+    "j40k5",
+    "j50k5",
+    "j65k5",
+    "j75k5",
+    "k05",
+    "k1",
+    "l60k5",
+    "l70k5",
+    "l80k5",
+    "l90k5",
+    "level18",
+    "linear26",
+    "log23",
+    "lr",
+    "m35k0",
+    "m35k5",
+    "m50k0",
+    "m50k5",
+    "m65k0",
+    "m65k5",
+    "m80k0",
+    "m80k5",
+    "mean20",
+    "mean21",
+    "median23",
+    "n100k5",
+    "n35k5",
+    "n50k5",
+    "n65k5",
+    "n80k5",
+    "neg",
+    "neglr",
+    "o40k5",
+    "o50k5",
+    "o65k5",
+    "o75k5",
+    "onlys16",
+    "onlyx16",
+    "p100k0",
+    "p100k5",
+    "p200k0",
+    "p200k5",
+    "p25k0",
+    "p25k5",
+    "p50k0",
+    "p50k5",
+    "paired",
+    "plain23",
+    "power17",
+    "project29",
+    "q60k0",
+    "q60k5",
+    "q70k0",
+    "q70k5",
+    "q80k0",
+    "q80k5",
+    "q90k0",
+    "q90k5",
+    "r0.25",
+    "r0.5",
+    "r0.75",
+    "r1",
+    "real18",
+    "reverse17",
+    "reverse28",
+    "rise28",
+    "s40k5",
+    "s50k5",
+    "s65k5",
+    "s75k5",
+    "shape23",
+    "simple18",
+    "single",
+    "stationary",
+    "sum23",
+    "symmetric",
+    "t10k0",
+    "t10k5",
+    "t20k0",
+    "t20k5",
+    "t25k0",
+    "t25k5",
+    "t30k0",
+    "t30k5",
+    "t35k0",
+    "t35k10",
+    "t35k5",
+    "t40k0",
+    "t40k5",
+    "t45k0",
+    "t45k5",
+    "t50k0",
+    "t50k10",
+    "t50k5",
+    "t55k0",
+    "t55k5",
+    "t60k0",
+    "t60k5",
+    "t65k0",
+    "t65k10",
+    "t65k5",
+    "t70k0",
+    "t70k5",
+    "t75k0",
+    "t75k5",
+    "t80k0",
+    "t80k5",
+    "t90k0",
+    "t90k5",
+    "teacher17",
+    "teacher20",
+    "time20",
+    "v40k5",
+    "v50k5",
+    "v65k5",
+    "v75k5",
+    "w40k5",
+    "w50k5",
+    "w65k5",
+    "w75k5",
+    "x40k5",
+    "x50k5",
+    "x65k5",
+    "x75k5",
+    "y40k5",
+    "y50k5",
+    "y65k5",
+    "y75k5",
+    "z40k5",
+    "z50k5",
+    "z65k5",
+    "z75k5",
+    "local31",
+    "damp31",
+    "edge31",
+    "joint31",
+    "mirror32",
+    "separate32",
+    "common32",
+    "energy34",
+    "direct34",
+    "lapped34",
+    "mean35",
+    "linear35",
+    "share35",
+    "uniform36"
+  ],
+  "renders": [
+    "uniform36",
+    "agree36"
+  ],
+  "groups": {
+    "uniform": [
+      "uniform36"
+    ],
+    "agree": [
+      "agree36"
+    ]
+  },
+  "inputs": {
+    "r25_manifest": "e9e53c11653d2a83eb26a1f67b15c8623c05e607b60a31f9b79ab9586343e15f",
+    "files": {
+      "scripts/v38/covariance_gain.py": "3b406ed6f5c805176c146bd23a719e47c2c83194580c85ae7bbf520ca5775400",
+      "scripts/v38/spatial_gain.py": "73efc82ea61bfe080849911f5c7740399a4d7ea4db46abd416dddaa65705bf03",
+      "scripts/v38/method16.py": "ca967e3a6439ee74e022884052ecd5b6fb98eda2fa535412d919aa0882b6dfa2",
+      "scripts/v38/screen16_worker.py": "970567d425f1fc133659f4a890c508e57bae726e3df55ce575ef6e27e7492607",
+      "scripts/v38/phase_step.py": "d0cac5ce84f8160d3d37791fa4e3c3f80f18272583e703243d5dc65814174a50",
+      "scripts/v38/screen18_worker.py": "0302d1aeffc4e16bf1e6e1df52184635264ea434d53dd103b63ec057f2287bd2",
+      "scripts/v38/method32.py": "9d29c5bdd07f57bf6bee041fce105f5a5d3af1edde5d30ff8b68323ba5faeeb8",
+      "scripts/v38/method36.py": "16ef5cb2a2eb35196a0f6dfafa44ad2221d4db8a6b2d3277f3c59ad0314e69b5",
+      "scripts/v38/render36.py": "1fbccf87312cf8d1a41ac44273b8d77f289af10adcad7215c44e234bd71bab9b",
+      "scripts/v38/method28.py": "040520bc5085d2d70c18233a6c72244930fcd6a1d2302c8fbbce7c9dc09baf13",
+      "scripts/v38/summary26.py": "532ad14fe5024d87463af7fd885968522196ef0f7948f0176b74ff1a79fecab7",
+      "scripts/v38/summary32.py": "c94f081ec28797a8aafa2f9e09ea62696b9234050a9fce4c17ba364bdd080daf",
+      "scripts/v38/summary36.py": "d711d7757ef3f21f62118348fd555cb6f0ea71fb6ced03707260d78431feb8ea"
+    },
+    "r25_modules": {
+      "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+      "scripts/v38/r25_worker.py": "7d2a3b7f556cd30aaafabeb068bfda589ee982035798f05cf3050e7ac8c5aa35",
+      "scripts/v38/worker.py": "f950799010f65f5f83ea83b4fe90e637dd076f2053fb00f3e109d6832f7e8787",
+      "scripts/v38/summary.py": "dbeb0752a94d529426f1ff942e79dcfcb6d8111a23f461de70db8bb86484f2dd",
+      "scripts/v38/method07.py": "1064b1dd217af0d4d0a31b421a730d2e5bfb3c26accfd91a65ca319c88609ac7",
+      "scripts/v38/method08.py": "e3a914687fbf32bbb42362623b20e1b2d3e276f6b795d966dade8a52dc36c3bc",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "plans.json": "e9e53c11653d2a83eb26a1f67b15c8623c05e607b60a31f9b79ab9586343e15f"
+    },
+    "views": "13f550be79e541de274dc8d6d42a4d07b28cb6f639c5d871a8cab1b2fc2d51bd",
+    "residual": "016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214",
+    "history": {
+      "order": "65bf5f0967bd875876656afe65ef0992616bf6be83c3c4ceff8d0ecc99eca95b",
+      "sources": {
+        "balance21": {
+          "payload": {
+            "spectral.json": "f9e2b873ac6e9345019b4204a39907faad8fc6c7cfa9d864631c8602077d0988",
+            "pq.json": "1f97e371c67e6b57633b84acdd51af32cb5f499bac5071f20dbb841186ace970",
+            "embeddings.npz": "a06b9b83cf8be83a42ce52c3b360e5f1a27dc94e76c78047fdf680e769810a32"
+          },
+          "exports": "9585d3c7eaa38a1e1bc5fb4bede0d92245ed90dd85cd5ee14e11dd102a26344d"
+        },
+        "band21": {
+          "payload": {
+            "spectral.json": "a0dd6ec1ca3d9825e21977d0a8d4ec70ade524de9fa636a675d647c6bdece949",
+            "pq.json": "4270122091738e2037589194f2a1b3cadb8a3a527ead83854a82d19e6c2c981e",
+            "embeddings.npz": "40ab044fbc36d399870ebaf276e13cd96013ecad6114199735a3ecf4fdfa901a"
+          },
+          "exports": "1a58fee34b36c36c76d78aaf690f3e861bfb6ee5b2f2a6bdcf4c41742297ddcb"
+        },
+        "frame21": {
+          "payload": {
+            "spectral.json": "b35153002575d97b89a677cd70024ca7d47b6612c2656fdcb2f828bd534319cf",
+            "pq.json": "2629d827e9811a5712d2ac6c48328743d532994d1d1bbc4d08ada264fdb327ef",
+            "embeddings.npz": "7ce259e860bf889d39b155965837d4152722286f72aa8173075d80f4f88e862b"
+          },
+          "exports": "ebfe6a4bc9f837d43e25765c2167c5016cf8f06c4c1658c6040175e2a6f30842"
+        },
+        "mean21": {
+          "payload": {
+            "spectral.json": "15c3439a5aa5b74fcd7b1adc8a36186aa5eac849f0e94c416d5db40b46806658",
+            "pq.json": "f2fea7ea902ba8dea153a3a1c1a9bf66beefdff44841dad9a27d84e8c2a3370e",
+            "embeddings.npz": "6cb466becfa31026263a0c4b7cf0d60ee506ad225fae2595b7bde8de88b2d4b0"
+          },
+          "exports": "7026a1112d9c0f234d1eee41eb9e195aa5630dbe215ee200f1bb2b4ad60540ec"
+        },
+        "inverse21": {
+          "payload": {
+            "spectral.json": "c6051a85ec5bf82d3eab268d9d11a8892dae2a2c9b6df50f20c18a1a7b69fcf7",
+            "pq.json": "ffeecd768b8ed86a3cd296905d11632d9cff12efdc955e3ee5faaadf0ecdbced",
+            "embeddings.npz": "1639cae46786bec3976a619b989dc7705c6536df5e09eec5b2c0d7ccd53d3d74"
+          },
+          "exports": "c67b947de167e33af60601abafecd91f7982a2d79851b5e53ebfdc86f3656c5e"
+        },
+        "direct26": {
+          "payload": {
+            "spectral.json": "7517b74a5476e4d9684a5aef3b4fd5368a7e8dd61bb1771a338f949c1da360c3",
+            "pq.json": "e77394cfbabc10d711a3a3e9c77fa8177c67bcb1385cc32c9382946e352921ba",
+            "embeddings.npz": "68219fb36cdd4bfbb6d48dc38c547ce785de9c5118b4408cbe5c96409265674e"
+          },
+          "exports": "7dfd816577f8336e469fe4c498a9e7a5caefcfd7a20e45a386eb647b5099e605"
+        },
+        "linear26": {
+          "payload": {
+            "spectral.json": "7517b74a5476e4d9684a5aef3b4fd5368a7e8dd61bb1771a338f949c1da360c3",
+            "pq.json": "e77394cfbabc10d711a3a3e9c77fa8177c67bcb1385cc32c9382946e352921ba",
+            "embeddings.npz": "68219fb36cdd4bfbb6d48dc38c547ce785de9c5118b4408cbe5c96409265674e"
+          },
+          "exports": "7dfd816577f8336e469fe4c498a9e7a5caefcfd7a20e45a386eb647b5099e605"
+        },
+        "blend26": {
+          "payload": {
+            "spectral.json": "7517b74a5476e4d9684a5aef3b4fd5368a7e8dd61bb1771a338f949c1da360c3",
+            "pq.json": "e77394cfbabc10d711a3a3e9c77fa8177c67bcb1385cc32c9382946e352921ba",
+            "embeddings.npz": "68219fb36cdd4bfbb6d48dc38c547ce785de9c5118b4408cbe5c96409265674e"
+          },
+          "exports": "7dfd816577f8336e469fe4c498a9e7a5caefcfd7a20e45a386eb647b5099e605"
+        },
+        "b100k5": {
+          "payload": {
+            "pq.json": "b097ee489a75cc6a75057176c2db70b6ecf203afffb32f9820010f6d9ded631d",
+            "embeddings.npz": "2617c52662c5028bb22516745cfe87554fbeca50c33aa116f7fdc459dc3a2258",
+            "spectral.json": "6f0a3aab64acb30627ea8984dcdf06cd0fe1c0bea2f1e0fc5d3e4cc3b023aa6a"
+          },
+          "exports": "d724aed095d33831d7be733a52a5d8b1e027b2bcc7bbef77af8e07ebcf72ff14"
+        },
+        "h100k5": {
+          "payload": {
+            "spectral.json": "f0b03476f03f979e06100a9a09f71da6dadb827794536e2cfa38079d0e16c5ef",
+            "pq.json": "1de9870bedf10fdcc45b32ef9d8e17c77071341c1e733b9ece544ad18e1f9e08",
+            "embeddings.npz": "e762cd5d13312a66e5385e91042877d3ff697b14ae9507cf65f0c4d033b1211b"
+          },
+          "exports": "dde8ca27a6f8a3e95f6e65e93055e14a210ba055b285ab5c174287a7f2d26060"
+        }
+      },
+      "embeddings": {
+        "b100k5.bin": "58c06a1d5da8e23cc5ab43e3fc5adc4eeb90b9ad950a32d0c24e9a2ab2d649ff",
+        "h100k5.bin": "87940e8f03d366963444e92d149dba053fe0a4bbc4f03073f65219642adaabb2"
+      },
+      "points": "b66cff57917450d7b377de4d49b47434bd3335e018b1c916dd3636fdcf9c6465",
+      "guards": "948c1d3f5739d00aec97ec96c7382b6050d4cd9bcd793ce57cdf6731670e08f2",
+      "extra": "0bd69bde827c8a62374a2a7f236ff8036851fdea776b5d7ba4b1eeb23a260d38",
+      "rows": "435ec98ac506f6491bd12eee8fcd475b6d82e475095f38ff123766cd73115c37",
+      "r28": "ce19ab5d49d4295cbaeb5956802fbb3a84be170dbd6646a4de716d49e4dab5f4"
+    },
+    "fitboth": "f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737",
+    "anchor": "d724aed095d33831d7be733a52a5d8b1e027b2bcc7bbef77af8e07ebcf72ff14",
+    "original_files": {
+      "spec17.json": "25ed418166bd51bd2335a6beff0891dc36ae4a5315a1e3af00a2e1b4b96a8b34",
+      "artifacts/10_extension/v5/clean_retrain/clean_splits.json": "3eb2470cd817cd0c0a2e2dbad953f6fe744a356ff510bdc9700525d26b954669",
+      "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530",
+      "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+      "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+      "scripts/extension/v4_losses.py": "8abd46ff95f51360faefe5e7a3479faa0a1a1fb53cce3171e93802e0c1762007",
+      "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+      "scripts/extension/v5_core.py": "f8650e04024c0bdf0b455cca268d3a852c4b392fa1c99c372578e9de1fe8c984",
+      "scripts/neural_codec_bypass/fallback_attributes.py": "96339bf227f302b5f11787f813a194ea6d505592f7c314abda4ceb5d5c8cdf1b",
+      "SonicMaster/evaluation/evaluate_control_multiple_degs_mass.py": "c4169ce758915dd99847fa62eabb4cdcac7caff309d4d91d228f7c2b72e0a456",
+      "scripts/extension/v5_c3_jobs.py": "43ec1b63e403703af44dd39eace313ab9c55259e431f306c055e131a21571b1c",
+      "scripts/extension/v5_b6_jobs.py": "f7c21171368c8d22e8e724e8fe8695ea136586cbb4cd7fb543b7e7f9a19330d4",
+      "scripts/extension/v5_c3_validation.py": "ad32ea77f8ee827cb94a21ab38f557367db645012b008117b26121e72c71e97a",
+      "scripts/extension/v5_c3_release.py": "5838f8aa884701b89f3d87203fe71f0558d1bd85676be0ee4432b285e3489a2c",
+      "scripts/extension/a1_followup_score.py": "810ab1e6e08a4d9a455310c0c5d2619e2e4fb032a8ded0c78d0a5bf7cd5ca484",
+      "scripts/extension/v4_rescore_dev.py": "5c89feb9372fba289ad85de10145db86b691360d8f209570059d9371081fbe65",
+      "scripts/extension/v4_rescore_perceptual.py": "edfda243e9ee673826bee2c9a4208f04e676958de4487451e90912bd734c5da6",
+      "scripts/extension/v4_clap.py": "9bb5cb3ab6e57b497e7294c2be092f12bc08f7d2d582d32d51f69cc131977480",
+      "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+      "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+      "scripts/extension/v5_c3c_probe.py": "07487e2ca98db302aa55e2dcdb1dde3d4b891aba7b5aacf3d1b50a7a1c7c15b7",
+      "scripts/extension/v5_c3c_harm.py": "35a07fab826e3390e0ac85af019b5790cdeae27506296c3001ff764e12cf9c70",
+      "scripts/extension/v5_c3d_score.py": "5a97cc1f1d7f5909d0d1545a3c79c780154de2dca3b5eb539714bec33525edf3",
+      "scripts/extension/v5_c3d_guard_effects.py": "6fb33e6f6526ccfcc0d5aef5756d83a52daca0ead1ce6b6152e9decf7469c242",
+      "scripts/extension/v5_c3e_worker.py": "3e32184d3a958c2d5cc6e9123933faafc1764db004048305e70b58b923567d73",
+      "scripts/v36/inference.py": "899d3bb73e50ad479711d96f08141f73623f4bb707629b2c5a27140c78d58bb5",
+      "scripts/v36/scorer_assets.py": "60bb00f1cf6786f24cd47af2ac6272233f97196c32f26585caf4b5da7de159a8",
+      "scripts/v36/summarize_scores.py": "f808d52e8e19316baa323dfa4034c79918cfa9836b93c2245f11c38ef13f1236",
+      "scripts/v37/worker.py": "8d6020645e2a258e96a1519ba089aca4f250b1636a729ae944cf49f9b0e01c5c",
+      "scripts/v37/paired.py": "f587ba34e99dd73fafebcf907b0d383a4ab40c31d712875da6de76cc3c5de536",
+      "scripts/v37/export.py": "af09c321392b23da778326f6535f6d685b48e0935d0180156ed71d9b9a92615b",
+      "artifacts/v36/val/c3b_registered.json": "8a5416e7fe0b5fdeebcc584d8fa3b906cdd2a1ea1aa31ec4d697d5a070ef65ab",
+      "original_refs.json": "34e5c86850f698507d0ba0c1aa89c0e51bcc34457735279932ca6e32234e7809",
+      "scripts/v37/frozen_stats.py": "657556089d3ee95087df48874b7eb4f95a3ed783f4781ea17175d6138f12b342",
+      "A1.json": "b97df699ea8bd4884d2cc7be4a1d6533eab9468fb42ffa5178d9c3ed8c9f7be7",
+      "env.json": "9cf23158b7284314dad0a4675e519fcca04794f58cf8140c0519ec947c806a12",
+      "diagnostics.json": "f3cf9cf8ee6b0d415d01b5161976569cfd230a4cf0697ea285fe7d1bfdec03bd",
+      "wheels.json": "6a71e291eb772cc3c9105e836ac1fcaebdd53896ec8f09008198127ef15923c4",
+      "build.json": "2889758cff641ff1ce931f2b24594b2b84ce1d0a15b5059dd3dfce0b12098ef6",
+      "scripts/v38/views15.py": "195265ac426257925c47016d712f30e2381059430eeec08b8e4124c013dcf6e3",
+      "scripts/v38/render17.py": "4124f789c99f225eb1fc6633edf590205ed90514625ce68e36e49239dbfa741c",
+      "scripts/v38/method13.py": "fd848b1d1ded95cc449f0e67009a0387b876a19a2ee7207d44a4f5a1caf7aa61",
+      "scripts/v38/method17.py": "15fe691ed52138c39bccbb6f2081aaf23e9b4ffece255803317e7ef00f08a6cd",
+      "scripts/v38/spatial17.py": "8b19acbdb91b33e7d81bd03652c5a09a2cf803bfa6640cbff23994e0835fd6c8",
+      "residual.json": "016df4ae08a9c4fc7c39e291da06b603a4a740fff7a8a78f9c5a3ccc4d838214",
+      "anchor.json": "d724aed095d33831d7be733a52a5d8b1e027b2bcc7bbef77af8e07ebcf72ff14",
+      "network.npz": "f0b5343cfeadc7b9e7c976bce54e7fc8c8149c48300b172278d2c5a062947737"
+    },
+    "order": "65bf5f0967bd875876656afe65ef0992616bf6be83c3c4ceff8d0ecc99eca95b",
+    "fixed_exports": "28ffa9d81b1e23e44ae841d4202f0ae0ae63a48fa9b2fd5d68dfe2fff66e5de2",
+    "transport": "e719fc6d54c835729be585e39eb29cdfbd9c35ce40170ee628a8d336356d087a",
+    "previous": {
+      "direct": "a1aafa3ab90ba054aaeaa5dddb2f7567fca4bef690683123686f29ff6d0d7625",
+      "energy": "ffb94f7beccbfa6a04f4c6482d83f0905e7e6a0068b32bf04593ca651aefc46a",
+      "lapped": "3dc2091af13a7f5df0be0d4ade123a8c3f0bd5135d7df249d6b3ebc892d83c8e"
+    }
+  },
+  "compute": {
+    "owners": [
+      "maitvng"
+    ],
+    "jobs": [
+      {
+        "role": "uniform",
+        "owner": "maitvng",
+        "slug": "sc203-v38-r36-uniform-r1",
+        "ref": "maitvng/sc203-v38-r36-uniform-r1",
+        "gpu": false,
+        "datasets": [
+          "maitvng/sc203-v36-val-a0-gt"
+        ],
+        "kernels": [
+          "maitvng/sc203-v37-assets-r1",
+          "maitvng/sc203-v37-ref-r1",
+          "maitvng/sc203-v5-c3d-public-wheels-v1",
+          "maitvng/sc203-v5-c3-score-r1",
+          "maitvng/sc203-v37-render0-r1",
+          "maitvng/sc203-v37-render1-r1",
+          "maitvng/sc203-v38-r15-views-r1"
+        ],
+        "entry": "scripts.v38.render36"
+      },
+      {
+        "role": "agree",
+        "owner": "maitvng",
+        "slug": "sc203-v38-r36-agree-r1",
+        "ref": "maitvng/sc203-v38-r36-agree-r1",
+        "gpu": false,
+        "datasets": [
+          "maitvng/sc203-v36-val-a0-gt"
+        ],
+        "kernels": [
+          "maitvng/sc203-v37-assets-r1",
+          "maitvng/sc203-v37-ref-r1",
+          "maitvng/sc203-v5-c3d-public-wheels-v1",
+          "maitvng/sc203-v5-c3-score-r1",
+          "maitvng/sc203-v37-render0-r1",
+          "maitvng/sc203-v37-render1-r1",
+          "maitvng/sc203-v38-r15-views-r1"
+        ],
+        "entry": "scripts.v38.render36"
+      },
+      {
+        "role": "summary",
+        "owner": "maitvng",
+        "slug": "sc203-v38-r36-summary-r1",
+        "ref": "maitvng/sc203-v38-r36-summary-r1",
+        "gpu": false,
+        "datasets": [
+          "maitvng/sc203-v38-r25-values-v1",
+          "maitvng/sc203-v38-r32-values-v1"
+        ],
+        "kernels": [
+          "maitvng/sc203-v38-r34-energy-r1",
+          "maitvng/sc203-v38-r34-direct-r1",
+          "maitvng/sc203-v38-r34-lapped-r1",
+          "maitvng/sc203-v38-r35-mean-r1",
+          "maitvng/sc203-v38-r35-linear-r1",
+          "maitvng/sc203-v38-r35-share-r1",
+          "maitvng/sc203-v38-r36-uniform-r1",
+          "maitvng/sc203-v38-r36-agree-r1"
+        ],
+        "entry": "scripts.v38.summary36"
+      }
+    ],
+    "gpu_hours_max": 0,
+    "cpu_hours_max": 16,
+    "private": true,
+    "internet": false
+  },
+  "stage": "development",
+  "hypothesis": "On Val_V5_Clean, weighting a fixed correction over time by the agreement of four teacher-relative predictions meets every absolute gate and has a strictly positive conservative lower bound for matched SSIM against 212 controls, including the uniform correction at equal pre-cast update energy.",
+  "prior": "Adaptive development after 45 adjudicated candidates. R15 averaging failed the stereo guard. R17 separated mid and side aggregation but missed matched bounds. This test changes when a fixed proposal is applied. R35 has priority and is awaiting scores at registration.",
+  "inputs_allowed": "Only degraded input X, aligned prompted A0 and existing frozen artifacts from SonicMaster development. No training, PQ loss, labels, recording identifiers, clean target, per-source controls or R35 output in the policy. Reuse R15 original and three restored float32 predictions. These share a checkpoint. Clean reference and evaluation labels are used for scoring or diagnostics after exports are sealed.",
+  "method": "On 1320960 stereo samples, define the four residuals as original, neg, lr, neglr inverse-transformed predictions minus aligned A0. In float64, sum squared norms over both channels and views to get E on rectangular windows [j*512-1024,j*512+1024), truncated to the clip, j=0..2580. Divide the squared norm of the summed residual by E, subtract 1, divide by 3, then clip to [0,1]. At E=0 set the coefficient to zero. Interpolate linearly to sample positions with a shared coefficient w for both channels. The coefficient responds to both direction and relative energy. No fitted scale or calibrated confidence claim.",
+  "arms": {
+    "free29": "Reproduce the float32 proposal with the original fitboth and original RMS scale. Verify 560 PCM24 hashes and use the archived scores. Let r=proposal-aligned A0.",
+    "uniform36": "For each clip use a constant c=sqrt(sum(w^2*r^2)/sum(r^2)) over all samples and channels. Set c=0 for zero denominator. Return aligned A0+c*r.",
+    "agree36": "Only eligible candidate. Return aligned A0+w*r."
+  },
+  "synthesis": "Both arms update in float64 then cast once to float32 and export with the unchanged PCM24 writer. No further gain, filtering, selection, second-pass fitting or renormalization. The equality concerns the energy of the update before the cast, not the output or PQ.",
+  "matched": "All 211 systems through R35 plus uniform36. Include A0, M0-PCM24, X and all controls regardless of point gates. Every draw and omission reoptimizes a mixture of up to two controls at the exact mean PQ of the candidate. Endpoints are admissible, extrapolation is forbidden. Require a match at the full sample, at least 9500 supported paired draws out of 10000, and positive 0.025 quantile after imputing -2 to every unsupported draw. Also report the supported interval, historical-only and M1-only comparisons. Keep all sources in the primary analysis.",
+  "contrasts": "All new arms against A0, M0, b100k5, h100k5, free29 and uniform36 except self. Paired PQ, Mel-SSIM, KL times 1000 and per-draw pooled CLAP FAD differences. Retain all fifteen attribute ratios, their support and omission decisions. Describe PQ and SSIM against A0 on 214 reverb clips from 79 recordings. The principal unit is a recording, seven versions kept together. Report source omissions.",
+  "diagnostics": "For each arm and free29, measure the RMS error versus clean divided by sqrt(mean(clean^2)+1e-12) and R17 absolute width error after PCM24 export. Record pre-export peak movement from the fixed proposal and counts outside [-1,1]. Give paired differences and omission ranges for the first three continuous measures. Only describe lower normalized error at equal update energy if the paired 95% upper endpoint vs uniform36 is negative. Report gate variation, zero nodes, both matched supports, expanded support and losses on common draws including sign reversals at 1e-9. Diagnostics cannot promote a system.",
+  "selection": "Only agree36, after the earlier registered order through share35. Require all point gates and the full matched rule, then separate review. Failure closes this direction. No substitution, retuning or exclusion. No method is confirmed without a new authorized preregistration on unused R3 recordings. Locked splits remain closed.",
+  "technical": {
+    "render": "Private worker probes for zero, identical, cancelling, partially aligned and unequal views, invariance to reordering, polarity, channel exchange and common scale. Verify selected window dot products to 1e-12 and eight identity gaps to 1e-5. Verify 560 b100k5 and 560 free29 file hashes on each worker. Actual minus target squared update norm divided by squared full correction norm must be within 1e-10, exact at zero.",
+    "reduction": "Bind the R35 Git result, receipts and review before reduction. Verify both historical triples and both new workers by proof SHA, order, 560 paired energy comparisons within 1e-10 relative to full correction energy, fixed diagnostics within 1e-6, all draws and historical anchors at inherited tolerances. Independently verify both hulls, intervals and lower quantiles within 1e-9."
+  },
+  "execution": "Register before new measurements. Primary owner only, no ACL change. Two private CPU renders may overlap R35, whose result is never used to modify either arm. After R35 review and both validated renders, run one private reduction using the existing R25 and R32 numerical stores and six R34/R35 renders. No fallback panel. Check inventory, quota, ownership, unused slug and write lease before each submission. No automatic retry.",
+  "accounting": "Three private CPU jobs, each less than 12 hours and together at most 16 worker hours. No GPU. Report failed attempts separately. Host and queue excluded. Separate incremental render, evaluation and reduction times.",
+  "counting": {
+    "prior_registered": 220,
+    "registered": 222,
+    "study_ids": 31,
+    "new_candidates": 1,
+    "new_controls": 1,
+    "new_variants": 2,
+    "new_rendered_clips": 1120,
+    "prior_adjudicated_candidates": 45
+  },
+  "registered_vn": "2026-12-17T17:04:55+07:00"
+}

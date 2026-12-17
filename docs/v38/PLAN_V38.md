@@ -309,3 +309,7 @@ Kiểm tệp đã khóa từ origin rồi chạy R30 và tổng hợp R31 theo [
 ## Trong lúc dựng R35
 
 [Đã kiểm phép học](SELF_REVIEW_R35_FIT.md). Ưu tiên hoàn thiện bộ xuất số từ Git, thử với dữ liệu giả để phát hiện lỗi diễn giải về miền ghép trước khi nhận kết quả. Tiếp tục tra quyền và nguồn cho R3, mẫu phản biện thật cùng khả năng kiểm chứng hiệu ứng của tập đối chứng trên dữ liệu chưa dùng. Duy trì một ứng viên duy nhất. Không chọn cấu hình theo điểm riêng của các phiên đang chạy.
+
+## Thứ tự đánh giá R35 và R36
+
+Hoàn thành gộp và phản biện R35 trước. Trong lúc R35 chạy, chỉ dùng CPU còn trống cho hai phép dựng [R36](SELF_REVIEW_R36_DESIGN.md) đã đăng ký trên origin. Cả hai đều tham chiếu đúng four-view M0 và free29 có sẵn. Không huấn luyện hoặc sử dụng tham số R35 trong R36. Chỉ gộp R36 sau khi đủ ba đối chứng R35 trên Git và kiểm quyền kho số. Không xem kết quả từng phiên để điều chỉnh. Nếu R35 qua phải xét trước dù R36 có đạt. Nếu cả hai trượt, xem lại mối liên hệ giữa đích huấn luyện và lỗi thuộc tính trên tập học, tránh chuỗi thử hệ số trộn mới. Song song hoàn thiện kiểm nguồn xác nhận và hồ sơ địa điểm công bố.

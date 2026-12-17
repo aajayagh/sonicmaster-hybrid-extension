@@ -384,3 +384,7 @@ r35-archive0.json,https://archive.org/metadata/MusopenKickstarterRecordingsLossl
 r35-archive2.json,https://archive.org/metadata/musopen-lossless-dvd,54b80c43c77151dc557d7a7c5af4d5fa3a7f476d423fba552d3c94434feb500a,8099,2026-12-17
 r35-archive3.json,https://archive.org/metadata/musopen-lossless-dvd-flac,094195c292855c317075ffe21f682c359bc2b902d08e766b7ab18daa8108a848,4112,2026-12-17
 r35-archive4.json,https://archive.org/metadata/musopen-dvd-in-lossless-flac-format,083a375d426f836bd036bcd6f1697ab8df171be895a6c0251e910161feea294f,27561,2026-12-17
+trust36-0.html,https://arxiv.org/abs/1807.07356,6c583584b7e5a2a2c8ae346879f36c014684b0225c022b90dcb83243292a5389,45533,2026-12-17
+trust36-1.html,https://arxiv.org/abs/2011.11156,17be702b7ece973b86c99a7db863588b1cc3985d9dd6fe661457daf6b044b153,40863,2026-12-17
+trust36-2.html,https://arxiv.org/abs/1612.01474,293bd7a6c2a6029ebb90432f0b85f7263b7363e352f410b4d891bc24e27ba927,42245,2026-12-17
+trust36-4.html,https://librosa.org/doc/0.11.0/generated/librosa.util.softmask.html,b3be9ab6734a50676021fb9c491937fbcc7931f365b0bf22ae39483f9d724581,19750,2026-12-17
