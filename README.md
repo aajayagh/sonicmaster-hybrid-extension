@@ -2,6 +2,8 @@
 
 Nhóm SC203 tái lập SonicMaster trên 7.000 mẫu, kiểm tra các lỗi còn lại và thử kết hợp bản nhạc đầu vào với kết quả của SonicMaster. [Báo cáo 7.000 mẫu](docs/reproduction/BAO_CAO_REPRODUCE_7000.md) là điểm bắt đầu để đọc kết quả gốc.
 
+[Tải V4-8 A1 Replay](artifacts/10_extension/v4/confirm_1960_a1/v48_a1_replay_backup.zip) · [Hướng dẫn chạy và đối chiếu audio](docs/methods/v4_8/README.md)
+
 ## Tìm nhanh
 
 | Muốn xem | Mở tại đây |
