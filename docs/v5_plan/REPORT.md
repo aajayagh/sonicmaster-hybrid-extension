@@ -1,10 +1,10 @@
 # Kết quả thực hiện plan Hybrid V5
 
-Cập nhật 10/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../../PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
+Cập nhật 10/12/2026. Nhánh `codex/v5-plan` tiếp nối bàn giao V36 tại `aac5149`. Pilot Train dùng để fit, Pilot Val để chọn epoch hoặc ngưỡng và Dev 280 để so biến thể. Các phép W1, W2 và W5 trên Locked Confirm chỉ phân tích ứng viên đã khóa. [Plan của nhóm](../methods/v5/PLAN_HYBRID_V5_FINAL.md) · [Bàn giao thí nghiệm W4 và hai bộ A0](../v36/HANDOFF_FOR_THAO_ANH.md)
 
 ## C2. Chia 500 nguồn official validation
 
-Đã khóa 420 nguồn cho huấn luyện và 80 nguồn cho validation. Cả bảy biến thể của mỗi `source_id` luôn thuộc cùng một tập. C2 lấy toàn bộ 500 nguồn từ official validation. Lượt pilot 400/80 trước đó lấy nguồn từ Official Test. Hàng Official Test trong bảng dùng thống kê nhãn suy hao từ metadata. [Danh sách nguồn C2](../../artifacts/10_extension/v5/clean_retrain/clean_splits.json) · [Nguồn dữ liệu pilot và C2](../../PLAN_HYBRID_V5_FINAL.md)
+Đã khóa 420 nguồn cho huấn luyện và 80 nguồn cho validation. Cả bảy biến thể của mỗi `source_id` luôn thuộc cùng một tập. C2 lấy toàn bộ 500 nguồn từ official validation. Lượt pilot 400/80 trước đó lấy nguồn từ Official Test. Hàng Official Test trong bảng dùng thống kê nhãn suy hao từ metadata. [Danh sách nguồn C2](../../artifacts/10_extension/v5/clean_retrain/clean_splits.json) · [Nguồn dữ liệu pilot và C2](../methods/v5/PLAN_HYBRID_V5_FINAL.md)
 
 | Tập | Nguồn | Clip | Một suy hao | Hai suy hao | Ba suy hao | Clip có reverb | Tỷ lệ reverb |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -31,7 +31,7 @@ Cách cắt đoạn kế thừa giao thức pilot. Mã căn A0 với đầu vào
 
 Dataset riêng tư v1 trên tài khoản Kaggle `maitvng` có 4.000 tệp dữ liệu và một manifest. Job CPU đã đọc lại toàn bộ từ dataset này và cho cùng kết quả với Mac trên cả 7.500 đoạn âm thanh. SHA-256 của manifest là `f8eed7fae9d79554a1b1a8c624749d347b6e33d292d73e399e418db184a1f607`. [Dataset Kaggle v1](https://www.kaggle.com/datasets/maitvng/sc203-v5-c3-clean-5s/versions/1) · [Lượt kiểm tra CPU](https://www.kaggle.com/code/maitvng/sc203-v5-plan-c3-data-check-r1) · [Biên nhận trên nhánh V5](../../artifacts/10_extension/v5/clean_retrain/data_readiness.json)
 
-Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được theo từng dải tần của v3 hay cố định `γ = 1.0`. Sau khi chốt, dùng dữ liệu này để huấn luyện Stage1-U, hiệu chỉnh hai ngưỡng p50/p85 trên split sạch, rồi huấn luyện Base-CTF, BlindRoute và đối chứng có nhãn. [Giao thức C3](../../PLAN_HYBRID_V5_FINAL.md)
+Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được theo từng dải tần của v3 hay cố định `γ = 1.0`. Sau khi chốt, dùng dữ liệu này để huấn luyện Stage1-U, hiệu chỉnh hai ngưỡng p50/p85 trên split sạch, rồi huấn luyện Base-CTF, BlindRoute và đối chứng có nhãn. [Giao thức C3](../methods/v5/PLAN_HYBRID_V5_FINAL.md)
 
 <!-- results-pilot-comparison -->
 
@@ -49,7 +49,7 @@ Bước huấn luyện C3 chờ Thảo Anh chốt giữ γ học được theo t
 
 Radar local của v3 cho PQ cao hơn và FAD-CLAP thấp hơn B5 global trên toàn tập. B5 global cho SSIM cao hơn. Khoảng tin cậy của chênh lệch KL giữa hai hệ thống chứa 0. Cả hai qua 12 guard đủ mẫu. Hai nhánh B4 cùng vượt ngưỡng ở nhãn bright. [Chênh lệch từng metric so với v3, CI và mã SHA](../../artifacts/10_extension/v5/plan_followup/pilot_comparison.json)
 
-Các số trên thuộc Pilot/Dev. B6 là đối chứng P2 nếu nhóm cần tách tác dụng của trọng số loss cục bộ và định tuyến. Trước khi huấn luyện sạch cho Official Test 7.000, Thảo Anh chốt cấu hình và γ. [Kế hoạch của nhóm](../../PLAN_HYBRID_V5_FINAL.md)
+Các số trên thuộc Pilot/Dev. B6 là đối chứng P2 nếu nhóm cần tách tác dụng của trọng số loss cục bộ và định tuyến. Trước khi huấn luyện sạch cho Official Test 7.000, Thảo Anh chốt cấu hình và γ. [Kế hoạch của nhóm](../methods/v5/PLAN_HYBRID_V5_FINAL.md)
 
 <!-- /results-pilot-comparison -->
 

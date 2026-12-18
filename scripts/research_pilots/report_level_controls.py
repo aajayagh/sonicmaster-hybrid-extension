@@ -75,7 +75,7 @@ lines+=['',
        'Đường dẫn tương đối nằm trong artifacts/11_level_export_controls. Không đổi baseline1.400 mẫu hoặc báo cáo joins12 gốc.']
 report='\n'.join(lines)+'\n'
 (O/'REPORT_VI.md').write_text(report,encoding='utf-8')
-(R/'LEVEL_EXPORT_CONTROLS_REPORT.md').write_text(report,encoding='utf-8')
+(R/'docs/investigations/LEVEL_EXPORT_CONTROLS_REPORT.md').write_text(report,encoding='utf-8')
 fig,axes=plt.subplots(1,2,figsize=(12,5))
 for ax,r,title in zip(axes,contrasts[:2],['Avoid clipping vs clip (same gain)','SonicMaster vs gain-only (-18 LUFS)']):
     v=[x['delta_PQ'] for x in r['per_source']]

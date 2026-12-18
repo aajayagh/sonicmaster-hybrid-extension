@@ -25,7 +25,7 @@ p=R/'SONICMASTER_DIARY.md'
 text=p.read_text(encoding='utf-8')
 if marker not in text:
     p.write_text(text+entry,encoding='utf-8')
-p=R/'PLAN_CLIP_JOINS_VRG.md'
+p=R/'docs/investigations/PLAN_CLIP_JOINS_VRG.md'
 lines=p.read_text(encoding='utf-8').splitlines()
 for i,line in enumerate(lines):
     if line.startswith('Ngày:'):

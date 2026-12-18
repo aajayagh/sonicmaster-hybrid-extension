@@ -1,6 +1,6 @@
 # Chạy lại V5 C3
 
-Phạm vi của bản này gồm C3, C3b và các phép đo hiện có trong [plan sau C3b](../PLAN_HYBRID_V5_POST_C3B.md). Repo công khai bốn checkpoint C3 đã đối chiếu với biên nhận huấn luyện. Audio đánh giá, crop huấn luyện và quyền truy cập vào các đầu vào Kaggle được cấp riêng.
+Phạm vi của bản này gồm C3, C3b và các phép đo hiện có trong [plan sau C3b](methods/v5/PLAN_HYBRID_V5_POST_C3B.md). Repo công khai bốn checkpoint C3 đã đối chiếu với biên nhận huấn luyện. Audio đánh giá, crop huấn luyện và quyền truy cập vào các đầu vào Kaggle được cấp riêng.
 
 ## Bốn checkpoint
 

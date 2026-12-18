@@ -160,8 +160,8 @@ def main():
     text='\n'.join(lines)+'\n'
     archive=O/'REPORT_SMOKE28.md'
     if not archive.exists():
-        shutil.copyfile(R/'VRG_PILOT_REPORT.md',archive)
-    for p in [R/'VRG_PILOT_REPORT.md',O/'REPORT_VI.md']:
+        shutil.copyfile(R/'docs/investigations/VRG_PILOT_REPORT.md',archive)
+    for p in [R/'docs/investigations/VRG_PILOT_REPORT.md',O/'REPORT_VI.md']:
         p.write_text(text,encoding='utf-8')
     if not decision and not (O/'REPORT_CPU_SELECTION.md').exists():
         (O/'REPORT_CPU_SELECTION.md').write_text(text,encoding='utf-8')

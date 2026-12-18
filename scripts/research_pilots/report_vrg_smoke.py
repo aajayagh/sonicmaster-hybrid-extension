@@ -84,7 +84,7 @@ lines+=['',
        'Đường dẫn tương đối trong báo cáo này ở artifacts/10_vrg_pilot. Báo cáo cache trước grid được giữ riêng.']
 report='\n'.join(lines)+'\n'
 archive=O/'REPORT_PRE_GRID.md'
-if not archive.exists():shutil.copyfile(R/'VRG_PILOT_REPORT.md',archive)
-(R/'VRG_PILOT_REPORT.md').write_text(report,encoding='utf-8');(O/'REPORT_VI.md').write_text(report,encoding='utf-8')
+if not archive.exists():shutil.copyfile(R/'docs/investigations/VRG_PILOT_REPORT.md',archive)
+(R/'docs/investigations/VRG_PILOT_REPORT.md').write_text(report,encoding='utf-8');(O/'REPORT_VI.md').write_text(report,encoding='utf-8')
 p=O/'status.json';s=read(p);s.update(updated_utc=datetime.now(timezone.utc).isoformat(),status='running',candidate_scoring='complete_smoke364_rows_no_selection',remaining252_inference='b1_b2_submitted_b3_waiting_slot',validation_cache_status='validation_cache/status.json',confirmation='not_run');p.write_text(json.dumps(s,indent=2))
 print('VRG SMOKE REPORT VERIFIED',len(rows),'rows; no coefficient selected')

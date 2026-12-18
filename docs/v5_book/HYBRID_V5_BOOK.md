@@ -148,7 +148,7 @@ Khi `V5-Base-CTF` cộng trực tiếp hai số phức $\hat{Z} = (1 - g) F_w + 
 
 ### 3.2. Bằng chứng đanh thép từ `Dev 280`
 
-Con số đo được trên nhóm `Reverb (N=106)` của `Dev 280` trong [HYBRID_V5_REPORT.md](file:///d:/SonicMaster_Reproducing/HYBRID_V5_REPORT.md#L76-L107):
+Con số đo được trên nhóm `Reverb (N=106)` của `Dev 280` trong [HYBRID_V5_REPORT.md](../methods/v5/HYBRID_V5_REPORT.md#L76-L107):
 - Gate trung bình trên Reverb của `V5-Base-CTF` bị bóp nghẹt chỉ còn **`g_M = 0.0697`**, **`g_S = 0.0676`** (tức bỏ rơi >93% công sức khử vang của SonicMaster $S$!).
 - Hậu quả: `Reverb PQ` tụt thê thảm xuống **`6.7586`** (thua cả `A0` là `7.5946` hơn `0.83` điểm!), `Reverb FAD` vọt lên `0.3481`, và toàn tập vi phạm **`3/15` Attribute Guards** (`bright`, `stereo`, `volume`).
 
@@ -308,7 +308,7 @@ Bây giờ, $u_{\text{eff}}(t, f)$ điều khiển cùng lúc **3 ngả độc l
 2. **Ngả 2 — Trộn & Chuẩn Hóa Pha Đơn Vị ($u$):**
    $$u_P = \frac{F_w}{|F_w|}, \qquad u_S = \frac{Z_S}{|Z_S|}$$
    $$u_{\text{mix}} = (1 - u_{\text{eff}}) u_P + u_{\text{eff}} u_S, \qquad \hat{u} = \frac{u_{\text{mix}}}{\sqrt{|u_{\text{mix}}|^2 + 10^{-6}}}$$
-   Nhìn vòng tròn trong **Hình 8**: Dù hai vector hướng lệch góc, phép chia chuẩn hóa $\hat{u}$ **kéo mũi tên trở lại đúng vòng tròn bán kính 1.0**, nên năng lượng không bị hụt! *(Lưu ý toán học tinh tế: trong trường hợp cực đoan hai pha đối nhau $180^\circ$ và $u_{\text{eff}} = 0.5$, tử số $u_{\text{mix}} \to 0$ sẽ tạo điểm kỳ dị $0/\epsilon$; vì vậy trong Giai đoạn B của [PLAN_HYBRID_V5_FINAL.md](file:///d:/SonicMaster_Reproducing/PLAN_HYBRID_V5_FINAL.md) có thí nghiệm đối chứng thêm phép nội suy pha tròn theo cung ngắn nhất `Circular Phase Interp` để xử lý triệt để trường hợp này).*
+   Nhìn vòng tròn trong **Hình 8**: Dù hai vector hướng lệch góc, phép chia chuẩn hóa $\hat{u}$ **kéo mũi tên trở lại đúng vòng tròn bán kính 1.0**, nên năng lượng không bị hụt! *(Lưu ý toán học tinh tế: trong trường hợp cực đoan hai pha đối nhau $180^\circ$ và $u_{\text{eff}} = 0.5$, tử số $u_{\text{mix}} \to 0$ sẽ tạo điểm kỳ dị $0/\epsilon$; vì vậy trong Giai đoạn B của [PLAN_HYBRID_V5_FINAL.md](../methods/v5/PLAN_HYBRID_V5_FINAL.md) có thí nghiệm đối chứng thêm phép nội suy pha tròn theo cung ngắn nhất `Circular Phase Interp` để xử lý triệt để trường hợp này).*
 
 3. **Ngả 3 — Thu Hồi Residual ($r_g$) & Tổng Hợp:**
    $$r_g = 1 - u_{\text{eff}}, \qquad \hat{Z} = |Z|_{\text{fused}} \cdot \hat{u} + 0.5 \cdot r_g \cdot r_{\text{ms}}$$
@@ -401,7 +401,7 @@ Hãy đọc các con số đo thật trong [real_examples_meta.json](file:///d:/
 | Helper Stage-1, `high_mod` & `upsample_gate_to_stft` | [v4_8_phase_utility.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v4_8_phase_utility.py) |
 | Train Stage 1 & Stage 2 trên Kaggle | [v5_kaggle_train_stage1_u.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v5_kaggle_train_stage1_u.py) · [v5_kaggle_train_blind_route.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v5_kaggle_train_blind_route.py) |
 | Suy luận GPU & Unit Tests (`7/7 PASSED`) | [v5_infer_blind_route_dev_gpu.py](file:///d:/SonicMaster_Reproducing/scripts/extension/v5_infer_blind_route_dev_gpu.py) · [test_v5_core.py](file:///d:/SonicMaster_Reproducing/scripts/extension/tests/test_v5_core.py) |
-| Báo cáo tổng hợp & Kế hoạch Phase 3 | [HYBRID_V5_REPORT.md](file:///d:/SonicMaster_Reproducing/HYBRID_V5_REPORT.md) · [PLAN_HYBRID_V5_FINAL.md](file:///d:/SonicMaster_Reproducing/PLAN_HYBRID_V5_FINAL.md) |
+| Báo cáo tổng hợp & Kế hoạch Phase 3 | [HYBRID_V5_REPORT.md](../methods/v5/HYBRID_V5_REPORT.md) · [PLAN_HYBRID_V5_FINAL.md](../methods/v5/PLAN_HYBRID_V5_FINAL.md) |
 
 ---
 

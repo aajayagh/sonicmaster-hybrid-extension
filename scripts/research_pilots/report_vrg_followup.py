@@ -63,7 +63,7 @@ def main():
         'Bộ nghe bổ sung: `artifacts/12_vrg_followup_checks/listening_level/LISTEN.html`. Giữ cùng12 mẫu và mapping A/B, chỉ cân loudness cho A/B. Clean/input/VAE tham chiếu giữ gain gốc. Phiếu bổ sung tách khỏi phiếu gốc, không coi hai bộ là người nghe độc lập. File/hash/thời lượng và cú pháp JS được kiểm; giao diện/phát âm thanh chưa kiểm vì trình duyệt công cụ chặn file cục bộ.','',
         'Bằng chứng: PROTOCOL.md, statistics.json, level_lock.json, level_receipts/, pq/{pq_lock,submission,budget}.json, pq_analysis.json và listening_level/verification.json, đều trong artifacts/12_vrg_followup_checks.']
     report='\n'.join(lines)+'\n'
-    (O/'REPORT_VI.md').write_text(report,encoding='utf-8');(R/'VERIFICATION_FOLLOWUP_REPORT.md').write_text(report,encoding='utf-8')
+    (O/'REPORT_VI.md').write_text(report,encoding='utf-8');(R/'docs/investigations/VERIFICATION_FOLLOWUP_REPORT.md').write_text(report,encoding='utf-8')
     status=dict(status='complete_computational_checks_listening_pending',updated_utc=datetime.now(timezone.utc).isoformat(),statistics='complete_verified',level_exports='complete_verified',PQ='complete_verified',retuning=False,listening='pending_human',report_sha256=sha(O/'REPORT_VI.md'))
     (O/'status.json').write_text(json.dumps(status,indent=2),encoding='utf-8')
     marker='<!-- vrg-followup-complete:'+sha(O/'pq_analysis.json')+' -->'
@@ -75,10 +75,10 @@ def main():
         text+=f'Job PQ cùng loudness ID{kernel["kernelId"]} đã complete; kiểm280 hash file mới và PCM gốc. Delta PQ sau cân loudness {s["matched_delta"]["mean"]:+.6f}, CI{CI(s["matched_delta"]["CI95"])}; delta gốc {s["original_delta"]["mean"]:+.6f}. Không fit clean, không limiter, giữ clipping cũ, không inferenceSM mới. Lần chuẩn bị sửa lỗi cú pháp/chuyển NumPy bool sang JSON rồi resume receipts, không đổi phép đo.\n\n'
         text+='Bộ nghe bổ sung12 mẫu có24 WAV A/B cùng loudness, giữ mapping/36 link tham chiếu gốc, phiếu riêng và chưa có nhận xét. Báo cáo VERIFICATION_FOLLOWUP_REPORT.md; đây là phân tích sau quan sát, không confirmation mới. Các giới hạn về người nghe, nhóm ít mẫu, exposure bên ngoài và evaluator của tác giả vẫn được giữ. Không mở rộng grid/cohort hoặc học mask.\n'
         diary.write_text(text,encoding='utf-8')
-    for path in [R/'VRG_PILOT_REPORT.md',V/'REPORT_VI.md',R/'OBSERVATIONS_REPRODUCE_SONICMASTER.md',R/'PLAN_CLIP_JOINS_VRG.md']:
+    for path in [R/'docs/investigations/VRG_PILOT_REPORT.md',V/'REPORT_VI.md',R/'docs/investigations/OBSERVATIONS_REPRODUCE_SONICMASTER.md',R/'docs/investigations/PLAN_CLIP_JOINS_VRG.md']:
         text=path.read_text(encoding='utf-8');linkmarker='<!-- vrg-followup-report-link -->'
         if linkmarker not in text:
-            text+='\n\n## Kiểm chứng bổ sung sau pilot\n\n'+linkmarker+'\n\nĐã hoàn tất bootstrap FAD, kiểm SSIM trước/sau xuất WAV và PQ cùng loudness. Xem `D:/SonicMaster_Reproducing/VERIFICATION_FOLLOWUP_REPORT.md`. Đây là phân tích thăm dò sau quan sát; không thay điểm hoặc quyết định pilot gốc. Nghe thật còn pending.\n'
+            text+='\n\n## Kiểm chứng bổ sung sau pilot\n\n'+linkmarker+'\n\nĐã hoàn tất bootstrap FAD, kiểm SSIM trước/sau xuất WAV và PQ cùng loudness. Xem `D:/SonicMaster_Reproducing/docs/investigations/VERIFICATION_FOLLOWUP_REPORT.md`. Đây là phân tích thăm dò sau quan sát; không thay điểm hoặc quyết định pilot gốc. Nghe thật còn pending.\n'
             path.write_text(text,encoding='utf-8')
     print('FOLLOWUP REPORT COMPLETE',now,flush=True)
 if __name__=='__main__':main()

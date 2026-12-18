@@ -71,7 +71,7 @@ def main():
             pending='Validation40 và confirmation20 của blend0,1 đã hoàn tất metric/PQ/FAD; nghe còn pending. Residual không qua validation.'
     (O / 'status.json').write_text(json.dumps(status, indent=2), encoding='utf-8')
 
-    plan = R / 'PLAN_CLIP_JOINS_VRG.md'
+    plan = R / 'docs/investigations/PLAN_CLIP_JOINS_VRG.md'
     lines = plan.read_text(encoding='utf-8').splitlines()
     indices = [i for i, line in enumerate(lines) if line.startswith('Ngày:')]
     assert len(indices) == 1
@@ -84,7 +84,7 @@ def main():
         'Xem artifacts/10_vrg_pilot/status.json và SONICMASTER_DIARY.md.')
     plan.write_text('\n'.join(lines)+'\n', encoding='utf-8')
 
-    observations = R / 'OBSERVATIONS_REPRODUCE_SONICMASTER.md'
+    observations = R / 'docs/investigations/OBSERVATIONS_REPRODUCE_SONICMASTER.md'
     text = observations.read_text(encoding='utf-8')
     marker = '## Các thí nghiệm mở rộng sau reproduction'
     if marker not in text:

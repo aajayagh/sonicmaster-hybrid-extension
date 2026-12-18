@@ -152,8 +152,8 @@ lines+=['',
         '']
 report='\n'.join(lines)
 archive=O/'JOIN_PILOT_REPORT_SMOKE_2.md'
-if not archive.exists():shutil.copyfile(R/'JOIN_PILOT_REPORT.md',archive)
-(R/'JOIN_PILOT_REPORT.md').write_text(report,encoding='utf-8')
+if not archive.exists():shutil.copyfile(R/'docs/investigations/JOIN_PILOT_REPORT.md',archive)
+(R/'docs/investigations/JOIN_PILOT_REPORT.md').write_text(report,encoding='utf-8')
 (O/'REPORT_VI.md').write_text(report,encoding='utf-8')
 decision=read(A/'pilot_decision.json')
 decision.update(quantitative_analysis_complete=True,secondary_metrics_complete=True,whole_song_PQ='complete_verified_612_windows',whole_song_loudness='complete_72_streams',listening_pack='ready_24_trials_96_files',full_phase_complete=False,remaining='Detailed listening pending; overall smoke feedback only. No perceptual defect claim.')
@@ -175,4 +175,4 @@ fig.suptitle('12-source amplitude-only pilot | normal schedule | exploratory obs
 fig.tight_layout()
 fig.savefig(A/'plots/full12_overview.png',dpi=160)
 plt.close(fig)
-print('REPORT COMPLETE',R/'JOIN_PILOT_REPORT.md')
+print('REPORT COMPLETE',R/'docs/investigations/JOIN_PILOT_REPORT.md')

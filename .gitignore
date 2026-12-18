@@ -123,3 +123,14 @@ artifacts/10_extension/v5/**/out_wav/
 *token*
 *secret*
 kaggle.json
+
+# Local environments, credentials and presentation build files
+.venv/
+.env.*
+!.env.example
+.kaggle/
+*.nav
+*.snm
+*.vrb
+*.toc
+~$*
