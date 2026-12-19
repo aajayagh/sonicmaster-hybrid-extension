@@ -1,0 +1,32 @@
+\section{Introduction}
+\subsection{Problem statement}
+\paragraph{Definition.}
+Given a degraded stereo waveform $x$ and a restoration $s$ of the same excerpt produced by SonicMaster~\cite{sonicmaster}, we seek a waveform $y$ that preserves the musical content while correcting the damage. All three have two channels, a sampling rate of 44.1\,kHz and the same number of samples. A clean recording $c$ serves only as an evaluation reference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/signals.pdf}
+\caption{Mean power spectral density of excerpt 1027669, degradation 1, on a shared scale. The input and the two processed signals come from the same time interval.}
+\label{fig:signals}
+\end{figure}
+
+\paragraph{Applications and challenges.}
+In Fig.~\ref{fig:signals}, the input loses energy above 4\,kHz. Boosting a missing band can amplify noise. A generative model can fill the gap, but it may also alter the attack of a note. We therefore evaluate both spectral structure and signal level.
+
+\paragraph{Research scope.}
+We ask two questions. Does replacing V3's fallback with V4 improve spectral similarity? Does adding one mastering stage reduce level error without degrading spectral similarity? The post-processor receives no degradation label or clean target. SonicMaster may receive a task-specific prompt, so this restriction applies only downstream of the teacher.
+
+\subsection{Literature review}
+\paragraph{Signal processing and learned controls.}
+A parametric equalizer changes gain in a few frequency bands. Differentiable effects allow a controller to predict interpretable parameters from an audio example~\cite{steinmetz}. The V3 equalizer fits a new spectral shape for each excerpt~\cite{v3record}. A trained controller predicts its settings in one pass. Both depend on the signal retaining useful energy in the affected bands.
+
+\paragraph{Learned filtering and reconstruction.}
+DeepFilterNet combines nearby complex coefficients to enhance speech~\cite{deepfilter}. Band-split RNNs divide the spectrum into regions and exchange information across frequency and time for music separation~\cite{bsrnn}. Both motivate using local structure in the input. SonicMaster uses a text-conditioned flow model to restore music~\cite{sonicmaster}. A generated waveform can supply missing frequencies, yet its phase need not coincide with that of the original. This makes direct averaging risky.
+
+\subsection{Contributions}
+A better fallback can mask a loss from mastering. We isolate these two changes in a paired experiment.
+\begin{itemize}
+\item We reuse the Hybrid-V3 acceptance rule to choose between a fitted signal-processing path and the Hybrid-V4-8 A1 neural path.
+\item We place the same D028 controller after each path and retain the corresponding unmastered outputs for a paired ablation.
+\item We report source-level uncertainty, level error and out-of-range peaks alongside spectral similarity, with a replayable stereo example.
+\end{itemize}

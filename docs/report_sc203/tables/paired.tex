@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Paired development results on 280 clips. $S$ is Mel-SSIM, $K$ is scaled Mel-KL, $L$ is absolute RMS error in dB and $P$ counts clips with a sample above full scale in magnitude. Bold and underline mark the best and second distinct values.}
+\label{tab:paired}\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Method & $S\ (\uparrow)$ & $K\ (\downarrow)$ & $L\ (\downarrow)$ & $P\ (\downarrow)$\\\midrule
+Input & 0.7852 & 5.0618 & 9.0263 & \best{0}\\
+SonicMaster (A0) & 0.6064 & 1.1033 & \best{2.0832} & \best{0}\\
+D028 on input & 0.7883 & 4.4953 & 7.6245 & 125\\
+\addlinespace[2pt]
+V3 & 0.7299 & 1.0565 & 2.0905 & \second{69}\\
+V4 & 0.8225 & \best{0.9064} & 2.1825 & 135\\
+\addlinespace[2pt]
+V3 + D028 & 0.7283 & 1.3326 & 2.1661 & 198\\
+V4 + D028 & 0.8197 & 1.1977 & \second{2.0904} & 170\\
+\addlinespace[2pt]
+Routing only & \best{0.8263} & \second{0.9506} & 2.1931 & 137\\
+Routing + D028 & \second{0.8244} & 1.2034 & 2.1253 & 165\\
+\bottomrule\end{tabular*}
+\end{table}

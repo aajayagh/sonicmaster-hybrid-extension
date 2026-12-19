@@ -1,0 +1,23 @@
+\begin{table}[t]
+\caption{Earlier experiments on separate panels~\cite{drecord,v3record}. In A, all three metrics cover 6,720 clips. In B, a win means a lower mean proxy error for one degradation type. Bold and underline indicate the best and next distinct values within each panel.}
+\label{tab:prior}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\multicolumn{4}{@{}l}{\textbf{A}\quad V3 confirmation, 6,720 clips}\\[2pt]
+Method & $\SSM\ (\uparrow)$ & $\KL\ (\downarrow)$ & PQ $(\uparrow)$\\
+\midrule
+SonicMaster (A0) & 0.6092 & \second{0.8839} & \second{7.7075}\\
+V3 with labels & \best{0.7192} & 0.8902 & \best{7.7098}\\
+V3 blind & \second{0.7118} & \best{0.8692} & 7.6275\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{B}\quad D028A validation, 12 songs and 19 degradation types}\\[2pt]
+Method & Mean gain $(\uparrow)$ & Median $(\uparrow)$ & Wins vs.\ input $(\uparrow)$\\
+\midrule
+Generic teacher & 1.90\% & \second{12.72\%} & 10\\
+EQ blend & \second{15.07\%} & 11.98\% & \second{13}\\
+EQ + M2, full & \best{17.05\%} & \best{13.35\%} & \second{13}\\
+EQ + M2, half & 11.30\% & 5.66\% & \best{14}\\
+\bottomrule
+\end{tabular*}
+\end{table}

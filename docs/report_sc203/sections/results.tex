@@ -1,0 +1,30 @@
+\subsection{Results and discussion}
+\subsubsection{Comparison experiments.}
+\input{tables/paired}
+Table~\ref{tab:paired} uses fresh renders of the same clips for every method. V3 denotes the blind rule with its original fallback. V4 denotes V4-8 A1. D028 alone applies the half-strength controller to the input. The rows with a plus sign apply that controller to the preceding method. The routing-only row uses Eq.~\eqref{eq:gate} with V4 as the fallback.
+
+\comparisonResult{}
+
+\paragraph{Replaying the routing decision.}
+\replayResult{}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/paired.pdf}
+\caption{Each dot averages seven variants of one song. Route uses V3 or V4. Final adds D028 to that choice. Diamonds and bars show means and 95\% source bootstrap intervals.}
+\label{fig:paired}
+\end{figure}
+
+\subsubsection{Ablation study.}
+\ablationResult{}
+Figure~\ref{fig:paired} shows the variation across songs. Positive changes favor the first method for Mel-SSIM. Negative changes favor it for Mel-KL and level error.
+
+\subsubsection{Where the system fails.}
+\failureResult{}
+For playback we attenuate all versions by a common factor to prevent overload.
+
+\input{tables/archive}
+\subsubsection{What the earlier experiments establish.}
+In the original V3 study, blind routing improved mean Mel-SSIM over the teacher but lost about 0.08 PQ points across 6,720 clips (Table~\ref{tab:prior}). In the earlier V4 development study, mean PQ relative to A0 changed by $+0.0200$ on 174 non-reverberant clips and $-0.2042$ on 106 reverberant clips~\cite{v4record}. The PQ changes suggest that spectral similarity alone gives an incomplete view of quality.
+
+On D028A validation, the mean relative reduction in error with full-strength EQ plus M2 was 17.05\%. Each of the 19 categories received equal weight. Half strength improved more categories (14 versus 13) with a lower mean gain (11.30\%). It increased error on darkness and all four room categories. These percentages describe D028 on degraded inputs. Table~\ref{tab:paired} isolates its effect after routing.

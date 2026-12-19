@@ -1,0 +1,45 @@
+\section{Approach}
+\subsection{Two candidates for one recording}
+The system makes one decision per clip (Fig.~\ref{fig:architecture}). Both paths receive the same pair $(x,s)$. We preserve the original pair for V3 and align a copy of $s$ to $x$ for V4. The system computes both paths during evaluation so that a change in routing cannot change the available comparison set.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/architecture}
+\caption{The V3 checks select one waveform. D028 then applies the same mastering procedure to either selection. The dashed arrow transmits a decision. The clean recording enters only after inference.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Hybrid-V3.}
+We first match the root mean square (RMS) level of the input to the teacher. A long-term spectral comparison initializes two shelving filters and six peaking filters. For the eight gains $g$, V3 minimizes a log-magnitude error, a divergence between Mel spectra and a gain penalty,
+\begin{equation}
+  J = J_{\rm spec}+10J_{\rm Mel}+0.01\lVert g\rVert_1.
+\end{equation}
+We optimize center frequencies, gains and quality factors in 250 Adam steps at a learning rate of 0.05, with gains bounded by $\pm18$\,dB. V3 applies a minimum-phase filter, then matches dynamics, stereo width and loudness to the teacher.
+
+For a missing band, the path changes. V3 estimates a frequency mask from the input and teacher spectra. If more than 12\% of bins up to 16\,kHz have a mask below 0.25, V3 fits the equalizer with frequency weights and takes the missing content from the teacher through a complementary spectral crossover.
+
+\subsection{From a fallback to a choice of restorers}
+Let $p$ be the V3 candidate. The V3-Blind rule compares $p$ with $s$. It measures a scaled Mel divergence $d_K$ and a distance $d_M$ between normalized modulation spectra. A separate guard trips when the teacher's RMS exceeds the input's by more than 24\,dB. The decision is
+\begin{equation}
+  b=\mathbf{1}\{ \text{guard clear},\ d_K\leq 1,\ d_M\leq 0.08 \}.
+  \label{eq:gate}
+\end{equation}
+The original blind path returns $p$ when $b=1$ and $s$ otherwise. We retain this output as the V3 control. Our routing-only output $z$ replaces $s$ in that fallback with the V4 estimate $q$. We choose one complete stereo signal to avoid cancellations that can occur when averaging phase-shifted waveforms.
+
+\paragraph{Hybrid-V4-8 A1.}
+Following the V4 replay protocol~\cite{v4record}, we estimate a single teacher delay by cross-correlation within $\pm512$ samples and pad exposed samples with zeros. A frozen V4-7c network processes the mid and side channels using a 2,048-point short-time Fourier transform with a 512-sample hop. It predicts complex multi-frame filters, a magnitude gate and a residual. A local head estimates teacher utility $u$ in four frequency regions with boundaries at 1, 4 and 12\,kHz over half-second windows.
+
+A1 interpolates the estimates onto the spectral grid and maps them to $w=\min(1,\max(0,(u-0.25)/0.50))$. Low values retain the filtered phase. High values favor the teacher phase. The same signal also modifies the magnitude gate and attenuates the residual. Eight-second chunks overlap by half their duration. We use the released overlap-add implementation to reconstruct $q$.
+
+\subsection{D028 equalization and mastering}
+The D028 handoff contains two 32-band equalizers. One estimates a global correction and the other follows spectral changes over time. They operate on 4,096-point spectra with a hop of 1,024 samples. Both act on the same waveform $z$, allowing us to average their outputs within this module.
+\begin{align}
+ z &= \begin{cases}p & b=1,\\q & b=0,\end{cases} &
+ e(z)&=\tfrac12\big(E_{\rm global}(z)+E_{\rm local}(z)\big),\\
+ v &= z+\tfrac12(e(z)-z), &
+ y&=M(v\,;\,\tfrac12 h(v)).
+ \label{eq:d028}
+\end{align}
+Here $h$ converts 99 waveform features into seven controls for overall gain, envelope, transients, stereo side gain and three spectral gains. $M$ applies those controls to the entire clip. Half strength acts twice, first on the equalization correction and then on the controls. Averaging the input with an already mastered output would implement a different transformation.
+
+We use the half-strength setting selected during the earlier D028 calibration~\cite{drecord}. We did not refit the weights or adjust the gates using the clean reference. Applying D028 to a signal that has already undergone restoration may repeat a correction. We therefore compare $y$ directly with $z$.

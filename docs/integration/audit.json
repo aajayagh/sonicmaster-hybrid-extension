@@ -1,0 +1,33 @@
+{
+  "clips": 280,
+  "sources": 40,
+  "observations": 2520,
+  "routes": {
+    "v3_d028": 122,
+    "v4_d028": 158
+  },
+  "prior_v3_non_A0": 121,
+  "changed_ids": [
+    "1150809_deg3"
+  ],
+  "fixed_prior_selection": {
+    "route_only": {
+      "ssim": 0.8262575133586593,
+      "kl1000": 0.9499389656152094,
+      "abs_rms_db": 2.194872527240268
+    },
+    "hybrid": {
+      "ssim": 0.8243492671123994,
+      "kl1000": 1.2030342374211094,
+      "abs_rms_db": 2.1295451029714285
+    }
+  },
+  "kl_increases": 193,
+  "largest_increase": "1383080_deg5",
+  "degradations": [
+    "mic",
+    "comp"
+  ],
+  "kl_before": 2.055088523775339,
+  "kl_after": 8.890729397535324
+}

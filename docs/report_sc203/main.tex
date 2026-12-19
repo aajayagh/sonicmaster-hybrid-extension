@@ -1,0 +1,39 @@
+% SC203, Group 8. pdfLaTeX / BibTeX, main file = main.tex.
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[utf8]{inputenc}
+\usepackage[T5,T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Routing and Mastering for Music Restoration with SonicMaster},
+ pdfauthor={Ngo Thao Anh, Nguyen Thai Bao, Le Quang Nhat},pdfsubject={SC203, Group 8}}
+\definecolor{ink}{HTML}{183455}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{A94718}
+\newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+\newcommand{\KL}{\ensuremath{K}}
+\newcommand{\SSM}{\ensuremath{S}}
+\newcommand{\RMS}{\ensuremath{L}}
+\newcommand{\second}[1]{\underline{#1}}
+\newcommand{\best}[1]{\textbf{#1}}
+\setlength{\emergencystretch}{1em}
+\newif\ifincludevfive
+\includevfivefalse % Change to \includevfivetrue after editing sections/v5.tex.
+\input{team}
+\input{measurements}
+\begin{document}
+\maketitle
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/approach}
+\ifincludevfive\input{sections/v5}\fi
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/conclusion}
+\bibliographystyle{splncs04}
+\bibliography{references}
+\end{document}
