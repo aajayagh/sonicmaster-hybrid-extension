@@ -1,0 +1,33 @@
+{
+  "study": "D023T2A",
+  "mode": "FULL",
+  "state": "PARTIAL_ERROR",
+  "core_complete": false,
+  "stages": {
+    "00 - resume and identity": "DONE",
+    "01 - dependency imports / offline LUFS": "DONE",
+    "02 - dataset manifest and numeric audit": "DONE",
+    "03 - repository and pinned weights": "DONE",
+    "04 - Oobleck and Transformer": "DONE",
+    "05 - objective metrics and controlled inference": "DONE",
+    "06 - load and validate T1B sensitivity policy": "DONE",
+    "07 - matched budget sweep": "DONE",
+    "08 - temporal and task controller calibration": "DONE",
+    "09 - locked validation": "ERROR",
+    "10 - optional long-form 90s": "SKIPPED",
+    "11 - release restoration models": "SKIPPED",
+    "12 - CLAP / FAD": "SKIPPED",
+    "13 - AudioBox PQ": "SKIPPED",
+    "14 - targeted track-paired bootstrap": "SKIPPED",
+    "15 - blind WAVs": "SKIPPED"
+  },
+  "errors": [
+    {
+      "stage": "09 - locked validation",
+      "error": "KeyError('small_room')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/ipykernel_23/4089630806.py\", line 93, in run_stage\n    remaining(180);exec(compile(source,f'<{STUDY}:{name}>','exec'),globals());STAGES[name]='DONE';save_now();print('[STAGE DONE]',name,flush=True)\n                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<D023T2A:09 - locked validation>\", line 16, in <module>\n  File \"<D023T2A:02 - dataset manifest and numeric audit>\", line 77, in evaluation_loop\n  File \"<D023T2A:02 - dataset manifest and numeric audit>\", line 49, in evaluate_case\n  File \"<D023T2A:05 - objective metrics and controlled inference>\", line 236, in evaluate22\n  File \"<D023T2A:05 - objective metrics and controlled inference>\", line 66, in evaluate\nKeyError: 'small_room'\n"
+    }
+  ],
+  "optional_incomplete": [],
+  "elapsed_s": 5437.7352473
+}

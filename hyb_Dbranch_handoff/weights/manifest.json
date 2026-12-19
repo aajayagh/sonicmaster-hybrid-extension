@@ -1,0 +1,45 @@
+{
+  "weights": [
+    {
+      "file": "weights/eq_models.pt",
+      "bytes": 135261,
+      "sha256": "fb8bb8b82dc542b344159419a32060196b55cb3a42cbc391890ed8aca385072b",
+      "source": "D025EQ1_FULL_Reports.zip; byte-identical to D028 embedded checkpoint"
+    },
+    {
+      "file": "weights/master_controller.pt",
+      "bytes": 71257,
+      "sha256": "6560acc7339ae91427dbbde98822e93fc9bf328ab1c55cf48ef9cdcf4a4036c8",
+      "source": "D025M1_FULL_Reports.zip; byte-identical to D028 embedded checkpoint"
+    },
+    {
+      "file": "weights/R3_WAVE.pt",
+      "bytes": 761471,
+      "sha256": "3f3d303e71f007035e957c965bca680ecd5a17514aa2dcede23287beb9f656c4",
+      "source": "D028A_WRP_REQUIRED_CHECKPOINTS.zip"
+    },
+    {
+      "file": "weights/KVAE_ONLY_ADAPTER.pt",
+      "bytes": 762355,
+      "sha256": "e91087036206aba1506495c30aaee122b5b29c2342e21a44669cfd8cd59d219c",
+      "source": "D028A_WRP_REQUIRED_CHECKPOINTS.zip"
+    },
+    {
+      "file": "weights/RESIDUAL_FLOW.pt",
+      "bytes": 762283,
+      "sha256": "0258937480ebb26264e28327741572e32f517ce6c10b4ea8cdd3fcd5ee7b0b34",
+      "source": "SonicMaster_D013C_v2_FULL32_Checkpoints.zip"
+    },
+    {
+      "file": "weights/R9_ONLY_MULTI.pt",
+      "bytes": 762155,
+      "sha256": "cff2f36ce18cf9fc451bac7f7c6c7854f99d0fc98f494c3734018a881a6d9740",
+      "source": "D013C2_FULL32_Checkpoints.zip"
+    }
+  ],
+  "missing": [
+    "D025CL1/expert_weights.pt",
+    "D025R1/expert_weights.pt"
+  ],
+  "note": "Only exact recovered original bytes. No generated replacement weights."
+}

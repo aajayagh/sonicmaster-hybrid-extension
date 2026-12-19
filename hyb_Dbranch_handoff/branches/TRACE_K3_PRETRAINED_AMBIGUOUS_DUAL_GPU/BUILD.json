@@ -1,0 +1,26 @@
+{
+  "code_id": "43ef356d1325af687c39434e79eb1de18bdd802348a95ea1b6e59be316cb458b",
+  "members": {
+    "asset_contract.json": "44af6315e2f54fa9bc0ffed72820c0ec4447693f672f38bc97719a4b6af5b2fb",
+    "bootstrap.py": "73b8596542a2c9e2253c85e721f2cbe89f9b7149c81e07a58e100649931ed352",
+    "c1r_history.csv": "f53ba7d42ba3167e95c9814a773e6e9897a87304b85eeba8a7530b73242fe525",
+    "codec.py": "5454ef150d2db1b87faadcb16a89125f2d556330da53cc2a9c0694ddbd86d66c",
+    "common.py": "3aa9c95d7a20c91615cf770b038c63a199d38a2874d155b9bde00f0b5de4845f",
+    "data_contract.py": "6791c5fa5b0f8827d81e53402efd8be5832d170ce6fe1c29fb34aa59dc5c76f3",
+    "frozen_panel.json": "5ef104e868c751729dd167e1813687e47e60cde012ee4008af060712813c0729",
+    "history_provenance.json": "7fcae01282ee347cb5ba907ddef8ac80f3ffcc85cc018f4a951c318bb3519726",
+    "k01_history.csv": "5733e143d9d76c13c184c2c30d6faf8aadef67a8ab2df09c84d8600ef0d40d8e",
+    "k2_history.csv": "ebda61c105c5a73b110cfd1fa4e39d24b19e9f9d1869eb1ec9dee612b8ac1157",
+    "k3.py": "58fbfc7e55b3759fc2bdc250d162c98d0bb6a0bc51a70fec7b734153d32795af",
+    "launch_k3.py": "2f686b43b12418a24cf099c7477e4dc6319210eaa3ca9c43b1bf522d402a7b7d",
+    "m19_contract.json": "aab16dbc4724cde871f31dbfe8bdfd7b56955b7910a3ab29a2050821e6e89825",
+    "physics.py": "155e4d7a169db3bfe761218d1f3ca832859f642fd998d4bd7dc8b67cb0ae531c",
+    "publish_next.py": "1102dd900b56c6a01b243107c8a5995d968c8149ec9266265fc187fb98280500",
+    "r64_generator.py": "851b88705e838fdf165088f4538fbd2fa27381a2cc2defe8b53d839a3cc841c4",
+    "reference_contract_b2.json": "2dc83c81f871191e4a347c665bf69f25bbc1276680d4edbdfe293914e4b59b94",
+    "scientific_sources.py": "af8bd216c8d3c7225bf80ea0fe96c044c0c5a85d7b4a51e49a89ee591cc9a67c",
+    "store.py": "1528d1b2de158f7dbde7827c6d2d454a6a1aeb728506a3adeaba6b20fb2f1970",
+    "study.py": "0107a5062bdd0a94a2e486ef50188cacf6b17617632fe9bd2dc7840fa492e637",
+    "trace_b2.py": "b6234bb462226d0d4c704bc9ef6ebdb53d32b79d76fc842abbfabdb081bba33a"
+  }
+}

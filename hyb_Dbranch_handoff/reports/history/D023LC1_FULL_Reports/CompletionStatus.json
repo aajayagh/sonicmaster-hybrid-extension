@@ -1,0 +1,26 @@
+{
+  "study": "D023LC1",
+  "mode": "FULL",
+  "state": "FULL_COMPLETE",
+  "core_complete": true,
+  "stages": {
+    "00 - resume and identity": "DONE",
+    "01 - dependency imports / offline LUFS": "DONE",
+    "02 - dataset manifest and numeric audit": "DONE",
+    "03 - repository and pinned weights": "DONE",
+    "04 - Oobleck and Transformer": "DONE",
+    "05 - objective metrics and controlled inference": "DONE",
+    "06 - original room plan, network and old loss": "DONE",
+    "07 - equal-step training and calibration lock": "DONE",
+    "08 - locked stereo dereverb validation": "DONE",
+    "09 - optional 90s room audit": "DONE",
+    "11 - release restoration models": "DONE",
+    "12 - CLAP / FAD": "DONE",
+    "13 - AudioBox PQ": "DONE",
+    "14 - targeted track-paired bootstrap": "DONE",
+    "15 - blind WAVs": "DONE"
+  },
+  "errors": [],
+  "optional_incomplete": [],
+  "elapsed_s": 3447.9245219390004
+}

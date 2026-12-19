@@ -1,0 +1,175 @@
+NOTEBOOK 01_TRACE_C0A_GPU1.ipynb
+[CONFIG] {'STUDY': 'C0', 'JOB_ID': 0, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': True, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[RUN ID] 0a35863672c1fb58d2a1c6b0378ee7252dc5da7efe3de9a8a8fb58c3f3a9e7a3 resume= True remote= False
+[C0] 0 1 7 brightness
+[C0] 0 2 7 airiness
+[C0] 0 3 7 small_room
+[C0] 0 4 7 clipping
+[C0] 0 5 7 mono
+[C0] 0 6 7 mixed3
+[C0] 0 7 7 clean
+[LOCAL SNAPSHOT] 1797315546333357532_8.zip remote wait=0
+[COMPLETE] /mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J0_9f935a56d506_d1d1cf8b_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J0_9f935a56d506_d1d1cf8b_reports.zip
+NOTEBOOK_PASS 01_TRACE_C0A_GPU1.ipynb
+NOTEBOOK 02_TRACE_C0B_GPU2.ipynb
+[CONFIG] {'STUDY': 'C0', 'JOB_ID': 1, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': True, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[RUN ID] dcfeee0af2686c918df833676352eb48a77c1c8f25585a91ef952efe8198a604 resume= True remote= False
+[C0] 1 1 7 brightness
+[C0] 1 2 7 airiness
+[C0] 1 3 7 small_room
+[C0] 1 4 7 clipping
+[C0] 1 5 7 mono
+[C0] 1 6 7 mixed3
+[C0] 1 7 7 clean
+[LOCAL SNAPSHOT] 1797315559114753584_8.zip remote wait=0
+[COMPLETE] /mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J1_b1f443183e4d_5150e22f_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J1_b1f443183e4d_5150e22f_reports.zip
+NOTEBOOK_PASS 02_TRACE_C0B_GPU2.ipynb
+NOTEBOOK 03_TRACE_C0C_GPU3.ipynb
+[CONFIG] {'STUDY': 'C0', 'JOB_ID': 2, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': False, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[RUN ID] b589661dd8d2d4345f897dc9b7d096bab3b71f0d9296d1418d9492ec85b86929 resume= True remote= False
+[C0] 2 1 14 brightness
+[C0] 2 2 14 brightness
+[C0] 2 3 14 airiness
+[C0] 2 4 14 airiness
+[C0] 2 5 14 small_room
+[C0] 2 6 14 small_room
+[C0] 2 7 14 clipping
+[C0] 2 8 14 clipping
+[C0] 2 9 14 mono
+[C0] 2 10 14 mono
+[C0] 2 11 14 mixed3
+[C0] 2 12 14 mixed3
+[C0] 2 13 14 clean
+[C0] 2 14 14 clean
+[LOCAL SNAPSHOT] 1797315576981117867_15.zip remote wait=0
+[COMPLETE] /mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J2_eed30a0d760f_c0ad3169_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_C0_SYNTHETIC_J2_eed30a0d760f_c0ad3169_reports.zip
+NOTEBOOK_PASS 03_TRACE_C0C_GPU3.ipynb
+NOTEBOOK 04_TRACE_B3A_GPU4.ipynb
+[CONFIG] {'STUDY': 'B3', 'JOB_ID': 3, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': False, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[RUN ID] 577cbc676ea043a99e1e1d834b10523d01b7354794e70995b73e645018adf561 resume= True remote= False
+[TRAIN] DIRECT 1 2 loss 0.51887 sec 0.3
+[TRAIN] DIRECT 2 2 loss 0.0558 sec 0.4
+[LOCAL SNAPSHOT] 1797315590115595235_3.zip remote wait=0
+[TRAIN] OPERATOR 1 2 loss 0.75467 sec 0.1
+[TRAIN] OPERATOR 2 2 loss 0.07432 sec 0.2
+[LOCAL SNAPSHOT] 1797315590389308288_5.zip remote wait=0
+[TRAIN] UNIFIED 1 2 loss 0.76442 sec 0.1
+[TRAIN] UNIFIED 2 2 loss 0.09152 sec 0.3
+[LOCAL SNAPSHOT] 1797315590755951715_7.zip remote wait=0
+[B3 M19] 1 14 brightness
+[B3 M19] 2 14 brightness
+[B3 M19] 3 14 airiness
+[B3 M19] 4 14 airiness
+[B3 M19] 5 14 small_room
+[B3 M19] 6 14 small_room
+[B3 M19] 7 14 clipping
+[B3 M19] 8 14 clipping
+[B3 M19] 9 14 mono
+[B3 M19] 10 14 mono
+[B3 M19] 11 14 mixed3
+[B3 M19] 12 14 mixed3
+[B3 M19] 13 14 clean
+[B3 M19] 14 14 clean
+[LOCAL SNAPSHOT] 1797315596195796894_25.zip remote wait=0
+[COMPLETE] /mnt/data/trace_next_build/finalqa/TRACE_B3_SYNTHETIC_J3_8f77fec0b098_be899b64_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_B3_SYNTHETIC_J3_8f77fec0b098_be899b64_reports.zip
+NOTEBOOK_PASS 04_TRACE_B3A_GPU4.ipynb
+NOTEBOOK 05_TRACE_B3B_GPU5.ipynb
+[CONFIG] {'STUDY': 'B3', 'JOB_ID': 4, 'SEED': 83, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': False, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[RUN ID] 15972053adb34d9b43b21f04059131c36a3f2dbba5ef5f58e4a90b448a22a3a4 resume= True remote= False
+[TRAIN] DIRECT 1 2 loss 0.15944 sec 0.2
+[TRAIN] DIRECT 2 2 loss 0.19654 sec 0.2
+[LOCAL SNAPSHOT] 1797315604228273274_3.zip remote wait=0
+[TRAIN] OPERATOR 1 2 loss 0.26707 sec 0.1
+[TRAIN] OPERATOR 2 2 loss 0.30394 sec 0.1
+[LOCAL SNAPSHOT] 1797315604353110960_5.zip remote wait=0
+[TRAIN] UNIFIED 1 2 loss 0.28885 sec 0.1
+[TRAIN] UNIFIED 2 2 loss 0.3253 sec 0.1
+[LOCAL SNAPSHOT] 1797315604514597774_7.zip remote wait=0
+[B3 M19] 1 14 brightness
+[B3 M19] 2 14 brightness
+[B3 M19] 3 14 airiness
+[B3 M19] 4 14 airiness
+[B3 M19] 5 14 small_room
+[B3 M19] 6 14 small_room
+[B3 M19] 7 14 clipping
+[B3 M19] 8 14 clipping
+[B3 M19] 9 14 mono
+[B3 M19] 10 14 mono
+[B3 M19] 11 14 mixed3
+[B3 M19] 12 14 mixed3
+[B3 M19] 13 14 clean
+[B3 M19] 14 14 clean
+[LOCAL SNAPSHOT] 1797315609282976412_25.zip remote wait=0
+[COMPLETE] /mnt/data/trace_next_build/finalqa/TRACE_B3_SYNTHETIC_J4_2c58e5cd68e7_69d58760_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_B3_SYNTHETIC_J4_2c58e5cd68e7_69d58760_reports.zip
+NOTEBOOK_PASS 05_TRACE_B3B_GPU5.ipynb
+NOTEBOOK 06_TRACE_C0_B3_MERGE_CPU.ipynb
+[CONFIG] {'STUDY': 'MERGE', 'JOB_ID': -1, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'BANK_OVERRIDE': '', 'RUN_PERCEPTUAL': False, 'UPDATES': 1500, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'CODE_ID': '2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807', 'SYNTH_UPDATES': 2}
+[RUNTIME SHA PASS] 2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807
+[JOB VERIFIED] 0 7 42
+[JOB VERIFIED] 1 7 42
+[JOB VERIFIED] 2 14 244
+[JOB VERIFIED] 3 14 84
+[JOB VERIFIED] 4 14 84
+[MERGE COMPLETE] 496 /mnt/data/trace_next_build/finalqa/TRACE_C0_B3_SYNTHETIC_MERGED_reports.zip
+/mnt/data/trace_next_build/finalqa/TRACE_C0_B3_SYNTHETIC_MERGED_reports.zip
+NOTEBOOK_PASS 06_TRACE_C0_B3_MERGE_CPU.ipynb

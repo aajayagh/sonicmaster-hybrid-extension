@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-19",
+  "notebooks_and_catalog_sha256_verified": 157,
+  "python_syntax_verified": 101,
+  "historical_source_archives_crc_checked": 90,
+  "copied_historical_aggregate_folders": 65,
+  "trace_source_releases": 11,
+  "trace_report_archives_verified": 7,
+  "main_document_relative_links": "PASS",
+  "gitignore_unintended_ignored_files": 0,
+  "common_literal_credential_pattern_matches": 0,
+  "limits": [
+    "No runtime GPU tests or checkpoint inference parity in preparation environment",
+    "No comprehensive license or secret review",
+    "Original experts D025CL1/R1 missing binaries; IFM/TRACE not complete",
+    "No GitHub upload",
+    "No new experimental results"
+  ]
+}

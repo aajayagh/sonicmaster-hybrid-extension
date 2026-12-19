@@ -1,0 +1,29 @@
+{
+  "code_id": "2982bca09848f8bf2ec12aa97e7d794a63a669f284e9785f10efdff96ddb3807",
+  "files": {
+    "asset_contract.json": "44af6315e2f54fa9bc0ffed72820c0ec4447693f672f38bc97719a4b6af5b2fb",
+    "b3.py": "46e407274d0f70554cda5d4e48df71b98830c6655d1dd11a957729182017f9ba",
+    "bootstrap.py": "73b8596542a2c9e2253c85e721f2cbe89f9b7149c81e07a58e100649931ed352",
+    "c0.py": "1140b87413fe1311bcb21280c54c6d631a389ac87f1ae767251e9c3517856238",
+    "common.py": "3aa9c95d7a20c91615cf770b038c63a199d38a2874d155b9bde00f0b5de4845f",
+    "data_contract.py": "6791c5fa5b0f8827d81e53402efd8be5832d170ce6fe1c29fb34aa59dc5c76f3",
+    "m19_contract.json": "aab16dbc4724cde871f31dbfe8bdfd7b56955b7910a3ab29a2050821e6e89825",
+    "merge_next.py": "244bd5fa7b2db2d106b36f6d15265f467b1c18612abc12dd348c239f71d70be8",
+    "next_common.py": "4fefac3562327a7450a98ddd7653ddcdf0729983de9e8237c5efe79bede17fd1",
+    "post.py": "0620d389ac03446aa06cd5b508f0b694f7428ec4d21a37fbdfc7a9b4c2d27ddf",
+    "publish_next.py": "1102dd900b56c6a01b243107c8a5995d968c8149ec9266265fc187fb98280500",
+    "r64_generator.py": "851b88705e838fdf165088f4538fbd2fa27381a2cc2defe8b53d839a3cc841c4",
+    "reference_contract_b2.json": "2dc83c81f871191e4a347c665bf69f25bbc1276680d4edbdfe293914e4b59b94",
+    "runner_next.py": "da8f154adcfd4677e8849248e11031777a68667e3943fa99c453ddac3e4b3931",
+    "scientific_sources.py": "af8bd216c8d3c7225bf80ea0fe96c044c0c5a85d7b4a51e49a89ee591cc9a67c",
+    "trace_b2.py": "7ca84014a815a629d120895be3dae2744a12a513906332785a0a962b694d8b3d"
+  },
+  "notebooks": [
+    "01_TRACE_C0A_GPU1.ipynb",
+    "02_TRACE_C0B_GPU2.ipynb",
+    "03_TRACE_C0C_GPU3.ipynb",
+    "04_TRACE_B3A_GPU4.ipynb",
+    "05_TRACE_B3B_GPU5.ipynb",
+    "06_TRACE_C0_B3_MERGE_CPU.ipynb"
+  ]
+}

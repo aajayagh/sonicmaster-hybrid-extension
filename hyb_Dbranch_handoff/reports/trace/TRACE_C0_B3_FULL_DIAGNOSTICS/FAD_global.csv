@@ -1,0 +1,9 @@
+cohort,method,cases,FAD_CLAP
+severity2+clean,GT,264,0.0
+severity2+clean,COPY44,264,0.049467147177157056
+severity2+clean,SM_GENERIC,264,0.24595112768045302
+severity2+clean,SM_SPECIFIC,264,0.22467624745520287
+severity2_degraded,GT,252,0.0
+severity2_degraded,COPY44,252,0.05201456128835569
+severity2_degraded,SM_GENERIC,252,0.2449877237807837
+severity2_degraded,SM_SPECIFIC,252,0.22425977777077777

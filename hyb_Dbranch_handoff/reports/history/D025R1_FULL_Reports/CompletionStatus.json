@@ -1,0 +1,29 @@
+{
+  "study": "D025R1",
+  "mode": "FULL",
+  "state": "FULL_COMPLETE",
+  "core_complete": true,
+  "stages": {
+    "00 - resume and identity": "DONE",
+    "00b - input preflight": "DONE",
+    "01 - dependency imports / offline LUFS": "DONE",
+    "02 - dataset manifest and numeric audit": "DONE",
+    "03 - repository and pinned weights": "DONE",
+    "04 - Oobleck and Transformer": "DONE",
+    "05 - objective metrics and controlled inference": "DONE",
+    "06 - expert architecture and frozen case plan": "DONE",
+    "07 - train specialist": "DONE",
+    "08 - calibration and policy lock": "DONE",
+    "09 - locked validation": "DONE",
+    "10 - longform audit": "DONE",
+    "11 - release models": "DONE",
+    "12 - CLAP / FAD": "DONE",
+    "13 - AudioBox PQ": "DONE",
+    "14 - paired statistics": "DONE",
+    "15 - blind samples": "DONE",
+    "16 - export specialist checkpoint": "DONE"
+  },
+  "errors": [],
+  "optional_incomplete": [],
+  "elapsed_s": 4035.8584979120005
+}

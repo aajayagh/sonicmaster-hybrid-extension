@@ -1,0 +1,98 @@
+[
+  {
+    "archive": "SonicMaster_D027_IFM_All6.zip",
+    "sha256": "1cb562f8601eeba7dfc5814ddd802e0d8cb8904799b2f8b8c5d2687e7c47007a",
+    "crc_ok": true,
+    "folder": "branches/IFM",
+    "included": 7,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_A_5GPU.zip",
+    "sha256": "4af9eb52635290433e91b3affaa93593125456643cd16e108393b367ac07c352",
+    "crc_ok": true,
+    "folder": "branches/TRACE_A_5GPU",
+    "included": 20,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_B2_5GPU.zip",
+    "sha256": "dc278c8fc9fa3c1e1e025149df962cf9f06b3abe160c1d8f87f29a3b1ec8b948",
+    "crc_ok": true,
+    "folder": "branches/TRACE_B2_5GPU",
+    "included": 13,
+    "excluded_binary_or_nested_archives": [
+      "SYNTHETIC_QA_REPORTS.zip"
+    ]
+  },
+  {
+    "archive": "D027_TRACE_B2_POST_M19_REEVAL_V4_5GPU.zip",
+    "sha256": "05ba75cd380f1e8ac1ea65244a8041dafbe58bde7fcb264d3e0f61199f2dee50",
+    "crc_ok": true,
+    "folder": "branches/TRACE_B2_POST_M19_REEVAL_V4_5GPU",
+    "included": 9,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_B_5GPU.zip",
+    "sha256": "2413eb8cfa1ffab28f40a512c565ddbb2ad6ee8638e29bbb46c66721d28e7ffd",
+    "crc_ok": true,
+    "folder": "branches/TRACE_B_5GPU",
+    "included": 15,
+    "excluded_binary_or_nested_archives": [
+      "B0_SYNTHETIC_REPORTS.zip"
+    ]
+  },
+  {
+    "archive": "D027_TRACE_C0_B3_5GPU.zip",
+    "sha256": "16b5bd41741afcff0e1305340d7637b31b07795e995ec403258b99d52df1593a",
+    "crc_ok": true,
+    "folder": "branches/TRACE_C0_B3_5GPU",
+    "included": 27,
+    "excluded_binary_or_nested_archives": [
+      "SYNTHETIC_QA_MERGED_reports.zip"
+    ]
+  },
+  {
+    "archive": "D027_TRACE_C1R_ORACLE_PROJECTION_DUAL_GPU.zip",
+    "sha256": "635b69ffe85b6e7112b3b49b39424440133d3d820e3a828607edb4b90bc24ac5",
+    "crc_ok": true,
+    "folder": "branches/TRACE_C1R_ORACLE_PROJECTION_DUAL_GPU",
+    "included": 13,
+    "excluded_binary_or_nested_archives": [
+      "TRACE_C1R_A_MATH_SYNTHETIC_reports.zip"
+    ]
+  },
+  {
+    "archive": "D027_TRACE_C1_LRR_5GPU.zip",
+    "sha256": "a8102aece043742a81cd59c0227a14b3593712ea77f2fa6ff640c0be3999d715",
+    "crc_ok": true,
+    "folder": "branches/TRACE_C1_LRR_5GPU",
+    "included": 26,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_C2A_CONSTRAINED_DISTRIBUTION_DUAL_GPU.zip",
+    "sha256": "e656d0b77c72f2b9b1bd08211a4d2ab2e451e25595d33142444f81a541cef8b3",
+    "crc_ok": true,
+    "folder": "branches/TRACE_C2A_CONSTRAINED_DISTRIBUTION_DUAL_GPU",
+    "included": 22,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_K3_PRETRAINED_AMBIGUOUS_DUAL_GPU.zip",
+    "sha256": "0ab9e8afc2ba7f495e2d49dc74eb13ae92dc66c52d9a6c69cb52e36746f9fee0",
+    "crc_ok": true,
+    "folder": "branches/TRACE_K3_PRETRAINED_AMBIGUOUS_DUAL_GPU",
+    "included": 26,
+    "excluded_binary_or_nested_archives": []
+  },
+  {
+    "archive": "D027_TRACE_K_NATIVE_FLOW_DUAL_GPU.zip",
+    "sha256": "b7a51316aa7b7e3fde2c6f3cabf9b0fd2e13c0a7d8584cf5a6747b96ed4f6492",
+    "crc_ok": true,
+    "folder": "branches/TRACE_K_NATIVE_FLOW_DUAL_GPU",
+    "included": 22,
+    "excluded_binary_or_nested_archives": []
+  }
+]

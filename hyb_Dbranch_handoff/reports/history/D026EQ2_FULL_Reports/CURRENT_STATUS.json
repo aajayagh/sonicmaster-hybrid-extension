@@ -1,0 +1,11 @@
+{
+  "study": "D026EQ2",
+  "stage": "VALIDATION",
+  "done": 198,
+  "total": 198,
+  "percent": 100.0,
+  "elapsed_seconds": 106.91,
+  "eta_seconds": 0.0,
+  "resumed": 174,
+  "eta_scope": "current stage estimate, including observed checkpoint waits"
+}

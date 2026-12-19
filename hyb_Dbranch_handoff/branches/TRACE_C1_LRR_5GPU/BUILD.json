@@ -1,0 +1,29 @@
+{
+  "schema": "TRACE-C1-v1",
+  "code_id": "5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa",
+  "runtime_hashes": {
+    "asset_contract.json": "44af6315e2f54fa9bc0ffed72820c0ec4447693f672f38bc97719a4b6af5b2fb",
+    "c1.py": "42defcf4f988837a2764735d68107862d05191cfe01ad0224fee88afc74591cb",
+    "common.py": "3aa9c95d7a20c91615cf770b038c63a199d38a2874d155b9bde00f0b5de4845f",
+    "historical_m19.csv": "41ae06d7ccdba054c58dabc358bda2a2767af87bfecc4640ba78a14ce4b04568",
+    "historical_m19.json": "42c854993884bc99e1d7170dbf8036f698a2f30ef5bb4d42e16bfc4ce7687828",
+    "m19_contract.json": "aab16dbc4724cde871f31dbfe8bdfd7b56955b7910a3ab29a2050821e6e89825",
+    "merge_c1.py": "0a829152ddd609417c28e3be66d2a0fa2b4517c5deb61fb04b59d37a4521c86d",
+    "next_common.py": "efaefc3ec23f1eb7238c325003eb17927808515d24579fae6a2d11f6702602b1",
+    "post.py": "0620d389ac03446aa06cd5b508f0b694f7428ec4d21a37fbdfc7a9b4c2d27ddf",
+    "protocol_c1.py": "bb33dd1d5264106a40ffa62c325d80426fbedeeb0bd6664114164bcabb838717",
+    "publish_next.py": "1102dd900b56c6a01b243107c8a5995d968c8149ec9266265fc187fb98280500",
+    "r64_generator.py": "851b88705e838fdf165088f4538fbd2fa27381a2cc2defe8b53d839a3cc841c4",
+    "reference_contract_b2.json": "2dc83c81f871191e4a347c665bf69f25bbc1276680d4edbdfe293914e4b59b94",
+    "runner_c1.py": "00aaa609d601d44f461cc3dcff736846f94a9c767f0b9f5a50da5630b514267e",
+    "trace_b2.py": "7ca84014a815a629d120895be3dae2744a12a513906332785a0a962b694d8b3d"
+  },
+  "notebooks": [
+    "01_TRACE_C1_GPU1_SEED31.ipynb",
+    "02_TRACE_C1_GPU2_SEED59.ipynb",
+    "03_TRACE_C1_GPU3_SEED83.ipynb",
+    "04_TRACE_C1_GPU4_HOLDOUT_TEMPORAL.ipynb",
+    "05_TRACE_C1_GPU5_HOLDOUT_NONLINEAR.ipynb",
+    "06_TRACE_C1_MERGE_CPU.ipynb"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "source": "D025M1",
+  "source_identity": "8ec1559dcdff08efe7b94f6d42789d1040dda7a5840404b8ea3919141fc5527b",
+  "case_count": 72,
+  "copy_nmse_max_abs": 2.0408164463914247e-09,
+  "historical_not_rerun": true
+}

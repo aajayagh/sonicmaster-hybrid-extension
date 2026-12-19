@@ -1,0 +1,20 @@
+kind,published_input_error,published_SM_large_error,published_reduction_pct,source,note
+clarity,0.0238,0.0114,52.10084033613446,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+boominess,0.3601,0.0834,76.83976673146347,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+airiness,0.0049,0.0019,61.224489795918366,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+brightness,0.0143,0.0059,58.74125874125875,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+darkness,0.0893,0.0058,93.50503919372899,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+muddiness,0.456,0.0388,91.49122807017544,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+warmth,0.4345,0.0617,85.79976985040277,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+vocals,0.2525,0.0576,77.1881188118812,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+microphone,0.2393,0.0088,96.32260760551608,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+xband,0.1782,0.0358,79.91021324354658,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+small_room,0.4457,0.3663,17.81467354722907,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+big_room,0.4243,0.3726,12.184774923403259,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+mixed_room,0.5045,0.3935,22.00198216055499,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+real_room,0.4639,0.3109,32.98124595818064,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+compression,0.0496,0.0193,61.08870967741935,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+punch,0.12,0.0871,27.416666666666668,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+clipping,0.005122,0.001506,70.59742288168684,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+volume,0.1813,0.0468,74.18643132928847,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64
+destereo,0.4183,0.1058,74.70714797991872,https://arxiv.org/html/2508.03448v2,Tables 1/2; snippet; clipping unscaled; NOT comparable absolute to M19-R64

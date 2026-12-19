@@ -1,0 +1,21 @@
+TRACE-B2 POST + M19 REEVALUATION V4: ACTUAL EXECUTION QA
+All five exported GPU notebooks executed in SYNTHETIC mode on CPU with extracted input folders. The original source/metric contract remains unchanged.
+J0 exact report-pinned weights; J1-J4 deliberately modified synthetic weights with internally consistent manifests. Synthetic outputs are not real music performance results.
+
+[JOB QA PASS] 0 ORIGINAL_REPORT_PINNED_MEMBERS {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 1.0006953687913267e-07, 'original_NMSE_matches_all': True, 'original_pair_verified': True, 'replay_cases': 78, 'seconds': 9.026790435999828, 'train_updates': 0}
+[JOB QA PASS] 1 UNVERIFIED_ALTERNATE_ARTIFACT {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 9.304215098371316e-08, 'original_NMSE_matches_all': True, 'original_pair_verified': False, 'replay_cases': 78, 'seconds': 9.458147850999922, 'train_updates': 0}
+[JOB QA PASS] 2 UNVERIFIED_ALTERNATE_ARTIFACT {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 7.183915973207888e-08, 'original_NMSE_matches_all': True, 'original_pair_verified': False, 'replay_cases': 78, 'seconds': 16.289393322999786, 'train_updates': 0}
+[JOB QA PASS] 3 UNVERIFIED_ALTERNATE_ARTIFACT {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 9.062369232815115e-08, 'original_NMSE_matches_all': True, 'original_pair_verified': False, 'replay_cases': 78, 'seconds': 17.107059984000443, 'train_updates': 0}
+[JOB QA PASS] 4 UNVERIFIED_ALTERNATE_ARTIFACT {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 9.062369232815115e-08, 'original_NMSE_matches_all': True, 'original_pair_verified': False, 'replay_cases': 78, 'seconds': 8.509803592000026, 'train_updates': 0}
+
+[MERGE QA PASS] 3510 490
+
+[FULL REPORT PINS PASS] all 5 actual reports
+[CORRUPTION REJECTION PASS]
+[STALE SIDECAR EXACT MEMBERS PASS]
+[EXACT PRIORITY PASS]
+[CHANGED BEHAVIOR REEVALUATION PASS] {'m19_cases': 14, 'new_baseline_replay_max_abs_NMSE_error': 9.304215098371316e-08, 'original_NMSE_matches_all': False, 'original_pair_verified': False, 'replay_cases': 78, 'seconds': 11.695849790000466, 'train_updates': 0}
+[AMBIGUOUS ALTERNATES REJECTED PASS]
+
+FULL user reports: all five exact report pins validated. FULL user models and CUDA execution are not available locally. No claim of FULL benchmark success.
+The new reports are not compatible with old POST MERGE. V4 merge marks pooled main results EXPLORATORY if any main job uses unverified alternate artifacts.

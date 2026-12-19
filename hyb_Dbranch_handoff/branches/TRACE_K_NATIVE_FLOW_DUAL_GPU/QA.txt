@@ -1,0 +1,11 @@
+TRACE-K TECHNICAL QA — CPU SYNTHETIC ONLY
+Embedded notebook cells run end-to-end: both PASS.
+K01 synthetic: 12 cases / 176 records. K2 synthetic: 8 cases / 352 records.
+Both stages used two isolated concurrent CPU workers, not two actual GPUs.
+K2 trained four toy models, 3 updates/arm, 8 cached pairs.
+Transport forward/backward canary PASS for both toy latent geometries.
+Paired training draws, identical within-codec initialization, cross-codec waveform hashes verified by MERGE.
+K2 restored from both extracted worker snapshots in fresh working root; all metric values exactly identical; all four model state dicts strict-loaded and tensor-wise identical.
+Corrupted report rejected (SHA mismatch); nested extracted report verified.
+Historical reference tables sourced from original C0 and C1R reports; member hashes checked before extraction.
+LIMITS: no CUDA here; no actual R64 WAVs/ResearchBank weight files available. Actual codec APIs, pinned download, real data parity and T4 throughput require real Kaggle preflight. Remote private HF publish/readback not tested. Toy results must not be interpreted as codec quality or flow performance.

@@ -1,0 +1,722 @@
+[
+  {
+    "cache_id": "105a29d627ece7dcb8f78c06a49d3a",
+    "case": "D028E_song_054_clean",
+    "track": "song_054",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1319210879,
+    "worker": 0
+  },
+  {
+    "cache_id": "21c2084320adcc11f37b7fc145a24b",
+    "case": "D028E_song_061_clean",
+    "track": "song_061",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 3674220866,
+    "worker": 1
+  },
+  {
+    "cache_id": "3e02bfc62f3420d89df2498260dd75",
+    "case": "D028E_song_040_clean",
+    "track": "song_040",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 872820585,
+    "worker": 0
+  },
+  {
+    "cache_id": "469874580c9caf137118b301f94a9c",
+    "case": "D028E_song_001_clean",
+    "track": "song_001",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 494062185,
+    "worker": 1
+  },
+  {
+    "cache_id": "5c210f79a1b5f76f7c3083f254a503",
+    "case": "D028E_song_006_clean",
+    "track": "song_006",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 2854335174,
+    "worker": 0
+  },
+  {
+    "cache_id": "64d2dbfc70da95bc064365bb294707",
+    "case": "D028E_song_015_clean",
+    "track": "song_015",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 3146317445,
+    "worker": 1
+  },
+  {
+    "cache_id": "8582c59b2d8e7fe3cc62d1814c160b",
+    "case": "D028E_song_025_clean",
+    "track": "song_025",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 2262025226,
+    "worker": 0
+  },
+  {
+    "cache_id": "a9443a785f5f970676277a561fe6ad",
+    "case": "D028E_song_030_clean",
+    "track": "song_030",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 305430653,
+    "worker": 1
+  },
+  {
+    "cache_id": "b8254b7cb4df1f81a8c1bf21d1a4ca",
+    "case": "D028E_song_024_clean",
+    "track": "song_024",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 2356480855,
+    "worker": 0
+  },
+  {
+    "cache_id": "baa31bae2a9795847fad7ded1c71bb",
+    "case": "D028E_song_055_clean",
+    "track": "song_055",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1074253021,
+    "worker": 1
+  },
+  {
+    "cache_id": "c306f998e2c403c146151d589f74da",
+    "case": "D028E_song_064_clean",
+    "track": "song_064",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1909147706,
+    "worker": 0
+  },
+  {
+    "cache_id": "d65c2d4360f88ee4cfba95067747d3",
+    "case": "D028E_song_009_clean",
+    "track": "song_009",
+    "kind": "clean",
+    "components": [
+      "clean"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 3549359322,
+    "worker": 1
+  },
+  {
+    "cache_id": "16c45894deb296d7e1cf5bfff31115",
+    "case": "D028E_song_024_mixed_eq_dynamic",
+    "track": "song_024",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 343616470,
+    "worker": 0
+  },
+  {
+    "cache_id": "25a6f52b7389eab9dfdad14d9ac5bc",
+    "case": "D028E_song_040_mixed_eq_dynamic",
+    "track": "song_040",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 3180501167,
+    "worker": 1
+  },
+  {
+    "cache_id": "311400bd12ff50be189462e6d454ca",
+    "case": "D028E_song_055_mixed_eq_dynamic",
+    "track": "song_055",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 3995603101,
+    "worker": 0
+  },
+  {
+    "cache_id": "57425f0b4b769bbf29af6b560fd2d7",
+    "case": "D028E_song_054_mixed_eq_dynamic",
+    "track": "song_054",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 518399959,
+    "worker": 1
+  },
+  {
+    "cache_id": "663fa385553d3948891dfcf26fb959",
+    "case": "D028E_song_009_mixed_eq_dynamic",
+    "track": "song_009",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1144419861,
+    "worker": 0
+  },
+  {
+    "cache_id": "6a4b74ddfbd8760ee989c9f588651a",
+    "case": "D028E_song_061_mixed_eq_dynamic",
+    "track": "song_061",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 2921978507,
+    "worker": 1
+  },
+  {
+    "cache_id": "6d9415def66ee9a1d9867f3efb1b14",
+    "case": "D028E_song_001_mixed_eq_dynamic",
+    "track": "song_001",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 1539068364,
+    "worker": 0
+  },
+  {
+    "cache_id": "724bc56eb08dda4e94f5cd46e89187",
+    "case": "D028E_song_025_mixed_eq_dynamic",
+    "track": "song_025",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1653461497,
+    "worker": 1
+  },
+  {
+    "cache_id": "748951ad73b2ecd1a52bcb4717a548",
+    "case": "D028E_song_006_mixed_eq_dynamic",
+    "track": "song_006",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 2605708110,
+    "worker": 0
+  },
+  {
+    "cache_id": "86f743d9e3d2f387d3db5d496e594d",
+    "case": "D028E_song_015_mixed_eq_dynamic",
+    "track": "song_015",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 778405300,
+    "worker": 1
+  },
+  {
+    "cache_id": "97c7c948465e623785f75c67b4156a",
+    "case": "D028E_song_030_mixed_eq_dynamic",
+    "track": "song_030",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 4003595434,
+    "worker": 0
+  },
+  {
+    "cache_id": "ca3e111c5b263304988ee31558a8d4",
+    "case": "D028E_song_064_mixed_eq_dynamic",
+    "track": "song_064",
+    "kind": "mixed_eq_dynamic",
+    "components": [
+      "muddiness",
+      "compression"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 2571086561,
+    "worker": 1
+  },
+  {
+    "cache_id": "15d59d63d0d5775aa56d7a024a06f5",
+    "case": "D028E_song_030_mixed_level_stereo_clip",
+    "track": "song_030",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 2293067301,
+    "worker": 0
+  },
+  {
+    "cache_id": "35c490403dadac4a78e530694c22ef",
+    "case": "D028E_song_015_mixed_level_stereo_clip",
+    "track": "song_015",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 3513928335,
+    "worker": 1
+  },
+  {
+    "cache_id": "44cf71f6f0247774ba36234ddd52d4",
+    "case": "D028E_song_025_mixed_level_stereo_clip",
+    "track": "song_025",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1641047520,
+    "worker": 0
+  },
+  {
+    "cache_id": "58da6ff631bc5d1c56e5e0a35cf3c6",
+    "case": "D028E_song_024_mixed_level_stereo_clip",
+    "track": "song_024",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 1807234465,
+    "worker": 1
+  },
+  {
+    "cache_id": "61d52059b2d13dc847f55db80242fe",
+    "case": "D028E_song_055_mixed_level_stereo_clip",
+    "track": "song_055",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 3044399102,
+    "worker": 0
+  },
+  {
+    "cache_id": "6b96e53a1320e256b8bc969fa58445",
+    "case": "D028E_song_006_mixed_level_stereo_clip",
+    "track": "song_006",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 2482198872,
+    "worker": 1
+  },
+  {
+    "cache_id": "6e2230d48157d0384453224d09e00c",
+    "case": "D028E_song_040_mixed_level_stereo_clip",
+    "track": "song_040",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1656869761,
+    "worker": 0
+  },
+  {
+    "cache_id": "79a2d2e85f0efa5968a6bdcf7f25f9",
+    "case": "D028E_song_061_mixed_level_stereo_clip",
+    "track": "song_061",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1026271951,
+    "worker": 1
+  },
+  {
+    "cache_id": "b829b5106eeee8dc7ab58accd93d4d",
+    "case": "D028E_song_054_mixed_level_stereo_clip",
+    "track": "song_054",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 708181730,
+    "worker": 0
+  },
+  {
+    "cache_id": "bec9a62ed97b2bd68b1b32d939be3e",
+    "case": "D028E_song_009_mixed_level_stereo_clip",
+    "track": "song_009",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 558562369,
+    "worker": 1
+  },
+  {
+    "cache_id": "eff246e516ccebfbf1c997fa536ff8",
+    "case": "D028E_song_001_mixed_level_stereo_clip",
+    "track": "song_001",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1706388464,
+    "worker": 0
+  },
+  {
+    "cache_id": "f843558e8fc4cea74f3e5f7f94cc73",
+    "case": "D028E_song_064_mixed_level_stereo_clip",
+    "track": "song_064",
+    "kind": "mixed_level_stereo_clip",
+    "components": [
+      "volume",
+      "destereo",
+      "clipping"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1450601236,
+    "worker": 1
+  },
+  {
+    "cache_id": "08312893d2b29538c8621cabd6ead1",
+    "case": "D028E_song_009_mixed_room_vocals",
+    "track": "song_009",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 564009339,
+    "worker": 0
+  },
+  {
+    "cache_id": "2af2066899d68a6f4391d95edbba94",
+    "case": "D028E_song_055_mixed_room_vocals",
+    "track": "song_055",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1898985731,
+    "worker": 1
+  },
+  {
+    "cache_id": "38cfc3457f68ba77d84a9161897d5c",
+    "case": "D028E_song_025_mixed_room_vocals",
+    "track": "song_025",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 1514783189,
+    "worker": 0
+  },
+  {
+    "cache_id": "404fd382238b2bba891e0272bcd41a",
+    "case": "D028E_song_001_mixed_room_vocals",
+    "track": "song_001",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 3263783657,
+    "worker": 1
+  },
+  {
+    "cache_id": "4222b487d1dfb8bc72e76cbef3bc1b",
+    "case": "D028E_song_030_mixed_room_vocals",
+    "track": "song_030",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 3160195764,
+    "worker": 0
+  },
+  {
+    "cache_id": "5e254fc9ba6785275bf22ebcbdd6d9",
+    "case": "D028E_song_054_mixed_room_vocals",
+    "track": "song_054",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 1870012615,
+    "worker": 1
+  },
+  {
+    "cache_id": "7907b9b3aff86b270accd471c855ca",
+    "case": "D028E_song_006_mixed_room_vocals",
+    "track": "song_006",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1407994718,
+    "worker": 0
+  },
+  {
+    "cache_id": "bdf2c544c1ed2aab0d1120aff06fcc",
+    "case": "D028E_song_040_mixed_room_vocals",
+    "track": "song_040",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 363255682,
+    "worker": 1
+  },
+  {
+    "cache_id": "d8bd78d9d83c14605bc025d2f5b331",
+    "case": "D028E_song_061_mixed_room_vocals",
+    "track": "song_061",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 4128156025,
+    "worker": 0
+  },
+  {
+    "cache_id": "da879cdab6549144ffc03b5eb27aa8",
+    "case": "D028E_song_064_mixed_room_vocals",
+    "track": "song_064",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 1225125384,
+    "worker": 1
+  },
+  {
+    "cache_id": "e214c70b703a13ee77de8193b65901",
+    "case": "D028E_song_024_mixed_room_vocals",
+    "track": "song_024",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 3,
+    "seed": 3468901238,
+    "worker": 0
+  },
+  {
+    "cache_id": "efe2cbc7186adead1ecdc8a8d9e30e",
+    "case": "D028E_song_015_mixed_room_vocals",
+    "track": "song_015",
+    "kind": "mixed_room_vocals",
+    "components": [
+      "big_room",
+      "vocals"
+    ],
+    "partition": "validation",
+    "source": "NEW_90S_VALIDATION",
+    "severity": 2,
+    "seed": 4044085624,
+    "worker": 1
+  }
+]

@@ -1,0 +1,10 @@
+TRACE-C1R release QA — technical, not scientific results
+CODE_ID: 86c03a6b37a10934a9c1fd6ad2af68be3651b69e0f553779fc7a1a48ec0d3e3f
+PASS: actual exported GPU notebook code cells executed with MODE=SYNTHETIC, two separate simultaneous CPU processes, 2 updates each, 12 cases, 132 deduplicated metric rows, 11 methods; paired initialization and draw hashes, model strict load, full coverage, common waveform+oracle SHA parity.
+PASS: actual exported CPU notebook code cells executed with MODE=MATH, 20 restricted operator canaries.
+PASS: CPU math at 8 kHz and 44.1 kHz; identity/swap sensitivity collision, gain ambiguity, mono collision, exact projection consistency and nonexpansiveness, idempotence, intentionally mismatched gain. Restricted toy signals only.
+PASS: FULL shape (2,2,88200) CPU forward/backward for both matched arms and full dense clipping oracle (2,12,20), 186976 trainable params each. No CUDA in authoring environment.
+PASS: restored individual extracted snapshots into fresh work dir; resumed both final checkpoints at step 2; exact weight tensors and serialized weight files; exact data values of all 132 metric rows after sorting columns (column order can change), byte-exact summary, paired bootstrap and screen.
+PASS: altered report member rejected by SHA validation.
+PASS: added COPY_PROJECTED control before final release after synthetic technical result demonstrated why minnorm alone is insufficient.
+NOT RUN: actual Restoration64 CPU_R64 or PILOT, real WAV parity, GPU worker concurrency/utilization, real 300-step training, account-specific Kaggle quota, remote HF upload/readback, listening, generative prior or mastering. No scientific success claimed.

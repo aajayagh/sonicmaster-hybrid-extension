@@ -1,0 +1,62 @@
+{
+  "status": "COMPLETE",
+  "study": "D028D",
+  "cases": 612,
+  "metrics": 9180,
+  "perceptual_cases": 88,
+  "methods": [
+    "COPY",
+    "GT",
+    "E0_GENERIC",
+    "D028_EQ_M2",
+    "D028_EQ_M2_HALF",
+    "ROOM_LOCKED",
+    "WPE_LONG25",
+    "CLIP_LOCKED",
+    "ROOM_EQ25",
+    "ROOM_EQ50",
+    "ROOM_POST_EQ",
+    "ROOM_SIDE_PROTECT",
+    "ROOM_CLIP_EQ",
+    "SIDE_WPE_EQ",
+    "SPECIALIST_MILD"
+  ],
+  "reserved_test_access": false,
+  "official_parity": false,
+  "lock": {
+    "method": "D028_EQ_M2_HALF",
+    "objective": -0.0454122629177451,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF",
+      "ROOM_EQ25",
+      "ROOM_EQ50",
+      "ROOM_POST_EQ",
+      "ROOM_SIDE_PROTECT",
+      "ROOM_CLIP_EQ",
+      "SIDE_WPE_EQ",
+      "SPECIALIST_MILD"
+    ]
+  },
+  "listening_zip_sha256": "9884d20c73442721b8ebe517295739814ec33480f551e677da520a277bfd4d2b",
+  "listening_cases": 18,
+  "hashes": {
+    "perceptual.csv": "1915d77630bb1ef2883d3b4a8b36afad0599f572cfd5e11927247bf95137644f",
+    "19_degradation_comparison.csv": "87838aaa13793fae5f204bd8e6133095782df10e587e9549635b4f0857c964ad",
+    "rank19.csv": "0ce77e32a696a8642f2e61f22aabcdb390f7b0f038dfaa602838cf48f90fa9e9",
+    "source_identities.json": "fc4494ac24976e22a7efb9a3a546c8c3d2e78a984b7d352fc8b7a8a371bccc84",
+    "paired_tracks.csv": "1d0b43d5da3206bce86d15cc1de7d5d218f158a8afa5aed93443bcdce31227ee",
+    "listening_manifest.json": "c9ffd55ee70cd4d6b7d85848abd8e1b009456bc3e14b49505723ff2e3c6083a1",
+    "paper19_per_case.csv": "ba18379138f6fb0d9916862970c10c9117a935228cd8ce578ef0c1131807b313",
+    "calibration_sweep.csv": "266ecba2e970654471c80387aa59ee8ed6ba785a15e21bab9375147765e9c675",
+    "LOCK.json": "48f3224667782a2a9e8b1ce479023b508e2149dd19039e50f3f84eb5123514f1",
+    "PQ.csv": "bb2cb908c4db7f17af5a2e4daee40ae5bd45dc08f56cbc94daf4485fce5c733f",
+    "all19_cross_attribute.csv": "e797fcf8d1e9b7f498e2017f2efe3ed2a5a2ba339ed2f665717b869cab6c15b0",
+    "overall.csv": "a1e95d587d4d4bf3fd324739841766da27b129c23a89e1f6432c0948f4c29bab",
+    "routes_and_prompts.csv": "8e6f21610828b9b13ccf018ad09cf548603ec8eacc4b9abe10fef53f9a44a66c",
+    "CLAP_embeddings.npz": "5b1f441492e9ed5ca2c26329d49af972bb6f8f6cd678e99a242e522333f2daaf"
+  }
+}

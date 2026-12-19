@@ -1,0 +1,9 @@
+{
+  "source": "TRACE_C0_B3_FULL_MERGED_reports.zip",
+  "source_sha256": "13e9ac027346fe7073a20f133afeba5fdcd4919058cc085d954f5c855ada56ef",
+  "sha256": "41ae06d7ccdba054c58dabc358bda2a2767af87bfecc4640ba78a14ce4b04568",
+  "rows": 5376,
+  "B3": "mean of seeds 31 and 83 per case",
+  "C0": "two disjoint shards of pretrained SM",
+  "scope": "validation, not independent test"
+}

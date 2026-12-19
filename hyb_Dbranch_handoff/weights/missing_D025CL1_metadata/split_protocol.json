@@ -1,0 +1,90 @@
+{
+  "fit": [
+    "song_039",
+    "song_033",
+    "song_010",
+    "song_029",
+    "song_021",
+    "song_036",
+    "song_037",
+    "song_003",
+    "song_014",
+    "song_004",
+    "song_016",
+    "song_017",
+    "song_059",
+    "song_013",
+    "song_018",
+    "song_051",
+    "song_046",
+    "song_048",
+    "song_038",
+    "song_056",
+    "song_012",
+    "song_027",
+    "song_022",
+    "song_026",
+    "song_060",
+    "song_023",
+    "song_028",
+    "song_008",
+    "song_047",
+    "song_031"
+  ],
+  "calibration": [
+    "song_002",
+    "song_005",
+    "song_034",
+    "song_043",
+    "song_044",
+    "song_049",
+    "song_050",
+    "song_052",
+    "song_053",
+    "song_062"
+  ],
+  "validation": [
+    "song_001",
+    "song_006",
+    "song_009",
+    "song_015",
+    "song_024",
+    "song_025",
+    "song_030",
+    "song_040",
+    "song_054",
+    "song_055",
+    "song_061",
+    "song_064"
+  ],
+  "test_reserved": [
+    "song_007",
+    "song_011",
+    "song_019",
+    "song_020",
+    "song_032",
+    "song_035",
+    "song_041",
+    "song_042",
+    "song_045",
+    "song_057",
+    "song_058",
+    "song_063"
+  ],
+  "conditions": [
+    [
+      "clipping",
+      1
+    ],
+    [
+      "clipping",
+      2
+    ],
+    [
+      "clipping",
+      3
+    ]
+  ],
+  "known_task": true,
+  "notes": "Task-specific expert benchmark; no blind routing claim. Synthetic degradations only."
+}

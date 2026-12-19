@@ -1,0 +1,812 @@
+[
+  {
+    "archive": "D013C1_FULL32_Reports.zip",
+    "sha256": "ee9c8440a79f05f5e225935ec6733b30c317f9ac53b4f19d21ae9065f63de4e0",
+    "bytes": 200207,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D013C1_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D013C2_FULL32_Reports.zip",
+    "sha256": "27bf08b13ff09fb279a69a0e7eb2e2df303a9475f59cba0ec0d825f73eda9bab",
+    "bytes": 179005,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D013C2_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D013C4_FULL32_Reports.zip",
+    "sha256": "4efb16c706a3d74983be43c079a94cc583fef9deff7ccc2090494241732b3db0",
+    "bytes": 246568,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D013C4_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D014A_FULL32_Reports.zip",
+    "sha256": "a309c7edeb69934a1455849e481661c48f344c22d841ae4bcad0db63fab20eb4",
+    "bytes": 130813,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D014A_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D015A1_FULL32_Reports.zip",
+    "sha256": "a2a32a855364bac66b1e26cc47e641893dba88be5bb98af7b241a518438d1e5b",
+    "bytes": 201566,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D015A1_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D017A1_FULL32_Reports.zip",
+    "sha256": "d52904eba29e0cd015118f2293507f3bbb496e26325fa768992d503b14fc47b9",
+    "bytes": 1148638,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D017A_FULL32_Reports.zip",
+    "sha256": "a1c2445e9ec776bb6a80c3ca5791baf0bf5e6b2624da737f7cff04b668138a73",
+    "bytes": 225428,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D017B1_FAST_FULL_Reports.zip",
+    "sha256": "a8c645c7f967117568732834f4ed2fabe15dc7a80bb591caa8df53e01cae8a2f",
+    "bytes": 221622,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D017B1_FAST_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018A1_FULL_Reports.zip",
+    "sha256": "733b728aef94da4048181d9e7d00b16a00c34316513b9ea6798aacb89679611e",
+    "bytes": 98276,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018A_BALANCED_FULL_Reports.zip",
+    "sha256": "6a442998c8134007c9f2444e058399b101ba4144c953273fd40e7a1cc2a78731",
+    "bytes": 77177,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D018A_BALANCED_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018B1_FULL_Reports.zip",
+    "sha256": "8e5ac42b0d4beb405b74ab4fd86ad717a20c7d84ffcbfb018905c99a28db2db6",
+    "bytes": 27337,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018B2_FULL_Reports.zip",
+    "sha256": "bfff59bae94393bb7e72a8a10534d0354d694a59cf95e4c12ff8c51d177ac131",
+    "bytes": 191760,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D018B2_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018C_FULL_Reports.zip",
+    "sha256": "67fcb82290f142906d2ba7ea1713640adb8b0cb86e66ca12006f0a658d9752eb",
+    "bytes": 341974,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D018C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018D1_FULL_Reports.zip",
+    "sha256": "90869344a51b776463dd8f928dbd19662f9887d5a9e9e2f82afbcd66526fba89",
+    "bytes": 98431,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/D018D1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018D_FULL_Reports.zip",
+    "sha256": "86af4152270a737ea50c7e8c034999e08ceb0e34dc636071ce3eba945a080eed",
+    "bytes": 289489,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D018E_FULL_Reports.zip",
+    "sha256": "5fdc068e077a230e291e039e5bb9f6687b2921b7b571ba58d1d33a17feb57ecb",
+    "bytes": 106615,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D018E_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D019A_FULL_Reports.zip",
+    "sha256": "fb8695e667ed0aebe3e99f83d63e8b755d8ec42aceeb531cb870e048c89d5ac4",
+    "bytes": 165564,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D019A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D019B_FULL_Reports.zip",
+    "sha256": "e54109e858d4497b6a9af71811eff30fd13a634bde9d58db3680a5349d49fe72",
+    "bytes": 205204,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D019B_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D019C_FULL_Reports.zip",
+    "sha256": "a814a00231a71d288ef7bbf6b89151b52ca928b81613f4b2664078bf76c269dd",
+    "bytes": 83065,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D019C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D020A_FULL_Reports.zip",
+    "sha256": "c3fe3bd0092b7f0fb437d12998bfa2e622eb372037c292277dba0eac93810019",
+    "bytes": 300980,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D020A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D020B_FULL_Reports.zip",
+    "sha256": "d3e872ed6f5aaeb1f97b7d340a9c2a8c7a7bf8160ad031f58bf0cd9d22fe2ef4",
+    "bytes": 321836,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D020B_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D020C_FULL_Reports.zip",
+    "sha256": "9db8f47f1b68d5d785c5169d51286514d66fbb63c06f7af1a4811e420893d885",
+    "bytes": 285148,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D020C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D020D_FULL_Reports.zip",
+    "sha256": "2d2a12344d0856706dbe0fd36a264cc78c4ffcdfeca9aa08c07bfb02dc8d9782",
+    "bytes": 44847,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D020D_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D020E_FULL_Reports.zip",
+    "sha256": "43b0870d7d3f1eb295e0397d8cdf919460647352fb396e24c6092c34151c425e",
+    "bytes": 518178,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D020E_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D021A_FULL_Reports.zip",
+    "sha256": "b55ac88ecb72e58cedf8368fcd8b72a8a5abd070d7a00099ef73fe49177162ab",
+    "bytes": 802361,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D021A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D021B_FULL_Reports.zip",
+    "sha256": "b110a156f94e36ddbaa9aa4288201dd6e07fda47e90b852df70421e70d80f292",
+    "bytes": 203736,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D021B_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D021C_FULL_Reports.zip",
+    "sha256": "0f7f168b46d821f28190dc2c4630a2e7ddb4ab3175bbd1affc64e04de58052f8",
+    "bytes": 4391628,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D021C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022A_FULL_Reports.zip",
+    "sha256": "d4db07aa46870af0c57a2797394b4e51adcc4ad233d24a5371d8066f8859276a",
+    "bytes": 1961691,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D022A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022B_FULL_Reports.zip",
+    "sha256": "2de605d87d374336b343721f3571b6baa2c19eaf2fae9d0c0e3890326750de5c",
+    "bytes": 1772700,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D022B_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022C_FULL_Reports.zip",
+    "sha256": "30dd1e0f8fb06cdc487d839e936a61b1a678feb6b0932afb80036775427d9698",
+    "bytes": 255407,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D022C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022C_ROOM_ONLY_Reports.zip",
+    "sha256": "d453fb767cd969832cbfef58e7fb438379fa08bdf14c269b8aaf31d83e6a2246",
+    "bytes": 431280,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D022C_ROOM_ONLY_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022D_FULL_Reports.zip",
+    "sha256": "f59abd4f2b97933640ef24c1b0734b9f375ffe504082350b868dc5dc82f70218",
+    "bytes": 1781719,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D022D_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D022E_FULL_Reports.zip",
+    "sha256": "e1bfee3c8f6d816d8c3359c4a88aa543b748d8c6efe6662d9c809e9c12f31f56",
+    "bytes": 1595182,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D022E_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023A_FULL_Reports.zip",
+    "sha256": "327187899bc69021f132929755246d1f9257187679b165e73a246daac7e393ef",
+    "bytes": 2714005,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023B_FULL_Reports.zip",
+    "sha256": "0ceadb2629463d64b47b19c00c6c127903cdcc8439a9dfe40c274250d43c7316",
+    "bytes": 8504627,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023C_FULL_Reports.zip",
+    "sha256": "35f780bbe18cbf90a7fb58216a4e6169c1c7140bf177e8cea66129087950d49b",
+    "bytes": 2144017,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023C_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023D_FULL_Reports.zip",
+    "sha256": "5b14962aafda605b9ed39fda67f9767a5d98c6120e5940cbc2a6b5ee804fd588",
+    "bytes": 1929607,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023D_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023E_FULL_Reports.zip",
+    "sha256": "5c7881db2edb42783b94199bcae8aefd6d5707818a2132a6e4562181649b7994",
+    "bytes": 2978333,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023E_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023LA_FULL_Reports.zip",
+    "sha256": "76248421c5e7ed064756db17d97358052c07ea7c56edcf05137c8a397e722317",
+    "bytes": 2061894,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023LA_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023LC1_FULL_Reports.zip",
+    "sha256": "8b02a0f261de6f6e64e407393304fbb82de5b89b9c1fbb8cd4661ec1ff317fb5",
+    "bytes": 1393513,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D023LC1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023LC_FULL_Reports.zip",
+    "sha256": "3fc36359f32e1581f061b85891f7e3334fa4765c12a61a0f146795cc3c052f67",
+    "bytes": 741529,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023LC_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023T1A_FULL_Reports.zip",
+    "sha256": "36c81bf994cda294aa5c42208a9264e96466bed1b572167447fab0066f42e008",
+    "bytes": 827024,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023T1A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023T1B_FULL_Reports.zip",
+    "sha256": "c5415c0142358b2aa0a379cf160352f32c148f396b11f0bdd1641a4a457f1305",
+    "bytes": 997348,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023T1B_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023T2A_FULL_Reports.zip",
+    "sha256": "a82006a02343c93af412a2146caf7b70d67c2ef5c63d57e0922513ea4cfee1f0",
+    "bytes": 372588,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023T2A_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023T2A_RECOVERY_V2_FULL_Reports.zip",
+    "sha256": "eb5136eeef7b86aad999953c05556d60361105a53357dbefee4405b1c68b43ec",
+    "bytes": 1638942,
+    "crc_ok": true,
+    "aggregate_files": 7,
+    "folder": "reports/history/D023T2A_RECOVERY_V2_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023TA_FULL_Reports.zip",
+    "sha256": "4668567f1f237efc0fe1072551bf8a343684cf2897c01f24a26ab8be0e9abb92",
+    "bytes": 1736364,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023TA_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023TB_FULL_Reports.zip",
+    "sha256": "8e50f763592ed7d4c8c271dea8dc6694014bb4abb8ce8e574177dcf28b03bf10",
+    "bytes": 2295347,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023TB_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D023TC_FULL_Reports.zip",
+    "sha256": "d51509fc973b31ce03589eca037d351194c35afc0bb5e3c6e202f0fa4ce856e6",
+    "bytes": 1005783,
+    "crc_ok": true,
+    "aggregate_files": 4,
+    "folder": "reports/history/D023TC_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D024M_FULL_Reports.zip",
+    "sha256": "25842a37f624e604b97ade2d0a8b207ff1d7b343c6e17f6c6a123b48c6bf6049",
+    "bytes": 1765203,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D024M_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025A19_FULL_Reports.zip",
+    "sha256": "fcb44c94aa26b154485d36d8455eaa8d97ba2db6bf99cab7c5d38bd48828d9d4",
+    "bytes": 11363522,
+    "crc_ok": true,
+    "aggregate_files": 6,
+    "folder": "reports/history/D025A19_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025A1_FULL_CandidateBank(2).zip",
+    "sha256": "2aaedc21a06fb0817d1cba640b87bedc550720537950ffd4e4cda08c08f1d15e",
+    "bytes": 3001397,
+    "crc_ok": true,
+    "aggregate_files": 3,
+    "folder": "reports/history/D025A1_FULL_CandidateBank(2)",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025B19_FULL_Reports.zip",
+    "sha256": "62ceeb811591069bb6b08be9da87ee66f309cc17bfb0bff89fd305ce43cc414d",
+    "bytes": 7680662,
+    "crc_ok": true,
+    "aggregate_files": 21,
+    "folder": "reports/history/D025B19_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025B1_FULL_Router.zip",
+    "sha256": "6bb9351f06307bb32fb28ba984bb60c3a46f7a5bde738c951251a99b68870fcc",
+    "bytes": 473160,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/D025B1_FULL_Router",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025B20_FULL_Reports.zip",
+    "sha256": "145d9465ddea2cfc8489eb45db06cb33cd3a201cd270e3a437bab0752a55dc32",
+    "bytes": 9964248,
+    "crc_ok": true,
+    "aggregate_files": 9,
+    "folder": "reports/history/D025B20_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025C0_FULL_Reports.zip",
+    "sha256": "bd368c7168ffb2c242a3ddfccc97daabf9c21c471784dfc43ad24ce2c63a0cb1",
+    "bytes": 2458664,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D025C0_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025CL1_FULL_Reports.zip",
+    "sha256": "45669462ccbe092a2de15cb7cd98050031aae10857972e846741cd9711d724f1",
+    "bytes": 1031525,
+    "crc_ok": true,
+    "aggregate_files": 9,
+    "folder": "reports/history/D025CL1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025EQ1_FULL_Reports.zip",
+    "sha256": "fe67fc60fec33884ed0497a27dce58f846d952a0113f9d7a45596a20f3ca2315",
+    "bytes": 1133809,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D025EQ1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025K19_FULL_Reports.zip",
+    "sha256": "f9de27c15cea2ea41b8fa24147a778bcc4351b81c4825e73e2c1267134dcd524",
+    "bytes": 10473350,
+    "crc_ok": true,
+    "aggregate_files": 6,
+    "folder": "reports/history/D025K19_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025M1_FULL_Reports.zip",
+    "sha256": "c6820a8bb0b2ac8550cc14cd3850b22835dca4efc50bfc67ac41577c24572156",
+    "bytes": 634543,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D025M1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025R1_FULL_Reports.zip",
+    "sha256": "55e93b572c3b4de6f2454f4a1e9269c9985fdee80eb00db32995604fa7e6a43d",
+    "bytes": 1454155,
+    "crc_ok": true,
+    "aggregate_files": 9,
+    "folder": "reports/history/D025R1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025T1_FULL_Reports.zip",
+    "sha256": "eeb35df81807468ef962f60651913bc4623fb1dd671d2b85f1fa239d16e3f830",
+    "bytes": 5551036,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D025T1_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D025T2_FULL_Reports.zip",
+    "sha256": "7386975ce106940f3b1ee3ba44482dddc4f7ec7586e31afd19765933cc20c290",
+    "bytes": 2205583,
+    "crc_ok": true,
+    "aggregate_files": 8,
+    "folder": "reports/history/D025T2_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D026EQ2_FULL_Reports.zip",
+    "sha256": "550def643d5396c14c46eec78e34b9c054af5641e8f06e4a6ac5070f8581a702",
+    "bytes": 3687974,
+    "crc_ok": true,
+    "aggregate_files": 14,
+    "folder": "reports/history/D026EQ2_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "D026M2_FULL_Reports (1).zip",
+    "sha256": "96813ad8f369e4960985520ad980a7d2a1ff182a5a683bdb4d973523bf338c6d",
+    "bytes": 3238627,
+    "crc_ok": true,
+    "aggregate_files": 14,
+    "folder": "reports/history/D026M2_FULL_Reports_(1)",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0101_Reports (1).zip",
+    "sha256": "d7117f307f4c845ffac532feaed2af70f64adf04f3fca587629042a429b85d1f",
+    "bytes": 7556000,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0102_Reports.zip",
+    "sha256": "f8b71200e2ac6fc899d92cc06a2105843d40d8322b9d3c7baca1f52e404a142a",
+    "bytes": 2430334,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0103_Reports.zip",
+    "sha256": "ef3dfe69fd855eda7e1a9fb574c5ac38ac5b1fe5c025d60b5af667d74cfd2c74",
+    "bytes": 6311396,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D010_VAE_Comparison_Reports.zip",
+    "sha256": "82b66510861283a24063138e2d73889371d2e8bc4411d01afe13c555962b2102",
+    "bytes": 488917,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D011A_Reports.zip",
+    "sha256": "698e08bad844b0e469ce478185e8dd466b590db6e9405d4925e9dd39f5fe2e18",
+    "bytes": 8443311,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D012A_Reports.zip",
+    "sha256": "e5f629e1cdf77433aa2314ad8cc329ce95e7fa0e15bc0956a16ddac092c480aa",
+    "bytes": 40345,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D012A_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D012B_Reports.zip",
+    "sha256": "f328a318bdbe6a39f02fd9f2de09948ff1c2dfd283fa6912db16c75a0fde6a25",
+    "bytes": 134785,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D012B_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D012C_v2_FULL_Reports.zip",
+    "sha256": "585d0b67e89ad49de94a0e054c5346b18da0c8860f69377b204e459373d3a47c",
+    "bytes": 469531,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D012C_v2_FULL_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D013C_v2_FULL32_Reports.zip",
+    "sha256": "c4d5cf9c614c24a0c5668948b0756f5467e4131f1592b6f2c3e1462b833ec2dd",
+    "bytes": 67616,
+    "crc_ok": true,
+    "aggregate_files": 2,
+    "folder": "reports/history/SonicMaster_D013C_v2_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D015A_FULL32_Reports.zip",
+    "sha256": "d7ead43c6697600c157256d67f7422423a77519f493fbde3c51f053207acfcd1",
+    "bytes": 128740,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D015A_FULL32_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D05_Energy_Root_Cause_Reports.zip",
+    "sha256": "7d75175c3a4579da4380561855f987d3ca4f15241332551860454c5665f3aea9",
+    "bytes": 278648,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D061_Decoder_Sensitivity_Reports.zip",
+    "sha256": "046902b63ca7f72662e8314617173d7b2d2a84c60cb4d65d57696f80cee60e99",
+    "bytes": 729021,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D062_Latent_Attribution_Reports.zip",
+    "sha256": "655ea26d951fec988bbbe94189c7f2348b9ac5d601ffe42225702b4751e3db5a",
+    "bytes": 797215,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D063_FullTrack_Reports.zip",
+    "sha256": "3897ed898c06d159b0e6442fd5a947815dff84e8d856219f12e0831ac64468ce",
+    "bytes": 215862,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D064_ClosedLoop_Reports.zip",
+    "sha256": "38d57ada1bfb135332aaa50a8300a1dca5468c44980ad67cd2e6eb1fb07ea8ec",
+    "bytes": 261514,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D06_Latent_Root_Cause_Reports.zip",
+    "sha256": "aa0773315d7d282b402289228f925a09e9ed08275b5741d3b587b831fbaea179",
+    "bytes": 357324,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D07_Dataset_Audit_Reports.zip",
+    "sha256": "fa70cf111f1b044e270a8799b847ca480a345ce00b251cfa6ef69a5fa0a98224",
+    "bytes": 197492,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D07_Dataset_Audit_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D08A_Controlled_Degradation_VAE_Reports.zip",
+    "sha256": "c5f67542d664193c5373d56ce12884346fe922d0054de6c7d1a30090baf4c195",
+    "bytes": 9496202,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D08B_Isolated_Degradation_VAE_Reports.zip",
+    "sha256": "5d6c1b812e4e8000d1b879750a2934e6ebf309bdf62e6b8b24fe4f36ef39d402",
+    "bytes": 5072962,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D08C_Reports.zip",
+    "sha256": "4b5b3469ea41bbc081fe26e5ee7537f3ec803c8e1e04e8c46178e6e75b24cceb",
+    "bytes": 5036009,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0_2_Timebase_Reports.zip",
+    "sha256": "acf4f88198b4c29bbbfceb7fd9ae5633a1a9931acbe28f4a89db5060511a9eac",
+    "bytes": 167104,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0_3_Loudness_VAE_Isolation_Reports.zip",
+    "sha256": "c39058a2f32fad500168e23bac4b9ade3ff5b68d8465c2487b8d3b34ac664acf",
+    "bytes": 113907,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0_4_Gain_EQ_HF_Reports.zip",
+    "sha256": "88ba1a9b3a74dd67e4c44fb60b1a9bd26e39ff326d41a6edc11ebeb4d5ceac31",
+    "bytes": 205731,
+    "crc_ok": true,
+    "aggregate_files": 1,
+    "folder": "reports/history/SonicMaster_D0_4_Gain_EQ_HF_Reports",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_D0_Official_VAE_Diagnostics.zip",
+    "sha256": "49f82204f59f8a6cd0751174440738bbc909894d2a3e3c717cfdb11bfd5eed24",
+    "bytes": 69056,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_Q1_1_FIXED_Quality_Gating_Reports.zip",
+    "sha256": "f05a83dda39badc8bcf93f23330297d988574c21dcf8cad6a624b2ccfff6c9b5",
+    "bytes": 458919,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  },
+  {
+    "archive": "SonicMaster_Q1_Quality_Gating_Reports.zip",
+    "sha256": "140a6eed831e1e70e9df5daaed077b97c55ed2664796fbdd5feeea6defe1bbc7",
+    "bytes": 363686,
+    "crc_ok": true,
+    "aggregate_files": 0,
+    "folder": "",
+    "note": "CRC only; original study-specific completion and metric contract must be inspected; not a new inference audit"
+  }
+]

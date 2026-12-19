@@ -1,0 +1,60 @@
+{
+  "status": "COMPLETE",
+  "study": "D028C",
+  "cases": 612,
+  "metrics": 8568,
+  "perceptual_cases": 88,
+  "methods": [
+    "COPY",
+    "GT",
+    "E0_GENERIC",
+    "D028_EQ_M2",
+    "D028_EQ_M2_HALF",
+    "WRP_FREQ",
+    "WRP_KVAE_ONLY",
+    "RESIDUAL25",
+    "WRP_EQ_HALF",
+    "WRP_EQ_MILD",
+    "WRP_MID_PROJ",
+    "WRP_SIDE_PROJ",
+    "WRP_ENVELOPE_PROJ",
+    "RESIDUAL_EQ_HALF"
+  ],
+  "reserved_test_access": false,
+  "official_parity": false,
+  "lock": {
+    "method": "RESIDUAL_EQ_HALF",
+    "objective": -0.041732744452601875,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF",
+      "WRP_EQ_HALF",
+      "WRP_EQ_MILD",
+      "WRP_MID_PROJ",
+      "WRP_SIDE_PROJ",
+      "WRP_ENVELOPE_PROJ",
+      "RESIDUAL_EQ_HALF"
+    ]
+  },
+  "listening_zip_sha256": "8b9aaea06f2cf5e7e6190c1bd961af5708794c309e2f862eb0f7123fd3b4c4e8",
+  "listening_cases": 18,
+  "hashes": {
+    "LOCK.json": "217afb375af327b98b4b98020398204d3beac8bd08618b29ae414e099aefbc59",
+    "all19_cross_attribute.csv": "915a6aae49e5d4c610b0dff33cac3ed65e5fc1899ed1e1e2f2e53067bfc8bd14",
+    "PQ.csv": "d5086be448650e1a0e25a1b224829bc3c8e884ee7f4b92c67a7c8d212e4ebfd2",
+    "paper19_per_case.csv": "f51ff0906f32441f1853f0b6fbaf40d5fcd14a61cb38e7126cd97a6a72848c9d",
+    "listening_manifest.json": "e5e1424bd03251819d7e0a08110ff25a2ecbd64365b961200a5f4d1d6feac52c",
+    "overall.csv": "bcd100a42c82edf77f9e03f199c8af5728bf380f7a616a2fb1296978f2e06213",
+    "paired_tracks.csv": "944c2a5b2bba75dad6f648df998156d7dceb6abebb387d872802b3614addb5e3",
+    "source_identities.json": "e27c5c94251aa92ede585629ffcb5119b7c282bab186c8420687001298d61b50",
+    "rank19.csv": "3d0f53e6c659c03b05b9bbc021e7623d30d15a05f0e3e3cca44dad31d07be84b",
+    "perceptual.csv": "1d88d0b580520fa84609a2757f1480ea0d0275b684dd3154edbc95ad327d0ed7",
+    "routes_and_prompts.csv": "8e6f21610828b9b13ccf018ad09cf548603ec8eacc4b9abe10fef53f9a44a66c",
+    "calibration_sweep.csv": "631a91bf62ab68e4ef6d56bfcc28e0914d0086d197274332c953e29cff3bc2cd",
+    "CLAP_embeddings.npz": "db32587a2f6f0977e4c7f6340aa9a949556d4f3316bfbe600793202112cb9525",
+    "19_degradation_comparison.csv": "bbc9e687aa0f0222b3e18fbec375ec540320cfabdba18818bbf08db97785ca26"
+  }
+}

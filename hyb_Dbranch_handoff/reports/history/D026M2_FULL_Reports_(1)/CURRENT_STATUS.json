@@ -1,0 +1,11 @@
+{
+  "study": "D026M2",
+  "stage": "DELIVERY",
+  "done": 72,
+  "total": 72,
+  "percent": 100.0,
+  "elapsed_seconds": 444.39,
+  "eta_seconds": 0.0,
+  "resumed": 0,
+  "eta_scope": "current stage estimate, including observed checkpoint waits"
+}

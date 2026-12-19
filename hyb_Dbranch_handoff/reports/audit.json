@@ -1,0 +1,50 @@
+[
+  {
+    "source_archive": "D028A_FULL_Reports.zip",
+    "sha256": "022ee6378e5935ed09a139df28450bb949532007b05739fc93ebd73979ce88d9",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 38,
+    "status": "D028A_FULL_19",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  },
+  {
+    "source_archive": "D028F_FULL_Reports.zip",
+    "sha256": "02a6aaa3e8ba1996934a92e239c09ffd69f7564ec865f6a9faf91aa008c363ac",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 13,
+    "status": "COMPLETE",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  },
+  {
+    "source_archive": "D028B_FULL_Reports.zip",
+    "sha256": "77246226cff0b169a4fb744daad237ac1cc089c6c6a3d3faaba64523ad491527",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 14,
+    "status": "COMPLETE",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  },
+  {
+    "source_archive": "D028E_FULL_Reports.zip",
+    "sha256": "a7d5eb9994113f161f59cfe7d32399690e6aa7be63a89042d8cfc2969ef76d38",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 12,
+    "status": "COMPLETE",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  },
+  {
+    "source_archive": "D028C_FULL_Reports.zip",
+    "sha256": "81973bb6b48aeb9998b08a68c2df8161ee5e13645c3a3d308c45fb1c6dec7859",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 14,
+    "status": "COMPLETE",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  },
+  {
+    "source_archive": "D028D_FULL_Reports.zip",
+    "sha256": "314360ebdf5ca0aa080fd1796fc3c33760196c7fc34de0d4c3a8036d6193fe5d",
+    "crc_ok": true,
+    "declared_member_hashes_verified": 14,
+    "status": "COMPLETE",
+    "note": "Only aggregate report files copied; original full ZIP not included."
+  }
+]

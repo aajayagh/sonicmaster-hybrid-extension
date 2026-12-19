@@ -1,0 +1,10 @@
+{
+  "status": "FULL_19_COVERAGE",
+  "independent_test": false,
+  "official_parity": false,
+  "cases": 1062,
+  "rows": 35064,
+  "worker_archives_remote_verified": false,
+  "worker_archives_local_hash_verified": true,
+  "cloud_checkpoint_enabled": false
+}

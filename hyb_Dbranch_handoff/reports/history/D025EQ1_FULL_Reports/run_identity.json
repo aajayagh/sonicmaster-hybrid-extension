@@ -1,0 +1,3343 @@
+{
+  "study": "D025EQ1",
+  "mode": "FULL",
+  "code": "e90e7bcca6167ddb45e7009af07e588fb77912996febfa93344ed012513df177",
+  "bank": "886715785924c333616d6320ce5ec132fed445ba7d037b93326fd770ff116480",
+  "data": {
+    "numpy_version": "2.1.3",
+    "scipy_version": "1.16.3",
+    "dataset": "Restoration64",
+    "seed": 20261211,
+    "source_url": "https://zenodo.org/records/10072001/files/audio.zip?download=1",
+    "source_md5": "2126b8facfe9468cf806c6154e09bbe5",
+    "tracks": 64,
+    "plan_cases": 384,
+    "generator_sha256": "851b88705e838fdf165088f4538fbd2fa27381a2cc2defe8b53d839a3cc841c4",
+    "note": "MP3-derived reference, not verified pristine master; source-ID and same-offset fingerprint dedup only; test held out from development"
+  },
+  "config": {
+    "fit": [
+      {
+        "track": "song_002",
+        "kind": "brightness",
+        "seed": 4077020851,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_002",
+        "kind": "clarity",
+        "seed": 2589090111,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_002",
+        "kind": "darkness",
+        "seed": 1753380401,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_002",
+        "kind": "muddiness",
+        "seed": 1304423683,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_002",
+        "kind": "airiness",
+        "seed": 2766039213,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_002",
+        "kind": "boominess",
+        "seed": 4107329447,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_002",
+        "kind": "warmth",
+        "seed": 1879153967,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_002",
+        "kind": "vocals",
+        "seed": 4025179205,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_002",
+        "kind": "xband",
+        "seed": 3463415191,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_002",
+        "kind": "microphone",
+        "seed": 3950791991,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_002",
+        "kind": "clean",
+        "seed": 3706818230,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_003",
+        "kind": "brightness",
+        "seed": 3363683776,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_003",
+        "kind": "clarity",
+        "seed": 200494030,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_003",
+        "kind": "darkness",
+        "seed": 698120636,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_003",
+        "kind": "muddiness",
+        "seed": 2991620381,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_003",
+        "kind": "airiness",
+        "seed": 3788380797,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_003",
+        "kind": "boominess",
+        "seed": 2058026169,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_003",
+        "kind": "warmth",
+        "seed": 2806658571,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_003",
+        "kind": "vocals",
+        "seed": 1945850441,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_003",
+        "kind": "xband",
+        "seed": 1731901659,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_003",
+        "kind": "microphone",
+        "seed": 3363002082,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_003",
+        "kind": "clean",
+        "seed": 3046831619,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_008",
+        "kind": "brightness",
+        "seed": 317479607,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_008",
+        "kind": "clarity",
+        "seed": 111499279,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "darkness",
+        "seed": 44747699,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_008",
+        "kind": "muddiness",
+        "seed": 2282923717,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "airiness",
+        "seed": 4242151579,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "boominess",
+        "seed": 1592699762,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_008",
+        "kind": "warmth",
+        "seed": 3768435346,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "vocals",
+        "seed": 1305442441,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "xband",
+        "seed": 287239750,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_008",
+        "kind": "microphone",
+        "seed": 758882709,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_008",
+        "kind": "clean",
+        "seed": 1493409467,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_010",
+        "kind": "brightness",
+        "seed": 227692136,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_010",
+        "kind": "clarity",
+        "seed": 2189409998,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_010",
+        "kind": "darkness",
+        "seed": 790942016,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_010",
+        "kind": "muddiness",
+        "seed": 2045409952,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_010",
+        "kind": "airiness",
+        "seed": 2696954455,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_010",
+        "kind": "boominess",
+        "seed": 4012722134,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_010",
+        "kind": "warmth",
+        "seed": 405533277,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_010",
+        "kind": "vocals",
+        "seed": 759990766,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_010",
+        "kind": "xband",
+        "seed": 3643770352,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_010",
+        "kind": "microphone",
+        "seed": 1846202635,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_010",
+        "kind": "clean",
+        "seed": 4189855389,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_012",
+        "kind": "brightness",
+        "seed": 1863875324,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "clarity",
+        "seed": 2751583160,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "darkness",
+        "seed": 746427607,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_012",
+        "kind": "muddiness",
+        "seed": 4231969435,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_012",
+        "kind": "airiness",
+        "seed": 110581282,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_012",
+        "kind": "boominess",
+        "seed": 1469079329,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "warmth",
+        "seed": 1724126420,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "vocals",
+        "seed": 3873032230,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_012",
+        "kind": "xband",
+        "seed": 3503448380,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "microphone",
+        "seed": 702358580,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_012",
+        "kind": "clean",
+        "seed": 364251262,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "brightness",
+        "seed": 2712836872,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "clarity",
+        "seed": 772735027,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "darkness",
+        "seed": 1963823782,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "muddiness",
+        "seed": 1468956642,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_013",
+        "kind": "airiness",
+        "seed": 2215124851,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "boominess",
+        "seed": 3604155756,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_013",
+        "kind": "warmth",
+        "seed": 1423366866,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_013",
+        "kind": "vocals",
+        "seed": 3764928093,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_013",
+        "kind": "xband",
+        "seed": 2776485873,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_013",
+        "kind": "microphone",
+        "seed": 1917820060,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_013",
+        "kind": "clean",
+        "seed": 3223434589,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_014",
+        "kind": "brightness",
+        "seed": 3798056191,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_014",
+        "kind": "clarity",
+        "seed": 1937855310,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_014",
+        "kind": "darkness",
+        "seed": 1681026583,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_014",
+        "kind": "muddiness",
+        "seed": 3157823150,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_014",
+        "kind": "airiness",
+        "seed": 4080337333,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_014",
+        "kind": "boominess",
+        "seed": 3302296495,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_014",
+        "kind": "warmth",
+        "seed": 3559434534,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_014",
+        "kind": "vocals",
+        "seed": 414436901,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_014",
+        "kind": "xband",
+        "seed": 805038533,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_014",
+        "kind": "microphone",
+        "seed": 3289501970,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_014",
+        "kind": "clean",
+        "seed": 1087568388,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_018",
+        "kind": "brightness",
+        "seed": 1810429282,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "clarity",
+        "seed": 2092766029,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "darkness",
+        "seed": 3018094234,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "muddiness",
+        "seed": 35125611,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_018",
+        "kind": "airiness",
+        "seed": 113884014,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_018",
+        "kind": "boominess",
+        "seed": 3467267671,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "warmth",
+        "seed": 3826596366,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_018",
+        "kind": "vocals",
+        "seed": 103194166,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "xband",
+        "seed": 2886913269,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_018",
+        "kind": "microphone",
+        "seed": 2038352788,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_018",
+        "kind": "clean",
+        "seed": 713869252,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_021",
+        "kind": "brightness",
+        "seed": 716054333,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_021",
+        "kind": "clarity",
+        "seed": 3670576906,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_021",
+        "kind": "darkness",
+        "seed": 180057971,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_021",
+        "kind": "muddiness",
+        "seed": 2334977395,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_021",
+        "kind": "airiness",
+        "seed": 1060864128,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_021",
+        "kind": "boominess",
+        "seed": 1594544357,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_021",
+        "kind": "warmth",
+        "seed": 2669341956,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_021",
+        "kind": "vocals",
+        "seed": 2663740674,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_021",
+        "kind": "xband",
+        "seed": 712110475,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_021",
+        "kind": "microphone",
+        "seed": 3522513379,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_021",
+        "kind": "clean",
+        "seed": 974856925,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "brightness",
+        "seed": 3262394722,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "clarity",
+        "seed": 2778733459,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "darkness",
+        "seed": 3042316305,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_022",
+        "kind": "muddiness",
+        "seed": 3281983869,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_022",
+        "kind": "airiness",
+        "seed": 1263453220,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "boominess",
+        "seed": 717492446,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_022",
+        "kind": "warmth",
+        "seed": 250718233,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "vocals",
+        "seed": 2660737399,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "xband",
+        "seed": 3424636338,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_022",
+        "kind": "microphone",
+        "seed": 2965294330,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_022",
+        "kind": "clean",
+        "seed": 2741784701,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_023",
+        "kind": "brightness",
+        "seed": 1641409363,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_023",
+        "kind": "clarity",
+        "seed": 516226042,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_023",
+        "kind": "darkness",
+        "seed": 3501577231,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_023",
+        "kind": "muddiness",
+        "seed": 2146426411,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_023",
+        "kind": "airiness",
+        "seed": 833995609,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_023",
+        "kind": "boominess",
+        "seed": 2303757176,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_023",
+        "kind": "warmth",
+        "seed": 2766389144,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_023",
+        "kind": "vocals",
+        "seed": 2571328097,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_023",
+        "kind": "xband",
+        "seed": 973201334,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_023",
+        "kind": "microphone",
+        "seed": 815868009,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_023",
+        "kind": "clean",
+        "seed": 1669751220,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_026",
+        "kind": "brightness",
+        "seed": 2224205065,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_026",
+        "kind": "clarity",
+        "seed": 1494138049,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_026",
+        "kind": "darkness",
+        "seed": 3190970591,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_026",
+        "kind": "muddiness",
+        "seed": 3647867839,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_026",
+        "kind": "airiness",
+        "seed": 3656426840,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_026",
+        "kind": "boominess",
+        "seed": 1936327766,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_026",
+        "kind": "warmth",
+        "seed": 3708246339,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_026",
+        "kind": "vocals",
+        "seed": 4057500735,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_026",
+        "kind": "xband",
+        "seed": 927263987,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_026",
+        "kind": "microphone",
+        "seed": 858346177,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_026",
+        "kind": "clean",
+        "seed": 1287266451,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_027",
+        "kind": "brightness",
+        "seed": 3941592587,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_027",
+        "kind": "clarity",
+        "seed": 3774485836,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_027",
+        "kind": "darkness",
+        "seed": 4256152566,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_027",
+        "kind": "muddiness",
+        "seed": 601112661,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_027",
+        "kind": "airiness",
+        "seed": 638371502,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_027",
+        "kind": "boominess",
+        "seed": 3115432,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_027",
+        "kind": "warmth",
+        "seed": 592653447,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_027",
+        "kind": "vocals",
+        "seed": 3704976548,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_027",
+        "kind": "xband",
+        "seed": 1160212272,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_027",
+        "kind": "microphone",
+        "seed": 1605032092,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_027",
+        "kind": "clean",
+        "seed": 2299429558,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "brightness",
+        "seed": 1324119056,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_028",
+        "kind": "clarity",
+        "seed": 2170918785,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_028",
+        "kind": "darkness",
+        "seed": 2185861034,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_028",
+        "kind": "muddiness",
+        "seed": 3353543638,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "airiness",
+        "seed": 1733012727,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_028",
+        "kind": "boominess",
+        "seed": 2203856581,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "warmth",
+        "seed": 3304135312,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "vocals",
+        "seed": 2734737838,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "xband",
+        "seed": 3752498416,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_028",
+        "kind": "microphone",
+        "seed": 1964831864,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_028",
+        "kind": "clean",
+        "seed": 407814148,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_029",
+        "kind": "brightness",
+        "seed": 929177696,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_029",
+        "kind": "clarity",
+        "seed": 3642035379,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_029",
+        "kind": "darkness",
+        "seed": 626617060,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_029",
+        "kind": "muddiness",
+        "seed": 2037044907,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_029",
+        "kind": "airiness",
+        "seed": 1908500488,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_029",
+        "kind": "boominess",
+        "seed": 3351725687,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_029",
+        "kind": "warmth",
+        "seed": 2538147855,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_029",
+        "kind": "vocals",
+        "seed": 2712768289,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_029",
+        "kind": "xband",
+        "seed": 2710252604,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_029",
+        "kind": "microphone",
+        "seed": 1631715739,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_029",
+        "kind": "clean",
+        "seed": 493845316,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_031",
+        "kind": "brightness",
+        "seed": 4278375616,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_031",
+        "kind": "clarity",
+        "seed": 2889781267,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_031",
+        "kind": "darkness",
+        "seed": 113428803,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_031",
+        "kind": "muddiness",
+        "seed": 4060105997,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_031",
+        "kind": "airiness",
+        "seed": 4153278610,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_031",
+        "kind": "boominess",
+        "seed": 3459785286,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_031",
+        "kind": "warmth",
+        "seed": 2272010518,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_031",
+        "kind": "vocals",
+        "seed": 3102165477,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_031",
+        "kind": "xband",
+        "seed": 2776130699,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_031",
+        "kind": "microphone",
+        "seed": 1541356664,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_031",
+        "kind": "clean",
+        "seed": 586572480,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_033",
+        "kind": "brightness",
+        "seed": 3824832765,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_033",
+        "kind": "clarity",
+        "seed": 3174925421,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_033",
+        "kind": "darkness",
+        "seed": 2549505662,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_033",
+        "kind": "muddiness",
+        "seed": 3719778808,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_033",
+        "kind": "airiness",
+        "seed": 520902268,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_033",
+        "kind": "boominess",
+        "seed": 3928010349,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_033",
+        "kind": "warmth",
+        "seed": 247290956,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_033",
+        "kind": "vocals",
+        "seed": 1581667381,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_033",
+        "kind": "xband",
+        "seed": 2949098790,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_033",
+        "kind": "microphone",
+        "seed": 3550238540,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_033",
+        "kind": "clean",
+        "seed": 1884952063,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_034",
+        "kind": "brightness",
+        "seed": 2263101668,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_034",
+        "kind": "clarity",
+        "seed": 392851447,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_034",
+        "kind": "darkness",
+        "seed": 2009210126,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_034",
+        "kind": "muddiness",
+        "seed": 1642753962,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_034",
+        "kind": "airiness",
+        "seed": 795853222,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_034",
+        "kind": "boominess",
+        "seed": 1130511862,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_034",
+        "kind": "warmth",
+        "seed": 3486581395,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_034",
+        "kind": "vocals",
+        "seed": 826087326,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_034",
+        "kind": "xband",
+        "seed": 1477487142,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_034",
+        "kind": "microphone",
+        "seed": 2685007767,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_034",
+        "kind": "clean",
+        "seed": 1317097774,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_036",
+        "kind": "brightness",
+        "seed": 302367058,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_036",
+        "kind": "clarity",
+        "seed": 3520985225,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_036",
+        "kind": "darkness",
+        "seed": 3072854520,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_036",
+        "kind": "muddiness",
+        "seed": 3518120689,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_036",
+        "kind": "airiness",
+        "seed": 2437319174,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_036",
+        "kind": "boominess",
+        "seed": 1069244335,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_036",
+        "kind": "warmth",
+        "seed": 3120362108,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_036",
+        "kind": "vocals",
+        "seed": 3321341739,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_036",
+        "kind": "xband",
+        "seed": 934626212,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_036",
+        "kind": "microphone",
+        "seed": 2006001721,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_036",
+        "kind": "clean",
+        "seed": 78082510,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_037",
+        "kind": "brightness",
+        "seed": 1741799094,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_037",
+        "kind": "clarity",
+        "seed": 2556211106,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_037",
+        "kind": "darkness",
+        "seed": 1242464518,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_037",
+        "kind": "muddiness",
+        "seed": 3385410117,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_037",
+        "kind": "airiness",
+        "seed": 3275742329,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_037",
+        "kind": "boominess",
+        "seed": 3118754343,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_037",
+        "kind": "warmth",
+        "seed": 2086097223,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_037",
+        "kind": "vocals",
+        "seed": 877893772,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_037",
+        "kind": "xband",
+        "seed": 4025322163,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_037",
+        "kind": "microphone",
+        "seed": 1601665184,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_037",
+        "kind": "clean",
+        "seed": 2317305243,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_038",
+        "kind": "brightness",
+        "seed": 2949696794,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_038",
+        "kind": "clarity",
+        "seed": 2084806661,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_038",
+        "kind": "darkness",
+        "seed": 3789252388,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_038",
+        "kind": "muddiness",
+        "seed": 2994621301,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_038",
+        "kind": "airiness",
+        "seed": 3602615546,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_038",
+        "kind": "boominess",
+        "seed": 2382913705,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_038",
+        "kind": "warmth",
+        "seed": 3475598479,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_038",
+        "kind": "vocals",
+        "seed": 2064123841,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_038",
+        "kind": "xband",
+        "seed": 1921892210,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_038",
+        "kind": "microphone",
+        "seed": 1487326265,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_038",
+        "kind": "clean",
+        "seed": 560238956,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_039",
+        "kind": "brightness",
+        "seed": 2417381115,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_039",
+        "kind": "clarity",
+        "seed": 674063512,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_039",
+        "kind": "darkness",
+        "seed": 4098329051,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_039",
+        "kind": "muddiness",
+        "seed": 3813796864,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_039",
+        "kind": "airiness",
+        "seed": 3192015337,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_039",
+        "kind": "boominess",
+        "seed": 4117286384,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_039",
+        "kind": "warmth",
+        "seed": 2480335560,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_039",
+        "kind": "vocals",
+        "seed": 612590860,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_039",
+        "kind": "xband",
+        "seed": 758081307,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_039",
+        "kind": "microphone",
+        "seed": 2429284954,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_039",
+        "kind": "clean",
+        "seed": 3399831622,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_043",
+        "kind": "brightness",
+        "seed": 3821449837,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_043",
+        "kind": "clarity",
+        "seed": 3376880970,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_043",
+        "kind": "darkness",
+        "seed": 1551634659,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_043",
+        "kind": "muddiness",
+        "seed": 4074987836,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_043",
+        "kind": "airiness",
+        "seed": 4040913684,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_043",
+        "kind": "boominess",
+        "seed": 2528762230,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_043",
+        "kind": "warmth",
+        "seed": 2305598402,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_043",
+        "kind": "vocals",
+        "seed": 2339243425,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_043",
+        "kind": "xband",
+        "seed": 2135807512,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_043",
+        "kind": "microphone",
+        "seed": 2651457363,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_043",
+        "kind": "clean",
+        "seed": 3560968288,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "brightness",
+        "seed": 1383251578,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "clarity",
+        "seed": 1386791590,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "darkness",
+        "seed": 184951785,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_044",
+        "kind": "muddiness",
+        "seed": 1798409884,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "airiness",
+        "seed": 4279651036,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "boominess",
+        "seed": 3678483454,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "warmth",
+        "seed": 1825619896,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "vocals",
+        "seed": 84608874,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_044",
+        "kind": "xband",
+        "seed": 3720778987,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "microphone",
+        "seed": 2577123319,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_044",
+        "kind": "clean",
+        "seed": 4080937989,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_046",
+        "kind": "brightness",
+        "seed": 147335560,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_046",
+        "kind": "clarity",
+        "seed": 3683842987,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_046",
+        "kind": "darkness",
+        "seed": 144378563,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_046",
+        "kind": "muddiness",
+        "seed": 3268849603,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_046",
+        "kind": "airiness",
+        "seed": 4211385827,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_046",
+        "kind": "boominess",
+        "seed": 1388891386,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_046",
+        "kind": "warmth",
+        "seed": 1528026195,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_046",
+        "kind": "vocals",
+        "seed": 2368579489,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_046",
+        "kind": "xband",
+        "seed": 1770451970,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_046",
+        "kind": "microphone",
+        "seed": 3404672766,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_046",
+        "kind": "clean",
+        "seed": 3079057315,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_047",
+        "kind": "brightness",
+        "seed": 3249220142,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_047",
+        "kind": "clarity",
+        "seed": 320566242,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_047",
+        "kind": "darkness",
+        "seed": 3806645639,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_047",
+        "kind": "muddiness",
+        "seed": 322674293,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_047",
+        "kind": "airiness",
+        "seed": 3397865098,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_047",
+        "kind": "boominess",
+        "seed": 3021002627,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_047",
+        "kind": "warmth",
+        "seed": 2928477141,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_047",
+        "kind": "vocals",
+        "seed": 3899870683,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_047",
+        "kind": "xband",
+        "seed": 1085579708,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_047",
+        "kind": "microphone",
+        "seed": 3788160820,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_047",
+        "kind": "clean",
+        "seed": 317099682,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_053",
+        "kind": "brightness",
+        "seed": 87160278,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_053",
+        "kind": "clarity",
+        "seed": 1089560549,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_053",
+        "kind": "darkness",
+        "seed": 2638042850,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_053",
+        "kind": "muddiness",
+        "seed": 4063290732,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_053",
+        "kind": "airiness",
+        "seed": 2528717252,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_053",
+        "kind": "boominess",
+        "seed": 650958661,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_053",
+        "kind": "warmth",
+        "seed": 2525642810,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_053",
+        "kind": "vocals",
+        "seed": 557515956,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_053",
+        "kind": "xband",
+        "seed": 3758618305,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_053",
+        "kind": "microphone",
+        "seed": 2187814811,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_053",
+        "kind": "clean",
+        "seed": 1876212237,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "brightness",
+        "seed": 2128120772,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_056",
+        "kind": "clarity",
+        "seed": 2632680830,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_056",
+        "kind": "darkness",
+        "seed": 3692056125,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "muddiness",
+        "seed": 4186761723,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "airiness",
+        "seed": 3397437003,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "boominess",
+        "seed": 3677159967,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "warmth",
+        "seed": 3439587330,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "vocals",
+        "seed": 2861130895,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_056",
+        "kind": "xband",
+        "seed": 4194059288,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_056",
+        "kind": "microphone",
+        "seed": 3492041517,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_056",
+        "kind": "clean",
+        "seed": 1539243505,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "brightness",
+        "seed": 2025030080,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_060",
+        "kind": "clarity",
+        "seed": 3269309808,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_060",
+        "kind": "darkness",
+        "seed": 65126633,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_060",
+        "kind": "muddiness",
+        "seed": 2877026791,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "airiness",
+        "seed": 3125725390,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "boominess",
+        "seed": 327381835,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "warmth",
+        "seed": 2720662345,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "vocals",
+        "seed": 3681441151,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_060",
+        "kind": "xband",
+        "seed": 2364316248,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_060",
+        "kind": "microphone",
+        "seed": 1373538473,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_060",
+        "kind": "clean",
+        "seed": 1940281275,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_062",
+        "kind": "brightness",
+        "seed": 1582826696,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_062",
+        "kind": "clarity",
+        "seed": 3271831441,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_062",
+        "kind": "darkness",
+        "seed": 3787652718,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_062",
+        "kind": "muddiness",
+        "seed": 2773494999,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_062",
+        "kind": "airiness",
+        "seed": 1864149874,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_062",
+        "kind": "boominess",
+        "seed": 793622588,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_062",
+        "kind": "warmth",
+        "seed": 2396130546,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_062",
+        "kind": "vocals",
+        "seed": 1436995634,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_062",
+        "kind": "xband",
+        "seed": 2600675049,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_062",
+        "kind": "microphone",
+        "seed": 2353272047,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_062",
+        "kind": "clean",
+        "seed": 3869459522,
+        "severity": 0,
+        "window": 60
+      }
+    ],
+    "cal": [
+      {
+        "track": "song_004",
+        "kind": "brightness",
+        "seed": 2514617022,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_004",
+        "kind": "clarity",
+        "seed": 3048192901,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_004",
+        "kind": "darkness",
+        "seed": 2011885324,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_004",
+        "kind": "muddiness",
+        "seed": 1281620443,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_004",
+        "kind": "airiness",
+        "seed": 313172127,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_004",
+        "kind": "boominess",
+        "seed": 341588509,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_004",
+        "kind": "warmth",
+        "seed": 3472342010,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_004",
+        "kind": "vocals",
+        "seed": 2114023182,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_004",
+        "kind": "xband",
+        "seed": 2233262492,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_004",
+        "kind": "microphone",
+        "seed": 2652992810,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_004",
+        "kind": "clean",
+        "seed": 1380629079,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_005",
+        "kind": "brightness",
+        "seed": 685895052,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_005",
+        "kind": "clarity",
+        "seed": 4161189581,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_005",
+        "kind": "darkness",
+        "seed": 430568832,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_005",
+        "kind": "muddiness",
+        "seed": 624437323,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_005",
+        "kind": "airiness",
+        "seed": 147944783,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_005",
+        "kind": "boominess",
+        "seed": 512788226,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_005",
+        "kind": "warmth",
+        "seed": 763768605,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_005",
+        "kind": "vocals",
+        "seed": 1250798787,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_005",
+        "kind": "xband",
+        "seed": 2525863328,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_005",
+        "kind": "microphone",
+        "seed": 767452399,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_005",
+        "kind": "clean",
+        "seed": 2484990299,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_016",
+        "kind": "brightness",
+        "seed": 1376189229,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_016",
+        "kind": "clarity",
+        "seed": 2681653390,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_016",
+        "kind": "darkness",
+        "seed": 1036821789,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_016",
+        "kind": "muddiness",
+        "seed": 2347331683,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_016",
+        "kind": "airiness",
+        "seed": 3419782144,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_016",
+        "kind": "boominess",
+        "seed": 86758755,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_016",
+        "kind": "warmth",
+        "seed": 3823955032,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_016",
+        "kind": "vocals",
+        "seed": 1012089428,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_016",
+        "kind": "xband",
+        "seed": 1627658427,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_016",
+        "kind": "microphone",
+        "seed": 3739104679,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_016",
+        "kind": "clean",
+        "seed": 3349386078,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_017",
+        "kind": "brightness",
+        "seed": 3179380445,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_017",
+        "kind": "clarity",
+        "seed": 1954439136,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_017",
+        "kind": "darkness",
+        "seed": 2934844147,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_017",
+        "kind": "muddiness",
+        "seed": 2905320242,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_017",
+        "kind": "airiness",
+        "seed": 4206176030,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_017",
+        "kind": "boominess",
+        "seed": 3724512615,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_017",
+        "kind": "warmth",
+        "seed": 1079683809,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_017",
+        "kind": "vocals",
+        "seed": 2558298880,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_017",
+        "kind": "xband",
+        "seed": 3509743748,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_017",
+        "kind": "microphone",
+        "seed": 3918923102,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_017",
+        "kind": "clean",
+        "seed": 79201236,
+        "severity": 0,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "brightness",
+        "seed": 1633285056,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "clarity",
+        "seed": 2086506832,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_048",
+        "kind": "darkness",
+        "seed": 920139354,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "muddiness",
+        "seed": 461750623,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_048",
+        "kind": "airiness",
+        "seed": 3386778343,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_048",
+        "kind": "boominess",
+        "seed": 1898175627,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "warmth",
+        "seed": 830887297,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_048",
+        "kind": "vocals",
+        "seed": 858125310,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "xband",
+        "seed": 2431150875,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_048",
+        "kind": "microphone",
+        "seed": 1593807473,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_048",
+        "kind": "clean",
+        "seed": 668648189,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_049",
+        "kind": "brightness",
+        "seed": 1722777011,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_049",
+        "kind": "clarity",
+        "seed": 4174127491,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_049",
+        "kind": "darkness",
+        "seed": 1584990897,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_049",
+        "kind": "muddiness",
+        "seed": 2567100827,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_049",
+        "kind": "airiness",
+        "seed": 1763469100,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_049",
+        "kind": "boominess",
+        "seed": 1316506528,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_049",
+        "kind": "warmth",
+        "seed": 1887907204,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_049",
+        "kind": "vocals",
+        "seed": 4075692846,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_049",
+        "kind": "xband",
+        "seed": 222525526,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_049",
+        "kind": "microphone",
+        "seed": 2501292033,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_049",
+        "kind": "clean",
+        "seed": 3413997958,
+        "severity": 0,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "brightness",
+        "seed": 1910431780,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "clarity",
+        "seed": 1380692797,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "darkness",
+        "seed": 1108441546,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "muddiness",
+        "seed": 2528643287,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_050",
+        "kind": "airiness",
+        "seed": 3638652817,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "boominess",
+        "seed": 3641688896,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_050",
+        "kind": "warmth",
+        "seed": 231298332,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_050",
+        "kind": "vocals",
+        "seed": 184335619,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_050",
+        "kind": "xband",
+        "seed": 4223430983,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_050",
+        "kind": "microphone",
+        "seed": 3998124414,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_050",
+        "kind": "clean",
+        "seed": 2162244659,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "brightness",
+        "seed": 3959703452,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "clarity",
+        "seed": 3667897439,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "darkness",
+        "seed": 3850325575,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_051",
+        "kind": "muddiness",
+        "seed": 2653345205,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "airiness",
+        "seed": 2377343389,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_051",
+        "kind": "boominess",
+        "seed": 1598213191,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_051",
+        "kind": "warmth",
+        "seed": 468458213,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "vocals",
+        "seed": 978381979,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_051",
+        "kind": "xband",
+        "seed": 1982027177,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_051",
+        "kind": "microphone",
+        "seed": 56004160,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_051",
+        "kind": "clean",
+        "seed": 149503634,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "brightness",
+        "seed": 3551549503,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_052",
+        "kind": "clarity",
+        "seed": 1149405913,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_052",
+        "kind": "darkness",
+        "seed": 2412323564,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "muddiness",
+        "seed": 685520458,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_052",
+        "kind": "airiness",
+        "seed": 2517905294,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "boominess",
+        "seed": 816856822,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_052",
+        "kind": "warmth",
+        "seed": 3433464944,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "vocals",
+        "seed": 227740976,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "xband",
+        "seed": 4262289356,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_052",
+        "kind": "microphone",
+        "seed": 1189232328,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_052",
+        "kind": "clean",
+        "seed": 3622493927,
+        "severity": 0,
+        "window": 60
+      },
+      {
+        "track": "song_059",
+        "kind": "brightness",
+        "seed": 2258873515,
+        "severity": 3,
+        "window": 30
+      },
+      {
+        "track": "song_059",
+        "kind": "clarity",
+        "seed": 4072796192,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_059",
+        "kind": "darkness",
+        "seed": 2480412020,
+        "severity": 2,
+        "window": 60
+      },
+      {
+        "track": "song_059",
+        "kind": "muddiness",
+        "seed": 150956994,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_059",
+        "kind": "airiness",
+        "seed": 2831209782,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_059",
+        "kind": "boominess",
+        "seed": 3470861554,
+        "severity": 2,
+        "window": 30
+      },
+      {
+        "track": "song_059",
+        "kind": "warmth",
+        "seed": 3349302615,
+        "severity": 3,
+        "window": 0
+      },
+      {
+        "track": "song_059",
+        "kind": "vocals",
+        "seed": 514642608,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_059",
+        "kind": "xband",
+        "seed": 1349748845,
+        "severity": 3,
+        "window": 60
+      },
+      {
+        "track": "song_059",
+        "kind": "microphone",
+        "seed": 4036442418,
+        "severity": 2,
+        "window": 0
+      },
+      {
+        "track": "song_059",
+        "kind": "clean",
+        "seed": 2602150635,
+        "severity": 0,
+        "window": 0
+      }
+    ],
+    "val": [
+      "af18d1422fba5bfbcff844fe40d08f59",
+      "88e365cef4768da32dfb81977305d7d9",
+      "ff1b1b6fb40a722041ad8f07c8230151",
+      "6f9bdcf914501b31a5d2b20102717afe",
+      "b3c78a4c40305a0f41407f406c55f887",
+      "e030f5d2a3b52d666438f7d40ecbfb5a",
+      "017680eb360371a5c05f507aa72fbc0e",
+      "c618029996a54816ddde5f040e85593f",
+      "fe4c42568d065cad46f9679149028590",
+      "835aa7366b9535ecb75731646a405c47",
+      "662e4716b4e598f4a251e23a3e492db8",
+      "1f09bfe269cb9f16d851c1e858cd6a75",
+      "2916a98a50ae76fa0eb7176a827c222f",
+      "8ab8bc34b7508d426f02fb5ecbac3b76",
+      "34493506feecac19a650d8ceaaa6825f",
+      "d851f0cbbe91acdc55f09cf76c885ada",
+      "52f33167d42b8eacd489c2ddf3b46315",
+      "66aa55a978c0bf4db929fa92837052ba",
+      "24078224c66880d73eea2f24577b1b96",
+      "31ad18ac3e3a24a677d6e9d7b565d0ad",
+      "83e64f3519227a9e7932c916dea72680",
+      "871512d3dfe8b7d28ead2b3b28833424",
+      "3c9ca91125ba89f288e408960235124c",
+      "4d8f1c2cca466fcc29f79e8ac3f011d3",
+      "f2fb53661e5ba842b6b9080eea97d127",
+      "563c8607a80c575139d66e86a5f85781",
+      "93b2f91e5830db2711d6a885fd3858ae",
+      "ba3c30837bdf6543529cac40e75e74d9",
+      "53627c941545423395d468c689fbc9ff",
+      "8aee196b7a5d0b2289dc5674caa552d3",
+      "9dde0dfec235b8a0f2613437ba6e16df",
+      "5e45ebbe617521acd19debfcaacce711",
+      "40685e55472ce065e7718feb8d7e86d2",
+      "28cf0bd7c8b9d6e9cd0c18837d8ccea7",
+      "3614a351064dff67baeb1a730046fba2",
+      "716f97bad93967751e6e4501d959a3fe",
+      "83d6fecc8c8ef24dff109acd78d49f39",
+      "ef8863a1330cd74e457022c7088af001",
+      "923b54ea2f33085e9a4ca49f67e32ec2",
+      "1e00aad64a5ca79ec0a06645d3a825fa",
+      "e6a1d32fd6b19ee827c1570c7b79c241",
+      "2f2f9c68dc7f5c0852c0c4d58660bb78",
+      "63e116df8ff40bf0ccc26c1fa3f33dd2",
+      "502069951dc9c991e415e5e762646923",
+      "ad1324a387e75890d79884626e631598",
+      "8e0a056035b94342d16b66a8af6a8640",
+      "11248eeefd550f0441fd94820d022aef",
+      "ed7d30687a5463aba29b24c57ee433fe",
+      "fe14e166cfdc938c8c59b4e50fe551b6",
+      "8adff0114869231c2358e8db6bb2521f",
+      "f645beff4e8f9f614ceb989312e2039e",
+      "24189ea4d49267e280d49924c160736f",
+      "1a63cec5499318d013d5edda7f2ae440",
+      "9b68fd0d1bcca8ea5bc30ae69172d494",
+      "e9d82df56ed4064aa349d0c6b83956e0",
+      "cdaffd47f961c080993b0fa93dec1bc0",
+      "6251c9d5c763ee11d2d7cc9bf940d6aa",
+      "4594c7ad579b4c1919ec4e6ada5ee852",
+      "fa16706a98f8bffeb62548ce1865ac4c",
+      "969c0750be8dcaca98bc5e7efd7c9356",
+      "6ce942ff65fda92b95d73bae510f132d",
+      "cdc69a4e0375bfd79fdb112b182c9b07",
+      "e44c6732dcaff88aed40949d96833328",
+      "dc2eaf0f8afab7641c3600f01071b6e7",
+      "7eed0dcf6b98772cc57d1cedbba9e9aa",
+      "1966e1bc7b0cba1df54e92e0d429c04b",
+      "e63fe6fec32e272ccd3611a60258ed10",
+      "f069436d59ab81abf8b8ce302617c0d8",
+      "94e7c30caeafc24e9d0b3ce403955791",
+      "7d43be2252dba60aecb6862bec53f1eb",
+      "4a52e9b82aec358d41d745887be1e90c",
+      "ff719f6de220610d03c3e4ae4a1d4280",
+      "f7c4250ae08ebb51623e40710ad2169f",
+      "0c5659edecbe6902d889b4c40cdf2af6",
+      "e91f919e1133f3cbca70056eaed48c12",
+      "00339dac29de8c16235ac55c07ddce6c",
+      "efe66f33a8877a54012ab7194aade803",
+      "7c24f0345c89a6cabcc1fe35ad989eb5",
+      "b8c83f298f3f521eba1f0fffd8b4f115",
+      "aae17ca0d00c644826e6aaafdda672ca",
+      "d857cdd1aa4fb32a9d02cd116d916260",
+      "1c34de7a95c5302d83ed07ab6481b946",
+      "3c9acb930088cea60fd783df84775741",
+      "7c3753c465e224401c6e97a09d5305a2",
+      "982f82e1cea46e4b6e166e385a8a3651",
+      "5fda3a2da90b9f905b5f396b9b444917",
+      "3b4e471de6110fc45fcb8847496f5231",
+      "ad71e03157549103a654c760a5218252",
+      "1c5d1bf6fa6fa3c9cee1fa88d1af73e7",
+      "1d175c7fe8ec892d7f5da8b71e08f047",
+      "82680dda1af5b02be7a395c8765af01b",
+      "923a8620ff1dfded04908a91613ebb7a",
+      "ec0516dc157adf2aebcc7b7b0555e505",
+      "2e78306aaecc4aa0a7b617a67a084dd1",
+      "42691da0120eddc3f07490a559cb4a3a",
+      "b69cf5edd2dc0b060760cedfd223829e",
+      "7e25a8e0833154052f16141ddd92c47f",
+      "57741e0471190936276444b6c146f87e",
+      "884365bec0c67a78b44fa50ce7257f39",
+      "3bb392f3208c72aa236d805fdf31a72e",
+      "6a8996438d5f705fb8ff30b8b455acfa",
+      "a01667fe1aae537b8727ab6d692a7465",
+      "67634a2c3135f05cbeff79d39ea6b8e5",
+      "09cf5e2f641abd75b72562fd21a88826",
+      "ea412f0d0656d39fd820a89246f80934",
+      "686cb85988bcbc469264a6e125c4ab33",
+      "63f0b06c9bb7dae3b2b933b70811cda8",
+      "677a27ba5b9769557d858dc99d587664",
+      "1bb3152857de6c44c264bd8f75b2c930",
+      "4560aa4bea566f2767a9993960e3d870",
+      "b2da6d625c524839906086f334f879bd",
+      "05dce4618fb588129e1100af80c40d4b",
+      "04e5fac9ac2ed654a0c708e654e71b19",
+      "ea6f5006e8b72027ac2998b82f68e55f",
+      "65a8562b8cbd2ec2dba2a89fbb631986",
+      "f4bb26d5c334e34ead30b658815e3195",
+      "949113becb8d0ea3025166949b355ffd",
+      "3ac7a0bd992ee0c1c217f639826f630f",
+      "260a67d6d5bc08aa6f79dad45544c86a",
+      "17cc9585bf0a0b809c02971f17a4de58",
+      "c5d9e8e4e1f4808c5e9aaf6a3706bd0e",
+      "615d80fc8f62efcc1c941745e45e6957",
+      "09219add1f140a16f46e52ffa0eb04e0",
+      "f2cc66707d20e6b3ab150bec8ccad0a7",
+      "8bc27df28b0a3b45cb55e0582569fb69",
+      "e01c856353ee8b3b48331513d336b115",
+      "596006a0b6656a194f74e8c6975ce055",
+      "70d6a3349e0af01faf4d16cd870cd6cf",
+      "919a1f2b34e7dd04576629fb0e8362a1",
+      "e769cf2f4f7dd6485ed7e3e7d4deb74b",
+      "2e49a8827e7bc023a43acae6aa060495",
+      "56f7047eae4c7b3814f272044dba74b9",
+      "ac40f43f1ec1d78edaff6a03e4e149c3",
+      "130b71a3039f260dab62484eecf83334",
+      "a5b370157ebc5bbc685fa932df425066",
+      "31beb88302f87ff2cf6f097162ff015a",
+      "e7273757771ff71b0554f4d4fd25453a",
+      "692f3813ea4f32e1b3c1ed171a557cce",
+      "09cca4387e575a458a895d661ce91c5b",
+      "d6f532051eb8f958326daa53378af790",
+      "c0f0d3d9a181d80f38412c5589fcf61d",
+      "080740e54ee5d7f9c5a5eb0b512cf091",
+      "d854fb9dc29a29527ed2a4b0d9f46b7a",
+      "f217939abc5b950f2f0d349e90404d5b",
+      "d732ba27f0326cc6730c40d912cc6a7d",
+      "3064fea52b912edab88d130e666d06fa",
+      "91c70f588364443a8a6ac0f3e4085df2",
+      "ddea2eaf0a17e1b7166a21904281ca08",
+      "dea8364378fc7abae756f59e55e062ce",
+      "6fc12124d53d2a25d5ef71557fb152dd",
+      "0dff2ac7b5fcd1fe59ca10d5158734e7",
+      "0bf21322605f1286f8e8bffde3c3f19e",
+      "e86e32f94147fd495b42124f4c3bb502",
+      "cd6d47b10360173b91c50370ce1f643d",
+      "66365da22333241d1e564cd90dc4484a",
+      "1d0e6a3f36e20a6a3e1541be410ed33c",
+      "63dd27a67e06ab4d3cb5444acb30a16f",
+      "902817d7f4aa871f5ec268b066762868",
+      "000968caef5ea57b97c8aa3c0a0c3fd4",
+      "611435aeb5a4d4450e9dae9d0f6ffbac",
+      "fb2b615abbfc99c4e91eab70219d29a1",
+      "3c787ea490324bd771d508a775545906",
+      "0b94f8c88ad288bb75e1c590a632106c",
+      "91ab8117c41f4e77582177360cfb7f8a",
+      "559640c37620a047e28cc8ffb7f6efac",
+      "66debc4503a39d797a94a9e2c945c97f",
+      "d4df4f7e51f99574bd6cebbf1063caa4",
+      "d2bf71f911a18a25b08c906faf3e1786",
+      "3f91cd0602938daca0bd54078623ee66",
+      "2907fdee039bdda15be54fc45c25f17e",
+      "4619e1d771d42907d3e1d010d6144680",
+      "196f58780be96d7f3f9d5294391d3ff5",
+      "68cf524c9f3eb986d999b0f45e6a541d",
+      "415a466c55a2ca6e61212e3569e811fc",
+      "19da64e85586c2463b2250cde9add742",
+      "1fde6e879e4c799da0bf1fe9ac61ae28",
+      "48ee2419fbd9cd0bd07a32e3e225e72b",
+      "eaf7d7ac830a2078d9a593ee05b85d72",
+      "83f2c6fd8f4295d38a6f801d3c4a3561",
+      "e812c5867a9e7be83147e5736973d537",
+      "d247149202c5aa4ec85b25e4af652eaf",
+      "65bbf0d14ba5528ba330d835127dbdb0",
+      "f5c33e5cfed0654fbfaa09a83c735df4",
+      "1817d7ffebd687780efcaa6c2f8740a4",
+      "6a6cae193d450d9a198d20d1f8d49160",
+      "6b7f6f8bf75def04b41e0907198cf70f",
+      "6708f8e7744269aff538eec0ec755521",
+      "aee3819e5bb35f2d6a721716750b2d3e",
+      "f27c81d1b370d38c9653aa8950927e27",
+      "038eee864a45a8d6eefd1eea5c1dd7e8",
+      "d473efdeb45bcc02ad0a8cd57e1b2756",
+      "0196fe80bcaab920ec4412f44cd123db",
+      "3378c9c12c3db90be52d2d78cab0e59b",
+      "b7c6665aff8afd243ee32225c4acef65",
+      "48e81d685acfb8a984db90378728ded2",
+      "da0c1fa9cb5dd7d0c6d1527865b6f0ba",
+      "0efab1a26960188d7c07bea32a5fc4be",
+      "808e467c712df7bcbfed5e5dfb5da920"
+    ],
+    "updates": 600,
+    "models": [
+      "EQ16",
+      "EQ32",
+      "EQ_TF32"
+    ],
+    "fft": 4096,
+    "hop": 1024,
+    "gain_cap": 12.0
+  },
+  "metrics": {
+    "pq": true,
+    "fad": true
+  },
+  "dependencies": {
+    "torch": "2.11.0+cu130",
+    "torchaudio": "2.11.0+cu130",
+    "diffusers": "0.42.0",
+    "transformers": "5.20.2",
+    "accelerate": "1.15.0",
+    "huggingface_hub": "1.33.0",
+    "soundfile": "0.14.0",
+    "scipy": "1.16.3",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "safetensors": "0.8.0",
+    "pyyaml": "6.0.3",
+    "scikit-image": "0.25.2",
+    "datasets": "4.8.5",
+    "sentencepiece": "0.2.2",
+    "protobuf": "7.36.2",
+    "pyloudnorm": "0.2.0",
+    "librosa": "0.11.0",
+    "threadpoolctl": "3.7.0",
+    "scikit-learn": "1.6.1",
+    "joblib": "1.6.0",
+    "tqdm": "4.67.3",
+    "audiobox-aesthetics": "0.0.4"
+  },
+  "pq_sha": "a4931a7a01c3e6733352e9d85371835f03bf9135f8b31e1583c23538811d4a32"
+}

@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE",
+  "study": "D028F",
+  "cases": 76,
+  "metrics": 608,
+  "perceptual_cases": 76,
+  "methods": [
+    "COPY",
+    "GT",
+    "E0_GENERIC",
+    "D028_EQ_M2",
+    "D028_EQ_M2_HALF",
+    "E0_EMPTY",
+    "E0_CORRECT",
+    "E0_WRONG"
+  ],
+  "reserved_test_access": false,
+  "official_parity": false,
+  "lock": null,
+  "listening_zip_sha256": "e1def185c02079576acf5042f56ff8de101b3f051990e09705dd972f6c4cde4c",
+  "listening_cases": 76,
+  "hashes": {
+    "all19_cross_attribute.csv": "13becd7bced2c648ad869a9ff9f37e21deb8a082aed2967eb85817599e065de5",
+    "perceptual.csv": "f6e161cbd3ad2aad3c632fd5ddf20b84a7df7bbe5f7246a783361e6cfc5be528",
+    "19_degradation_comparison.csv": "16646303affaf1161c8e30d4bb27fa1dcd3fd6d42d7bcd17b381ac99c320592f",
+    "rank19.csv": "c2ac375ba087eed79a4492f2c498d7057c95581e8c6b88c4b96131b34f50fa66",
+    "PQ.csv": "62467e307403cb895874cca802b9eb2d7ed6a1037acfddb0bfadf7bdc3b2ca96",
+    "paper19_per_case.csv": "c8ff57aa4d0e2a1e5d6ba9622b086e4ebb98df7ae2a3201dc7f915ecd4c9c613",
+    "source_identities.json": "94ac3b11382d86a249f33f136fc7f4cf9672cc9ff5055e145f32e2b9ab8e352f",
+    "CLAP_embeddings.npz": "5c6b813823136b47cf262a95acc335b4493e6458cdcfc7ab281500b1db95bd97",
+    "paired_tracks.csv": "3627df250f6a8fd3fb37ee2684ae7c0f23b661d4c7b93725a88f9142b79eee95",
+    "routes_and_prompts.csv": "3dae16ee82411e980d0ba76debed4fa9c456d7f2111cbcee1e959dd274cd8d08",
+    "listening_manifest.json": "ce9ee752fe2c93f267c7d3c4d3d2a1602003fd4c4b4fe4db650982c379a33bd0",
+    "overall.csv": "fa3f88558b0fea1e1f32311f509e911be3adf19351152a519250ef3da7c1d92b",
+    "LOCK.json": "e651d6ef9a231c376d06813d69aa303f7cc7a1e3f99422728b0f5cd566cf0e4b"
+  }
+}

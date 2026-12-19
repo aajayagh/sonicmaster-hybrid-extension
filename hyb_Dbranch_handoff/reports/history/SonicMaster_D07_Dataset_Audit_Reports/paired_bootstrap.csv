@@ -1,0 +1,2 @@
+comparison,n,mean_delta,ci95_lo,ci95_hi,wins_e0
+D0.2 E0_FIXED vs Q1.1 COPY MSE (verified E0 matching),32,0.02191768771335286,0.017174908463097844,0.026842761874955316,0

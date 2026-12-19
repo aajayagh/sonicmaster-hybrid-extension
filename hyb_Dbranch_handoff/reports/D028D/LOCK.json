@@ -1,0 +1,23 @@
+{
+  "lock": {
+    "method": "D028_EQ_M2_HALF",
+    "objective": -0.0454122629177451,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF",
+      "ROOM_EQ25",
+      "ROOM_EQ50",
+      "ROOM_POST_EQ",
+      "ROOM_SIDE_PROTECT",
+      "ROOM_CLIP_EQ",
+      "SIDE_WPE_EQ",
+      "SPECIALIST_MILD"
+    ]
+  },
+  "study": "D028D",
+  "no_tuning_on_reserved_test": true,
+  "validation_previously_used": true
+}

@@ -1,0 +1,10 @@
+TRACE-K3 release QA (local CPU; no real model/CUDA execution)
+PASS - source archives K01/K2 CRC and all manifest SHA256; 240 exact physical panel cases; 10,320 embedded historical metric rows (2,880 K01 + 6,240 K2 + 1,200 C1R). All scored input/GT hashes agree with K2.
+PASS - frozen real plan 288 context-cases (240 SHORT + 48 NATIVE30); 5,472 expected objective records.
+PASS - full-size 44.1kHz stereo context construction, 20/20 operator configurations; exact 2s score input/GT sample parity with SHORT vs 30s; no real model executed in this test.
+PASS - exact notebook code cells executed using explicit synthetic CPU mock with two independent worker processes; 304 records, correct coverage and hash manifest, 16 calls per worker; automatic CPU merge.
+PASS - full-shape merge QA fixture based on historical hashes, 5,472 fabricated fixture rows for plumbing validation only; real historical matching and primary subgroup comparisons exercised, not research results; fixture excluded from release.
+PASS - fresh working directory restored from both worker snapshots extracted into subfolders; identities, numeric metric values, screens, plan and paired bootstrap exact; zero new panel inference calls. CSV column order can differ after restore.
+PASS - modified report bytes rejected by SHA validation; modified snapshot unit rejected before restore.
+NOT TESTED - CUDA/T4 x2 actual throughput/memory; real SonicMaster model and R64 audio execution of K3; HF remote backup/account credentials. Real API/weight/waveform parity enforced in notebook. C0 runtime reused, but K3 real model integration remains unverified.
+NOTE - K3 one pretrained checkpoint, restricted validation operators, privilege for projection/task prompt, no independent holdout, FAD/PQ/listening or mastering. No training. Report hashes authenticate prior reports, not K2 weight tensors.

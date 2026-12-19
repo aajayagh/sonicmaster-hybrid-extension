@@ -1,0 +1,93 @@
+[
+  {
+    "archive": "TRACE_B2_REEVAL_M19_DIAGNOSTICS.zip",
+    "sha256": "31761a7d1686bb269452ceedc9d63d290ead4538ffaae738c70139710b62404f",
+    "crc_ok": true,
+    "declared_hashes_verified": 0,
+    "status": [],
+    "folder": "reports/trace/TRACE_B2_REEVAL_M19_DIAGNOSTICS"
+  },
+  {
+    "archive": "TRACE_C0_B3_FULL_DIAGNOSTICS.zip",
+    "sha256": "a24992f04e50a2c3e78ea4f039a006067a4d1383934c8991c0a5898f3c1edd18",
+    "crc_ok": true,
+    "declared_hashes_verified": 0,
+    "status": [],
+    "folder": "reports/trace/TRACE_C0_B3_FULL_DIAGNOSTICS"
+  },
+  {
+    "archive": "TRACE_C1R_PILOT_MERGED_4d1789873264_reports.zip",
+    "sha256": "93a1ce54317b28522722edab0d6be67fb3e1258fbab1b805a692dffe8a0db4cf",
+    "crc_ok": true,
+    "declared_hashes_verified": 8,
+    "status": [
+      {
+        "mode": "PILOT",
+        "schema": "TRACE-C1R-v1",
+        "status": "COMPLETE",
+        "cases": 240,
+        "rows": 2640
+      }
+    ],
+    "folder": "reports/trace/TRACE_C1R_PILOT_MERGED_4d1789873264_reports"
+  },
+  {
+    "archive": "TRACE_C1_FULL_DIAGNOSTICS.zip",
+    "sha256": "d18c5ed86c98652d1c0c7b6bd1a9ea18e394922f5a19c48b427fb8d299d5d4da",
+    "crc_ok": true,
+    "declared_hashes_verified": 0,
+    "status": [],
+    "folder": "reports/trace/TRACE_C1_FULL_DIAGNOSTICS"
+  },
+  {
+    "archive": "TRACE_K3_PILOT_MERGED_4d02ac3a25eb_reports.zip",
+    "sha256": "139c049ec0e0d280ff4aef394fdfdf8aa4f1170a4df5156511d2512f61d90c0c",
+    "crc_ok": true,
+    "declared_hashes_verified": 12,
+    "status": [
+      {
+        "mode": "PILOT",
+        "schema": "TRACE-K3-v1",
+        "status": "COMPLETE",
+        "rows": 5472,
+        "cases_contexts": 288,
+        "unique_physical_cases": 240
+      }
+    ],
+    "folder": "reports/trace/TRACE_K3_PILOT_MERGED_4d02ac3a25eb_reports"
+  },
+  {
+    "archive": "TRACE_K_K01_PILOT_MERGED_1863f41a99bd_reports.zip",
+    "sha256": "0b666a272681ad04555c438493bc8fb4c29183f6924d9ff5d6621b271f95ebd5",
+    "crc_ok": true,
+    "declared_hashes_verified": 11,
+    "status": [
+      {
+        "mode": "PILOT",
+        "schema": "TRACE-K-v1",
+        "stage": "K01",
+        "status": "COMPLETE",
+        "cases": 324,
+        "rows": 4992
+      }
+    ],
+    "folder": "reports/trace/TRACE_K_K01_PILOT_MERGED_1863f41a99bd_reports"
+  },
+  {
+    "archive": "TRACE_K_K2_PILOT_MERGED_5e921f212945_reports.zip",
+    "sha256": "b861055a63de03611f843262de80b1b9329707e649092dc51a6d6318fcb83db3",
+    "crc_ok": true,
+    "declared_hashes_verified": 14,
+    "status": [
+      {
+        "mode": "PILOT",
+        "schema": "TRACE-K-v1",
+        "stage": "K2",
+        "status": "COMPLETE",
+        "cases": 240,
+        "rows": 10560
+      }
+    ],
+    "folder": "reports/trace/TRACE_K_K2_PILOT_MERGED_5e921f212945_reports"
+  }
+]

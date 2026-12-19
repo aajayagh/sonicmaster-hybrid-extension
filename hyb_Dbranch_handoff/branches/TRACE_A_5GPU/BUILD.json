@@ -1,0 +1,26 @@
+{
+  "build": "be68f94a4257d68901848ec98c7fb081449f38a3fa0eeff8996364960151392c",
+  "module_sha256": {
+    "bootstrap.py": "73b8596542a2c9e2253c85e721f2cbe89f9b7149c81e07a58e100649931ed352",
+    "checkpoint_io.py": "c8abfbaeea6e9ba566c5e33897a5abaef55300b397eef2921b61fed9cbdfab76",
+    "common.py": "3aa9c95d7a20c91615cf770b038c63a199d38a2874d155b9bde00f0b5de4845f",
+    "data_contract.py": "6791c5fa5b0f8827d81e53402efd8be5832d170ce6fe1c29fb34aa59dc5c76f3",
+    "scientific_sources.py": "af8bd216c8d3c7225bf80ea0fe96c044c0c5a85d7b4a51e49a89ee591cc9a67c",
+    "trace_checkpoint.py": "a5bba1a407c43fbfc8943e7ac74cd81463fe69dd51e3140f53ce79b37f5886ba",
+    "trace_inputs.py": "fa3078ba203dd7c4496364400fab4aa3d98d29354543ddc2af996982792acb2f",
+    "trace_merge.py": "bdf912026e39991f3265b0aa23f40e077e4fe635c98b22cbdc28457752036f59",
+    "trace_oracle.py": "f977f4b19b1c1b7890183a3e3efeb7f504ccc169ef6ebd6236b947fc0c44b0eb",
+    "trace_policy.py": "e91c3c8dd90c9f828f906d063756d36d1c9e4bc22c18389e7e6a4609284e0fff",
+    "trace_runtime.py": "3dcc57c49b01a37ee0acb8ed9020b2637a57473d2270de1f546efc9bba79131a"
+  },
+  "planned_full_cases": 438,
+  "shard_cases": [
+    88,
+    88,
+    88,
+    87,
+    87
+  ],
+  "methods": 43,
+  "planned_rows": 18834
+}

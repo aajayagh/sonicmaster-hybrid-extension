@@ -1,0 +1,22 @@
+{
+  "code_id": "46fce4faab219ee32faec56c3627b0c2b2df6a2b17c232b5e2eaa425a5a911f7",
+  "members": {
+    "asset_contract.json": "44af6315e2f54fa9bc0ffed72820c0ec4447693f672f38bc97719a4b6af5b2fb",
+    "assets.py": "173b73dec0b16bad80a4637350e4e45c47a1934e64b010db13ee21794ea4f2f5",
+    "c2.py": "466d0f283637f669d98d529fabf40d9f2a16beafb6c587f04cbd3e897271ecaa",
+    "c2_history.json": "0532e772f396fb61aa0a93f58ea71bf347c473e08484534e5ba65262aa3e8eeb",
+    "codec.py": "5454ef150d2db1b87faadcb16a89125f2d556330da53cc2a9c0694ddbd86d66c",
+    "common.py": "3aa9c95d7a20c91615cf770b038c63a199d38a2874d155b9bde00f0b5de4845f",
+    "data_contract.py": "6791c5fa5b0f8827d81e53402efd8be5832d170ce6fe1c29fb34aa59dc5c76f3",
+    "k2_reference.csv": "e05b7252db885642d5ec1c47c51986f2b26a32d37515aa433a1ea78e1e0f09db",
+    "launch.py": "8dc17a902eef39a836a93bae0df5a93d38d51b7f1919915b7cb8ba578a292632",
+    "launch_c2.py": "b207f49d628cf5a46b034196468156e8a87e1a95b4ed190b770b700accbc33a2",
+    "physics.py": "155e4d7a169db3bfe761218d1f3ca832859f642fd998d4bd7dc8b67cb0ae531c",
+    "publish_next.py": "1102dd900b56c6a01b243107c8a5995d968c8149ec9266265fc187fb98280500",
+    "r64_generator.py": "851b88705e838fdf165088f4538fbd2fa27381a2cc2defe8b53d839a3cc841c4",
+    "reference_contract_b2.json": "2dc83c81f871191e4a347c665bf69f25bbc1276680d4edbdfe293914e4b59b94",
+    "store.py": "1528d1b2de158f7dbde7827c6d2d454a6a1aeb728506a3adeaba6b20fb2f1970",
+    "study.py": "7df036f9f20ec75609b46aa36d5459809e48590c5e7a5c399459d262ae327267",
+    "trace_b2.py": "b6234bb462226d0d4c704bc9ef6ebdb53d32b79d76fc842abbfabdb081bba33a"
+  }
+}

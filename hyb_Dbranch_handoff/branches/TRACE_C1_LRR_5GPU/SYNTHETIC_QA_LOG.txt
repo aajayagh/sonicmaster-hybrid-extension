@@ -1,0 +1,269 @@
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 0, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] 8b75ef31d8ef17f3b3e6beb83c7a0b235a51b457122357124b6243c3bc61ea33 resume= True remote= False
+[RESUME] ENCODER 2
+[RESUME] DIRECT 2
+[RESUME] OPERATOR 2
+[RESUME] DISTORTION 2
+[RESUME] LRR 2
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/job0/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_models.zip
+[LOCAL SNAPSHOT] 1797325457977753364_67.zip remote wait=0
+[PROBE] cal 1 8
+[PROBE] cal 8 8
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.5993255669585968, 'd': 1.418740110234276}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325458061649820_67.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/job0/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_reports.zip
+/mnt/data/trace_c1_qa/final/job0/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_reports.zip
+NOTEBOOK PASS 01_TRACE_C1_GPU1_SEED31.ipynb
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 1, 'SEED': 59, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] d545a37bc8afeac686ac7d71f6eddbfae2ad0be3c4007c456e8b3e5646acbbda resume= True remote= False
+[RESUME] ENCODER 2
+[RESUME] DIRECT 2
+[RESUME] OPERATOR 2
+[RESUME] DISTORTION 2
+[RESUME] LRR 2
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/job1/TRACE_C1_SYNTHETIC_J1_a0fe41523ef5_a39f8d26_models.zip
+[LOCAL SNAPSHOT] 1797325464317906583_67.zip remote wait=0
+[PROBE] cal 1 8
+[PROBE] cal 8 8
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.3465791269354084, 'd': 1.556465154085171}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325464411811822_67.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/job1/TRACE_C1_SYNTHETIC_J1_a0fe41523ef5_a39f8d26_reports.zip
+/mnt/data/trace_c1_qa/final/job1/TRACE_C1_SYNTHETIC_J1_a0fe41523ef5_a39f8d26_reports.zip
+NOTEBOOK PASS 02_TRACE_C1_GPU2_SEED59.ipynb
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 2, 'SEED': 83, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] d1e691f0ceb3cc7fe4bbc887bf1f2668e60f57d92f3313ab1dfad34f1e88e7d9 resume= True remote= False
+[RESUME] ENCODER 2
+[RESUME] DIRECT 2
+[RESUME] OPERATOR 2
+[RESUME] DISTORTION 2
+[RESUME] LRR 2
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/job2/TRACE_C1_SYNTHETIC_J2_69e027fdba8b_c5442d97_models.zip
+[LOCAL SNAPSHOT] 1797325470948096328_67.zip remote wait=0
+[PROBE] cal 1 8
+[PROBE] cal 8 8
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.1879693526540536, 'd': 1.4897327218042908}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325471016960905_67.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/job2/TRACE_C1_SYNTHETIC_J2_69e027fdba8b_c5442d97_reports.zip
+/mnt/data/trace_c1_qa/final/job2/TRACE_C1_SYNTHETIC_J2_69e027fdba8b_c5442d97_reports.zip
+NOTEBOOK PASS 03_TRACE_C1_GPU3_SEED83.ipynb
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 3, 'SEED': 83, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] 7da717b9f1551c5ea5a05c8c9faff2c91cbab6aca2029d5144c4defdb0f4c76c resume= True remote= False
+[TRAIN ENCODER] 1 2 {'step': 1, 'loss': 0.7148510813713074, 'signature': 0.1985059231519699, 'dist_nll': 1.3457328081130981, 'sens_nll': 1.2359673976898193, 'pair_alignment': 3.406516771065071e-05, 'grad': 0.9691829085350037, 'exposure': {'clip': 1, 'dynamics': 1, 'spectral': 1}}
+[TRAIN ENCODER] 2 2 {'step': 2, 'loss': 0.6232330203056335, 'signature': 0.21354526281356812, 'dist_nll': 1.5014259815216064, 'sens_nll': 0.5470057725906372, 'pair_alignment': 9.558108104101848e-06, 'grad': 0.5961626172065735, 'exposure': {'clip': 2, 'dynamics': 1, 'spectral': 1, 'stereo': 2}}
+[LOCAL SNAPSHOT] 1797325477690281050_3.zip remote wait=0
+[TRAIN] DIRECT 1 2 {'step': 1, 'loss': 0.03981874883174896, 'nmse': 0.03265645354986191, 'grad': 1.1213866472244263, 'exposure': {'identity': 1, 'stereo': 1}}
+[TRAIN] DIRECT 2 2 {'step': 2, 'loss': 0.02596716769039631, 'nmse': 0.005450535099953413, 'grad': 8.508023262023926, 'exposure': {'identity': 1, 'stereo': 1, 'dynamics': 1, 'clip': 1}}
+[LOCAL SNAPSHOT] 1797325477753723535_5.zip remote wait=0
+[TRAIN] OPERATOR 1 2 {'step': 1, 'loss': 0.039809081703424454, 'nmse': 0.032657235860824585, 'grad': 1.0496212244033813, 'exposure': {'identity': 1, 'stereo': 1}}
+[TRAIN] OPERATOR 2 2 {'step': 2, 'loss': 0.02540546841919422, 'nmse': 0.005442219320684671, 'grad': 8.277019500732422, 'exposure': {'identity': 1, 'stereo': 1, 'dynamics': 1, 'clip': 1}}
+[LOCAL SNAPSHOT] 1797325477793741051_7.zip remote wait=0
+[TRAIN] DISTORTION 1 2 {'step': 1, 'loss': 0.039809003472328186, 'nmse': 0.03265831246972084, 'grad': 1.037284255027771, 'exposure': {'identity': 1, 'stereo': 1}}
+[TRAIN] DISTORTION 2 2 {'step': 2, 'loss': 0.02286357991397381, 'nmse': 0.0054177166894078255, 'grad': 7.040857791900635, 'exposure': {'identity': 1, 'stereo': 1, 'dynamics': 1, 'clip': 1}}
+[LOCAL SNAPSHOT] 1797325477831655316_9.zip remote wait=0
+[TRAIN] LRR 1 2 {'step': 1, 'loss': 0.03982674330472946, 'nmse': 0.0326591432094574, 'grad': 1.1459863185882568, 'exposure': {'identity': 1, 'stereo': 1}}
+[TRAIN] LRR 2 2 {'step': 2, 'loss': 0.019314244389533997, 'nmse': 0.005403128452599049, 'grad': 4.445162296295166, 'exposure': {'identity': 1, 'stereo': 1, 'dynamics': 1, 'clip': 1}}
+[LOCAL SNAPSHOT] 1797325477869517738_11.zip remote wait=0
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/job3/TRACE_C1_SYNTHETIC_J3_5f32f1b08c01_ec02ab33_models.zip
+[LOCAL SNAPSHOT] 1797325477896759032_17.zip remote wait=0
+[PROBE] cal 1 6
+[PROBE] cal 6 6
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.0589165573070027, 'd': 1.472640459554696}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325480832234283_65.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/job3/TRACE_C1_SYNTHETIC_J3_5f32f1b08c01_ec02ab33_reports.zip
+/mnt/data/trace_c1_qa/final/job3/TRACE_C1_SYNTHETIC_J3_5f32f1b08c01_ec02ab33_reports.zip
+NOTEBOOK PASS 04_TRACE_C1_GPU4_HOLDOUT_TEMPORAL.ipynb
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 4, 'SEED': 83, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] af4b77493f7b2eb9161dddbfb7cc539554f48901fae34e7f01221a5c7ccf6e2e resume= True remote= False
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 4, 'SEED': 83, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RUN ID] af4b77493f7b2eb9161dddbfb7cc539554f48901fae34e7f01221a5c7ccf6e2e resume= True remote= False
+[TRAIN ENCODER] 1 2 {'step': 1, 'loss': 0.7197865843772888, 'signature': 0.1867014616727829, 'dist_nll': 1.366283893585205, 'sens_nll': 1.2991126775741577, 'pair_alignment': 3.867778286803514e-05, 'grad': 1.0104165077209473, 'exposure': {'echo': 1, 'bandwidth': 1, 'gain': 1}}
+[TRAIN ENCODER] 2 2 {'step': 2, 'loss': 0.5947786569595337, 'signature': 0.18915945291519165, 'dist_nll': 1.381434679031372, 'sens_nll': 0.6466538906097412, 'pair_alignment': 9.917131137626711e-06, 'grad': 0.6242918372154236, 'exposure': {'echo': 2, 'bandwidth': 2, 'gain': 2}}
+[LOCAL SNAPSHOT] 1797325513447754666_3.zip remote wait=0
+[TRAIN] DIRECT 1 2 {'step': 1, 'loss': 0.006621730513870716, 'nmse': 0.006450304761528969, 'grad': 1.1752430200576782, 'exposure': {'identity': 1, 'bandwidth': 1}}
+[TRAIN] DIRECT 2 2 {'step': 2, 'loss': 0.02004620060324669, 'nmse': 0.009667331352829933, 'grad': 8.375377655029297, 'exposure': {'identity': 1, 'bandwidth': 1, 'stereo': 1, 'echo': 1}}
+[LOCAL SNAPSHOT] 1797325513517522960_5.zip remote wait=0
+[TRAIN] OPERATOR 1 2 {'step': 1, 'loss': 0.006611694116145372, 'nmse': 0.006451000925153494, 'grad': 1.100746512413025, 'exposure': {'identity': 1, 'bandwidth': 1}}
+[TRAIN] OPERATOR 2 2 {'step': 2, 'loss': 0.020347733050584793, 'nmse': 0.009671240113675594, 'grad': 8.522113800048828, 'exposure': {'identity': 1, 'bandwidth': 1, 'stereo': 1, 'echo': 1}}
+[LOCAL SNAPSHOT] 1797325513565184280_7.zip remote wait=0
+[TRAIN] DISTORTION 1 2 {'step': 1, 'loss': 0.0066113718785345554, 'nmse': 0.006452023983001709, 'grad': 1.0869220495224, 'exposure': {'identity': 1, 'bandwidth': 1}}
+[TRAIN] DISTORTION 2 2 {'step': 2, 'loss': 0.018695324659347534, 'nmse': 0.009655918926000595, 'grad': 7.717559814453125, 'exposure': {'identity': 1, 'bandwidth': 1, 'stereo': 1, 'echo': 1}}
+[LOCAL SNAPSHOT] 1797325513610158826_9.zip remote wait=0
+[TRAIN] LRR 1 2 {'step': 1, 'loss': 0.006629166658967733, 'nmse': 0.006452932488173246, 'grad': 1.1954902410507202, 'exposure': {'identity': 1, 'bandwidth': 1}}
+[TRAIN] LRR 2 2 {'step': 2, 'loss': 0.016353102400898933, 'nmse': 0.009641224518418312, 'grad': 6.307347297668457, 'exposure': {'identity': 1, 'bandwidth': 1, 'stereo': 1, 'echo': 1}}
+[LOCAL SNAPSHOT] 1797325513655380023_11.zip remote wait=0
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/job4/TRACE_C1_SYNTHETIC_J4_55083a40cf83_b7703efc_models.zip
+[LOCAL SNAPSHOT] 1797325513671653968_17.zip remote wait=0
+[PROBE] cal 1 6
+[PROBE] cal 6 6
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.1323633430773972, 'd': 1.5205861035459005}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325516756981674_65.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/job4/TRACE_C1_SYNTHETIC_J4_55083a40cf83_b7703efc_reports.zip
+/mnt/data/trace_c1_qa/final/job4/TRACE_C1_SYNTHETIC_J4_55083a40cf83_b7703efc_reports.zip
+NOTEBOOK PASS 05_TRACE_C1_GPU5_HOLDOUT_NONLINEAR.ipynb
+[CONFIG] {'STUDY': 'MERGE', 'JOB_ID': -1, 'SEED': 0, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[JOB VERIFIED] 0 98 126 14 28
+[JOB VERIFIED] 1 98 126 14 28
+[JOB VERIFIED] 2 98 126 14 28
+[JOB VERIFIED] 3 98 126 14 28
+[JOB VERIFIED] 4 98 126 14 28
+[MERGE COMPLETE] 490 630 140 SYNTHETIC_TECHNICAL_ONLY /mnt/data/trace_c1_qa/final/merge/TRACE_C1_SYNTHETIC_MERGED_reports.zip
+/mnt/data/trace_c1_qa/final/merge/TRACE_C1_SYNTHETIC_MERGED_reports.zip
+MERGE NOTEBOOK PASS
+[CONFIG] {'STUDY': 'MERGE', 'JOB_ID': -1, 'SEED': 0, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[JOB VERIFIED] 0 98 126 14 28
+[JOB VERIFIED] 1 98 126 14 28
+[JOB VERIFIED] 2 98 126 14 28
+[JOB VERIFIED] 3 98 126 14 28
+[JOB VERIFIED] 4 98 126 14 28
+[MERGE COMPLETE] 490 630 140 SYNTHETIC_TECHNICAL_ONLY /mnt/data/trace_c1_qa/final/merge_extracted/TRACE_C1_SYNTHETIC_MERGED_reports.zip
+/mnt/data/trace_c1_qa/final/merge_extracted/TRACE_C1_SYNTHETIC_MERGED_reports.zip
+EXTRACTED MERGE PASS
+[CONFIG] {'STUDY': 'C1', 'JOB_ID': 0, 'SEED': 31, 'MODE': 'FULL', 'INPUT_ROOT': '/kaggle/input', 'WORK_ROOT': '/kaggle/working', 'DATA_OVERRIDE': '', 'ENC_UPDATES': 1200, 'REST_UPDATES': 1200, 'PAIRS': 2, 'CPU_THREADS': 2, 'AUTO_INSTALL_MISSING': True, 'AUTO_RESUME': True, 'CHECKPOINT_INTERVAL_SEC': 300, 'RESTORE_SNAPSHOT': '', 'ENABLE_HF_BACKUP': False, 'HF_REPO': '', 'SYNTH_UPDATES': 2, 'CODE_ID': '5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa'}
+[C1 RUNTIME VERIFIED] 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa 15 files
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] scipy 1.17.0
+[IMPORT PASS] soundfile 0.13.1
+[IMPORT PASS] pandas 2.2.3
+[IMPORT PASS] torch 2.10.0+cpu
+[IMPORT PASS] librosa 0.11.0
+[IMPORT PASS] skimage 0.26.0
+[IMPORT PASS] pyloudnorm 0.2.0
+[METRIC PREFLIGHT PASS]
+[DEPENDENCY PASS] {'python': '3.13.5', 'platform': 'x86_64', 'numpy': '2.3.5', 'scipy': '1.17.0', 'pandas': '2.2.3', 'soundfile': '0.13.1', 'scikit-learn': '1.8.0', 'torch': '2.10.0+cpu', 'torchaudio': '2.10.0+cpu', 'huggingface_hub': '1.16.1', 'pyloudnorm': '0.2.0'}
+[OPERATOR CANARIES PASS] {'identity': 0.0, 'half_gain': -0.6931471824645996, 'mono_side': -7.0, 'saturated_clip': -7.0, 'mono_collision_max_error': 1.4901161193847656e-08, 'gain_ambiguity_max_error': 0.0}
+[CALIBRATION DATA PASS] 2 tracks; legacy R64 test excluded from this study
+[RESTORE VERIFIED] 67
+[RUN ID] 8b75ef31d8ef17f3b3e6beb83c7a0b235a51b457122357124b6243c3bc61ea33 resume= True remote= False
+[RESUME] ENCODER 2
+[RESUME] DIRECT 2
+[RESUME] OPERATOR 2
+[RESUME] DISTORTION 2
+[RESUME] LRR 2
+[MODEL EXPORT VERIFIED] /mnt/data/trace_c1_qa/final/restored/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_models.zip
+[LOCAL SNAPSHOT] 1797325530043245845_67.zip remote wait=0
+[PROBE] cal 1 8
+[PROBE] cal 8 8
+[PROBE] diag 1 14
+[PROBE] diag 14 14
+[CALIBRATION] {'s': 1.5993255669585968, 'd': 1.418740110234276}
+[PANEL] 1 14
+[PANEL] 14 14
+[M19] 1 14
+[M19] 14 14
+[LOCAL SNAPSHOT] 1797325530097217089_67.zip remote wait=0
+[COMPLETE] /mnt/data/trace_c1_qa/final/restored/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_reports.zip
+/mnt/data/trace_c1_qa/final/restored/TRACE_C1_SYNTHETIC_J0_ea21ab9aac1f_e83a28f0_reports.zip
+EXTRACTED SNAPSHOT RESTORE PASS: all model member bytes and both metric tables equal
+TAMPER REJECTION PASS
+MISSING JOB REJECTION PASS
+ALL NOTEBOOK QA PASS

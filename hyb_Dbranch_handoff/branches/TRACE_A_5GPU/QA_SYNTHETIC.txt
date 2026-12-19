@@ -1,0 +1,33 @@
+REAL A1 438 16622 15 Counter({'validation': 198, 'fit': 180, 'calibration': 60})
+SHARDS [88, 88, 88, 87, 87]
+ORACLE PASS 0.0
+COPY REJECTION PASS
+[LOCAL PERIODIC CHECKPOINT] snapshot_0001_001.zip 1 cases; no cloud wait
+[LOCAL PERIODIC CHECKPOINT] snapshot_0002_001.zip 1 cases; no cloud wait
+LOCAL CHECKPOINT PASS
+ALL SYNTHETIC CHECKS PASS
+[MERGE SHARD VERIFIED] 0 2
+[MERGE SHARD VERIFIED] 1 2
+[MERGE SHARD VERIFIED] 2 2
+[MERGE SHARD VERIFIED] 3 2
+[MERGE SHARD VERIFIED] 4 2
+[STAGE] Verify five complete shards and SHA256 inventories
+[MERGE SHARD VERIFIED] 0 2
+[MERGE SHARD VERIFIED] 1 2
+[MERGE SHARD VERIFIED] 2 2
+[MERGE SHARD VERIFIED] 3 2
+[MERGE SHARD VERIFIED] 4 2
+[STAGE DONE] Verify five complete shards and SHA256 inventories 00:00:00
+[TRACE A MERGE COMPLETE] [temporary-test-output]/TRACE_A_SMOKE_FINAL_8bef7f2f90d3.zip cases 10 rows 430
+                  method  cases  available  mean_NMSE  success_degraded_all
+                    COPY      5          5   0.250000                   0.0
+             E0_SPECIFIC      5          5   0.040000                   1.0
+          GLOBAL_NO_COPY      5          5   0.015625                   1.0
+        GLOBAL_WITH_COPY      5          5   0.015625                   1.0
+             TF_NO_INPUT      5          5   0.015625                   1.0
+           TF_WITH_INPUT      5          5   0.015625                   1.0
+TRACE_CONSTRAINED_ORACLE      5          5   0.015625                   1.0
+ TRACE_PRIVILEGED_ORACLE      5          5   0.000000                   1.0
+MERGE AND MISSING SHARD GUARD PASS
+
+PASS: 6 notebooks schema, all cells compile, 6 embedded SHA256 runtimes verified, five unique shard IDs, one build.

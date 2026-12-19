@@ -1,0 +1,13 @@
+{
+  "identity": "43e98a80bdfe01cf11b11c2152720712c2f8d170213460bcb5bfe6a626ba00d3",
+  "mode": "FULL",
+  "cases": 198,
+  "objective": true,
+  "pq": true,
+  "fad": true,
+  "test_used": false,
+  "waveform_exact_preflight": false,
+  "waveform_contract": "RESTORATION64_BANK_PROXY_AUDIT_V2",
+  "execution_patch": "D026_NUMERIC_BANK_PROXY_PROTOCOL_V2",
+  "backup_transport": "D026_ASYNC_DURABLE_V1"
+}

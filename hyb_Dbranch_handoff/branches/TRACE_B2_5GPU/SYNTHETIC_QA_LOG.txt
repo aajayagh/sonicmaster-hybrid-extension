@@ -1,0 +1,142 @@
+[DEPENDENCY PASS] 2.10.0+cpu 2.3.5 2.2.3
+[PLAN] 0 seed 31 heldout () eval cases 78 updates per method 4
+[TRAIN DIRECT] 1/4 loss=0.29865 restore=0.29865 ETA compute=1s
+[TRAIN DIRECT] 4/4 loss=0.46706 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] DIRECT 4 cloud wait=0
+[TRAIN ANTI] 1/4 loss=0.97160 restore=0.29865 ETA compute=0s
+[TRAIN ANTI] 4/4 loss=1.81828 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] ANTI 4 cloud wait=0
+[TRAIN PHYS] 1/4 loss=0.95666 restore=0.29865 ETA compute=0s
+[TRAIN PHYS] 4/4 loss=1.73425 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] PHYS 4 cloud wait=0
+[TRAIN UNIFIED] 1/4 loss=0.98449 restore=0.29865 ETA compute=1s
+[TRAIN UNIFIED] 4/4 loss=1.75786 restore=0.46703 ETA compute=0s
+[CHECKPOINT LOCAL] UNIFIED 4 cloud wait=0
+[EVAL] id gain 6 cases
+[EVAL] id spectral 6 cases
+[EVAL] id echo 6 cases
+[EVAL] id clip 6 cases
+[EVAL] id dynamics 6 cases
+[EVAL] id stereo 6 cases
+[EVAL] id bandwidth 6 cases
+[EVAL] param echo 6 cases
+[EVAL] severe clip 6 cases
+[EVAL] composition clip+echo 6 cases
+[EVAL] order spectral+gain 6 cases
+[EVAL] implementation bandwidth 6 cases
+[EVAL] clean clean 6 cases
+[COMPLETE] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_J0_d582831772_reports.zip local verified; no mandatory HF wait
+[DEPENDENCY PASS] 2.10.0+cpu 2.3.5 2.2.3
+[PLAN] 1 seed 59 heldout () eval cases 78 updates per method 4
+[TRAIN DIRECT] 1/4 loss=0.07332 restore=0.07332 ETA compute=0s
+[TRAIN DIRECT] 4/4 loss=0.20127 restore=0.20127 ETA compute=0s
+[CHECKPOINT LOCAL] DIRECT 4 cloud wait=0
+[TRAIN ANTI] 1/4 loss=0.12410 restore=0.07332 ETA compute=0s
+[TRAIN ANTI] 4/4 loss=0.57100 restore=0.20127 ETA compute=0s
+[CHECKPOINT LOCAL] ANTI 4 cloud wait=0
+[TRAIN PHYS] 1/4 loss=0.12272 restore=0.07332 ETA compute=0s
+[TRAIN PHYS] 4/4 loss=0.53167 restore=0.20127 ETA compute=0s
+[CHECKPOINT LOCAL] PHYS 4 cloud wait=0
+[TRAIN UNIFIED] 1/4 loss=0.16217 restore=0.07332 ETA compute=1s
+[TRAIN UNIFIED] 4/4 loss=0.54654 restore=0.20127 ETA compute=0s
+[CHECKPOINT LOCAL] UNIFIED 4 cloud wait=0
+[EVAL] id gain 6 cases
+[EVAL] id spectral 6 cases
+[EVAL] id echo 6 cases
+[EVAL] id clip 6 cases
+[EVAL] id dynamics 6 cases
+[EVAL] id stereo 6 cases
+[EVAL] id bandwidth 6 cases
+[EVAL] param echo 6 cases
+[EVAL] severe clip 6 cases
+[EVAL] composition clip+echo 6 cases
+[EVAL] order spectral+gain 6 cases
+[EVAL] implementation bandwidth 6 cases
+[EVAL] clean clean 6 cases
+[COMPLETE] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_J1_c475fb7f94_reports.zip local verified; no mandatory HF wait
+[DEPENDENCY PASS] 2.10.0+cpu 2.3.5 2.2.3
+[PLAN] 2 seed 83 heldout () eval cases 78 updates per method 4
+[TRAIN DIRECT] 1/4 loss=0.02123 restore=0.02123 ETA compute=0s
+[TRAIN DIRECT] 4/4 loss=0.02572 restore=0.02572 ETA compute=0s
+[CHECKPOINT LOCAL] DIRECT 4 cloud wait=0
+[TRAIN ANTI] 1/4 loss=0.05796 restore=0.02123 ETA compute=0s
+[TRAIN ANTI] 4/4 loss=0.06448 restore=0.02572 ETA compute=0s
+[CHECKPOINT LOCAL] ANTI 4 cloud wait=0
+[TRAIN PHYS] 1/4 loss=0.05010 restore=0.02123 ETA compute=1s
+[TRAIN PHYS] 4/4 loss=0.05932 restore=0.02572 ETA compute=0s
+[CHECKPOINT LOCAL] PHYS 4 cloud wait=0
+[TRAIN UNIFIED] 1/4 loss=0.12095 restore=0.02123 ETA compute=1s
+[TRAIN UNIFIED] 4/4 loss=0.13755 restore=0.02572 ETA compute=0s
+[CHECKPOINT LOCAL] UNIFIED 4 cloud wait=0
+[EVAL] id gain 6 cases
+[EVAL] id spectral 6 cases
+[EVAL] id echo 6 cases
+[EVAL] id clip 6 cases
+[EVAL] id dynamics 6 cases
+[EVAL] id stereo 6 cases
+[EVAL] id bandwidth 6 cases
+[EVAL] param echo 6 cases
+[EVAL] severe clip 6 cases
+[EVAL] composition clip+echo 6 cases
+[EVAL] order spectral+gain 6 cases
+[EVAL] implementation bandwidth 6 cases
+[EVAL] clean clean 6 cases
+[COMPLETE] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_J2_f8fe1f9dcd_reports.zip local verified; no mandatory HF wait
+[DEPENDENCY PASS] 2.10.0+cpu 2.3.5 2.2.3
+[PLAN] 3 seed 31 heldout ('echo',) eval cases 78 updates per method 4
+[TRAIN DIRECT] 1/4 loss=0.29865 restore=0.29865 ETA compute=0s
+[TRAIN DIRECT] 4/4 loss=0.46706 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] DIRECT 4 cloud wait=0
+[TRAIN ANTI] 1/4 loss=0.97160 restore=0.29865 ETA compute=0s
+[TRAIN ANTI] 4/4 loss=1.81823 restore=0.46705 ETA compute=0s
+[CHECKPOINT LOCAL] ANTI 4 cloud wait=0
+[TRAIN PHYS] 1/4 loss=0.95666 restore=0.29865 ETA compute=1s
+[TRAIN PHYS] 4/4 loss=1.73295 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] PHYS 4 cloud wait=0
+[TRAIN UNIFIED] 1/4 loss=0.98449 restore=0.29865 ETA compute=1s
+[TRAIN UNIFIED] 4/4 loss=1.75662 restore=0.46703 ETA compute=0s
+[CHECKPOINT LOCAL] UNIFIED 4 cloud wait=0
+[EVAL] id gain 6 cases
+[EVAL] id spectral 6 cases
+[EVAL] id echo 6 cases
+[EVAL] id clip 6 cases
+[EVAL] id dynamics 6 cases
+[EVAL] id stereo 6 cases
+[EVAL] id bandwidth 6 cases
+[EVAL] param echo 6 cases
+[EVAL] severe clip 6 cases
+[EVAL] composition clip+echo 6 cases
+[EVAL] order spectral+gain 6 cases
+[EVAL] implementation bandwidth 6 cases
+[EVAL] clean clean 6 cases
+[COMPLETE] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_J3_dfcbe6e07c_reports.zip local verified; no mandatory HF wait
+[DEPENDENCY PASS] 2.10.0+cpu 2.3.5 2.2.3
+[PLAN] 4 seed 31 heldout ('clip', 'dynamics') eval cases 78 updates per method 4
+[TRAIN DIRECT] 1/4 loss=0.29865 restore=0.29865 ETA compute=0s
+[TRAIN DIRECT] 4/4 loss=0.46706 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] DIRECT 4 cloud wait=0
+[TRAIN ANTI] 1/4 loss=0.97160 restore=0.29865 ETA compute=1s
+[TRAIN ANTI] 4/4 loss=1.81823 restore=0.46705 ETA compute=0s
+[CHECKPOINT LOCAL] ANTI 4 cloud wait=0
+[TRAIN PHYS] 1/4 loss=0.95666 restore=0.29865 ETA compute=1s
+[TRAIN PHYS] 4/4 loss=1.73295 restore=0.46706 ETA compute=0s
+[CHECKPOINT LOCAL] PHYS 4 cloud wait=0
+[TRAIN UNIFIED] 1/4 loss=0.98449 restore=0.29865 ETA compute=1s
+[TRAIN UNIFIED] 4/4 loss=1.75662 restore=0.46703 ETA compute=0s
+[CHECKPOINT LOCAL] UNIFIED 4 cloud wait=0
+[EVAL] id gain 6 cases
+[EVAL] id spectral 6 cases
+[EVAL] id echo 6 cases
+[EVAL] id clip 6 cases
+[EVAL] id dynamics 6 cases
+[EVAL] id stereo 6 cases
+[EVAL] id bandwidth 6 cases
+[EVAL] param echo 6 cases
+[EVAL] severe clip 6 cases
+[EVAL] composition clip+echo 6 cases
+[EVAL] order spectral+gain 6 cases
+[EVAL] implementation bandwidth 6 cases
+[EVAL] clean clean 6 cases
+[COMPLETE] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_J4_eef1f34bfe_reports.zip local verified; no mandatory HF wait
+REPORTS 5
+[TRACE-B2 MERGE PASS] /mnt/data/trace_b2_qa2/TRACE_B2_SYNTHETIC_MERGED_reports.zip 1950 rows

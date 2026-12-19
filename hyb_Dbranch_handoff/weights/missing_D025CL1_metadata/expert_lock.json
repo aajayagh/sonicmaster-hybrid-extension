@@ -1,0 +1,6 @@
+{
+  "candidate": "MASKED_TCN",
+  "alpha": 1.0,
+  "calibration_cases": 40,
+  "cost": 0.03640061241098927
+}

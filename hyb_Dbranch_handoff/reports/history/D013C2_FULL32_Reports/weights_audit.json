@@ -1,0 +1,9 @@
+{
+  "missing": [
+    "text_encoder.encoder.embed_tokens.weight"
+  ],
+  "unexpected": [],
+  "t5_tied": true,
+  "prompt_embedding_mean_abs_difference": 0.03218888118863106,
+  "native_frames": 645
+}

@@ -1,0 +1,10 @@
+TRACE-C0 / B3 technical QA, 2026-12-15
+- All five real M19 V4 reports: member SHA256 verified; identical 768 M19 plan rows and input/GT/input16 hashes. Source J2 report pinned. Actual waveform bytes not available in local container.
+- All 6 self-contained notebooks: nbformat validation and Python cell compilation PASS. Executed all actual code cells with MODE=SYNTHETIC, local fresh-process runtime and GPU-disabled settings: 6/6 PASS.
+- C0 mock backend in SYNTHETIC (NOT real SonicMaster): J0 7 cases 42 rows; J1 7 cases 42 rows; J2 14 cases 244 rows.
+- B3 SYNTHETIC: J3 and J4 each 3 independently trained variants x 2 updates; 14 cases x 6 methods = 84 rows/job. Full synthetic MERGE: 496 rows. Not a scientific quality experiment.
+- B3 actual FULL tensor geometry CPU backward: DIRECT, OPERATOR, UNIFIED, batch (4,2,176400), width 24, code dimension 48; finite forward and gradients PASS. Not a CUDA memory test.
+- MERGE verified both intact reports ZIPs and separately fully extracted report directories. Missing job and corrupted metric member rejection PASS.
+- Extracted final B3 snapshot restore in new WORK_ROOT: original run UUID and all exact model member SHA256 preserved; strict state loading and every metric value exactly equal after aligning columns. CSV column ordering changed on restore; not byte-identical CSV. This is recorded rather than claiming byte parity.
+- FAD covariance trace calculation sanity: identical embeddings => ~0; constant shift => squared distance PASS. No CLAP/PQ model executed locally.
+- No real ResearchBank model assets, Restoration64 WAVs, CUDA, or remote credentials available. C0 actual pretrained flow/short geometry, model preflight, PQ/CLAP, real M19 waveform parity, B3 GPU training and private HF upload/readback remain unverified until actual Kaggle execution. No quality improvement claimed.

@@ -1,0 +1,13 @@
+PASS five report and portable-weight archives, 1560 metric rows
+PASS merge rejects missing
+PASS merge rejects duplicate
+[MANUAL RESTORE VERIFIED] snapshot_00003_TRANSFER_00100.zip
+PASS restore all three completed variants and strict model load
+PASS restore rejects identity mismatch
+PASS rejects altered metrics hash
+PASS missing dataset fails before any training
+PASS FULL-shape 8 x 2 x 32768, shared transfer forward/backward CPU
+PASS FULL plan cardinality 444 and donor independence
+NOTE actual Restoration64 and CUDA runtime unavailable here; HF network backup not exercised
+
+PASS notebook syntax and schema: 7/7

@@ -1,0 +1,27 @@
+{
+  "study": "D024M",
+  "mode": "FULL",
+  "state": "FULL_COMPLETE",
+  "core_complete": true,
+  "stages": {
+    "00 - resume and identity": "DONE",
+    "01 - dependency imports / offline LUFS": "DONE",
+    "02 - dataset manifest and numeric audit": "DONE",
+    "03 - repository and pinned weights": "DONE",
+    "04 - Oobleck and Transformer": "DONE",
+    "05 - objective metrics and controlled inference": "DONE",
+    "06 - mastering controller and CPU self-test": "DONE",
+    "07 - training-only DSP and mastering calibration": "DONE",
+    "08 - same-source mastering validation": "DONE",
+    "09 - prompt mismatch / intent stress": "DONE",
+    "10 - long-form whole-track mastering": "DONE",
+    "11 - release restoration models": "DONE",
+    "12 - CLAP / FAD": "DONE",
+    "13 - AudioBox PQ": "DONE",
+    "14 - targeted track-paired bootstrap": "DONE",
+    "15 - blind WAVs": "DONE"
+  },
+  "errors": [],
+  "optional_incomplete": [],
+  "elapsed_s": 5156.508189478
+}

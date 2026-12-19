@@ -1,0 +1,61 @@
+{
+  "status": "COMPLETE",
+  "study": "D028B",
+  "cases": 612,
+  "metrics": 7956,
+  "perceptual_cases": 88,
+  "methods": [
+    "COPY",
+    "GT",
+    "E0_GENERIC",
+    "D028_EQ_M2",
+    "D028_EQ_M2_HALF",
+    "EQ_BLEND",
+    "EQ25_M2_75",
+    "EQ75_M2_25",
+    "EQ75_M2_75",
+    "EQ100_LEVEL_DYN",
+    "EQ50_LEVEL_DYN",
+    "EQ50_M2_NODUP",
+    "M2_FIRST_EQ50"
+  ],
+  "reserved_test_access": false,
+  "official_parity": false,
+  "lock": {
+    "method": "D028_EQ_M2_HALF",
+    "objective": -0.0454122629177451,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "EQ_BLEND",
+      "EQ25_M2_75",
+      "EQ75_M2_25",
+      "EQ75_M2_75",
+      "EQ100_LEVEL_DYN",
+      "EQ50_LEVEL_DYN",
+      "EQ50_M2_NODUP",
+      "M2_FIRST_EQ50",
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF"
+    ]
+  },
+  "listening_zip_sha256": "7d5972ededbed4b8cd0e050c84ec4f90daaac8f47141f607047ee6daa3f0b150",
+  "listening_cases": 18,
+  "hashes": {
+    "all19_cross_attribute.csv": "7ffa3b2cb14bfb74dfcbdb901b314b1fd54027987bdf4de7dcf37395f443d00e",
+    "19_degradation_comparison.csv": "27bad809442a8728e577a90787c4dd3d0cd375a68523dd023d3b0e3fe7441f66",
+    "overall.csv": "618f4bbd001c912d45e97623ae350089a5d53d1cba936dd1b247467f2f4fd769",
+    "routes_and_prompts.csv": "8e6f21610828b9b13ccf018ad09cf548603ec8eacc4b9abe10fef53f9a44a66c",
+    "paired_tracks.csv": "13f07aad832927830386704336e7cc570b4c1ffa61b90b500902a9f069b01df7",
+    "calibration_sweep.csv": "c5e81805b55034b95dfea6fd939e641592c4e81d6cc3e050afd5fcd81d553679",
+    "rank19.csv": "a3d9b2b85de8ed8ed22218cc815bf3d39414aa2b2956508b1ea5e04829c34a2f",
+    "source_identities.json": "e315acf0784014e66c7bc41f6dc52d40e0608c0463140f9a0b056654b3fd26dc",
+    "paper19_per_case.csv": "d2d7d64fc1d74be1423ab92ef1c6ade1acb2a073904c7a4dacb80994200169e7",
+    "LOCK.json": "7525ab9d44ca4d532ca3a8483946f98491e49fa87c371dffcca29dcf9b07a81f",
+    "listening_manifest.json": "bf555f2b420d934f2233d45b6bab74ccece2498ff67fb5dcef1811638acde837",
+    "perceptual.csv": "0e076b07ceba930126cfa23b7e89f7dee7239647d469e6152e5abb87f05f17e2",
+    "CLAP_embeddings.npz": "51d44ffd9788b8fc11110c6047adee5c53b1db21f7f1120bb59786aef558cc0e",
+    "PQ.csv": "488ddf089732669610ed8f6c746f51a5590f36121c7eda3366ab6efe2957c982"
+  }
+}

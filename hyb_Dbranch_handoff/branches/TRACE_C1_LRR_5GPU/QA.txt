@@ -1,0 +1,13 @@
+TRACE-C1-v1 release QA (technical, NOT model research results)
+Code ID: 5e031659bb9a96aa2cec8e59fe397d149e57e63b8a2b21e4f3ff9e30119945fa
+PASS: Actual exported notebook cells executed J0-J4, synthetic 2 updates per component, 5 components/job; CPU PyTorch 2.10.0+cpu.
+PASS: Each job completed 14 M19 cases x 7 methods and 14 panel cases x 9 methods; five jobs merged 490 + 630 = 1120 objective records and 140 validation probe records.
+PASS: Both archive and nested extracted-only MERGE through actual exported CPU notebook cells.
+PASS: Refused modified report member SHA and missing job.
+PASS: Extracted snapshot restored into fresh work directory: exact model archive member bytes and numeric values of both metric CSV tables equal.
+PASS: Full-size CPU encoder and all four reconstruction arm forward/backward: (4,2,176400) tensors; encoder 97748 trainable parameters; restorer 417904 each.
+PASS: Conditioning masks verified.
+PASS: All 39 full-size synthetic panel operator formulas vs CPU reference: max relative RMS discrepancy 3.0885836167726666e-05 on test anchor.
+PASS: Identity log sensitivity approx 0; gain 0.5 approx -0.693147; mono side and saturated clipping floor -7; blind gain ambiguity and mono collision canaries.
+PASS: Historical C0/B3 archive member hashes and 5376 actual M19 baseline records checked against frozen waveform contract before embedding.
+NOT RUN: real Restoration64 waveform regeneration, CUDA FULL, actual long training, remote HF upload/readback, perceptual quality, SonicMaster fine-tuning, independent test. No scientific performance or runtime guarantee.

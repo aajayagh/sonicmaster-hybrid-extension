@@ -1,0 +1,24 @@
+{
+  "lock": {
+    "method": "D028_EQ_M2_HALF",
+    "objective": -0.0454122629177451,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "EQ_BLEND",
+      "EQ25_M2_75",
+      "EQ75_M2_25",
+      "EQ75_M2_75",
+      "EQ100_LEVEL_DYN",
+      "EQ50_LEVEL_DYN",
+      "EQ50_M2_NODUP",
+      "M2_FIRST_EQ50",
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF"
+    ]
+  },
+  "study": "D028B",
+  "no_tuning_on_reserved_test": true,
+  "validation_previously_used": true
+}

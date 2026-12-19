@@ -1,0 +1,22 @@
+{
+  "lock": {
+    "method": "RESIDUAL_EQ_HALF",
+    "objective": -0.041732744452601875,
+    "calibration_cases": 150,
+    "selection": "global fixed; validation not used for selection",
+    "reference_objective": 0.0,
+    "candidates": [
+      "D028_EQ_M2",
+      "D028_EQ_M2_HALF",
+      "WRP_EQ_HALF",
+      "WRP_EQ_MILD",
+      "WRP_MID_PROJ",
+      "WRP_SIDE_PROJ",
+      "WRP_ENVELOPE_PROJ",
+      "RESIDUAL_EQ_HALF"
+    ]
+  },
+  "study": "D028C",
+  "no_tuning_on_reserved_test": true,
+  "validation_previously_used": true
+}

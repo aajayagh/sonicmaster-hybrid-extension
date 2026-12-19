@@ -1,0 +1,18 @@
+PASS five report bundles and five model bundles; 1950 rows
+[IMPORT PASS] numpy 2.3.5
+[IMPORT PASS] pandas 2.2.3
+[RUNTIME SHA PASS] 480c101d696050a0f8eebf27e57e99de1be78773de1687013c5a3412907e40cc
+[DISCOVERED] 5 ['/tmp/tmpw88wvsf4/input/kaggle_auto_dir_0/report', '/tmp/tmpw88wvsf4/input/kaggle_auto_dir_1/report', '/tmp/tmpw88wvsf4/input/kaggle_auto_dir_2/report', '/tmp/tmpw88wvsf4/input/kaggle_auto_dir_3/report', '/tmp/tmpw88wvsf4/input/kaggle_auto_dir_4/report']
+[TRACE-B2 MERGE PASS] /tmp/tmpw88wvsf4/work/TRACE_B2_SYNTHETIC_MERGED_reports.zip 1950 rows
+/tmp/tmpw88wvsf4/work/TRACE_B2_SYNTHETIC_MERGED_reports.zip
+PASS actual B2 MERGE notebook on recursively extracted job folders
+PASS rejects missing
+PASS rejects duplicate
+PASS rejects changed metrics hash
+[MANUAL RESTORE VERIFIED] snapshot_00004_UNIFIED_00004.zip
+PASS snapshot explicit restore and strict loading four models
+PASS FULL patch/width microbatch 2 DIRECT
+PASS FULL patch/width microbatch 2 ANTI
+PASS FULL patch/width microbatch 2 PHYS
+PASS FULL patch/width microbatch 2 UNIFIED
+NOTE no live CUDA, real Restoration64, HF network, independent test or mastering exercised

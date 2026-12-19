@@ -1,0 +1,302 @@
+[
+  {
+    "job": 0,
+    "method": "DIRECT",
+    "sha256": "ea553815d395eab6d93a16f227bbf7439faded176c888eb4255a5e9be28d4249",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06383372843265533,
+      0.0632031187415123,
+      0.0626850426197052
+    ]
+  },
+  {
+    "job": 0,
+    "method": "DISTORTION",
+    "sha256": "384bc9f81abd35ab03aaf050cb95fc6cc96dd621f81297e743fc7f783f98cd45",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06399212777614594,
+      0.0634993240237236,
+      0.0626850426197052
+    ]
+  },
+  {
+    "job": 0,
+    "method": "ENCODER",
+    "sha256": "c229ad2ced0c1bd1bca6766b6c7ceeb72bf83da290e6eae6aca0e530eff508c5",
+    "params": 97748,
+    "strict_load": true,
+    "finite": true
+  },
+  {
+    "job": 0,
+    "method": "LRR",
+    "sha256": "6bf77d18cdc08439428ad7f746fe9268b388bcb6d7391ed9f94978edfe96400e",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06395851820707321,
+      0.06342960149049759,
+      0.06297918409109116
+    ]
+  },
+  {
+    "job": 0,
+    "method": "OPERATOR",
+    "sha256": "80165b96a86613cc279b28a8c1e372e5a43b3630f43925c975673e36dd553df5",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06390578299760818,
+      0.0632031187415123,
+      0.0626850426197052
+    ]
+  },
+  {
+    "job": 1,
+    "method": "DIRECT",
+    "sha256": "7ee8e2be56f0985181924d5674a61a6b7a453e2cb31b9fbd569677673e9ae8a4",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06389369070529938,
+      0.0634901225566864,
+      0.0634065642952919
+    ]
+  },
+  {
+    "job": 1,
+    "method": "DISTORTION",
+    "sha256": "9c127af6980a41c40876415e584733ff6765ca282e4f2587484850c47deca584",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06380456686019897,
+      0.06348960846662521,
+      0.0634065642952919
+    ]
+  },
+  {
+    "job": 1,
+    "method": "ENCODER",
+    "sha256": "e73d49bfb282b1e4677b97712eef91f635dd10395911474a4fc4b0ec3b8261f7",
+    "params": 97748,
+    "strict_load": true,
+    "finite": true
+  },
+  {
+    "job": 1,
+    "method": "LRR",
+    "sha256": "9c5bcb0d66d0c5f61873fd051a88e03dc678c1ac58470889463aba6c86320bf4",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06382384151220322,
+      0.06348280608654022,
+      0.06346725672483444
+    ]
+  },
+  {
+    "job": 1,
+    "method": "OPERATOR",
+    "sha256": "1b84aceb1b66d1bdbffcd37c1cc0e6f9de82c6cf9c53e0121c49fe21a126e2f8",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06381610780954361,
+      0.0634901225566864,
+      0.0634065642952919
+    ]
+  },
+  {
+    "job": 2,
+    "method": "DIRECT",
+    "sha256": "c5fe1341ef6fd74094cbb95b6d679213746e9dc612ee2dc3ebdc28c7bffcb078",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.062461599707603455,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 2,
+    "method": "DISTORTION",
+    "sha256": "d189c98da510f869e05411603051d77e5f6e2729d69b972138e422d01d71b5cb",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06241188198328018,
+      0.06257760524749756,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 2,
+    "method": "ENCODER",
+    "sha256": "8ab7207453bc253d571b8956ac6c3a5c70c0681bab66190ce1ffb73a6693aa47",
+    "params": 97748,
+    "strict_load": true,
+    "finite": true
+  },
+  {
+    "job": 2,
+    "method": "LRR",
+    "sha256": "f5cfc924b786b9fb4c6be521bdc52ac8a3654661d4acdb28b8dbbda1f65b704e",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06300050765275955,
+      0.06304635107517242,
+      0.06428892910480499
+    ]
+  },
+  {
+    "job": 2,
+    "method": "OPERATOR",
+    "sha256": "e1381bb7d3658b1464a95ccb068a3339aa52391b8ae1a5649872d1a73b5f3f4d",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06239679455757141,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 3,
+    "method": "DIRECT",
+    "sha256": "ed93aa8c74c524026acbfe09a9f513e6b026a770f7847f0efa8ab5a83b81c469",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.062461599707603455,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 3,
+    "method": "DISTORTION",
+    "sha256": "552f72c6cf291136e5098cdcf1bd703918dd375dd628d2dab4e3203f6af03534",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06347813457250595,
+      0.06301761418581009,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 3,
+    "method": "ENCODER",
+    "sha256": "66fc385bc177127979ff9ea767c2b7a21cef0e833b9a179b44f62480abc95342",
+    "params": 97748,
+    "strict_load": true,
+    "finite": true
+  },
+  {
+    "job": 3,
+    "method": "LRR",
+    "sha256": "bc501d3ed6d5e63e5f3d639c8dddb27359157241f9f5ea44b541e1938ef476d6",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06278247386217117,
+      0.06293071806430817,
+      0.06432937830686569
+    ]
+  },
+  {
+    "job": 3,
+    "method": "OPERATOR",
+    "sha256": "92cf43d34be9d1483ba1c7bc6f478392ce8abbad76b8d0099c17ef50b9767953",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.0630057156085968,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 4,
+    "method": "DIRECT",
+    "sha256": "2e7ae871f6ae52a2230575e79c1a608d1e56bc033ff5c563256a41506a62fa5b",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.062461599707603455,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 4,
+    "method": "DISTORTION",
+    "sha256": "5d26677303e2c2a8eed92697bc201dd1054600746ffb602aec7b8b5a548f6ea7",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06232200562953949,
+      0.0625339075922966,
+      0.06382149457931519
+    ]
+  },
+  {
+    "job": 4,
+    "method": "ENCODER",
+    "sha256": "77c3171534afc4ef75f36807230eb61b7fe49bfb84a277eb929ee5ffbb7fce53",
+    "params": 97748,
+    "strict_load": true,
+    "finite": true
+  },
+  {
+    "job": 4,
+    "method": "LRR",
+    "sha256": "88913ed0802e1fc5003cbc74b19752a1b601051c89def8689999e24005cb0915",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.06235057860612869,
+      0.0625375509262085,
+      0.06377454102039337
+    ]
+  },
+  {
+    "job": 4,
+    "method": "OPERATOR",
+    "sha256": "b8ad3ff3f095eceaebb4a2966a74b4b1b36054aa37c659dd581eee75ed955deb",
+    "params": 417904,
+    "strict_load": true,
+    "finite": true,
+    "cond_norms": [
+      0.062309347093105316,
+      0.06242971867322922,
+      0.06382149457931519
+    ]
+  }
+]

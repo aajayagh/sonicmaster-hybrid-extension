@@ -1,0 +1,9 @@
+{
+  "identity": "21c66f22bf3f1d37976549a1b0395510f8b30fb418cc32b86b8cd08f2d270464",
+  "mode": "FULL",
+  "cases": 72,
+  "objective": true,
+  "pq": true,
+  "fad": true,
+  "test_used": false
+}
