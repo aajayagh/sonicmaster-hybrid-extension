@@ -1,19 +1,20 @@
 \begin{table}[t]
-\caption{Paired development results on 280 clips. $S$ is Mel-SSIM, $K$ is scaled Mel-KL, $L$ is absolute RMS error in dB and $P$ counts clips with a sample above full scale in magnitude. Bold and underline mark the best and second distinct values.}
+\caption{Mean Mel-SSIM ($S$), scaled Mel-KL ($K$) and absolute RMS error ($L$, dB) on 280 clips. $P$ counts clips above full scale. Bold and underline mark the best and next distinct values within each three-row block.}
 \label{tab:paired}\centering\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 Method & $S\ (\uparrow)$ & $K\ (\downarrow)$ & $L\ (\downarrow)$ & $P\ (\downarrow)$\\\midrule
+SonicMaster (A0) & 0.6064 & 1.1033 & 2.0832 & 0\\
+\midrule
 Input & 0.7852 & 5.0618 & 9.0263 & \best{0}\\
-SonicMaster (A0) & 0.6064 & 1.1033 & \best{2.0832} & \best{0}\\
-D028 on input & 0.7883 & 4.4953 & 7.6245 & 125\\
-\addlinespace[2pt]
-V3 & 0.7299 & 1.0565 & 2.0905 & \second{69}\\
-V4 & 0.8225 & \best{0.9064} & 2.1825 & 135\\
-\addlinespace[2pt]
-V3 + D028 & 0.7283 & 1.3326 & 2.1661 & 198\\
-V4 + D028 & 0.8197 & 1.1977 & \second{2.0904} & 170\\
-\addlinespace[2pt]
-Routing only & \best{0.8263} & \second{0.9506} & 2.1931 & 137\\
-Routing + D028 & \second{0.8244} & 1.2034 & 2.1253 & 165\\
+Input + EQ\_M2 & \best{0.7892} & \best{4.4134} & \best{6.5390} & 141\\
+Input + EQ\_M2 (half) & \second{0.7883} & \second{4.4953} & \second{7.6245} & \second{125}\\
+\midrule
+V3 & \best{0.7299} & \best{1.0565} & \best{2.0905} & \best{69}\\
+V3 + EQ\_M2 & 0.7250 & 1.7936 & 2.3115 & \second{197}\\
+V3 + EQ\_M2 (half) & \second{0.7283} & \second{1.3326} & \second{2.1661} & 198\\
+\midrule
+V4 & \best{0.8225} & \best{0.9064} & \second{2.1825} & \best{135}\\
+V4 + EQ\_M2 & 0.8156 & 1.6569 & 2.2377 & 186\\
+V4 + EQ\_M2 (half) & \second{0.8197} & \second{1.1977} & \best{2.0904} & \second{170}\\
 \bottomrule\end{tabular*}
 \end{table}

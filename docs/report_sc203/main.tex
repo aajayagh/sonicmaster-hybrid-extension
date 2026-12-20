@@ -8,12 +8,13 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Routing and Mastering for Music Restoration with SonicMaster},
+\hypersetup{pdftitle={Measuring the Effect of EQ\_M2 on Two SonicMaster Restoration Methods},
  pdfauthor={Ngo Thao Anh, Nguyen Thai Bao, Le Quang Nhat},pdfsubject={SC203, Group 8}}
 \definecolor{ink}{HTML}{183455}
 \definecolor{sea}{HTML}{006961}
 \definecolor{rust}{HTML}{A94718}
 \newcommand{\vn}[1]{{\fontencoding{T5}\selectfont #1}}
+\newcommand{\eqm}{\texttt{EQ\_M2}}
 \newcommand{\KL}{\ensuremath{K}}
 \newcommand{\SSM}{\ensuremath{S}}
 \newcommand{\RMS}{\ensuremath{L}}
@@ -35,5 +36,9 @@
 \input{sections/results}
 \input{sections/conclusion}
 \bibliographystyle{splncs04}
+\begingroup
+\raggedright
+\urlstyle{same}
 \bibliography{references}
+\endgroup
 \end{document}

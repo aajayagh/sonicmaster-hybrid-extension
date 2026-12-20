@@ -3,21 +3,24 @@
 import argparse
 import csv
 import json
-from pathlib import Path
-from collections import Counter
+import re
 import time
+from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import torch
 
+from hyb_Dbranch_handoff.src import eq_m2
 from scripts.extension.eval_dev import kl_div, logmel, mel_ssim
+
 from .__main__ import read_wav, stats
-from .assets import ROOT, sha
-from .engine import Bridge, accept_v3
+from .assets import REPLAY_SHA, ROOT, pcm_sha, sha
+from .engine import ARMS, RECIPES, STRENGTHS, Bridge, accept_v3
 
 MANIFEST = ROOT / "artifacts/10_extension/v4/matched_dev_recheck/manifest.json"
 EXPECTED = "37897375159776dfa401301af7eb3f30ba35ea925e0768a66f6b101b99fa3d09"
-ARMS = ("input", "A0", "d028", "v3", "v4", "v3_d028", "v4_d028", "route_only", "hybrid")
+METRICS = ("ssim", "kl1000", "abs_rms_db")
 
 
 def cohort():
@@ -26,9 +29,11 @@ def cohort():
         if sha(raw.replace(b"\r\n", b"\n")) != EXPECTED:
             raise ValueError("Dev manifest changed")
     rows = sorted(json.loads(raw), key=lambda r: r["sample_id"])
-    if len({r["sample_id"] for r in rows}) != 280 or set(
-        Counter(r["source_id"] for r in rows).values()
-    ) != {7}:
+    if (
+        len(rows) != 280
+        or len({r["sample_id"] for r in rows}) != 280
+        or set(Counter(r["source_id"] for r in rows).values()) != {7}
+    ):
         raise ValueError("Unexpected cohort")
     return rows
 
@@ -60,137 +65,159 @@ def evaluate(bridge, folder, r):
     # Load the reference strictly after all waveform decisions.
     clean = load("clean")
     target, rms = logmel(clean.mean(axis=0)), stats(clean)["rms"]
-    scores = {
-        k: score(y, target, rms) for k, y in dict(input=x, A0=s, **arms).items() if k != "hybrid"
-    }
-    scores["route_only"] = scores[trace["route"].split("_")[0]]
-    scores["hybrid"] = scores[trace["route"]]
+    signals = dict(input=x, A0=s, **arms)
+    scores = {key: score(signals[key], target, rms) for key in ARMS}
+    hashes = {key: pcm_sha(signals[key]) for key in ARMS}
     return dict(
         sample_id=sid,
         source_id=r["source_id"],
         frames=r["frames"],
         trace=trace,
         scores=scores,
+        pcm_sha256=hashes,
         manifest=EXPECTED,
         assets=bridge.hashes,
     )
 
 
-def summarize(dest, rows, records=None):
-    """Summarize an inference directory or a saved set of per-clip measurements."""
-    if records is None:
-        reports = [json.loads((dest / (r["sample_id"] + ".json")).read_text()) for r in rows]
-    else:
-        reports = [json.loads(line) for line in records.read_text().splitlines()]
-    if len(reports) != len(rows):
-        raise ValueError("Expected exactly one record per clip")
-    for r, obj in zip(rows, reports, strict=True):
-        if any(obj[key] != r[key] for key in ("sample_id", "source_id", "frames")) or (
-            obj["manifest"] != EXPECTED or set(obj["scores"]) != set(ARMS)
-        ):
-            raise ValueError("Mismatched or incomplete record")
-        choice = "v3" if accept_v3(obj["trace"]["v3"]) else "v4"
-        selected = choice + "_d028"
-        scores = obj["scores"]
+# These are part of the evaluation protocol, not user-supplied checkpoint names.
+ASSETS = {
+    "eq_models.pt": eq_m2.EQ_CHECKPOINT_SHA,
+    "master_controller.pt": eq_m2.M2_CHECKPOINT_SHA,
+    "replay.zip": REPLAY_SHA,
+}
+FIELDS = (*METRICS, "peak", "rms", "above_full_scale")
+V3_FIELDS = ("guard_s", "dead_frac", "d_kl", "d_mod", "d_flat")
+V4_FIELDS = ("p_rev_7c_mean", "g_ph_mean", "g_mag_mean")
+DIAG = ("v3_source", *V3_FIELDS, *V4_FIELDS, "teacher_lag_samples", "teacher_zero_lag_corr")
+
+
+def validate_record(rec, row):
+    sid = row["sample_id"]
+    if (
+        any(rec.get(k) != row[k] for k in ("sample_id", "source_id", "frames"))
+        or rec.get("manifest") != EXPECTED
+        or rec.get("assets") != ASSETS
+    ):
+        raise ValueError(f"Inconsistent cohort or assets on {sid}")
+    tr, scores, hashes = rec["trace"], rec["scores"], rec["pcm_sha256"]
+    if (
+        set(tr)
+        != {
+            "controllers",
+            "v3_source",
+            "v3",
+            "v4",
+            "teacher_lag_samples",
+            "teacher_zero_lag_corr",
+        }
+        or tr["controllers"] != STRENGTHS
+    ):
+        raise ValueError(f"Inconsistent controllers on {sid}")
+    if set(tr["v3"]) != set(V3_FIELDS) or set(tr["v4"]) != {*V4_FIELDS, "parity_max_abs_diff"}:
+        raise ValueError(f"Incomplete diagnostics on {sid}")
+    diag = {**tr, **tr["v3"], **tr["v4"]}
+    if (
+        not np.isfinite([diag[k] for k in DIAG[1:]]).all()
+        or diag["guard_s"] not in (0.0, 1.0)
+        or abs(diag["teacher_lag_samples"]) > 512
+        or diag["parity_max_abs_diff"] is not None
+    ):
+        raise ValueError(f"Invalid diagnostics on {sid}")
+    source = "DSP" if accept_v3(tr["v3"]) else "A0"
+    if tr["v3_source"] != source:
+        raise ValueError(f"Inconsistent V3 source on {sid}")
+    if set(scores) != set(ARMS) or set(hashes) != set(ARMS):
+        raise ValueError(f"Unexpected methods on {sid}")
+    if source == "A0" and (hashes["v3"] != hashes["A0"] or scores["v3"] != scores["A0"]):
+        raise ValueError(f"Invalid V3 fallback on {sid}")
+    for arm in ARMS:
+        item = scores[arm]
         if (
-            obj["trace"]["route"] != selected
-            or scores["hybrid"] != scores[selected]
-            or scores["route_only"] != scores[choice]
-            or (choice == "v4" and scores["v3"] != scores["A0"])
-            or obj["assets"] != reports[0]["assets"]
+            not re.fullmatch("[a-f0-9]{64}", hashes[arm])
+            or set(item) != set(FIELDS)
+            or not np.isfinite(list(item.values())).all()
         ):
-            raise ValueError(f"Inconsistent route or assets for {r['sample_id']}")
-    if records is not None:
-        dest.mkdir(parents=True, exist_ok=False)
-    with (dest / "routing.csv").open("w", newline="") as f:
-        out = csv.writer(f, lineterminator="\n")
-        names = ("guard_s", "d_kl", "d_mod", "dead_frac", "d_flat")
-        out.writerow(
-            [
-                "sample_id",
-                "source_id",
-                "route",
-                *names,
-                "teacher_lag_samples",
-                "teacher_zero_lag_corr",
-                "g_ph_mean",
-                "g_mag_mean",
-            ]
+            raise ValueError(f"Invalid measurements on {sid} / {arm}")
+        count = item["above_full_scale"]
+        if (
+            type(count) is not int
+            or not 0 <= count <= 2 * row["frames"]
+            or (count > 0) != (item["peak"] > 1)
+            or not 0 <= item["rms"] <= item["peak"]
+            or not -1 <= item["ssim"] <= 1
+            or item["abs_rms_db"] < 0
+        ):
+            raise ValueError(f"Invalid range on {sid} / {arm}")
+    return {k: diag[k] for k in DIAG}
+
+
+def summarize(dest, rows, records=None, *, quiet=False):
+    """Require one complete, reproducible observation per matched clip."""
+    if rows != cohort():
+        raise ValueError("Use the entire pinned Dev cohort")
+    if records is None:
+        files = {p.name for p in dest.glob("*.json")} - {
+            "summary.json",
+            "effects.json",
+            "audit.json",
+        }
+        if files != {r["sample_id"] + ".json" for r in rows}:
+            raise ValueError("Expected one record per clip")
+        objects = [json.loads((dest / (r["sample_id"] + ".json")).read_text()) for r in rows]
+    else:
+        objects = [json.loads(line) for line in records.read_text().splitlines()]
+    if [o["sample_id"] for o in objects] != [r["sample_id"] for r in rows]:
+        raise ValueError("Expected one record per clip in manifest ID order")
+    diagnostics = [validate_record(o, r) for o, r in zip(objects, rows, strict=True)]
+    summary = dict(
+        n=len(rows),
+        sources=len({r["source_id"] for r in rows}),
+        observations=len(rows) * len(ARMS),
+        manifest=EXPECTED,
+        assets=ASSETS,
+        controllers=STRENGTHS,
+        v3_sources=Counter(d["v3_source"] for d in diagnostics),
+        means={},
+        peaks_over_one={},
+    )
+    for arm in ARMS:
+        obs = [o["scores"][arm] for o in objects]
+        summary["means"][arm] = {k: float(np.mean([v[k] for v in obs])) for k in METRICS}
+        summary["peaks_over_one"][arm] = sum(v["above_full_scale"] > 0 for v in obs)
+    dest.mkdir(parents=True, exist_ok=True)
+    with (
+        (dest / "paired.csv").open("w", newline="") as f,
+        (dest / "diagnostics.csv").open("w", newline="") as g,
+    ):
+        panel, diag = csv.writer(f, lineterminator="\n"), csv.writer(g, lineterminator="\n")
+        panel.writerow(
+            ["sample_id", "source_id", "method", "parent", "controller", *FIELDS, "pcm_sha256"]
         )
-        for obj in reports:
-            t = obj["trace"]
-            out.writerow(
-                [
-                    obj["sample_id"],
-                    obj["source_id"],
-                    t["route"],
-                    *(t["v3"][name] for name in names),
-                    t["teacher_lag_samples"],
-                    t["teacher_zero_lag_corr"],
-                    t["v4"]["g_ph_mean"],
-                    t["v4"]["g_mag_mean"],
-                ]
-            )
-    with (dest / "paired.csv").open("w", newline="") as f:
-        out = csv.writer(f, lineterminator="\n")
-        out.writerow(
-            [
-                "sample_id",
-                "source_id",
-                "route",
-                "method",
-                "ssim",
-                "kl1000",
-                "abs_rms_db",
-                "peak",
-                "above_full_scale",
-            ]
-        )
-        for obj in reports:
+        diag.writerow(["sample_id", "source_id", *DIAG])
+        for o, d in zip(objects, diagnostics, strict=True):
+            pair = [o["sample_id"], o["source_id"]]
+            diag.writerow([*pair, *d.values()])
             for arm in ARMS:
-                v = obj["scores"][arm]
-                out.writerow(
+                parent, controller = RECIPES.get(arm, ("", ""))
+                panel.writerow(
                     [
-                        obj["sample_id"],
-                        obj["source_id"],
-                        obj["trace"]["route"],
+                        *pair,
                         arm,
-                        v["ssim"],
-                        v["kl1000"],
-                        v["abs_rms_db"],
-                        v["peak"],
-                        v["above_full_scale"],
+                        parent,
+                        controller,
+                        *(o["scores"][arm][k] for k in FIELDS),
+                        o["pcm_sha256"][arm],
                     ]
                 )
-    # Seven variants of each source remain together in every draw.
-    sources = sorted({r["source_id"] for r in reports})
-    ids = np.array([r["source_id"] for r in reports])
-    rng = np.random.default_rng(203)
-    draws = rng.integers(0, len(sources), size=(10000, len(sources)))
-    summary = {
-        "n": len(reports),
-        "sources": len(sources),
-        "manifest": EXPECTED,
-        "routes": dict(Counter(r["trace"]["route"] for r in reports)),
-        "means": {},
-        "hybrid_minus": {},
-        "peaks_over_one": {},
-    }
-    for arm in ARMS:
-        summary["peaks_over_one"][arm] = sum(
-            r["scores"][arm]["above_full_scale"] > 0 for r in reports
-        )
-        summary["means"][arm] = {}
-        summary["hybrid_minus"][arm] = {}
-        for metric in ("ssim", "kl1000", "abs_rms_db"):
-            values = np.array([r["scores"][arm][metric] for r in reports])
-            diff = np.array([r["scores"]["hybrid"][metric] for r in reports]) - values
-            paired = np.array([diff[ids == k].mean() for k in sources])
-            lo, hi = np.quantile(paired[draws].mean(axis=1), [0.025, 0.975])
-            summary["means"][arm][metric] = values.mean()
-            summary["hybrid_minus"][arm][metric] = [diff.mean(), lo, hi]
+    (dest / "records.jsonl").write_text(
+        "".join(json.dumps(o, allow_nan=False) + "\n" for o in objects)
+    )
     (dest / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
-    print(json.dumps(summary["means"], indent=2))
+    if not quiet:
+        print(
+            f"{len(rows)} clips, {summary['sources']} songs, {summary['observations']} paired measurements"
+        )
 
 
 def main():
@@ -223,19 +250,17 @@ def main():
         path = a.out / (r["sample_id"] + ".json")
         if path.exists():
             prev = json.loads(path.read_text())
-            if (prev["manifest"], prev["sample_id"], prev["assets"]) != (
-                EXPECTED,
-                r["sample_id"],
-                bridge.hashes,
-            ):
-                raise ValueError("Conflicting prior output")
+            validate_record(prev, r)
             continue
         obj = evaluate(bridge, a.data, r)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps(obj, allow_nan=False) + "\n")
         tmp.replace(path)
         print(
-            r["sample_id"], obj["trace"]["route"], round(time.perf_counter() - start, 1), flush=True
+            r["sample_id"],
+            obj["trace"]["v3_source"],
+            round(time.perf_counter() - start, 1),
+            flush=True,
         )
     if a.shards == 1:
         summarize(a.out, rows)

@@ -1,4 +1,4 @@
-"""A fixed research route. No clean targets, scores or degradation labels at inference."""
+"""Apply the same frozen EQ_M2 to each restoration independently."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,9 +10,26 @@ from hyb_Dbranch_handoff.src import eq_m2
 from scripts.extension import v4_8_a1_infer_dev_gpu as a1
 from scripts.extension.blind_router import compute_blind_candidate
 from scripts.extension.branch_r import estimate_lag_samples
-from .assets import controllers, Replay, REPLAY_SHA
+
+from .assets import REPLAY_SHA, Replay, controllers
 
 SR = 44100
+# Each recipe has a single parent waveform. Half strength starts from that same parent.
+PARENTS = ("input", "v3", "v4")
+STRENGTHS = {"eq_m2": "EQ_M2", "eq_m2_half": "EQ_M2_HALF"}
+RECIPES = {f"{base}_{tag}": (base, mode) for base in PARENTS for tag, mode in STRENGTHS.items()}
+ARMS = (
+    "input",
+    "A0",
+    "input_eq_m2",
+    "input_eq_m2_half",
+    "v3",
+    "v3_eq_m2",
+    "v3_eq_m2_half",
+    "v4",
+    "v4_eq_m2",
+    "v4_eq_m2_half",
+)
 
 
 def audio(value, frames=None):
@@ -84,18 +101,16 @@ class Bridge:
         use_dsp = accept_v3(d3)
         v3 = audio(cand.T, n) if use_dsp else s
         v4, d4 = self.v4(x, s, verify)
+        bases = {"input": x, "v3": v3, "v4": v4}
         arms = {"v3": v3, "v4": v4}
-        for key, signal in [("d028", x), ("v3_d028", v3), ("v4_d028", v4)]:
-            arms[key] = audio(eq_m2.restore(signal, "EQ_M2_HALF_FULLTRACK", SR), n)
-        # Avoid waveform averaging across paths with different phase responses.
-        key = "v3_d028" if use_dsp else "v4_d028"
-        arms["hybrid"] = arms[key]
+        for key, (parent, mode) in RECIPES.items():
+            arms[key] = audio(eq_m2.restore(bases[parent], mode, SR), n)
         lag, corr = estimate_lag_samples(x.T, s.T, max_lag=512)
         return arms, dict(
-            route=key,
+            v3_source="DSP" if use_dsp else "A0",
             v3=d3,
             v4=d4,
             teacher_lag_samples=lag,
             teacher_zero_lag_corr=corr,
-            controller="EQ_M2_HALF_FULLTRACK",
+            controllers=STRENGTHS.copy(),
         )

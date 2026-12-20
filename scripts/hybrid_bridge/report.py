@@ -4,7 +4,6 @@ import argparse
 import csv
 import json
 from pathlib import Path
-from collections import Counter
 
 import matplotlib
 
@@ -14,22 +13,18 @@ import numpy as np
 import soundfile as sf
 from scipy.signal import welch
 
-from .assets import ROOT, sha
+from .assets import ROOT
+from .engine import RECIPES
 from .evaluate import ARMS, cohort
+from .listen import verify_audio
 
 BLUE, GREEN, RED, INK = "#32669a", "#027469", "#b44e19", "#172b46"
 KEYS = ("ssim", "kl1000", "abs_rms_db")
-LABELS = {
-    "input": "Input",
-    "A0": "SonicMaster (A0)",
-    "v3": "V3",
-    "v4": "V4",
-    "d028": "D028 on input",
-    "v3_d028": "V3 + D028",
-    "v4_d028": "V4 + D028",
-    "route_only": "Routing only",
-    "hybrid": "Routing + D028",
-}
+LABELS = {"input": "Input", "A0": "SonicMaster (A0)", "v3": "V3", "v4": "V4"}
+for key, (parent, mode) in RECIPES.items():
+    LABELS[key] = LABELS[parent] + r" + EQ\_M2" + (" (half)" if mode == "EQ_M2_HALF" else "")
+GROUPS = [("A0",)] + [(key, key + "_eq_m2", key + "_eq_m2_half") for key in ("input", "v3", "v4")]
+COMPARISONS = [(v + tag, v) for tag in ("_eq_m2", "_eq_m2_half") for v in ("v3", "v4", "input")]
 plt.rcParams.update(
     {
         "font.size": 8,
@@ -47,50 +42,58 @@ plt.rcParams.update(
 
 def spectra(audio, target):
     receipt = json.loads((audio / "run.json").read_text())
-    if receipt["sample"] != "1027669_deg1":
-        raise ValueError("Use the bundled replay example for Figure 1")
-    fig, ax = plt.subplots(figsize=(4.78, 1.45))
-    for name, label, color, style in [
-        ("input", "Input", "#687480", "--"),
-        ("A0", "SonicMaster", RED, "-"),
-        ("hybrid", "Routed + D028", GREEN, "-"),
-    ]:
-        path = audio / (name + ".wav")
-        if sha(path.read_bytes()) != receipt["signals"][name]["sha256"]:
-            raise ValueError("Audio differs from receipt")
-        y, sr = sf.read(path)
-        f, power = welch(y, sr, nperseg=8192, axis=0)
-        edges = np.geomspace(40, 21000, 100)
-        xs, db = [], []
-        for lo, hi in zip(edges[:-1], edges[1:]):
-            p = power[(f >= lo) & (f < hi)]
-            if len(p):
-                xs.append(np.sqrt(lo * hi))
-                db.append(10 * np.log10(max(float(p.mean()), 1e-15)))
-        ax.semilogx(xs, db, style, lw=1.15, color=color, label=label)
-    ax.set_xticks(
-        [50, 100, 250, 500, 1000, 2000, 4000, 8000, 16000],
-        ["50", "100", "250", "500", "1k", "2k", "4k", "8k", "16k Hz"],
+    verify_audio(audio, receipt)
+    fig, (axes, deltas) = plt.subplots(
+        2, 2, sharey="row", sharex=True, figsize=(4.8, 2.04), height_ratios=[2.15, 1]
     )
-    ax.set_xlim(37, 22100)
-    ax.set_ylabel("PSD (dB/Hz)", fontsize=7.5, labelpad=1)
-    ax.minorticks_off()
-    ax.grid(color="#d9e0e8", axis="both", lw=0.38)
-    ax.spines[["right", "top"]].set_visible(False)
-    ax.tick_params(length=2, pad=2, labelsize=7.2)
-    ax.legend(
+    for ax, delta, base in zip(axes, deltas, ("v3", "v4")):
+        curves = {}
+        for key, label, color, style in [
+            ("input", "Degraded input", "#78858c", "--"),
+            (base, "Restored", BLUE, "-"),
+            (base + "_eq_m2", "+ EQ_M2", RED, "-"),
+        ]:
+            y, sr = sf.read(audio / (key + ".wav"))
+            f, power = welch(y, sr, nperseg=8192, axis=0)
+            edges = np.geomspace(40, 21000, 100)
+            xs, db = [], []
+            for lo, hi in zip(edges[:-1], edges[1:]):
+                p = power[(f >= lo) & (f < hi)]
+                if len(p):
+                    xs.append(np.sqrt(lo * hi))
+                    db.append(10 * np.log10(max(float(p.mean()), 1e-15)))
+            curves[key] = np.array(db)
+            ax.semilogx(xs, db, style, lw=0.95, color=color, label=label)
+        change = curves[base + "_eq_m2"] - curves[base]
+        delta.axhline(0, ls="--", color="#708190", lw=0.65)
+        delta.semilogx(xs, change, color=GREEN, lw=1)
+        delta.fill_between(xs, 0, change, color=GREEN, alpha=0.12)
+        delta.tick_params(length=2, pad=2, labelsize=7)
+        delta.minorticks_off()
+        delta.grid(axis="x", color="#d9e0e8", lw=0.38)
+        delta.spines[["right", "top"]].set_visible(False)
+        delta.locator_params(axis="y", nbins=3)
+        ax.set_xticks([50, 200, 1000, 4000, 16000], ["50", "200", "1k", "4k", "16k"])
+        ax.set_xlim(36, 23000)
+        ax.text(0.05, 0.09, base.upper(), transform=ax.transAxes, weight="bold")
+        ax.minorticks_off()
+        ax.grid(color="#d9e0e8", lw=0.38)
+        ax.spines[["right", "top"]].set_visible(False)
+        ax.tick_params(length=2, pad=2, labelsize=7)
+    axes[0].set_ylabel("PSD (dB/Hz)", fontsize=7, labelpad=1)
+    deltas[0].set_ylabel("Δ dB", fontsize=7, labelpad=3)
+    fig.text(0.54, 0.015, "Frequency (Hz)", ha="center", fontsize=7)
+    fig.legend(
+        *axes[0].get_legend_handles_labels(),
         ncol=3,
-        loc="lower center",
-        bbox_to_anchor=(0.5, 0.985),
+        loc="upper center",
+        bbox_to_anchor=(0.54, 1.01),
         frameon=False,
         fontsize=7.4,
-        borderaxespad=0,
-        handlelength=2.2,
-        columnspacing=1.6,
-        handletextpad=0.45,
+        handletextpad=0.4,
     )
-    fig.subplots_adjust(left=0.115, right=0.947, bottom=0.16, top=0.797)
-    fig.savefig(target)
+    fig.subplots_adjust(left=0.108, right=0.973, bottom=0.17, top=0.85, wspace=0.12, hspace=0.22)
+    fig.savefig(target, metadata={"CreationDate": None})
     plt.close(fig)
 
 
@@ -100,106 +103,98 @@ def read_panel(csv_file):
     data = {}
     with csv_file.open() as f:
         for row in csv.DictReader(f):
-            key = row["sample_id"], row["method"]
+            sid, arm = row["sample_id"], row["method"]
             if (
-                key in data
-                or row["source_id"] != expected[key[0]]
-                or row["method"] not in ARMS
-                or row["route"] not in ("v3_d028", "v4_d028")
+                (sid, arm) in data
+                or expected.get(sid) != row["source_id"]
+                or arm not in ARMS
+                or (row["parent"], row["controller"]) != RECIPES.get(arm, ("", ""))
             ):
-                raise ValueError(key)
-            data[key] = row
-    if len(data) != len(ARMS) * len(expected):
+                raise ValueError(f"Unexpected observation {sid}/{arm}")
+            data[sid, arm] = [float(row[k]) for k in (*KEYS, "peak")]
+    if len(data) != len(ARMS) * len(rows):
         raise ValueError("Incomplete panel")
-    route = Counter(data[k, "hybrid"]["route"] for k in expected)
-    vals = {}
-    for arm in ARMS:
-        vals[arm] = np.array([[float(data[s, arm][k]) for k in (*KEYS, "peak")] for s in expected])
-        if not np.isfinite(vals[arm]).all():
-            raise ValueError(arm)
-    for i, sid in enumerate(expected):
-        k = data[sid, "hybrid"]["route"]
-        if not (
-            np.array_equal(vals["hybrid"][i], vals[k][i])
-            and np.array_equal(vals["route_only"][i], vals[k.split("_")[0]][i])
-        ):
-            raise ValueError(sid)
-    return rows, vals, route
+    vals = {arm: np.array([data[s, arm] for s in expected]) for arm in ARMS}
+    if not all(np.isfinite(v).all() for v in vals.values()):
+        raise ValueError("Invalid measurements")
+    return rows, vals
 
 
 def table(vals, target):
-    means = np.array([np.r_[v[:, :3].mean(0), (v[:, 3] > 1).sum()] for v in vals.values()])
-    order = [sorted(set(c), reverse=i == 0) for i, c in enumerate(means.T)]
     tex = [
         r"\begin{table}[t]",
-        r"\caption{Paired development results on 280 clips. $S$ is Mel-SSIM, $K$ is scaled Mel-KL, $L$ is absolute RMS error in dB and $P$ counts clips with a sample above full scale in magnitude. Bold and underline mark the best and second distinct values.}",
+        r"\caption{Mean Mel-SSIM ($S$), scaled Mel-KL ($K$) and absolute RMS error ($L$, dB) on 280 clips. $P$ counts clips above full scale. Bold and underline mark the best and next distinct values within each three-row block.}",
         r"\label{tab:paired}\centering\small",
         r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule",
         r"Method & $S\ (\uparrow)$ & $K\ (\downarrow)$ & $L\ (\downarrow)$ & $P\ (\downarrow)$\\\midrule",
     ]
-    for arm, row in zip(vals, means):
-        if arm in ("v3", "v3_d028", "route_only"):
-            tex.append(r"\addlinespace[2pt]")
-        cells = [LABELS[arm]]
-        for j, v in enumerate(row):
-            txt = format(v, [".4f", ".4f", ".4f", ".0f"][j])
-            rank = order[j].index(v)
-            if rank < 2:
-                txt = ("\\best{" if rank == 0 else "\\second{") + txt + "}"
-            cells.append(txt)
-        tex.append(" & ".join(cells) + r"\\")
+    for block in GROUPS:
+        means = np.array(
+            [np.r_[vals[k][:, :3].mean(0), (vals[k][:, 3] > 1).sum()] for k in block]
+        )
+        order = [sorted(set(c), reverse=i == 0) for i, c in enumerate(means.T)]
+        if len(block) > 1:
+            tex.append(r"\midrule")
+        for arm, row in zip(block, means):
+            cells = [LABELS[arm]]
+            for j, v in enumerate(row):
+                txt = format(v, ".4f" if j < 3 else ".0f")
+                rank = order[j].index(v)
+                if len(block) > 1 and rank < 2:
+                    txt = ("\\best{" if rank == 0 else "\\second{") + txt + "}"
+                cells.append(txt)
+            tex.append(" & ".join(cells) + r"\\")
     tex += [r"\bottomrule\end{tabular*}", r"\end{table}"]
     target.write_text("\n".join(tex) + "\n")
 
 
-def paired(rows, vals, target):
+def effects(rows, vals):
     ids = np.array([r["source_id"] for r in rows])
     sources = sorted(set(ids))
     idx = np.random.default_rng(203).integers(0, len(sources), size=(10000, len(sources)))
-    rng = np.random.default_rng(14)
-    comparisons = [("route_only", "v3"), ("hybrid", "route_only"), ("hybrid", "v4")]
-    summary = {}
-    fig, axes = plt.subplots(1, 3, figsize=(4.77, 1.52))
-    for c, (lhs, rhs) in enumerate(comparisons):
+    output = {}
+    for lhs, rhs in COMPARISONS:
         diff = (vals[lhs] - vals[rhs])[:, :3]
-        avg = np.array([diff[ids == s].mean(axis=0) for s in sources])
+        avg = np.array([diff[ids == s].mean(0) for s in sources])
         ci = np.quantile(avg[idx].mean(1), [0.025, 0.975], axis=0)
-        summary[lhs + " - " + rhs] = {
-            m: [*map(float, [avg[:, j].mean(), *ci[:, j]])] for j, m in enumerate(KEYS)
+        output[lhs + " - " + rhs] = {
+            m: [float(avg[:, j].mean()), *map(float, ci[:, j])] for j, m in enumerate(KEYS)
         }
-        for j, ax in enumerate(axes):
-            h = 2 - c
-            col = [BLUE, GREEN, RED][c]
-            ax.scatter(
-                avg[:, j], h + rng.uniform(-0.18, 0.18, len(avg)), s=6, alpha=0.57, c=col, lw=0
-            )
-            ax.plot(ci[:, j], [h - 0.29] * 2, color=INK, lw=1.25, solid_capstyle="round")
-            ax.scatter(
-                avg[:, j].mean(),
-                h - 0.29,
-                s=11,
-                c=INK,
-                zorder=5,
-                marker="D",
-                lw=0.2,
-                edgecolor="white",
-            )
+    return dict(unit="song", draws=10000, seed=203, intervals=output)
+
+
+def paired(results, target):
+    fig, axes = plt.subplots(1, 3, figsize=(4.8, 1.51))
+    contrasts = [
+        ("v3_eq_m2", "v3"),
+        ("v4_eq_m2", "v4"),
+        ("v3_eq_m2_half", "v3"),
+        ("v4_eq_m2_half", "v4"),
+    ]
     for j, ax in enumerate(axes):
-        ax.set_title(["Mel-SSIM ↑", "Mel-KL × 1,000 ↓", "RMS error (dB) ↓"][j], fontsize=7.1, pad=4)
-        ax.set_ylim(-0.58, 2.45)
-        ax.axvline(0, ls="--", c="#8795a5", lw=0.6, zorder=-1)
-        ax.set_yticks(
-            [2, 1, 0], ["Route − V3", "Final − route", "Final − V4"] if j == 0 else [""] * 3
+        ax.set_title(
+            ["Mel-SSIM ↑", "Mel-KL × 1,000 ↓", "RMS error (dB) ↓"][j], fontsize=7.1, pad=5
         )
-        ax.tick_params(axis="y", length=0, pad=2, labelsize=7.4)
-        ax.tick_params(axis="x", length=2, pad=2, labelsize=6.8)
+        ax.axvline(0, ls="--", c="#607285", lw=0.85, zorder=-1)
+        ax.axhline(1.5, c="#d9e0e8", lw=0.5, zorder=-1)
+        for h, (lhs, rhs) in enumerate(contrasts):
+            mu, lo, hi = results["intervals"][lhs + " - " + rhs][KEYS[j]]
+            color = GREEN if rhs == "v3" else BLUE
+            ax.plot([lo, hi], [3 - h] * 2, color=color, lw=1.4, marker="|", ms=4)
+            ax.scatter(mu, 3 - h, s=21, c=color, zorder=5, marker="D", lw=0.55, edgecolor="white")
+        ax.set_ylim(-0.56, 3.56)
+        ax.margins(x=0.13)
+        ax.set_yticks(
+            [3, 2, 1, 0], ["V3 full", "V4 full", "V3 half", "V4 half"] if j == 0 else [""] * 4
+        )
+        ax.tick_params(axis="y", length=0, pad=3, labelsize=7.3)
+        ax.tick_params(axis="x", length=2, pad=2, labelsize=6.6)
         ax.spines[["right", "top", "left"]].set_visible(False)
         ax.locator_params(axis="x", nbins=3)
         ax.grid(axis="x", color="#dde4eb", lw=0.36)
-    fig.subplots_adjust(left=0.155, right=0.979, bottom=0.162, top=0.83, wspace=0.23)
-    fig.savefig(target)
+    fig.subplots_adjust(left=0.122, right=0.979, bottom=0.16, top=0.827, wspace=0.26)
+    fig.savefig(target, metadata={"CreationDate": None})
     plt.close(fig)
-    return summary
 
 
 def main():
@@ -209,11 +204,12 @@ def main():
     p.add_argument("--paper", type=Path, default=ROOT / "docs/report_sc203")
     args = p.parse_args()
     folder = args.paper
-    rows, vals, route = read_panel(args.csv)
+    rows, vals = read_panel(args.csv)
     spectra(args.audio, folder / "figures/signals.pdf")
     table(vals, folder / "tables/paired.tex")
-    ci = paired(rows, vals, folder / "figures/paired.pdf")
-    print(json.dumps(dict(counts=route, intervals=ci), indent=2))
+    results = effects(rows, vals)
+    paired(results, folder / "figures/paired.pdf")
+    print(json.dumps(results, indent=2, allow_nan=False))
 
 
 if __name__ == "__main__":

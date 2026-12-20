@@ -9,25 +9,40 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from .assets import pcm_sha, sha
+from .assets import Replay, pcm_sha, sha
+from .engine import ARMS, STRENGTHS, accept_v3
 
 NAMES = [
-    ("input", "Đầu vào", "Bản suy hao EQ"),
-    ("A0", "SonicMaster", "Bản tham chiếu A0"),
-    ("v3", "Hybrid V3", "EQ và xử lý phổ"),
-    ("v4", "Hybrid V4", "V4-8 A1"),
-    ("d028", "D028", "EQ/M2 trên đầu vào"),
-    ("v3_d028", "V3 + D028", "DSP rồi mastering"),
-    ("v4_d028", "V4 + D028", "Lọc phổ rồi mastering"),
+    ("v3", "V3", "Trước EQ_M2"),
+    ("v3_eq_m2", "V3 + EQ_M2", "Mức đầy đủ"),
+    ("v3_eq_m2_half", "V3 + EQ_M2", "Mức một nửa"),
+    ("v4", "V4", "Trước EQ_M2"),
+    ("v4_eq_m2", "V4 + EQ_M2", "Mức đầy đủ"),
+    ("v4_eq_m2_half", "V4 + EQ_M2", "Mức một nửa"),
+    ("input", "Đầu vào", "Bản suy hao"),
+    ("input_eq_m2", "Đầu vào + EQ_M2", "Mức đầy đủ"),
+    ("input_eq_m2_half", "Đầu vào + EQ_M2", "Mức một nửa"),
+    ("A0", "SonicMaster", "Bản A0 dùng chung"),
 ]
 
 
 def verify_audio(folder, info):
-    track = info["trace"]["route"]
-    if track not in ("v3_d028", "v4_d028"):
-        raise ValueError("Unknown route")
-    signals = info["signals"]
-    for key in [r[0] for r in NAMES] + ["hybrid", "route_only"]:
+    kit = Replay()
+    if (
+        info["sample"] != kit.info["id"]
+        or info["sample_rate"] != 44100
+        or info["frames"] != kit.info["frames"]
+        or info["channels"] != 2
+    ):
+        raise ValueError("Only the bundled replay may be packaged here")
+    tr, signals = info["trace"], info["signals"]
+    if (
+        set(signals) != set(ARMS)
+        or tr["controllers"] != STRENGTHS
+        or tr["v3_source"] != ("DSP" if accept_v3(tr["v3"]) else "A0")
+    ):
+        raise ValueError("Invalid replay configuration")
+    for key in ARMS:
         raw = (folder / (key + ".wav")).read_bytes()
         if sha(raw) != signals[key]["sha256"]:
             raise ValueError(f"Unverified file {key}")
@@ -35,13 +50,26 @@ def verify_audio(folder, info):
         if (
             rate != 44100
             or data.shape != (info["frames"], 2)
+            or not np.isfinite(data).all()
             or pcm_sha(data.T) != signals[key]["pcm_sha256"]
+            or float(np.max(abs(data))) != signals[key]["peak"]
+            or not np.isclose(
+                np.sqrt(np.mean(data.astype("float64") ** 2)),
+                signals[key]["rms"],
+                rtol=1e-12,
+                atol=1e-14,
+            )
         ):
             raise ValueError(f"Unmatched signal {key}")
-    for alias, source in [("hybrid", track), ("route_only", track.split("_")[0])]:
-        if signals[alias]["pcm_sha256"] != signals[source]["pcm_sha256"]:
-            raise ValueError(f"Route mismatch for {alias}")
-    return track
+        if key in ("input", "A0"):
+            source = kit.assets["example/" + key + ".wav"]
+            ref, _ = sf.read(
+                io.BytesIO(source), frames=info["frames"], dtype="float32", always_2d=True
+            )
+            if sha(source) != info["sha256"][key] or not np.array_equal(data, ref):
+                raise ValueError("Different audio from bundled replay")
+    if tr["v3_source"] == "A0" and signals["v3"]["pcm_sha256"] != signals["A0"]["pcm_sha256"]:
+        raise ValueError("Invalid V3 fallback")
 
 
 def main():
@@ -50,9 +78,7 @@ def main():
     p.add_argument("html", type=Path)
     args = p.parse_args()
     info = json.loads((args.audio / "run.json").read_text())
-    if info["sample"] != "1027669_deg1" or info["sample_rate"] != 44100:
-        raise ValueError("Only the bundled replay may be packaged here")
-    track = verify_audio(args.audio, info)
+    verify_audio(args.audio, info)
     gain = 0.9 / max(d["peak"] for d in info["signals"].values())
     rows = []
     for name, label, sub in NAMES:
@@ -60,12 +86,12 @@ def main():
         y, sr = sf.read(path)
         buf = io.BytesIO()
         sf.write(buf, y * gain, sr, format="FLAC", subtype="PCM_16")
-        env = [round(float(np.max(abs(x))), 4) for x in np.array_split(y, 265)]
+        env = [round(float(np.max(abs(x))), 4) for x in np.array_split(y * gain, 265)]
         rows.append(
             dict(
                 title=label,
                 sub=sub,
-                chosen=track == name,
+                key=name,
                 rms=info["signals"][name]["rms"],
                 env=env,
                 data=base64.b64encode(buf.getvalue()).decode(),

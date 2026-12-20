@@ -6,9 +6,11 @@ import pytest
 import soundfile as sf
 import torch
 
-from .__main__ import read_wav, pcm_delta
-from .assets import controllers, Replay, pcm_sha, sha
-from .engine import SR, Bridge, accept_v3, audio
+from hyb_Dbranch_handoff.src import eq_m2
+
+from .__main__ import pcm_delta, read_wav
+from .assets import Replay, controllers, pcm_sha, sha
+from .engine import ARMS, SR, Bridge, accept_v3, audio
 from .evaluate import cohort, score
 
 
@@ -79,27 +81,57 @@ def test_real_pair(bridge):
     x, s = [
         read_wav(kit.assets["example/" + f], kit.info["frames"]) for f in ("input.wav", "A0.wav")
     ]
-    backup = x.copy()
+    backup, a0 = x.copy(), s.copy()
     arms, trace = bridge.run(x, s, verify=True)
-    assert np.array_equal(backup, x)
+    assert np.array_equal(backup, x) and np.array_equal(a0, s)
     assert all(y.shape == x.shape and np.isfinite(y).all() for y in arms.values())
-    assert trace["route"] == "v3_d028"
-    assert np.array_equal(arms["hybrid"], arms["v3_d028"])
-    assert not np.array_equal(arms["v3_d028"], arms["v3"])
-    assert not np.array_equal(arms["v4_d028"], arms["v4"])
+    assert trace["v3_source"] == "DSP"
+    assert "route" not in trace
+    assert set(arms) == set(ARMS) - {"input", "A0"}
+    for parent, base in [("v3", arms["v3"]), ("v4", arms["v4"]), ("input", x)]:
+        for alias, suffix in [
+            ("EQ_M2_FULLTRACK", "_eq_m2"),
+            ("EQ_M2_HALF_FULLTRACK", "_eq_m2_half"),
+        ]:
+            expected = eq_m2.restore(base.copy(), alias, SR)
+            assert np.array_equal(arms[parent + suffix], expected)
+            assert not np.array_equal(expected, base)
     delta = pcm_delta(arms["v4"], kit.assets["example/A1_reference.flac"])
     # Small numerical drift across CPU / GPU FFT implementations is expected.
     assert delta["max_pcm_delta"] <= 16
     assert trace["v4"]["parity_max_abs_diff"] < 1e-4
 
 
-def test_gain_guard_selects_learned_route(bridge):
+def test_gain_guard_preserves_v3_fallback_and_both_outputs(bridge):
     t = np.arange(2 * SR, dtype="float32") / SR
     s = np.stack([0.12 * np.sin(2 * np.pi * f * t) for f in (230, 430)])
     arms, trace = bridge.run(s * 0.01, s)
-    assert trace["route"] == "v4_d028"
+    assert trace["v3_source"] == "A0"
     assert np.array_equal(arms["v3"], s)
-    assert np.array_equal(arms["v4_d028"], arms["hybrid"])
+    assert not np.array_equal(s, arms["v4"])
+    for tag, mode in [("eq_m2", "EQ_M2"), ("eq_m2_half", "EQ_M2_HALF")]:
+        assert np.array_equal(arms["v3_" + tag], eq_m2.restore(s, mode, SR))
+        assert np.array_equal(arms["v4_" + tag], eq_m2.restore(arms["v4"], mode, SR))
+
+
+@pytest.mark.parametrize("d_kl,expected", [(1.0, "DSP"), (1.001, "A0")])
+def test_v3_gate_only_affects_v3(bridge, monkeypatch, d_kl, expected):
+    from . import engine
+
+    rng = np.random.default_rng(23)
+    x, s, p, q = rng.uniform(-1, 1, (4, 2, SR)).astype("float32")
+    monkeypatch.setattr(
+        engine,
+        "compute_blind_candidate",
+        lambda *a, **k: (p.T, dict(guard_s=0.0, d_kl=d_kl, d_mod=0.01)),
+    )
+    monkeypatch.setattr(bridge, "v4", lambda x, s, verify: (q, {}))
+    monkeypatch.setattr(eq_m2, "restore", lambda a, mode, sr: a * (2 if mode == "EQ_M2" else 3))
+    out, trace = bridge.run(x, s)
+    assert trace["v3_source"] == expected
+    for parent, base in [("v3", s if expected == "A0" else p), ("v4", q), ("input", x)]:
+        assert np.array_equal(out[parent + "_eq_m2"], base * 2)
+        assert np.array_equal(out[parent + "_eq_m2_half"], base * 3)
 
 
 def test_identity_metrics():
@@ -113,15 +145,18 @@ def test_identity_metrics():
 
 def test_published_panel():
     from .assets import ROOT
-    from .audit import check, RESULTS
+    from .audit import RESULTS, check
 
     audit = check(RESULTS, ROOT / "docs/report_sc203")
-    assert audit["observations"] == 2520
-    assert audit["routes"] == {"v3_d028": 122, "v4_d028": 158}
+    assert audit["observations"] == 2800
+    assert audit["v3_sources"] == {"DSP": 122, "A0": 158}
     assert audit["prior_v3_non_A0"] == 121
     assert audit["changed_ids"] == ["1150809_deg3"]
-    assert audit["kl_increases"] == 193
-    assert audit["largest_increase"] == "1383080_deg5"
+    assert len(audit["changes"]) == 6
+    assert set(audit["leave_one_song_out"]) == {"v3", "v4"}
+    for v in ("v3", "v4"):
+        assert audit["changes"][v + "_eq_m2"]["parent"] == v
+        assert audit["changes"][v + "_eq_m2"]["controller"] == "EQ_M2"
 
 
 def test_offline_summary(tmp_path):
@@ -130,51 +165,92 @@ def test_offline_summary(tmp_path):
 
     out = tmp_path / "rebuilt"
     summarize(out, cohort(), RESULTS / "records.jsonl")
-    for name in ("routing.csv", "paired.csv"):
+    for name in ("diagnostics.csv", "paired.csv", "records.jsonl"):
         assert (out / name).read_text() == (RESULTS / name).read_text()
     assert json.loads((out / "summary.json").read_text()) == json.loads(
         (RESULTS / "summary.json").read_text()
     )
 
 
-def test_reject_incomplete_and_misrouted_records(tmp_path):
+@pytest.mark.parametrize(
+    "case",
+    [
+        "missing",
+        "duplicate",
+        "unsorted",
+        "asset",
+        "arm",
+        "controller",
+        "id",
+        "source",
+        "fallback",
+        "hash",
+        "nonfinite",
+        "peak",
+        "gate",
+    ],
+)
+def test_reject_bad_records(tmp_path, case):
     from .audit import RESULTS
     from .evaluate import summarize
 
-    lines = (RESULTS / "records.jsonl").read_text().splitlines()
+    data = [json.loads(line) for line in (RESULTS / "records.jsonl").read_text().splitlines()]
+    rec = next(r for r in data if r["trace"]["v3_source"] == "A0")
+    if case == "missing":
+        data.pop()
+    elif case == "duplicate":
+        data[0] = data[1]
+    elif case == "unsorted":
+        data[:2] = data[1::-1]
+    elif case == "asset":
+        for row in data:
+            row["assets"]["master_controller.pt"] = "0" * 64
+    elif case == "arm":
+        rec["scores"].pop("v4_eq_m2")
+    elif case == "controller":
+        rec["trace"]["controllers"]["eq_m2"] = "EQ_M2_HALF"
+    elif case == "id":
+        rec["source_id"] = "unknown"
+    elif case == "source":
+        rec["trace"]["v3_source"] = "DSP"
+    elif case == "fallback":
+        rec["pcm_sha256"]["v3"] = rec["pcm_sha256"]["v4"]
+    elif case == "hash":
+        rec["pcm_sha256"]["v3_eq_m2"] = "bad"
+    elif case == "nonfinite":
+        rec["scores"]["v4"]["rms"] = float("nan")
+    elif case == "peak":
+        rec["scores"]["v3_eq_m2"]["above_full_scale"] = -1
+    elif case == "gate":
+        rec["trace"]["v3"]["d_mod"] = float("nan")
     damaged = tmp_path / "damaged.jsonl"
     out = tmp_path / "rebuilt"
-    damaged.write_text("\n".join(lines[:-1]))
-    with pytest.raises(ValueError, match="one record per clip"):
-        summarize(out, cohort(), damaged)
-    rec = json.loads(lines[0])
-    rec["trace"]["route"] = "wrong_arm"
-    lines[0] = json.dumps(rec)
-    damaged.write_text("\n".join(lines))
-    with pytest.raises(ValueError, match="Inconsistent route"):
+    damaged.write_text("".join(json.dumps(r) + "\n" for r in data))
+    with pytest.raises(ValueError):
         summarize(out, cohort(), damaged)
     assert not out.exists()
 
 
-def test_playback_checks_samples_and_routes(tmp_path):
-    from .evaluate import ARMS
-    from .listen import verify_audio
+def test_listening_page_only_accepts_public_example(tmp_path):
+    from .audit import RESULTS
+    from .listen import NAMES, verify_audio
 
-    x = np.random.default_rng(203).normal(0, 0.1, (2, SR)).astype("float32")
-    info = dict(trace={"route": "v3_d028"}, frames=SR, signals={})
-    for i, arm in enumerate(ARMS):
-        block = x if arm in ("v3_d028", "hybrid") else x * 0.5
-        path = tmp_path / (arm + ".wav")
-        sf.write(path, block.T, SR, subtype="FLOAT")
-        raw = path.read_bytes()
-        raw += b"JUNK" + (4).to_bytes(4, "little") + i.to_bytes(4, "little")
-        raw = raw[:4] + (len(raw) - 8).to_bytes(4, "little") + raw[8:]
-        path.write_bytes(raw)
-        info["signals"][arm] = dict(sha256=sha(raw), pcm_sha256=pcm_sha(block))
-    assert verify_audio(tmp_path, info) == "v3_d028"
-    info["trace"]["route"] = "v4_d028"
-    with pytest.raises(ValueError, match="Route mismatch"):
-        verify_audio(tmp_path, info)
-    (tmp_path / "v3.wav").write_bytes(b"corrupt")
+    info = json.loads((RESULTS / "sample.json").read_text())
+    assert sorted(k for k, _, _ in NAMES) == sorted(ARMS)
+    with pytest.raises(ValueError, match="bundled replay"):
+        verify_audio(tmp_path, dict(info, sample="private"))
+    (tmp_path / "input.wav").write_bytes(b"broken")
     with pytest.raises(ValueError, match="Unverified file"):
         verify_audio(tmp_path, info)
+
+
+def test_panel_rejects_wrong_parent(tmp_path):
+    from .audit import RESULTS
+    from .report import read_panel
+
+    path = tmp_path / "bad.csv"
+    path.write_text(
+        (RESULTS / "paired.csv").read_text().replace(",v3_eq_m2,v3,", ",v3_eq_m2,v4,", 1)
+    )
+    with pytest.raises(ValueError, match="Unexpected observation"):
+        read_panel(path)

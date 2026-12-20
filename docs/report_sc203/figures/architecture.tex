@@ -1,18 +1,14 @@
 \begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{8}{9.6}\selectfont,
 block/.style={draw=#1!76,fill=#1!4,text=ink,rounded corners=2pt,
- line width=.5pt,align=center,inner sep=4pt,minimum height=9mm},
-flow/.style={-{Stealth[length=1.6mm]},draw=ink!80,line width=.62pt},
-ctrl/.style={flow,dashed,draw=rust}]
-\node[block=ink,minimum width=1.62cm] (pair) at (0,0) {\textbf{Stereo pair}\\$x$ and $s$};
-\node[block=sea,minimum width=2.65cm] (dsp) at (3,.90) {\textbf{Hybrid-V3}\\Equalizer / crossover};
-\node[block=ink,minimum width=2.65cm] (net) at (3,-.90) {\textbf{Hybrid-V4}\\Filter / phase gate};
-\node[block=rust,minimum width=1.85cm] (gate) at (6.1,0) {\textbf{Select $z$}\\One per clip};
-\node[block=sea,minimum width=2.03cm] (master) at (8.74,0) {\textbf{D028}\\EQ + mastering};
-\draw[flow] (pair.east) -- ++(.39,0) |- (dsp.west);
-\draw[flow] (pair.east) -- ++(.39,0) |- (net.west);
-\draw[flow] (dsp.east) -- ++(.43,0) node[above,midway] {$p$} |- ([yshift=2mm]gate.west);
-\draw[flow] (net.east) -- ++(.43,0) node[below,midway] {$q$} |- ([yshift=-2mm]gate.west);
-\draw[ctrl] (dsp.north) -- ++(0,.39) -| node[pos=.35,above,text=rust] {V3 residual checks} (gate.north);
-\draw[flow] (gate) -- (master);
-\draw[flow] (master.east) -- ++(.62,0) node[right,text=ink] {$y$};
+ line width=.5pt,align=center,inner sep=4pt,minimum height=10mm},
+flow/.style={-{Stealth[length=1.6mm]},draw=ink!80,line width=.62pt}]
+\node[block=ink,minimum width=1.5cm] (pair) at (0,0) {\textbf{Stereo pair}\\$x$ and $s$};
+\node[block=sea,minimum width=3cm] (a) at (3.1,.8) {\textbf{Hybrid-V3}\\DSP or A0 fallback};
+\node[block=ink,minimum width=3cm] (b) at (3.1,-.8) {\textbf{Hybrid-V4-8 A1}\\Alignment and filtering};
+\foreach \branch/\index/\level in {a/3/.8,b/4/-.8}{
+\node[block=rust,minimum width=2.0cm] (eq\index) at (6.8,\level) {\textbf{EQ\_M2}\\EQ then M2};
+\draw[flow] (pair.east) -- ++(.38,0) |- (\branch.west);
+\draw[flow] (\branch.east) -- node[midway,above] {$z_{\index}$} (eq\index.west);
+\draw[flow] (eq\index.east) -- ++(.65,0) node[right,text=ink] {\textbf{V\index{} + EQ\_M2}};
+}
 \end{tikzpicture}

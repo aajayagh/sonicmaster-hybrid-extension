@@ -3,10 +3,10 @@
 import argparse
 import io
 import json
-from pathlib import Path
 import platform
 import tempfile
 import time
+from pathlib import Path
 
 import numpy as np
 import scipy
@@ -14,7 +14,7 @@ import soundfile as sf
 import torch
 
 from .assets import pcm_sha, sha
-from .engine import SR, Bridge, audio
+from .engine import ARMS, SR, Bridge, audio
 
 
 def read_wav(data, frames=None):
@@ -56,10 +56,12 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input", type=Path)
     p.add_argument("--a0", type=Path, help="SonicMaster output corresponding to --input")
-    p.add_argument("--frames", type=int, help="Explicit common frame count from the pair manifest")
+    p.add_argument(
+        "--frames", type=int, help="Explicit common frame count from the pair manifest"
+    )
     p.add_argument("--out", type=Path, required=True, help="A new directory")
     p.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
-    p.add_argument("--threads", type=int, default=3)
+    p.add_argument("--threads", type=int, default=2)
     args = p.parse_args()
     if bool(args.input) != bool(args.a0) or (args.frames is not None and not args.input):
         p.error("Use both --input and --a0, or neither for the fixed example")
@@ -82,7 +84,7 @@ def main():
     x, s = [read_wav(b, frames) for b in data]
     start = time.perf_counter()
     arms, trace = bridge.run(x, s, verify=True)
-    arms["route_only"] = arms[trace["route"].split("_")[0]]
+    outputs = dict(input=x, A0=s, **arms)
     receipt = dict(
         sample=sample,
         frames=x.shape[1],
@@ -106,7 +108,8 @@ def main():
     with tempfile.TemporaryDirectory(dir=args.out.parent) as stage:
         folder = Path(stage) / "export"
         folder.mkdir()
-        for name, y in dict(input=x, A0=s, **arms).items():
+        for name in ARMS:
+            y = outputs[name]
             file = folder / (name + ".wav")
             sf.write(file, y.T, SR, subtype="FLOAT")
             raw = file.read_bytes()

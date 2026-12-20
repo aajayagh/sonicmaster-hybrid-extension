@@ -1,33 +1,153 @@
 {
+  "leave_one_song_out": {
+    "v3": {
+      "ssim": {
+        "minimum": -0.005124159116271946,
+        "maximum": -0.0040204837643169926,
+        "excluded_at_minimum": "1067402",
+        "excluded_at_maximum": "1383080"
+      },
+      "kl1000": {
+        "minimum": 0.4537229733714312,
+        "maximum": 0.7626029290781261,
+        "excluded_at_minimum": "1383080",
+        "excluded_at_maximum": "2000655"
+      },
+      "abs_rms_db": {
+        "minimum": 0.08886300741952925,
+        "maximum": 0.2630316444704201,
+        "excluded_at_minimum": "1457301",
+        "excluded_at_maximum": "2230955"
+      }
+    },
+    "v4": {
+      "ssim": {
+        "minimum": -0.007155342306368052,
+        "maximum": -0.0056847411113871245,
+        "excluded_at_minimum": "2006251",
+        "excluded_at_maximum": "1383080"
+      },
+      "kl1000": {
+        "minimum": 0.4679895862650999,
+        "maximum": 0.7757871012755782,
+        "excluded_at_minimum": "1383080",
+        "excluded_at_maximum": "1133439"
+      },
+      "abs_rms_db": {
+        "minimum": -0.08826563338509835,
+        "maximum": 0.10048408066897968,
+        "excluded_at_minimum": "1457301",
+        "excluded_at_maximum": "2230955"
+      }
+    }
+  },
   "clips": 280,
   "sources": 40,
-  "observations": 2520,
-  "routes": {
-    "v3_d028": 122,
-    "v4_d028": 158
+  "observations": 2800,
+  "v3_sources": {
+    "DSP": 122,
+    "A0": 158
   },
   "prior_v3_non_A0": 121,
   "changed_ids": [
     "1150809_deg3"
   ],
-  "fixed_prior_selection": {
-    "route_only": {
-      "ssim": 0.8262575133586593,
-      "kl1000": 0.9499389656152094,
-      "abs_rms_db": 2.194872527240268
+  "changes": {
+    "input_eq_m2": {
+      "parent": "input",
+      "controller": "EQ_M2",
+      "ssim_decreases": 114,
+      "kl_increases": 110,
+      "level_error_decreases": 198,
+      "new_peaks": 141,
+      "resolved_peaks": 0,
+      "largest_kl_increase": "1383080_deg7",
+      "degradations": [
+        "clip",
+        "mic",
+        "comp"
+      ],
+      "kl_before": 9.656783193349838,
+      "kl_after": 19.160093739628792
     },
-    "hybrid": {
-      "ssim": 0.8243492671123994,
-      "kl1000": 1.2030342374211094,
-      "abs_rms_db": 2.1295451029714285
+    "input_eq_m2_half": {
+      "parent": "input",
+      "controller": "EQ_M2_HALF",
+      "ssim_decreases": 103,
+      "kl_increases": 91,
+      "level_error_decreases": 205,
+      "new_peaks": 125,
+      "resolved_peaks": 0,
+      "largest_kl_increase": "1383080_deg7",
+      "degradations": [
+        "clip",
+        "mic",
+        "comp"
+      ],
+      "kl_before": 9.656783193349838,
+      "kl_after": 14.405269175767899
+    },
+    "v3_eq_m2": {
+      "parent": "v3",
+      "controller": "EQ_M2",
+      "ssim_decreases": 203,
+      "kl_increases": 222,
+      "level_error_decreases": 118,
+      "new_peaks": 135,
+      "resolved_peaks": 7,
+      "largest_kl_increase": "1383080_deg4",
+      "degradations": [
+        "mic"
+      ],
+      "kl_before": 4.651295952498913,
+      "kl_after": 19.387660548090935
+    },
+    "v3_eq_m2_half": {
+      "parent": "v3",
+      "controller": "EQ_M2_HALF",
+      "ssim_decreases": 168,
+      "kl_increases": 197,
+      "level_error_decreases": 133,
+      "new_peaks": 131,
+      "resolved_peaks": 2,
+      "largest_kl_increase": "1383080_deg4",
+      "degradations": [
+        "mic"
+      ],
+      "kl_before": 4.651295952498913,
+      "kl_after": 12.819294817745686
+    },
+    "v4_eq_m2": {
+      "parent": "v4",
+      "controller": "EQ_M2",
+      "ssim_decreases": 222,
+      "kl_increases": 240,
+      "level_error_decreases": 143,
+      "new_peaks": 61,
+      "resolved_peaks": 10,
+      "largest_kl_increase": "1383080_deg5",
+      "degradations": [
+        "mic",
+        "comp"
+      ],
+      "kl_before": 2.055088523775339,
+      "kl_after": 14.669290743768215
+    },
+    "v4_eq_m2_half": {
+      "parent": "v4",
+      "controller": "EQ_M2_HALF",
+      "ssim_decreases": 205,
+      "kl_increases": 219,
+      "level_error_decreases": 165,
+      "new_peaks": 38,
+      "resolved_peaks": 3,
+      "largest_kl_increase": "1383080_deg5",
+      "degradations": [
+        "mic",
+        "comp"
+      ],
+      "kl_before": 2.055088523775339,
+      "kl_after": 8.890729397535324
     }
-  },
-  "kl_increases": 193,
-  "largest_increase": "1383080_deg5",
-  "degradations": [
-    "mic",
-    "comp"
-  ],
-  "kl_before": 2.055088523775339,
-  "kl_after": 8.890729397535324
+  }
 }
