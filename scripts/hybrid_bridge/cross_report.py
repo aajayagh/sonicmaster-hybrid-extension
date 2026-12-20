@@ -32,10 +32,10 @@ def pinned(path, digest):
     return data.decode()
 
 
-def comparison_rows(report):
+def comparison_rows(report, order=TREATMENT_ORDER):
     means = {m["method"]: m for m in report["means"]}
     for p in PARENTS:
-        for mode in TREATMENT_ORDER:
+        for mode in order:
             name = p + "_" + mode.lower()
             effect = report["effects"][name]
             item = dict(

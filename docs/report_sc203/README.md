@@ -1,6 +1,6 @@
 # SC203 · Nhóm 8 · SonicMaster
 
-Bảng 4 và Hình 5 đối chiếu EQ32, EQ_BLEND, EQ100_LEVEL_DYN và EQ_M2 ở từng phiên bản V3-Blind E1-tight và V4-8 A1. Có 1.680 đầu ra mới. Cộng với 7.560 kết quả trước đó, toàn bộ dữ liệu gồm 9.240 quan sát trên cùng 280 đoạn Dev. Bảng 4 lặp lại hai bản gốc và hai kết quả EQ_M2 từ Bảng 1 để tiện đọc.
+Bảng 4 và Hình 5 đối chiếu năm chuỗi xử lý EQ32, EQ_BLEND, EQ100_LEVEL_DYN, EQ_M2 và WRP_EQ_M2 với từng bản V3-Blind E1-tight và V4-8 A1 trước xử lý. Mỗi tổ hợp WRP_EQ_M2 có 280 đầu ra. Thêm 560 kết quả này vào 9.240 quan sát trước đó cho 9.800 quan sát trong 35 điều kiện trên cùng 40 bài Dev. Hai bản gốc và hai hàng EQ_M2 xuất hiện ở cả Bảng 1 và Bảng 4.
 
 Hai cặp chính của lần chạy trước là V3 trước và sau EQ_M2, V4 trước và sau EQ_M2. Mỗi cặp có đủ 280 đoạn. Mức một nửa và xử lý trực tiếp đầu vào là các đối chứng riêng. Báo cáo còn trình bày V4-7c, V4-8 Local, V4-8 Global và đối chứng A0. Hai cấu hình bổ sung V2 PA1 và V3-C dùng nhãn suy hao. Mỗi cấu hình chạy độc lập trên cùng 280 đoạn. Bảng 3 và Hình 4 dựa trên bảng ghép đủ 27 điều kiện của mỗi đoạn. Xem `sections/extension.tex` và `sections/extra_findings.tex`.
 
@@ -9,7 +9,7 @@ Chọn tệp chính `main.tex` và trình biên dịch pdfLaTeX. Overleaf tự g
 - `team.tex` lưu tên, email, MSSV theo đúng thứ tự báo cáo tuần 5. Danh sách đăng ký tháng 10 ghi một đề tài khác nên tên người hướng dẫn chưa xuất hiện trên bản in.
 - `sections/` tách từng phần văn bản. Trong `sections/v5.tex`, Thảo Anh có thể điền phương pháp và dùng ví dụ bảng, hình trong chú thích. Đổi `\includevfivefalse` thành `\includevfivetrue` ở main để hiện phương pháp. Viết đối chứng tương ứng trong `sections/results.tex` sau khi chốt số liệu.
 - `measurements.tex` chứa số liệu và nhận xét tóm tắt. `tables/paired.tex` và `figures/paired.pdf` xuất từ 2.800 quan sát của đợt đầu. Bảng 3 và Hình 4 dựng từ số liệu trong `docs/integration/expanded/summary.json` bằng `scripts.hybrid_bridge.extra_figures`. Đối chiếu `docs/integration/paired.csv` và `effects.json` trong gói mã trước khi cập nhật. Không xếp hạng chéo với các tập trong `tables/archive.tex`.
-- `sections/four.tex` mô tả cách chọn và ghép riêng bốn cấu hình. `sections/four_findings.tex` diễn giải kết quả. Lệnh `scripts.hybrid_bridge.cross_paper` trong gói mã đọc `docs/integration/four/summary.json` để dựng `tables/four.tex` và `figures/four.pdf`. Kiểm tra lại phần diễn giải, tóm tắt và kết luận khi đổi số liệu.
+- `sections/four.tex` mô tả cách chọn và ghép riêng năm cấu hình. `sections/four_findings.tex` diễn giải kết quả. Tên tệp `four` được giữ để bảo toàn các tham chiếu. Trong kho mã, chạy `python -m scripts.hybrid_bridge.wrp_report --out output/wrp` rồi dùng `scripts.hybrid_bridge.cross_paper` với `--summary output/wrp/summary.json` để dựng `tables/four.tex` và `figures/four.pdf`. Kiểm tra lại phần diễn giải, tóm tắt và kết luận khi đổi số liệu.
 - `figures/architecture.tex` sửa trực tiếp bằng TikZ. `figures/signals.pdf` là phổ và chênh lệch phổ trước và sau EQ_M2 từ ví dụ 1027669_deg1 của replay V4-8 A1. Mẫu do AMAAI Lab phát hành trong SonicMasterDataset, trích từ [Тянется нить](https://www.jamendo.com/track/1027669), CC BY 2.0. Đây là hình phân tích tín hiệu sau xử lý.
 - `references.bib` chứa nguồn tài liệu. Lớp llncs và kiểu splncs04 do Springer phát hành theo CC BY 4.0. Xem LNCS-license.md.
 

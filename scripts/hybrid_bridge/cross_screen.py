@@ -10,7 +10,7 @@ from .assets import HANDOFF
 from .expanded_report import csvfile, require
 
 
-def screen():
+def ranked_methods():
     common = {}
     candidates = {}
     for run in ("D028A", "D028B", "D028C", "D028D"):
@@ -68,7 +68,11 @@ def screen():
             )
             existing = candidates.setdefault(key, record)
             require(abs(existing["mean_reduction_pct"] - avg) < 1e-8, "Conflicting repeat")
-    chosen = sorted(candidates.values(), key=lambda r: -r["mean_reduction_pct"])[:4]
+    return sorted(candidates.values(), key=lambda r: -r["mean_reduction_pct"])
+
+
+def screen():
+    chosen = ranked_methods()[:4]
     require(
         [r["method"] for r in chosen] == ["EQ_M2", "EQ100_LEVEL_DYN", "EQ32", "EQ_BLEND"],
         "Revisit the historical selection before comparing methods",

@@ -1,9 +1,8 @@
-
 \paragraph{Spectral changes.}
-Mean $\SSM$ fell and mean $\KL$ rose in all eight comparisons. All 16 spectral intervals excluded zero. Omitting one song at a time preserved these directions. The differences were already apparent after equalization alone. With \texttt{EQ\_BLEND}, mean $\KL$ increased by 0.6798 for V3 and 0.6889 for V4. These were the smallest mean increases among the four treatments on each version.
+All ten comparisons showed lower mean $\SSM$ and higher mean $\KL$ (Fig.~\ref{fig:four}). All 20 spectral intervals excluded zero. Neither change reversed when we omitted any one song. With \texttt{WRP\_EQ\_M2}, $\SSM$ fell on 245 V3 clips and 260 V4 clips. The seven-clip mean fell on all 40 songs for each version. Mean $\KL$ rose by 0.5019 for V3 and 0.5078 for V4, the smallest increases among the five chains.
 
-\paragraph{Level error.}
-On V3, \texttt{EQ32} increased mean $\RMS$ by 0.5110\,dB and \texttt{EQ\_BLEND} by 0.5397\,dB. Both intervals excluded zero. On V4, \texttt{EQ100\_LEVEL\_DYN} reduced the error on 159 clips, with a mean change of $-0.0502$\,dB across all 280. Its interval $[-0.3539,0.2902]$ includes both a decrease and an increase.
+\paragraph{Comparison with full-strength \eqm{}.}
+On V3 and V4, respectively, \texttt{WRP\_EQ\_M2} lowered mean $\KL$ by 0.2353 and 0.2427 but also lowered mean $\SSM$ by 0.0020 and 0.0030. The lower EQ and M2 strengths prevent attributing these changes to WRP alone.
 
-\paragraph{Headroom.}
-All four treatments left more clips above full scale. In particular, \texttt{EQ100\_LEVEL\_DYN} added 58 such clips on V4 and resolved none. On V3 it added 147 and resolved one. A lower average level error can therefore coincide with a greater risk of overload on export.
+\paragraph{Level and headroom.}
+Relative to each original, \texttt{WRP\_EQ\_M2} changed mean $\RMS$ by $+0.2244$\,dB on V3 and $-0.0656$\,dB on V4. Both intervals included zero. All five chains left more clips above full scale. With \texttt{WRP\_EQ\_M2}, 138 V3 clips and 59 V4 clips crossed this limit. Five per version returned within range.

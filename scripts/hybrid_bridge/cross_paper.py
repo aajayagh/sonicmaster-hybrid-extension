@@ -1,4 +1,4 @@
-"""Make Table 4 and the paired effect plot from the verified 33-condition run."""
+"""Make Table 4 and the paired effect plot from the 33- or 35-condition run."""
 
 import argparse
 import json
@@ -15,26 +15,37 @@ from .cross_report import ALL, PRIMARY, TREATMENT_ORDER
 from .cross_score import PARENTS
 from .evaluate import METRICS
 from .expanded_report import require
+from .wrp_report import METHODS, NEW, ORDER
 
 
 def check(report):
+    wrp = report["observations"] == 9800
+    counts = (9800, 560) if wrp else (9240, 1680)
+    methods = METHODS if wrp else ALL
+    primary = {**PRIMARY, **NEW} if wrp else PRIMARY
     require(
         (report["clips"], report["songs"], report["observations"], report["new_observations"])
-        == (280, 40, 9240, 1680)
-        and set(ALL) == {m["method"] for m in report["means"]}
+        == (280, 40, *counts)
+        and len(report["means"]) == len(methods)
+        and set(methods) == {m["method"] for m in report["means"]}
         and all(
             k in report["effects"] and report["effects"][k]["parent"] == p
-            for k, (p, _) in PRIMARY.items()
+            for k, (p, _) in primary.items()
         ),
         "Wrong cohort or method set",
     )
+    return ORDER if wrp else TREATMENT_ORDER
 
 
 def table(report, path):
+    order = check(report)
+    number = "Five" if len(order) == 5 else "Four"
     data = {m["method"]: m for m in report["means"]}
     lines = [
         r"\begin{table}[!t]",
-        r"\caption{Four treatments of each restoration on the same 280 clips. The original and \eqm{} rows repeat Table~\ref{tab:paired} for comparison. $P$ counts clips above full scale.}",
+        r"\caption{"
+        + number
+        + r" treatments of each restoration on the same 280 clips. The original and \eqm{} rows repeat Table~\ref{tab:paired} for comparison. $P$ counts clips above full scale.}",
         r"\label{tab:four}\centering\small",
         r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule",
         r"Base & Treatment & $S\ (\uparrow)$ & $K\ (\downarrow)$ & $L$ (dB) $\downarrow$ & $P\ (\downarrow)$\\\midrule",
@@ -42,7 +53,7 @@ def table(report, path):
     for p in PARENTS:
         if p == "v4":
             lines.append(r"\midrule")
-        for setting in ("", *TREATMENT_ORDER):
+        for setting in ("", *order):
             key = p + ("_" + setting.lower() if setting else "")
             row = data[key]
             treatment = (
@@ -60,23 +71,25 @@ def table(report, path):
 
 
 def figure(report, path):
+    order = check(report)
+    n = len(order)
     effects = report["effects"]
-    fig, axes = plt.subplots(1, 3, figsize=(4.83, 1.76))
-    y = np.arange(4)[::-1]
+    fig, axes = plt.subplots(1, 3, figsize=(4.83, 1.76 + 0.29 * (n - 4)))
+    y = np.arange(n)[::-1]
     ink = "#183455"
     for i, (ax, m, title) in enumerate(
         zip(axes, METRICS, ("Mel-SSIM ↑", "Mel-KL × 1,000 ↓", "RMS error (dB) ↓"), strict=True)
     ):
         ax.set_title(title, fontsize=7.2, pad=5, color=ink)
         ax.axvline(0, ls="--", lw=0.7, color="#5c717e", zorder=0)
-        for h in [0.5, 1.5, 2.5]:
+        for h in np.arange(n - 1) + 0.5:
             ax.axhline(h, color="#e0e8e7", lw=0.5, zorder=-1)
         for parent, shift, marker, color in (
             ("v3", 0.14, "o", "#006961"),
             ("v4", -0.14, "D", "#a94718"),
         ):
             mu, lo, hi = np.array(
-                [effects[parent + "_" + q.lower()]["intervals"][m] for q in TREATMENT_ORDER]
+                [effects[parent + "_" + q.lower()]["intervals"][m] for q in order]
             ).T
             ax.errorbar(
                 mu,
@@ -91,8 +104,8 @@ def figure(report, path):
                 markeredgecolor="white",
                 label=parent.upper(),
             )
-        ax.set_yticks(y, TREATMENT_ORDER if i == 0 else ("",) * 4)
-        ax.set_ylim(-0.50, 3.50)
+        ax.set_yticks(y, order if i == 0 else ("",) * n)
+        ax.set_ylim(-0.50, n - 0.50)
         ax.xaxis.set_major_locator(MaxNLocator(nbins=3, steps=[1, 2, 2.5, 5, 10]))
         ax.tick_params(axis="x", labelsize=6.5, length=2, pad=3, colors=ink)
         ax.tick_params(axis="y", labelsize=6.9, length=0, pad=4, colors=ink)
@@ -120,6 +133,5 @@ if __name__ == "__main__":
     parser.add_argument("--paper", type=Path, required=True)
     a = parser.parse_args()
     report = json.loads(a.summary.read_text())
-    check(report)
     table(report, a.paper / "tables/four.tex")
     figure(report, a.paper / "figures/four.pdf")
