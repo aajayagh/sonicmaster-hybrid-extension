@@ -1,7 +1,7 @@
 \subsection{Results and discussion}
 \subsubsection{Comparison experiments.}
 \input{tables/paired}
-Table~\ref{tab:paired} compares $F(z_3)$ with $z_3$ and $F(z_4)$ with $z_4$ on all 280 clips. The code package includes all scores in \texttt{paired.csv}.
+Table~\ref{tab:paired} compares $F(z_3)$ with $z_3$ and $F(z_4)$ with $z_4$ on all 280 clips. The expanded \texttt{paired.csv} lists all 7,560 measurements.
 
 \comparisonResult{}
 
@@ -25,4 +25,4 @@ Table~\ref{tab:paired} compares $F(z_3)$ with $z_3$ and $F(z_4)$ with $z_4$ on a
 \subsubsection{Earlier experiments.}
 Table~\ref{tab:prior}A reports archived scores on 6,720 clips. Blind V3 improved Mel-SSIM over A0 but lost about 0.08 PQ points. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/artifacts/10_extension/v4/matched_dev_v4_8_a1_deadzone/summary.json}{V4 study}~\cite{v4record} averaged PQ changes from A0 by song within each subgroup and used 2,000 bootstrap samples. Without added reverb (174 clips, 40 songs), the change was $+0.0200$ (95\% interval $[-0.0295,0.0715]$). With reverb (106 clips, 38 songs), it was $-0.2042$ ($[-0.3141,-0.1179]$). Only the latter interval excludes zero.
 
-On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb2/hyb_Dbranch_handoff/reports/D028A/rank19.csv}{D028A validation}, we averaged relative error reductions over 19 equally weighted categories (3 to 12 songs each). Full-strength EQ plus M2 reduced error by 17.05\% on average. Half strength achieved 11.30\% and improved 14 categories versus 13 at full strength. At half strength, error rose for darkened inputs and all four reverb types. Both settings acted directly on degraded inputs.
+On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb2/hyb_Dbranch_handoff/reports/D028A/rank19.csv}{D028A validation}, we averaged relative error reductions over 19 equally weighted categories (3 to 12 songs each). Full-strength EQ plus M2 reduced error by 17.05\% on average. Half strength achieved 11.30\% and improved 14 categories versus 13 at full strength. At half strength, error rose for darkened inputs and all four reverb types. Both settings acted directly on degraded inputs. We have no matched PQ measurements for the new compositions. The archived subgroup results describe the restorers before mastering.

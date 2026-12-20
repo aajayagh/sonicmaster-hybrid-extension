@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SC203 · Nghe từng phiên bản với EQ_M2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ee;color:#142f32;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:970px;margin:auto;padding:32px 26px}header,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #b9c6bd;padding:0 0 12px;font-size:12px;font-weight:680;letter-spacing:.1em}h1{font-size:clamp(27px,4.7vw,45px);letter-spacing:-.04em;line-height:1.08;margin:28px 0 10px}p{color:#425e60;margin:0 0 22px}.panel{background:#093836;color:#fff;border-radius:19px;padding:21px 25px 18px}.wave{position:relative;height:98px;margin:12px 0}canvas{width:100%;height:100%}#seek{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}#name{font-size:20px;line-height:1.2;margin:0;letter-spacing:-.018em}#clock{font-variant-numeric:tabular-nums;color:#bfe1d7;font-size:14px}button{border:1px solid #c9d4ce;border-radius:12px;background:#fff;color:#153638;cursor:pointer;text-align:left;padding:13px 15px;line-height:1.22;font:inherit}button:hover{background:#eaf6e4;border-color:#72988c}button[aria-pressed=true]{background:#d8f2d1;border-color:#256944;box-shadow:inset 0 0 0 1px #256944}button:focus-visible,input:focus-visible,.wave:focus-within{outline:3px solid #ed9d34;outline-offset:3px}button:disabled{opacity:.66;cursor:wait}#play{font-weight:660;width:132px;text-align:center;padding:9px;background:#caf6a8;border:0}#play:hover{background:#e1ffca}label{display:flex;gap:6px;align-items:center;font-size:14px}input{accent-color:#97d977}#status{font-size:12px;color:#c9e5de;margin-top:13px}#modes,#groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}#modes button{display:flex;align-items:center;gap:12px;font-weight:650}kbd{border-radius:6px;font:600 13px monospace;display:grid;place-items:center;background:#edf0ed;width:27px;height:27px;flex:none}button[aria-pressed=true] kbd{background:#15584c;color:#fff}h3{font-size:16px;margin:22px 0 0}#groups b,#groups small{display:block}#groups small{font-size:13px;color:#475c59}#groups b{font-size:16px;letter-spacing:-.01em}footer{margin:22px 0 0;padding-top:15px;border-top:1px solid #c4d0c6;color:#536767;font-size:13px}a{color:#12594e}a:hover{color:#843e16}
+@media(max-width:680px){main{padding:15px 14px}header{font-size:10px}h1{margin-top:17px}p{font-size:14px;margin-bottom:14px}.panel{padding:16px}#name{font-size:18px}#clock{font-size:12px}.line{gap:7px}.wave{height:69px}#play{width:90px;padding:9px 2px;font-size:14px}label{font-size:12px;gap:2px}#groups{grid-template-columns:repeat(2,minmax(0,1fr))}#groups button{padding:9px}#modes button{font-size:13px;padding:11px 5px;justify-content:center;text-align:center}kbd{display:none}#groups b{font-size:14px}#groups small{font-size:12px}#modes,#groups{gap:6px}}
+</style>
+<main>
+<header><span>SC203 &nbsp; / &nbsp; NHÓM 8</span><span>SONICMASTER &nbsp;·&nbsp; 44,1 kHz</span></header>
+<h1>Nghe từng phiên bản với EQ_M2</h1>
+<p>Chọn phiên bản rồi chuyển giữa ba mức để nghe sự khác biệt tại cùng một vị trí.</p>
+<section class="panel">
+<div class="line"><h2 id="name"></h2><span id="clock"></span></div>
+<div class="wave"><canvas id="view"></canvas><input id="seek" aria-label="Tua đoạn nghe" type="range" min="0" max="10000" value="0"></div>
+<div class="line"><button id="play" disabled>Phát</button><label><input id="same" type="checkbox" checked>Cân bằng RMS</label><label><input id="loop" type="checkbox">Lặp đoạn</label></div>
+<div id="status" role="status">Đang chuẩn bị âm thanh…</div></section>
+<div id="modes" role="group" aria-label="Mức xử lý"></div>
+<h3>Phiên bản và đối chứng</h3>
+<div id="groups" role="group" aria-label="Phiên bản"></div>
+<footer>Phím 1, 2, 3 đổi mức xử lý. Phím cách phát hoặc tạm dừng. Tắt cân bằng RMS để nghe thay đổi mức âm. Mẫu này có nhãn <i>clarity</i>. V2 PA1 và V3-C sử dụng nhãn khi chạy. Một số phiên bản có thể tạo ra tín hiệu giống nhau trên một đoạn.<br><br>
+Mẫu 1027669_deg1 · <a href="https://www.jamendo.com/track/1027669">Тянется нить</a>, giây 126–156. Trích từ <a href="https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/tree/04cc0dd51ff748b41373308d9ee152796c840233">SonicMasterDataset</a> của AMAAI Lab (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>). Các bản nghe đã qua xử lý dùng chung hệ số giảm âm và được lưu ở dạng FLAC 16-bit. Điểm số sử dụng tín hiệu float gốc.</footer>
+</main>
+<script>
+const tracks=/*DATA*/[], $=id=>document.getElementById(id), play=$('play'),seek=$('seek'),same=$('same'),loop=$('loop'),cv=$('view'),g=cv.getContext('2d');
+const modes=[],groups=[],buffers=[],minRMS=Math.min(...tracks.map(t=>t.rms));
+let active=0,offset=0,started=0,duration=1320960/44100,ctx,node=null,gain=null;
+function button(id,html,fn){const b=document.createElement('button');b.innerHTML=html;b.onclick=fn;$(id).append(b);return b}
+tracks.forEach((t,i)=>{
+ if(i<3)modes.push(button('modes','<kbd>'+(i+1)+'</kbd>'+t.sub,()=>choose(active-active%3+i)));
+ if(i%3===0)groups.push(button('groups','<b>'+t.title+'</b><small>'+t.detail+'</small>',()=>choose(i+active%3)));
+});
+const level=()=>.86*(same.checked?minRMS/tracks[active].rms:1);
+function choose(i){
+ const switchAudio=i!==active&&node;active=i;
+ modes.forEach((b,j)=>b.setAttribute('aria-pressed',i%3===j));
+ groups.forEach((b,j)=>b.setAttribute('aria-pressed',Math.floor(i/3)===j));
+ $('name').textContent=tracks[i].title+' · '+tracks[i].sub;
+ if(switchAudio)start(pos(),true);
+ draw()
+}
+function pos(){if(!node)return offset;const t=Math.max(0,ctx.currentTime-started);return loop.checked?t%duration:Math.min(t,duration)}
+function stop(){offset=pos();if(node){node.stop();node.disconnect();gain.disconnect()}node=null;play.textContent='Phát'}
+function start(t,keep=false){
+ const when=ctx.currentTime+.012;
+ if(node){const old=node,prev=gain;prev.gain.setTargetAtTime(0,when,.005);old.onended=()=>{old.disconnect();prev.disconnect()};old.stop(when+.035)}
+ if(keep)t+=.012;
+ if(t>=duration)t=loop.checked?t%duration:0;
+ started=when-t;
+ node=ctx.createBufferSource();node.buffer=buffers[active];node.loop=loop.checked;gain=ctx.createGain();node.connect(gain);gain.connect(ctx.destination);
+ gain.gain.setValueAtTime(0,when);gain.gain.setTargetAtTime(level(),when,.005);node.start(when,t);play.textContent='Tạm dừng'
+}
+play.onclick=async()=>{await ctx.resume();if(node)stop();else start(offset)};
+seek.oninput=()=>{offset=duration*seek.value/10000;if(node)start(offset);draw()};
+same.onchange=()=>{if(node)gain.gain.setTargetAtTime(level(),ctx.currentTime,.01)};
+loop.onchange=()=>{if(node)start((ctx.currentTime-started+duration)%duration,true)};
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;if(/^[123]$/.test(e.key))choose(active-active%3+(+e.key)-1);if(e.code==='Space'&&e.target.type!=='checkbox'){e.preventDefault();play.click()}});
+const fmt=x=>'0:'+x.toFixed(1).padStart(4,'0');
+function draw(){
+ const w=cv.width,h=cv.height,t=pos(),f=t/duration,env=tracks[active].env;g.clearRect(0,0,w,h);
+ env.forEach((y,i)=>{const height=Math.max(2,y*h*.96);g.fillStyle=i/env.length<=f?'#caf6a8':'#74a99e';g.fillRect(i*w/env.length,(h-height)/2,Math.max(1,w/env.length*.66),height)});
+ g.fillStyle='white';g.fillRect(w*f-1,0,2,h);seek.value=Math.round(f*10000);$('clock').textContent=fmt(t)+' / '+fmt(duration)
+}
+function tick(){if(node){if(!loop.checked&&pos()>=duration){stop();offset=0}draw()}requestAnimationFrame(tick)}
+function resize(){cv.width=cv.clientWidth*2;cv.height=cv.clientHeight*2;draw()}
+window.addEventListener('resize',resize);resize();choose(0);
+async function init(){
+ try{
+  ctx=new AudioContext({sampleRate:44100});
+  for(const t of tracks){
+   const raw=atob(t.data),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+   buffers.push(await ctx.decodeAudioData(bytes.buffer));t.data='';$('status').textContent='Đang nạp '+buffers.length+' / '+tracks.length+' bản nghe…'
+  }
+  duration=buffers[0].duration;
+  if(!buffers.every(b=>b.numberOfChannels===2&&b.length===buffers[0].length))throw Error();
+  $('status').textContent=tracks.length+' bản đã đồng bộ · Phát trên máy, không cần mạng';play.disabled=false;draw();tick()
+ }catch(e){$('status').textContent='Không đọc được âm thanh. Hãy thử mở tệp trong Chrome.'}
+}
+init()
+</script></html>

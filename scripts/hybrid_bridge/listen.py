@@ -26,7 +26,7 @@ NAMES = [
 ]
 
 
-def verify_audio(folder, info):
+def verify_audio(folder, info, expected=ARMS):
     kit = Replay()
     if (
         info["sample"] != kit.info["id"]
@@ -37,12 +37,12 @@ def verify_audio(folder, info):
         raise ValueError("Only the bundled replay may be packaged here")
     tr, signals = info["trace"], info["signals"]
     if (
-        set(signals) != set(ARMS)
+        set(signals) != set(expected)
         or tr["controllers"] != STRENGTHS
         or tr["v3_source"] != ("DSP" if accept_v3(tr["v3"]) else "A0")
     ):
         raise ValueError("Invalid replay configuration")
-    for key in ARMS:
+    for key in expected:
         raw = (folder / (key + ".wav")).read_bytes()
         if sha(raw) != signals[key]["sha256"]:
             raise ValueError(f"Unverified file {key}")
@@ -64,7 +64,10 @@ def verify_audio(folder, info):
         if key in ("input", "A0"):
             source = kit.assets["example/" + key + ".wav"]
             ref, _ = sf.read(
-                io.BytesIO(source), frames=info["frames"], dtype="float32", always_2d=True
+                io.BytesIO(source),
+                frames=info["frames"],
+                dtype="float32",
+                always_2d=True,
             )
             if sha(source) != info["sha256"][key] or not np.array_equal(data, ref):
                 raise ValueError("Different audio from bundled replay")
@@ -72,17 +75,11 @@ def verify_audio(folder, info):
         raise ValueError("Invalid V3 fallback")
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("audio", type=Path)
-    p.add_argument("html", type=Path)
-    args = p.parse_args()
-    info = json.loads((args.audio / "run.json").read_text())
-    verify_audio(args.audio, info)
+def encode(folder, info, names):
     gain = 0.9 / max(d["peak"] for d in info["signals"].values())
     rows = []
-    for name, label, sub in NAMES:
-        path = args.audio / (name + ".wav")
+    for name, label, sub in names:
+        path = folder / (name + ".wav")
         y, sr = sf.read(path)
         buf = io.BytesIO()
         sf.write(buf, y * gain, sr, format="FLAC", subtype="PCM_16")
@@ -97,9 +94,21 @@ def main():
                 data=base64.b64encode(buf.getvalue()).decode(),
             )
         )
+    return rows
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("audio", type=Path)
+    p.add_argument("html", type=Path)
+    args = p.parse_args()
+    info = json.loads((args.audio / "run.json").read_text())
+    verify_audio(args.audio, info)
+    rows = encode(args.audio, info, NAMES)
     template = Path(__file__).with_name("listen.html").read_text(encoding="utf-8")
     args.html.write_text(
-        template.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)), encoding="utf-8"
+        template.replace("/*DATA*/[]", json.dumps(rows, ensure_ascii=False)),
+        encoding="utf-8",
     )
 
 

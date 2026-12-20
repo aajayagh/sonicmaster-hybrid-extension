@@ -92,6 +92,30 @@ V4_FIELDS = ("p_rev_7c_mean", "g_ph_mean", "g_mag_mean")
 DIAG = ("v3_source", *V3_FIELDS, *V4_FIELDS, "teacher_lag_samples", "teacher_zero_lag_corr")
 
 
+def validate_measurements(scores, hashes, row, arms):
+    sid = row["sample_id"]
+    if set(scores) != set(arms) or set(hashes) != set(arms):
+        raise ValueError(f"Unexpected methods on {sid}")
+    for arm in arms:
+        item = scores[arm]
+        if (
+            not re.fullmatch("[a-f0-9]{64}", hashes[arm])
+            or set(item) != set(FIELDS)
+            or not np.isfinite(list(item.values())).all()
+        ):
+            raise ValueError(f"Invalid measurements on {sid} / {arm}")
+        count = item["above_full_scale"]
+        if (
+            type(count) is not int
+            or not 0 <= count <= 2 * row["frames"]
+            or (count > 0) != (item["peak"] > 1)
+            or not 0 <= item["rms"] <= item["peak"]
+            or not -1 <= item["ssim"] <= 1
+            or item["abs_rms_db"] < 0
+        ):
+            raise ValueError(f"Invalid range on {sid} / {arm}")
+
+
 def validate_record(rec, row):
     sid = row["sample_id"]
     if (
@@ -131,24 +155,7 @@ def validate_record(rec, row):
         raise ValueError(f"Unexpected methods on {sid}")
     if source == "A0" and (hashes["v3"] != hashes["A0"] or scores["v3"] != scores["A0"]):
         raise ValueError(f"Invalid V3 fallback on {sid}")
-    for arm in ARMS:
-        item = scores[arm]
-        if (
-            not re.fullmatch("[a-f0-9]{64}", hashes[arm])
-            or set(item) != set(FIELDS)
-            or not np.isfinite(list(item.values())).all()
-        ):
-            raise ValueError(f"Invalid measurements on {sid} / {arm}")
-        count = item["above_full_scale"]
-        if (
-            type(count) is not int
-            or not 0 <= count <= 2 * row["frames"]
-            or (count > 0) != (item["peak"] > 1)
-            or not 0 <= item["rms"] <= item["peak"]
-            or not -1 <= item["ssim"] <= 1
-            or item["abs_rms_db"] < 0
-        ):
-            raise ValueError(f"Invalid range on {sid} / {arm}")
+    validate_measurements(scores, hashes, row, ARMS)
     return {k: diag[k] for k in DIAG}
 
 

@@ -1,0 +1,23 @@
+\subsection{Five additional configurations and a teacher control}\label{sec:extra}
+We kept each output, including returns to A0. Table~\ref{tab:more} gives the additional scores. Figure~\ref{fig:more} compares all seven restorations on the same 40 songs.
+
+\paragraph{Three alternative V4 settings.}
+All four V4 configurations use the same frozen V4-7c filters, input normalization, teacher alignment and overlap-add procedure~\cite{v4record}. V4-7c uses its original phase gate, which depends on estimated reverberation. V4-8 Local replaces the phase gate with time- and frequency-dependent estimates of phase utility. V4-8 Global predicts one value for the entire clip. Both retain the magnitude and residual terms of V4-7c. The primary A1 version also changes these terms and remaps the local estimates before synthesis.
+
+\paragraph{Two restorations with degradation labels.}
+V2 PA1~\cite{v2record} uses a finite impulse response equalizer, followed by dynamics, stereo and loudness matching. V3-C~\cite{v3record} uses minimum-phase biquads and fits the dynamics separately. Both return A0 on labelled reverberation or clipping and when the teacher exceeds the input RMS by more than 24\,dB. V2 also returns A0 for missing bands and muddy spectra. V3-C instead applies a crossover for missing bands and permits equalization for muddy spectra.
+
+On the vocal path we use the group's archived BS-RoFormer~\cite{bsrope} stems of A0. A mask bounded between 0.2 and 0.8 mixes the processed signal with A0. We pass the float output of each method directly to the controller, before any 16-bit conversion. Only these two methods receive labels.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/versions.pdf}
+\caption{Changes from each restoration before mastering. Bars show 95\% song-level bootstrap intervals. Rows below the horizontal line use labels. Vertical lines indicate zero change.}
+\label{fig:more}
+\end{figure}
+
+\paragraph{Checking the outputs.}
+We compared the new implementations against the group's original routines on the public example and selected development clips. The V2 PA1 and V3-C outputs matched the native 16-bit exports on all seven examples. For V4-7c, Local and Global, we verified the float samples against the original inference routines on three examples. We also checked 66 full- and half-strength outputs against direct calls to the mastering code. These checks cover a subset of the panel.
+\clearpage
+\input{tables/more}
+\input{sections/extra_findings}

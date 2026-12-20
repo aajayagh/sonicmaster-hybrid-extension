@@ -1,7 +1,7 @@
 \section{Introduction}
 \subsection{Problem statement}
 \paragraph{Definition.}
-Given a degraded stereo waveform $x$ and a restoration $s$ of the same excerpt produced by SonicMaster (A0)~\cite{sonicmaster}, we measure how a common equalization and mastering stage changes each of two restorations. Hybrid-V3 and Hybrid-V4-8 A1 each produce a waveform $z_i$. Applying the same frozen processor to each gives $y_3$ and $y_4$. All signals have two channels, a sampling rate of 44.1\,kHz and equal length. We use clean audio $c$ only for evaluation.
+Given a degraded stereo waveform $x$ and a restoration $s$ of the same excerpt produced by SonicMaster (A0)~\cite{sonicmaster}, we measure how a common equalization and mastering stage changes each restoration $z_i$. We compute $y_i=F(z_i)$ separately for every version. Our primary examples are V3-Blind (V3) and V4-8 A1 (V4). All signals have two channels, a sampling rate of 44.1\,kHz and equal length. We use clean audio $c$ only for evaluation.
 
 \begin{figure}[htbp]
 \centering
@@ -26,7 +26,7 @@ DeepFilterNet combines nearby complex coefficients to enhance speech~\cite{deepf
 \subsection{Contributions}
 We test how a controller calibrated on degraded music affects restored music.
 \begin{itemize}
-\item We apply \eqm{} separately to Hybrid-V3 and Hybrid-V4-8 A1.
-\item We test both strengths on each restoration and the degraded input.
+\item We apply \eqm{} to five blind and two label-dependent configurations.
+\item We test both strengths on each restoration, the degraded input and A0.
 \item We estimate uncertainty by song, check peaks and provide a listening example.
 \end{itemize}
