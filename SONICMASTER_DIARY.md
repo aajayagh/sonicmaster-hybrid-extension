@@ -8,6 +8,8 @@ Sau mỗi đợt công việc có thay đổi đáng kể, thêm mục ngày/gi�
 
 ## Mục tiêu và quyết định hiện hành
 
+- **V5 chọn B** · [Mã chạy độc lập, checkpoint và hướng dẫn Kaggle](docs/v5_b/README.md). Dùng B0 gốc, EnvA0 matched κ = 0,5 và BP1 wide ±3 hop.
+
 - Reproduce và tìm failure cases của SonicMaster trên Kaggle.
 - Quy mô hiện tại: 1.400 mẫu / 200 bài, không tự mở rộng lên 7.000 mẫu.
 - **Người dùng yêu cầu hoãn thử VRG. Chưa train mask, chưa fine-tune backbone hoặc chạy job nâng cấp.**
@@ -888,3 +890,10 @@ Ghi chú đối chiếu ngày 09/12/2026. Bảng lịch sử này dùng mốc A0
   2. **Đổi ngưỡng sang `[0,50; 0,75]` (`B2_thr_050_075`) gây sụp cổng trên Reverb:** Do điểm dự đoán co cụm (`u_loc` trung bình `0,4719` trên Reverb), ngưỡng `[0,50; 0,75]` kéo `u_eff` trên Reverb từ `0,6071 → 0,2758`, làm `Rev PQ` tụt `−0,2756` (`[−0,3514; −0,2059]`) và vi phạm guard `bright` (`+0,0893`).
   3. **Radar không phải nút thắt, nhưng thước đo modulation tại `E1/E2` không mở cao hơn trên Reverb:** Thay Radar bằng oracle `E1_oracle_xs` hay `E2_oracle_ps` đều không tăng `PQ` so với `E0` (`7,5604 / 7,5530` vs `7,5737`), vì `keepP` đã giảm một phần sai số modulation nên `u_eff` của `E2` trên Reverb chỉ đạt `0,5074` (thấp hơn `0,6071` của `E0`). Tách 3 cổng độc lập bằng log-mag (`E3_oracle_indep`) làm giảm `All PQ` `−0,0556` (`[−0,0856; −0,0280]`) và `Rev PQ` `−0,1068` (`[−0,1644; −0,0558]`) do mất đồng bộ pha–biên độ (`u_A = 0,3832`, `u_phi = 0,5074`, `u_R = 0,7860` trên Reverb).
   4. **Chẩn đoán căn chỉnh & triệt tiêu pha (`E5`):** `174/280` clip có `lag != 0` (trung bình `|lag| = 22,1` mẫu / `0,50 ms`, p95 `156,2` mẫu, max `474` mẫu), nhưng bỏ alignment (`E5_no_align`) chỉ lệch `ΔAll PQ = +0,0004` (`[−0,0032; +0,0042]`) và hơi tăng `Rev FAD` (`0,2355 → 0,2385`). Cosine pha `cos(P, S)` phân rã theo dải tần (`0,7356` ở `0–1k`, `0,2881` ở `1–4k`, `0,0013` ở `4–12k`, `−0,0004` ở `12–22k`), và tỷ lệ ô gần triệt tiêu `|u_mix| < 0,2` chỉ là `0,55%` toàn tập (`1,10%` trên ô mở cổng `gp > 0,05`).
+
+## 21/12/2026 — Bàn giao V5 B để chạy lại độc lập
+
+- Chọn B theo quyết định ngày 20/12. B0 gốc c4_v3_learned epoch 20, γ = 1, EnvA0 matched toàn đoạn 24 dải κ = 0,5, BP1 wide ±3 hop. Checkpoint `artifacts/10_extension/v5/clean_retrain/learned/out/c4_v3_learned/best.pt`, SHA-256 `452376ce32f214faf1f29d8b7a7c213467c75be69ff290e9df3538d8de4e8b50` đã có trên main.
+- Tách `scripts/extension/v5_b.py` cho cặp X/A0 và manifest Confirm. Kiểm thử CPU bằng dữ liệu tổng hợp qua ZIP, kiểm tra BP1 wide và FLAC PCM24. So sánh GPU với đầu ra B của mã bốn nhánh đã đóng gói trong job Kaggle Confirm, trên 1458848_deg7 và 1466090_deg4 của Val, mỗi clip 1.320.960 mẫu/kênh. Sai số tuyệt đối lớn nhất và trung bình trước khi ghi file đều bằng 0. Khóa B/D `915650c986c07bc9d0624a9f59c032598b1c5eb5bb5e5e24ebaf5919524eb7cf`.
+- Dùng lại kết quả Kaggle trước đó, Val 560 qua 15/15 tổng và 12/12 đơn đủ mẫu. Confirm 1.960 clip, 280 bài đạt PQ 7,658890, Mel-SSIM 0,801692, KL×1000 0,763145, FAD-CLAP 0,040735, 15/15 tổng và 15/15 đơn. Airy tổng 0,0499653 sát 0,05. Chưa chấm lại toàn tập bằng CLI mới. Audio, clean và bộ chấm riêng tư nằm ngoài gói. Chưa mở Final 1.700.
+- Xem [hướng dẫn và kết quả tổng hợp](docs/v5_b/README.md), [khóa](docs/v5_b/results/bd_lock.json) và [kiểm thử](scripts/extension/tests/test_v5_b.py).
