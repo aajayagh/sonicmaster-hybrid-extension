@@ -1,0 +1,402 @@
+[
+  {
+    "source_id": "HQ01",
+    "path": "test/AM Contra - Heart Peripheral/mixture.wav",
+    "crc32": "f4ad9620",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "ee37bb01687e0b53c99011c44a80df42df40576c4573aa47139b2482b4deff1f"
+  },
+  {
+    "source_id": "HQ02",
+    "path": "test/Al James - Schoolboy Facination/mixture.wav",
+    "crc32": "696168a0",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "2fafe5db5066a8bd67a44207522f18490e6030672bfb026251824f6ea4faa5f6"
+  },
+  {
+    "source_id": "HQ03",
+    "path": "test/Angels In Amplifiers - I'm Alright/mixture.wav",
+    "crc32": "035ff655",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "b4bdbea994ce9c9ad5dd2337a7f16438481c20ac31c35ee94b40e7f6796e94c7"
+  },
+  {
+    "source_id": "HQ04",
+    "path": "test/Arise - Run Run Run/mixture.wav",
+    "crc32": "13600b37",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "a22775c6bdc47de25b050920431ce894dfe19be0383bbe9be760314bab847962"
+  },
+  {
+    "source_id": "HQ05",
+    "path": "test/BKS - Bulldozer/mixture.wav",
+    "crc32": "3eda462e",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "507caa94972714d8e4decbfda51d3a60a0876fbb040dbfe772997336ceea6d5f"
+  },
+  {
+    "source_id": "HQ06",
+    "path": "test/BKS - Too Much/mixture.wav",
+    "crc32": "3030a9ee",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "3f10ecc7a3d1d541539562f6919dce8ee883abcf5f11fc328a4fafb29f36c5a2"
+  },
+  {
+    "source_id": "HQ07",
+    "path": "test/Ben Carrigan - We'll Talk About It All Tonight/mixture.wav",
+    "crc32": "90b03d08",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "2e986bd4bdf675d6de92d5119ff79fa8b788112f28d941993911d8fb48bd0250"
+  },
+  {
+    "source_id": "HQ08",
+    "path": "test/Bobby Nobody - Stitch Up/mixture.wav",
+    "crc32": "c5a96da5",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "28853e6d61b02e7b9406e6f0f3e5537c2daff7857f8e03eaa5b12a9d22643f37"
+  },
+  {
+    "source_id": "HQ09",
+    "path": "test/Buitraker - Revo X/mixture.wav",
+    "crc32": "0344704c",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "f53e3dc009cfab1e62723a24722ca7659427d9c011aeac6e12c8ded7dc092e59"
+  },
+  {
+    "source_id": "HQ10",
+    "path": "test/Carlos Gonzalez - A Place For Us/mixture.wav",
+    "crc32": "fadfdcb5",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "cf7dbc14ddbe1f76800cbd63a7134e689dd518b08754abc02d0fb869b7ddfc5c"
+  },
+  {
+    "source_id": "HQ11",
+    "path": "test/Cristina Vane - So Easy/mixture.wav",
+    "crc32": "49080e4a",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "c43ee45587244917a89616567e68d0ea950fad2c50f961d95ebb4ed3d7c923c9"
+  },
+  {
+    "source_id": "HQ12",
+    "path": "test/Detsky Sad - Walkie Talkie/mixture.wav",
+    "crc32": "8a0c5d3a",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "f18cdf7acbc7c6e5457126f2580b45dde0f18eca9a441f39f9d91692f34121a7"
+  },
+  {
+    "source_id": "HQ13",
+    "path": "test/Enda Reilly - Cur An Long Ag Seol/mixture.wav",
+    "crc32": "fe27aa29",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "1f525e5d041ed68ca227915fdb5ae8931036c00f346d37685c223fc7321f4143"
+  },
+  {
+    "source_id": "HQ14",
+    "path": "test/Forkupines - Semantics/mixture.wav",
+    "crc32": "776a9c8c",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "cc928e107ebe4415eb00822fe05f4c38ba1d2fe74892702e5069fb17972ced1d"
+  },
+  {
+    "source_id": "HQ15",
+    "path": "test/Georgia Wonder - Siren/mixture.wav",
+    "crc32": "ec23ebe6",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "cf881708ff42f4100a5e4c28ff8f075d1543e2ef1c63c4995b5f32dc3319c731"
+  },
+  {
+    "source_id": "HQ16",
+    "path": "test/Girls Under Glass - We Feel Alright/mixture.wav",
+    "crc32": "5454d61a",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "4603317494449d0b24fa8f9da0cc50071b4ca1dc887ec51519b1a79212ad41a5"
+  },
+  {
+    "source_id": "HQ17",
+    "path": "test/Hollow Ground - Ill Fate/mixture.wav",
+    "crc32": "67e1ef1f",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "9ec032a04b66f05787ee2fbaa83096f7fe4c3c1eabbbe589e458ffa89c4804f7"
+  },
+  {
+    "source_id": "HQ18",
+    "path": "test/James Elder & Mark M Thompson - The English Actor/mixture.wav",
+    "crc32": "a8c4f855",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "02631be33ebd9284a9938c6c750dd3799c27a5086d4f79e24dfcacdb64c36298"
+  },
+  {
+    "source_id": "HQ19",
+    "path": "test/Juliet's Rescue - Heartbeats/mixture.wav",
+    "crc32": "cea90d32",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "016c7041ea55a8ff24f47984fb630752a784648b6168a3137f2d094595949a93"
+  },
+  {
+    "source_id": "HQ20",
+    "path": "test/Little Chicago's Finest - My Own/mixture.wav",
+    "crc32": "285162ed",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "f79685ebe9cbfaf0e0d97db26392f831fae8cb3052c33dbb14d9e92884f55c48"
+  },
+  {
+    "source_id": "HQ21",
+    "path": "test/Louis Cressy Band - Good Time/mixture.wav",
+    "crc32": "c195a495",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "cac2389d11bd2db644c66b21334a92153b42af72b6500afe1363c1a50aff6f3e"
+  },
+  {
+    "source_id": "HQ22",
+    "path": "test/Lyndsey Ollard - Catching Up/mixture.wav",
+    "crc32": "701690e0",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "334a54bdbc28c298e7ada894037a80a94ad2eb6ac2f420a40d58785cec9ebe5c"
+  },
+  {
+    "source_id": "HQ23",
+    "path": "test/M.E.R.C. Music - Knockout/mixture.wav",
+    "crc32": "2bfbd468",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "a7f074dec993926bcf91f47ec3a9b3047562501e24ed3fa0769a38b06e8d4a61"
+  },
+  {
+    "source_id": "HQ24",
+    "path": "test/Moosmusic - Big Dummy Shake/mixture.wav",
+    "crc32": "485fa643",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "bfc8873fd9d2a79649941f1da7e6a474bcd9311eb89ce5869008173294e8ce64"
+  },
+  {
+    "source_id": "HQ25",
+    "path": "test/Motor Tapes - Shore/mixture.wav",
+    "crc32": "20c5d3e4",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "843bf834a3002dd6d355d34aa060b18a33e81950c15cfe56f6c7a2aa3062af2a"
+  },
+  {
+    "source_id": "HQ26",
+    "path": "test/Mu - Too Bright/mixture.wav",
+    "crc32": "813851f7",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "197dc15ba53f64a75ff61e161b8d0739d5e666b5cb34f9f6e0f4125179277e54"
+  },
+  {
+    "source_id": "HQ27",
+    "path": "test/Nerve 9 - Pray For The Rain/mixture.wav",
+    "crc32": "f941d265",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "49b287aab325bf0f3ecd23efa52061afb8c42602900b42f395bb96dba94f15ab"
+  },
+  {
+    "source_id": "HQ28",
+    "path": "test/PR - Happy Daze/mixture.wav",
+    "crc32": "fed52a4a",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "8078fb5dc0e3402b4d1b3e8ea7773bbd27bd6f5d4b0d836012dc51f707dfbb24"
+  },
+  {
+    "source_id": "HQ29",
+    "path": "test/PR - Oh No/mixture.wav",
+    "crc32": "975d0a6c",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "27e4b491b33196c2083d37c476729dd2e1e6fa9edb97218e6ccca77552398a5e"
+  },
+  {
+    "source_id": "HQ30",
+    "path": "test/Punkdisco - Oral Hygiene/mixture.wav",
+    "crc32": "fa2be686",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "e8af5ad5a042c5ea1e6381da6bcdbc2c6f43ec03d7fbc28e0222519c43b39553"
+  },
+  {
+    "source_id": "HQ31",
+    "path": "test/Raft Monk - Tiring/mixture.wav",
+    "crc32": "bf40865e",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "0c335fa951344ea8975a0a5bb6776ccac13286eb28e3c74e0e05a399d7bcf8fa"
+  },
+  {
+    "source_id": "HQ32",
+    "path": "test/Sambasevam Shanmugam - Kaathaadi/mixture.wav",
+    "crc32": "d8681d6f",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "b02cf81aa06ea9292eec0ab117566504d21bc25a31419db9ce9387c649c5319e"
+  },
+  {
+    "source_id": "HQ33",
+    "path": "test/Secretariat - Borderline/mixture.wav",
+    "crc32": "f3e4fdfe",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "716ca0136f882f389a1a6ea597ed542f2a5519358444b868b9f99c24c637994a"
+  },
+  {
+    "source_id": "HQ34",
+    "path": "test/Secretariat - Over The Top/mixture.wav",
+    "crc32": "00cce1ad",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "c5bdad26edfaa3e152b3dc2c0035f8d8f043c2bb39680ff0e745fadd4820d393"
+  },
+  {
+    "source_id": "HQ35",
+    "path": "test/Side Effects Project - Sing With Me/mixture.wav",
+    "crc32": "639de308",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "6d732b6a57035de5690540961eddc0eaee68eb92b166e08bbf153888d1f93c7c"
+  },
+  {
+    "source_id": "HQ36",
+    "path": "test/Signe Jakobsen - What Have You Done To Me/mixture.wav",
+    "crc32": "ed6e08dc",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "da3497c2ed8c61bbef3498d55001955796f5ef0918543329e691dd17e369391b"
+  },
+  {
+    "source_id": "HQ37",
+    "path": "test/Skelpolu - Resurrection/mixture.wav",
+    "crc32": "c0551206",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "0bd1b2225036fa4be9d150396b42f76b45c4bfabe260cd2e5a11662a18386a18"
+  },
+  {
+    "source_id": "HQ38",
+    "path": "test/Speak Softly - Broken Man/mixture.wav",
+    "crc32": "5c6eb593",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "0972f18225ce1642b6a9bb62aec454731f8747efc9bb1f75c8960e9e3391c3cb"
+  },
+  {
+    "source_id": "HQ39",
+    "path": "test/Speak Softly - Like Horses/mixture.wav",
+    "crc32": "487701b1",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "c56dbca082bd03055421ead7cef8c6007509c0efbce6a11743149bf7682c471b"
+  },
+  {
+    "source_id": "HQ40",
+    "path": "test/The Doppler Shift - Atrophy/mixture.wav",
+    "crc32": "690decea",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "c26b83980e12d2355cb1423ab572321f9064db2dbab82434ff0329545e58721f"
+  },
+  {
+    "source_id": "HQ41",
+    "path": "test/The Easton Ellises (Baumi) - SDRNR/mixture.wav",
+    "crc32": "260973e6",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "a1f2b4eaf7a72e64a5d366871e44f5bbb29a9ea47e7c99be494ee3815c472b26"
+  },
+  {
+    "source_id": "HQ42",
+    "path": "test/The Easton Ellises - Falcon 69/mixture.wav",
+    "crc32": "f7f2397d",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "4c7531c233ddf2542dc2b5586e19da71af8592f6144a4f46902a49d133581b75"
+  },
+  {
+    "source_id": "HQ43",
+    "path": "test/The Long Wait - Dark Horses/mixture.wav",
+    "crc32": "a8720975",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "a408944273a1d6356607cd4c89dbf5839671bd914af3044e7859c4d6eef44344"
+  },
+  {
+    "source_id": "HQ44",
+    "path": "test/The Mountaineering Club - Mallory/mixture.wav",
+    "crc32": "c277ea1d",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "66f73dbec290e7aac322995a611ba18e41199ac77578420f1c0d20baee67d251"
+  },
+  {
+    "source_id": "HQ45",
+    "path": "test/The Sunshine Garcia Band - For I Am The Moon/mixture.wav",
+    "crc32": "69bb5d60",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "91b6b9f34f9002864d612314aba8a95f9c2b7258b024761c31aa32c8ea88bc67"
+  },
+  {
+    "source_id": "HQ46",
+    "path": "test/Timboz - Pony/mixture.wav",
+    "crc32": "61bca5cf",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "7edde4286fc3e97c0237ffcaa2e35ed9387ec3dca27dc8d9abba17b459677ee9"
+  },
+  {
+    "source_id": "HQ47",
+    "path": "test/Tom McKenzie - Directions/mixture.wav",
+    "crc32": "23f1d729",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "2a2bafd91376ce59f3bffa720a448f1982c9ead0a3be38d906e529106d2f44a1"
+  },
+  {
+    "source_id": "HQ48",
+    "path": "test/Triviul feat. The Fiend - Widow/mixture.wav",
+    "crc32": "c74adbc7",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "1c0f96b491de5b61715da1c076aff1bfd2cea820bc5533c6833b0b6b2f8a2b8e"
+  },
+  {
+    "source_id": "HQ49",
+    "path": "test/We Fell From The Sky - Not You/mixture.wav",
+    "crc32": "02c4658a",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "83c21fc88b6c8f0f9687ed5e5b9564aaaccf00cef6cbb58fbc9ba891b1d995bd"
+  },
+  {
+    "source_id": "HQ50",
+    "path": "test/Zeno - Signs/mixture.wav",
+    "crc32": "6dbe4be5",
+    "start": 15,
+    "seconds": 30,
+    "pcm_sha256": "9ab302fa4791c2712200d7f505944eb220cf7c3172a8cca4812513949b71efb1"
+  }
+]

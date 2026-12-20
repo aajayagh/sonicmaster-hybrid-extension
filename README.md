@@ -4,6 +4,8 @@ Nhóm SC203 tái lập SonicMaster trên 7.000 mẫu, kiểm tra các lỗi còn
 
 [Tải V4-8 A1 Replay](artifacts/10_extension/v4/confirm_1960_a1/v48_a1_replay_backup.zip) · [Hướng dẫn chạy và đối chiếu audio](docs/methods/v4_8/README.md)
 
+[Final Test MUSDB18-HQ · 1.700 mẫu](datasets/final_test/README.md) · [Danh sách Single, Double và Triple](datasets/final_test/samples.csv). Chưa dùng để chọn mô hình.
+
 ## Tìm nhanh
 
 | Muốn xem | Mở tại đây |

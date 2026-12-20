@@ -1,0 +1,6 @@
+cache/
+audio/
+*.flac
+*.wav
+local_index.csv
+__pycache__/
