@@ -90,7 +90,8 @@ class Bridge:
             raise RuntimeError("V4-7c parity check failed")
         return audio(out[0].cpu().numpy(), x.shape[1]), d
 
-    def run(self, x, s, verify=False):
+    def parents(self, x, s, verify=False):
+        """Compute the two native float outputs before any D028 treatment."""
         x = audio(x)
         n = x.shape[1]
         s = audio(s, n)
@@ -101,16 +102,19 @@ class Bridge:
         use_dsp = accept_v3(d3)
         v3 = audio(cand.T, n) if use_dsp else s
         v4, d4 = self.v4(x, s, verify)
-        bases = {"input": x, "v3": v3, "v4": v4}
-        arms = {"v3": v3, "v4": v4}
-        for key, (parent, mode) in RECIPES.items():
-            arms[key] = audio(eq_m2.restore(bases[parent], mode, SR), n)
         lag, corr = estimate_lag_samples(x.T, s.T, max_lag=512)
-        return arms, dict(
+        return {"v3": v3, "v4": v4}, dict(
             v3_source="DSP" if use_dsp else "A0",
             v3=d3,
             v4=d4,
             teacher_lag_samples=lag,
             teacher_zero_lag_corr=corr,
-            controllers=STRENGTHS.copy(),
         )
+
+    def run(self, x, s, verify=False):
+        x = audio(x)
+        arms, trace = self.parents(x, s, verify)
+        bases = {"input": x, **arms}
+        for key, (parent, mode) in RECIPES.items():
+            arms[key] = audio(eq_m2.restore(bases[parent], mode, SR), x.shape[1])
+        return arms, {**trace, "controllers": STRENGTHS.copy()}

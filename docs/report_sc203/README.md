@@ -1,12 +1,15 @@
 # SC203 · Nhóm 8 · SonicMaster
 
-Hai cặp chính là V3 trước và sau EQ_M2, V4 trước và sau EQ_M2. Mỗi cặp có đủ 280 đoạn. Mức một nửa và xử lý trực tiếp đầu vào là các đối chứng riêng. Báo cáo còn trình bày V4-7c, V4-8 Local, V4-8 Global và đối chứng A0. Hai cấu hình bổ sung V2 PA1 và V3-C dùng nhãn suy hao. Mỗi cấu hình chạy độc lập trên cùng 280 đoạn. Bảng 3 và Hình 4 dựa trên bảng ghép đủ 27 điều kiện của mỗi đoạn. Xem `sections/extension.tex` và `sections/extra_findings.tex`.
+Bảng 4 và Hình 5 đối chiếu EQ32, EQ_BLEND, EQ100_LEVEL_DYN và EQ_M2 ở từng phiên bản V3-Blind E1-tight và V4-8 A1. Có 1.680 đầu ra mới. Cộng với 7.560 kết quả trước đó, toàn bộ dữ liệu gồm 9.240 quan sát trên cùng 280 đoạn Dev. Bảng 4 lặp lại hai bản gốc và hai kết quả EQ_M2 từ Bảng 1 để tiện đọc.
+
+Hai cặp chính của lần chạy trước là V3 trước và sau EQ_M2, V4 trước và sau EQ_M2. Mỗi cặp có đủ 280 đoạn. Mức một nửa và xử lý trực tiếp đầu vào là các đối chứng riêng. Báo cáo còn trình bày V4-7c, V4-8 Local, V4-8 Global và đối chứng A0. Hai cấu hình bổ sung V2 PA1 và V3-C dùng nhãn suy hao. Mỗi cấu hình chạy độc lập trên cùng 280 đoạn. Bảng 3 và Hình 4 dựa trên bảng ghép đủ 27 điều kiện của mỗi đoạn. Xem `sections/extension.tex` và `sections/extra_findings.tex`.
 
 Chọn tệp chính `main.tex` và trình biên dịch pdfLaTeX. Overleaf tự gọi BibTeX. Khi biên dịch trên máy, chạy `pdflatex main.tex`, `bibtex main`, rồi `pdflatex main.tex` hai lần.
 
 - `team.tex` lưu tên, email, MSSV theo đúng thứ tự báo cáo tuần 5. Danh sách đăng ký tháng 10 ghi một đề tài khác nên tên người hướng dẫn chưa xuất hiện trên bản in.
 - `sections/` tách từng phần văn bản. Trong `sections/v5.tex`, Thảo Anh có thể điền phương pháp và dùng ví dụ bảng, hình trong chú thích. Đổi `\includevfivefalse` thành `\includevfivetrue` ở main để hiện phương pháp. Viết đối chứng tương ứng trong `sections/results.tex` sau khi chốt số liệu.
 - `measurements.tex` chứa số liệu và nhận xét tóm tắt. `tables/paired.tex` và `figures/paired.pdf` xuất từ 2.800 quan sát của đợt đầu. Bảng 3 và Hình 4 dựng từ số liệu trong `docs/integration/expanded/summary.json` bằng `scripts.hybrid_bridge.extra_figures`. Đối chiếu `docs/integration/paired.csv` và `effects.json` trong gói mã trước khi cập nhật. Không xếp hạng chéo với các tập trong `tables/archive.tex`.
+- `sections/four.tex` mô tả cách chọn và ghép riêng bốn cấu hình. `sections/four_findings.tex` diễn giải kết quả. Lệnh `scripts.hybrid_bridge.cross_paper` trong gói mã đọc `docs/integration/four/summary.json` để dựng `tables/four.tex` và `figures/four.pdf`. Kiểm tra lại phần diễn giải, tóm tắt và kết luận khi đổi số liệu.
 - `figures/architecture.tex` sửa trực tiếp bằng TikZ. `figures/signals.pdf` là phổ và chênh lệch phổ trước và sau EQ_M2 từ ví dụ 1027669_deg1 của replay V4-8 A1. Mẫu do AMAAI Lab phát hành trong SonicMasterDataset, trích từ [Тянется нить](https://www.jamendo.com/track/1027669), CC BY 2.0. Đây là hình phân tích tín hiệu sau xử lý.
 - `references.bib` chứa nguồn tài liệu. Lớp llncs và kiểu splncs04 do Springer phát hành theo CC BY 4.0. Xem LNCS-license.md.
 
@@ -14,8 +17,8 @@ Bản thảo chỉ mô tả thí nghiệm phát triển. Biên bản chấm mớ
 
 ## Bản đối chiếu trích dẫn
 
-Danh mục gồm 14 nguồn, kể cả bản mô tả PA1 và bài báo về BS-RoFormer. Thư mục dự án có 25 tệp. Bản đối chiếu đã biên dịch bằng pdfLaTeX và BibTeX trên TeX Live 2026 ở máy cục bộ. Dự án Overleaf đã kiểm tra dùng TeX Live 2024 cho bản cũ. Chạy lại BibTeX khi sửa danh mục tài liệu tham khảo. Số thứ tự trích dẫn tự cập nhật theo danh sách tác giả.
+Danh mục gồm 14 nguồn, kể cả bản mô tả PA1 và bài báo về BS-RoFormer. Thư mục dự án có 29 tệp. Bản đối chiếu đã biên dịch bằng pdfLaTeX và BibTeX trên TeX Live 2026 ở máy cục bộ. Dự án Overleaf đã kiểm tra dùng TeX Live 2024 cho bản cũ. Chạy lại BibTeX khi sửa danh mục tài liệu tham khảo. Số thứ tự trích dẫn tự cập nhật theo danh sách tác giả.
 
 Nguồn [SonicMaster Dataset](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset) phát hành năm 2025. Mã phiên bản `04cc0dd5` ở mục 4.1 chỉ lần sửa README ngày 16/09/2026. [Kỷ yếu ICML 2026](https://proceedings.mlr.press/v306/melechovsky26a.html) ghi bốn tác giả, gồm Abhinaba Roy, tại tập 306, trang 87512–87540. Mẫu BibTeX trong thẻ dữ liệu thiếu tác giả này. Tập Restoration64 của D028 được xây dựng từ Song Describer Dataset phiên bản 1.0.0. Mã MD5 của audio.zip trong worker D028A khớp với Zenodo.
 
-Bốn tài liệu kỹ thuật của nhóm giúp truy nguồn các đối chứng và số liệu cũ. Bảng 1 và Bảng 3 tính Mel-KL với tham chiếu sạch ở đối số thứ nhất, đầu ra ở đối số thứ hai (A0 là 1,1033). Đảo thứ tự như đợt Dev cũ cho 1,1064. Tránh so sánh hai kết quả khác quy ước. Chênh lệch PQ cũ của V4 tính theo từng bài hát trong mỗi nhóm có hoặc không có hiệu ứng vang. Để nguyên nhãn tài liệu nội bộ khi bổ sung V5. Không gộp các phép đo thuộc những tập dữ liệu khác nhau.
+Bốn tài liệu kỹ thuật của nhóm giúp truy nguồn các đối chứng và số liệu cũ. Bảng 1, 3 và 4 tính Mel-KL với tham chiếu sạch ở đối số thứ nhất, đầu ra ở đối số thứ hai (A0 là 1,1033). Đảo thứ tự như đợt Dev cũ cho 1,1064. Tránh so sánh hai kết quả khác quy ước. Chênh lệch PQ cũ của V4 tính theo từng bài hát trong mỗi nhóm có hoặc không có hiệu ứng vang. Để nguyên nhãn tài liệu nội bộ khi bổ sung V5. Không gộp các phép đo thuộc những tập dữ liệu khác nhau.

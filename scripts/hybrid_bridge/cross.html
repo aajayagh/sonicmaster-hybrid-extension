@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SC203 · So sánh bốn cấu hình trên V3 và V4</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e3c;--muted:#435e69;--line:#cfdbdf;--accent:#00685e;--mint:#d9f2e6;--bg:#f6f7f3}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,sans-serif;margin:0}
+main{margin:auto;max-width:980px;padding:32px 28px}
+header,.row,.tools,.group{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{font-size:12px;font-weight:700;letter-spacing:.11em;border-bottom:1px solid var(--line);padding-bottom:13px;color:var(--accent)}
+h1{font-size:clamp(27px,4vw,43px);letter-spacing:-.045em;line-height:1.18;margin:25px 0 9px}
+p{margin:0 0 20px;color:var(--muted)}
+h2{font-size:19px;line-height:1.25;margin:0}
+button{cursor:pointer;background:white;color:inherit;line-height:1.25;font:inherit;font-weight:650;padding:11px 15px;border:1px solid var(--line);border-radius:11px}
+button:disabled{opacity:.6;cursor:wait}
+button[aria-pressed=true]{border-color:var(--accent);background:var(--mint);color:#004b44;box-shadow:inset 0 0 0 1px var(--accent)}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,.wave:focus-within{outline:3px solid #df9030;outline-offset:3px}
+#groups{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:11px}
+#groups button{display:flex;justify-content:space-between;align-items:baseline;text-align:left}
+#groups small{font-weight:450}
+.player{background:#103744;color:white;border-radius:17px;padding:20px 24px;margin:0 0 12px}
+#clock{color:#c1e8df;font-variant-numeric:tabular-nums;font-size:14px}
+.wave{height:94px;margin:12px 0;position:relative}
+canvas,#seek{width:100%;height:100%;position:absolute;inset:0}
+#seek{margin:0;opacity:0;cursor:pointer}
+#play{background:#c4f5ad;color:#12352e;border:0;width:125px;min-height:41px;text-align:center}
+label{font-size:14px;display:flex;gap:5px;align-items:center}
+input{accent-color:#97d977}
+#note{color:#d8e6ea;font-size:13px}
+#modes{display:grid;grid-template-columns:.86fr .85fr 1fr 1.2fr 1.03fr;gap:8px}
+#modes button{min-width:0;overflow-wrap:anywhere;padding:12px;text-align:left;font-size:14px;line-height:1.25;min-height:86px}
+#modes small{display:block;font-size:12px;color:var(--muted);font-weight:450;margin-top:7px}
+kbd{display:inline-block;font:600 11px monospace;border-radius:5px;background:#e7eeef;padding:3px 5px;margin-right:5px}
+[aria-pressed=true] kbd{background:var(--accent);color:white}
+.progress{margin:26px 0 11px}.progress span{font-size:13px;color:var(--muted)}
+#scores{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+#scores div{padding:16px 18px;font-variant-numeric:tabular-nums}
+#scores div+div{border-left:1px solid var(--line)}
+#scores span,#scores small{font-size:13px;color:var(--muted)}
+#scores strong{font-size:28px;letter-spacing:-.03em;display:block;line-height:1.35}
+.explain{font-size:14px;margin:12px 0 16px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+a{color:var(--accent)}
+@media(min-width:861px) and (max-width:951px){#modes button{font-size:13px;padding:8px}#modes small{font-size:11.5px}}
+@media(max-width:860px){#modes{grid-template-columns:repeat(3,1fr)}#scores div{padding:12px}}
+@media(max-width:630px){
+ main{padding:18px 13px}header{font-size:10px;gap:5px}p{font-size:14px;margin-bottom:15px}
+ #groups button{display:block;padding:9px}#groups small{display:block;font-size:12px}
+ .player{padding:14px}.row{gap:6px}.tools{gap:9px}h2{font-size:16px}#clock{font-size:12px}
+ .wave{height:70px;margin:7px 0}label{font-size:12px;gap:2px}#play{width:92px;min-height:36px;font-size:14px;padding:6px}
+ #note{font-size:12px}#modes{grid-template-columns:1fr 1fr;gap:6px}#modes button{padding:9px;min-height:55px;font-size:13px}
+ #modes button:first-child{grid-column:span 2;min-height:40px}#modes button:first-child small{display:inline;margin-left:10px}
+ #modes small{margin-top:4px}kbd{display:none}#scores{grid-template-columns:1fr 1fr}#scores div:nth-child(n+3){border-top:1px solid var(--line)}
+ #scores div:nth-child(3){border-left:none}#scores strong{font-size:23px}.progress{margin-top:20px}
+}
+</style>
+<main>
+<header><span>SC203 &nbsp; / &nbsp; NHÓM 8</span><span>SONICMASTER &nbsp; · &nbsp; 44,1 kHz</span></header>
+<h1>Bốn cách xử lý V3 và V4</h1>
+<p>Chọn bản phục hồi, rồi chuyển qua lại giữa bản gốc và từng cấu hình ở cùng một vị trí.</p>
+<div id="groups" role="group" aria-label="Bản phục hồi"></div>
+<section class="player">
+<div class="row"><h2 id="name"></h2><span id="clock"></span></div>
+<div class="wave"><canvas id="view"></canvas><input id="seek" aria-label="Tua đoạn nghe" type="range" min="0" max="10000" step="1" value="0"></div>
+<div class="tools"><button id="play" disabled>Phát</button><span id="note" role="status">Đang tải âm thanh…</span>
+<label><input id="same" type="checkbox" checked>Cân bằng RMS</label><label><input id="loop" type="checkbox">Lặp lại</label></div>
+</section>
+<div id="modes" role="group" aria-label="Cấu hình của Nhật"></div>
+<div class="row progress"><h2>Trung bình trên 280 đoạn Dev</h2><span>40 bài hát &nbsp; · &nbsp; 7 đoạn mỗi bài</span></div>
+<div id="scores" aria-live="polite"></div>
+<p class="explain">Chênh lệch được tính từ điểm chưa làm tròn của cùng phiên bản. Mũi tên chỉ chiều tốt hơn. Chỉ số cuối đếm số đoạn có biên độ tuyệt đối vượt 1 trước khi giới hạn mức âm.</p>
+<footer>
+Phím 1–5 đổi cấu hình, V đổi phiên bản, phím cách phát hoặc tạm dừng. Bật cân bằng RMS để giảm ảnh hưởng của chênh lệch âm lượng.
+Các bản nghe dùng chung hệ số giảm âm. Mẫu nghe công khai nằm ngoài 280 đoạn Dev.<br>
+Mẫu 1027669_deg1 · <a href="https://www.jamendo.com/track/1027669">Тянется нить</a> · giây 126–156 ·
+<a href="https://huggingface.co/datasets/amaai-lab/SonicMasterDataset">SonicMaster Dataset</a> ·
+<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Đã phục hồi và xử lý âm thanh.
+</footer>
+</main>
+<script>
+const tracks=/*DATA*/[], $=id=>document.getElementById(id);
+const modes=[],groups=[],buffers=[],play=$("play"),same=$("same"),loop=$("loop"),seek=$("seek");
+const labels=["Trước xử lý","EQ toàn đoạn","Trung bình hai EQ","EQ + mức âm và độ động","EQ + đủ bảy điều khiển"];
+const minRMS=Math.min(...tracks.map(t=>t.rms)),canvas=$("view"),g=canvas.getContext("2d");
+let active=0,ctx,node=null,gain,started=0,offset=0,duration=1320960/44100;
+const fmt=(x,k)=>x.toFixed(k).replace(".",",");
+function make(id,html,fn){const b=document.createElement("button");b.innerHTML=html;b.onclick=fn;$(id).append(b);return b}
+for(let j=0;j<2;j++)groups.push(make("groups",tracks[j*5].title+"<small>"+(j?"Bộ lọc học được":"E1-tight")+"</small>",()=>choose(j*5+active%5)));
+for(let j=0;j<5;j++)modes.push(make("modes","<kbd>"+(j+1)+"</kbd>"+tracks[j].sub.replace("100_","100_<wbr>")+"<small>"+labels[j]+"</small>",()=>choose(active-active%5+j)));
+function describe(){
+ const t=tracks[active],base=tracks[active-active%5].mean;
+ modes.forEach((b,j)=>b.setAttribute("aria-pressed",active%5===j));
+ groups.forEach((b,j)=>b.setAttribute("aria-pressed",Math.floor(active/5)===j));
+ $("name").textContent=t.title+" · "+t.sub;
+ $("scores").innerHTML=[["ssim","Mel-SSIM ↑"],["kl1000","Mel-KL × 1.000 ↓"],["abs_rms_db","Sai số RMS (dB) ↓"],["peaks","Đoạn vượt ±1 ↓"]].map(([k,label])=>{
+ const value=t.mean[k],d=value-base[k],n=k==="peaks"?0:4;
+ const detail=active%5===0?"Bản đối chiếu":(d>0?"+":"")+fmt(d,n)+(n?"":" đoạn");
+ return "<div><span>"+label+"</span><strong>"+fmt(value,n)+"</strong><small>"+detail+"</small></div>"
+ }).join("")
+}
+function pos(){if(!node)return offset;const t=Math.max(0,ctx.currentTime-started);return loop.checked?t%duration:Math.min(t,duration)}
+const level=()=>.87*(same.checked?minRMS/tracks[active].rms:1);
+function stop(){offset=pos();if(node){node.stop();node.disconnect();gain.disconnect();node=null}play.textContent="Phát"}
+function start(t){
+ const when=ctx.currentTime+.015;
+ if(node){const old=node,prev=gain;prev.gain.cancelScheduledValues(when);prev.gain.setTargetAtTime(0,when,.005);old.onended=()=>{old.disconnect();prev.disconnect()};old.stop(when+.04);t+=.015}
+ if(t>=duration)t=loop.checked?t%duration:0;
+ node=ctx.createBufferSource();node.buffer=buffers[active];node.loop=loop.checked;
+ gain=ctx.createGain();node.connect(gain);gain.connect(ctx.destination);
+ gain.gain.setValueAtTime(0,when);gain.gain.setTargetAtTime(level(),when,.005);
+ started=when-t;node.start(when,t);play.textContent="Tạm dừng"
+}
+function choose(index){const t=pos();active=index;if(node)start(t);describe();draw()}
+play.onclick=async()=>{await ctx.resume();if(node)stop();else start(offset)};
+seek.oninput=()=>{offset=duration*seek.value/10000;if(node)start(offset);draw()};
+same.onchange=()=>{if(node)gain.gain.setTargetAtTime(level(),ctx.currentTime,.012)};
+loop.onchange=()=>{if(node)start(Math.max(0,ctx.currentTime-started)%duration)};
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
+ if(/^[12345]$/.test(e.key))choose(active-active%5+Number(e.key)-1);
+ if(e.key.toLowerCase()==="v")choose((active+5)%10);
+ if(e.code==="Space"&&e.target.type!=="checkbox"){e.preventDefault();play.click()}
+});
+function draw(){
+ const w=canvas.width,h=canvas.height,t=pos(),frac=t/duration,points=tracks[active].env;
+ g.clearRect(0,0,w,h);points.forEach((v,i)=>{const dy=Math.max(2,v*h);g.fillStyle=i/points.length<=frac?"#c4f5ad":"#70b2ab";g.fillRect(i*w/points.length,(h-dy)/2,Math.max(1,w/points.length-1.6),dy)});
+ g.fillStyle="#fff";g.fillRect(w*frac,0,2.5,h);
+ seek.value=frac*10000;$("clock").textContent=fmt(t,1)+" / "+fmt(duration,1)+" s"
+}
+function resize(){canvas.width=canvas.clientWidth*devicePixelRatio;canvas.height=canvas.clientHeight*devicePixelRatio;draw()}
+function tick(){if(node){if(!loop.checked&&pos()>=duration){stop();offset=0}draw()}requestAnimationFrame(tick)}
+window.addEventListener("resize",resize);describe();resize();tick();
+(async()=>{try{
+ ctx=new AudioContext({sampleRate:44100});
+ for(const t of tracks){
+  const wave=Uint8Array.from(atob(t.data),c=>c.charCodeAt(0));delete t.data;
+  const buf=await ctx.decodeAudioData(wave.buffer);
+  if(buf.length!==1320960||buf.sampleRate!==44100||buf.numberOfChannels!==2)throw Error("audio");
+  buffers.push(buf);$("note").textContent=buffers.length+" / 10";
+ }
+ duration=buffers[0].duration;play.disabled=false;$("note").textContent="Mẫu 1027669 · Stereo"
+}catch(e){$("note").textContent="Trình duyệt chưa giải mã được FLAC. Hãy mở bằng Chrome."}})()
+</script>
+</html>

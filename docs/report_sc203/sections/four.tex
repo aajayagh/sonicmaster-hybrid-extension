@@ -1,0 +1,25 @@
+\clearpage
+\input{tables/four}
+\subsection{Four processing chains on V3 and V4}\label{sec:four}
+
+\paragraph{Selection.}
+We ranked the archived D028A--D validation methods~\cite{drecord} by mean relative error reduction across 19 degradation types. We matched controls across studies, removed duplicates and excluded references, baselines and label-dependent methods. The leading four were \eqm{} (17.05\%), \texttt{EQ100\_LEVEL\_DYN} (15.39\%), \texttt{EQ32} (15.21\%) and \texttt{EQ\_BLEND} (15.07\%). These percentages concern degraded inputs on Restoration64. After our first Dev analysis, we applied all four chains to both restorations without further tuning.
+
+\paragraph{Signal paths.}
+For each $z$ in $\{z_3,z_4\}$, \texttt{EQ32} returns $E_g(z)$ and \texttt{EQ\_BLEND} returns $e(z)$ from Eq.~\eqref{eq:eqm}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb26ba9fb11d551dd10f78c30a7465b953/hyb_Dbranch_handoff/workers/D028B_worker.py#L2823-L2828}{D028B implementation} of \texttt{EQ100\_LEVEL\_DYN} applies the predicted gain, envelope and transient controls to $e(z)$ at full strength. It sets side gain and all three spectral gains to zero. The fourth chain, \eqm{}, uses all seven controls. We process whole Dev clips. The earlier validation used the central ten seconds.
+
+
+\paragraph{Paired comparison.}
+The six new combinations add 1,680 outputs, bringing the total to 9,240 measurements in 33 conditions. We reproduced both original restorations and their \eqm{} outputs exactly on all 280 clips before reusing those scores. Table~\ref{tab:four} reports the means and Fig.~\ref{fig:four} shows paired differences. Intervals are descriptive and unadjusted for multiple comparisons.
+
+\paragraph{Verification.}
+We rescored all 1,680 float WAV files. For each blend, applying a binary mask to the seven controls reproduced \texttt{EQ100\_LEVEL\_DYN}. Applying all seven reproduced the archived \eqm{} waveform. On one clip per song we also checked \texttt{EQ32} and \texttt{EQ\_BLEND} against direct calls to the original code.
+
+\clearpage
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/four.pdf}
+\caption{Mean changes from each original restoration. The bars show 95\% bootstrap intervals over 40 songs. A dashed line marks zero change.}
+\label{fig:four}
+\end{figure}
+\input{sections/four_findings}

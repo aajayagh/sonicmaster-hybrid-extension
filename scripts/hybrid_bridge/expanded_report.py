@@ -136,13 +136,13 @@ def csvfile(path, data):
         writer.writerows(data)
 
 
-def stats(rows, values):
+def stats(rows, values, *, arms=ARMS):
     songs = np.array([r["source_id"] for r in rows])
     ids = sorted(set(songs))
     idx = np.random.default_rng(203).integers(0, len(ids), size=(10000, len(ids)))
     summary = []
     effects = {}
-    for key, (parent, setting) in ARMS.items():
+    for key, (parent, setting) in arms.items():
         val = values[key]
         avg = val[:, :3].mean(0)
         summary.append(

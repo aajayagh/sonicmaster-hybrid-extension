@@ -26,7 +26,7 @@ NAMES = [
 ]
 
 
-def verify_audio(folder, info, expected=ARMS):
+def verify_audio(folder, info, expected=ARMS, *, controllers=STRENGTHS):
     kit = Replay()
     if (
         info["sample"] != kit.info["id"]
@@ -38,7 +38,7 @@ def verify_audio(folder, info, expected=ARMS):
     tr, signals = info["trace"], info["signals"]
     if (
         set(signals) != set(expected)
-        or tr["controllers"] != STRENGTHS
+        or tr["controllers"] != controllers
         or tr["v3_source"] != ("DSP" if accept_v3(tr["v3"]) else "A0")
     ):
         raise ValueError("Invalid replay configuration")

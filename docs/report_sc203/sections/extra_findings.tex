@@ -4,4 +4,7 @@ At full strength, mean $\SSM$ fell by 0.0071 for V4-7c and Local and by 0.0070 f
 \paragraph{Shared teacher outputs.}
 Full strength raised mean $\KL$ by 0.7353 for V2 PA1 and 0.7613 for V3-C. They returned A0 on 180 and 157 clips, respectively. Each fallback produced the same mastered signal as the A0 control. Across all 280 clips, full strength raised mean $\KL$ for A0 by 0.8119 (95\% interval $[0.3999,1.4804]$) and increased the number of clips above full scale from 0 to 202.
 
+\paragraph{Dependence between versions.}
+On 118 clips, V3-Blind, V2 PA1 and V3-C all returned A0. For every one of those clips the three versions shared the same audio before processing, at full strength and at half strength. We confirmed this by comparing the sample checksums for each setting. Keeping these clips preserves the behavior of each method in use. Pooling the versions would count identical signals several times, so we estimate effects separately within each version and resample by song.
+
 \newcommand{\extensionConclusion}{For all seven restorations, the 95\% intervals for changes in mean level error included zero at both strengths.}
