@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+D032_RUNTIME.zip
+D032_SHARED_RUNTIME_TEACHER.zip
+D032_*_CHECKPOINT.zip
+D032_*_FULL_Reports.zip
+D032_REPRODUCED_TABLES/
+D032_MERGED/
+*.wav
+*.npz
+*.part

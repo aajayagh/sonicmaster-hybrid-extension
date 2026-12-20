@@ -1,0 +1,35 @@
+{
+  "original_reports_archives": 5,
+  "original_report_all_manifest_members_verified_including_omitted_wavs": true,
+  "original_checkpoints_verified": 5,
+  "checkpoint_internal_state_hashes_verified": true,
+  "runtime_manifest_sha256": "fbadd7594cf3605d0d0b820a40458859caaf7d0a14c7c455d4bd268318f1d88a",
+  "cpu_merge_reproduced_identical_csvs": {
+    "all_metrics.csv": "7c8a2f23f52fd7c450d6ad47b59627bdd9dfcd92e7edb01c9687083d55ae77a5",
+    "calibration_19deg.csv": "cf3147e49300691f659645dd9fbf5f2e867072ee5299ab49d59f3426085af6d5",
+    "calibration_lock_table.csv": "f3dd6782a0c3c04f1eb641eac57c2f475603b9932b54925f94d1fd9dd87c24c4",
+    "gradient_diagnostics.csv": "d6cef3ad89b4034e5ab93d887c927ff7b0e6e4261fda3b1b6ed93f141341f7d7",
+    "stress_calibration.csv": "4da2d33e3356789bb7148f679f37133239a14201a80f7a66520fe6566834f56f",
+    "validation_19deg.csv": "186354bb4dd2193b4140d2b19452e07e0321db9e7cee3362927d96a72f3a88d4",
+    "validation_cross_19x19.csv": "245760c78f0d8265f8a2ee186f10098ab39f1ddc7e584ac83491a647123f6692",
+    "validation_dual_score_pp.csv": "ba02bb8f43d42df19e87002c18a8a12a316bd5cc27c44ecb67fcc225f1da9814",
+    "validation_error.csv": "ad69560ebd7148112a10d8275e037062a31580888be6378b24d993bb4ebf10bf",
+    "validation_fidelity_by_kind.csv": "d55a9554f354da882b39bf840a55a4bfba09891c21793ecca7777ad5d3f1996c",
+    "validation_fidelity_overall.csv": "940bef518cd101a2203231421648623d954d54f00b14d7959935dbcac6dce1eb",
+    "validation_gain_vs_SM_pct.csv": "4dd7808710b92eb5484f28089a6d443b9e6d381348898db28afa1ff91075bced",
+    "validation_gain_vs_input_pct.csv": "442dabf158ac65d5e37ff33aa54d72e1a6f8fb4e2724fbf5d57bae39937a052c",
+    "validation_rank.csv": "d5f080e627085b1018483b34dc578f7ce9f4c084b5b0ab3e3b9d2f3790de98be"
+  },
+  "calibration_lock": null,
+  "notebooks": 7,
+  "notebook_runtime_sha_verified": true,
+  "smoke_tests": [
+    "tools/verify_bundle.py",
+    "tools/reproduce_tables.py",
+    "tools/make_resume.py --arm C",
+    "tools/make_kaggle_runtime.py"
+  ],
+  "fresh_training_or_gpu_inference_run_here": false,
+  "original_teacher_cache_available": false,
+  "large_inputs_included": false
+}

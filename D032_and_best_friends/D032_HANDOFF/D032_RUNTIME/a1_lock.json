@@ -1,0 +1,31 @@
+{
+  "run": {
+    "config": {
+      "hop": 512,
+      "chunk_sec": 8.0,
+      "gate_bias_init": -1.5
+    },
+    "overlap": 0.5,
+    "model": "3049d7911b48b4329f9d29b3654efef06a36d94ec2613dc95607f104e3a62625",
+    "local_head": "d90b2eb7b2a957ec72de3bccfa3f9da980e0be379fff14e1dd9305394db58668",
+    "manifest": "5e8bcff8be1d5f642d474e68fc8baa0cb17e4155a2e55d572b0b52b8a7f468ea",
+    "code": "f1fce63958cf20346cfd6bca03dab40809d33cb0ce271b9d5c677b84d0e2675a",
+    "device": "NVIDIA GeForce GTX 1650"
+  },
+  "id": "1027669_deg1",
+  "frames": 1320960,
+  "files": {
+    "weights/best.pt": "3049d7911b48b4329f9d29b3654efef06a36d94ec2613dc95607f104e3a62625",
+    "weights/local_head.pt": "d90b2eb7b2a957ec72de3bccfa3f9da980e0be379fff14e1dd9305394db58668",
+    "example/input.wav": "13114ddaf278993fd3810456c0606efc68ce58cec7b3ced07613d4dea0778f10",
+    "example/A0.wav": "e7b4aa14f1227e9d7763f4f0b15f29ab9d1d6a17957a3bf3c52b0844ec49ff13",
+    "example/A1_reference.flac": "396803b305426bb8db8867b25ce8bf7015ed46553d9eaf6bf5530b8b3a3d8489",
+    "scripts/extension/v4_8_a1_infer_dev_gpu.py": "f1fce63958cf20346cfd6bca03dab40809d33cb0ce271b9d5c677b84d0e2675a",
+    "scripts/extension/v4_8_phase_utility.py": "a3a980e3bc62b200f5d3122ca50c35736d4064b7d727f0d33b6e75c19f07d433",
+    "scripts/extension/v4_alignment.py": "158c9bbcb1b3baf9f148692d75579d35fffca1c63005a463d9a4798ee128b302",
+    "scripts/extension/v4_models.py": "b5e4245e8cb2847f31dc86edeeba8e04b132076a6f98a51ac8d33fcc002181bd",
+    "scripts/extension/v4_runtime.py": "e89398acba60664b56df0ad151488e4bd77470aa3df131fd69072849d6c98c63",
+    "scripts/extension/eval_dev.py": "4ebd8cebddb14b66e84d14acb8634cbfea2eb7736ea1c5f4056f3c79c2f6790d",
+    "scripts/extension/branch_r.py": "c4629e39f604b4095f9485da35432a3bb3e54f06c3b1dece9ede2242bc6db530"
+  }
+}

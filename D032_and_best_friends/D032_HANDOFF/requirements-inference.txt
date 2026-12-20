@@ -1,0 +1,8 @@
+# Install matched torch + torchaudio pair for your CUDA or CPU separately.
+# Original Kaggle preflight verifies imports; exact PREP ABI pinned by ResearchBank/cache/protocol.json.
+numpy
+scipy
+pandas
+soundfile
+pyloudnorm
+scikit-image

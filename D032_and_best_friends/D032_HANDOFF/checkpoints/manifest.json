@@ -1,0 +1,51 @@
+{
+  "schema": "D032_HANDOFF_CHECKPOINTS_V1",
+  "runtime_sha256": "fbadd7594cf3605d0d0b820a40458859caaf7d0a14c7c455d4bd268318f1d88a",
+  "arms": {
+    "A": {
+      "path": "checkpoints/D032_A_TRAIN.bin",
+      "sha256": "943ea3bf621db5428999f8b494b1588e4aacbb99e7516f5348c950925b0575d4",
+      "internal_state_sha256": "edfa64a89d7be335f07bdd686ec7056add8a0a20a786e05195ab5472bb2422ea",
+      "token": "c847f0e20e184496e685c02024fe3cf10d400b582ee3d7569ffe8d1d4448246b",
+      "steps": 3000,
+      "warm_sha": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+      "teacher_pack_sha": null
+    },
+    "B": {
+      "path": "checkpoints/D032_B_TRAIN.bin",
+      "sha256": "d67031cf494e7c04c4030d481f1166dc75b3eaf65af739b41432de5835621478",
+      "internal_state_sha256": "22a28662b4745de118a8748604e4bfb6939a3d40da27d5a864ec8ac3ec6e4258",
+      "token": "81aa8831d5cb5a96cde6d2f15fb9f3ccec24950423d04a3ab73031d1554f4853",
+      "steps": 3000,
+      "warm_sha": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+      "teacher_pack_sha": "5033184d79401952b293ceff59a7eac78251c2f85caab801dc101926befa01dc"
+    },
+    "C": {
+      "path": "checkpoints/D032_C_TRAIN.bin",
+      "sha256": "406283f9d732e527130771f8d703593172427f94416ed7edcef652372561f513",
+      "internal_state_sha256": "f054b7fb5fcd7fd9ceab440496019ab097a3526454da3d7ccaec239b852505e6",
+      "token": "3c03d21614d2de9f128ebf87df51eaa77f39af19d386203b4433836067c1c094",
+      "steps": 3000,
+      "warm_sha": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+      "teacher_pack_sha": null
+    },
+    "D": {
+      "path": "checkpoints/D032_D_TRAIN.bin",
+      "sha256": "522604f182431b7b3eaa27a99cac66d9df857176b50985f75fcdac303d8596bf",
+      "internal_state_sha256": "4d82b4c6d8e2dccbe2e9c221cc1a2e54bf369312b753ab50c1793b26bd4d5d45",
+      "token": "7abe5219a8fb65023d7ab473cc7df880fea84ed3e13e79649b1085a35d60b145",
+      "steps": 3000,
+      "warm_sha": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+      "teacher_pack_sha": "5033184d79401952b293ceff59a7eac78251c2f85caab801dc101926befa01dc"
+    },
+    "E": {
+      "path": "checkpoints/D032_E_TRAIN.bin",
+      "sha256": "9a79a487b7bd59876146d5b9c520c5b99f1629878aa6a0aa7e7723f682e965d1",
+      "internal_state_sha256": "0113bc3a5b0ea3011e5faa822bb70b85adaff0a778bd4087b6d39d67957226fd",
+      "token": "96e2f8b56c21e5663838bacb2979e923a88036e2eafd083186c75c3fa388821f",
+      "steps": 3000,
+      "warm_sha": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+      "teacher_pack_sha": "5033184d79401952b293ceff59a7eac78251c2f85caab801dc101926befa01dc"
+    }
+  }
+}

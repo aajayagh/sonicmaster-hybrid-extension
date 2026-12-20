@@ -1,0 +1,4 @@
+{
+  "locked": null,
+  "rule": "calibration dual score; guards vs D031_C; stress <= input and D031_C; tie task+NMSE joint then name; calibration SM MR-STFT absent"
+}

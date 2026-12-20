@@ -1,0 +1,56 @@
+{
+  "runtime_manifest_sha256": "fbadd7594cf3605d0d0b820a40458859caaf7d0a14c7c455d4bd268318f1d88a",
+  "warm_start_sha256": "5371601132cc1586cea1fa59f56dcd428d8e2b179b92b257d9ca6c9e0009c186",
+  "bank": {
+    "required_name": "RESEARCHBANK_COMPLETE.json",
+    "mode": "FULL",
+    "cases": 690,
+    "test": 0,
+    "protocol_digest": "886715785924c333616d6320ce5ec132fed445ba7d037b93326fd770ff116480",
+    "inventory": "inventory.json",
+    "protocol": "cache/protocol.json",
+    "repo_commit": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+    "sm_weight_revision": "93c7fa73c4dd446c9e656af34524b5f6a416afda",
+    "note": "Original dataset bytes not included. ABI/revisions verified by teacher31.py against protocol/inventory. Do not substitute other model revision."
+  },
+  "restoration64": {
+    "manifest": "restoration64_manifest.json",
+    "required_match": "Exact equality to ResearchBank cache/protocol.json dataset_manifest; original generator SHA, selected non-test WAV hashes and pinned waveform replay verified by replay.py",
+    "tracks": {
+      "train": 40,
+      "val": 12,
+      "test_unaccessed": 12
+    }
+  },
+  "air": {
+    "archive": "air_database_release_1_4.zip",
+    "url": "https://www.openslr.org/resources/20/air_database_release_1_4.zip",
+    "pinned_count": 12,
+    "spec": "D032_RUNTIME/air.py:AIR_SPEC"
+  },
+  "teacher_pack": {
+    "included": false,
+    "original_expected_digest": "5033184d79401952b293ceff59a7eac78251c2f85caab801dc101926befa01dc",
+    "original_name": "D032_SHARED_RUNTIME_TEACHER.zip",
+    "schema": "D032_TEACHER_V1",
+    "count": 300,
+    "regenerate": "notebooks/D032_PREP_SHARED_FULL_T4x2.ipynb",
+    "note": "Original cache required for exact same B/D/E resume token. Regeneration requires matching dataset, runtime and dependencies; digest may differ."
+  },
+  "big_artifacts_omitted": [
+    "original music WAVs",
+    "listening WAVs",
+    "ResearchBank large model snapshots",
+    "Restoration64 WAV data",
+    "teacher pack NPZs",
+    "working fit/eval caches"
+  ],
+  "evaluation": {
+    "fit": 1260,
+    "calibration": 150,
+    "stress_calibration": 100,
+    "validation": 462,
+    "original_test_access": false,
+    "official_paper_parity": false
+  }
+}
