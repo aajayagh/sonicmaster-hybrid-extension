@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{D032 without EQ/M2, with reflected exterior padding. Each row covers the same 280 full clips. $P$ counts clips with a sample above full scale in absolute value. Bold marks the best spectral means across 47 Dev conditions.}
+\label{tab:d032}\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Base & Checkpoint & $S\ (\uparrow)$ & $K\ (\downarrow)$ & $L$ (dB) $\downarrow$ & $P\ (\downarrow)$\\\midrule
+V3 & Original & 0.729877 & 1.05646 & 2.09046 & 69\\
+ & C & 0.729833 & 1.06397 & 2.16210 & 213\\
+ & A & 0.729849 & 1.06361 & 2.12933 & 186\\
+ & B & 0.729778 & 1.06003 & 2.19007 & 203\\
+\midrule
+V4 & Original & 0.822498 & 0.90639 & 2.18253 & 135\\
+ & C & \best{0.822912} & 0.90481 & 2.09893 & 187\\
+ & A & 0.822893 & 0.90233 & 2.19579 & 155\\
+ & B & 0.822855 & \best{0.89191} & 2.12576 & 176\\
+\bottomrule\end{tabular*}
+\end{table}
