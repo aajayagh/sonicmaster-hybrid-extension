@@ -14,7 +14,8 @@ Nhóm chốt bảy hệ trước khi chạy. Hai lô Kaggle Tesla T4, mỗi lô 
 | [Results-11900.csv](Results-11900.csv) | Khóa duy nhất là cặp `sample_id` và `method`. Một dòng cho mỗi đoạn và hệ. |
 | [By-song-primary.csv](By-song-primary.csv) | 1.400 điểm trung bình theo bài, nhóm và hệ. Lọc theo nhóm trước khi tổng hợp. |
 | [Paired-Four.csv](Paired-Four.csv) | 192 chênh lệch với mốc A0 hoặc V4, lấy hệ đang xét trừ mốc. Cột `ci_low` và `ci_high` là hai đầu khoảng 95%. |
-| [Stability.csv](Stability.csv) | Khoảng biến thiên khi bỏ lần lượt từng bài. |
+| [Leave-one-song.csv](Leave-one-song.csv) · [Stability.csv](Stability.csv) | 1.400 hàng điểm trên 49 bài còn lại sau khi lần lượt bỏ từng bài và biên độ dao động của 192 chênh lệch. |
+| [V5-Additional.csv](V5-Additional.csv) | Sáu so sánh FAD toàn tập của V5 B với năm hệ phục hồi khác và đầu vào, cùng hai so sánh thay đổi PQ giữa Triple và Single. |
 | [Levels.csv](Levels.csv) | Số đoạn và số mẫu vượt ±1 ở dạng float, số lần chạm biên PCM24 và sai lệch RMS. |
 | [Single-by-effect.csv](Single-by-effect.csv) · [Guards.csv](Guards.csv) · [Sensitivity.csv](Sensitivity.csv) | 19 loại lỗi đơn, các cảnh báo và kiểm tra độ nhạy. |
 | [V3-routing.json](V3-routing.json) · [Bridge-check.json](Bridge-check.json) | Phân tuyến V3 và kiểm chứng đầu vào chung của D032. |
@@ -27,11 +28,27 @@ Nhóm chốt bảy hệ trước khi chạy. Hai lô Kaggle Tesla T4, mỗi lô 
 
 **Khoảng tin cậy.** Lấy mẫu lại 50 bài có hoàn lại 10.000 lần với seed 203. Mỗi lượt giữ toàn bộ biến thể và hệ cùng nhau, tính lại FAD trên tập gộp rồi lấy hiệu. Dùng phân vị 2,5% và 97,5% của từng hiệu số, chưa hiệu chỉnh cho nhiều phép thử. Khoảng chứa 0 chưa cho phép kết luận hai hệ tương đương.
 
-**Kiểm tra ngoại tuyến.** Chạy các lệnh sau từ thư mục gốc với thư viện trong `scripts/hybrid_bridge/requirements.txt`.
+## Phân tích bổ sung về V5 B
+
+Nhóm giữ nguyên điểm gốc và các mốc A0, V4. Với từng chỉ số, lấy V5 B gốc trừ hệ làm mốc rồi mới làm tròn. Cột `songs_better` đếm bài có trung bình tốt hơn theo chiều của chỉ số. FAD chỉ có ở mức phân phối nên các cột đếm bài để trống. Phần trăm thay đổi lấy chênh lệch chia cho điểm của mốc trên cùng tập.
+
+Với PQ, tính (V5 B − mốc) ở Triple trừ (V5 B − mốc) ở Single cho từng bài. Trong mỗi lượt lấy mẫu lại, giữ chung danh sách bài cho cả hai nhóm và hai hệ. Hiệu này là +0,059448 với V4 và −0,225916 với A0. Thành phần hiệu ứng thay đổi giữa hai nhóm nên chưa thể tách tác động riêng của số lỗi. Sáu so sánh FAD dùng lại điểm gộp của từng hệ trong cùng một lượt lấy mẫu. Hai so sánh với A0 và V4 trùng với bảng ghép cặp ban đầu.
+
+Nhóm không quy định trước điểm tổng hợp. Để kiểm tra độ nhạy, xếp sáu hệ phục hồi từ hạng 1 đến 6 theo từng chỉ số toàn tập rồi lấy trung bình bốn hạng. Đối chứng đầu vào nằm ngoài bảng xếp hạng này. V4 và V5 B cùng đạt 2,75. Khi lần lượt bỏ từng bài và tính lại cả FAD trên 49 bài còn lại, hai hệ vẫn đồng hạng đầu và hệ dẫn đầu mỗi chỉ số không đổi. Thứ hạng phụ thuộc các hệ tham gia và bỏ qua độ lớn của chênh lệch. Kết quả chính vẫn dùng đủ 50 bài.
+
+## Kiểm tra ngoại tuyến
+
+Chạy các lệnh sau từ thư mục gốc với thư viện trong `scripts/hybrid_bridge/requirements.txt`.
 
 ```sh
-python -m pytest -q scripts/hybrid_bridge/test_final_report.py
+python -m pytest -q scripts/hybrid_bridge/test_final_report.py scripts/hybrid_bridge/test_final_contrasts.py
 python -m scripts.hybrid_bridge.final_report --out output/final-test
 ```
 
-Tệp LaTeX và hình PDF dựng lại từ bảng điểm và bảng ghép cặp. Kiểm thử tính lại trung bình từng bài, từng nhóm và 144 khoảng của ba chỉ số từng đoạn. Với FAD, kiểm thử đối chiếu hiệu số với bảng gộp và biên bản kiểm tra độc lập. Muốn tính lại từ đầu 28 điểm FAD và 48 khoảng của FAD cần các vector CLAP lưu riêng. Bản lưu trong Git chỉ gồm số liệu, mô tả và thông tin kiểm chứng.
+Kiểm thử tính lại trung bình từng bài, từng nhóm, 144 khoảng của ba chỉ số từng đoạn và hai khoảng cho thay đổi PQ. Kiểm thử cũng đối chiếu các chênh lệch FAD, kết quả bỏ từng bài và thứ hạng với bảng đã xuất. Muốn tính lại FAD từ đầu cần các vector CLAP lưu riêng.
+
+Nếu có bản lưu riêng `Bootstrap.npz`, có thể dựng lại tám hàng bổ sung bằng lệnh dưới đây. Mã kiểm tra SHA-256 trong `Provenance.json`, thứ tự hệ, chỉ số và 10.000 lượt lấy mẫu trước khi tính. Thư mục kết quả trong Git chỉ chứa bảng điểm, mô tả và biên bản kiểm chứng.
+
+```sh
+python -m scripts.hybrid_bridge.final_contrasts --bootstrap Bootstrap.npz --out V5-Additional.csv
+```
