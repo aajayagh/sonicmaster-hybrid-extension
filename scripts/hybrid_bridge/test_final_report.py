@@ -90,6 +90,10 @@ def test_paired_intervals_and_pooled_fad():
         )
         estimate = np.percentile(diff[draws].mean(axis=1), [2.5, 97.5])
         np.testing.assert_allclose(estimate, bounds, rtol=0, atol=1e-12)
+        signed = diff if METRICS[k] == "up" else -diff
+        assert int(r["songs_better"]) == (signed > 0).sum()
+        assert int(r["songs_equal"]) == (signed == 0).sum()
+        assert int(r["songs_worse"]) == (signed < 0).sum()
     assert not keys
     audit = json.loads((DATA / "Independent-Four.json").read_text())
     assert audit["verified"] and audit["all_bootstrap_fad"] == 280000
@@ -103,6 +107,7 @@ def test_replays_and_report(tmp_path):
         assert r["first"] == r["second"]
         assert all(r[k] == "True" for k in ("pcm_match", "score_match", "trace_match"))
     build(tmp_path)
-    tex = ROOT / "docs/report_sc203/tables/final_test.tex"
-    assert tex.read_bytes() == (tmp_path / "final_test.tex").read_bytes()
+    for filename in ("final_test.tex", "final_contrasts.tex"):
+        tex = ROOT / "docs/report_sc203/tables" / filename
+        assert tex.read_bytes() == (tmp_path / filename).read_bytes()
     assert (tmp_path / "final_test.pdf").read_bytes().startswith(b"%PDF")

@@ -1,4 +1,4 @@
-"""Rebuild the SC203 Final Test table and paired figure from the public scores."""
+"""Rebuild the SC203 Final Test tables and paired figure from the public scores."""
 
 import argparse
 import csv
@@ -70,6 +70,62 @@ def table():
     return "\n".join(lines) + "\n"
 
 
+def contrast_table():
+    """Print signed differences from the unrounded paired results."""
+    selected = [
+        r
+        for r in rows("Paired-Four.csv")
+        if r["group"] == "overall" and r["method"] == "v5_b"
+    ]
+    records = {(r["baseline"], r["metric"]): r for r in selected}
+    labels = {
+        "ssim": "Mel-SSIM",
+        "kl1000": r"Mel-KL $\times 1{,}000$",
+        "pq": "PQ",
+        "fad_clap": "FAD-CLAP",
+    }
+    if len(selected) != 8 or set(records) != {
+        (b, k) for b in ("v4", "A0") for k in labels
+    }:
+        raise ValueError("Expected eight V5 B comparisons against V4 and A0")
+    lines = [
+        r"\begin{table}[!t]",
+        r"\caption{Original V5 B minus each baseline on all 1,700 clips. "
+        r"Arrows indicate the favorable direction. Intervals use paired song "
+        r"resampling without adjustment for multiple comparisons. The last column "
+        r"counts songs whose mean favored V5 B. FAD uses the pooled sample.}",
+        r"\label{tab:contrasts}\centering\small",
+        r"\setlength{\tabcolsep}{2pt}",
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule",
+        r"Baseline & Metric & $\Delta$ & 95\% interval & Songs\\",
+    ]
+    for baseline, name in (("v4", "V4"), ("A0", "A0")):
+        lines.append(r"\midrule")
+        for key, label in labels.items():
+            row = records[baseline, key]
+            if row["direction"] != METRICS[key] or int(row["n"]) != GROUPS["overall"]:
+                raise ValueError("Unexpected direction or sample count")
+            arrow = r"$\uparrow$" if row["direction"] == "up" else r"$\downarrow$"
+            delta, low, high = (
+                f"{float(row[k]):+.6f}" for k in ("delta", "ci_low", "ci_high")
+            )
+            songs = (
+                "---"
+                if key == "fad_clap"
+                else f"{int(row['songs_better'])}/{int(row['songs'])}"
+            )
+            cells = [
+                name if key == "ssim" else "",
+                label + r"\," + arrow,
+                "$" + delta + "$",
+                rf"$[{low},{high}]$",
+                songs,
+            ]
+            lines.append(" & ".join(cells) + r"\\")
+    lines.extend([r"\bottomrule\end{tabular*}", r"\end{table}"])
+    return "\n".join(lines) + "\n"
+
+
 def figure(path):
     """Show why the overall PQ contrast hides opposing subgroup changes."""
     from matplotlib.figure import Figure
@@ -126,6 +182,7 @@ def figure(path):
 def build(out):
     out.mkdir(parents=True, exist_ok=True)
     (out / "final_test.tex").write_text(table(), encoding="utf-8")
+    (out / "final_contrasts.tex").write_text(contrast_table(), encoding="utf-8")
     figure(out / "final_test.pdf")
 
 

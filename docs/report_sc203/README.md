@@ -2,11 +2,15 @@
 
 ## Final Test trên 50 bài MUSDB18-HQ
 
-[Mục 4.8](sections/final_test.tex), [Bảng 6](tables/final_test.tex) và [Hình 7](figures/final_test.pdf) trình bày bảy hệ trên 1.700 đoạn, gồm 950 Single, 500 Double và 250 Triple. Có 11.900 kết quả Kaggle T4. [Bảng điểm gốc và biên bản kiểm tra](https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/d71a9592f58d254ace9d4a65f6d4b4f7b83c05c6/docs/integration/final_test) được lưu riêng theo phiên bản. Phần Dev trên 280 đoạn và số liệu lịch sử vẫn có phạm vi riêng.
+[Mục 4.8](sections/final_test.tex), [Bảng 6](tables/final_test.tex), [Bảng 7](tables/final_contrasts.tex) và [Hình 7](figures/final_test.pdf) trình bày bảy hệ trên 1.700 đoạn, gồm 950 Single, 500 Double và 250 Triple. Có 11.900 kết quả Kaggle T4. [Bảng điểm gốc và biên bản kiểm tra](https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/d71a9592f58d254ace9d4a65f6d4b4f7b83c05c6/docs/integration/final_test) được lưu riêng theo phiên bản. Phần Dev trên 280 đoạn và số liệu lịch sử vẫn có phạm vi riêng.
 
 Bảng 6 đánh dấu điểm cao nhất hoặc thấp nhất theo chiều tốt của từng cột và điểm đứng thứ hai trong sáu hệ phục hồi. Đầu vào suy hao là đối chứng. FAD-CLAP được tính trên phân phối từng nhóm và toàn tập. Hình 7 lấy V5 B trừ V4, với khoảng 95% từ 10.000 lần lấy mẫu lại theo bài. Kết quả không được dùng để chọn lại trọng số.
 
-Trong kho mã nhóm, chạy `python -m scripts.hybrid_bridge.final_report --out output/final-test` và `python -m pytest -q scripts/hybrid_bridge/test_final_report.py` để dựng và kiểm tra hai tệp trên. Phần [V5 B](sections/v5.tex) mô tả bản gốc của Thảo Anh. Giữ nguyên V5 B và hai nhánh D032 sau V4 như ba hệ riêng biệt.
+Bảng 7 lấy điểm chưa làm tròn của V5 B gốc trừ V4 hoặc A0, kèm khoảng tin cậy 95% và số bài có điểm trung bình tốt hơn. FAD chỉ tính trên phân phối nên hai hàng FAD không có số bài thắng. V5 B dẫn FAD, V4 dẫn Mel-SSIM trong các hệ phục hồi, A0 dẫn Mel-KL và PQ. Phần phân tích giải thích vì sao PQ của V5 B so với V4 đổi chiều giữa Single và Triple.
+
+[Phân tích bổ sung](https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/7c907b0777995188bb8266604b5f0fdea2850584/docs/integration/final_test) kiểm tra chênh lệch PQ giữa hai nhóm, FAD của V5 B so với từng hệ và độ ổn định khi lần lượt bỏ một bài. V4 và V5 B đồng hạng 2,75 nếu cho bốn thứ hạng trọng số bằng nhau. Nhóm chưa quy định trước một điểm tổng hợp.
+
+Trong kho mã nhóm, chạy `python -m scripts.hybrid_bridge.final_report --out output/final-test` và `python -m pytest -q scripts/hybrid_bridge/test_final_report.py scripts/hybrid_bridge/test_final_contrasts.py` để dựng và kiểm tra hai bảng cùng Hình 7. Phần [V5 B](sections/v5.tex) mô tả bản gốc của Thảo Anh. Giữ nguyên V5 B và hai nhánh D032 sau V4 như ba hệ riêng biệt.
 
 ## Các đợt phát triển
 
@@ -19,7 +23,7 @@ Hai cặp chính của lần chạy trước là V3 trước và sau EQ_M2, V4 t
 Chọn tệp chính `main.tex` và trình biên dịch pdfLaTeX. Overleaf tự gọi BibTeX. Khi biên dịch trên máy, chạy `pdflatex main.tex`, `bibtex main`, rồi `pdflatex main.tex` hai lần.
 
 - `team.tex` lưu tên, email, MSSV theo đúng thứ tự báo cáo tuần 5. Danh sách đăng ký tháng 10 ghi một đề tài khác nên tên người hướng dẫn chưa xuất hiện trên bản in.
-- Các tệp trong `sections/` chia theo phần của báo cáo. Tệp `sections/final_test.tex` gọi phương pháp V5 B và bảng kết quả Final Test.
+- Các tệp trong `sections/` chia theo phần của báo cáo. Tệp `sections/final_test.tex` gọi phương pháp V5 B và hai bảng kết quả Final Test.
 - `measurements.tex` chứa số liệu và nhận xét tóm tắt. `tables/paired.tex` và `figures/paired.pdf` xuất từ 2.800 quan sát của đợt đầu. Bảng 3 và Hình 4 dựng từ số liệu trong `docs/integration/expanded/summary.json` bằng `scripts.hybrid_bridge.extra_figures`. Đối chiếu `docs/integration/paired.csv` và `effects.json` trong gói mã trước khi cập nhật. Không xếp hạng chéo với các tập trong `tables/archive.tex`.
 - `sections/four.tex` mô tả cách chọn và ghép riêng năm cấu hình. `sections/four_findings.tex` diễn giải kết quả. Tên tệp `four` được giữ để bảo toàn các tham chiếu. Trong kho mã, chạy `python -m scripts.hybrid_bridge.wrp_report --out output/wrp` rồi dùng `scripts.hybrid_bridge.cross_paper` với `--summary output/wrp/summary.json` để dựng `tables/four.tex` và `figures/four.pdf`. Kiểm tra lại phần diễn giải, tóm tắt và kết luận khi đổi số liệu.
 - `sections/d032.tex` giải thích quy trình và hai đối chứng. Từ gốc kho mã, chạy `python -m scripts.hybrid_bridge.d032_report --out output/d032` để dựng lại `tables/d032.tex` và `figures/d032.pdf`. Xem phương pháp và điểm toàn đoạn trong `docs/integration/d032/`.
@@ -30,8 +34,8 @@ Chọn tệp chính `main.tex` và trình biên dịch pdfLaTeX. Overleaf tự g
 
 ## Bản đối chiếu trích dẫn
 
-Danh mục có 18 nguồn, gồm MUSDB18-HQ, FAD, CLAP, bản bàn giao D032, bản mô tả PA1 và bài báo về BS-RoFormer. Thư mục dự án có 35 tệp. Bản đối chiếu đã biên dịch bằng pdfLaTeX và BibTeX trên TeX Live 2026 ở máy cục bộ. Dự án Overleaf đã kiểm tra dùng TeX Live 2024 cho bản cũ. Chạy lại BibTeX khi sửa danh mục tài liệu tham khảo. Số thứ tự trích dẫn tự cập nhật theo danh sách tác giả.
+Danh mục có 18 nguồn, gồm MUSDB18-HQ, FAD, CLAP, bản bàn giao D032, bản mô tả PA1 và bài báo về BS-RoFormer. Thư mục dự án có 36 tệp. Bản đối chiếu đã biên dịch bằng pdfLaTeX và BibTeX trên TeX Live 2026 ở máy cục bộ. Dự án Overleaf đã kiểm tra dùng TeX Live 2024 cho bản cũ. Chạy lại BibTeX khi sửa danh mục tài liệu tham khảo. Số thứ tự trích dẫn tự cập nhật theo danh sách tác giả.
 
 Nguồn [SonicMaster Dataset](https://huggingface.co/datasets/amaai-lab/SonicMasterDataset) phát hành năm 2025. Mã phiên bản `04cc0dd5` ở mục 4.1 chỉ lần sửa README ngày 16/09/2026. [Kỷ yếu ICML 2026](https://proceedings.mlr.press/v306/melechovsky26a.html) ghi bốn tác giả, gồm Abhinaba Roy, tại tập 306, trang 87512–87540. Mẫu BibTeX trong thẻ dữ liệu thiếu tác giả này. Tập Restoration64 của D028 được xây dựng từ Song Describer Dataset phiên bản 1.0.0. Mã MD5 của audio.zip trong worker D028A khớp với Zenodo.
 
-Năm tài liệu kỹ thuật của nhóm giúp truy nguồn các đối chứng và số liệu cũ. Bảng 1, 3, 4, 5 và 6 tính Mel-KL với tham chiếu sạch ở đối số thứ nhất, đầu ra ở đối số thứ hai (A0 trên Dev là 1,1033). Đảo thứ tự như đợt Dev cũ cho 1,1064. Tránh so sánh hai kết quả khác quy ước. Chênh lệch PQ cũ của V4 tính theo từng bài hát trong mỗi nhóm có hoặc không có hiệu ứng vang. Không gộp các phép đo thuộc những tập dữ liệu khác nhau.
+Năm tài liệu kỹ thuật của nhóm giúp truy nguồn các đối chứng và số liệu cũ. Bảng 1, 3, 4, 5, 6 và 7 tính Mel-KL với tham chiếu sạch ở đối số thứ nhất, đầu ra ở đối số thứ hai (A0 trên Dev là 1,1033). Đảo thứ tự như đợt Dev cũ cho 1,1064. Tránh so sánh hai kết quả khác quy ước. Chênh lệch PQ cũ của V4 tính theo từng bài hát trong mỗi nhóm có hoặc không có hiệu ứng vang. Không gộp các phép đo thuộc những tập dữ liệu khác nhau.

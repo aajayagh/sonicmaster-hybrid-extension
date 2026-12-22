@@ -1,0 +1,18 @@
+\begin{table}[!t]
+\caption{Original V5 B minus each baseline on all 1,700 clips. Arrows indicate the favorable direction. Intervals use paired song resampling without adjustment for multiple comparisons. The last column counts songs whose mean favored V5 B. FAD uses the pooled sample.}
+\label{tab:contrasts}\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}\toprule
+Baseline & Metric & $\Delta$ & 95\% interval & Songs\\
+\midrule
+V4 & Mel-SSIM\,$\uparrow$ & $-0.016723$ & $[-0.020424,-0.012764]$ & 4/50\\
+ & Mel-KL $\times 1{,}000$\,$\downarrow$ & $-0.071125$ & $[-0.109945,-0.035303]$ & 34/50\\
+ & PQ\,$\uparrow$ & $-0.008381$ & $[-0.023502,+0.006100]$ & 21/50\\
+ & FAD-CLAP\,$\downarrow$ & $-0.009298$ & $[-0.014516,-0.003266]$ & ---\\
+\midrule
+A0 & Mel-SSIM\,$\uparrow$ & $+0.178841$ & $[+0.169068,+0.188458]$ & 50/50\\
+ & Mel-KL $\times 1{,}000$\,$\downarrow$ & $+0.060869$ & $[+0.010150,+0.112282]$ & 18/50\\
+ & PQ\,$\uparrow$ & $-0.060917$ & $[-0.104918,-0.019261]$ & 17/50\\
+ & FAD-CLAP\,$\downarrow$ & $-0.058568$ & $[-0.084404,-0.055357]$ & ---\\
+\bottomrule\end{tabular*}
+\end{table}
