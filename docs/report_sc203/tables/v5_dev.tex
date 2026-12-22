@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\caption{V5 B on the same 280 Dev clips. $S$ is Mel-SSIM, $K$ is Mel-KL scaled by 1,000 and $L$ is absolute RMS level error. $P$ counts clips with a float sample outside $[-1,1]$. Bold marks the best score per column within V5~B.}
+\label{tab:v5dev}\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+System & $S\,\uparrow$ & $K\,\downarrow$ & $L$ (dB) $\downarrow$ & $P\,\downarrow$\\
+\midrule
+V3 Blind & 0.729877 & 1.056464 & 2.090464 & 69\\
+V4-8 A1 & 0.822498 & 0.906395 & 2.182530 & 135\\
+\midrule
+V5 B original & 0.797337 & 0.945324 & \best{2.078879} & \best{0}\\
+V5 B + EQ32 25\% & 0.796809 & 1.034859 & 2.141997 & 188\\
+V5 B + EQ32 50\% & 0.795701 & 1.200507 & 2.245218 & 198\\
+V5 B + EQ32 100\% & 0.791800 & 1.734461 & 2.604459 & 208\\
+V5 B + \texttt{EQ\_M2\_HALF} & 0.794839 & 1.269190 & 2.172338 & 191\\
+V5 B + D032 C & 0.797703 & 0.940015 & 2.174611 & 210\\
+V5 B + D032 B & \best{0.797800} & \best{0.933925} & 2.180639 & 201\\
+\bottomrule\end{tabular*}
+\end{table}

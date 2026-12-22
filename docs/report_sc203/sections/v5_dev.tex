@@ -1,0 +1,16 @@
+\subsection{Six post-processing settings for V5 B on Dev}\label{sec:v5dev}
+\input{sections/v5}
+Each setting processed the same 280 V5 B outputs independently. We added no normalization or limiter. Replays matched all \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/d7311a2dbaddecea41cc78799d1e08d305d7cd05/docs/integration/v5b_dev}{1,680 outputs} by checksum in both float32 and PCM24.
+
+\clearpage
+\input{tables/v5_dev}
+\paragraph{Processing.}
+We scaled EQ32 gains in dB by 0.25, 0.50 or 1.00. \texttt{EQ\_M2\_HALF} used Eq.~\eqref{eq:half}. D032 C and B took V5 B at both inputs, with reflected padding and no EQ/M2 (Sect.~\ref{sec:d032}).
+
+\paragraph{Paired results.}
+All four EQ settings lowered mean $S$ and raised $K$ and $L$ relative to V5 B (Table~\ref{tab:v5dev}). The losses grew with EQ32 strength. D032 B and C improved both spectral means slightly but increased mean level error. All six variants fell between V3 and V4 on mean $S$.
+
+D032 B led the six variants on $S$ and $K$. Based on unrounded scores, $S$ rose by 0.000462 (95\% interval $[-0.000266,0.001225]$). The change in $K$ was $-0.011399$ ($[-0.027332,0.005506]$) and in $L$ it was $+0.101760$\,dB ($[-0.137547,0.418620]$). All three intervals for C also included zero. B improved all three scores together on 39 of 280 clips and C on 42.
+
+\paragraph{Export and scope.}
+D032 B raised the count of clips above full scale from 0 to 201. After a FLAC PCM24 round trip, its mean $S$ advantage shrank to $+0.000003$. These results give little evidence for replacing V5 B. We measured neither PQ nor FAD for these variants. Of the seven V5 B settings, only the original entered the Final Test.

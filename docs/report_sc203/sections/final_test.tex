@@ -4,9 +4,7 @@ We fixed all seven systems and the scoring protocol before the Final Test. We ke
 \clearpage
 \input{tables/final_test}
 \paragraph{Systems.}
-SonicMaster A0 used the specified prompt, ten Euler steps, guidance 1 and seed 0. V3-Blind E1-tight, V4-8 A1 and V5 B shared A0. The V3 router sees no labels, but A0 receives a prompt specific to the degradation. Both D032 checkpoints used V4 at both inputs, with reflected exterior padding and no EQ/M2 (Sect.~\ref{sec:d032}).
-
-\input{sections/v5}
+SonicMaster A0 used the specified prompt, ten Euler steps, guidance 1 and seed 0. V3-Blind E1-tight, V4-8 A1 and V5 B shared A0. The V3 router sees no labels, but A0 receives a prompt specific to the degradation. Both D032 checkpoints used V4 at both inputs, with reflected exterior padding and no EQ/M2 (Sect.~\ref{sec:d032}). We used the original V5 B from Sect.~\ref{sec:v5dev} with no added processing.
 
 \paragraph{Scoring.}
 We scored the first 1,320,960 stereo frames at 44.1\,kHz with no extra alignment. We reused Mel-SSIM ($S$) and clean-first Mel-KL scaled by 1,000 ($K$) from Sect.~\ref{sec:metrics}. Audiobox Aesthetics 0.0.4~\cite{audiobox} predicted production quality (PQ) on the full scored excerpt. For Fr\'echet Audio Distance~\cite{fad}, we embedded the middle ten seconds in mono at 48\,kHz with LAION CLAP 1.1.7~\cite{clap}. We computed FAD-CLAP from the means and sample covariances of the 512-dimensional embeddings, repeating each reference once per variant. We pooled all 1,700 pairs for Overall. FAD has no per-clip value.
