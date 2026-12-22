@@ -1,0 +1,40 @@
+\begin{table}[!t]
+\caption{Final Test on 50 MUSDB18-HQ songs. Mel-SSIM ($S$), scaled Mel-KL ($K$) and PQ are clip means. FAD-CLAP uses the entire group. Bold and underline mark the best and second-best scores among the six restorers per group. Input is the unprocessed control.}
+\label{tab:final}\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+Group & System & $S\,\uparrow$ & $K\,\downarrow$ & PQ $\uparrow$ & FAD-CLAP $\downarrow$\\
+\midrule
+Overall & Input & 0.780281 & 4.344891 & 6.853813 & 0.195552\\
+(1,700) & SonicMaster A0 & 0.575302 & \best{1.313614} & \best{7.508929} & 0.176381\\
+ & V3 Blind & 0.715766 & \second{1.334402} & 7.386405 & 0.131513\\
+ & V4-8 A1 & \best{0.770867} & 1.445609 & \second{7.456394} & \second{0.127112}\\
+ & V4 + D032 B & \second{0.770453} & 1.410189 & 7.440104 & 0.128121\\
+ & V4 + D032 C & 0.770338 & 1.404006 & 7.439759 & 0.128495\\
+ & V5 B & 0.754144 & 1.374484 & 7.448012 & \best{0.117813}\\
+\midrule
+Single & Input & 0.852239 & 3.029288 & 7.239778 & 0.116696\\
+(950) & SonicMaster A0 & 0.598898 & \second{1.032717} & 7.573921 & 0.159736\\
+ & V3 Blind & 0.796143 & \best{1.022759} & 7.521729 & 0.091516\\
+ & V4-8 A1 & \best{0.836830} & 1.140340 & \best{7.599840} & \second{0.082513}\\
+ & V4 + D032 B & \second{0.836338} & 1.096587 & \second{7.586095} & 0.082799\\
+ & V4 + D032 C & 0.836151 & 1.086432 & 7.585291 & 0.083131\\
+ & V5 B & 0.826628 & 1.104469 & 7.579981 & \best{0.078909}\\
+\midrule
+Double & Input & 0.729796 & 5.858297 & 6.609096 & 0.256492\\
+(500) & SonicMaster A0 & 0.559999 & \best{1.541408} & \best{7.475587} & 0.191777\\
+ & V3 Blind & 0.647223 & 1.591168 & 7.280739 & 0.171764\\
+ & V4-8 A1 & \best{0.726818} & 1.675277 & \second{7.377443} & \second{0.164668}\\
+ & V4 + D032 B & \second{0.726628} & 1.643511 & 7.359975 & 0.165902\\
+ & V4 + D032 C & 0.726586 & 1.640763 & 7.360038 & 0.166271\\
+ & V5 B & 0.705711 & \second{1.588387} & 7.366883 & \best{0.150804}\\
+\midrule
+Triple & Input & 0.607814 & 6.317373 & 5.876579 & 0.443230\\
+(250) & SonicMaster A0 & 0.516244 & \best{1.925437} & \best{7.328646} & \best{0.234661}\\
+ & V3 Blind & 0.547418 & 2.005112 & 7.083506 & 0.243966\\
+ & V4-8 A1 & \best{0.608302} & 2.146296 & 7.069201 & 0.267638\\
+ & V4 + D032 B & 0.607743 & 2.135233 & 7.045595 & 0.270625\\
+ & V4 + D032 C & \second{0.607749} & 2.137272 & 7.046178 & 0.271118\\
+ & V5 B & 0.575569 & \second{1.972735} & \second{7.108790} & \second{0.242147}\\
+\bottomrule\end{tabular*}
+\end{table}

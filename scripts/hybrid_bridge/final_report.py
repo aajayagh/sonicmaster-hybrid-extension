@@ -1,0 +1,135 @@
+"""Rebuild the SC203 Final Test table and paired figure from the public scores."""
+
+import argparse
+import csv
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = ROOT / "docs/integration/final_test"
+METHODS = {
+    "input": "Input",
+    "A0": "SonicMaster A0",
+    "v3": "V3 Blind",
+    "v4": "V4-8 A1",
+    "v4_d032_b_noeq_reflect": "V4 + D032 B",
+    "v4_d032_c_noeq_reflect": "V4 + D032 C",
+    "v5_b": "V5 B",
+}
+GROUPS = {"overall": 1700, "single": 950, "double": 500, "triple": 250}
+METRICS = {"ssim": "up", "kl1000": "down", "pq": "up", "fad_clap": "down"}
+
+
+def rows(filename):
+    with (DATA / filename).open(encoding="utf-8", newline="") as stream:
+        return list(csv.DictReader(stream))
+
+
+def table():
+    # FAD is a distributional score. Read each pooled estimate directly.
+    records = rows("Four-Metrics.csv")
+    scores = {(r["group"], r["method"]): r for r in records}
+    if len(scores) != len(records) or set(scores) != {
+        (g, m) for g in GROUPS for m in METHODS
+    }:
+        raise ValueError("Expected one result per group and system")
+    lines = [
+        r"\begin{table}[!t]",
+        r"\caption{Final Test on 50 MUSDB18-HQ songs. Mel-SSIM ($S$), scaled Mel-KL ($K$) and PQ are clip "
+        r"means. FAD-CLAP uses the entire group. Bold and underline mark the best "
+        r"and second-best scores among the six restorers per group. Input is the "
+        r"unprocessed control.}",
+        r"\label{tab:final}\centering\small",
+        r"\setlength{\tabcolsep}{2pt}",
+        r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule",
+        r"Group & System & $S\,\uparrow$ & $K\,\downarrow$ & PQ $\uparrow$ "
+        r"& FAD-CLAP $\downarrow$\\",
+    ]
+    for group, n in GROUPS.items():
+        lines.append(r"\midrule")
+        rank = {}
+        for key, direction in METRICS.items():
+            rank[key] = sorted(
+                tuple(METHODS)[1:],
+                key=lambda m: float(scores[group, m][key]),
+                reverse=direction == "up",
+            )
+        for i, (method, name) in enumerate(METHODS.items()):
+            record = scores[group, method]
+            if int(record["n"]) != n or int(record["songs"]) != 50:
+                raise ValueError(f"Invalid membership in {group} for {method}")
+            label = {0: group.title(), 1: f"({n:,})"}.get(i, "")
+            cells = [label, name]
+            for key in METRICS:
+                value = f"{float(record[key]):.6f}"
+                if method in rank[key][:2]:
+                    style = ("best", "second")[rank[key].index(method)]
+                    value = rf"\{style}{{{value}}}"
+                cells.append(value)
+            lines.append(" & ".join(cells) + r"\\")
+    lines.extend([r"\bottomrule\end{tabular*}", r"\end{table}"])
+    return "\n".join(lines) + "\n"
+
+
+def figure(path):
+    """Show why the overall PQ contrast hides opposing subgroup changes."""
+    from matplotlib.figure import Figure
+
+    paired = {
+        (r["group"], r["metric"]): r
+        for r in rows("Paired-Four.csv")
+        if r["method"] == "v5_b" and r["baseline"] == "v4"
+    }
+    panels = (
+        ("Mel-SSIM ↑", [-0.04, -0.02, 0]),
+        ("Mel-KL × 1,000 ↓", [-0.24, -0.12, 0]),
+        ("PQ ↑", [-0.04, 0, 0.06]),
+        ("FAD-CLAP ↓", [-0.04, -0.02, 0]),
+    )
+    fig = Figure(figsize=(4.83, 1.55))
+    axes = fig.subplots(1, 4)
+    fig.subplots_adjust(left=0.126, right=0.979, bottom=0.19, top=0.82, wspace=0.31)
+    ink = "#183455"
+    for j, (key, (title, ticks)) in enumerate(zip(METRICS, panels, strict=True)):
+        ax = axes[j]
+        ax.set_title(title, fontsize=7.6, color=ink, pad=6)
+        ax.axvline(0, color="#526c7c", linestyle="--", lw=0.7)
+        ax.axhline(2.5, color="#bcced2", lw=0.5)
+        for i, group in enumerate(GROUPS):
+            row = paired[group, key]
+            mu, lo, hi = (float(row[k]) for k in ("delta", "ci_low", "ci_high"))
+            ax.errorbar(
+                mu,
+                3 - i,
+                xerr=[[mu - lo], [hi - mu]],
+                capsize=2,
+                fmt="D" if i == 0 else "o",
+                ms=3.6,
+                color=ink if i == 0 else "#006961",
+                lw=1.05,
+                mew=0.65,
+            )
+        ax.set_ylim(-0.5, 3.5)
+        ax.set_yticks(range(3, -1, -1), [g.title() for g in GROUPS] if not j else [])
+        ax.set_xticks(
+            ticks, [f"{t:.2f}".replace("-", "−") if t else "0" for t in ticks]
+        )
+        lo, hi = ax.get_xlim()
+        ax.set_xlim(lo - 0.04 * (hi - lo), hi + 0.06 * (hi - lo))
+        ax.tick_params(length=0, labelsize=6.6, pad=3, colors=ink)
+        ax.spines[["top", "left", "right"]].set_visible(False)
+        ax.spines["bottom"].set(color="#bcced2", linewidth=0.55)
+    fig.savefig(
+        path, metadata={"CreationDate": None, "Title": "V5 B minus V4 on Final Test"}
+    )
+
+
+def build(out):
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "final_test.tex").write_text(table(), encoding="utf-8")
+    figure(out / "final_test.pdf")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    build(parser.parse_args().out)

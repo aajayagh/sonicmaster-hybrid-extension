@@ -1,0 +1,31 @@
+\subsection{Final Test on 50 MUSDB18-HQ songs}\label{sec:final}
+We fixed all seven systems and the scoring protocol before the Final Test. We kept every case and used no test scores for tuning or checkpoint selection. Following the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/85bb7c7e1ff5345298fa26a3ba467fe03fbdee22/datasets/final_test}{MUSDB18-HQ-1700 v1 manifest}, we extracted seconds 15--45 from each of the 50 test mixtures~\cite{musdbhq}. For each excerpt, the \href{https://github.com/AMAAI-Lab/SonicMaster/tree/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts}{SonicMaster transformations} produced 19 single, 10 double and five triple degradations. Every multi-effect case included an EQ change. These groups therefore differ in both the number and the mix of effects.
+
+\clearpage
+\input{tables/final_test}
+\paragraph{Systems.}
+SonicMaster A0 used the specified prompt, ten Euler steps, guidance 1 and seed 0. V3-Blind E1-tight, V4-8 A1 and V5 B shared A0. The V3 router sees no labels, but A0 receives a prompt specific to the degradation. Both D032 checkpoints used V4 at both inputs, with reflected exterior padding and no EQ/M2 (Sect.~\ref{sec:d032}).
+
+\input{sections/v5}
+
+\paragraph{Scoring.}
+We scored the first 1,320,960 stereo frames at 44.1\,kHz with no extra alignment. We reused Mel-SSIM ($S$) and clean-first Mel-KL scaled by 1,000 ($K$) from Sect.~\ref{sec:metrics}. Audiobox Aesthetics 0.0.4~\cite{audiobox} predicted production quality (PQ) on the full scored excerpt. For Fr\'echet Audio Distance~\cite{fad}, we embedded the middle ten seconds in mono at 48\,kHz with LAION CLAP 1.1.7~\cite{clap}. We computed FAD-CLAP from the means and sample covariances of the 512-dimensional embeddings, repeating each reference once per variant. We pooled all 1,700 pairs for Overall. FAD has no per-clip value.
+
+\paragraph{Uncertainty and verification.}
+We drew 50 songs with replacement 10,000 times (seed 203), retaining all variants and systems together and recomputing pooled FAD on each draw. We report unadjusted 95\% percentile intervals for paired differences against A0 and V4. Two Kaggle Tesla T4 runs covered 850 cases each. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/d71a9592f58d254ace9d4a65f6d4b4f7b83c05c6/docs/integration/final_test}{11,900 results} cover all seven systems on every case. Fresh processes repeated one case per song for all systems. All 350 replays matched in audio checksums, scores and routing. V3 chose a different route in three of 667 cases also run on a Mac. Only T4 scores enter Table~\ref{tab:final}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/final_test.pdf}
+\caption{V5 B minus V4-8 A1. Diamonds show overall differences and circles show differences within each group. Bars give 95\% paired intervals. Dashed lines mark zero. Arrows indicate the favorable direction for each metric.}
+\label{fig:final}
+\end{figure}
+
+\paragraph{Overall results.}
+A0 achieved the lowest $K$ and highest PQ, V4 the highest $S$ among restorers and V5 B the lowest FAD. V3 chose DSP in 933 cases and returned A0 in 767. Both V3 and V4 increased mean $S$ over A0 on all 50 songs, while their overall PQ fell by 0.122524 and 0.052535, respectively. The degraded input had the highest $S$ overall. On the 50 stereo-only cases, $S$ reached 0.999959 even though the two channels had become identical. Averaging channels before spectral comparison hides this loss.
+
+\paragraph{D032 on new material.}
+Relative to V4, D032 B and C lowered $K$ by 0.035420 and 0.041603, respectively. They also lowered PQ by 0.016290 and 0.016635. All four intervals excluded zero. The small Dev gains in $S$ reversed direction. Both $S$ intervals and both FAD intervals spanned zero on the test set. B and C increased the number of clips above full scale from 487 to 648 and 676, yet reduced the total number of overrange samples from 455,045 to 184,620 and 176,572.
+
+\paragraph{V5 B versus V4.}
+On average, V5 B reduced $K$ by 0.071125 and FAD by 0.009298, while $S$ fell by 0.016723. The paired 95\% interval for the change in FAD was $[-0.014516,-0.003266]$. PQ fell by 0.019859 for Single and rose by 0.039589 for Triple (Fig.~\ref{fig:final}). The overall PQ difference was $-0.008381$ ($[-0.023502,0.006100]$). A0 still had the highest PQ and lowest FAD on Triple. Omitting one song at a time left the overall FAD difference between V5 B and V4 in $[-0.010267,-0.008139]$. V5 B bounds its estimates before blending with A0. No floating-point sample exceeded full scale, yet 675 clips reached a PCM24 endpoint after conversion.

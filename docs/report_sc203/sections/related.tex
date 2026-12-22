@@ -3,4 +3,4 @@
 MP-SENet estimates magnitude and phase in separate branches for speech enhancement~\cite{mpsenet}. For music, a different decision is possible when a second recording of the same passage is available. V4 uses local evidence to choose how much of the teacher's phase to retain. The decision can differ between a low-frequency bass note and a high-frequency transient in the same frame.
 
 \paragraph{Assessing restoration.}
-Audiobox Aesthetics predicts several qualities of recorded audio~\cite{audiobox}. Its production quality (PQ) score estimates technical quality from a recording alone. It does not measure listener preference. One can instead compare a reconstruction with a known clean target. Even a strong result on one measure can conceal a loss on the other. We separate archived PQ results from the new reference-based comparisons.
+Audiobox Aesthetics~\cite{audiobox} predicts production quality (PQ) from a recording alone. A high score can coexist with a poor match to the original. We therefore compare PQ with reference-based measurements on the Final Test. PQ cannot establish listener preference.

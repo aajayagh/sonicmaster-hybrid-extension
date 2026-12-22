@@ -21,24 +21,22 @@
 \newcommand{\second}[1]{\underline{#1}}
 \newcommand{\best}[1]{\textbf{#1}}
 \setlength{\emergencystretch}{1em}
-\newif\ifincludevfive
-\includevfivefalse % Change to \includevfivetrue after editing sections/v5.tex.
 \input{team}
 \input{measurements}
 \begin{document}
 \maketitle
 \input{sections/abstract}
 \input{sections/introduction}
+\clearpage
 \input{sections/related}
 \input{sections/approach}
-\ifincludevfive\input{sections/v5}\fi
 \input{sections/experiments}
 \input{sections/results}
 \input{sections/extension}
 \input{sections/four}
 \input{sections/d032}
+\input{sections/final_test}
 \input{sections/conclusion}
-\clearpage
 \bibliographystyle{splncs04}
 \begingroup
 \raggedright

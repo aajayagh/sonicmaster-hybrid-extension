@@ -1,21 +1,2 @@
-% Dành cho Thảo Anh. Bật \includevfivetrue trong main.tex khi đã điền.
-% Đây là Hybrid-V5, khác với Hybrid-V3 và cả V5-BlindRoute v3.
-\subsection{Hybrid-V5}\label{sec:v5}
-% Describe the frozen teacher, prompt, controller, input features and learned target.
-% Identify the model and export by checkpoint. State which splits were used to fit
-% and select it. Put new experiments under sections/results.tex, with matched IDs,
-% export type and metric code. Keep a separate table for any other cohort.
-% Example structure when actual evidence is available:
-% \begin{table}[t]
-% \caption{Hybrid-V5 and its paired controls on the same sources.}\label{tab:v5}
-% \centering\small
-% \begin{tabular}{lrrr}\toprule
-% Method & Mel-SSIM $\uparrow$ & $10^3$ Mel-KL $\downarrow$ & PQ $\uparrow$\\
-% \midrule
-% Add verified cells only.
-% \bottomrule\end{tabular}
-% \end{table}
-% \begin{figure}[t]
-% \centering\includegraphics[width=\linewidth]{figures/v5.pdf}
-% \caption{Signal path and gating operations in Hybrid-V5.}\label{fig:v5}
-% \end{figure}
+\paragraph{Original V5 B.}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/10f165adc8fb9a5f92091efa1c71b83d2d7027d1/docs/v5_b/README.md}{V5 B release} aligns A0 to the input once and applies frozen B0 ($\gamma=1$) in nine overlapping eight-second windows with Hann weights. It matches the envelope to A0 in 24 bands ($\kappa=0.5$). The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/10f165adc8fb9a5f92091efa1c71b83d2d7027d1/scripts/extension/v5_b.py}{BP1 gate} takes the minimum over seven consecutive hops and blends the bounded estimate with A0. We used no additional post-processing.

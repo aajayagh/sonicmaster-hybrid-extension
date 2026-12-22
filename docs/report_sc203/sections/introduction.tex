@@ -1,7 +1,7 @@
 \section{Introduction}
 \subsection{Problem statement}
 \paragraph{Definition.}
-Given a degraded stereo waveform $x$ and a restoration $s$ of the same excerpt produced by SonicMaster (A0)~\cite{sonicmaster}, we measure how a common equalization and mastering stage changes each restoration $z_i$. We compute $y_i=F(z_i)$ separately for every version. Our primary examples are V3-Blind (V3) and V4-8 A1 (V4). All signals have two channels, a sampling rate of 44.1\,kHz and equal length. We use clean audio $c$ only for evaluation.
+Given degraded stereo audio $x$ and the SonicMaster output $s$~\cite{sonicmaster}, we apply the same mastering stage $F$ separately to each restoration $z_i$, yielding $y_i=F(z_i)$. Our main examples are V3-Blind (V3) and V4-8 A1 (V4). Signals have equal length at 44.1\,kHz. We reserve clean audio $c$ for evaluation.
 
 \begin{figure}[htbp]
 \centering
@@ -11,10 +11,10 @@ Given a degraded stereo waveform $x$ and a restoration $s$ of the same excerpt p
 \end{figure}
 
 \paragraph{Applications and challenges.}
-An engineer correcting a dull recording may want more high-frequency energy while keeping drum attacks and stereo width intact. After restoration, a second equalizer acts on an already modified spectrum (Fig.~\ref{fig:signals}). It can change useful detail and increase peaks even when the average level moves closer to the reference.
+Correcting a dull recording requires preserving attacks and stereo width. After restoration a second equalizer can alter useful detail and raise peaks even as the level error falls (Fig.~\ref{fig:signals}).
 
 \paragraph{Research scope.}
-Does adding \eqm{} improve spectral similarity or reduce level error for each restorer? We vary the processing strength while keeping the input and teacher fixed. Only SonicMaster receives a task prompt.
+On the development set (Dev) we vary \eqm{} strength with fixed inputs and teacher. The Final Test compares six restorers with the degraded input (Sect.~\ref{sec:final}). Only SonicMaster receives a task prompt.
 
 \subsection{Literature review}
 \paragraph{Signal processing and learned controls.}
@@ -28,5 +28,5 @@ We test how a controller calibrated on degraded music affects restored music.
 \begin{itemize}
 \item We apply \eqm{} to five blind and two label-dependent configurations.
 \item We compare five D028 chains and three D032 checkpoints on V3 and V4.
-\item We estimate uncertainty by song, check peaks and provide a listening example.
+\item We compare spectral and perceptual scores on 1,700 matched test clips.
 \end{itemize}
