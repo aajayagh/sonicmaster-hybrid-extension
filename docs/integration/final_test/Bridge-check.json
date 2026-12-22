@@ -1,0 +1,1 @@
+{"contexts": 8500, "d032_parents": 1700, "distinct_b_c_per_window": true, "eq_m2": false, "features": 68000, "max_feature": 3.5359396934509277, "min_feature": -4.961798667907715, "tiles": 17000, "v3": {"A0": 767, "DSP": 933}, "worst_dry_overlap_error": 2.384185791015625e-07}

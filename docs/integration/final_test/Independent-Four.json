@@ -1,0 +1,12 @@
+{
+  "all_bootstrap_fad": 280000,
+  "checks": 1151016,
+  "intervals": 192,
+  "max_diff": 3.552713678800501e-15,
+  "max_fad_diff": 1.759703494030873e-14,
+  "metric_rows": 11900,
+  "panels": 28,
+  "replays": 350,
+  "seconds": 17.603042333001213,
+  "verified": true
+}

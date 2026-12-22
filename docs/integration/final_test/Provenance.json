@@ -1,0 +1,148 @@
+{
+  "attributes": [
+    "comp",
+    "punch",
+    "xband",
+    "mic",
+    "bright",
+    "dark",
+    "airy",
+    "boom",
+    "clarity",
+    "mud",
+    "warm",
+    "vocal",
+    "small",
+    "big",
+    "mix",
+    "real",
+    "stereo",
+    "clip",
+    "volume"
+  ],
+  "batch_counts": [
+    {
+      "primary_cases": 850,
+      "repeated_cases": 25
+    },
+    {
+      "primary_cases": 850,
+      "repeated_cases": 25
+    }
+  ],
+  "channels": 2,
+  "clap": "LAION CLAP 1.1.7, HTSAT tiny non-fusion on Kaggle T4, 1 host thread. Center [439980,880980) at 44100. Mono average then resample_poly(160,147) to 480000 samples. Native use_tensor=False and quantization. 512 dimensions. One reference vector per source, repeated for each of its cases. No per-clip FAD.",
+  "clean_seconds": [
+    15,
+    45
+  ],
+  "code_revision": "4044f42cdd60e6bd82569644d7e8bb8e809b5d06",
+  "d032": "Both B and C start at the exact same V4 parent, exterior reflect padding, no EQ/M2. Five windows, stride 220500.",
+  "dataset": "MUSDB18-HQ-1700-v1",
+  "evidence_sha256": {
+    "bootstrap": "8cfcb4bc56a2040f7896f650e4f6f40c370c2b8e4e3567ec323fa405a05c3116",
+    "metric_arrays": "2a45f5d6e9aac72487c7ec6844d7747b37c474c1b5869b2b29882396fe1a7de3",
+    "primary_records": "ae5914eccc7b149d70a9f5c51197ebf6fd8bd192bb58b5993a8fef3e779e8522",
+    "repeated_records": "90e3a57f54f9e35098d4bee3bc7d7efccae5f52c89c196ef2ada43de6c405d09"
+  },
+  "fad": "Pooled Fréchet distance, sample covariance n-1. Repository centered SVD on all paired cases of each group. Confirm via 512-dimensional covariance and via compressed cross Gram on repeated clean rows. Retain all 50 references.",
+  "frames": 1320960,
+  "frozen": "2026-12-21T22:24:17+07:00",
+  "generator_revision": "ab32b2d456e461b6bbc188d666caf2eabefa2f31",
+  "groups": {
+    "double": 500,
+    "single": 950,
+    "triple": 250
+  },
+  "groups_per_song": {
+    "double": 10,
+    "single": 19,
+    "triple": 5
+  },
+  "guards": [
+    "airy",
+    "boom",
+    "bright",
+    "clarity",
+    "clip",
+    "comp",
+    "dark",
+    "mic",
+    "mud",
+    "punch",
+    "stereo",
+    "vocal",
+    "volume",
+    "warm",
+    "xband"
+  ],
+  "image_digest": "sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+  "index": "c3e66092ef0c641bc743195bbb0daf3d8f4a94b3a637285183dafbb922ef4b50",
+  "mac_dev_exceptions": [
+    {
+      "abs_rms_db": 0.015369859332612035,
+      "kl1000": 0.041497580241411924,
+      "method": "v3",
+      "sample_id": "1029127_deg2",
+      "ssim": 5.504893634977748e-05
+    }
+  ],
+  "mac_dev_gate": "FAIL",
+  "matched_t4_dev": {
+    "clap_max": 0.0,
+    "diff": [],
+    "hashes": 98,
+    "pq_max": 0.0,
+    "ref_matches": 14,
+    "repeated_cases": 14,
+    "routes": 14,
+    "scores": 98,
+    "stages": 14,
+    "unique": 10
+  },
+  "metric_source": "Kaggle Tesla T4",
+  "paired": {
+    "baselines": [
+      "A0",
+      "v4"
+    ],
+    "bootstrap": "numpy default_rng integers with replacement 50/50; percentile 2.5 97.5, pointwise without multiplicity adjustment",
+    "difference": "candidate minus baseline",
+    "draws": 10000,
+    "seed": 203,
+    "unit": "song; lock all variants together"
+  },
+  "pcm24_rows": 11900,
+  "pq": "AudioBox Aesthetics Production Quality, 0.0.4. Entire common 1320960-frame stereo 44100 input. Native predictor.forward, Kaggle T4, tensor inputs, batches up to 3. Collapse bit-identical PCM within case only.",
+  "primary": [
+    "ssim",
+    "kl1000",
+    "pq",
+    "fad_clap"
+  ],
+  "protocol_sha256": "6cc4c2f94fbb0b5e2a6d5896c7ace4b98d53366f1ecaedd06882405f702f7f1e",
+  "reference": "Scoring only; the inference entry point receives degraded input and unmodified prompt only. No tuning or branch selection using Final Test.",
+  "replayed_rows": 350,
+  "revision": "85bb7c7e1ff5345298fa26a3ba467fe03fbdee22",
+  "rows": 11900,
+  "score": "Hybrid bridge Dev logmel 128, FFT 2048 hop 512, SSIM, KL(clean||out) x1000, abs level error dB on stereo. Dev recomputation err <= 1e-10. Flag float64 differences > [2e-5,1e-3,1e-9] for manual audit. No drops.",
+  "songs": 50,
+  "sr": 44100,
+  "stats": "Single, Double, Triple and Overall. 10000 paired song draws of size 50, default_rng(203), same draws for all arms. Recompute pooled FAD in each draw. Report pointwise 95% percentile intervals for differences from A0 and V4, no multiplicity correction. FAD absolute bootstrap can be biased. Do not use test to select checkpoints.",
+  "systems": [
+    "input",
+    "A0",
+    "v3",
+    "v4",
+    "v4_d032_b_noeq_reflect",
+    "v4_d032_c_noeq_reflect",
+    "v5_b"
+  ],
+  "teacher": "Frozen A0 shared, Euler 10 steps, guidance 1, seed 0, 30 s, native clamp then PCM16 WAV. Manifest prompt verbatim.",
+  "teacher_input": 1323000,
+  "trim": "All first 1320960 samples/channel, no metric alignment. Float32 interleaved. PCM_24 secondary via libsndfile FLAC in memory.",
+  "v3": "DSP iff guard_s < .5 and d_kl <= 1 and d_mod <= .08, else A0",
+  "v4": "V3 Blind E1-tight and V4-8 A1",
+  "v5": "Original V5 B, gamma 1, nine blocks. No D032 treatment.",
+  "variants_per_song": 34
+}

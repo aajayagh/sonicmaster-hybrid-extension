@@ -1,0 +1,26 @@
+group,method,eligible,failed,labels
+overall,v3,15,0,
+overall,v4,15,2,punch clip
+overall,v4_d032_b_noeq_reflect,15,3,punch bright clip
+overall,v4_d032_c_noeq_reflect,15,3,punch bright clip
+overall,v5_b,15,0,
+single,v3,15,0,
+single,v4,15,2,xband clip
+single,v4_d032_b_noeq_reflect,15,3,xband bright clip
+single,v4_d032_c_noeq_reflect,15,3,xband bright clip
+single,v5_b,15,0,
+double,v3,15,0,
+double,v4,15,0,
+double,v4_d032_b_noeq_reflect,15,1,clarity
+double,v4_d032_c_noeq_reflect,15,1,clarity
+double,v5_b,15,0,
+triple,v3,15,1,punch
+triple,v4,15,3,punch bright clip
+triple,v4_d032_b_noeq_reflect,15,3,punch bright clip
+triple,v4_d032_c_noeq_reflect,15,3,punch bright clip
+triple,v5_b,15,1,punch
+multiple,v3,15,1,punch
+multiple,v4,15,2,punch clip
+multiple,v4_d032_b_noeq_reflect,15,3,punch bright clip
+multiple,v4_d032_c_noeq_reflect,15,3,punch bright clip
+multiple,v5_b,15,1,punch

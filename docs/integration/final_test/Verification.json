@@ -1,0 +1,46 @@
+{
+  "attributes": 18900,
+  "case_measure_max": 0.0,
+  "cases": 1700,
+  "clap_max": 0.0,
+  "clean_sources": 50,
+  "decoder": "flac 1.5.0",
+  "flags": [],
+  "float64_max": {
+    "abs_rms_db": 1.4210854715202004e-14,
+    "kl1000": 0.00022009909072706613,
+    "ssim": 1.440956625131662e-07
+  },
+  "generated_embeddings": 11900,
+  "groups": {
+    "double": 500,
+    "single": 950,
+    "triple": 250
+  },
+  "guard_count": 15,
+  "hash": "6cc4c2f94fbb0b5e2a6d5896c7ace4b98d53366f1ecaedd06882405f702f7f1e",
+  "matches": {
+    "pcm_match": 350,
+    "score_match": 350,
+    "trace_match": 350
+  },
+  "methods": [
+    "input",
+    "A0",
+    "v3",
+    "v4",
+    "v4_d032_b_noeq_reflect",
+    "v4_d032_c_noeq_reflect",
+    "v5_b"
+  ],
+  "pq": 11900,
+  "pq_max": 0.0,
+  "primary": 11900,
+  "replay_verified": true,
+  "replays": 350,
+  "routes": {
+    "A0": 767,
+    "DSP": 933
+  },
+  "secondary_pcm24": 11900
+}
