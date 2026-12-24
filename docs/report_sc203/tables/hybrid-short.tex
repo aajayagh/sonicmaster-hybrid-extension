@@ -1,0 +1,21 @@
+\begin{table}[!tbp]
+\caption{Selected inference ablations on the same 1,700 clips. PQ-R covers 645 reverberant clips. The final column counts attributes satisfying Eq.~\eqref{eq:guard}.}
+\label{tab:short}\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+ID & Setting & SSIM $\uparrow$  & PQ $\uparrow$ & PQ-R $\uparrow$  & Pass\\
+\midrule
+\textbf{V4} & \textbf{Full V4} & \textbf{0.7709} & \textbf{7.4562} & \textbf{7.0227} & \textbf{13/15}\\
+C1 & No magnitude coupling & 0.7788 & 7.3402 & 6.7243 & 13/15\\
+C2 & Filtered phase only & 0.7826 & 7.2672 & 6.5521 & 13/15\\
+C3 & No residual & 0.7717 & 7.4619 & 7.0253 & 13/15\\
+\midrule
+\textbf{V5} & \textbf{Full V5 B} & \textbf{0.7541} & \textbf{7.4480} & \textbf{7.0522} & \textbf{15/15}\\
+B5 & No magnitude coupling & 0.7776 & 7.2258 & 6.4959 & 14/15\\
+B6 & Filtered phase only & 0.7651 & 7.2720 & 6.6037 & 14/15\\
+B7 & No residual & 0.7542 & 7.4486 & 7.0526 & 15/15\\
+A2 & Basic fusion & 0.7516 & 7.4495 & 7.0484 & 14/15\\
+A3 & Basic fusion + EnvA0 & 0.7545 & 7.4479 & 7.0517 & 14/15\\
+A4 & Basic fusion + BP1 & 0.7513 & 7.4496 & 7.0490 & 15/15\\
+\bottomrule\end{tabular*}
+\end{table}

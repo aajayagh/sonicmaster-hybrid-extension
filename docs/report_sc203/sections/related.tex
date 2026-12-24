@@ -1,6 +1,9 @@
 \section{Related Work}
-\paragraph{Magnitude and phase.}
-MP-SENet estimates magnitude and phase in separate branches for speech enhancement~\cite{mpsenet}. For music, a different decision is possible when a second recording of the same passage is available. V4 uses local evidence to choose how much of the teacher's phase to retain. The decision can differ between a low-frequency bass note and a high-frequency transient in the same frame.
+\paragraph{Signal correction and generative restoration.}
+Differentiable effects let a model infer interpretable controls from an audio example~\cite{steinmetz}. DeepFilterNet combines nearby complex coefficients for speech enhancement~\cite{deepfilter}, and band-split recurrent networks exchange information across time and frequency for music separation~\cite{bsrnn}. These approaches exploit structure in the observed signal. Diffusion-based generative equalization~\cite{moliner_eq} and prompt-conditioned restoration with SonicMaster~\cite{sonicmaster} provide alternative ways to recover content when the observation is incomplete.
+
+\paragraph{Combining predictions and generated audio.}
+Speech enhancement systems have combined predictive and generative decoders~\cite{joint_decoders}, estimated adaptive masks~\cite{liu_hybrid} and trained a fusion network on branch outputs~\cite{gapurgenet}. MP-SENet estimates magnitude and phase separately~\cite{mpsenet}. Our question concerns the supervision for a local decision in stereo music. We compare the effect of changing only the phase with an estimate of how well each source reproduces the temporal envelope of the reference. The first target depends on a trained filter. The second can be constructed before training that filter.
 
 \paragraph{Assessing restoration.}
-Audiobox Aesthetics~\cite{audiobox} predicts production quality (PQ) from a recording alone. A high score can coexist with a poor match to the original. We therefore compare PQ with reference-based measurements on the Final Test. PQ cannot establish listener preference.
+Two outputs can share a similar average spectrum while differing in their transients or stereo image. We use spectrogram similarity~\cite{ssim} alongside a spectral profile comparison. Audiobox Aesthetics~\cite{audiobox} predicts production quality from an individual recording, while Fr\'echet Audio Distance~\cite{fad} compares collections of embeddings. Neither directly measures listener preference.

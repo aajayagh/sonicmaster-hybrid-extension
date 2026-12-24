@@ -1,53 +1,13 @@
-\section{Approach}
-\subsection{The two primary restorations}
-For every $(x,s)$ we first compute two pairs of waveforms (Fig.~\ref{fig:architecture}). Each pair contains a restoration and the result of applying \eqm{} to that restoration. V3 uses the original pair. V4 aligns a copy of $s$ to $x$. Both outputs remain available for every clip.
+\section{Methods}
+\subsection{Problem Formulation}
+Let $x$ be degraded stereo audio at 44.1\,kHz and $c$ its clean counterpart. SonicMaster produces $s$ from $x$ and a task prompt. We refer to this frozen system as A0 and to $s$ as the teacher signal. The hybrid restorer produces $z_i=H_i(x,s)$ for version $i$. A subsequent processor $F$ produces $y_i=F(z_i)$. We compare $y_i$ with $z_i$ to isolate the effect of $F$ (Fig.~\ref{fig:architecture}). During training we use $c$ to construct local targets. At test time only the evaluator has access to $c$.
 
-\begin{figure}[htbp]
+\begin{figure}[tbp]
 \centering
 \input{figures/architecture}
-\caption{Two separate applications of the same processor with shared weights. The V3 acceptance check affects only $z_3$. We retain $z_3$ and $z_4$ for the paired comparisons. The clean reference enters after inference.}
+\caption{Three comparisons. Direct correction acts on the degraded waveform. Hybrid restoration uses the input and its generated counterpart. For the paired study we retain the unprocessed output of each restorer and apply one additional processor at a time.}
 \label{fig:architecture}
 \end{figure}
-
-\paragraph{Hybrid-V3.}
-Before fitting the equalizer, V3 matches the root mean square (RMS) level of the input to the teacher. A long-term spectral comparison initializes two shelving filters and six peaking filters. For the eight gains $g$, V3 minimizes an absolute error in log power, a divergence between Mel spectra and a gain penalty,
-\begin{equation}
-  J = J_{\rm spec}+10J_{\rm Mel}+0.01\lVert g\rVert_1.
-\end{equation}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/biquad_eq.py}{fitting code} weights absolute differences in decibels across frequency bins. For $J_{\rm Mel}$, we divide each 128-band Mel spectrum in decibels by ten and apply softmax across bands. We then compute the KL divergence from the teacher to the equalized signal. The evaluation score in Sect.~\ref{sec:metrics} uses a different normalization.
-
-We optimize center frequencies, gains and quality factors in 250 Adam steps at a learning rate of 0.05, with gains bounded by $\pm18$\,dB. V3 applies a minimum-phase filter, then matches dynamics, stereo width and loudness to the teacher.
-
-For a missing band, the path changes. V3 estimates a frequency mask from the input and teacher spectra. If more than 12\% of bins up to 16\,kHz have a mask below 0.25, V3 fits the equalizer with frequency weights and takes the missing content from the teacher through a complementary spectral crossover.
-
-\subsection{The V3 acceptance check and the V4 filter}
-Let $p$ be the V3 candidate. The V3-Blind rule~\cite{v3record} compares $p$ with $s$. If the teacher's RMS exceeds the input's by more than 24\,dB, V3 skips the fit and sets $b=0$. Otherwise, the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/blind_router.py}{V3 implementation} computes the scaled Mel divergence $d_K$ from $s$ to $p$ and the Euclidean distance $d_M$ between their normalized modulation spectra. The decision is
-\begin{equation}
-  b=\mathbf{1}\{ \text{guard clear},\ d_K\leq 1,\ d_M\leq 0.08 \}.
-  \label{eq:gate}
-\end{equation}
-When $b=1$, V3 returns the fitted waveform $z_3=p$. Otherwise it returns the frozen teacher $z_3=s$. In either case we pass this exact output to \eqm{}. The value of $b$ has no effect on V4.
-
-\paragraph{Hybrid-V4-8 A1.}
-Following the V4 replay protocol~\cite{v4record}, we estimate a single teacher delay by cross-correlation within $\pm512$ samples and pad exposed samples with zeros. A frozen V4-7c network processes the mid and side channels using a 2,048-point short-time Fourier transform with a 512-sample hop. It predicts complex multi-frame filters, a magnitude gate and a residual. A local head estimates teacher utility $u$ in four frequency regions with boundaries at 1, 4 and 12\,kHz over half-second windows.
-
-A1 interpolates the estimates onto the spectral grid and maps them to $w=\min(1,\max(0,(u-0.25)/0.50))$. Low values retain the filtered phase. High values favor the teacher phase. The same signal also modifies the magnitude gate and attenuates the residual. Eight-second chunks overlap by half their duration. We use the released overlap-add implementation to reconstruct $z_4$.
-
-\subsection{Equalization and mastering within each version}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/221703ec62f328a5a4dd6a60f64f061a2ff8a354/hyb_Dbranch_handoff/src/eq_m2.py}{D028 processor}~\cite{drecord} applies two 32-band equalizers to one waveform $z$ at a time. Both use 4,096-point spectra with a hop of 1,024 samples. One controller estimates a single set of gains across the excerpt. The other uses a moving average over nine frames to follow local changes. Both attenuate positive gains when little energy is present in a band. They share gains across the stereo channels.
-
-For the primary comparisons, the implementation calls the full-strength operation \eqm{}. If $E_g$ and $E_t$ denote the global and time-varying equalizers, respectively, the two compositions are
-\begin{align}
- e(z)&=\tfrac12\big(E_g(z)+E_t(z)\big), &
- F(z)&=M\big(e(z)\,;\,h(e(z))\big),\label{eq:eqm}\\
- y_3&=F(z_3), & y_4&=F(z_4).
-\end{align}
-Only the two equalizer outputs derived from the same $z$ enter the average. The master controller $h$ uses 99 features of the equalized waveform to predict seven controls. These adjust overall gain, envelope, transients, stereo side gain and three spectral gains. The mastering operator $M$ applies them across the excerpt. All settings depend on the current waveform, so identical weights can yield different corrections on V3 and V4.
-
-\paragraph{Strength ablation.}
-The earlier D028A study selected a half-strength setting on its own calibration split~\cite{drecord}. We evaluate it separately. For each original $z$, we compute
-\begin{equation}
- v=z+\tfrac12(e(z)-z),\qquad F_{1/2}(z)=M\big(v\,;\,\tfrac12 h(v)\big).
- \label{eq:half}
-\end{equation}
-This halves the equalization correction and estimates new controls on $v$ before scaling them. Both settings start from the same unmastered signal. We also apply each setting directly to $x$ to measure how the input to the controller affects the result.
+\input{sections/nhat-method}
+\input{sections/hybrid}
+\input{sections/composition}

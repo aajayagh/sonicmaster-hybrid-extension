@@ -8,7 +8,7 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Equalization and Mastering After SonicMaster Hybrid Restoration},
+\hypersetup{pdftitle={Hybrid Music Restoration with SonicMaster and Learned Mastering},
  pdfauthor={Ngo Thao Anh, Nguyen Thai Bao, Le Quang Nhat},pdfsubject={SC203, Group 8}}
 \definecolor{ink}{HTML}{183455}
 \definecolor{sea}{HTML}{006961}
@@ -27,21 +27,30 @@
 \maketitle
 \input{sections/abstract}
 \input{sections/introduction}
-\clearpage
 \input{sections/related}
 \input{sections/approach}
 \input{sections/experiments}
 \input{sections/results}
-\input{sections/extension}
-\input{sections/four}
-\input{sections/d032}
-\input{sections/v5_dev}
 \input{sections/final_test}
+\input{sections/reverb}
+\input{sections/discussion}
 \input{sections/conclusion}
+\clearpage
 \bibliographystyle{splncs04}
 \begingroup
 \raggedright
 \urlstyle{same}
 \bibliography{references}
 \endgroup
+\clearpage
+\appendix
+\renewcommand{\theHsection}{appendix.\Alph{section}}
+\input{sections/hybrid-evidence}
+\clearpage
+\section{Development Experiments}\label{sec:devdetails}
+\input{sections/paired}
+\input{sections/extension}
+\input{sections/four}
+\input{sections/d032}
+\input{sections/v5_dev}
 \end{document}

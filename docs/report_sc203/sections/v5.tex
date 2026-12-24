@@ -1,2 +1,42 @@
-\paragraph{Original V5 B.}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/10f165adc8fb9a5f92091efa1c71b83d2d7027d1/docs/v5_b/README.md}{V5 B release} aligns A0 to the input once and applies frozen B0 ($\gamma=1$) in nine overlapping eight-second Hann windows. It matches the envelope to A0 in 24 bands ($\kappa=0.5$). The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/10f165adc8fb9a5f92091efa1c71b83d2d7027d1/scripts/extension/v5_b.py}{BP1 gate} uses the minimum over seven consecutive hops and blends the bounded estimate with A0.
+\subsubsection{V5 --- Learning the benefit of generative restoration.}\label{sec:v5}
+The V4 target holds magnitude fixed. It cannot measure the benefit of using the generated magnitude, and each target requires an existing filter. V5 compares $x$ and $s$ directly with $c$ so that we can train the utility estimator before the filter (Fig.~\ref{fig:v5}).
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/hybrid-v5}}
+\caption{V5. The estimator first learns from paired envelope errors. Once frozen, it controls fusion and weights two terms of the filter loss. Only the bottom row is needed at inference.}
+\label{fig:v5}
+\end{figure}
+\paragraph{Two time scales.}
+The half-second analysis captures fast changes near an attack. To follow longer decays we also compute $D_s$ over 0.5--10\,Hz in a two-second window with the same center. For $a\in\{x,s\}$,
+\begin{equation}\label{eq:target5}
+ d_a=D_f(a,c)+0.5D_s(a,c),\qquad
+ u_5^\star=\sigma\!\left(\frac{d_x-d_s}{0.08(d_x+d_s+\epsilon)}\right).
+\end{equation}
+Equal errors now give a target of 0.5. Each cell contains 28 features of $(x,s)$ describing the envelope, spectrum, phase and stereo width. The network projects these to 64 dimensions, applies temporal convolutions with dilations 1 and 2, then mixes the four bands. We use Eq.~\eqref{eq:loss} with $u_5^\star$ and freeze the estimator. In Eq.~\eqref{eq:cal} the thresholds become 0.25576 and 0.56463, the 50th and 85th percentiles of clip-mean scores on development data.
+
+\paragraph{Utility-guided fusion.}
+V5 retrains the filter of Eq.~\eqref{eq:filter} and retains the polar synthesis of Eq.~\eqref{eq:polar}. Removing the high-frequency correction gives
+\begin{equation}
+ m_5=g+\gamma_f u(1-g),\qquad \rho_5=1-u.
+\end{equation}
+We learn $\gamma_f$ by band during training and set it to 1 at inference. At $u=1$ the model uses the generated magnitude and phase and drops the residual. At $u=0$ it retains the phase of $P$ while $|S|$ can still contribute through $g$.
+
+\paragraph{Training the filter.}
+A small phase discrepancy can lead a sample-wise loss to favor attenuation. We reduce the weight of phase-sensitive errors when the estimator favors $s$,
+\begin{equation}
+ \mathcal L_{\rm rest}=\mathcal L_{\rm aux}
+ +0.5\,\overline{(1-\bar u)e_{\rm wav}}
+ +0.5\,\overline{(1-0.8u)e_{\rm cpx}}.
+\end{equation}
+Bars denote averages, with $\bar u$ computed per excerpt. The errors are absolute waveform error and the sum of absolute real and imaginary errors after magnitude compression. Auxiliary terms cover multi-resolution STFT, Mel, modulation, spectral balance and regularization.
+
+\paragraph{Output refinement.}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/10f165adc8fb9a5f92091efa1c71b83d2d7027d1/scripts/extension/v5_b.py}{released V5 B} matches the synthesized waveform to the RMS level of $s$ to obtain $y_0$. EnvA0 corrects half the long-term level difference in decibels. For mean power $E_{a,b}$ in band $b$ of each mid/side channel, the gain is
+\begin{equation}
+ G_b=\operatorname{clip}\!\left[(E_{s,b}/E_{y_0,b})^{1/4},10^{-0.3},10^{0.3}\right].
+\end{equation}
+We interpolate gains across 24 bands on a log-frequency axis, resynthesize, match RMS again and bound the result $y_E$ to $[-1,1]$. BP1 protects quiet passages. A weight increases from zero to one as the local level of $s$ rises from $-70$ to $-50$\,dBFS. We take its minimum across seven adjacent frames, interpolate to sample rate and share $b[n]$ across channels,
+\begin{equation}
+ z_5[n]=b[n]y_E[n]+(1-b[n])s[n].
+\end{equation}
+Both steps are part of V5 B before any additional processor is tested.

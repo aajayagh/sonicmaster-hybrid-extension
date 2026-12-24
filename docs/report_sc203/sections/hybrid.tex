@@ -1,0 +1,93 @@
+\subsection{Hybrid Restoration}\label{sec:hybrid}
+We developed five versions to address progressively more local decisions. V1 and V2 motivate the design. Our main test systems are V3-Blind E1-tight (V3), V4-8 A1 (V4) and the original V5 B (V5).
+
+\subsubsection{V1 --- Residual-based restoration.}
+Passing the entire recording through a variational autoencoder (VAE) can alter intact details. We first asked whether we could remove reconstruction errors shared by two decodes. Let $r$ be the output of encoding and decoding $x$ without editing its latent representation. The residual branch adds the difference between the generated signal and this reconstruction to the original,
+\begin{equation}
+ z_{\mathrm{res}}=x+(s-r).
+\end{equation}
+V1 uses a soft mask to control this branch in vocal passages. Subtraction can cancel distortions common to both decodes. Since $r$ and $s$ come from different latent representations, their difference may still contain reconstruction errors. This motivated using $s$ as a reference for controls applied to $x$.
+
+\subsubsection{V2 --- DSP-based restoration.}
+If $s$ contains more treble than $x$, we can estimate an equalization curve from the pair and apply it to the recording. V2 follows this approach with equalization, dynamics, stereo and loudness matching~\cite{v2record}. The use of the original waveform helps retain timing, but equalization alone cannot separate reverberation from direct sound or reconstruct missing peaks. V2 uses degradation labels to decide when to return $s$ instead. We next asked whether the signals themselves could support that decision.
+
+\subsubsection{V3 --- Blind hybrid restoration.}
+The V3 router receives $(x,s)$ without the prompt or degradation label. The prompt can still affect its decision through $s$.
+V3 first checks the level difference between the two signals. If the check permits fitting, V3 matches the root mean square (RMS) level of the input to the teacher. A long-term spectral comparison initializes two shelving filters and six peaking filters. For the eight gains $g$, V3 minimizes an absolute error in log power, a divergence between Mel spectra and a gain penalty,
+\begin{equation}
+  J = J_{\rm spec}+10J_{\rm Mel}+0.01\lVert g\rVert_1.
+\end{equation}
+The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/biquad_eq.py}{fitting code} weights absolute differences in decibels across frequency bins. For $J_{\rm Mel}$, we divide each 128-band Mel spectrum in decibels by ten and apply softmax across bands. We then compute the KL divergence from the teacher to the equalized signal. The evaluation score in Sect.~\ref{sec:metrics} uses a different normalization.
+
+We optimize center frequencies, gains and quality factors in 250 Adam steps at a learning rate of 0.05, with gains bounded by $\pm18$\,dB. V3 applies a minimum-phase filter, then matches dynamics, stereo width and loudness to the teacher.
+
+For a missing band, the path changes. V3 estimates a frequency mask from the input and teacher spectra. If more than 12\% of bins up to 16\,kHz have a mask below 0.25, V3 fits the equalizer with frequency weights and takes the missing content from the teacher through a complementary spectral crossover.
+
+\paragraph{Acceptance check.}
+Let $p$ be the V3 candidate. The V3-Blind rule~\cite{v3record} compares $p$ with $s$. If the teacher's RMS exceeds the input's by more than 24\,dB, V3 skips the fit and sets $b=0$. Otherwise, the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/blind_router.py}{V3 implementation} computes the scaled Mel divergence $d_K$ from $s$ to $p$ and the Euclidean distance $d_M$ between their normalized modulation spectra. The decision is
+\begin{equation}
+  b=\mathbf{1}\{ \text{guard clear},\ d_K\leq 1,\ d_M\leq 0.08 \}.
+  \label{eq:gate}
+\end{equation}
+When $b=1$, V3 returns the fitted waveform $z_3=p$. Otherwise it returns the frozen teacher $z_3=s$. To compare temporal modulation we discard the DC term, retain the next 31 coefficients, average their magnitudes over frequency bins and normalize the two vectors.
+
+
+This choice applies to the whole excerpt. If a drum attack is intact but its decay is obscured by reverberation, the router cannot preserve the attack from one source and use the decay from the other. We therefore learn a local decision.
+
+\subsubsection{V4 --- Learning the benefit of phase replacement.}
+We replace the DSP chain with a predictive filter and ask whether switching from its phase to the generated phase brings the local envelope closer to the reference.
+
+\paragraph{Predictive filter.}
+We align a copy of $s$ to $x$ by cross-correlation within $\pm512$ samples, zero-pad the exposed ends and normalize levels~\cite{v4record}. We compute mid/side short-time Fourier transforms (STFTs) $X$ and $S$ with a 2,048-sample window and a 512-sample hop. The filter encodes 24 bands into 64-dimensional vectors. Four blocks alternate self-attention across bands and bidirectional gated recurrent units over time. From their hidden states $h$, a decoder predicts complex $2\times2$ matrices that filter the two channels over nine frames,
+\begin{equation}\label{eq:filter}
+ P_{t,f}=X_{t,f}+\sum_{k\in\mathcal K}W_{t,f,k}X_{t+k,f},
+ \qquad \mathcal K=\{-18,-12,-8,-5,-3,-2,-1,0,1\}.
+\end{equation}
+The decoder also predicts a magnitude weight $g$ and a complex residual $R$.
+
+\paragraph{Magnitude and phase fusion.}
+Direct interpolation of complex coefficients can attenuate partials when their phases disagree. We interpolate magnitudes separately from phase directions. For $U_Z=Z/\sqrt{|Z|^2+\epsilon}$, phase weight $u$ and magnitude weight $m$, we use
+\begin{equation}\label{eq:polar}
+\begin{aligned}
+ A(m)&=(1-m)|P|+m|S|,&v(u)&=(1-u)U_P+uU_S,\\
+ \widehat Z&=A(m)\frac{v(u)}{\sqrt{|v(u)|^2+10^{-6}}}+\rho R .
+\end{aligned}
+\end{equation}
+The filtered magnitude can retain energy from a reverberant tail even after phase replacement. Increasing $u$ therefore also increases the weight on $|S|$ and reduces the residual contribution,
+\begin{equation}\label{eq:v4}
+m_4(u)=1-(1-g)(1-\gamma_f u)(1-w),\qquad
+\rho_4(u)=(1-u)(1-w).
+\end{equation}
+Here $\gamma_f=0.9\,\sigma(\theta_f)$ is learned by band and $\sigma$ is the logistic function. The high-frequency correction $w$ depends on the relative high-frequency power of $s$ and $x$ and is zero below 6\,kHz.
+
+\begin{figure}[tbp]
+\centering\resizebox{\linewidth}{!}{\input{figures/hybrid-v4}}
+\caption{V4 training. Both candidates use the same magnitude and residual. Their envelope errors after synthesis determine the phase target for the local head.}
+\label{fig:v4}
+\end{figure}
+\paragraph{Phase supervision.}
+We freeze a filter trained with reverberation labels. Given its reverberation score $p_{\rm rev}$, set $A_0=A(m_4(p_{\rm rev}))$ and $R_0=\rho_4(p_{\rm rev})R$. We synthesize two candidates (Fig.~\ref{fig:v4}),
+\begin{equation}
+ y_j=\operatorname{iSTFT}(A_0 U_j+R_0),\qquad j\in\{P,S\}.
+\end{equation}
+We divide each signal into half-second windows and four bands with boundaries at 1, 4 and 12\,kHz. In each cell we center the RMS envelope, apply a Hann window and take the magnitude of its temporal Fourier transform. Let $M_f$ denote the unit-norm spectrum over 10--80\,Hz and $D_f(a,c)=\|M_f(a)-M_f(c)\|_2$. For $d_j=D_f(y_j,c)$, the target is
+\begin{equation}\label{eq:target4}
+ \eta=\frac{d_P-d_S}{d_P+d_S+\epsilon},\qquad
+ u_4^\star=\sigma\!\left(\frac{\eta+0.073}{0.05}\right).
+\end{equation}
+We selected the offset on development data to favor generated phase when the errors are close.
+
+\paragraph{Learning and applying the weights.}
+A local head combines 64 hidden features from $h$ and six acoustic features from $(x,s)$ to estimate a score $q_i^0$ per cell $i$. We train this head against $u_i^\star=u_{4,i}^\star$ with weighted binary cross-entropy and temporal smoothing,
+\begin{equation}\label{eq:loss}
+ \mathcal L_u=\frac{\sum_i w_i\,\mathrm{BCE}(q_i^0,u_i^\star)}{\sum_i w_i+\epsilon}
+ +0.05\,\overline{|\Delta_t q^0|}.
+\end{equation}
+The weights $w_i$ reduce the contribution of quiet or ambiguous cells. We interpolate the scores onto the STFT grid to obtain $q$, then share the following weight across channels,
+\begin{equation}\label{eq:cal}
+ u=\operatorname{clip}\!\left(\frac{q-\ell}{H-\ell},0,1\right),\quad
+ (\ell,H)=(0.25,0.75).
+\end{equation}
+After inverse STFT, we combine eight-second chunks with Hann weights and a four-second hop.
+
+\input{sections/v5}

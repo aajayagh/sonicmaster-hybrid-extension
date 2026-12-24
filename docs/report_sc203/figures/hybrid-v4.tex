@@ -1,0 +1,26 @@
+\input{figures/hybrid-styles}
+\begin{tikzpicture}[flow]
+\filldraw[pane] (.2,22) rectangle (173.8,66);
+\filldraw[pane,fill=mint!4] (.2,0) rectangle (173.8,20);
+\node[tag] at (27,61) {A\enspace Build the target};
+\node[sm] at (110,61) {Hold $A_0$ and $R_0$ fixed. Change only the phase.};
+\node[bx,minimum width=33mm] (f) at (21,42) {\textbf{Frozen filter}\\$x,s\to P,A_0,R_0$};
+\node[bx,minimum width=41mm] (p) at (67,50) {\textbf{Predictive phase}\\$A_0U_P+R_0$};
+\node[green,minimum width=41mm] (s) at (67,34) {\textbf{Generated phase}\\$A_0U_S+R_0$};
+\node[bx,minimum width=22mm] (ip) at (105,50) {iSTFT\\$y_P$};
+\node[bx,minimum width=22mm] (is) at (105,34) {iSTFT\\$y_S$};
+\node[gold,minimum width=37mm] (d) at (149,42) {\textbf{Compare to clean $c$}\\$D_f(y_P,c),D_f(y_S,c)$\\10--80 Hz};
+\draw[arrow] (f.east) -- (42,42) |- (p);
+\draw[arrow] (f.east) -- (42,42) |- (s);
+\draw[arrow] (p) -- (ip);
+\draw[arrow] (s) -- (is);
+\draw[arrow] (ip.east) -- (122,50) |- (130.5,45);
+\draw[arrow] (is.east) -- (122,34) |- (130.5,39);
+\node[tag,text=mint] at (22,10) {B\enspace Train the\\local head};
+\node[bx,minimum width=35mm] (a) at (60,10) {\textbf{Features}\\$64$ hidden + $6$ acoustic};
+\node[green,minimum width=29mm] (h) at (100,10) {\textbf{Local head}\\Trainable};
+\node[gold,minimum width=37mm] (l) at (149,10) {\textbf{Utility loss} $\mathcal L_u$\\BCE + smoothing};
+\draw[arrow] (a) -- (h);
+\draw[arrow] (h) -- node[above]{$q^0$} (l);
+\draw[arrow] (d) -- node[right,fill=white,inner sep=.7mm]{$u_4^\star$} (l);
+\end{tikzpicture}

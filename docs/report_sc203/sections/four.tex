@@ -1,20 +1,10 @@
-\clearpage
 \input{tables/four}
 \subsection{Five processing chains on V3 and V4}\label{sec:four}
 
 \paragraph{Selection.}
 We ranked 56 D028A--D methods~\cite{drecord} by mean relative error reduction across 19 degradation types on the Restoration64 validation set. We excluded controls, duplicates and methods using labels. The top five were \eqm{} (17.05\%), \texttt{EQ100\_LEVEL\_DYN} (15.39\%), \texttt{EQ32} (15.21\%), \texttt{EQ\_BLEND} (15.07\%) and \texttt{WRP\_EQ\_M2} (15.03\%). Table~\ref{tab:four} reports a separate experiment on restored SonicMaster Dev clips.
 
-\paragraph{Processing each restoration.}
-For $z\in\{z_3,z_4\}$, \texttt{EQ32} returns $E_g(z)$ and \texttt{EQ\_BLEND} returns $e(z)$ from Eq.~\eqref{eq:eqm}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb26ba9fb11d551dd10f78c30a7465b953/hyb_Dbranch_handoff/workers/D028B_worker.py#L2823-L2828}{D028B implementation} of \texttt{EQ100\_LEVEL\_DYN} applies gain, envelope and transient controls to $e(z)$. It sets the side and spectral gains to zero. Full-strength \eqm{} uses all seven controls.
-
-\paragraph{Waveform residual preservation (WRP).}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/workers/D028A_worker.py#L2450-L2474}{D028A adapters} supply two corrections relative to the native KVAE decoder. The first, $r_f$, weights three frequency bands of the flow-conditioned \texttt{R3\_WAVE} residual. The second, $r_k$, scales the \texttt{KVAE\_ONLY\_ADAPTER} residual by 1.25. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/workers/D028A_worker.py#L2669-L2681}{D028A mix} is $z+0.50r_f+0.25r_k$. We then apply both equalizers at 75\% strength, average their outputs and apply all seven M2 controls at 75\%.
-
-\paragraph{Full clips.}
-We extend the ten-second D028A procedure using the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/notebooks/training_and_prior/SonicMaster_D014A_WRP_Full90s.ipynb}{D014A windowing scheme}. We combine 14 four-second windows per clip with two-second hops and cosine crossfades. Each window uses ten Euler steps, guidance 1, seed 0 and the SonicMaster prompt “Master this track for me, please.” We remove 2,040 frames of right padding after overlap-add, before splitting bands, equalization, mastering and scoring.
-
-\clearpage
+The processing chains follow Sect.~\ref{sec:composition}.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/four.pdf}

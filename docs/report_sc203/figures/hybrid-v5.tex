@@ -1,0 +1,25 @@
+\input{figures/hybrid-styles}
+\begin{tikzpicture}[flow]
+\foreach \y/\color in {40/ink,20/ink,0/mint}{\filldraw[pane,fill=\color!4] (.2,\y) rectangle (173.8,\y+18.5);}
+\node[tag] at (16,49) {1\enspace Train the\\estimator};
+\node[tag] at (16,29) {2\enspace Train the\\filter};
+\node[tag,text=mint] at (16,9) {Inference};
+\node[bx,minimum width=37mm] (a) at (51,49) {\textbf{Acoustic features}\\28 values from $x,s$};
+\node[green,minimum width=33mm] (u) at (98,49) {\textbf{Utility estimator}\\Learn from $u_5^\star$};
+\node[gold,minimum width=36mm] (d) at (151,49) {\textbf{Compare to clean $c$}\\$d_x$ and $d_s$};
+\draw[arrow] (a) -- (u);
+\draw[arrow] (d) -- node[above]{$u_5^\star$} (u);
+\node[bx,minimum width=37mm] (fr) at (51,30.5) {\textbf{Frozen estimator}\\$x,s\to u$};
+\node[green,minimum width=33mm] (p) at (98,30.5) {\textbf{Filter and fusion}\\Learn $W,g,R,\gamma_f$};
+\node[gold,minimum width=36mm] (loss) at (151,30.5) {\textbf{Restoration loss}\\Compare to clean $c$};
+\draw[ctrl] (fr) -- node[above]{$u$} (p);
+\draw[arrow] (p) -- node[above]{$\hat y$} (loss);
+\draw[ctrl] (fr.south) -- (51,22.5) -- node[sm,fill=ink!4,inner sep=.25mm]{$u$ weights waveform and complex errors} (151,22.5) -- (loss.south);
+\node[bx,minimum width=37mm] (f) at (51,9) {\textbf{Filter and estimator}\\$x,s\to P,S,g,R,u$};
+\node[dark,minimum width=30mm] (z) at (91,9) {\textbf{Polar fusion}\\$\gamma_f=1$ + iSTFT};
+\node[bx,minimum width=23mm] (e) at (124,9) {\textbf{EnvA0}\\Band gain};
+\node[bx,minimum width=26mm] (b) at (156,9) {\textbf{BP1}\\Quiet passages};
+\draw[arrow] (f) -- (z);
+\draw[arrow] (z) -- node[above]{$y_0$} (e);
+\draw[arrow] (e) -- node[above]{$y_E$} (b);
+\end{tikzpicture}

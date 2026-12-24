@@ -1,14 +1,22 @@
-\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\fontsize{8}{9.6}\selectfont,
-block/.style={draw=#1!76,fill=#1!4,text=ink,rounded corners=2pt,
- line width=.5pt,align=center,inner sep=4pt,minimum height=10mm},
-flow/.style={-{Stealth[length=1.6mm]},draw=ink!80,line width=.62pt}]
-\node[block=ink,minimum width=1.5cm] (pair) at (0,0) {\textbf{Stereo pair}\\$x$ and $s$};
-\node[block=sea,minimum width=3cm] (a) at (3.1,.8) {\textbf{Hybrid-V3}\\DSP or A0 fallback};
-\node[block=ink,minimum width=3cm] (b) at (3.1,-.8) {\textbf{Hybrid-V4-8 A1}\\Alignment and filtering};
-\foreach \branch/\index/\level in {a/3/.8,b/4/-.8}{
-\node[block=rust,minimum width=2.0cm] (eq\index) at (6.8,\level) {\textbf{EQ\_M2}\\EQ then M2};
-\draw[flow] (pair.east) -- ++(.38,0) |- (\branch.west);
-\draw[flow] (\branch.east) -- node[midway,above] {$z_{\index}$} (eq\index.west);
-\draw[flow] (eq\index.east) -- ++(.65,0) node[right,text=ink] {\textbf{V\index{} + EQ\_M2}};
-}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\footnotesize,
+ box/.style={draw=#1!65,fill=#1!5,rounded corners=2pt,inner sep=3pt,
+  text=ink,align=center,minimum height=8mm,minimum width=20mm},
+ arrow/.style={-{Stealth[length=1.6mm]},draw=ink!80,line width=.6pt}]
+\foreach \y/\name in {3.1/Direct,1.65/Hybrid,0/Paired}{
+ \node[anchor=west,text=ink,font=\sffamily\bfseries\footnotesize] at (0,\y) {\name};}
+\foreach \y in {2.4,.88} \draw[ink!18] (0,\y)--(11.8,\y);
+\node[box=ink] (x) at (2.75,3.1) {Input $x$};
+\node[box=rust,minimum width=32mm] (d) at (6.25,3.1) {Signal correction};
+\node[box=rust,minimum width=26mm] (y) at (10.1,3.1) {Corrected audio};
+\draw[arrow](x)--(d);\draw[arrow](d)--(y);
+\node[box=ink] (p) at (2.75,1.65) {Input $x$\\SonicMaster $s$};
+\node[box=sea,minimum width=32mm] (h) at (6.25,1.65) {V3 selection or\\V4 / V5 fusion};
+\node[box=sea,minimum width=26mm] (z) at (10.1,1.65) {Restoration $z_i$};
+\draw[arrow](p)--(h);\draw[arrow](h)--(z);
+\node[box=sea] (a) at (2.75,0) {Same $z_i$};
+\node[box=rust,minimum width=32mm] (b) at (6.25,-.28) {Processor $F$};
+\node[box=ink,minimum width=26mm] (c) at (10.1,0) {Compare $z_i$\\with $F(z_i)$};
+\draw[arrow](a.east) -- ++(.28,0) |- (b.west);
+\draw[arrow](b.east)--(c.west |- b.east);
+\draw[arrow](a.north) -- ++(0,.26) -| (c.north);
 \end{tikzpicture}

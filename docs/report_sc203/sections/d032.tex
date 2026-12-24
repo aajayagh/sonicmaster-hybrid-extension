@@ -1,7 +1,5 @@
 \subsection{D032 without the EQ/M2 stage}\label{sec:d032}
-The D032 model normally takes a waveform and a second version processed by EQ/M2~\cite{d032record}. We modified this inference procedure. For each window of a restoration, we fed its central ten seconds to both audio inputs and kept the eight context features. We loaded checkpoints C, A and B separately into the same \texttt{Inverse31} architecture. Each checkpoint processed V3 and V4 independently. Under the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/58cb4931d434e0e36133cd91b0337f6e5d5de82e/D032_and_best_friends/D032_HANDOFF/D032_RUNTIME/README_VI.md#L12-L15}{training protocol}, A continued training from D031\_C, B added a loss relative to two baselines and C used gradient projection (PCGrad).
-
-\clearpage
+We tested checkpoints C, A and B separately on V3 and V4 using the duplicated input described in Sect.~\ref{sec:composition}.
 \input{tables/d032}
 \paragraph{Reconstructing full clips.}
 We implemented overlap-add using the group's D032 runtime. We repeated the last frame 2,040 times to complete a 30-second grid. Outside this grid we reflected 441,000 frames of the original audio at each end, excluding the boundary frame. Each of five 30-second windows yielded its central ten seconds. Within each prediction we combined six-second segments starting at 0, 3 and 4 seconds with Hann weights floored at 0.01 before normalization. We joined adjacent outputs with complementary half-cosine weights over five seconds and trimmed the 2,040 extra frames. We rescored all 1,680 floating-point outputs and independently reproduced 120 of them across all 40 songs, sample for sample.
@@ -15,7 +13,7 @@ For one clip per song we also had outputs with EQ/M2 and reflected padding. With
 \paragraph{Comparison with the original restorations.}
 Table~\ref{tab:d032} shows small losses on all three metrics for V3. On V4, all three checkpoints improved both spectral means. C gave the highest $S$ and B the lowest $K$ across the 47 conditions. Both reduced $L$, while A increased it. All 18 intervals against the originals included zero (Fig.~\ref{fig:d032}). For example, the change in $S$ for C on V4 was $+0.000414$ ($[-0.000501,0.001335]$), and the change in $K$ for B was $-0.01448$ ($[-0.03332,0.00327]$). Only B on V4 retained all three favorable directions when we omitted any one song.
 
-\clearpage
+
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\linewidth]{figures/d032.pdf}

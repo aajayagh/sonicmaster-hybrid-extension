@@ -1,8 +1,18 @@
-\section{Experiments}
+\section{Experimental Setup}
 \subsection{Datasets}
 The SonicMaster Dataset~\cite{dataset,sonicmaster} pairs music with synthetic changes in equalization, dynamics, reverberation, amplitude and stereo width. Our \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/221703ec62f328a5a4dd6a60f64f061a2ff8a354/source-lock.json}{reproduction} uses revision \href{https://huggingface.co/datasets/amaai-lab/SonicMasterDataset/tree/04cc0dd51ff748b41373308d9ee152796c840233}{\texttt{04cc0dd5}}. From the 1,000 songs in the 7,000-clip test split, we used 40 for development. Each song contributes seven clips. Four have a single degradation, two have two degradations and one has three (160, 80 and 40 clips in total). The 40 source IDs do not overlap the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/artifacts/10_extension/v4/pilot_splits.json}{V4 pilot} training (400), validation (80) or confirmation (280) sources~\cite{v4record}. All 40 songs appeared in preliminary experiments, making Dev exploratory.
 
 For the earlier D028 study, the group built Restoration64~\cite{drecord} from 64 tracks in the Song Describer Dataset~\cite{songdescriber}. The split assigned 30 tracks to fitting, 10 to calibration, 12 to validation and 12 to a reserved test set. D028A scored the central 10 seconds of each 30-second excerpt. The MP3-derived references may contain compression artifacts.
+
+\paragraph{Hybrid model development.}
+For V4, the 40 Dev songs are part of an 800-song split of the SonicMaster test partition described above. The remaining subsets contain 400 training, 80 validation and 280 confirmation songs. V5 uses a separate 500-song subset of the original validation partition, with 420 training and 80 validation songs. The seven degradations of each track stay together. We used the 1,960 confirmation clips in model development and evaluated the chosen systems on separate music.
+
+\paragraph{Final Test.}
+Following the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/85bb7c7e1ff5345298fa26a3ba467fe03fbdee22/datasets/final_test}{MUSDB18-HQ-1700 v1 manifest}, we extracted seconds 15--45 from each of the 50 test mixtures~\cite{musdbhq}. For each excerpt, the \href{https://github.com/AMAAI-Lab/SonicMaster/tree/ab32b2d456e461b6bbc188d666caf2eabefa2f31/dataset_scripts}{SonicMaster transformations} produced 19 single, 10 double and five triple degradations. Every multi-effect case included an EQ change. These groups therefore differ in both the number and the mix of effects.
+\subsection{Training the Hybrid Models}
+We train and select on five-second excerpts. V4 and V5 use 2,800 and 2,940 training examples, respectively, and 560 validation examples each. We freeze the V4-7c filter and train its local head for 35 epochs. For V5 we first train the estimator for 40 epochs. Both use AdamW with batches of 64 and a cosine schedule starting at $10^{-3}$. We select the lowest weighted validation cross-entropy. For V5 we freeze the estimator at epoch 35.
+
+We train the V5 filter for 20 epochs using AdamW, batches of 12 and cosine decay from $5\times10^{-4}$, with a fivefold rate for the parameters governing $\gamma_f$. From epoch 6 we monitor a weighted combination of STFT, Mel, modulation, spectral balance and side-to-mid ratio errors. The best validation score occurs at epoch 20.
 
 \subsection{Evaluation protocol}\label{sec:metrics}
 For Dev, we check each file against its SHA-256 digest and use the first 1,320,960 stereo frames specified by the manifest, approximately 29.95 seconds. The restorers share a recorded teacher output. The WRP stage runs the flow model again on each restoration. We score floating-point outputs after any built-in limiting and before file conversion.
@@ -18,9 +28,27 @@ The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaa
 \paragraph{Level and headroom.}
 Spectral normalization can hide a change of gain. We measure $\RMS=|20\log_{10}(r_y/r_c)|$ in decibels, with $r_a=\mathrm{RMS}(a)+10^{-12}$ over both channels. We also count clips with any absolute sample above 1. Such a peak can overload a fixed-point export. It does not by itself show that the floating-point signal was clipped.
 
-\subsection{Experimental settings}
+\subsection{Development comparisons}
 We score seven restorations and two controls at three settings (Table~\ref{tab:paired} and Sect.~\ref{sec:extra}). Adding four more chains each for V3 and V4 brings the total to 35 conditions (9,800 observations, Sect.~\ref{sec:four}). Two D032 runs with three checkpoints per version add 12 conditions, for 13,160 scores across 47 conditions (Sect.~\ref{sec:d032}). Original V5 B and six variants bring the Dev total to 54 conditions and 15,120 scores (Sect.~\ref{sec:v5dev}).
 
 All Dev weights are fixed. Restoration, EQ, M2 and scoring use Python 3.11, PyTorch 2.6.0, NumPy 2.1.3 and SciPy 1.16.3 on an Apple silicon CPU. D032 runs on CPU and WRP on MPS, both with PyTorch 2.11. WRP uses batches of two float32 windows. On the public example without WRP or D032, V4 differs from the supplied GPU rendering by at most seven signed 16-bit PCM units.
 
 We average the seven paired changes per song and draw 40 songs with replacement 10,000 times (seed 203). The 2.5th and 97.5th percentiles of the means give unadjusted 95\% intervals. They omit training variation and earlier choices on these songs.
+
+\subsection{Final Test protocol}
+\paragraph{Systems.}
+SonicMaster A0 used the specified prompt, ten Euler steps, guidance 1 and seed 0. V3-Blind E1-tight, V4-8 A1 and V5 B shared A0. The V3 router sees no labels, but A0 receives a prompt specific to the degradation. Both D032 checkpoints used V4 at both inputs, with reflected exterior padding and no EQ/M2 (Sect.~\ref{sec:d032}). We used the original V5 B from Sect.~\ref{sec:v5} with no added processing. We fixed the seven systems before evaluating the panel and retained all cases. No Final Test scores were used to select weights.
+
+\paragraph{Scoring.}
+We scored the first 1,320,960 stereo frames at 44.1\,kHz with no extra alignment. We reused Mel-SSIM ($S$) and clean-first Mel-KL scaled by 1,000 ($K$) from Sect.~\ref{sec:metrics}. Audiobox Aesthetics 0.0.4~\cite{audiobox} predicted production quality (PQ) on the full scored excerpt. For Fr\'echet Audio Distance~\cite{fad}, we embedded the middle ten seconds in mono at 48\,kHz with LAION CLAP 1.1.7~\cite{clap}. We computed FAD-CLAP from the means and sample covariances of the 512-dimensional embeddings, repeating each reference once per variant. We pooled all 1,700 pairs for Overall. FAD has no per-clip value.
+
+\paragraph{Uncertainty and verification.}
+We drew 50 songs with replacement 10,000 times (seed 203), retaining all variants and systems together and recomputing pooled FAD on each draw. We report unadjusted 95\% percentile intervals for paired differences against A0 and V4. Two Kaggle Tesla T4 runs covered 850 cases each. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/tree/d71a9592f58d254ace9d4a65f6d4b4f7b83c05c6/docs/integration/final_test}{11,900 results} cover all seven systems on every case. Fresh processes repeated one case per song for all systems. All 350 replays matched in audio checksums, scores and routing. V3 chose a different route in three of 667 cases also run on a Mac. All comparisons use only T4 scores (Table~\ref{tab:final}).
+
+
+\paragraph{Supplementary comparisons.}
+We also examined individual components at inference with fixed weights. These runs score PCM waveforms (16-bit A0, V3 and V4, 24-bit V5) with output-first KL. We report this protocol separately in Appendix~\ref{app:hybrid}. For each non-reverberation attribute $k$, let $\bar e_k(a)$ be the mean error from the reference across all cases carrying the label. We count an attribute as passing if
+\begin{equation}\label{eq:guard}
+ \bar e_k(z_i)-\bar e_k(s)<0.05\,\bar e_k(x).
+\end{equation}
+This allows a small increase relative to A0. We report modulation spectrum distance separately for four reverberation types.

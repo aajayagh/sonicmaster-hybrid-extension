@@ -1,6 +1,2 @@
 \section{Conclusion}
-On Dev, \conclusionResult{} \extensionConclusion{} On V5 B, none of the six settings improved all three Dev means. D032 B and C raised mean level error and left the spectral gains uncertain.
-
-On the Final Test, adding D032 B or C to V4 improved spectral balance but lowered predicted production quality. V4 best preserved spectrogram structure among restorers. A0 led on spectral balance and predicted production quality. The original V5 B offers a compromise when matching the distribution of clean recordings matters. It had the lowest FAD and improved on V4 in Mel-KL at a cost in Mel-SSIM. On Triple, its PQ exceeded V4's but fell below A0's.
-
-These results depend on the degradation mix and on one excerpt per song. Metadata checks cannot rule out all overlap with training audio. A blind, level-matched listening test could determine which trade-offs listeners prefer.
+Direct signal correction improved spectral scores on degraded development audio, but applying the same full-strength controller after restoration reversed both gains. Moving from selection to local fusion gave higher Mel-SSIM and predicted production quality than V3 on the Final Test. V4 led the restorers on Mel-SSIM, V5 B achieved the lowest FAD-CLAP, and A0 led on Mel-KL and predicted production quality. Adding D032 to V4 improved spectral balance at a cost in predicted production quality. These comparisons support evaluating each correction on the signal it will actually receive.

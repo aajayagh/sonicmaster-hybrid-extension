@@ -1,28 +1,39 @@
-\subsection{Results and discussion}
-\subsubsection{Comparison experiments.}
-\input{tables/paired}
-Table~\ref{tab:paired} compares $F(z_3)$ with $z_3$ and $F(z_4)$ with $z_4$ on all 280 clips. The first 27 conditions yield 7,560 measurements.
+\section{Results and Analysis}
+\input{sections/nhat-results}
+\subsection{Hybrid Restoration}\label{sec:hybridresults}
+\input{tables/final_test}
+Table~\ref{tab:final} presents the complete Final Test panel. We first compare the original restorers, then examine what changes when we apply a second processor.
 
-\comparisonResult{}
+\paragraph{From selection to local fusion.}
+A0 achieved the lowest $K$ and highest PQ, V4 the highest $S$ among restorers and V5 B the lowest FAD. V3 chose DSP in 933 cases and returned A0 in 767. Both V3 and V4 increased mean $S$ over A0 on all 50 songs, while their overall PQ fell by 0.122524 and 0.052535, respectively. Among the seven systems, the degraded input had the highest $S$ overall. On the 50 stereo-only cases, $S$ reached 0.999959 even though the two channels had become identical. Averaging channels before spectral comparison hides this loss.
 
-\paragraph{V3 replay.}
-\replayResult{}
 
+Both local models surpassed V3 in mean Mel-SSIM and PQ. Since the predictive path also changed between versions, this comparison alone cannot establish the effect of replacing clip-level selection with local fusion. We examine that question within each model below.
+
+\paragraph{Attribute errors.}
+V5 passed all 15 criteria in Eq.~\eqref{eq:guard}, while V4 passed 13. The V4 increases on punch and clipping were 11.65\% and 8.45\% of the corresponding input errors. V5 reduced errors relative to A0 for 16 of the 19 effects. V4 had the lowest modulation spectrum distance on all four reverberation types (Table~\ref{tab:attributes}).
+
+\subsection{Ablation Studies of V4 and V5}
+\input{tables/hybrid-short}
+\paragraph{What matters for reverberation?}
+Retaining only the phase of $P$ reduced PQ on reverberant clips by 0.471 for V4 and 0.449 for V5 (Table~\ref{tab:short}). Removing utility from V5 magnitude interpolation reduced it by 0.556. The contribution of the generated signal therefore extends beyond phase replacement.
+
+\paragraph{Resolution and residual.}
+Replacing V5's local map with a single mean reduced overall PQ by 0.045. Retaining only frequency variation reduced it by 0.007, compared with 0.037 when retaining only time variation. In V4 either reduction changed PQ by less than 0.004. Setting $R=0$ in V5 changed both PQ and Mel-SSIM by less than 0.001, which motivates testing a filter trained without this branch.
+
+\paragraph{Output refinement.}
+Adding EnvA0 to the basic V5 fusion reduced output-first scaled KL from 1.445 to 1.374. Adding BP1 then changed the normalized clipping error difference from $+8.77\%$ to $-0.15\%$, while overall PQ changed by less than 0.001. Adding BP1 alone also met all 15 criteria. Appendix~\ref{app:hybrid} reports every tested variant.
+
+\subsection{Integration on Development Audio}
+\paragraph{Does equalization help after restoration?}
+On degraded input, full-strength \eqm{} raised mean Mel-SSIM by 0.0040 and reduced scaled Mel-KL by 0.6483. After each of seven initial restorers it instead lowered mean Mel-SSIM and raised Mel-KL. Halving the strength reduced both losses. Figure~\ref{fig:signals} illustrates the spectral changes. The comparison with WRP also changes the strength of the subsequent controls, so we cannot attribute the difference to WRP alone.
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/paired.pdf}
-\caption{Changes after \eqm{} relative to the same version before processing. Diamonds indicate the mean, bars the 95\% song bootstrap interval and the vertical dashed line zero change. Higher $S$ and lower $K$ and $L$ favor processing.}
-\label{fig:paired}
+\includegraphics[width=\linewidth]{figures/signals.pdf}
+\caption{Top panels show the power spectral density of the input, each restoration and its full-strength \eqm{} output. Below, the difference in dB isolates what \eqm{} changed. Both columns use source 1027669, variant 1~\cite{dataset,v4record}.}
+\label{fig:signals}
 \end{figure}
 
-\subsubsection{Ablation study.}
-\ablationResult{}
 
-\subsubsection{Failure cases and headroom.}
-\failureResult{}
-
-\input{tables/archive}
-\subsubsection{Earlier experiments.}
-Table~\ref{tab:prior}A reports archived scores on 6,720 clips. Blind V3 improved Mel-SSIM over A0 but lost about 0.08 PQ points. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/artifacts/10_extension/v4/matched_dev_v4_8_a1_deadzone/summary.json}{V4 study}~\cite{v4record} averaged PQ changes from A0 by song within each subgroup and used 2,000 bootstrap samples. Without added reverb (174 clips, 40 songs), the change was $+0.0200$ (95\% interval $[-0.0295,0.0715]$). With reverb (106 clips, 38 songs), it was $-0.2042$ ($[-0.3141,-0.1179]$). Only the latter interval excludes zero.
-
-On \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb2/hyb_Dbranch_handoff/reports/D028A/rank19.csv}{D028A validation}, we averaged relative error reductions over 19 equally weighted categories (3 to 12 songs each). Full-strength EQ plus M2 reduced error by 17.05\% on average. Half strength achieved 11.30\% and improved 14 categories versus 13 at full strength. At half strength, error rose for darkened inputs and all four reverb types. Both settings acted directly on degraded inputs. This Dev study did not measure PQ after D028. The archived subgroup results describe the restorers before mastering.
+\paragraph{Further processing of V5 B.}
+All four EQ settings worsened all three development means. Of the six settings, D032 B had the largest mean increase in Mel-SSIM, 0.000462, with a 95\% interval of $[-0.000266,0.001225]$. The increase fell to 0.000003 after PCM24 export. Neither D032 B nor C improved all three means. The six settings were evaluated only on Dev, without PQ or FAD. Appendix~\ref{sec:devdetails} reports all processing chains.

@@ -1,0 +1,12 @@
+\section{Discussion and Limitations}
+\paragraph{What the second processor receives.}
+The direct and paired Dev comparisons suggest that a controller trained on degraded material can overcorrect an already restored signal. In particular, V5 adjusts band energies internally before any additional processor runs. A comparison between the full systems cannot identify which internal step accounts for a subsequent loss. Testing the same D032 weights directly on the degraded Final Test inputs would help separate the role of the upstream restorer.
+
+\paragraph{Limits of local supervision.}
+V4 evaluates a phase change at fixed magnitude. V5 measures the benefit of $s$ over $x$, which can overstate its benefit over an already effective filter. Events within the same half-second band share one estimate before interpolation. Differences between V4 and V5 also include the training sets and refinement steps. On reverberant clips, the mean PQ difference of V5 versus V4 was positive, but its interval $[-0.0043,0.0644]$ includes zero.
+
+\paragraph{What the scores miss.}
+Averaging channels can conceal stereo collapse. The clipping criterion measures spectral flatness, so BP1 can change the score by altering quiet passages without recovering clipped peaks. Passing on average can also hide failures on specific combinations. For the 55 Triple cases with punch degradation, the V5 error increase reached 22.07\% of input error.
+
+\paragraph{Scope.}
+Both hybrid models still run SonicMaster on the whole recording. We tested simulated degradations of one excerpt per song. Metadata checks cannot exclude every overlap with training audio. The intervals quantify variation across songs and omit training variation. A blind, level-matched listening test on real recordings would help establish which trade-offs listeners prefer.
