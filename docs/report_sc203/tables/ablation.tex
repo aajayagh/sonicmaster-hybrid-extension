@@ -1,0 +1,28 @@
+\begin{table}[!tbp]
+\caption{Selected inference ablations on 1,700 clips. $K_{\rm out}$ denotes output-first KL scaled by 1,000, separate from the main panel. PQ-R uses 645 reverberant clips. Pass counts criteria met out of 15. Basic fusion omits both refinements.}
+\label{tab:ablation}\centering\small
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
+Setting & SSIM $\uparrow$ & $K_{\rm out}\downarrow$ & PQ $\uparrow$ & PQ-R $\uparrow$ & Pass\\
+\midrule
+\textbf{Full V4} & \textbf{0.7709} & \textbf{1.4390} & \textbf{7.4562} & \textbf{7.0227} & \textbf{13/15}\\
+Fixed weight 0.5 & 0.7346 & 1.3255 & 7.3044 & 6.6998 & 13/15\\
+No magnitude coupling & 0.7788 & 1.5223 & 7.3402 & 6.7243 & 13/15\\
+Filtered phase only & 0.7826 & 1.4752 & 7.2672 & 6.5521 & 13/15\\
+No residual & 0.7717 & 1.4416 & 7.4619 & 7.0253 & 13/15\\
+\midrule
+\textbf{Full V5 B} & \textbf{0.7541} & \textbf{1.3723} & \textbf{7.4480} & \textbf{7.0522} & \textbf{15/15}\\
+Fixed weight 0.5 & 0.7086 & 1.2361 & 7.3271 & 6.7888 & 14/15\\
+Global mean & 0.7624 & 1.3839 & 7.4026 & 6.9580 & 15/15\\
+Time only & 0.7594 & 1.3754 & 7.4110 & 6.9843 & 15/15\\
+Frequency only & 0.7576 & 1.3870 & 7.4414 & 7.0306 & 15/15\\
+No magnitude coupling & 0.7776 & 1.4637 & 7.2258 & 6.4959 & 14/15\\
+Filtered phase only & 0.7651 & 1.3790 & 7.2720 & 6.6037 & 14/15\\
+No residual & 0.7542 & 1.3735 & 7.4486 & 7.0526 & 15/15\\
+Complex interpolation & 0.7543 & 1.5049 & 7.4012 & 6.9944 & 12/15\\
+\addlinespace
+Basic fusion & 0.7516 & 1.4446 & 7.4495 & 7.0484 & 14/15\\
+Basic fusion + EnvA0 & 0.7545 & 1.3739 & 7.4479 & 7.0517 & 14/15\\
+Basic fusion + BP1 & 0.7513 & 1.4428 & 7.4496 & 7.0490 & 15/15\\
+\bottomrule\end{tabular*}
+\end{table}

@@ -22,7 +22,6 @@
 \newcommand{\best}[1]{\textbf{#1}}
 \setlength{\emergencystretch}{1em}
 \input{team}
-\input{measurements}
 \begin{document}
 \maketitle
 \input{sections/abstract}
@@ -31,11 +30,8 @@
 \input{sections/approach}
 \input{sections/experiments}
 \input{sections/results}
-\input{sections/final_test}
-\input{sections/reverb}
 \input{sections/discussion}
 \input{sections/conclusion}
-\clearpage
 \bibliographystyle{splncs04}
 \begingroup
 \raggedright
@@ -46,11 +42,5 @@
 \appendix
 \renewcommand{\theHsection}{appendix.\Alph{section}}
 \input{sections/hybrid-evidence}
-\clearpage
-\section{Development Experiments}\label{sec:devdetails}
-\input{sections/paired}
-\input{sections/extension}
-\input{sections/four}
-\input{sections/d032}
-\input{sections/v5_dev}
+\input{sections/dev-summary}
 \end{document}

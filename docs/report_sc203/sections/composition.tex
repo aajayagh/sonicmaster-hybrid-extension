@@ -1,34 +1,13 @@
 \subsection{Composition and Controls}\label{sec:composition}
-V3 selects one restoration for an entire excerpt. V4 and V5 instead vary the contribution of SonicMaster across time and frequency. All three can change the spectral balance. Does a processor trained on degraded music still help after these changes? We apply the same weights independently to each restoration (Fig.~\ref{fig:architecture}). Each processor estimates its controls from the waveform it receives.
+Each hybrid restorer already changes the spectral balance. To test whether subsequent mastering still helps, we process a copy of each output $z_i$ and compare it with the original $z_i$ on the same clip. We apply the same weights independently to each signal and recompute controls for that signal.
 
 \paragraph{Equalization and mastering.}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/221703ec62f328a5a4dd6a60f64f061a2ff8a354/hyb_Dbranch_handoff/src/eq_m2.py}{D028 processor}~\cite{drecord} applies two 32-band equalizers to one waveform $z$ at a time. Both use 4,096-point spectra with a hop of 1,024 samples. One controller estimates a single set of gains across the excerpt. The other uses a moving average over nine frames to follow local changes. Both attenuate positive gains when little energy is present in a band. They share gains across the stereo channels.
-
-In the initial paired study, the implementation calls the full-strength operation \eqm{}. If $E_g$ and $E_t$ denote the global and time-varying equalizers, respectively, the two compositions are
-\begin{align}
- e(z)&=\tfrac12\big(E_g(z)+E_t(z)\big), &
- F(z)&=M\big(e(z)\,;\,h(e(z))\big),\label{eq:eqm}\\
- y_3&=F(z_3), & y_4&=F(z_4).
-\end{align}
-Only the two equalizer outputs derived from the same $z$ enter the average. The master controller $h$ uses 99 features of the equalized waveform to predict seven controls. These adjust overall gain, envelope, transients, stereo side gain and three spectral gains. The mastering operator $M$ applies them across the excerpt. All settings depend on the current waveform, so identical weights can yield different corrections on V3 and V4.
-
-\paragraph{Strength ablation.}
-The earlier D028A study selected a half-strength setting on its own calibration split~\cite{drecord}. We evaluate it separately. For each original $z$, we compute
-\begin{equation}
- v=z+\tfrac12(e(z)-z),\qquad F_{1/2}(z)=M\big(v\,;\,\tfrac12 h(v)\big).
- \label{eq:half}
+We first apply the D028 processor~\cite{drecord} to degraded audio and to restored audio. It averages a global and a time-varying 32-band equalizer, then predicts seven mastering controls from that average. With $e(z)$ denoting the average, $h$ the controller and $M$ the mastering operator, the strength experiment uses
+\begin{equation}\label{eq:strength}
+ v_\alpha=z+\alpha(e(z)-z),\qquad
+ F_\alpha(z)=M(v_\alpha,\alpha h(v_\alpha)).
 \end{equation}
-This halves the equalization correction and estimates new controls on $v$ before scaling them. Both settings start from the same unmastered signal. We also apply each setting directly to $x$ to measure how the input to the controller affects the result.
+We compare full strength ($\alpha=1$) with half strength ($\alpha=0.5$). This changes the signal received by the controller as well as the magnitude of its corrections. We also test EQ alone and a chain with waveform residual preservation (WRP). WRP adds decoder corrections to a waveform before mastering. It is distinct from the complex residual $R$ in Eq.~\eqref{eq:polar}.
 
-\paragraph{Other processing chains.}
-For $z\in\{z_3,z_4\}$, \texttt{EQ32} returns $E_g(z)$ and \texttt{EQ\_BLEND} returns $e(z)$ from Eq.~\eqref{eq:eqm}. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/fd2a9fcb26ba9fb11d551dd10f78c30a7465b953/hyb_Dbranch_handoff/workers/D028B_worker.py#L2823-L2828}{D028B implementation} of \texttt{EQ100\_LEVEL\_DYN} applies gain, envelope and transient controls to $e(z)$. It sets the side and spectral gains to zero. Full-strength \eqm{} uses all seven controls.
-
-\paragraph{Waveform residual preservation (WRP).}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/workers/D028A_worker.py#L2450-L2474}{D028A adapters} supply two corrections relative to the native KVAE decoder. The first, $r_f$, weights three frequency bands of the flow-conditioned \texttt{R3\_WAVE} residual. The second, $r_k$, scales the \texttt{KVAE\_ONLY\_ADAPTER} residual by 1.25. The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/workers/D028A_worker.py#L2669-L2681}{D028A mix} is $z+0.50r_f+0.25r_k$. We then apply both equalizers at 75\% strength, average their outputs and apply all seven M2 controls at 75\%.
-
-\paragraph{Full clips.}
-We extend the ten-second D028A procedure using the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/28f7b1dd93b426d57a91625b97adf9aef08e6e09/hyb_Dbranch_handoff/notebooks/training_and_prior/SonicMaster_D014A_WRP_Full90s.ipynb}{D014A windowing scheme}. We combine 14 four-second windows per clip with two-second hops and cosine crossfades. Each window uses ten Euler steps, guidance 1, seed 0 and the SonicMaster prompt “Master this track for me, please.” We remove 2,040 frames of right padding after overlap-add, before splitting bands, equalization, mastering and scoring.
-
-
-\paragraph{D032 with a duplicated input.}
-The D032 model normally takes a waveform and a second version processed by EQ/M2~\cite{d032record}. We modified this inference procedure. For each window of a restoration, we fed its central ten seconds to both audio inputs and kept the eight context features. We loaded checkpoints C, A and B separately into the same \texttt{Inverse31} architecture. Each checkpoint processed V3 and V4 independently. Under the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/58cb4931d434e0e36133cd91b0337f6e5d5de82e/D032_and_best_friends/D032_HANDOFF/D032_RUNTIME/README_VI.md#L12-L15}{training protocol}, A continued training from D031\_C, B added a loss relative to two baselines and C used gradient projection (PCGrad). We compare with the same $z_i$ used at both inputs.
+\paragraph{Learned correction after fusion.}
+D032~\cite{d032record} normally receives a waveform and a second version processed by EQ/M2. To isolate the effect of adding D032, we duplicate the same restoration at both audio inputs, retain the eight context features and omit EQ/M2. We use reflected padding outside the 30-second grid and reconstruct the output by overlap-add. In the Final Test both D032 checkpoints process V4. V5 B enters that comparison with its internal refinements only.

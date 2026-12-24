@@ -12,38 +12,27 @@ V1 uses a soft mask to control this branch in vocal passages. Subtraction can ca
 If $s$ contains more treble than $x$, we can estimate an equalization curve from the pair and apply it to the recording. V2 follows this approach with equalization, dynamics, stereo and loudness matching~\cite{v2record}. The use of the original waveform helps retain timing, but equalization alone cannot separate reverberation from direct sound or reconstruct missing peaks. V2 uses degradation labels to decide when to return $s$ instead. We next asked whether the signals themselves could support that decision.
 
 \subsubsection{V3 --- Blind hybrid restoration.}
-The V3 router receives $(x,s)$ without the prompt or degradation label. The prompt can still affect its decision through $s$.
-V3 first checks the level difference between the two signals. If the check permits fitting, V3 matches the root mean square (RMS) level of the input to the teacher. A long-term spectral comparison initializes two shelving filters and six peaking filters. For the eight gains $g$, V3 minimizes an absolute error in log power, a divergence between Mel spectra and a gain penalty,
-\begin{equation}
-  J = J_{\rm spec}+10J_{\rm Mel}+0.01\lVert g\rVert_1.
-\end{equation}
-The \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/biquad_eq.py}{fitting code} weights absolute differences in decibels across frequency bins. For $J_{\rm Mel}$, we divide each 128-band Mel spectrum in decibels by ten and apply softmax across bands. We then compute the KL divergence from the teacher to the equalized signal. The evaluation score in Sect.~\ref{sec:metrics} uses a different normalization.
-
-We optimize center frequencies, gains and quality factors in 250 Adam steps at a learning rate of 0.05, with gains bounded by $\pm18$\,dB. V3 applies a minimum-phase filter, then matches dynamics, stereo width and loudness to the teacher.
-
-For a missing band, the path changes. V3 estimates a frequency mask from the input and teacher spectra. If more than 12\% of bins up to 16\,kHz have a mask below 0.25, V3 fits the equalizer with frequency weights and takes the missing content from the teacher through a complementary spectral crossover.
+V3~\cite{v3record} receives $(x,s)$ without the label or prompt, although the prompt influences $s$. If the teacher exceeds the input RMS by more than 24\,dB, V3 returns $s$. Otherwise it matches levels and fits eight minimum-phase equalizer bands to the teacher using log-power error, Mel divergence and a gain penalty. It then matches dynamics, stereo width and loudness. A complementary crossover supplies missing bands from $s$.
 
 \paragraph{Acceptance check.}
-Let $p$ be the V3 candidate. The V3-Blind rule~\cite{v3record} compares $p$ with $s$. If the teacher's RMS exceeds the input's by more than 24\,dB, V3 skips the fit and sets $b=0$. Otherwise, the \href{https://github.com/aajayagh/sonicmaster-hybrid-extension/blob/2b500eaad/scripts/extension/blind_router.py}{V3 implementation} computes the scaled Mel divergence $d_K$ from $s$ to $p$ and the Euclidean distance $d_M$ between their normalized modulation spectra. The decision is
-\begin{equation}
-  b=\mathbf{1}\{ \text{guard clear},\ d_K\leq 1,\ d_M\leq 0.08 \}.
-  \label{eq:gate}
+Let $p$ be the DSP candidate. V3 compares $p$ with $s$ through a scaled Mel divergence $d_K$ and the Euclidean distance $d_M$ between normalized modulation spectra. It accepts $p$ only if both discrepancies are small,
+\begin{equation}\label{eq:gate}
+ z_3=\begin{cases}
+ p & \text{if the level check passes, }d_K\leq 1\text{ and }d_M\leq 0.08,\\
+ s & \text{otherwise.}
+ \end{cases}
 \end{equation}
-When $b=1$, V3 returns the fitted waveform $z_3=p$. Otherwise it returns the frozen teacher $z_3=s$. To compare temporal modulation we discard the DC term, retain the next 31 coefficients, average their magnitudes over frequency bins and normalize the two vectors.
-
-
-This choice applies to the whole excerpt. If a drum attack is intact but its decay is obscured by reverberation, the router cannot preserve the attack from one source and use the decay from the other. We therefore learn a local decision.
+This decision applies to the whole excerpt. A drum attack and its reverberant tail may call for different choices, motivating local fusion.
 
 \subsubsection{V4 --- Learning the benefit of phase replacement.}
-We replace the DSP chain with a predictive filter and ask whether switching from its phase to the generated phase brings the local envelope closer to the reference.
+We replace the DSP chain with a predictive filter. To decide where to use generated phase, we measure how a phase change affects the local envelope.
 
 \paragraph{Predictive filter.}
-We align a copy of $s$ to $x$ by cross-correlation within $\pm512$ samples, zero-pad the exposed ends and normalize levels~\cite{v4record}. We compute mid/side short-time Fourier transforms (STFTs) $X$ and $S$ with a 2,048-sample window and a 512-sample hop. The filter encodes 24 bands into 64-dimensional vectors. Four blocks alternate self-attention across bands and bidirectional gated recurrent units over time. From their hidden states $h$, a decoder predicts complex $2\times2$ matrices that filter the two channels over nine frames,
+We align $s$ to $x$ by cross-correlation within $\pm512$ samples, zero-pad the exposed ends and normalize levels~\cite{v4record}. We compute mid/side short-time Fourier transforms (STFTs) $X,S$ with a 2,048-sample window and a 512-sample hop. The decoder predicts complex $2\times2$ filters $W$, a magnitude weight $g$ and a complex residual $R$. The two-channel prediction is
 \begin{equation}\label{eq:filter}
  P_{t,f}=X_{t,f}+\sum_{k\in\mathcal K}W_{t,f,k}X_{t+k,f},
  \qquad \mathcal K=\{-18,-12,-8,-5,-3,-2,-1,0,1\}.
 \end{equation}
-The decoder also predicts a magnitude weight $g$ and a complex residual $R$.
 
 \paragraph{Magnitude and phase fusion.}
 Direct interpolation of complex coefficients can attenuate partials when their phases disagree. We interpolate magnitudes separately from phase directions. For $U_Z=Z/\sqrt{|Z|^2+\epsilon}$, phase weight $u$ and magnitude weight $m$, we use
@@ -53,7 +42,7 @@ Direct interpolation of complex coefficients can attenuate partials when their p
  \widehat Z&=A(m)\frac{v(u)}{\sqrt{|v(u)|^2+10^{-6}}}+\rho R .
 \end{aligned}
 \end{equation}
-The filtered magnitude can retain energy from a reverberant tail even after phase replacement. Increasing $u$ therefore also increases the weight on $|S|$ and reduces the residual contribution,
+A reverberant tail can persist in $|P|$. We therefore couple magnitude and residual to the phase weight,
 \begin{equation}\label{eq:v4}
 m_4(u)=1-(1-g)(1-\gamma_f u)(1-w),\qquad
 \rho_4(u)=(1-u)(1-w).
@@ -75,10 +64,10 @@ We divide each signal into half-second windows and four bands with boundaries at
  \eta=\frac{d_P-d_S}{d_P+d_S+\epsilon},\qquad
  u_4^\star=\sigma\!\left(\frac{\eta+0.073}{0.05}\right).
 \end{equation}
-We selected the offset on development data to favor generated phase when the errors are close.
+We chose the offset on development data to favor generated phase when errors are similar.
 
 \paragraph{Learning and applying the weights.}
-A local head combines 64 hidden features from $h$ and six acoustic features from $(x,s)$ to estimate a score $q_i^0$ per cell $i$. We train this head against $u_i^\star=u_{4,i}^\star$ with weighted binary cross-entropy and temporal smoothing,
+A local head estimates a score $q_i^0$ for each cell $i$. We train it against $u_i^\star=u_{4,i}^\star$ with weighted binary cross-entropy and temporal smoothing,
 \begin{equation}\label{eq:loss}
  \mathcal L_u=\frac{\sum_i w_i\,\mathrm{BCE}(q_i^0,u_i^\star)}{\sum_i w_i+\epsilon}
  +0.05\,\overline{|\Delta_t q^0|}.

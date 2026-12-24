@@ -1,13 +1,6 @@
 \section{Introduction}
-A drum attack may be intact even when reverberation obscures its decay. In the same recording, some bass notes may be too quiet while the upper harmonics of a guitar are missing altogether. A gain adjustment can bring back weak bass. It cannot recreate harmonics in an empty band. These examples raise a central question for music restoration. Which parts of a recording should be preserved, and which should be regenerated?
+A drum attack may be intact even when reverberation obscures its decay. In the same recording, bass notes may be too quiet while the upper harmonics of a guitar are missing. Gain can bring back weak bass, but it cannot recreate harmonics in an empty band. Which parts of the recording should we preserve, and which should we regenerate?
 
-SonicMaster~\cite{sonicmaster} edits a latent representation of the entire recording in response to a text prompt. Its decoder can supply missing information, but reconstruction can also change passages that need little correction. We investigate how a restorer can retain detail from the original waveform while using the generated signal where it is helpful.
+SonicMaster~\cite{sonicmaster} edits a latent representation of the whole recording in response to a text prompt. Its decoder can supply missing information, but reconstruction may also change passages that need little correction. We investigate whether a restorer can retain the original detail in those passages and use the generated signal where it helps.
 
-This decision also affects subsequent mastering. A processor trained to correct degraded recordings may encounter a very different spectral balance after a hybrid restorer has already applied its own corrections. An additional equalizer might remove a remaining imbalance or amplify a change the restorer has already made. We therefore compare each processed signal with the exact restoration that entered the processor.
-
-We organize the study around three questions.
-\begin{enumerate}
-\item Which changes can be made directly to a degraded waveform using learned signal controls?
-\item How does selecting one waveform for an entire excerpt compare with learning local weights for magnitude, phase and residual synthesis?
-\item Does applying an additional correction to a restored waveform improve spectral fidelity and predicted production quality together?
-\end{enumerate}
+We compare direct correction, clip-level selection and local fusion. We then test whether mastering still helps by comparing each hybrid output before and after the same processor.

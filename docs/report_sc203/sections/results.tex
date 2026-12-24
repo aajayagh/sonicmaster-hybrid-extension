@@ -1,39 +1,44 @@
 \section{Results and Analysis}
 \input{sections/nhat-results}
-\subsection{Hybrid Restoration}\label{sec:hybridresults}
+\subsection{Overall Restoration Performance}\label{sec:hybridresults}
 \input{tables/final_test}
-Table~\ref{tab:final} presents the complete Final Test panel. We first compare the original restorers, then examine what changes when we apply a second processor.
+Table~\ref{tab:final} compares the seven systems on the same test cases. SonicMaster A0 achieved the lowest Mel-KL and highest PQ. V3 retained the DSP candidate on 933 clips and returned A0 on 767. Both local models exceeded V3 in mean Mel-SSIM and PQ, although this comparison also changes the predictive filter.
 
-\paragraph{From selection to local fusion.}
-A0 achieved the lowest $K$ and highest PQ, V4 the highest $S$ among restorers and V5 B the lowest FAD. V3 chose DSP in 933 cases and returned A0 in 767. Both V3 and V4 increased mean $S$ over A0 on all 50 songs, while their overall PQ fell by 0.122524 and 0.052535, respectively. Among the seven systems, the degraded input had the highest $S$ overall. On the 50 stereo-only cases, $S$ reached 0.999959 even though the two channels had become identical. Averaging channels before spectral comparison hides this loss.
+Among the restorers V4 achieved the highest Mel-SSIM in every group. V5 B reduced overall FAD by 7.32\% relative to V4 and 33.21\% relative to A0. Its PQ difference from V4 was $-0.0084$ (95\% interval $[-0.0235,0.0061]$), leaving the direction uncertain. Relative to A0 the difference was $-0.0609$ ($[-0.1049,-0.0193]$).
 
+\subsection{Effect of Integration}\label{sec:integration}
+\paragraph{Development comparisons.}
+On degraded input, full-strength \eqm{} raised mean Mel-SSIM by 0.0040 and reduced scaled Mel-KL by 0.6483. After each of seven initial restorers the same controller lowered Mel-SSIM and increased Mel-KL. Halving the strength reduced both losses. On V5 B none of the six post-processing settings improved all three development means (Appendix~\ref{sec:devdetails}).
 
-Both local models surpassed V3 in mean Mel-SSIM and PQ. Since the predictive path also changed between versions, this comparison alone cannot establish the effect of replacing clip-level selection with local fusion. We examine that question within each model below.
+\paragraph{Generalization to new songs.}
+Adding D032 B or C to V4 reduced $K$ by 0.0354 or 0.0416, respectively, but decreased PQ by 0.0163 or 0.0166. All four paired intervals excluded zero. The small Mel-SSIM gains observed on Dev reversed sign on the Final Test, with intervals spanning zero. Only V4 received D032 in the Final Test.
+
+\subsection{Degradation Count and Reverberation}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/final_test.pdf}
+\caption{V5 B minus V4 on the Final Test. Diamonds show overall differences and circles show group differences. Bars give paired 95\% intervals. Arrows indicate the favorable direction.}
+\label{fig:final}
+\end{figure}
+\paragraph{Single and combined effects.}
+Compared with V4, V5 B lost 0.0199 PQ points on Single and gained 0.0396 on Triple (Fig.~\ref{fig:final}). On Triple it exceeded V4 in mean PQ on 33 of 50 songs but exceeded A0 on only one.
+
+\input{tables/reverb}
+\paragraph{Role of reverberation.}
+Reverberant cases account for 200/950 Single, 223/500 Double and 222/250 Triple clips. Among these cases V5 B trailed A0 in PQ by 0.242, 0.256 and 0.242, respectively. The similar gaps suggest that group composition matters. Only 28 Triple cases lacked reverberation, limiting conclusions about degradation count alone.
+
+Table~\ref{tab:reverb} uses paired song draws. On reverberant clips the V5 advantage over V4 in PQ was uncertain (95\% interval $[-0.0043,0.0644]$). Adding D032 B to V4 reduced $K$ in both groups, but the PQ loss was larger with reverberation. This exploratory contrast is descriptive because the groups also differ in their other effects.
 
 \paragraph{Attribute errors.}
-V5 passed all 15 criteria in Eq.~\eqref{eq:guard}, while V4 passed 13. The V4 increases on punch and clipping were 11.65\% and 8.45\% of the corresponding input errors. V5 reduced errors relative to A0 for 16 of the 19 effects. V4 had the lowest modulation spectrum distance on all four reverberation types (Table~\ref{tab:attributes}).
+V5 B reduced errors relative to A0 on 16 of 19 effects and passed all 15 criteria in Eq.~\eqref{eq:guard}. V4 passed 13, with increases of 11.65\% and 8.45\% of input error on punch and clipping. V4 had the lowest modulation spectrum distance on all four reverberation types (Table~\ref{tab:attributes}).
 
-\subsection{Ablation Studies of V4 and V5}
-\input{tables/hybrid-short}
-\paragraph{What matters for reverberation?}
-Retaining only the phase of $P$ reduced PQ on reverberant clips by 0.471 for V4 and 0.449 for V5 (Table~\ref{tab:short}). Removing utility from V5 magnitude interpolation reduced it by 0.556. The contribution of the generated signal therefore extends beyond phase replacement.
+\subsection{Ablation Studies}
+\input{tables/ablation}
+\paragraph{Magnitude and phase.}
+Keeping only the filtered phase reduced reverberant PQ by 0.471 for V4 and 0.449 for V5 (Table~\ref{tab:ablation}). Removing the magnitude coupling in V5 cost 0.556 points. Complex interpolation achieved a slightly lower FAD than V5 B (0.1156 versus 0.1178) but missed three attribute thresholds.
 
-\paragraph{Resolution and residual.}
-Replacing V5's local map with a single mean reduced overall PQ by 0.045. Retaining only frequency variation reduced it by 0.007, compared with 0.037 when retaining only time variation. In V4 either reduction changed PQ by less than 0.004. Setting $R=0$ in V5 changed both PQ and Mel-SSIM by less than 0.001, which motivates testing a filter trained without this branch.
+\paragraph{Local decisions.}
+For V5, replacing the map by a global mean cost 0.045 PQ points. Retaining frequency variation alone cost 0.007, compared with 0.037 for time variation alone. In V4 either reduction changed PQ by less than 0.004 in supplementary tests. Removing the V5 residual changed both Mel-SSIM and PQ by less than 0.001.
 
-\paragraph{Output refinement.}
-Adding EnvA0 to the basic V5 fusion reduced output-first scaled KL from 1.445 to 1.374. Adding BP1 then changed the normalized clipping error difference from $+8.77\%$ to $-0.15\%$, while overall PQ changed by less than 0.001. Adding BP1 alone also met all 15 criteria. Appendix~\ref{app:hybrid} reports every tested variant.
-
-\subsection{Integration on Development Audio}
-\paragraph{Does equalization help after restoration?}
-On degraded input, full-strength \eqm{} raised mean Mel-SSIM by 0.0040 and reduced scaled Mel-KL by 0.6483. After each of seven initial restorers it instead lowered mean Mel-SSIM and raised Mel-KL. Halving the strength reduced both losses. Figure~\ref{fig:signals} illustrates the spectral changes. The comparison with WRP also changes the strength of the subsequent controls, so we cannot attribute the difference to WRP alone.
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\linewidth]{figures/signals.pdf}
-\caption{Top panels show the power spectral density of the input, each restoration and its full-strength \eqm{} output. Below, the difference in dB isolates what \eqm{} changed. Both columns use source 1027669, variant 1~\cite{dataset,v4record}.}
-\label{fig:signals}
-\end{figure}
-
-
-\paragraph{Further processing of V5 B.}
-All four EQ settings worsened all three development means. Of the six settings, D032 B had the largest mean increase in Mel-SSIM, 0.000462, with a 95\% interval of $[-0.000266,0.001225]$. The increase fell to 0.000003 after PCM24 export. Neither D032 B nor C improved all three means. The six settings were evaluated only on Dev, without PQ or FAD. Appendix~\ref{sec:devdetails} reports all processing chains.
+\paragraph{Refinement.}
+Adding EnvA0 to basic V5 fusion reduced output-first scaled KL from 1.445 to 1.374. Adding BP1 then brought the normalized clipping difference from $+8.77\%$ to $-0.15\%$ with a change in PQ below 0.001. BP1 alone also met all 15 criteria.

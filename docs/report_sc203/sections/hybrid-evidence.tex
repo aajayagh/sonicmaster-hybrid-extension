@@ -1,13 +1,8 @@
-\section{Supplementary Hybrid Experiments}\label{app:hybrid}
-\subsection{Selecting the DSP candidate}
-In a supplementary float32 run we forced the V3 candidate on every clip, including 164 cases that exceeded the level threshold. This control, Always DSP, can use the teacher for missing bands and differs from label-dependent V2. We compared it with a V3 replay using the same teacher audio. The router kept the candidate on 931 clips. On the other 769 clips, returning A0 increased mean PQ from 6.747 to 7.451. Overall, V3 gained 0.318 PQ points (paired 95\% interval $[0.264,0.377]$) and lost 0.089 Mel-SSIM compared with Always DSP.
-
-The supplementary A0 checksums differ from those of the main T4 panel. Per-clip A0 PQ differed by less than 0.0002 but V3 decisions differed on 26 clips, for reasons we have not established. We retain the original panel in Table~\ref{tab:final}. A VAE-only reconstruction was not measured on the full test set.
-
-\subsection{Attribute errors and model variants}
+\section{Attribute Errors and the V3 Control}\label{app:hybrid}
 \input{tables/attributes}
-Each clip contributes once per label, giving 2,700 occurrences. Units vary by row. The largest V5 increase across the 15 criteria was 1.05\% of input error on bright clips.
-\input{tables/hybrid-full}
-V4 A1 in Table~\ref{tab:fullabl} uses the original reverberation score. A2--A4 retain it wherever local utility is disabled. B2 averages over each eight-second chunk before interpolation in V4 and over the full excerpt after interpolation in V5. Time-only and frequency-only variants average over the other axis.
+Each clip contributes once per label, giving 2,700 occurrences across the 1,700 cases. Table~\ref{tab:attributes} uses the units of each effect, so errors should be compared within rows. The largest normalized V5 increase on the 15 non-reverberation effects was 1.05\% of input error on bright clips.
 
-Basic V5 fusion omits EnvA0 and BP1. B9 keeps the gated residual while interpolating complex spectra. It achieved the lowest V5 FAD but lost 0.047 PQ points and missed the airy, bright and clarity thresholds. These post hoc tests did not change the chosen system.
+\paragraph{Always DSP.}
+In a separate float32 comparison we forced V3 to return its DSP candidate, including on 164 clips that failed the level check. V2 uses labels to select a source. Always DSP keeps the candidate on every clip, though it can draw on A0 to fill missing bands. Relative to Always DSP, V3 gained 0.318 PQ points (95\% interval $[0.264,0.377]$) and lost 0.089 Mel-SSIM.
+
+The matched V3 replay kept DSP on 931 clips. Its decisions differed from the original panel on 26 clips for unresolved reasons. We retain the original V3 scores in Table~\ref{tab:final}. A VAE-only reconstruction was not scored on the full test set.

@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\caption{Selected paired Dev results on 280 clips from 40 songs. $S$ and $K$ use the main spectral protocol. $L$ measures absolute level error in dB.}
+\label{tab:devsummary}\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+System & $S\uparrow$ & $K\downarrow$ & $L\downarrow$\\
+\midrule
+Input & 0.7852 & 5.0618 & 9.0263\\
+Input + EQ\_M2 & 0.7892 & 4.4134 & 6.5390\\
+Input + EQ\_M2 (half) & 0.7883 & 4.4953 & 7.6245\\
+\midrule
+V3 & 0.7299 & 1.0565 & 2.0905\\
+V3 + EQ\_M2 & 0.7250 & 1.7936 & 2.3115\\
+V3 + EQ\_M2 (half) & 0.7283 & 1.3326 & 2.1661\\
+\midrule
+V4 & 0.8225 & 0.9064 & 2.1825\\
+V4 + EQ\_M2 & 0.8156 & 1.6569 & 2.2377\\
+V4 + EQ\_M2 (half) & 0.8197 & 1.1977 & 2.0904\\
+V4 + D032 C & 0.8229 & 0.9048 & 2.0989\\
+V4 + D032 B & 0.8229 & 0.8919 & 2.1258\\
+\midrule
+V5 B original & 0.7973 & 0.9453 & 2.0789\\
+V5 B + EQ32 25\% & 0.7968 & 1.0349 & 2.1420\\
+V5 B + EQ32 50\% & 0.7957 & 1.2005 & 2.2452\\
+V5 B + EQ32 100\% & 0.7918 & 1.7345 & 2.6045\\
+V5 B + EQ\_M2 (half) & 0.7948 & 1.2692 & 2.1723\\
+V5 B + D032 C & 0.7977 & 0.9400 & 2.1746\\
+V5 B + D032 B & 0.7978 & 0.9339 & 2.1806\\
+\bottomrule\end{tabular*}
+\end{table}
