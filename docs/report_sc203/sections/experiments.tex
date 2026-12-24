@@ -38,7 +38,6 @@ For each label $k$, Table~\ref{tab:attributes} averages the error from the clean
 \item \textbf{Spectral balance.} For xband and mic we use cosine distance between nine-band energy profiles. For the other EQ effects we measure the fraction of total energy in the target band. These bands are 20--150\,Hz for boom, 20--400\,Hz for warm, 200--500\,Hz for mud and 350--3,500\,Hz for vocal. Clarity, bright/dark and airy use energy above 4, 6 and 10\,kHz, respectively.
 \item \textbf{Reverberation.} For small, big, mix and real we measure Euclidean distance between normalized modulation spectra. We remove the mean from each STFT magnitude envelope and retain the first 20 temporal Fourier magnitudes per frequency bin.
 \end{itemize}
-\input{tables/attributes}
 \paragraph{Attribute criteria.}
 For each of the 15 non-reverberation effects, let $\bar e_k$ denote the mean error. The ablation table counts how many effects satisfy
 \begin{equation}\label{eq:guard}
@@ -48,4 +47,3 @@ An increase over SonicMaster is allowed if it is smaller than 5\% of the input e
 
 \paragraph{Scoring and uncertainty.}
 The original Final Test and Dev comparisons use floating-point outputs. The supplementary ablations use 16-bit PCM for A0, V3 and V4 and 24-bit PCM for V5. We resample songs with replacement 10,000 times (seed 203), keeping variants and systems paired and recomputing pooled FAD at each draw. Intervals are unadjusted 95\% bootstrap percentiles.
-\clearpage
