@@ -2,7 +2,7 @@
 Each hybrid restorer already changes the spectral balance. To test whether subsequent mastering still helps, we process a copy of each output $z_i$ and compare it with the original $z_i$ on the same clip. We apply the same weights independently to each signal and recompute controls for that signal.
 
 \paragraph{Equalization and mastering.}
-We first apply the D028 processor~\cite{drecord} to degraded audio and to restored audio. It averages a global and a time-varying 32-band equalizer, then predicts seven mastering controls from that average. With $e(z)$ denoting the average, $h$ the controller and $M$ the mastering operator, the strength experiment uses
+We first apply the D028 processor to degraded audio and to restored audio. It averages a global and a time-varying 32-band equalizer, then predicts seven mastering controls from that average. With $e(z)$ denoting the average, $h$ the controller and $M$ the mastering operator, the strength experiment uses
 \begin{equation}\label{eq:strength}
  v_\alpha=z+\alpha(e(z)-z),\qquad
  F_\alpha(z)=M(v_\alpha,\alpha h(v_\alpha)).
@@ -10,4 +10,4 @@ We first apply the D028 processor~\cite{drecord} to degraded audio and to restor
 We compare full strength ($\alpha=1$) with half strength ($\alpha=0.5$). This changes the signal received by the controller as well as the magnitude of its corrections. We also test EQ alone and a chain with waveform residual preservation (WRP). WRP adds decoder corrections to a waveform before mastering. It is distinct from the complex residual $R$ in Eq.~\eqref{eq:polar}.
 
 \paragraph{Learned correction after fusion.}
-D032~\cite{d032record} normally receives a waveform and a second version processed by EQ/M2. To isolate the effect of adding D032, we duplicate the same restoration at both audio inputs, retain the eight context features and omit EQ/M2. We use reflected padding outside the 30-second grid and reconstruct the output by overlap-add. In the Final Test both D032 checkpoints process V4. V5 B enters that comparison with its internal refinements only.
+D032 normally receives a waveform and a second version processed by EQ/M2. To isolate the effect of adding D032, we duplicate the same restoration at both audio inputs, retain the eight context features and omit EQ/M2. We use reflected padding outside the 30-second grid and reconstruct the output by overlap-add. In the Final Test both D032 checkpoints process V4. V5 B enters that comparison with its internal refinements only.

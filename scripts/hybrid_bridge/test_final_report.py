@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 
 import numpy as np
 
-from .final_report import DATA, GROUPS, METHODS, METRICS, ROOT, build, rows
+from .final_report import DATA, GROUPS, METHODS, METRICS, ROOT, build, rows, table, vae_controls
 
 
 def test_trial_membership_and_rollups():
@@ -111,3 +111,17 @@ def test_replays_and_report(tmp_path):
         tex = ROOT / "docs/report_sc203/tables" / filename
         assert tex.read_bytes() == (tmp_path / filename).read_bytes()
     assert (tmp_path / "final_test.pdf").read_bytes().startswith(b"%PDF")
+
+
+def test_vae_is_an_unranked_control():
+    controls = vae_controls()
+    assert "vae" not in METHODS and len(METHODS) == 7
+    rendered = table().splitlines()
+    assert len([line for line in rendered if " & VAE round trip & " in line]) == 4
+    for group, n in GROUPS.items():
+        control = controls[group]
+        assert int(control["n"]) == n and int(control["songs"]) == 50
+        pos = next(i for i, line in enumerate(rendered) if line.startswith(group.title() + " & Input & "))
+        values = " & ".join(f"{float(control[k]):.6f}" for k in METRICS)
+        assert rendered[pos+1] == f"({n:,}) & VAE round trip & " + values + r"\\"
+        assert " & SonicMaster A0 & " in rendered[pos+2]

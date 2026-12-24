@@ -2,19 +2,24 @@
 \input{sections/nhat-results}
 \subsection{Overall Restoration Performance}\label{sec:hybridresults}
 \input{tables/final_test}
-Table~\ref{tab:final} compares the seven systems on the same test cases. SonicMaster A0 achieved the lowest Mel-KL and highest PQ. V3 retained the DSP candidate on 933 clips and returned A0 on 767. Both local models exceeded V3 in mean Mel-SSIM and PQ, although this comparison also changes the predictive filter.
+\paragraph{What changes during VAE reconstruction?}
+The VAE round trip reduced Mel-SSIM against the clean reference on every clip (Table~\ref{tab:final}). The mean decrease was 0.2241 (95\% interval $[0.2142,0.2339]$). Mel-KL decreased slightly, while predicted production quality fell from 6.854 to 6.701 and FAD-CLAP rose from 0.196 to 0.328. The VAE met only the compression and volume criteria (2/15). These changes include limiting and quantization, so they cannot isolate codec error in the full system.
 
-Among the restorers V4 achieved the highest Mel-SSIM in every group. V5 B reduced overall FAD by 7.32\% relative to V4 and 33.21\% relative to A0. Its PQ difference from V4 was $-0.0084$ (95\% interval $[-0.0235,0.0061]$), leaving the direction uncertain. Relative to A0 the difference was $-0.0609$ ($[-0.1049,-0.0193]$).
+\paragraph{Restoration systems.}
+SonicMaster A0 achieved the lowest Mel-KL and highest predicted production quality (PQ). V3 retained the DSP candidate on 933 clips and returned A0 on 767. Both local models exceeded V3 in mean Mel-SSIM and PQ, though the filter also changed.
 
+Among the restorers V4 achieved the highest Mel-SSIM in every group. V5 B reduced overall FAD-CLAP by 7.32\% relative to V4 and 33.21\% relative to A0. Its PQ difference from V4 was $-0.0084$ (95\% interval $[-0.0235,0.0061]$), leaving the direction uncertain. Relative to A0 the difference was $-0.0609$ ($[-0.1049,-0.0193]$).
+
+\input{sections/hybrid-evidence}
 \subsection{Effect of Integration}\label{sec:integration}
 \paragraph{Development comparisons.}
 On degraded input, full-strength \eqm{} raised mean Mel-SSIM by 0.0040 and reduced scaled Mel-KL by 0.6483. After each of seven initial restorers the same controller lowered Mel-SSIM and increased Mel-KL. Halving the strength reduced both losses. On V5 B none of the six post-processing settings improved all three development means (Appendix~\ref{sec:devdetails}).
 
 \paragraph{Generalization to new songs.}
-Adding D032 B or C to V4 reduced $K$ by 0.0354 or 0.0416, respectively, but decreased PQ by 0.0163 or 0.0166. All four paired intervals excluded zero. The small Mel-SSIM gains observed on Dev reversed sign on the Final Test, with intervals spanning zero. Only V4 received D032 in the Final Test.
+Adding D032 B or C to V4 reduced scaled Mel-KL by 0.0354 or 0.0416, respectively, but decreased PQ by 0.0163 or 0.0166. All four paired intervals excluded zero. The small Mel-SSIM gains observed on Dev reversed sign on the Final Test, with intervals spanning zero. Only V4 received D032 in the Final Test.
 
 \subsection{Degradation Count and Reverberation}
-\begin{figure}[tbp]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=\linewidth]{figures/final_test.pdf}
 \caption{V5 B minus V4 on the Final Test. Diamonds show overall differences and circles show group differences. Bars give paired 95\% intervals. Arrows indicate the favorable direction.}
@@ -27,7 +32,7 @@ Compared with V4, V5 B lost 0.0199 PQ points on Single and gained 0.0396 on Trip
 \paragraph{Role of reverberation.}
 Reverberant cases account for 200/950 Single, 223/500 Double and 222/250 Triple clips. Among these cases V5 B trailed A0 in PQ by 0.242, 0.256 and 0.242, respectively. The similar gaps suggest that group composition matters. Only 28 Triple cases lacked reverberation, limiting conclusions about degradation count alone.
 
-Table~\ref{tab:reverb} uses paired song draws. On reverberant clips the V5 advantage over V4 in PQ was uncertain (95\% interval $[-0.0043,0.0644]$). Adding D032 B to V4 reduced $K$ in both groups, but the PQ loss was larger with reverberation. This exploratory contrast is descriptive because the groups also differ in their other effects.
+Table~\ref{tab:reverb} uses paired song draws. On reverberant clips the V5 advantage over V4 in PQ was uncertain (95\% interval $[-0.0043,0.0644]$). Adding D032 B to V4 reduced scaled Mel-KL in both groups, but the PQ loss was larger with reverberation. This exploratory contrast is descriptive because the groups also differ in their other effects.
 
 \paragraph{Attribute errors.}
 V5 B reduced errors relative to A0 on 16 of 19 effects and passed all 15 criteria in Eq.~\eqref{eq:guard}. V4 passed 13, with increases of 11.65\% and 8.45\% of input error on punch and clipping. V4 had the lowest modulation spectrum distance on all four reverberation types (Table~\ref{tab:attributes}).
@@ -41,4 +46,4 @@ Keeping only the filtered phase reduced reverberant PQ by 0.471 for V4 and 0.449
 For V5, replacing the map by a global mean cost 0.045 PQ points. Retaining frequency variation alone cost 0.007, compared with 0.037 for time variation alone. In V4 either reduction changed PQ by less than 0.004 in supplementary tests. Removing the V5 residual changed both Mel-SSIM and PQ by less than 0.001.
 
 \paragraph{Refinement.}
-Adding EnvA0 to basic V5 fusion reduced output-first scaled KL from 1.445 to 1.374. Adding BP1 then brought the normalized clipping difference from $+8.77\%$ to $-0.15\%$ with a change in PQ below 0.001. BP1 alone also met all 15 criteria.
+Adding EnvA0 to basic V5 fusion reduced output-first scaled Mel-KL from 1.445 to 1.374. Adding BP1 then brought the normalized clipping difference from $+8.77\%$ to $-0.15\%$ with a change in PQ below 0.001. BP1 alone also met all 15 criteria.

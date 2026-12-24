@@ -1,23 +1,51 @@
 \section{Experimental Setup}
 \subsection{Data and Splits}
-We split the SonicMaster Dataset~\cite{dataset,sonicmaster} by song, keeping all seven variants together. For V4 we divide 800 songs from the official test partition into 400 training, 80 validation, 40 exploratory development (Dev) and 280 confirmation songs. For V5 we use 500 other songs from the official validation partition, with 420 for training and 80 for validation. The 1,960 confirmation clips informed model development. The 280 Dev clips from 40 songs support paired integration experiments. The D028 controllers were developed separately on Restoration64, drawn from the Song Describer Dataset~\cite{songdescriber,drecord}.
+We split the SonicMaster Dataset~\cite{dataset,sonicmaster} by song, keeping all seven variants together. For V4 we divide 800 songs from the official test partition into 400 training, 80 validation, 40 exploratory development (Dev) and 280 confirmation songs. For V5 we use 500 other songs from the official validation partition, with 420 for training and 80 for validation. The 1,960 confirmation clips informed model development. The 280 Dev clips from 40 songs support paired integration experiments. The D028 controllers were developed separately on Restoration64, drawn from the Song Describer Dataset~\cite{songdescriber}.
 
 \paragraph{Final Test.}
-We extract seconds 15--45 of each of the 50 MUSDB18-HQ test mixtures~\cite{musdbhq}. Each excerpt yields 19 single, ten double and five triple degradations, for 1,700 clips. Every multi-effect case includes an EQ change. We fixed the seven systems before evaluation and used no Final Test scores for checkpoint selection. Only A0 receives the task prompt. It uses ten Euler steps, guidance 1 and seed 0. V3, V4 and V5 share its output.
+We extract seconds 15--45 of each of the 50 MUSDB18-HQ test mixtures~\cite{musdbhq}. Each excerpt yields 19 single, ten double and five triple degradations, for 1,700 clips. Every multi-effect case includes an EQ change. We fixed the six restorers and the input control before testing. We used no test scores for checkpoint selection. Only A0 receives the task prompt. It uses ten Euler steps, guidance 1 and seed 0. V3, V4 and V5 share its output.
+
+\paragraph{VAE reconstruction control.}
+After the main evaluation, we passed each degraded input through the Oobleck variational autoencoder (VAE) alone. We decoded the posterior mode in single precision without a prompt or flow matching, bounded the output to $[-1,1]$ and stored it as 16-bit PCM. This measures the full reconstruction and export path on degraded audio.
 
 \subsection{Implementation and Training}
 The predictive filter encodes 24 bands into 64-dimensional vectors. Four blocks alternate attention across bands with bidirectional recurrent units over time. The V4 head combines 64 hidden features and six acoustic features from $(x,s)$. V5 projects 28 envelope, spectral, phase and stereo features to 64 dimensions, applies temporal convolutions with dilations 1 and 2 and combines four bands.
 
 We train on five-second excerpts. For V4 we freeze the V4-7c filter and train the local head for 35 epochs. For V5 we train the estimator for 40 epochs and freeze it at epoch 35. Both use AdamW, batches of 64, cosine decay from $10^{-3}$ and selection by validation cross-entropy. We then train the V5 filter for 20 epochs with AdamW, batches of 12 and cosine decay from $5\times10^{-4}$, using a fivefold learning rate for the parameters controlling $\gamma_f$. The weighted validation loss selects epoch 20.
 
-\subsection{Evaluation}\label{sec:metrics}
-We score the first 1,320,960 stereo frames at 44.1\,kHz (29.95\,s). From the channel average we compute 128 log-Mel bands using a 2,048-point transform and 512-sample hop. Mel-SSIM ($S$) compares spectrograms independently scaled to $[0,1]$~\cite{ssim}. For Mel-KL we average log-Mel values over time and normalize each profile to unit sum. The main float32 comparisons use $K=10^3D_{\rm KL}(p_c\Vert p_y)$. Lower $K$ and higher $S$ are better.
+\subsection{Evaluation Metrics}\label{sec:metrics}
+We compare each output $y$ with its clean reference $c$ over the first 1,320,960 stereo frames at 44.1\,kHz (29.95\,s). Arrows in the tables indicate the favorable direction.
 
-Audiobox Aesthetics~\cite{audiobox} predicts production quality (PQ, higher is better) over the stereo excerpt. We compute Fr\'echet Audio Distance (FAD, lower is better)~\cite{fad} from CLAP embeddings~\cite{clap} of the central ten seconds in mono at 48\,kHz. We pool each group and repeat its references once per variant. We draw 10,000 bootstrap samples of songs with replacement (seed 203), keeping variants and systems paired, and recompute pooled FAD on each draw. We report unadjusted 95\% percentile intervals.
+\paragraph{Mel spectrogram structural similarity (Mel-SSIM, higher is better).}
+We average the stereo channels and compute 128 log-Mel bands with a 2,048-sample window and 512-sample hop. We rescale each spectrogram independently to $[0,1]$ and compute the structural similarity index~\cite{ssim}. This measures local patterns across time and frequency.
 
-\paragraph{Supplementary diagnostics.}
-We test frozen model variants using PCM16 for A0, V3 and V4 and PCM24 for V5. These ablations use output-first KL, reported separately from $K$. For each of 15 non-reverberation attributes $k$, we average errors on all clips carrying that label and count a pass when
+\paragraph{Mel spectral Kullback--Leibler divergence (Mel-KL, lower is better).}
+We average each log-Mel band over time and normalize the resulting profile to unit sum. Tables~\ref{tab:final} and~\ref{tab:devsummary} report $1{,}000\,D_{\rm KL}(p_c\Vert p_y)$, which compares long-term spectral balance. The ablation study uses the reverse direction, $1{,}000\,D_{\rm KL}(p_y\Vert p_c)$. Values from the two directions are not directly comparable.
+
+\paragraph{Predicted production quality (higher is better).}
+Audiobox Aesthetics~\cite{audiobox} scores each stereo output without a reference. We report the mean over clips. Table~\ref{tab:reverb} reports paired changes. In Table~\ref{tab:ablation}, the reverb column uses only the 645 clips with added reverberation. A positive change favors the first system in a comparison.
+
+\paragraph{Fr\'echet Audio Distance (FAD-CLAP, lower is better).}
+We extract 512-dimensional Contrastive Language--Audio Pretraining (CLAP) embeddings~\cite{clap} from the middle ten seconds in mono at 48\,kHz. We compute the Fr\'echet distance~\cite{fad} between the output and reference distributions within each group, counting each reference once per variant. This is a group statistic.
+
+\paragraph{Absolute level error (lower is better).}
+On Dev we also report $|20\log_{10}(r_y/r_c)|$ in decibels, where $r_a$ is the root mean square of both channels plus $10^{-12}$. This captures level changes that spectral normalization can hide.
+
+\paragraph{Errors by degradation (lower is better).}
+For each label $k$, Table~\ref{tab:attributes} averages the error from the clean reference over all clips carrying that label. Each clip contributes once per effect. The 1,700 clips therefore yield 2,700 label occurrences. We use absolute differences for scalar features and distances for spectral profiles.
+\begin{itemize}
+\item \textbf{Dynamics, level and stereo.} We measure the standard deviation of frame-level RMS for compression, mean onset strength for punch, mean spectral flatness for clipping, waveform RMS for volume and the side-to-mid RMS ratio for stereo.
+\item \textbf{Spectral balance.} For xband and mic we use cosine distance between nine-band energy profiles. For the other EQ effects we measure the fraction of total energy in the target band. These bands are 20--150\,Hz for boom, 20--400\,Hz for warm, 200--500\,Hz for mud and 350--3,500\,Hz for vocal. Clarity, bright/dark and airy use energy above 4, 6 and 10\,kHz, respectively.
+\item \textbf{Reverberation.} For small, big, mix and real we measure Euclidean distance between normalized modulation spectra. We remove the mean from each STFT magnitude envelope and retain the first 20 temporal Fourier magnitudes per frequency bin.
+\end{itemize}
+\input{tables/attributes}
+\paragraph{Attribute criteria.}
+For each of the 15 non-reverberation effects, let $\bar e_k$ denote the mean error. The ablation table counts how many effects satisfy
 \begin{equation}\label{eq:guard}
  \bar e_k(z_i)-\bar e_k(s)<0.05\,\bar e_k(x).
 \end{equation}
-We evaluate the four reverberation types separately using modulation spectrum distance.
+An increase over SonicMaster is allowed if it is smaller than 5\% of the input error. The four reverberation distances are reported separately.
+
+\paragraph{Scoring and uncertainty.}
+The original Final Test and Dev comparisons use floating-point outputs. The supplementary ablations use 16-bit PCM for A0, V3 and V4 and 24-bit PCM for V5. We resample songs with replacement 10,000 times (seed 203), keeping variants and systems paired and recomputing pooled FAD at each draw. Intervals are unadjusted 95\% bootstrap percentiles.
+\clearpage

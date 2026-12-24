@@ -24,6 +24,18 @@ def rows(filename):
         return list(csv.DictReader(stream))
 
 
+def vae_controls():
+    """Load only the supplemental PCM16 reconstruction, never a replacement A0."""
+    path = ROOT / "docs/report_sc203/analysis/vae-roundtrip.csv"
+    with path.open(encoding="utf-8", newline="") as stream:
+        controls = list(csv.DictReader(stream))
+    if len(controls) != len(GROUPS) or {r["group"] for r in controls} != set(GROUPS):
+        raise ValueError("Expected one VAE control for each group")
+    if any(r["method"] != "vae" for r in controls):
+        raise ValueError("Unexpected method in VAE controls")
+    return {r["group"]: r for r in controls}
+
+
 def table():
     # FAD is a distributional score. Read each pooled estimate directly.
     records = rows("Four-Metrics.csv")
@@ -32,17 +44,22 @@ def table():
         (g, m) for g in GROUPS for m in METHODS
     }:
         raise ValueError("Expected one result per group and system")
+    vae = vae_controls()
+    display = {"input": METHODS["input"], "vae": "VAE round trip"}
+    display.update(METHODS)
     lines = [
-        r"\begin{table}[!t]",
-        r"\caption{Final Test on 50 MUSDB18-HQ songs. Mel-SSIM ($S$), scaled Mel-KL ($K$) and PQ are clip "
-        r"means. FAD-CLAP uses the entire group. Bold and underline mark the best "
-        r"and second-best scores among the six restorers per group. Input is the "
-        r"unprocessed control.}",
+        r"\begin{table}[!htb]",
+        r"\caption{Final Test on 50 MUSDB18-HQ songs. Input and VAE round trip "
+        r"are controls. The VAE control was added after testing and uses 16-bit PCM. "
+        r"Bold and underline mark the best and second-best of the six restorers. "
+        r"Mel-KL uses the clean reference first.}",
         r"\label{tab:final}\centering\small",
         r"\setlength{\tabcolsep}{2pt}",
         r"\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule",
-        r"Group & System & $S\,\uparrow$ & $K\,\downarrow$ & PQ $\uparrow$ "
-        r"& FAD-CLAP $\downarrow$\\",
+        r"Group & System & \shortstack[r]{Mel-SSIM\\$\uparrow$} & "
+        r"\shortstack[r]{Mel-KL\\$\times 1{,}000\downarrow$} & "
+        r"\shortstack[r]{Production\\quality $\uparrow$} & "
+        r"\shortstack[r]{FAD-CLAP\\$\downarrow$}\\",
     ]
     for group, n in GROUPS.items():
         lines.append(r"\midrule")
@@ -53,8 +70,8 @@ def table():
                 key=lambda m: float(scores[group, m][key]),
                 reverse=direction == "up",
             )
-        for i, (method, name) in enumerate(METHODS.items()):
-            record = scores[group, method]
+        for i, (method, name) in enumerate(display.items()):
+            record = vae[group] if method == "vae" else scores[group, method]
             if int(record["n"]) != n or int(record["songs"]) != 50:
                 raise ValueError(f"Invalid membership in {group} for {method}")
             label = {0: group.title(), 1: f"({n:,})"}.get(i, "")

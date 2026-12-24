@@ -1,8 +1,8 @@
 \begin{table}[!htbp]
-\caption{Selected paired Dev results on 280 clips from 40 songs. $S$ and $K$ use the main spectral protocol. $L$ measures absolute level error in dB.}
+\caption{Paired development results on 280 clips from 40 songs. Mel-KL uses the clean reference as the first argument.}
 \label{tab:devsummary}\centering\small
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
-System & $S\uparrow$ & $K\downarrow$ & $L\downarrow$\\
+System & \shortstack[r]{Mel-SSIM\\$\uparrow$} & \shortstack[r]{Mel-KL\\$\times 1{,}000\downarrow$} & \shortstack[r]{Absolute level\\error (dB) $\downarrow$}\\
 \midrule
 Input & 0.7852 & 5.0618 & 9.0263\\
 Input + EQ\_M2 & 0.7892 & 4.4134 & 6.5390\\

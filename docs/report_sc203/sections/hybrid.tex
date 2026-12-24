@@ -9,10 +9,10 @@ Passing the entire recording through a variational autoencoder (VAE) can alter i
 V1 uses a soft mask to control this branch in vocal passages. Subtraction can cancel distortions common to both decodes. Since $r$ and $s$ come from different latent representations, their difference may still contain reconstruction errors. This motivated using $s$ as a reference for controls applied to $x$.
 
 \subsubsection{V2 --- DSP-based restoration.}
-If $s$ contains more treble than $x$, we can estimate an equalization curve from the pair and apply it to the recording. V2 follows this approach with equalization, dynamics, stereo and loudness matching~\cite{v2record}. The use of the original waveform helps retain timing, but equalization alone cannot separate reverberation from direct sound or reconstruct missing peaks. V2 uses degradation labels to decide when to return $s$ instead. We next asked whether the signals themselves could support that decision.
+If $s$ contains more treble than $x$, we can estimate an equalization curve from the pair and apply it to the recording. V2 follows this approach with equalization, dynamics, stereo and loudness matching. The use of the original waveform helps retain timing, but equalization alone cannot separate reverberation from direct sound or reconstruct missing peaks. V2 uses degradation labels to decide when to return $s$ instead. We next asked whether the signals themselves could support that decision.
 
 \subsubsection{V3 --- Blind hybrid restoration.}
-V3~\cite{v3record} receives $(x,s)$ without the label or prompt, although the prompt influences $s$. If the teacher exceeds the input RMS by more than 24\,dB, V3 returns $s$. Otherwise it matches levels and fits eight minimum-phase equalizer bands to the teacher using log-power error, Mel divergence and a gain penalty. It then matches dynamics, stereo width and loudness. A complementary crossover supplies missing bands from $s$.
+V3 receives $(x,s)$ without the label or prompt, although the prompt influences $s$. If the teacher exceeds the input RMS by more than 24\,dB, V3 returns $s$. Otherwise it matches levels and fits eight minimum-phase equalizer bands to the teacher using log-power error, Mel divergence and a gain penalty. It then matches dynamics, stereo width and loudness. A complementary crossover supplies missing bands from $s$.
 
 \paragraph{Acceptance check.}
 Let $p$ be the DSP candidate. V3 compares $p$ with $s$ through a scaled Mel divergence $d_K$ and the Euclidean distance $d_M$ between normalized modulation spectra. It accepts $p$ only if both discrepancies are small,
@@ -28,7 +28,7 @@ This decision applies to the whole excerpt. A drum attack and its reverberant ta
 We replace the DSP chain with a predictive filter. To decide where to use generated phase, we measure how a phase change affects the local envelope.
 
 \paragraph{Predictive filter.}
-We align $s$ to $x$ by cross-correlation within $\pm512$ samples, zero-pad the exposed ends and normalize levels~\cite{v4record}. We compute mid/side short-time Fourier transforms (STFTs) $X,S$ with a 2,048-sample window and a 512-sample hop. The decoder predicts complex $2\times2$ filters $W$, a magnitude weight $g$ and a complex residual $R$. The two-channel prediction is
+We align $s$ to $x$ by cross-correlation within $\pm512$ samples, zero-pad the exposed ends and normalize levels. We compute mid/side short-time Fourier transforms (STFTs) $X,S$ with a 2,048-sample window and a 512-sample hop. The decoder predicts complex $2\times2$ filters $W$, a magnitude weight $g$ and a complex residual $R$. The two-channel prediction is
 \begin{equation}\label{eq:filter}
  P_{t,f}=X_{t,f}+\sum_{k\in\mathcal K}W_{t,f,k}X_{t+k,f},
  \qquad \mathcal K=\{-18,-12,-8,-5,-3,-2,-1,0,1\}.

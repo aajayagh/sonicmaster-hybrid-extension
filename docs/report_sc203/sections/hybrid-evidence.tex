@@ -1,8 +1,2 @@
-\section{Attribute Errors and the V3 Control}\label{app:hybrid}
-\input{tables/attributes}
-Each clip contributes once per label, giving 2,700 occurrences across the 1,700 cases. Table~\ref{tab:attributes} uses the units of each effect, so errors should be compared within rows. The largest normalized V5 increase on the 15 non-reverberation effects was 1.05\% of input error on bright clips.
-
 \paragraph{Always DSP.}
-In a separate float32 comparison we forced V3 to return its DSP candidate, including on 164 clips that failed the level check. V2 uses labels to select a source. Always DSP keeps the candidate on every clip, though it can draw on A0 to fill missing bands. Relative to Always DSP, V3 gained 0.318 PQ points (95\% interval $[0.264,0.377]$) and lost 0.089 Mel-SSIM.
-
-The matched V3 replay kept DSP on 931 clips. Its decisions differed from the original panel on 26 clips for unresolved reasons. We retain the original V3 scores in Table~\ref{tab:final}. A VAE-only reconstruction was not scored on the full test set.
+In a separate float32 run we forced V3 to keep the DSP candidate on every clip. Relative to this control, the matched V3 replay gained 0.318 PQ points (95\% interval $[0.264,0.377]$) and lost 0.089 Mel-SSIM. Its routing decisions differed from the original run on 26 clips for unresolved reasons. Table~\ref{tab:final} retains the original V3 results.

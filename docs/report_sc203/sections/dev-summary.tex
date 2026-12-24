@@ -1,11 +1,10 @@
-\clearpage
 \section{Paired Development Comparisons}\label{sec:devdetails}
 \input{tables/dev-summary}
 \paragraph{Paired design.}
-Each block in Table~\ref{tab:devsummary} uses 280 fixed input waveforms, one per Dev clip. We evaluate $S$, $K$ and absolute level error $L=|20\log_{10}(r_y/r_c)|$ in dB, with $r_a=\mathrm{RMS}(a)+10^{-12}$ over both channels. EQ32 scales the predicted gains in dB. D032 B and C use the duplicated-input protocol of Sect.~\ref{sec:composition}. Each added stage is tested separately.
+Each block in Table~\ref{tab:devsummary} uses 280 fixed input waveforms, one per Dev clip. We use the same clean-first Mel-KL as in Table~\ref{tab:final}. EQ32 scales the predicted gains in dB. D032 B and C use the duplicated-input protocol of Sect.~\ref{sec:composition}. Each added stage is tested separately.
 
 \paragraph{Strength and choice of processor.}
-On V4, reducing EQ/M2 to half strength reduced the increase in $K$ from 0.7505 to 0.2913. In a broader screen of five processing chains on V3 and V4, all ten comparisons reduced $S$ and increased $K$. The WRP chain also changes EQ and mastering strength, so this comparison cannot isolate WRP.
+On V4, reducing EQ/M2 to half strength reduced the increase in scaled Mel-KL from 0.7505 to 0.2913. In a broader screen of five processing chains on V3 and V4, all ten comparisons reduced Mel-SSIM and increased scaled Mel-KL. The WRP chain also changes EQ and mastering strength, so this comparison cannot isolate WRP.
 
 \paragraph{V5 B.}
-D032 B increased $S$ by 0.000462 (paired 95\% interval $[-0.000266,0.001225]$) before conversion. After PCM24 export the advantage fell to 0.000003. Both D032 checkpoints increased mean level error. The six processed V5 variants were evaluated on Dev only, without PQ or FAD.
+Before export, the mean change in Mel-SSIM with D032 B was $+0.000462$. The paired 95\% interval ranged from $-0.000266$ to $+0.001225$. After PCM24 export the advantage fell to 0.000003. Both D032 checkpoints increased mean level error. The six processed V5 variants were evaluated on Dev only, without PQ or FAD.

@@ -1,9 +1,9 @@
 \section{Discussion and Limitations}
 \paragraph{What remains to correct?}
-The direct and paired Dev results suggest that a controller trained on degraded music can overcorrect an already restored signal. V5, for example, adjusts band energies internally. Determining whether this explains its response to a second equalizer would require testing that equalizer with and without EnvA0 under matched conditions.
+A controller trained on degraded music can overcorrect a restored signal. V5 already adjusts band energies. Testing the same equalizer with and without EnvA0 would help isolate this interaction.
 
 \paragraph{Limits of supervision.}
-V4 measures phase substitution at fixed magnitude. V5 compares $s$ against $x$ and can overestimate the benefit of $s$ when the filter has already corrected a defect. Both systems share one decision across events in the same half-second band. Their training data also differ, so the comparison cannot isolate label design. Both require running SonicMaster on the entire recording.
+V4 varies phase at fixed magnitude. V5 compares $s$ with $x$ and may overestimate the benefit of $s$ after filtering. Both share one estimate per half-second band and run SonicMaster on the entire recording. The training sets also differ, so comparing V4 with V5 cannot isolate label design.
 
 \paragraph{Interpreting the scores.}
-On the 50 stereo-only cases the degraded input reached a Mel-SSIM of 0.999959 despite identical channels. Mono scoring hides this failure. The clipping criterion measures spectral flatness, so improving it by changing quiet passages does not establish recovery of clipped peaks. Aggregate checks can also miss difficult combinations. For the 55 Triple cases with punch degradation, the V5 error increase reached 22.07\% of input error. The study uses simulated degradations of one excerpt per song. A level-matched listening test on real recordings is needed to assess listener preference.
+On 50 stereo-only cases the input reached a Mel-SSIM of 0.999959 despite identical channels. Mono scoring hides this failure. Improving spectral flatness in quiet passages also need not restore clipped peaks. Aggregate scores can conceal errors. On 55 Triple cases with punch degradation, V5 exceeded the SonicMaster error by 22.07\% of input error. Our test uses simulated degradations of one excerpt per song. Listener preference on real recordings remains untested.
